@@ -15,10 +15,10 @@ function folderGroup(place, part, look) {
     boxShape(place),
     pathNode('shape-extra', `M0 10H${0.36 * w}L${0.36 * w + 10} 0`),
     placedText(place, '', [
-      element('div', 'l1', kindNodes(part)),
-      element('div', 'label', part.label),
-      element('div', 'summary', [look.counts && insideCounts(look.counts), look.items]),
-      element('div', 'l4', [element('span', 'badges'), insideButton(look)]),
+      div('l1', kindNodes(part)),
+      div('label', part.label),
+      div('summary', [look.counts && insideCounts(look.counts), look.items]),
+      div('l4', [span('badges'), insideButton(look)]),
     ]),
     svgNode('title', {}, `folder ${part.label}`),
   ]);
@@ -30,7 +30,7 @@ function insideSection(part, world) {
   const items = part.folder.items.map((name) => world.parts.get(name)).sort(byLabel);
   const count = part.folder.relations;
   return section('inside-items', 'Inside', items.length, [
-    element('ul', 'inside-list', items.map((item) => element('li', null, partLink(item, 'inside-part', world.show)))),
-    count > 0 && element('p', 'inside-relations', `${plural(count, 'relation')} between the parts inside.`),
+    ul('inside-list', items.map((item) => li(null, partLink(item, 'inside-part', world.show)))),
+    count > 0 && para('inside-relations', `${plural(count, 'relation')} between the parts inside.`),
   ]);
 }

@@ -70,7 +70,7 @@ function onlyFolder(name, levels, parts) {
 }
 
 function placedText(place, cls, content) {
-  const text = element('div', `text ${cls}`, content);
+  const text = div(`text ${cls}`, content);
   text.style.width = `${place.width}px`;
   text.style.height = `${place.height}px`;
   return svgNode('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }, text);
@@ -97,7 +97,7 @@ function pathGroup(places, open, go, texts) {
     svgNode('rect', { class: 'frame', rx: 14, ...frame }),
     pathNode('contains', places.contains || ''),
     svgNode('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${(frame ? frame.x + frame.width : places.width) - head.width}`, transform: `translate(${head.x} ${head.y})` },
-      placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
+      placedText(head, '', [head.text.slice(0, at), span('quiet', head.text.slice(at))])),
   ];
   places.path.forEach((item, index) => {
     const last = index === places.path.length - 1;
@@ -110,7 +110,7 @@ function pathGroup(places, open, go, texts) {
     else if (!last) attributes = { ...attributes, class: 'path-box crumb', ...UNSAID };
     const group = svgNode('g', attributes, [
       svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
-      placedText({ ...item, height: PATH_HEIGHT }, '', element('div', 'l1', element('span', 'label', text))),
+      placedText({ ...item, height: PATH_HEIGHT }, '', div('l1', span('label', text))),
       svgNode('title', {}, text),
     ]);
     if (!last) on(group, 'click', () => go(item.name));

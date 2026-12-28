@@ -19,9 +19,9 @@ function folderMark(view, marks) {
 
 // `world` gives the parts and the actions (isBox: a folder box, 20b).
 const makeTree = (function (aside, world) {
-  const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
-  const say = element('p', 'tree-say', null, { role: 'status' });
-  aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
+  const tree = div('tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
+  const say = para('tree-say', null, { role: 'status' });
+  aside.replaceChildren(div('aside-label', 'Parts'), tree, say);
   // Only the change view has removed rows (12d).
   const { models } = world;
   const expanded = new Set(models.plain.opened);
@@ -60,7 +60,7 @@ const makeTree = (function (aside, world) {
   const marksBelow = (node) => node.children.map(nodeOf).flatMap((child) => [ownMark(child) || [], marksBelow(child)].flat());
   const isOpen = (node) => node.keys.includes(state.open) || (node.key === '' && [world.top, node.carries].includes(state.open));
 
-  const markNode = (mark) => mark && element('span', `tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word });
+  const markNode = (mark) => mark && span(`tmark ${mark.cls}${mark.light ? ' light' : ''}`, mark.sign, { title: mark.word });
 
   function row(node, depth) {
     const { key } = node;
@@ -68,7 +68,7 @@ const makeTree = (function (aside, world) {
     const open = expanded.has(key);
     const selected = state.sel !== null && node.keys.includes(state.sel);
     const top = key === '' || key === OUTSIDE;
-    const item = element('div', 'row', null, {
+    const item = div('row', null, {
       'data-key': key, role: 'treeitem', 'aria-level': depth + 1, tabindex: -1, 'aria-selected': selected, ...(has && { 'aria-expanded': open }),
     });
     item.style.paddingLeft = `${8 + 13 * depth}px`;
@@ -80,18 +80,18 @@ const makeTree = (function (aside, world) {
     const names = node.steps.map((step) => {
       const [, name, slash] = /^(.*?)(\/?)$/s.exec(step.name);
       const part = node.steps.length > 1 && step.part;
-      return element('span', null, [name, slash && element('span', 'slash', slash)], part && { 'data-step': part.name, title: step.title });
+      return span(null, [name, slash && span('slash', slash)], part && { 'data-step': part.name, title: step.title });
     });
     // With no server, a file with no card is a link (34a).
     const href = !world.read && key[0] === '/' && !/[-?]/.test(node.sign) && codeHref(world.links, { path: key.slice(1), line: null });
     append(item, [
-      key === '' ? element('span', 'repo-icon', null, UNSAID)
-        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, UNSAID),
+      key === '' ? span('repo-icon', null, UNSAID)
+        : span(`chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, UNSAID),
       // A part that is no folder and no file has the shape of its box.
       !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
-      href ? codeLink(names, { title: node.title, href, tabindex: -1 }, 'name') : element('span', 'name', names, { title: node.title }),
-      href && element('span', 'out', '↗', { role: 'img', 'aria-label': 'Opens on GitHub in a new tab' }),
-      node.why && element('span', 'why', node.why),
+      href ? codeLink(names, { title: node.title, href, tabindex: -1 }, 'name') : span('name', names, { title: node.title }),
+      href && outSign(),
+      node.why && span('why', node.why),
       markNode(ownMark(node) || (has && !open && state.view !== 'structure' && folderMark(state.view, marksBelow(node)))),
     ]);
     return item;

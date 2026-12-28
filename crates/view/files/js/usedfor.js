@@ -19,7 +19,7 @@ function foldWord(rows) {
 // only some of them, or when a file outside asks one for the folder.
 function tablesSection(part, { places }) {
   const lines = places.boxes.find((place) => place.part === part.name)?.aside?.split('\n');
-  return lines && section('tables', 'Tables asked from here', lines.length, longList('facts-list', lines.map((line) => element('li', 'fact', breakable(line)))));
+  return lines && section('tables', 'Tables asked from here', lines.length, longList('facts-list', lines.map((line) => li('fact', breakable(line)))));
 }
 
 function usedForSection(part, world) {
@@ -29,15 +29,13 @@ function usedForSection(part, world) {
   const holders = new Set(users.flatMap((user) => partsAbove(user, world.parts).map((up) => up.name)));
   const rows = users.filter((user) => !holders.has(user.name));
   const groups = new Map();
-  for (const user of rows) {
-    // A folder of the picture only groups boxes: it is not in the path.
-    const path = partsAbove(user, world.parts).filter((up) => !up.folder).map((up) => up.label).join(' › ');
-    addTo(groups, path, user);
-  }
-  const row = (user) => element('li', 'used-row', [
+  // A folder of the picture only groups boxes: it is not in the path.
+  const above = (user) => partsAbove(user, world.parts).filter((up) => !up.folder);
+  for (const user of rows) addTo(groups, above(user).map((up) => up.label).join(' › '), user);
+  const row = (user) => li('used-row', [
     partLink(user, 'used-part', world.go),
-    user.description ? element('p', 'doc', withCode(user.description.summary)) : element('p', 'no-description', 'no description yet'),
-    element('div', 'how', withCode(foundWords({ insideCount: 0 }, found.get(user.name)))),
+    user.description ? para('doc', withCode(user.description.summary)) : para('no-description', 'no description yet'),
+    div('how', withCode(foundWords({ insideCount: 0 }, found.get(user.name)))),
   ]);
   const list = [...groups].sort(([a], [b]) => codeOrder(a, b)).map(([path, group]) => {
     // Two or more rows with no description are one line.
@@ -45,14 +43,14 @@ function usedForSection(part, world) {
     const fold = bare.length > 1;
     const shown = fold ? group.filter((user) => user.description) : group;
     const more = fold && `${bare.length}${shown.length > 0 ? ' more' : ''} ${foldWord(bare)}${path && ` in \`${path}\``} with no description yet`;
-    return element('li', 'used-group', [
-      path && element('div', 'used-path', `${path} ›`),
-      element('ul', 'used-rows', [
+    return li('used-group', [
+      path && div('used-path', above(group[0]).map((up) => [actionButton('part-link', up.label, () => world.go(up.name)), ' › '])),
+      ul('used-rows', [
         ...shown.sort(byLabel).map(row),
-        more && element('li', 'used-row used-more', withCode(more)),
+        more && li('used-row used-more', moreRows(withCode(more), bare.map((user) => div(null, partLink(user, 'used-part', world.go))))),
       ]),
     ]);
   });
   return section('used-for', 'Used for', rows.length,
-    list.length > 0 ? element('ul', 'used-list', list) : noneHere('No part of the code uses it in this map.'));
+    list.length > 0 ? ul('used-list', list) : noneHere('No part of the code uses it in this map.'));
 }

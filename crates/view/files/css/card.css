@@ -63,7 +63,7 @@
 .neighbour-head { gap: 8px; }
 .line-sample { width: 26px; border-top: 2px solid var(--accent); opacity: var(--rest); }
 .line-sample.approximate { border-top-style: dashed; }
-.part-link { padding: 0; border: 0; background: none; text-align: left; }
+.part-link { padding: 0; border: 0; background: none; text-align: left; color: inherit; text-decoration: none; }
 .neighbour-part, .used-part { font-size: 12.5px; font-weight: 600; color: var(--text); }
 .part-link:hover { text-decoration: underline; }
 .entry-label.card-button { padding: 1px 7px; text-align: left; }

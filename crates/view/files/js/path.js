@@ -8,7 +8,7 @@ const TREE_KEY = '{{NAME}}.tree';
 function showPath(node, data, parts, open, root, actions, flash) {
   // The App whose picture is the one of the repository is one step with it;
   // else the step of the repository says what it is (D1085).
-  const name = [root === null && element('span', 'crumb-kind', 'repository'), ' ', data.repository];
+  const name = [root === null && span('crumb-kind', 'repository'), ' ', data.repository];
   const chain = [];
   for (let part = parts.get(open); part; part = parts.get(part.parent)) if (part.name !== root) chain.unshift(part);
   const item = (content, title, action) => actionButton('crumb', content, (event) => action(event.detail === 0), title && { title });
@@ -17,14 +17,14 @@ function showPath(node, data, parts, open, root, actions, flash) {
   if (chain.length === 0) current(top);
   node.replaceChildren(top);
   for (const part of chain) {
-    const content = [element('span', 'crumb-kind', part.word), ' ', part.label];
+    const content = [span('crumb-kind', part.word), ' ', part.label];
     const last = part.name === open;
     const button = last ? item(content, null, actions.keep) : item(content, `Go to ${part.label}`, (keyboard) => actions.go(part.name, keyboard));
     if (last) {
       current(button);
       put(button, 'aria-current', 'location');
     }
-    append(node, [element('span', 'crumb-sign', '›', UNSAID), button]);
+    append(node, [span('crumb-sign', '›', UNSAID), button]);
   }
 }
 

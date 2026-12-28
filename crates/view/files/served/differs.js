@@ -27,7 +27,7 @@ function tableWords(word, names) {
   return names.length === 1 || (names.length < 4 && text.length <= 24) ? text : `${word} ${names.length} ${word === 'calls' ? 'services' : word === 'shows' ? 'pages' : 'tables'}`;
 }
 
-function makeDiffers({ element, append, actionButton, section, plural, moreRows, placeNode, nearestApp, holdsPath, svg, world }) {
+function makeDiffers({ element, append, actionButton, section, plural, moreRows, placeNode, nameNode: fileNode, noneHere, nearestApp, holdsPath, svg, world }) {
   const get = globalThis.{{NAME}}Ask;
   const answers = new Map();
   const ask = (commit) => {
@@ -55,7 +55,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   // The columns of now, and the query with them. The map never asks a
   // database: the person puts the query in their own program.
   function columnRows({ list, open, query }) {
-    const note = open && element('p', 'none-here', list.length > 0 ? 'The list of columns can be incomplete.' : 'The map cannot read the columns of this table.');
+    const note = open && noneHere(list.length > 0 ? 'The list of columns can be incomplete.' : 'The map cannot read the columns of this table.');
     const copy = query && actionButton('table-copy', 'Copy query', () => {
       const written = navigator.clipboard ? navigator.clipboard.writeText(query) : Promise.reject();
       written.then(() => {
@@ -75,7 +75,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     return element('div', 'table-keys', [
       to.length > 0 && element('div', 'table-made', ['Points to ', few([...to].sort((a, b) => (a === name) - (b === name)))]),
       from.length > 0 && element('div', 'table-made', from.length === 1 ? [names(from), ' points to it'] : [`${from.length} tables point to it: `, few(from)]),
-      open && element('p', 'none-here', 'The list of the tables that it points to, or that point to it, can be incomplete.'),
+      open && noneHere('The list of the tables that it points to, or that point to it, can be incomplete.'),
     ]);
   }
 
@@ -89,16 +89,16 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
         if (all.some((sure) => sure !== null)) users[kind].push(addressRow(label, number, all.includes(true)));
       }
     }
-    const list = (title, rows) => element('div', 'table-users', [element('h4', 'table-title', [title, element('span', 'count-chip', rows.length)]), rows.length > 0 ? firstRows(rows, FIRST, 'more address', 'more addresses') : element('p', 'none-here', 'The map found none.')]);
+    const list = (title, rows) => element('div', 'table-users', [element('h4', 'table-title', [title, element('span', 'count-chip', rows.length)]), rows.length > 0 ? firstRows(rows, FIRST, 'more address', 'more addresses') : noneHere('The map found none.')]);
     const link = (place) => element('span', 'way-place', placeNode(world, place));
     const { places = [], words, was, columns, foreignKeys } = made.get(name) || {};
     return element('div', 'table-card', [
       element('b', 'table-name', breakable(name, /(?<=_)/)),
       // First what the table is for, in the words of its author.
       words ? element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase ? ['From the comment in the database, ', link(words.place)] : 'From the comment above it')])
-        : places.length > 0 && element('p', 'none-here', 'The map found no comment about this table.'),
+        : places.length > 0 && noneHere('The map found no comment about this table.'),
       foreignKeys && keyLines(name, foreignKeys),
-      places.length === 0 ? element('p', 'none-here', 'The map does not know where this table is made.')
+      places.length === 0 ? noneHere('The map does not know where this table is made.')
         : element('p', 'table-made', [`Made in${places.length > 1 ? ' one of' : ''} `, places.map((place, at) => [at > 0 && element('br'), link(place)]), was && `, with the name ${was}`]),
       columns && columnRows(columns),
       list('Addresses that write it', users.writes), list('Addresses that read it', users.reads),
@@ -129,7 +129,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   // `+ It can now write loans.`: one line for each kind of use.
   const wordOf = ({ kind, name, label }) => (kind === 'calls' ? label || name : kind === 'shows' ? pageName(name) : name);
   function nameNode(use) {
-    return use.kind === 'reads' || use.kind === 'writes' ? tableButton(use.name) : element('b', null, breakable(wordOf(use)));
+    return use.kind === 'reads' || use.kind === 'writes' ? tableButton(use.name) : element('b', null, use.kind === 'shows' ? fileNode(world, use.name, wordOf(use)) : breakable(wordOf(use)));
   }
   const line = (cls, sign, words) => element('div', `differs-line ${cls}`, [element('span', 'differs-sign', sign), element('span', null, words)]);
   function useLines(uses, at) {
@@ -170,14 +170,13 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const names = [...all].filter((app) => app && has(app) === isCompared).map(({ label }) => label);
     return names.length > 2 ? [`${names.length} apps`] : names;
   }
-  const none = (words) => element('p', 'none-here', words);
-  const notCompared = () => appsOf(false).length > 0 && none(`The map does not compare the addresses of ${appsOf(false).join(' and ')} yet.`);
+  const notCompared = () => appsOf(false).length > 0 && noneHere(`The map does not compare the addresses of ${appsOf(false).join(' and ')} yet.`);
   // With an App that is not compared, nobody may say that no address is
   // different, and the card is not silent.
   function sameLines() {
     const compared = appsOf(true);
-    if (!notCompared()) return none('No address uses another table, service or page. A rule can be different.');
-    return [compared.length > 0 && none(`The map compared the addresses of ${compared.join(' and ')}: none uses another table, service or page. A rule can be different.`), notCompared()];
+    if (!notCompared()) return noneHere('No address uses another table, service or page. A rule can be different.');
+    return [compared.length > 0 && noneHere(`The map compared the addresses of ${compared.join(' and ')}: none uses another table, service or page. A rule can be different.`), notCompared()];
   }
   function sections(all) {
     const { follows, changed, sameWay, new: fresh, notFound } = all;
@@ -198,8 +197,8 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     if (said.length > 0) append(said[0], timeLine(all));
     return said;
   }
-  const waiting = () => section('differs waits', 'Different now', null, element('p', 'none-here', 'The map compares the addresses …'));
-  const failed = () => section('differs', 'Different now', null, element('p', 'none-here', globalThis.{{NAME}}Gone('see what is different') || 'The map cannot compare this change.'));
+  const waiting = () => section('differs waits', 'Different now', null, noneHere('The map compares the addresses …'));
+  const failed = () => section('differs', 'Different now', null, noneHere(globalThis.{{NAME}}Gone('see what is different') || 'The map cannot compare this change.'));
   // `make` gives the nodes for the place of `node` when the answer is there.
   function fill(node, commit, make) {
     const act = (all) => node.isConnected && node.replaceWith(...make(all));
@@ -216,8 +215,8 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const isNew = all.new.some(({ label, app }) => label === labelOf(number) && app === appOf(number));
     return section('differs', 'Different now', null, [
       isNew ? line('m-new', '+', 'This address is new on the map.') : item && item.new.length + item.noLonger.length > 0 ? usesOf(item)
-        : [item && functionLine(item), unreadLine(all) || element('p', 'none-here', SAME_WAY)],
-      isLater && element('p', 'none-here', 'A later change is different again. The picture shows the code of now.'),
+        : [item && functionLine(item), unreadLine(all) || noneHere(SAME_WAY)],
+      isLater && noneHere('A later change is different again. The picture shows the code of now.'),
     ]);
   }
 

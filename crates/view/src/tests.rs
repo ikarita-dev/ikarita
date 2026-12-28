@@ -264,7 +264,7 @@ fn the_words_of_a_mark_are_inside_the_box() {
         );
     }
     let code = read("js/box.js");
-    assert!(code.contains("element('div', 'l1', kindAndOutputs(part))"));
+    assert!(code.contains("div('l1', kindAndOutputs(part))"));
     let paint = read("js/paint.js");
     assert!(paint.contains("else pick(box, '.l1').prepend(word);"));
     // Not only a part with code: a database can have a description too.

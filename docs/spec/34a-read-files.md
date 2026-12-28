@@ -4,7 +4,7 @@ title: "ikarita spec 34a — read a file in the map"
 description: "A click on a file of the list Parts opens its text over the map of ikarita open: a Markdown file as a formatted document, each other text file with line numbers. How the server finds and opens the file, how a hostile file stays text, the links, the files that ikarita does not show, the limits, the history of the browser, the pages with no server, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:42:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
 ---
 
 A person looks at the map and wants to read a file: a document that says
@@ -27,8 +27,9 @@ hostile file stays only text. The local server is in
 - **A part of the map with a place in a file**: a click on its row does what
   it did before (12d). The part keeps its card and its place in the picture.
   The card has one more button, `Read the file`, before `Close`. When the
-  part has a line, the text starts at this line. A part that is a folder, a
-  content folder and a removed part have no button. Reason: a text over the
+  part has a line, the text starts at this line. A removed part has no
+  button. A folder has the link `Open the folder on GitHub`, when it has an
+  address there (D1113). Reason: a text over the
   picture at each click would hide the answer to "what does it impact".
 - **A place in the code** (D1111): in each list of a card (`Uses`, `Used by`,
   `Code`, the entry points, the steps of an address, the place of a table) a
@@ -40,6 +41,10 @@ hostile file stays only text. The local server is in
   (a removed part, line or entry point) stays a link to GitHub, because the
   disk has another text. A folder stays as it is in 12e. The text shows some
   lines above the line with the mark.
+- **Each other name of a file in a card** (D1113): the rows of `Inside`, the
+  files of a change and the files of a fact open in the same way, and the
+  focus is on the name again when the text closes
+  ([12e](/spec/12e-page-card.md), "A name is never dead").
 - **The mark of a line**: a quiet background over the number and the text, as
   wide as the text, also when it scrolls to the side. When the text gets the
   focus, a screen reader says the file, the number of the line and its words.
@@ -94,6 +99,8 @@ GitHub (`codeLinks.now`, 12e), the files open there (D1111):
   tab. It is a link of the browser, so Cmd, Ctrl and the middle button work.
 - **A file with a part** keeps its card. In the place of `Read the file` the
   card has the link `Read the file on GitHub`, to the line of the part.
+- **A file in the card of its folder** is the same link as its row in the list,
+  with the sign `↗` (D1113).
 - A removed file, and a file that is in no commit, is no link.
 
 With no such address, a click on a file with no part gives it the focus, and a
@@ -248,6 +255,10 @@ The rule cannot find a secret inside another file.
   GitHub, the click with a key and with the middle button, the link in the
   head, a file that cannot show, and the list and the card of a page in a file
   and of a shared page. The test answers in place of GitHub.
+- **No dead name** (`names.spec.js`, the same browsers): the cards of the five
+  maps of the page Examples, in the three views, and the card of a change; each
+  text that is a file or a folder of the map must be in a link or a button. The
+  rows of the card of a folder, with a server and on GitHub, at 1440 and 390 px.
 - By hand: the README files of three public repositories that start with HTML
   (fzf, bat and starship).
 

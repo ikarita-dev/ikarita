@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:49:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -94,6 +94,9 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
      ([34a](/spec/34a-read-files.md), D811). A page with no server has the
      link `Read the file on GitHub` in its place, with the same look, when
      the place has an address (D1111).
+   - `Open the folder on GitHub`, for a part whose place is a folder, when
+     the folder has an address (D1113). On the page of the local server too:
+     the text of a folder does not exist. With no address there is no button.
    - `Close`, always. It removes the selection; the card closes at each
      size.
    A button: a 1 px border `--line-bright`, background `--panel`, padding
@@ -168,6 +171,13 @@ or a link shows as written.
   many files use it. Never a value.
 - **A quiet box** has the section `Why it has no part on the map` with its
   reason, then `Inside` with its files and their reasons (D759).
+- **A row of `Inside`** does what the same row of the list "Parts" does
+  (D1113): a part and a folder with a box show their card; a file with no part
+  opens, over the map on the page of the local server, else on GitHub in a new
+  tab with the sign `↗`. A folder with no card and with rows opens in the
+  same list, under its name. A folder with no rows (the map does not look
+  inside) opens on GitHub. With no server and no address the name is
+  only text.
 - A list shows 30 rows, then `and N more` (D314).
 
 ## Facts (a part that is not code)
@@ -194,7 +204,7 @@ D503) have the section `Facts` too, in place of `What it does`, and no
 section `Not known from the code`. `shown at (approximate)` has one item
 on each line. In the change view, the first fact lists the changed files:
 `7 files changed:`, then at most 5 paths, one on each line, then `+2 more`
-(D507). The line "Code" shows the folder, with `/` at its end, and links
+(D507), which opens the other paths (D1113). The line "Code" shows the folder, with `/` at its end, and links
 to `tree/<commit>/<path>/`. A folder whose first file is not
 committed has no link.
 
@@ -468,6 +478,23 @@ the scale and the place of the picture stay.
 - The folded state is not part of the position, and the browser does not keep
   it. The page of `ikarita open`, a page in a file and a shared page have it.
 
+## A name is never dead
+
+**(D1113)** In each kind of card, a name of a file or a folder that is on the
+map is a link or a button, not only a place with its line: the files of a fact
+(`engine set in`, `defined in`, `7 files changed:`), the files and the folders
+of `Where` in the card of a change, the path beside two files with one name,
+the folders above a user of a service, and the page that an address can now
+show. A file opens as a place does. A folder shows its card, or its page on
+GitHub. A line such as `3 more files with no description yet` opens the list
+of these files.
+
+These names stay text: the stable name (the person copies it), the words of a
+description, a name with its own link directly below it (a step of an address,
+a page of `Entry points and pages`), how a relation was found (its two ends
+have their links), and the manifest of a description, because the map
+has only its last name. A name with no server and no address stays text too.
+
 # Decisions covered
 
 | Decision | Where in this file |
@@ -492,6 +519,7 @@ the scale and the place of the picture stay.
 | D146 | A place in the code |
 | D1111 | A place in the code; The head of the card |
 | D1112 | When the card shows |
+| D1113 | The head of the card; The cards of the picture of a request; A name is never dead |
 | D147 | What it does (the labels of the two texts of a crate) |
 | D270 | The head of the card |
 | D331, D332 | When the card shows |

@@ -17,7 +17,7 @@ function showFacts(node, level, buttons, notRead, parts) {
     // The languages that no reader reads, on the first picture (D209).
     notRead.length > 0 && `not read: ${notRead.map((item) => `${item.language} ${plural(item.files, 'file')}`).join(', ')}`,
   ].filter(Boolean).join(' · ');
-  const text = element('span', 'facts-text', items, { title: items });
+  const text = span('facts-text', items, { title: items });
   node.replaceChildren(text, ...buttons);
   node.hidden = false;
 }

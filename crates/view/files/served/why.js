@@ -17,7 +17,7 @@ const QUIET_WORDS = /^(documents|test code|CI)$/;
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
 function makeWhy(page) {
-  const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
+  const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, noneHere, nameNode, svg, world, paths, move } = page;
   let [commits, unread, lost] = [[]];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const differs = globalThis.{{NAME}}Differs(page);
@@ -238,7 +238,7 @@ function makeWhy(page) {
     return more;
   }
 
-  const listCard = () => lost ? element('p', 'none-here', lost) : [
+  const listCard = () => lost ? noneHere(lost) : [
     element('div', 'card-head', element('h2', 'card-label', plural(commits.length, 'change'))),
     element('p', 'why-hint', 'Newest first. The words come from the commit messages: {{NAME}} writes none of them. Select a change to see where it is.'),
     rowsOf(commits.slice(0, FIRST_ROWS)),
@@ -247,8 +247,8 @@ function makeWhy(page) {
 
   // The reason, and who says it: a person can ask if a program wrote it.
   function reason({ commit, body, author }) {
-    if (commit === NOW) return element('p', 'none-here', 'This work is not committed yet, so it has no reason yet.');
-    if (!body) return element('p', 'none-here', NO_REASON);
+    if (commit === NOW) return noneHere('This work is not committed yet, so it has no reason yet.');
+    if (!body) return noneHere(NO_REASON);
     return [element('p', 'why-source', ['From the commit message', author && ` · ${author}`]), docText(body)];
   }
 
@@ -262,9 +262,9 @@ function makeWhy(page) {
     const list = checkSection(only(commit), CARD_ADDRESSES);
     const apps = [...new Set(code.map(appOf))].filter((app) => follows(app) !== null);
     const word = (app) => (follows(app) ? !list && !unread && 'The map found no address that uses this change.' : NO_ADDRESSES);
-    const lines = apps.filter(word).map((app) => element('p', 'none-here', `${apps.length > 1 ? `${app.label}: ` : ''}${word(app)}`));
+    const lines = apps.filter(word).map((app) => noneHere(`${apps.length > 1 ? `${app.label}: ` : ''}${word(app)}`));
     // An App can be gone from the map, so its name is on no line.
-    if (unread && (list || apps.length > 0)) lines.push(element('p', 'none-here', `{{NAME}} cannot read ${unread}, so it does not know all addresses.`));
+    if (unread && (list || apps.length > 0)) lines.push(noneHere(`{{NAME}} cannot read ${unread}, so it does not know all addresses.`));
     return list ? append(list, lines) : (lines.length > 0 && section('to-check', 'Addresses to check', null, lines));
   }
 
@@ -273,10 +273,10 @@ function makeWhy(page) {
     const places = placesOf(commit);
     const all = [...places, ...otherFolders(commit, places)].sort((a, b) => a.quiet - b.quiet);
     // The files of documents and tests stay closed.
-    const place = (name, quiet, paths) => {
-      const files = paths.map((path) => element('div', 'why-file', path));
+    const place = ({ name, quiet, paths, part }) => {
+      const files = paths.map((path) => element('div', 'why-file', nameNode(world, path)));
       return quiet ? element('details', 'why-place quiet', [element('summary', null, `${name} · ${plural(paths.length, 'file')}`), files])
-        : element('div', 'why-place', [element('b', null, name), alone.some((own) => own.name === name) && element('span', 'why-alone', NO_LINE), files]);
+        : element('div', 'why-place', [element('b', null, part ? actionButton('part-link', name, () => world.go(part.name)) : nameNode(world, name)), alone.some((own) => own.name === name) && element('span', 'why-alone', NO_LINE), files]);
     };
     const step = (words, to) => to && actionButton('card-button', words, () => choose(to));
     return [
@@ -289,7 +289,7 @@ function makeWhy(page) {
       // The App of a file that cannot be read is gone from the map.
       codeOf(all).map(appOf).some((app) => follows(app) && (unread || differs.has(app))) && differs.section(commit.commit),
       toCheck(commit, all),
-      section('where', 'Where', plural(commit.files.length, 'file'), all.map(({ name, quiet, paths }) => place(name, quiet, paths))),
+      section('where', 'Where', plural(commit.files.length, 'file'), all.map(place)),
     ];
   }
 

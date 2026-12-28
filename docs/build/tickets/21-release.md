@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T01:24:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
 ---
 
 ## Question
@@ -872,7 +872,9 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.51` is prepared on `release/0.1.0-alpha.51`, on 2026-12-28; nothing is published.
+The release `0.1.0-alpha.51` is published on 2026-12-29 at 05:10 (run 52370906445, the tag on d97e01662). The CI of
+`development` (run 52337454294) passed at the sixth try: GitHub had no Mac. The CI of `main` (run 52361196875)
+passed at the second try: at the first, the install of the browser hung for 30 minutes in `browser (webkit)`.
 A click on a place of a card opens the file in the map, at its marked line, and a click on a file of a shared map
 opens it on GitHub ([34a](/spec/34a-read-files.md), [12e](/spec/12e-page-card.md), D1111). The release adds no
 crate. The map data keeps format 10 and the snapshot version 21. The page code has 223 985 of 224 000 bytes. The

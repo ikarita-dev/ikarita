@@ -61,10 +61,11 @@ async function sealShare(compressed, key, nonce) {
 
 // The steps 1 to 6 of the lock (14d) with a new key and nonce, and raw
 // DEFLATE with `CompressionStream`; the limits before any request.
+const randomBytes = (count) => crypto.getRandomValues(new Uint8Array(count));
 async function lockShare(plain) {
   if (plain.length > LOCK_LARGEST_PLAIN) throw sendFailure('too-large');
-  const key = crypto.getRandomValues(new Uint8Array(32));
-  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const key = randomBytes(32);
+  const nonce = randomBytes(12);
   const compressed = await throughStream(new CompressionStream('deflate-raw'), plain, Infinity);
   const locked = await sealShare(compressed, key, nonce);
   if (locked.length > SEND_LARGEST) throw sendFailure('too-large');
@@ -106,7 +107,7 @@ async function shareMap(service, position, ages) {
   const subtle = globalThis.crypto && crypto.subtle;
   if (!subtle || typeof CompressionStream !== 'function' || typeof fetch !== 'function') throw sendFailure('browser');
   const { key, locked } = await lockShare(new TextEncoder().encode(sharedSnapshot(position, ages)));
-  const token = base64urlText(crypto.getRandomValues(new Uint8Array(32)));
+  const token = base64urlText(randomBytes(32));
   const digest = new Uint8Array(await subtle.digest('SHA-256', new TextEncoder().encode(token)));
   const { status, body } = await askService(service, SHARES_ROUTE.slice(0, -1), {
     method: 'POST',
@@ -194,8 +195,8 @@ function startShare(button, tip, position) {
     tip.hidden = false;
   };
   const action = (words, act) => actionButton('tool', words, act);
-  const actions = (...buttons) => element('div', 'tip-actions', [...buttons, action('Close', () => { tip.hidden = true; })]);
-  const line = (words) => element('div', 'tip-line', words);
+  const actions = (...buttons) => div('tip-actions', [...buttons, action('Close', () => { tip.hidden = true; })]);
+  const line = (words) => div('tip-line', words);
 
   async function remove(shared, node) {
     node.disabled = true;
@@ -206,9 +207,9 @@ function startShare(button, tip, position) {
       // A share that stopped or is gone is deleted too (14c, `unshare`).
       if (![204, 404, 410].includes(status)) throw refusal(status, body);
       keepToken(null, shared.id);
-      show([element('strong', null, 'Link deleted.'), ' Nobody can open the map with it now.', actions()]);
+      show([strong('Link deleted.'), ' Nobody can open the map with it now.', actions()]);
     } catch (error) {
-      show([element('strong', null, 'The link was not deleted.'), ' ', sendReason(error, service), deleteActions(shared)]);
+      show([strong('The link was not deleted.'), ' ', sendReason(error, service), deleteActions(shared)]);
     }
   }
   const deleteActions = (shared) => {
@@ -221,9 +222,9 @@ function startShare(button, tip, position) {
     field.value = shared.link;
     show([
       ...(copied
-        ? [element('strong', null, 'Link copied.'), ' Each person who has this link can open the map and read the names of the files.']
-        : [element('div', null, 'The browser did not copy the link. Copy it from here.'), field]),
-      line(`The link stops on ${shared.expires.slice(0, 10)} ${shared.expires.slice(11, 16)} UTC.`),
+        ? [strong('Link copied.'), ' Each person who has this link can open the map and read the names of the files.']
+        : [div(null, 'The browser did not copy the link. Copy it from here.'), field]),
+      line(`The link stops on ${utcMinute(shared.expires)}.`),
       shared.kept ? null : line('This browser did not keep the delete key: only this message can delete the link.'),
       deleteActions(shared),
     ].filter(Boolean));
@@ -248,7 +249,7 @@ function startShare(button, tip, position) {
     });
     const copied = copyLater(sharing.then((shared) => shared.link)).then(() => true, () => false);
     sharing.then(async (shared) => showShared(shared, await copied), (error) => show([
-      element('strong', null, 'The map was not shared.'), ' ', sendReason(error, service),
+      strong('The map was not shared.'), ' ', sendReason(error, service),
       line('To share it, run:'), element('code', 'tip-command', shareCommand(service, text)), actions(),
     ])).finally(() => {
       busy = false;

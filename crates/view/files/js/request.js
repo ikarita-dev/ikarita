@@ -15,7 +15,7 @@ function pathIcon(folder) {
 function pathName(name, cls, isFrame) {
   const folder = name.endsWith('/');
   // The title of a box is its own tooltip.
-  return [pathIcon(folder || isFrame), element('span', cls, folder ? [name.slice(0, -1), element('span', 'slash', '/')] : name, cls === 'label' ? null : { title: name })];
+  return [pathIcon(folder || isFrame), span(cls, folder ? [name.slice(0, -1), span('slash', '/')] : name, cls === 'label' ? null : { title: name })];
 }
 
 // An open folder, or a small item. `look` is the one of `boxGroup`.
@@ -23,14 +23,14 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && element('span', 'chip', 'outside')];
+  const head = [part.role === 'outside' ? [kindNodes(part), span('label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && span('chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
-    : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
+    : place.text && span(`item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     boxShape(place, frame ? 8 : 2.5),
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',
       // What does not fit goes to a line that is not seen: the name is never cut for it (D789).
-      frame || quiet ? [head, end] : [element('div', 'item-line', [element('span', 'item-head', head), end]), place.aside && element('div', 'says', place.aside)]),
+      frame || quiet ? [head, end] : [div('item-line', [span('item-head', head), end]), place.aside && div('says', place.aside)]),
     svgNode('title', {}, place.more ? `${label}: ${place.more}` : label),
   ]);
 }
@@ -82,7 +82,7 @@ function makePictures(levels) {
 // folder with no picture of its own, and for the helpers in the picture (33c).
 function rowNode(row, open, holder) {
   const content = row.more ? actionButton('more-row', row.text, () => open(row.part))
-    : element('div', 'frame-row', [pathName(row.text, 'row-name'), row.note && element('span', 'item-text', row.note)], { 'data-path': `${pathOf(holder)}/${row.text}` });
+    : div('frame-row', [pathName(row.text, 'row-name'), row.note && span('item-text', row.note)], { 'data-path': `${pathOf(holder)}/${row.text}` });
   return svgNode('foreignObject', { x: row.x, y: row.y, width: row.width, height: ROW_HEIGHT }, content);
 }
 
@@ -137,10 +137,10 @@ function flowBox(place, part, look) {
   return svgNode('g', boxAttributes(place, 'box station flow', label, part.name), [
     boxShape(place),
     placedText(place, '', [
-      element('div', 'l1', [element('span', 'kind', place.kind),
-        place.aside ? element('span', 'aside-word', place.aside) : insideButton(look)]),
-      element('div', 'label', pathName(place.name, 'label').slice(1)),
-      lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
+      div('l1', [span('kind', place.kind),
+        place.aside ? span('aside-word', place.aside) : insideButton(look)]),
+      div('label', pathName(place.name, 'label').slice(1)),
+      lines.map((line, at) => div('fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
     svgNode('title', {}, label),
   ]);

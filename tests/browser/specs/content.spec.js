@@ -94,9 +94,12 @@ test('the card of a changed content folder lists five changed files, then the re
   await expect(box(page, 'js-folder:apps/lessons/lib')).toHaveClass(/m-affected/);
   const files = page.locator('.card .about .fact').first();
   await expect(files).toContainText('7 files changed:');
-  await expect(files.locator('div')).toHaveText([
-    ...[1, 2, 3, 4, 5].map((n) => `apps/lessons/content/lessons/lesson-0${n}.mdx`), '+2 more',
-  ]);
+  const shown = files.locator('div:visible');
+  const five = [1, 2, 3, 4, 5].map((n) => `apps/lessons/content/lessons/lesson-0${n}.mdx`);
+  await expect(shown).toHaveText(five);
+  // The rest opens with one click (D1113).
+  await files.getByText('+2 more', { exact: true }).click();
+  await expect(shown).toHaveText([...five, 'apps/lessons/content/lessons/lesson-07.mdx', 'apps/lessons/content/lessons/lesson-10.mdx']);
   // Only the change view lists them.
   await open(page, pages().contentCases, `open=js-app:apps/lessons&sel=${folder}`);
   await expect(page.locator('.card .about .fact').first()).toContainText('files');

@@ -53,9 +53,15 @@ test('the rows with no description of a group are one line, and a web address sh
   await open(page, file, '');
   await selectBox(page, 'web-address:nasa.gov');
   await expect(usedFor(page).locator('.count-chip')).toHaveText('2');
-  await expect(usedFor(page).locator('.used-part')).toHaveCount(0);
-  await expect(usedFor(page).locator('.used-more')).toHaveText('2 files in app › src with no description yet');
+  const parts = usedFor(page).locator('.used-part:visible');
+  await expect(parts).toHaveCount(0);
+  const more = usedFor(page).locator('.used-more summary');
+  await expect(more).toHaveText('2 files in app › src with no description yet');
   await expect(usedFor(page).locator('.used-more code')).toHaveText('app › src');
+  // One click shows the two files (D1113).
+  await more.click();
+  await expect(parts).toHaveCount(2);
+  await more.click();
   await expect(card(page).locator('.about .fact')).toHaveText(['host api.nasa.gov', 'host images-api.nasa.gov']);
   await expect(card(page).locator('.not-known li').last()).toHaveText('Whether the code calls this address in production. The map found the address as a text in the code.');
   // The box of level 1 shows the hosts, never a variable of another

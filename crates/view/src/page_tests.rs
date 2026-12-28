@@ -93,7 +93,7 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "'Link copied.'",
         "' Each person who has this link can open the map.'",
         "' Each person who has this link can open the map and read the names of the files.'",
-        "`The link stops on ${shared.expires.slice(0, 10)} ${shared.expires.slice(11, 16)} UTC.`",
+        "`The link stops on ${utcMinute(shared.expires)}.`",
         "'This browser did not keep the delete key: only this message can delete the link.'",
         "'Link deleted.'",
         "' Nobody can open the map with it now.'",

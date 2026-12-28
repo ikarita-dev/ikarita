@@ -142,7 +142,7 @@ function missingWords(part, world) {
   const own = app && !hasFiles(part) && !answers(part, world) && notFollowed.find(([name]) => name === app.name);
   const holds = own && holdsPath(part, world);
   if (!own || ![[part.code.path], ...files].some(([path]) => path.endsWith(own[1]) && holds(path))) return null;
-  return element('p', 'not-in-list', own[2]);
+  return para('not-in-list', own[2]);
 }
 
 const byAddress = (a, b) => codeOrder(a.path, b.path);
@@ -179,8 +179,8 @@ function addressList(rows, world) {
     const { path, methods, owner, number, rows: inside } = row;
     const what = inside ? plural(pathsIn(inside), 'route') : owner.pages.some((page) => page.label === path) && !methods ? 'page' : methods.trim() || 'each method';
     const button = actionButton('route', [
-      element('span', 'route-url', breakable(path || 'Every address', /(?<=[/_])/)),
-      element('span', 'route-page', what),
+      span('route-url', breakable(path || 'Every address', /(?<=[/_])/)),
+      span('route-page', what),
     ], inside ? () => button.replaceWith(...addressList(inside, world)) : followRoute(owner, number, world),
     { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : 'Follow this address' });
     return button;
@@ -235,7 +235,7 @@ function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
       : `The map found no route that ${use} for sure.`,
     can && '"Can" means: the code of the route can reach it. A request does not always do it.',
   ];
-  return [words, [element('p', 'route-hint', hints.filter(Boolean).join(' ')), paged(rows), more]];
+  return [words, [para('route-hint', hints.filter(Boolean).join(' ')), paged(rows), more]];
 }
 
 // The addresses that use a file of `world.reach.changed`, in each app that has
@@ -261,7 +261,7 @@ function markRows(svg, { changed, signs }) {
   for (const row of nodes(svg, '.frame-row')) {
     const { path } = row.dataset;
     const marked = path.endsWith('/') ? [...changed, ...signs].some((file) => file.startsWith(path)) : changed.has(path) || signs.has(path);
-    if (marked) row.firstChild.replaceWith(element('span', 'row-sign', '~', { title: 'changed' }));
+    if (marked) row.firstChild.replaceWith(span('row-sign', '~', { title: 'changed' }));
   }
 }
 

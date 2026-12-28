@@ -33,17 +33,36 @@ function codeHref(links, { path, line }, before) {
   return `${folder ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
 }
 
-// `<path>:<line>` or `<path>`. With a server, a plain click on a file of now
-// opens it over the map (34a); else the place is a link, or only text.
-function placeNode(world, place, before) {
+// The sign of a file that opens on GitHub and not in the map.
+const outSign = () => span('out', '↗', { role: 'img', 'aria-label': 'Opens on GitHub in a new tab' });
+
+// What opens a file or a folder: with a server, a plain click on a file of now
+// opens it over the map (34a); else a link to GitHub. Null with neither.
+function openNode(world, place, content, look, before) {
   const { path, line } = place;
-  const text = breakable(line === null ? path : `${path}:${line}`);
-  const href = codeHref(world.links, place, before);
+  // A file that is in no commit has no address.
+  const href = (before || world.nodes.get(world.paths.get(path))?.sign !== '?') && codeHref(world.links, place, before);
   const read = !before && !path.endsWith('/') && world.read && ((event) => world.read(path, line, event));
-  if (!href) return read ? actionButton('place link', text, read) : element('span', 'place', text);
-  const node = codeLink(text, { href });
+  if (!href) return read ? actionButton(look, content, read) : null;
+  const node = codeLink(content, { href }, look);
   if (read) on(node, 'click', read);
   return node;
+}
+
+// `<path>:<line>` or `<path>`, or other words for it.
+const placeText = ({ path, line }) => (line === null ? path : `${path}:${line}`);
+function placeNode(world, place, before, text = breakable(placeText(place))) {
+  return openNode(world, place, text, 'place link', before) || span('place', text);
+}
+
+// A path in a text of the card, with its line or with a final `/`: a folder
+// with a card opens it. Only text when the list has no such path.
+function nameNode(world, path, text) {
+  const [, own, end, line = null] = /^(.*?)(\/|:(\d+))?$/.exec(path);
+  const key = world.paths.get(own);
+  if (!key) return text || path;
+  return end === '/' && world.parts.has(key) ? actionButton('place link', text || path, () => world.go(key))
+    : placeNode(world, { path: end === '/' ? path : own, line }, false, text);
 }
 
 // A doc comment as plain text: paragraphs, blocks of ``` or ~~~, and
@@ -54,7 +73,7 @@ function docText(text) {
   let fence = null;
   const close = () => {
     if (fence) blocks.push(element('pre', 'block', fence.join('\n')));
-    else if (lines.length > 0) blocks.push(element('p', 'doc', withCode(lines.join(' '))));
+    else if (lines.length > 0) blocks.push(para('doc', withCode(lines.join(' '))));
     lines = [];
   };
   for (const line of String(text).split('\n')) {
@@ -78,9 +97,9 @@ function writtenLine({ by, at, commit, codeChanged }, links) {
     const short = commit.slice(0, 7);
     words.push(`${words.length > 0 ? ',' : ''} for commit `, links.now && commit.length === 40
       ? codeLink(short, { href: links.now.replace(/blob\/.*/, `commit/${commit}`), title: commit })
-      : element('span', null, short, { title: commit }));
+      : span(null, short, { title: commit }));
   }
-  return element('p', 'age', [words.length > 0 && ['Written', words, '.'], codeChanged && ' The code changed after this text.']);
+  return para('age', [words.length > 0 && ['Written', words, '.'], codeChanged && ' The code changed after this text.']);
 }
 
 // The age of a description (13b), or null.

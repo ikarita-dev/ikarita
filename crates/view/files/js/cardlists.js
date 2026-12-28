@@ -2,14 +2,14 @@
 // and "Entry points and pages".
 
 function section(cls, title, count, content) {
-  const heading = element('h3', 'card-heading', [title, count === null ? null : element('span', 'count-chip', count)]);
+  const heading = element('h3', 'card-heading', [title, count === null ? null : span('count-chip', count)]);
   return element('section', `card-section ${cls}`, [heading, content]);
 }
 
 // The first 30 rows, then the rest behind `and N more` (D314).
 // What the map cannot say, one line for each fact.
 function notKnown(title, lines) {
-  return section('not-known', title, null, element('ul', 'not-known-list', lines.map((text) => element('li', null, text))));
+  return section('not-known', title, null, ul('not-known-list', lines.map((text) => li(null, text))));
 }
 
 // The rows after the first ones, closed.
@@ -18,8 +18,8 @@ function moreRows(words, rows) {
 }
 
 function longList(cls, rows) {
-  return [element('ul', cls, rows.slice(0, 30)),
-    rows.length > 30 && moreRows(`and ${rows.length - 30} more`, element('ul', cls, rows.slice(30)))];
+  return [ul(cls, rows.slice(0, 30)),
+    rows.length > 30 && moreRows(`and ${rows.length - 30} more`, ul(cls, rows.slice(30)))];
 }
 
 // The lines of now of the level of the parent, and the parts at depth 2
@@ -37,7 +37,7 @@ function neighboursOf(part, { levels, relations, parts, top }) {
 }
 
 function partLink(part, cls, go) {
-  return actionButton(`part-link ${cls}`, [element('span', 'link-kind', part.word), ' ', part.label], () => go(part.name));
+  return actionButton(`part-link ${cls}`, [span('link-kind', part.word), ' ', part.label], () => go(part.name));
 }
 
 // A sample of the line, the other part, how the relation was found (D48),
@@ -45,18 +45,18 @@ function partLink(part, cls, go) {
 function neighbourSection(cls, title, items, indirect, world) {
   const rows = items.map(({ part, line, direct, reads }) => {
     const how = line.exact ? 'exact' : 'approximate';
-    return element('li', 'neighbour', [
-      element('div', 'neighbour-head', [
-        element('span', `line-sample ${how}`, null, { title: how }),
+    return li('neighbour', [
+      div('neighbour-head', [
+        span(`line-sample ${how}`, null, { title: how }),
         partLink(world.parts.get(part), 'neighbour-part', world.go),
       ]),
-      element('div', 'how', withCode(`${how}: ${foundWords(line, direct, reads)}`)),
-      element('div', 'places', (direct ? direct.found : []).map((found) => placeNode(world, found.place))),
+      div('how', withCode(`${how}: ${foundWords(line, direct, reads)}`)),
+      div('places', (direct ? direct.found : []).map((found) => placeNode(world, found.place))),
     ]);
   });
   return section(cls, title, items.length, [
-    rows.length > 0 ? element('ul', 'neighbours', rows) : noneHere('None in this picture.'),
-    indirect > 0 && element('p', 'indirect-count', `Indirect: ${plural(indirect, 'more part')}, through the parts above.`),
+    rows.length > 0 ? ul('neighbours', rows) : noneHere('None in this picture.'),
+    indirect > 0 && para('indirect-count', `Indirect: ${plural(indirect, 'more part')}, through the parts above.`),
   ]);
 }
 
@@ -97,14 +97,14 @@ function entrySection(part, world) {
   const badges = new Map(INTERFACE_BADGES);
   // A click on an address follows it (35a), when the map can.
   const numberOf = (item) => [world.reach.numbers.get(item)].find((number) => world.ways.routes.has(number));
-  const row = ({ item, owner, page, change }) => element('li', 'entry', [
-    element('div', 'entry-head', [
-      element('span', 'badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
-      numberOf(item) === undefined ? element('span', 'entry-label', breakable(item.label))
+  const row = ({ item, owner, page, change }) => li('entry', [
+    div('entry-head', [
+      span('badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
+      numberOf(item) === undefined ? span('entry-label', breakable(item.label))
         : actionButton('entry-label card-button', ['Follow ', breakable(item.label.replace(/^ANY /, ''))], followRoute(owner, numberOf(item), world)),
-      change && element('span', `item-chip m-${change}`, change),
+      change && span(`item-chip m-${change}`, change),
     ]),
-    element('div', 'entry-place', [owner !== part && element('div', null, partLink(owner, 'owner', world.go)), placeNode(world, item.place, change === 'removed')]),
+    div('entry-place', [owner !== part && div(null, partLink(owner, 'owner', world.go)), placeNode(world, item.place, change === 'removed')]),
   ]);
   const list = (some) => longList('entry-list', some.map(row));
   items.sort(itemOrder);

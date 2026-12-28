@@ -16,8 +16,8 @@ function startShare(button, tip, position, mode) {
     const who = mode === 'shared'
       ? ' Each person who has this link can open the map.'
       : ' Each person who can open this page opens it at this position.';
-    const done = [element('strong', null, 'Link copied.'), who];
-    const failed = [element('div', null, 'The browser did not copy the link. Copy it from here.'), element('code', 'tip-command', copied)];
+    const done = [strong('Link copied.'), who];
+    const failed = [div(null, 'The browser did not copy the link. Copy it from here.'), element('code', 'tip-command', copied)];
     const written = navigator.clipboard ? navigator.clipboard.writeText(copied) : Promise.reject();
     written.then(() => show(done), () => show(failed));
   });

@@ -2,10 +2,10 @@
 // code as in a local page in a file, `lock.js` and `sendshare.js`, which the
 // server sends next to the page. The page gives the functions that it has.
 
-let [element, actionButton, keep, dataText] = [];
+let [element, div, strong, actionButton, keep, dataText, utcMinute] = [];
 
 globalThis.{{NAME}}Share = (page) => {
-  ({ element, actionButton, keep, dataText } = page);
+  ({ element, div, strong, actionButton, keep, dataText, utcMinute } = page);
   // The server sends the request, at `/share`, with its key (D349). It names
   // a failure of its own request with 502 or 504.
   throughServer = (path, { headers }) => ({

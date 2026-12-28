@@ -25,7 +25,7 @@ function sayBox(box, words) {
 // The number of the routes to check: at the end of a small box, else at the
 // bottom left, else after the words of the mark.
 function countBox(box, words) {
-  const node = element('span', 'route-count', words);
+  const node = span('route-count', words);
   const short = words.includes(' of ') ? plural(parseInt(words, 10), 'route', 'routes') : words;
   const [small, badges] = ['.item-line', '.badges'].map((cls) => pick(box, cls));
   if (small) small.append(node);
@@ -55,14 +55,14 @@ function markBox(box, mark) {
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.matches('.path-box');
-  const word = element('span', 'mark-word', path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word, { 'data-word': mark.word });
+  const word = span('mark-word', path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word, { 'data-word': mark.word });
   const item = box.matches('.item');
   if (item) pick(box, '.label').after(word);
   else pick(box, '.l1').prepend(word);
   if (path) pick(box.ownerSVGElement, '.frame').classList.add('marked', ...mark.classes);
   if (mark.stale) {
     box.classList.add('stale');
-    (item ? word : pick(box, '.flow div.label, .summary') || pick(box, '.text').lastChild).after(element('span', 'stale-word', NOT_UPDATED));
+    (item ? word : pick(box, '.flow div.label, .summary') || pick(box, '.text').lastChild).after(span('stale-word', NOT_UPDATED));
   }
   sayBox(box, `, ${mark.word}${mark.way ? `: ${mark.way}` : ''}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }

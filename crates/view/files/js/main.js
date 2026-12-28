@@ -67,8 +67,8 @@ const startMap = (function (data) {
     removedPlace,
     inFolder: (open, name) => held.has(name) && name !== open && isIn(drawn, name, open),
     onLevel: (open, name, view) => Boolean(levelOf(open)) && (name === open
-      || quietPlaces(levelOf(open), models.plain).some((place) => place.part === name)
-      || pictures.of(open ?? top, view, name).boxes.some((place) => place.part === name)),
+      || hasPlace(quietPlaces(levelOf(open), models.plain), name)
+      || hasPlace(pictures.of(open ?? top, view, name).boxes, name)),
   };
 
   function showLegendFor() {
@@ -124,7 +124,7 @@ const startMap = (function (data) {
   const reach = once(() => readReach(data, parts, models.change));
   const world = {
     get view() { return state.view; }, get commit() { return state.commit; }, get places() { return levelOf(state.open); },
-    nodes: models.plain.nodes,
+    nodes: models.plain.nodes, paths: models.plain.paths,
     parts, removed, levels, change, links, top, relations: data.now.relations, compared: data.compared,
     ages: new Map(data.ages.map((age) => [age.part, age])),
     get reach() { return reach(); },

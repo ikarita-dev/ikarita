@@ -25,6 +25,12 @@ function element(tag, className, content, attributes) {
   if (className) node.className = className;
   return filled(node, attributes, content);
 }
+// The elements that most of the page is made of.
+const [span, div, para, li, ul] = ['span', 'div', 'p', 'li', 'ul'].map((tag) => (...rest) => element(tag, ...rest));
+const [strong, coded] = ['strong', 'code'].map((tag) => (content) => element(tag, null, content));
+
+// True when one of the places is the one of the part.
+const hasPlace = (places, name) => places?.some((place) => place.part === name);
 
 // A path or a route that breaks only after a `/` (D444).
 function breakable(text, after = /(?<=\/)/) {
@@ -45,7 +51,7 @@ const pathNode = (cls, d) => svgNode('path', { class: cls, d });
 
 // The words of a list with nothing in it, and a sign that no screen reader
 // says.
-const noneHere = (words) => element('p', 'none-here', words);
+const noneHere = (words) => para('none-here', words);
 const UNSAID = { 'aria-hidden': 'true' };
 
 function actionButton(className, content, act, attributes) {
@@ -121,7 +127,7 @@ function plural(count, one, many = `${one}s`) {
 function withCode(text) {
   const pieces = String(text).split('`');
   if (pieces.length % 2 === 0) return [String(text)];
-  return pieces.map((piece, index) => (index % 2 === 1 ? element('code', null, piece) : piece))
+  return pieces.map((piece, index) => (index % 2 === 1 ? coded(piece) : piece))
     .filter((piece) => piece !== '');
 }
 

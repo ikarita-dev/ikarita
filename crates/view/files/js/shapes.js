@@ -62,13 +62,13 @@ const ROLE_SIGNS = {
 const signOf = (part) => part.word !== 'file' && ROLE_SIGNS[part.role];
 
 function kindNodes(part) {
-  const word = element('span', 'kind', part.word);
+  const word = span('kind', part.word);
   const sign = signOf(part);
   return sign ? [roleSign(part.role, sign[0]), word] : [word];
 }
 
 // The kind of a part, then what it makes (12b, 12e).
-const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))];
+const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) => span('chip', word))];
 
 function roleSign(role, name) {
   const look = name ? { role: 'img', 'aria-label': name } : UNSAID;

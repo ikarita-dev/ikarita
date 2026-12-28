@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T01:24:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,22 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.52`
+
+New since `0.1.0-alpha.51`: **each name of a file in a card opens the file.**
+
+**Repaired:**
+
+- **The files in the card of a folder open.** The card of a folder such as `hooks/` lists its files under `Inside`, and a
+  click on them did nothing. Now a click does what it does in the list on the left: the file opens over the map in the
+  page of `ikarita open`, and on GitHub on a shared map. A folder in this list opens its card, or shows its files.
+- **Other names in the cards open too:** the files and the folders of a change, the file that sets the engine of a
+  database, the files behind `+2 more`, and the parts behind `3 more files with no description yet`.
+- **The button of a folder says what it does.** It said `Read the file on GitHub`. Now it says
+  `Open the folder on GitHub`, and it is not there when the folder is not on GitHub.
+
+On a page with no server and no GitHub link, for example for a project on another host, these names stay text.
 
 ## `0.1.0-alpha.51` (2026-12-29)
 

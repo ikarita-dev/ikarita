@@ -124,7 +124,7 @@ const MANY = 6;
 // The tables of a step by folder: of the folders whose code uses a table,
 // the one with the fewest tables is its home. The tables that the address
 // writes are first.
-function tableList(names, { uses }, items) {
+function tableList(names, { uses }, items, world) {
   const written = new Set(items.find(({ kind }) => kind === 'writes')?.names.map(({ name }) => name));
   const tables = new Map();
   for (const { path, name } of uses) {
@@ -142,18 +142,18 @@ function tableList(names, { uses }, items) {
   // The last name of a folder, when no other one has it.
   const last = (folder) => folder.split('/').slice(-2).join('/');
   const isAlone = (folder) => [...folders.keys()].filter((other) => last(other) === last(folder)).length === 1;
-  return element('ul', 'way-tables', [...folders].map(([folder, own]) => element('li', null, [
-    element('span', 'way-names', [breakable(isAlone(folder) ? last(folder) : folder), ': '], { title: folder }), strongNames(own),
+  return ul('way-tables', [...folders].map(([folder, own]) => li(null, [
+    span('way-names', [nameNode(world, folder, breakable(isAlone(folder) ? last(folder) : folder)), ': '], { title: folder }), strongNames(own),
   ])));
 }
 
 // The nearest tables of a long list, then the other ones (35c).
-function nearTables(all, step, items) {
+function nearTables(all, step, items, world) {
   const isNear = (own) => step.names.some(({ name, near }) => near && name === own);
   const [near, far] = [true, false].map((own) => all.filter((name) => isNear(name) === own));
   return near.length > 0 && far.length > 0
-    ? [tableList(near, step, items), moreRows(`+${plural(far.length, 'more table')}`, tableList(far, step, items))]
-    : tableList(all, step, items);
+    ? [tableList(near, step, items, world), moreRows(`+${plural(far.length, 'more table')}`, tableList(far, step, items, world))]
+    : tableList(all, step, items, world);
 }
 
 // The functions before a service, in the order of the way: `2 sendEmail`.
@@ -175,11 +175,11 @@ function stepWords(step, { answer: first, builders, items }, world) {
     const [{ name, sure }] = names;
     const [can, end] = step.library ? step.library.split(/ ?\{\}/) : step.route ? ['it can ask', '.'] : ['it can run', ' on the server.'];
     const words = [sure ? can.replace('it', 'It') : `Perhaps ${can}`, ' ', strongNames([name]), end];
-    return sure ? words : element('div', 'perhaps', words);
+    return sure ? words : div('perhaps', words);
   }
   if (kind === 'through' || (kind === 'writes' && step.isBoth)) return null;
   if (kind === 'gap') {
-    const lines = (all) => all.map(({ name }) => element('div', null, breakable(name)));
+    const lines = (all) => all.map(({ name }) => div(null, breakable(name)));
     return [lines(names.slice(0, 3)), names.length > 3 && moreRows(`+${plural(names.length - 3, 'more gap')}`, lines(names.slice(3)))];
   }
   if (kind === 'routes') {
@@ -202,10 +202,10 @@ function stepWords(step, { answer: first, builders, items }, world) {
   // The functions between, when they are few enough to help.
   const between = kind === 'calls' ? betweenOf(step, items) : [];
   const by = between.length > 0 && between.length < 4 && [', through ', strongNames(between)];
-  const said = (all, end) => ((kind === 'reads' || kind === 'writes') && all.length > MANY ? [plural(all.length, 'table'), '.', nearTables(all, step, items)] : [strongNames(all), by || end, '.']);
+  const said = (all, end) => ((kind === 'reads' || kind === 'writes') && all.length > MANY ? [plural(all.length, 'table'), '.', nearTables(all, step, items, world)] : [strongNames(all), by || end, '.']);
   return [
     sure.length > 0 && [`It can ${word} `, said(sure, other && `, in ${code}`)],
-    unsure.length > 0 && element('div', 'perhaps', [`Perhaps it can ${sure.length > 0 ? 'also ' : ''}${word} `, said(unsure)]),
+    unsure.length > 0 && div('perhaps', [`Perhaps it can ${sure.length > 0 ? 'also ' : ''}${word} `, said(unsure)]),
   ];
 }
 
@@ -218,7 +218,7 @@ function stepPlaces({ items }, world) {
   const isOne = items.length === 1 && !(items[0].names?.length > 1);
   for (const step of items) {
     for (const { path, line, name } of step.uses) {
-      const text = line === null ? path : `${path}:${line}`;
+      const text = placeText({ path, line });
       if (!places.has(text)) places.set(text, { path, line, names: [] });
       if (line !== null && !isOne && ['reads', 'writes', 'calls'].includes(step.kind)) places.get(text).names.push(useName(step, name, world));
     }
@@ -226,9 +226,9 @@ function stepPlaces({ items }, world) {
   const [first] = places.values();
   const said = new Set();
   const isNew = new Set([...places.values()].filter(({ names }) => names.filter((name) => !said.has(name) && said.add(name)).length > 0));
-  const rows = [...places].sort(([, a], [, b]) => (b === first) - (a === first) || isNew.has(b) - isNew.has(a)).map(([text, place]) => element('div', 'way-place', [
+  const rows = [...places].sort(([, a], [, b]) => (b === first) - (a === first) || isNew.has(b) - isNew.has(a)).map(([text, place]) => div('way-place', [
     placeNode(world, place),
-    element('span', 'way-names', ` ${[...new Set(place.names)].join(', ')}`),
+    span('way-names', ` ${[...new Set(place.names)].join(', ')}`),
   ]));
   return firstRows(rows, 3, 'more place');
 }
@@ -243,8 +243,8 @@ function passedSection({ items, reached }, world) {
     if (!named.has(path)) addTo(folders, folder, path);
   }
   const all = [...folders].sort((a, b) => b[1].length - a[1].length || codeOrder(a[0], b[0]));
-  const rows = all.map(([folder, files]) => moreRows([breakable(folder), element('span', 'way-names', ` ${plural(files.length, 'file')}`)],
-    files.map((path) => element('div', 'way-place', placeNode(world, { path, line: null })))));
+  const rows = all.map(([folder, files]) => moreRows([breakable(folder), span('way-names', ` ${plural(files.length, 'file')}`)],
+    files.map((path) => div('way-place', placeNode(world, { path, line: null })))));
   return rows.length > 0 && section('passes', 'Other files that it passes', all.reduce((sum, [, files]) => sum + files.length, 0), firstRows(rows, 5, 'more folder'));
 }
 
@@ -253,24 +253,24 @@ const FIRST_PACKAGES = 5;
 function packagesLine({ packages }) {
   const said = (own, start) => {
     const names = packages.filter(({ sure }) => sure === own).map(({ name }) => name);
-    return names.length > 0 && element('div', null, [`${start} uses packages that this way does not follow: `, strongNames(names.slice(0, FIRST_PACKAGES)), names.length > FIRST_PACKAGES ? '' : '.',
-      names.length > FIRST_PACKAGES && moreRows(`+${plural(names.length - FIRST_PACKAGES, 'more package')}`, element('div', null, strongNames(names.slice(FIRST_PACKAGES))))]);
+    return names.length > 0 && div(null, [`${start} uses packages that this way does not follow: `, strongNames(names.slice(0, FIRST_PACKAGES)), names.length > FIRST_PACKAGES ? '' : '.',
+      names.length > FIRST_PACKAGES && moreRows(`+${plural(names.length - FIRST_PACKAGES, 'more package')}`, div(null, strongNames(names.slice(FIRST_PACKAGES))))]);
   };
-  return packages.length > 0 && element('div', 'way-packages', [said(true, 'It also'), said(false, 'Perhaps it also')]);
+  return packages.length > 0 && div('way-packages', [said(true, 'It also'), said(false, 'Perhaps it also')]);
 }
 
 // The card of an address.
 function wayCard(way, title, world) {
   return [
-    element('div', 'card-head', [
+    div('card-head', [
       element('h2', 'card-label', breakable(title)),
-      element('div', 'card-kind', element('span', 'kind', `address of ${nearestApp(way.owner, world.parts).label}`)),
-      element('div', 'card-buttons', cardButton('Close', false, () => world.close())),
+      div('card-kind', span('kind', `address of ${nearestApp(way.owner, world.parts).label}`)),
+      div('card-buttons', cardButton('Close', false, () => world.close())),
     ]),
     title.includes('…') && noneHere('The map does not know the part of this address that it shows as “…”.'),
-    section('way', 'The way of this address', null, [element('ol', 'way-steps', way.steps.map((step) => element('li', 'way-step', [
-      element('span', 'way-number', step.number, UNSAID),
-      element('div', null, [step.items.map((own) => stepWords(own, way, world)).filter(Boolean).map((words) => element('div', 'way-words', words)), stepPlaces(step, world)]),
+    section('way', 'The way of this address', null, [element('ol', 'way-steps', way.steps.map((step) => li('way-step', [
+      span('way-number', step.number, UNSAID),
+      div(null, [step.items.map((own) => stepWords(own, way, world)).filter(Boolean).map((words) => div('way-words', words)), stepPlaces(step, world)]),
     ]))), packagesLine(way)]),
     passedSection(way, world),
     notKnown('What the map does not follow', way.leftOut),

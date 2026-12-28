@@ -200,7 +200,8 @@ jobs:
             projects: --project=webkit
     name: browser (${{ matrix.browser }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # WebKit needs 23 minutes at its normal speed.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -224,8 +225,13 @@ jobs:
         working-directory: share-service
       - run: npm ci
         working-directory: tests/browser
+      # The download hung one time for the 30 minutes of the job: each try
+      # stops after 5 minutes, and there are two.
       - name: Install the browser of Playwright
-        run: npx playwright install --with-deps ${{ matrix.browser }}
+        timeout-minutes: 12
+        run: |
+          install() { timeout -k 10 300 npx playwright install --with-deps ${{ matrix.browser }}; }
+          install || install
         working-directory: tests/browser
       - run: npm test -- ${{ matrix.projects }}
         working-directory: tests/browser

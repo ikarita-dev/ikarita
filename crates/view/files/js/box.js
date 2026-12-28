@@ -12,7 +12,7 @@ function labelLines(label, room) {
   const pieces = label.split(/(?<=[_\-/ ])|(?=\.[^.]*$)/);
   let one = pieces.shift();
   while (pieces.length > 0 && (one + pieces[0]).length * LABEL_CHAR <= room) one += pieces.shift();
-  return [one, pieces.join('')].map((line) => element('span', null, line));
+  return [one, pieces.join('')].map((line) => span(null, line));
 }
 
 // The kind word and chips, the label, the description or the facts, and
@@ -24,13 +24,13 @@ function levelText(part, ending, width, readers) {
   const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
-    element('div', 'l1', kindAndOutputs(part)),
-    element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
-    element('div', words || facts ? 'summary' : 'summary none',
+    div('l1', kindAndOutputs(part)),
+    div(wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
+    div(words || facts ? 'summary' : 'summary none',
       words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
-    isCode(part) && element('div', 'l4', [
-      element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
-      urls && element('span', 'inside', [plural(Number(urls), 'URL'), element('span', 'sign', '›')]),
+    isCode(part) && div('l4', [
+      span('badges', badgeWords(part).map((word) => span('badge', word))),
+      urls && span('inside', [plural(Number(urls), 'URL'), span('sign', '›')]),
       ending,
     ]),
   ];
@@ -49,21 +49,21 @@ function boxFacts(part, width, lines, readers) {
     // Two groups of files; the card has all (D503).
     const [one, two, ...rest] = value.split(', ');
     if (hasFiles(part) && rest.length > 0) value = `${one}, ${two}, ${rest.reduce((sum, item) => sum + parseInt(item, 10), 0)}\u00a0other`;
-    return [(word.length + value.length + 2) * 6.6 > room * lines ? '' : `${word} `, element('code', null, value)];
+    return [(word.length + value.length + 2) * 6.6 > room * lines ? '' : `${word} `, coded(value)];
   }
-  return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, element('code', null, value)]);
+  return facts.flatMap(([word, value], index) => [index > 0 ? ' · ' : '', `${word} `, coded(value)]);
 }
 
 // The kind word, then the label with the chip `outside`. The box is wide
 // enough for both lines (D435).
 function outsideText(part) {
   return [
-    element('div', 'l1', kindNodes(part)),
-    element('div', 'l2', [
-      element('span', 'label', part.label),
-      element('span', 'chip outside-word', 'outside'),
+    div('l1', kindNodes(part)),
+    div('l2', [
+      span('label', part.label),
+      span('chip outside-word', 'outside'),
     ]),
-    part.line && element('div', 'fact-line', part.line),
+    part.line && div('fact-line', part.line),
   ];
 }
 
@@ -71,7 +71,7 @@ const insideButton = ({ insideCount: count, open }) => count > 0 && markButton(`
 
 function markButton(text, act, title) {
   // Not a stop of Tab: the box is the stop (12f).
-  const button = actionButton('inside', [text, element('span', 'sign', '›')], (event) => {
+  const button = actionButton('inside', [text, span('sign', '›')], (event) => {
     event.stopPropagation();
     act();
   }, { tabindex: -1, title });

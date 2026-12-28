@@ -1,23 +1,36 @@
 // The cards of a request (33a): the routes, the files of a folder, and a
 // quiet box.
 
-// The rows of a folder in the list; `note` gives the words of a row.
-function folderRows(node, world, note) {
-  const rows = node.children.map((key) => {
-    const child = world.nodes.get(key);
-    const words = note(child);
-    return element('li', null, [child.part ? partLink(child.part, 'inside-part', world.show) : pathName(child.label, 'row-name'),
-      words && element('span', 'item-text', words)]);
-  });
-  return rows.length > 0 && section('inside-items', 'Inside', rows.length, longList('inside-list rows', rows));
-}
+// The path of a row with no part.
+const pathOfRow = ({ key, folder }) => `${key.replace(/^(dir:|\/)/, '')}${folder ? '/' : ''}`;
+
+// The rows of a folder in the list; `note` gives the words of a row. A click
+// on a row does what it does in the list: a part and a folder with a box show
+// their card, another folder shows its rows, and a file opens.
+const listRows = (node, world, note) => longList('inside-list rows', node.children.map((key) => {
+  const child = world.nodes.get(key);
+  const { part, children, folder, label } = child;
+  const words = note(child);
+  const end = words && span('item-text', words);
+  const name = pathName(label, 'row-name');
+  let own = part ? partLink(part, 'inside-part', world.show) : world.parts.has(key) && actionButton('part-link', name, () => world.show(key));
+  if (!own && children.length > 0) {
+    own = moreRows([span('chev', '›', UNSAID), name, end], null);
+    on(own, 'toggle', () => append(own, listRows(child, world, note)), { once: true });
+    return li(null, own);
+  }
+  own ||= openNode(world, { path: pathOfRow(child), line: null }, name, 'part-link');
+  if (own?.href && (folder || !world.read)) own.append(outSign());
+  return li(null, [own || name, end]);
+}));
+const folderRows = (node, world, note) => node.children.length > 0 && section('inside-items', 'Inside', node.children.length, listRows(node, world, note));
 
 // The card of a top folder with no part: its reason and its rows (D759).
 function quietSections(part, world) {
   const { why } = part.quiet;
   return [
     reachSection(part, world),
-    why && section('about', 'Why it has no part on the map', null, element('p', null, `${why[0].toUpperCase()}${why.slice(1).replace(/\.$/, '')}.`)),
+    why && section('about', 'Why it has no part on the map', null, para(null, `${why[0].toUpperCase()}${why.slice(1).replace(/\.$/, '')}.`)),
     folderRows(part.quiet, world, (node) => routeCount(node, world) || node.why),
   ];
 }
@@ -33,7 +46,7 @@ function filesSection(part, world) {
   }
   return folderRows(node, world, (child) => {
     if (child.folder) return child.part ? '' : child.why;
-    const path = `${pathOf(part)}/${child.label}`;
+    const path = pathOfRow(child);
     const chosen = [...world.parts.values()].filter((item) => item.role === 'data' && chooser(item) === path).map((item) => item.label);
     const count = (users.get(path) || []).size;
     return dotted([chosen.length > 0 && `chooses ${chosen.join(', ')}`, count && plural(count, 'part uses it', 'parts use it')]);
@@ -93,12 +106,12 @@ const followRoute = (owner, number, world) => (event) => (number === null ? worl
 // Owners with one name (`http.rs` of two folders) have the path of their
 // code too. A click on a route follows it (35a), when the map can.
 function routeList(rows, world, paged = true) {
-  const words = (cls, text) => element('span', cls, breakable(text, /(?<=[/_])/));
+  const words = (cls, text) => span(cls, breakable(text, /(?<=[/_])/));
   const owners = [...new Set(rows.map((row) => row.owner))];
-  return owners.map((owner) => element('div', 'route-group', [
-    element('div', null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && words('owner-path', owner.code.path)]),
+  return owners.map((owner) => div('route-group', [
+    div(null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && span('owner-path', nameNode(world, owner.code.path))]),
     rows.filter((row) => row.owner === owner).map(({ path, page, methods, number }) => actionButton('route', [
-      element('span', null, [words('route-url', path), element('span', 'route-method', methods)]),
+      span(null, [words('route-url', path), span('route-method', methods)]),
       paged && words('route-page', page),
     ], followRoute(owner, number, world), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
   ]));
@@ -141,10 +154,10 @@ function routesSection(part, world) {
   const rows = routeGroups(world.reach.routes.filter(({ owner, left }) => !left && nearestApp(owner, world.parts) === app), world.ways);
   // Only some frameworks name the page of a route.
   const paged = rows.some(({ page }) => page !== '—');
-  const hint = paged && element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
+  const hint = paged && para('route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
   const own = parseInt(hasFact(part, 'urls').value, 10);
   const others = new Set(rows.map((row) => row.path)).size - own;
-  const where = others > 0 && element('p', 'route-hint', `${part.label} has ${own} of them. ${others === 1 ? '1 is in another file' : `${others} are in other files`}.`);
+  const where = others > 0 && para('route-hint', `${part.label} has ${own} of them. ${others === 1 ? '1 is in another file' : `${others} are in other files`}.`);
   return findSection('routes', 'All routes', [where, hint], (finds) => {
     const found = rows.filter((row) => finds(row.path));
     return [new Set(found.map((row) => row.path)).size, routeList(found, world, paged)];

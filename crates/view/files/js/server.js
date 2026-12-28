@@ -35,9 +35,9 @@ atServer = ({ data, svg, world, models, parts, state, go, drawMap }) => {
   // The text of a file (`read.js`, 34a).
   world.read = globalThis.{{NAME}}Reader?.({ element, world, paths, put, codeHref });
   // The reasons of the changes (`why.js`).
-  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, placeNode, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths,
+  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, placeNode, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, noneHere, nameNode, svg, world, paths,
     move: (next, how) => go({ ...state, ...next }, how) });
 };
 
 // The same button as in a local page in a file, from `/share.js`.
-const startShare = (...place) => globalThis.{{NAME}}Share({ element, actionButton, keep, dataText })(...place);
+const startShare = (...place) => globalThis.{{NAME}}Share({ element, div, strong, actionButton, keep, dataText, utcMinute })(...place);

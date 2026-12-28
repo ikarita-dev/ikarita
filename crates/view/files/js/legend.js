@@ -35,13 +35,13 @@ const VIEW_ENTRIES = {
 // A box, a line (with its sign when it is new or removed), the frame, or
 // a word on a box.
 function sample(classes) {
-  if (classes === 'stale') return element('span', 'sample word-sample', NOT_UPDATED);
-  if (classes === 'none') return element('span', 'sample word-sample none', 'no description yet');
+  if (classes === 'stale') return span('sample word-sample', NOT_UPDATED);
+  if (classes === 'none') return span('sample word-sample none', 'no description yet');
   if (classes.startsWith('role ')) return roleSign(classes.slice(5), null);
-  const node = element('span', `sample ${classes}`);
+  const node = span(`sample ${classes}`);
   put(node, 'aria-hidden', 'true');
-  if (classes === 'line m-new') append(node, element('span', 'sign-sample', '+'));
-  if (classes === 'line m-removed') append(node, element('span', 'sign-sample', '−'));
+  if (classes === 'line m-new') append(node, span('sign-sample', '+'));
+  if (classes === 'line m-removed') append(node, span('sign-sample', '−'));
   return node;
 }
 
@@ -63,10 +63,6 @@ function roleEntries(data) {
     .map((role) => [`role ${role}`, entries[role]]);
 }
 
-// A shared map opens in the view of its version (D84), so the last line is
-// the version of the share (D345).
-const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
-
 // The version of an older committed map: a `<meta>` of the pages of
 // `open` only, never in a share (D497).
 function olderMap() {
@@ -81,7 +77,8 @@ const WAY_ENTRIES = [
 ];
 
 // For the view and the picture (20b), and for the way of an address. The head
-// with `Close` stays over the list when it scrolls.
+// with `Close` stays over the list when it scrolls. A shared map opens in the
+// view of its version (D84), so the last line is the version of the share (D345).
 function showLegend(node, button, data, view, places, follows) {
   const has = (test) => places.boxes.some(test);
   const entries = [].concat(
@@ -91,14 +88,14 @@ function showLegend(node, button, data, view, places, follows) {
     follows && view === 'structure' ? [] : VIEW_ENTRIES[view], follows ? WAY_ENTRIES : [], roleEntries(data), noDescriptionEntry(data),
   );
   node.replaceChildren(
-    element('div', 'legend-head', [element('h2', 'legend-heading', 'Marks in this view'), cardButton('Close', false, () => {
+    div('legend-head', [element('h2', 'legend-heading', 'Marks in this view'), cardButton('Close', false, () => {
       button.focus();
       button.click();
     })]),
-    element('ul', 'legend-entries', entries.map(([classes, words]) => element('li',
+    ul('legend-entries', entries.map(([classes, words]) => li(
       classes === 'stale' || classes === 'none' ? 'word-entry' : null,
-      [sample(classes), element('span', 'words', withCode(words))]))),
-    element('p', 'legend-version', VERSION_LINE),
-    olderMap() ? element('p', 'legend-older', withCode(`The map files in \`docs/{{NAME}}/\` were made by {{NAME}} ${olderMap()}. Run \`{{NAME}} map\` or commit to update them.`)) : '',
+      [sample(classes), span('words', withCode(words))]))),
+    para('legend-version', 'Version: {{NAME}} {{VERSION}}'),
+    olderMap() ? para('legend-older', withCode(`The map files in \`docs/{{NAME}}/\` were made by {{NAME}} ${olderMap()}. Run \`{{NAME}} map\` or commit to update them.`)) : '',
   );
 }

@@ -16,7 +16,7 @@ const NOT_UPDATED = 'description not updated';
 const SUMMARY = ['new', 'changed', 'removed', 'mayBeAffected'];
 function countNode(counts, key, cls) {
   const mark = CHANGE_MARKS[key] || CHANGE_MARKS['may-be-affected'];
-  return element('span', cls + mark.cls, mark.word.replace(' ', `${counts[key]} `));
+  return span(cls + mark.cls, mark.word.replace(' ', `${counts[key]} `));
 }
 
 // The impact marks (12c, "The impact view").
@@ -53,7 +53,7 @@ function levelAbove(name, parts, levels) {
   for (let up = name; up !== null;) {
     up = (parts.get(up) || { parent: null }).parent;
     const level = levels.get(up ?? '');
-    if (level?.boxes.some((place) => place.part === name)) return level;
+    if (hasPlace(level?.boxes, name)) return level;
   }
   return null;
 }
@@ -118,7 +118,7 @@ function impactMarks(level, selected, parts) {
   let seeds;
   if (selected !== null && selected === level.open) {
     seeds = [selected, ...insideBoxes(level).filter((place) => !level.request || place.band === 'code').map((place) => place.part)];
-  } else if (now.some((place) => place.part === selected)) {
+  } else if (hasPlace(now, selected)) {
     seeds = [selected, ...(frames.get(selected) || [])];
   } else {
     return null;
@@ -138,7 +138,7 @@ function impactMarks(level, selected, parts) {
   const folder = level.flow && now.find((place) => place.look === 'frame' && place.text);
   for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
   // A file has the mark of its folder, when the picture has a box for it.
-  const isBox = (name) => now.some((place) => place.part === name);
+  const isBox = (name) => hasPlace(now, name);
   const stands = new Set([...frames].filter(([, names]) => names.some((name) => boxes.has(name))).map(([name]) => name));
   for (const name of stands) if (frames.get(name).some((own) => boxes.has(own) && isBox(own))) for (const all of [boxes, uses, usedBy]) all.delete(name);
   const inside = (name) => isIn(parts, name, selected);
@@ -210,11 +210,6 @@ function comparedWords(compared, uncommitted) {
   }[compared.case];
   if (!words) return `No change to show: the map of ${short} could not be made. ${compared.message || ''}`.trim();
   return uncommitted ? words + ' The map of now includes changes that are not committed.' : words;
-}
-
-// The tooltip: the full commit and the time.
-function comparedTitle(compared) {
-  return dotted([compared.commit, compared.time]);
 }
 
 // The mark of a row of the tree (12c, "The marks in the tree").

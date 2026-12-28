@@ -46,7 +46,7 @@ function wayBoxes(svg, way, places, world) {
   return { on: boxes.filter(({ steps }) => steps.size > 0), hidden };
 }
 
-const wayNumbers = (steps) => element('span', 'way-number', [...steps].join(' '));
+const wayNumbers = (steps) => span('way-number', [...steps].join(' '));
 
 // True when the picture of an open folder has each step of an address: the
 // box of each file, or `+N more` of the folder, and each table and service.
@@ -86,11 +86,11 @@ function paintBox(own, way, title) {
   if (line) {
     pick(line, '.item-text')?.remove();
     // What does not fit is not there: the name of the box stays complete.
-    if (files.length > 0) line.append(element('span', 'item-text', words[0]?.text));
+    if (files.length > 0) line.append(span('item-text', words[0]?.text));
   } else if (top) {
     top.prepend(wayNumbers(steps));
     for (const old of nodes(box, '.summary, .fact-line')) old.remove();
-    const rows = element('div', 'summary way-lines', words.map(({ text }) => element('div', null, text)));
+    const rows = div('summary way-lines', words.map(({ text }) => div(null, text)));
     label.after(rows);
     // A box keeps its size: the least important words go when they do not
     // fit. A person must see that it writes too.
@@ -121,7 +121,7 @@ function paintHidden(svg, hidden) {
   for (const [row, { steps, paths, inside }] of rows) {
     const name = inside.length * 7 > row.parentNode.width.baseVal.value - 42 ? fileName(inside) : inside;
     row.classList.add('on-way');
-    row.replaceChildren(wayNumbers(steps), element('span', 'row-name', `${name}${paths.size > 1 ? ` +${paths.size - 1}` : ''}`, { title: [...paths].join('\n') }));
+    row.replaceChildren(wayNumbers(steps), span('row-name', `${name}${paths.size > 1 ? ` +${paths.size - 1}` : ''}`, { title: [...paths].join('\n') }));
   }
 }
 

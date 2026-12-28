@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-29"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T01:24:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
 ---
 
 # Handoff — the state of 2026-12-29
@@ -14,16 +14,16 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.50` (2026-12-29 01:23, run 52330034506), tag
-  `v0.1.0-alpha.50` on `0ec0160ed`. Fifteen crates on crates.io, the GitHub Release with
+- **Published:** `0.1.0-alpha.51` (2026-12-29 05:10, run 52370906445), tag
+  `v0.1.0-alpha.51` on `d97e01662`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
-- **Prepared, not published:** `0.1.0-alpha.51` on `release/0.1.0-alpha.51` (with `fix/click-opens-the-file`): a
-  click on a file shows the file (D1111).
+- **For `0.1.0-alpha.52`, on `fix/panel-of-a-folder`:** each name of a file in a card opens the file (D1113). The
+  owner looks at it before the release.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
-- **Before the next change of the page:** the page of the local server has 15 bytes free of 224 000. Make space
+- **Before the next change of the page:** the page of the local server has 103 bytes free of 224 000. Make space
   first, with shorter code and never with a removed function.
 - **A layout for a phone matters more now** (D107, [12a](/spec/12a-interactive-page.md), "A narrow window"): the
   page is at least 1024 px wide, and people open a shared link on a phone. Nothing is built.
@@ -44,10 +44,9 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.51` (with
-  `fix/click-opens-the-file`), the paused branch (above),
+- **Branches with work on them:** `fix/panel-of-a-folder`, the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.50`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.51`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -65,7 +64,7 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.51`** (prepared, not published): a click on a place of a card opens the file, and a file of a
+- **`0.1.0-alpha.51`** (run 52370906445): a click on a place of a card opens the file, and a file of a
   shared map opens on GitHub (D1111, [34a](/spec/34a-read-files.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.50`** (run 52330034506): Next.js and React files that the parser refused (D1109, D1110,
   [19a](/spec/19a-js-reader.md)), and the description of a part, which the card hid since `0.1.0-alpha.48`
