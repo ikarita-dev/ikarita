@@ -49,8 +49,9 @@ function makeReader({ element, world, paths, put, codeHref }) {
   };
   const rows = new MutationObserver(mark);
 
-  const scrollTo = (node) => {
-    body.scrollTop += node.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
+  // `above` is the room over it: a line of code shows the lines before it.
+  const scrollTo = (node, above = 16) => {
+    body.scrollTop += node.getBoundingClientRect().top - body.getBoundingClientRect().top - above;
   };
   function goTo(name) {
     const node = names.get(name) || names.get(name.toLowerCase());
@@ -145,7 +146,7 @@ function makeReader({ element, world, paths, put, codeHref }) {
     body.scrollTop = top || 0;
     body.scrollLeft = 0;
     body.focus({ preventScroll: true });
-    if (line) scrollTo(line);
+    if (line) scrollTo(line, 90);
     else if (at) goTo(at);
   }
 

@@ -38,7 +38,8 @@ hostile file stays only text. The local server is in
   button, opens the place on GitHub when it has an address there (12e). A
   place with no address opens its text too. A place of the compared point
   (a removed part, line or entry point) stays a link to GitHub, because the
-  disk has another text. A folder stays as it is in 12e.
+  disk has another text. A folder stays as it is in 12e. The text shows some
+  lines above the line with the mark.
 - **The place of the text**: it covers the picture and the card, not the
   list. So the person can click the next file. The bar at the top stays.
 - **The head**: the path of the file, the quiet link `On GitHub`, `Back` when
@@ -223,7 +224,7 @@ The rule cannot find a secret inside another file.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/read.js` and `/read.css`, as the server sends them | 13 333 | 16 000 |
+| `/read.js` and `/read.css`, as the server sends them | 13 352 | 16 000 |
 | more in the style and script of the local page | about 900 | 1 500 |
 | more in the program (release, macOS arm64) | about 350 000 (1.5 %) | none |
 
