@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T12:47:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T14:50:00+09:00" }
 ---
 
 ## Question
@@ -891,7 +891,14 @@ Examples. The release adds no crate. The map data keeps format 10 and the snapsh
   2026-12-28.
 - **A large folder.** The complete list of a folder of 81 files showed at 16 %, and nobody could read it. Now
   its rows are in columns: 52 % at 1440 × 900, and 39 % for 300 files (`0.1.0-alpha.47`: 35 % and 25 %).
-- **The page.** The style and the script of the local page have 223 844 bytes (224 000).
+- **The speed of the first picture.** The check of GitHub stopped the release: the first picture of
+  `example-fleet` took 304 ms, and the limit is 300 ms (12g). The versions `.44` to `.46` took 255 to 262 ms
+  there. The cause is the new picture of a repository: 25 boxes and 14 lines in place of 7 and 5. The short
+  form of the data and the columns are not the cause. The page now does less before this picture (D1099).
+  On one Mac, 5 series of 9 loads in turns: `0.1.0-alpha.47` 264 ms, before the repair 291 ms, after it
+  278 ms. So the space under the limit is smaller than before: the next change of the first picture must
+  measure it before the merge.
+- **The page.** The style and the script of the local page have 223 855 bytes (224 000).
 - **The tests.** `cargo xtask ci` and the complete browser tests in Chromium, Firefox and WebKit run as the last
   step, on the last commit itself.
 

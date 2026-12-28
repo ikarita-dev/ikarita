@@ -65,8 +65,20 @@ const rectOf = (node) => node.getBoundingClientRect();
 
 const nodes = (root, selector) => [...root.querySelectorAll(selector)];
 
-// What `act` does at an event.
-const on = (node, type, act, options) => node.addEventListener(type, act, options);
+// The work that the first picture leaves for after it (12g), done one time:
+// `finish` does it before each action that can need it.
+let later = null;
+function finish() {
+  const work = later;
+  later = null;
+  work?.();
+}
+
+// What `act` does at an event, after the rest of the first picture.
+const on = (node, type, act, options) => node.addEventListener(type, (event) => {
+  finish();
+  act(event);
+}, options);
 
 // A choice that the browser keeps when it can: a private window keeps
 // none: `keep` is then false, and the value null.

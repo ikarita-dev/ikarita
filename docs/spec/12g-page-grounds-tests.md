@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T14:50:00+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -248,7 +248,17 @@ page of `open --out` has neither: it sends nothing.
   the first view or card asks for them. The script asks for no size before
   the boxes of the first picture are there: each such question makes the
   browser lay out the complete page one more time. A test checks this.
+- At the start the page reads only the level of the first picture (D1099).
+  It reads the other levels in the task after the first frame, or before:
+  each event of a person, each address with a position, and each move to
+  another position does this work first. So nobody can get to a level that
+  is not complete. The words of a mark come into a box with the mark, and a
+  row of the list outside the window has no layout. A test does each kind
+  of first action before that work and after it, and compares the pages.
+- The number of the boxes of the first picture is its largest cost. A change
+  that adds boxes or lines to it measures this time before its merge (D1099).
 - The page has no timer and does no work in the background, except the
+  other levels after the first picture, the
   tip of the copy, the short entry of a new level, and the time limit of
   60 seconds of a request of `Share`.
 
@@ -466,6 +476,7 @@ the test waits 110 ms after each change.
 | D338 | The size and the speed (the page limit counts the data and the HTML); The automatic check of the page (the size) |
 | D339 | The size and the speed (each run is a new page load; the CPU 4 times slower) |
 | D712 | The size and the speed (the reference page) |
+| D1099 | The size and the speed (the first picture reads its own level) |
 | D499 | The colour tokens (`--dot`, `--frame-fill`) |
 
 # Related

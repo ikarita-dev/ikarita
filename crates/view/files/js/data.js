@@ -9,14 +9,17 @@ const MAP_FORMAT = 10;
 // the two with each helper (33a, 33c).
 const picturesOf = (level) => [level, level.change, level.full, level.full?.change].filter(Boolean);
 
+// The level of the first picture.
+const firstLevel = ({ levels, homeOpen }) => levels.find((level) => level.open === homeOpen);
+
 // Makes the levels complete (14a, "The levels"): a part is its number in
 // `now.parts`, a line is a list, a box or a line that an earlier picture of
 // the level has is its number there, and a picture has only what is not the
 // same in the first one. A number with no item behind it stops the page:
 // half a picture would be false.
-function readLevels({ now, levels }) {
+function readLevels({ now, levels }, some = levels) {
   const name = (at) => (typeof at === 'number' ? now.parts[at].name : at);
-  for (const level of levels) {
+  for (const level of some) {
     const once = (make) => {
       const seen = [];
       const known = (at) => {
@@ -41,10 +44,10 @@ function readLevels({ now, levels }) {
 }
 
 // The view knows `snapshot` and `now.format` (14a, "The encoding"; 14e,
-// step 5), and can read the levels.
+// step 5), and can read the first picture; `readRest` reads the others.
 function knownSnapshot(data) {
   const known = data?.snapshot === SNAPSHOT_VERSION && data.now?.format === MAP_FORMAT;
-  if (known) readLevels(data);
+  if (known) readLevels(data, [firstLevel(data)]);
   return known;
 }
 
@@ -85,10 +88,12 @@ function showError(message) {
   byId('stage').appendChild(box);
 }
 
+const showUnread = () => showError('The data in this page cannot be read. Run "{{NAME}} open" again.');
+
 // The map, or the page of an error. Each page but a shared link has a
 // data block, also the live map of the site (16a).
 function startData() {
   const data = readData();
-  if (data === null) showError('The data in this page cannot be read. Run "{{NAME}} open" again.');
+  if (data === null) showUnread();
   else startMap(data);
 }

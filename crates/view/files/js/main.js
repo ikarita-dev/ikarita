@@ -3,7 +3,8 @@
 
 const startMap = (function (data) {
   const models = treeModels(data);
-  nameFrames(data, models.plain);
+  const home = [firstLevel(data)];
+  nameFrames(data.folders, home, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
@@ -12,12 +13,13 @@ const startMap = (function (data) {
   }
   const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
   const folders = data.folders.map((folder) => folderPart(folder.name, folder.label, folder.holder, folder.path, { folder }));
-  const quiet = new Map(quietParts(data.levels, models.plain));
+  const quiet = new Map(quietParts(home, models.plain));
   const parts = new Map([...data.now.parts.map(lift), ...quiet, ...folders]);
   const change = readChange(data);
   const removed = new Map((change?.removedParts || []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
+  later = () => readRest(data, models.plain, [quiet, parts, drawn]);
   const pictures = makePictures(data.levels);
   const levels = { has: pictures.has, get: (open) => pictures.of(open, state.view, state.sel) };
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
@@ -201,6 +203,7 @@ const startMap = (function (data) {
   // Each change of the position. `how`: { notices, replace (the same entry of the history), redraw (the same
   // position again), first (the start), follow (the number of an address: each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
+    if (!how.first) finish();
     next.open ??= top;
     const follow = how.follow ?? (how.redraw ? state.follow : null);
     const commit = next.commit ?? null;
@@ -266,6 +269,7 @@ const startMap = (function (data) {
     if (!first && text === address()) return;
     // A shared page starts at the position of the address only (12f).
     const start = text ?? (data.mode === 'shared' ? '' : data.start);
+    if (start) finish();
     const { position, notices } = resolvePosition(readText(start), map);
     go({ view: position.view, open: position.open, sel: position.sel, commit: position.commit }, { notices, replace: true, first, follow: position.follow });
   }
@@ -337,6 +341,7 @@ const startMap = (function (data) {
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
+  requestAnimationFrame(() => setTimeout(finish));
 });
 
 startGround();
