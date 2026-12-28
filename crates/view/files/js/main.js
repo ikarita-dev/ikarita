@@ -1,25 +1,25 @@
-// The page: the position, the actions that change it, and the start
-// (12f). Each change goes through `go`, which draws each area.
+// The page: the position, its actions, and the start (12f). Each change goes
+// through `go`. V8 reads a large function in parentheses one time (12g).
 
-function startMap(data) {
+const startMap = (function (data) {
   const models = treeModels(data);
-  nameFrames(data, models.plain);
+  const home = [firstLevel(data)];
+  nameFrames(data.folders, home, models.plain);
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
-  for (const level of data.levels) {
-    for (const place of level.open?.startsWith('dir:') ? (level.change || level).boxes : []) {
-      if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, level.open);
-    }
+  for (const { open, change, boxes } of data.levels) for (const place of open?.startsWith('dir:') ? change?.boxes || boxes : []) {
+    if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, open);
   }
   const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
   const folders = data.folders.map((folder) => folderPart(folder.name, folder.label, folder.holder, folder.path, { folder }));
-  const quiet = new Map(quietParts(data.levels, models.plain));
+  const quiet = new Map(quietParts(home, models.plain));
   const parts = new Map([...data.now.parts.map(lift), ...quiet, ...folders]);
   const change = readChange(data);
   const removed = new Map((change?.removedParts || []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
+  later = () => readRest(data, models.plain, [quiet, parts, drawn]);
   const pictures = makePictures(data.levels);
   const levels = { has: pictures.has, get: (open) => pictures.of(open, state.view, state.sel) };
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
@@ -183,7 +183,7 @@ function startMap(data) {
     showFacts(byId('facts'), levelOf(state.open), [legendButton], (state.open === top && data.now.notRead) || [], parts);
   }
 
-  // The selected box shows left of the small card (12b, "Showing a box").
+  // The selected box shows left of the small card (12b).
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
     if (box) revealBox(stage, box, camera, card.room());
@@ -203,6 +203,7 @@ function startMap(data) {
   // Each change of the position. `how`: { notices, replace (the same entry of the history), redraw (the same
   // position again), first (the start), follow (the number of an address: each other change leaves it, 35a), keyboard }.
   function go(next, how = {}) {
+    if (!how.first) finish();
     next.open ??= top;
     const follow = how.follow ?? (how.redraw ? state.follow : null);
     const commit = next.commit ?? null;
@@ -260,15 +261,15 @@ function startMap(data) {
     byId('live').textContent = `Follows ${title}: ${plural(way.steps.length, 'step')}`;
   }
 
-  // The start, Back, Forward and a new text after `#`: the position of the
-  // address, else `start` (12f, "Home and the start").
+  // The position of the address, else `start` (12f, "Home and the start").
   function readAddress(first) {
     const text = addressText();
     // The second event of one move, after the page wrote the address.
     if (!first && text === address()) return;
     // A shared page starts at the position of the address only (12f).
-    const start = data.mode === 'shared' ? '' : data.start;
-    const { position, notices } = resolvePosition(readText(text === null ? start : text), map);
+    const start = text ?? (data.mode === 'shared' ? '' : data.start);
+    if (start) finish();
+    const { position, notices } = resolvePosition(readText(start), map);
     go({ view: position.view, open: position.open, sel: position.sel, commit: position.commit }, { notices, replace: true, first, follow: position.follow });
   }
 
@@ -331,8 +332,7 @@ function startMap(data) {
     if (camera.isAutomatic() || pendingFit) fit();
   });
   new ResizeObserver(() => camera.follow()).observe(stage);
-  on(window, 'popstate', () => readAddress(false));
-  on(window, 'hashchange', () => readAddress(false));
+  for (const type of ['popstate', 'hashchange']) on(window, type, () => readAddress(false));
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
@@ -341,7 +341,8 @@ function startMap(data) {
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
-}
+  requestAnimationFrame(() => setTimeout(finish));
+});
 
 startGround();
 // `start.js` in a page of the tool, `shared.js` in the view of the share

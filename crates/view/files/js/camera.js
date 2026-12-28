@@ -16,15 +16,13 @@ function placeDots(stage, x, y, k) {
   let step = 20 * k;
   while (step < 12) step *= 2;
   while (step > 48) step /= 2;
-  stage.style.setProperty('--dot-step', `${step}px`);
-  stage.style.setProperty('--dot-x', `${(-x * k) % step}px`);
-  stage.style.setProperty('--dot-y', `${(-y * k) % step}px`);
+  for (const [name, size] of Object.entries({ step, x: (-x * k) % step, y: (-y * k) % step })) stage.style.setProperty(`--dot-${name}`, `${size}px`);
 }
 
 const factsHeight = (stage) => pick(stage, '.facts')?.offsetHeight ?? 0;
 
 // `room()`: the room of the small card at the right of the stage, or 0.
-function makeCamera(stage, svg, percent, room) {
+const makeCamera = (function (stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0, start: 0 };
   // The top of the stage at the last view, and whether a fit was ever
   // applied. Before the first fit nothing asks for a size: the browser then
@@ -215,7 +213,7 @@ function makeCamera(stage, svg, percent, room) {
       if (fitted) apply();
     },
   };
-}
+});
 
 // The smallest move that shows a box with 16 px of space in the free area:
 // the stage less `room` and the line of facts (12b).
@@ -254,7 +252,7 @@ function followDrag(svg, camera, onClick) {
     if (still) return;
     try {
       svg.setPointerCapture(event.pointerId);
-    } catch (error) {
+    } catch {
       // A pointer that is no longer active: the move works without it.
     }
   });

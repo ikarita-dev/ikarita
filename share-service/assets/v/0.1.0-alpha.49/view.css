@@ -98,7 +98,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 }
 .tool:hover, .tool[aria-pressed="true"], .card-size:hover, .card-button:hover, .crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
 
-.aside-label, .legend-heading, .card-heading { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
+.aside-label, .legend-heading, .card-heading, .row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 
 .frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .about, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
@@ -413,7 +413,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .fact-line { line-height: 14.5px; }
 .fact-line, .about { color: var(--soft); }
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
-.station .stale-word:not([hidden]) ~ .fact-line:last-child { display: none; }
+.station .stale-word ~ .fact-line:last-child { display: none; }
 .has-flow .frame-row .item-text { margin-left: auto; }
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
 .quiet-box .text { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 7px; }
@@ -474,7 +474,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .box.indirect .shape, .box.i-uses .shape { fill: var(--box); stroke-width: 1; }
 .box.marked.selected .shape, .box.marked.selected .shape-extra { stroke: var(--text); stroke-width: 2.4; }
 .box.marked :is(.kind, .item-text, .outside-word) { color: var(--soft); }
-.box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.card-label.removed, .box.m-removed .label { text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .mark-word, .stale-word {
   flex-shrink: 0;
   max-width: 100%;
@@ -676,6 +676,8 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 
 .tree { outline: none; }
 .row {
+  content-visibility: auto;
+  contain-intrinsic-height: 24px;
   position: relative;
   gap: 5px;
   height: 24px;
@@ -688,7 +690,6 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .row.bare:not(:hover, .lit, .selected) .name { color: var(--quiet); }
 .row.file:not(:hover, :focus) .why { display: none; }
 .row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
-.row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .row.repository .name { font-weight: 600; }
 .repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev {
@@ -814,7 +815,6 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
   line-height: 1.3;
   letter-spacing: -0.02em;
 }
-.card-label.removed { text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .card-marks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
 .card-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .card-button {

@@ -37,7 +37,7 @@ async function stoppedDate(response) {
     const body = await response.json();
     const expires = body && body.error && body.error.expires;
     return typeof expires === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(expires) ? expires.slice(0, 10) : null;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -54,7 +54,7 @@ async function loadShare() {
   let response;
   try {
     response = await fetch(`${SHARES_ROUTE}${id}`, { cache: 'no-store', credentials: 'omit' });
-  } catch (error) {
+  } catch {
     throw stopWith('no-network');
   }
   if (response.status === 404) throw stopWith('not-found');
@@ -66,14 +66,14 @@ async function loadShare() {
   let locked;
   try {
     locked = new Uint8Array(await response.arrayBuffer());
-  } catch (error) {
+  } catch {
     throw stopWith('no-network');
   }
   let data;
   try {
     const plain = await unlock(locked, key);
     data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain));
-  } catch (error) {
+  } catch {
     throw stopWith('wrong-key');
   }
   if (!knownSnapshot(data)) throw stopWith('unknown-format');

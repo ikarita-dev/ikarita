@@ -264,11 +264,11 @@ fn the_words_of_a_mark_are_inside_the_box() {
         );
     }
     let code = read("js/box.js");
-    assert!(code.contains("element('div', 'l1', [markWord('mark-word'), kindAndOutputs(part)])"));
+    assert!(code.contains("element('div', 'l1', kindAndOutputs(part))"));
+    let paint = read("js/paint.js");
+    assert!(paint.contains("else pick(box, '.l1').prepend(word);"));
     // Not only a part with code: a database can have a description too.
-    assert!(
-        code.contains("    markWord('stale-word'),\n    isCode(part) && element('div', 'l4', [")
-    );
+    assert!(paint.contains("pick(box, '.flow div.label, .summary') || pick(box, '.text')"));
     assert!(read("js/level.js").contains(
         "svgNode('foreignObject', { x: 0, y: 0, width: place.width, height: place.height }"
     ));

@@ -1,13 +1,5 @@
 // The box of a part (12b): its group, shape, text and title.
 
-// Hidden with no mark: first on line 1, or under the description
-// ("description not updated") (12c).
-function markWord(cls) {
-  const word = element('span', cls);
-  word.hidden = true;
-  return word;
-}
-
 // A label wider than its box has two lines, and the description one
 // (D432): 8.4 px for each character, more than the 8.1 px of the font,
 // so a label never gets cut.
@@ -32,11 +24,10 @@ function levelText(part, ending, width, readers) {
   const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
-    element('div', 'l1', [markWord('mark-word'), kindAndOutputs(part)]),
+    element('div', 'l1', kindAndOutputs(part)),
     element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
     element('div', words || facts ? 'summary' : 'summary none',
       words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
-    markWord('stale-word'),
     isCode(part) && element('div', 'l4', [
       element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
       urls && element('span', 'inside', [plural(Number(urls), 'URL'), element('span', 'sign', '›')]),
@@ -67,13 +58,12 @@ function boxFacts(part, width, lines, readers) {
 // enough for both lines (D435).
 function outsideText(part) {
   return [
-    element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
+    element('div', 'l1', kindNodes(part)),
     element('div', 'l2', [
       element('span', 'label', part.label),
       element('span', 'chip outside-word', 'outside'),
     ]),
     part.line && element('div', 'fact-line', part.line),
-    markWord('stale-word'),
   ];
 }
 
@@ -107,8 +97,8 @@ function boxGroup(place, part, look) {
   const label = partName(part);
   const ending = insideButton(look);
   return svgNode('g', boxAttributes(place, classes.join(' '), label, part.name), [
-    svgNode('path', { class: 'shape', d: path }),
-    extra && svgNode('path', { class: 'shape-extra', d: extra }),
+    pathNode('shape', path),
+    extra && pathNode('shape-extra', extra),
     placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
     svgNode('title', {}, label),
   ]);

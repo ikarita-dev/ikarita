@@ -20,7 +20,7 @@ function cardHead(part, removed, box, world) {
     element('div', 'card-kind', kindAndOutputs(part)),
   ]);
   const words = box && world.view !== 'structure'
-    ? nodes(box, '.mark-word, .stale-word').filter((word) => !word.hidden) : [];
+    ? nodes(box, '.mark-word, .stale-word') : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
@@ -57,7 +57,7 @@ function aboutSection(part, removed, world) {
   const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
   const text = part.description;
   const bare = !isCode(part) || hasFacts(part);
-  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
+  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || noneHere('None.')));
   let content = [element('p', 'no-description', 'No description yet.'),
     element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.')];
   if (text) {

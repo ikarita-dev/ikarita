@@ -23,7 +23,7 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), markWord('mark-word'), markWord('stale-word'), frame && look.outside && element('span', 'chip', 'outside')];
+  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && element('span', 'chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
@@ -98,8 +98,8 @@ const requestLines = ({ request }) => (request?.path ? [request, ...(request.oth
 // share (33c, D833).
 function requestNode({ part, path, arrow, arrows = [arrow], word }) {
   return svgNode('g', { class: arrow ? 'request' : 'request shared', ...(part && { 'data-part': part }) }, [
-    svgNode('path', { class: 'path', d: path }),
-    arrows.map((own) => svgNode('path', { class: 'head', d: arrowHead(own) })),
+    pathNode('path', path),
+    arrows.map((own) => pathNode('head', arrowHead(own))),
     wordNode(word),
   ]);
 }
@@ -115,7 +115,7 @@ function folderPart(name, label, parent, path, more) {
 // An open folder around the parts is a row of the list too: when the row
 // carries a part (`src/` of a crate), the frame is the box of this part. The
 // key of the row of a file starts with `/`.
-function nameFrames({ folders, levels }, { nodes, paths }) {
+function nameFrames(folders, levels, { nodes, paths }) {
   let open;
   const boxes = new Set(folders.map((folder) => folder.name));
   const named = (name) => (name === 'dir:.' ? open : name.startsWith('file:') ? `/${name.slice(5)}`
@@ -137,10 +137,9 @@ function flowBox(place, part, look) {
   return svgNode('g', boxAttributes(place, 'box station flow', label, part.name), [
     boxShape(place),
     placedText(place, '', [
-      element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
+      element('div', 'l1', [element('span', 'kind', place.kind),
         place.aside ? element('span', 'aside-word', place.aside) : insideButton(look)]),
       element('div', 'label', pathName(place.name, 'label').slice(1)),
-      markWord('stale-word'),
       lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
     svgNode('title', {}, label),
@@ -159,6 +158,19 @@ function quietParts(levels, model) {
     .map((place) => ({ part: place.part, row: rowOf(place) }))
     .filter(({ row }) => row && !row.part)
     .map(({ part, row }) => folderPart(part, row.label, level.open, part.startsWith('dir:') ? `${part.slice(4)}/` : part.slice(1), { quiet: row })));
+}
+
+// The levels after the first picture (12g): complete, with their folders in
+// each map of `all`. A level that cannot be read stops the page.
+function readRest(data, model, all) {
+  try {
+    const others = data.levels.filter((level) => level !== firstLevel(data));
+    readLevels(data, others);
+    nameFrames(data.folders, others, model);
+    for (const [name, part] of quietParts(data.levels, model)) for (const map of all) if (!map.get(name)?.folder) map.set(name, part);
+  } catch {
+    showUnread();
+  }
 }
 
 // The change mark of a quiet box: its own sign, or one below it (12c).

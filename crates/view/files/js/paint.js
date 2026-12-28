@@ -7,12 +7,8 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
 function clearMarks(svg) {
   svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
   for (const node of nodes(svg, '.box, .line, .frame, .line-word')) node.classList.remove(...MARK_CLASSES);
-  for (const word of nodes(svg, '.mark-word, .stale-word')) {
-    word.hidden = true;
-    word.textContent = '';
-  }
   // Only the signs of the lines: the button `<n> inside ›` has a sign too.
-  for (const node of nodes(svg, '.line > .sign, .route-count')) node.remove();
+  for (const node of nodes(svg, '.mark-word, .stale-word, .line > .sign, .route-count')) node.remove();
   for (const box of nodes(svg, '.box')) {
     box.classList.remove('counted');
     sayBox(box, '');
@@ -38,7 +34,11 @@ function countBox(box, words) {
     // Beside the button of a large folder: `208 routes`, never a cut number.
     if (node.offsetWidth > badges.clientWidth) node.textContent = short;
   }
-  else pick(box, '.mark-word').after(node);
+  else {
+    const mark = pick(box, '.mark-word');
+    if (mark) mark.after(node);
+    else pick(box, '.l1').prepend(node);
+  }
   box.classList.add('counted');
   // In the place of the number of URLs, beside the button and `for ...`.
   const line = node.closest('.flow .l1');
@@ -47,22 +47,22 @@ function countBox(box, words) {
 }
 
 // `mark` is { classes, word, quiet, way, stale }; a quiet one shows its
-// sign only.
+// sign only. Its words come into the box here, so the first picture has no
+// empty ones (12g): after the name of an item, else first on line 1, and
+// "description not updated" under the description or the name.
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
-  const word = pick(box, '.mark-word');
   // A path box, an open folder and a small box show the sign of the mark
   // (20b, D789): the name needs the room. The frame takes its colour.
   const path = box.matches('.path-box');
-  word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
-  word.dataset.word = mark.word;
+  const word = element('span', 'mark-word', path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word, { 'data-word': mark.word });
+  const item = box.matches('.item');
+  if (item) pick(box, '.label').after(word);
+  else pick(box, '.l1').prepend(word);
   if (path) pick(box.ownerSVGElement, '.frame').classList.add('marked', ...mark.classes);
-  word.hidden = false;
   if (mark.stale) {
     box.classList.add('stale');
-    const stale = pick(box, '.stale-word');
-    stale.textContent = NOT_UPDATED;
-    stale.hidden = false;
+    (item ? word : pick(box, '.flow div.label, .summary') || pick(box, '.text').lastChild).after(element('span', 'stale-word', NOT_UPDATED));
   }
   sayBox(box, `, ${mark.word}${mark.way ? `: ${mark.way}` : ''}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }

@@ -18,7 +18,7 @@ function folderMark(view, marks) {
 }
 
 // `world` gives the parts and the actions (isBox: a folder box, 20b).
-function makeTree(aside, world) {
+const makeTree = (function (aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   const say = element('p', 'tree-say', null, { role: 'status' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
@@ -85,8 +85,8 @@ function makeTree(aside, world) {
       return element('span', null, [name, slash && element('span', 'slash', slash)], part && { 'data-step': part.name, title: step.title });
     });
     append(item, [
-      key === '' ? element('span', 'repo-icon', null, { 'aria-hidden': 'true' })
-        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' }),
+      key === '' ? element('span', 'repo-icon', null, UNSAID)
+        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, UNSAID),
       // A part that is no folder and no file has the shape of its box.
       !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
       element('span', 'name', names, { title: node.title }),
@@ -239,4 +239,4 @@ function makeTree(aside, world) {
   };
   onHover(tree, pointer);
   return { show, markFromMap, unfold };
-}
+});

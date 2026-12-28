@@ -10,7 +10,7 @@ function decodeValue(text) {
     ? [parseInt(piece.slice(1), 16)] : [...new TextEncoder().encode(piece)]));
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes));
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -121,7 +121,7 @@ function fullAddress(text) {
 function inFrame() {
   try {
     return window.self !== window.top;
-  } catch (error) {
+  } catch {
     return true;
   }
 }

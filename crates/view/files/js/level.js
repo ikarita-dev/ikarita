@@ -43,9 +43,9 @@ function lineGroup(place, parts, relations) {
     'data-to': place.to,
   }, [
     svgNode('title', {}, title),
-    svgNode('path', { class: 'hit', d: place.path }),
-    svgNode('path', { class: 'path', d: place.path }),
-    svgNode('path', { class: 'head', d: arrowHead(place.arrow) }),
+    pathNode('hit', place.path),
+    pathNode('path', place.path),
+    pathNode('head', arrowHead(place.arrow)),
   ]);
 }
 
@@ -95,7 +95,7 @@ function pathGroup(places, open, go, texts) {
   const at = head.text.lastIndexOf(' · ');
   const nodes = [
     svgNode('rect', { class: 'frame', rx: 14, ...frame }),
-    svgNode('path', { class: 'contains', d: places.contains || '' }),
+    pathNode('contains', places.contains || ''),
     svgNode('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${(frame ? frame.x + frame.width : places.width) - head.width}`, transform: `translate(${head.x} ${head.y})` },
       placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
   ];
@@ -104,13 +104,13 @@ function pathGroup(places, open, go, texts) {
     const next = places.path[index + 1];
     const middle = item.y + PATH_HEIGHT / 2;
     const text = texts[index];
-    if (next) nodes.push(svgNode('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
+    if (next) nodes.push(pathNode('contains', `M${item.x + item.width} ${middle}H${next.x}`));
     let attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
     if (last && open !== null) attributes = boxAttributes(item, 'box open-part path-box', text, open);
     else if (!last) attributes = { ...attributes, class: 'path-box crumb', 'aria-hidden': 'true' };
     const group = svgNode('g', attributes, [
       svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
-      placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
+      placedText({ ...item, height: PATH_HEIGHT }, '', element('div', 'l1', element('span', 'label', text))),
       svgNode('title', {}, text),
     ]);
     if (!last) on(group, 'click', () => go(item.name));

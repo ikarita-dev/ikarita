@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T14:50:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -252,7 +252,9 @@ Line    [from: Name, to: Name, direct: integer | null, insideCount: integer,
   route.
 - **A level that cannot be read** gives the page of an error and no half
   picture: a number with no item behind it, or a level with no boxes, no
-  lines or no parts.
+  lines or no parts. The page reads the levels after the first picture
+  ([12g](/spec/12g-page-grounds-tests.md), D1099): a fault in another level
+  than the first one then takes the picture away.
 
 A test of the program reads each level of each example back, with its
 `-before` example when there is one, and compares it with the places of the

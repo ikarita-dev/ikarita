@@ -114,7 +114,7 @@ function findSection(name, title, hint, rowsOf, cls) {
   const draw = () => {
     const [size, rows] = rowsOf(routeFinder(field.value));
     list.replaceChildren();
-    append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
+    append(list, size > 0 ? rows : noneHere('No route of this app has this URL.'));
     pick(card, '.count-chip').textContent = size;
   };
   on(field, 'input', draw);

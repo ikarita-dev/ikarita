@@ -35,6 +35,13 @@ function svgNode(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }
 
+const pathNode = (cls, d) => svgNode('path', { class: cls, d });
+
+// The words of a list with nothing in it, and a sign that no screen reader
+// says.
+const noneHere = (words) => element('p', 'none-here', words);
+const UNSAID = { 'aria-hidden': 'true' };
+
 function actionButton(className, content, act, attributes) {
   const node = element('button', className, content, { type: 'button', ...attributes });
   on(node, 'click', act);
@@ -50,15 +57,28 @@ function once(make) {
 
 const byId = (id) => document.getElementById(id);
 
-// The first node in `root` of a selector, an attribute, and the place of a
-// node in the window.
+// The first node in `root` of a selector, an attribute, the place of a node
+// in the window, and each node of a selector.
 const pick = (root, selector) => root.querySelector(selector);
 const put = (node, name, value) => node.setAttribute(name, value);
 const rectOf = (node) => node.getBoundingClientRect();
 
-// The nodes in `root` of a selector, and what `act` does at an event.
 const nodes = (root, selector) => [...root.querySelectorAll(selector)];
-const on = (node, type, act, options) => node.addEventListener(type, act, options);
+
+// The work that the first picture leaves for after it (12g), done one time:
+// `finish` does it before each action that can need it.
+let later = null;
+function finish() {
+  const work = later;
+  later = null;
+  work?.();
+}
+
+// What `act` does at an event, after the rest of the first picture.
+const on = (node, type, act, options) => node.addEventListener(type, (event) => {
+  finish();
+  act(event);
+}, options);
 
 // A choice that the browser keeps when it can: a private window keeps
 // none: `keep` is then false, and the value null.
@@ -66,7 +86,7 @@ function keep(key, value) {
   try {
     localStorage.setItem(key, value);
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 }
@@ -74,7 +94,7 @@ function keep(key, value) {
 function kept(key) {
   try {
     return localStorage.getItem(key);
-  } catch (error) {
+  } catch {
     return null;
   }
 }

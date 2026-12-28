@@ -46,7 +46,7 @@
 .fact-line, .about { color: var(--soft); }
 /* The words "description not updated" take the place of the last line. */
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
-.station .stale-word:not([hidden]) ~ .fact-line:last-child { display: none; }
+.station .stale-word ~ .fact-line:last-child { display: none; }
 .has-flow .frame-row .item-text { margin-left: auto; }
 /* A quiet box: the name, and the reason under it. */
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }

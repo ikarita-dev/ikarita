@@ -31,6 +31,11 @@ function svgNode(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }
 
+const pathNode = (cls, d) => svgNode('path', { class: cls, d });
+
+const noneHere = (words) => element('p', 'none-here', words);
+const UNSAID = { 'aria-hidden': 'true' };
+
 function actionButton(className, content, act, attributes) {
   const node = element('button', className, content, { type: 'button', ...attributes });
   on(node, 'click', act);
@@ -49,13 +54,24 @@ const put = (node, name, value) => node.setAttribute(name, value);
 const rectOf = (node) => node.getBoundingClientRect();
 
 const nodes = (root, selector) => [...root.querySelectorAll(selector)];
-const on = (node, type, act, options) => node.addEventListener(type, act, options);
+
+let later = null;
+function finish() {
+  const work = later;
+  later = null;
+  work?.();
+}
+
+const on = (node, type, act, options) => node.addEventListener(type, (event) => {
+  finish();
+  act(event);
+}, options);
 
 function keep(key, value) {
   try {
     localStorage.setItem(key, value);
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 }
@@ -63,7 +79,7 @@ function keep(key, value) {
 function kept(key) {
   try {
     return localStorage.getItem(key);
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -439,9 +455,11 @@ const MAP_FORMAT = 10;
 
 const picturesOf = (level) => [level, level.change, level.full, level.full?.change].filter(Boolean);
 
-function readLevels({ now, levels }) {
+const firstLevel = ({ levels, homeOpen }) => levels.find((level) => level.open === homeOpen);
+
+function readLevels({ now, levels }, some = levels) {
   const name = (at) => (typeof at === 'number' ? now.parts[at].name : at);
-  for (const level of levels) {
+  for (const level of some) {
     const once = (make) => {
       const seen = [];
       const known = (at) => {
@@ -467,7 +485,7 @@ function readLevels({ now, levels }) {
 
 function knownSnapshot(data) {
   const known = data?.snapshot === SNAPSHOT_VERSION && data.now?.format === MAP_FORMAT;
-  if (known) readLevels(data);
+  if (known) readLevels(data, [firstLevel(data)]);
   return known;
 }
 
@@ -482,7 +500,7 @@ function readData() {
   try {
     const data = JSON.parse(block.textContent);
     return knownSnapshot(data) ? data : null;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -502,9 +520,11 @@ function showError(message) {
   byId('stage').appendChild(box);
 }
 
+const showUnread = () => showError('The data in this page cannot be read. Run "ikarita open" again.');
+
 function startData() {
   const data = readData();
-  if (data === null) showError('The data in this page cannot be read. Run "ikarita open" again.');
+  if (data === null) showUnread();
   else startMap(data);
 }
 
@@ -554,7 +574,7 @@ function lockFeatures() {
     if (typeof DecompressionStream !== 'function' || typeof TextDecoder !== 'function') return false;
     new DecompressionStream('deflate-raw');
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 }
@@ -599,7 +619,7 @@ async function unlock(locked, key) {
       tagLength: 128,
     }, aesKey, locked.slice(LOCK_HEADER));
     return await inflateRaw(new Uint8Array(compressed));
-  } catch (error) {
+  } catch {
     throw lockFailure();
   }
 }
@@ -663,7 +683,7 @@ function kindNodes(part) {
 const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))];
 
 function roleSign(role, name) {
-  const look = name ? { role: 'img', 'aria-label': name } : { 'aria-hidden': 'true' };
+  const look = name ? { role: 'img', 'aria-label': name } : UNSAID;
   return svgNode('svg', { class: 'role-sign', width: 11, height: 11, ...look },
     [name && svgNode('title', {}, name), ROLE_SIGNS[role][1].map((d) => svgNode('path', { d }))]);
 }
@@ -673,7 +693,7 @@ function partName(part) {
   return `${part.word} ${part.label}${sign?.[0] ? `, ${sign[0]}` : ''}`;
 }
 
-const boxShape = ({ width, height }, r = 2.5) => svgNode('path', { class: 'shape', d: rounded(width, height, r) });
+const boxShape = ({ width, height }, r = 2.5) => pathNode('shape', rounded(width, height, r));
 
 function arrowHead(arrow) {
   const { x, y, direction } = arrow;
@@ -760,7 +780,7 @@ function decodeValue(text) {
     ? [parseInt(piece.slice(1), 16)] : [...new TextEncoder().encode(piece)]));
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes));
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -856,7 +876,7 @@ function fullAddress(text) {
 function inFrame() {
   try {
     return window.self !== window.top;
-  } catch (error) {
+  } catch {
     return true;
   }
 }
@@ -911,12 +931,6 @@ function packageWords(part, width, lines, readers) {
   return ['package ', element('code', name.length < room ? 'whole' : null, name), tail];
 }
 
-function markWord(cls) {
-  const word = element('span', cls);
-  word.hidden = true;
-  return word;
-}
-
 const LABEL_CHAR = 8.4;
 
 function labelLines(label, room) {
@@ -932,11 +946,10 @@ function levelText(part, ending, width, readers) {
   const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [
-    element('div', 'l1', [markWord('mark-word'), kindAndOutputs(part)]),
+    element('div', 'l1', kindAndOutputs(part)),
     element('div', wraps ? 'label wraps' : 'label', wraps ? labelLines(part.label, width - 22) : part.label),
     element('div', words || facts ? 'summary' : 'summary none',
       words ? withCode(words) : urls ? null : facts ? boxFacts(part, width, wraps ? 1 : 2, readers) : 'no description yet'),
-    markWord('stale-word'),
     isCode(part) && element('div', 'l4', [
       element('span', 'badges', badgeWords(part).map((word) => element('span', 'badge', word))),
       urls && element('span', 'inside', [plural(Number(urls), 'URL'), element('span', 'sign', '›')]),
@@ -961,13 +974,12 @@ function boxFacts(part, width, lines, readers) {
 
 function outsideText(part) {
   return [
-    element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
+    element('div', 'l1', kindNodes(part)),
     element('div', 'l2', [
       element('span', 'label', part.label),
       element('span', 'chip outside-word', 'outside'),
     ]),
     part.line && element('div', 'fact-line', part.line),
-    markWord('stale-word'),
   ];
 }
 
@@ -998,8 +1010,8 @@ function boxGroup(place, part, look) {
   const label = partName(part);
   const ending = insideButton(look);
   return svgNode('g', boxAttributes(place, classes.join(' '), label, part.name), [
-    svgNode('path', { class: 'shape', d: path }),
-    extra && svgNode('path', { class: 'shape-extra', d: extra }),
+    pathNode('shape', path),
+    extra && pathNode('shape-extra', extra),
     placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
     svgNode('title', {}, label),
   ]);
@@ -1014,12 +1026,11 @@ function folderGroup(place, part, look) {
   const label = `folder ${part.label}, ${look.insideCount} inside`;
   return svgNode('g', boxAttributes(place, 'box folder', label, part.name), [
     boxShape(place),
-    svgNode('path', { class: 'shape-extra', d: `M0 10H${0.36 * w}L${0.36 * w + 10} 0` }),
+    pathNode('shape-extra', `M0 10H${0.36 * w}L${0.36 * w + 10} 0`),
     placedText(place, '', [
-      element('div', 'l1', [markWord('mark-word'), kindNodes(part)]),
+      element('div', 'l1', kindNodes(part)),
       element('div', 'label', part.label),
       element('div', 'summary', [look.counts && insideCounts(look.counts), look.items]),
-      markWord('stale-word'),
       element('div', 'l4', [element('span', 'badges'), insideButton(look)]),
     ]),
     svgNode('title', {}, `folder ${part.label}`),
@@ -1052,7 +1063,7 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), markWord('mark-word'), markWord('stale-word'), frame && look.outside && element('span', 'chip', 'outside')];
+  const head = [part.role === 'outside' ? [kindNodes(part), element('span', 'label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && element('span', 'chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
     : place.text && element('span', `item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
@@ -1110,8 +1121,8 @@ const requestLines = ({ request }) => (request?.path ? [request, ...(request.oth
 
 function requestNode({ part, path, arrow, arrows = [arrow], word }) {
   return svgNode('g', { class: arrow ? 'request' : 'request shared', ...(part && { 'data-part': part }) }, [
-    svgNode('path', { class: 'path', d: path }),
-    arrows.map((own) => svgNode('path', { class: 'head', d: arrowHead(own) })),
+    pathNode('path', path),
+    arrows.map((own) => pathNode('head', arrowHead(own))),
     wordNode(word),
   ]);
 }
@@ -1123,7 +1134,7 @@ function folderPart(name, label, parent, path, more) {
   }];
 }
 
-function nameFrames({ folders, levels }, { nodes, paths }) {
+function nameFrames(folders, levels, { nodes, paths }) {
   let open;
   const boxes = new Set(folders.map((folder) => folder.name));
   const named = (name) => (name === 'dir:.' ? open : name.startsWith('file:') ? `/${name.slice(5)}`
@@ -1143,10 +1154,9 @@ function flowBox(place, part, look) {
   return svgNode('g', boxAttributes(place, 'box station flow', label, part.name), [
     boxShape(place),
     placedText(place, '', [
-      element('div', 'l1', [markWord('mark-word'), element('span', 'kind', place.kind),
+      element('div', 'l1', [element('span', 'kind', place.kind),
         place.aside ? element('span', 'aside-word', place.aside) : insideButton(look)]),
       element('div', 'label', pathName(place.name, 'label').slice(1)),
-      markWord('stale-word'),
       lines.map((line, at) => element('div', 'fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
     svgNode('title', {}, label),
@@ -1161,6 +1171,17 @@ function quietParts(levels, model) {
     .map((place) => ({ part: place.part, row: rowOf(place) }))
     .filter(({ row }) => row && !row.part)
     .map(({ part, row }) => folderPart(part, row.label, level.open, part.startsWith('dir:') ? `${part.slice(4)}/` : part.slice(1), { quiet: row })));
+}
+
+function readRest(data, model, all) {
+  try {
+    const others = data.levels.filter((level) => level !== firstLevel(data));
+    readLevels(data, others);
+    nameFrames(data.folders, others, model);
+    for (const [name, part] of quietParts(data.levels, model)) for (const map of all) if (!map.get(name)?.folder) map.set(name, part);
+  } catch {
+    showUnread();
+  }
 }
 
 function quietMark(node, nodes) {
@@ -1205,9 +1226,9 @@ function lineGroup(place, parts, relations) {
     'data-to': place.to,
   }, [
     svgNode('title', {}, title),
-    svgNode('path', { class: 'hit', d: place.path }),
-    svgNode('path', { class: 'path', d: place.path }),
-    svgNode('path', { class: 'head', d: arrowHead(place.arrow) }),
+    pathNode('hit', place.path),
+    pathNode('path', place.path),
+    pathNode('head', arrowHead(place.arrow)),
   ]);
 }
 
@@ -1246,7 +1267,7 @@ function pathGroup(places, open, go, texts) {
   const at = head.text.lastIndexOf(' · ');
   const nodes = [
     svgNode('rect', { class: 'frame', rx: 14, ...frame }),
-    svgNode('path', { class: 'contains', d: places.contains || '' }),
+    pathNode('contains', places.contains || ''),
     svgNode('g', { class: 'frame-head', 'data-at': `${head.x} ${head.y} ${(frame ? frame.x + frame.width : places.width) - head.width}`, transform: `translate(${head.x} ${head.y})` },
       placedText(head, '', [head.text.slice(0, at), element('span', 'quiet', head.text.slice(at))])),
   ];
@@ -1255,13 +1276,13 @@ function pathGroup(places, open, go, texts) {
     const next = places.path[index + 1];
     const middle = item.y + PATH_HEIGHT / 2;
     const text = texts[index];
-    if (next) nodes.push(svgNode('path', { class: 'contains', d: `M${item.x + item.width} ${middle}H${next.x}` }));
+    if (next) nodes.push(pathNode('contains', `M${item.x + item.width} ${middle}H${next.x}`));
     let attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
     if (last && open !== null) attributes = boxAttributes(item, 'box open-part path-box', text, open);
     else if (!last) attributes = { ...attributes, class: 'path-box crumb', 'aria-hidden': 'true' };
     const group = svgNode('g', attributes, [
       svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
-      placedText({ ...item, height: PATH_HEIGHT }, '', [element('div', 'l1', [markWord('mark-word'), element('span', 'label', text)]), markWord('stale-word')]),
+      placedText({ ...item, height: PATH_HEIGHT }, '', element('div', 'l1', element('span', 'label', text))),
       svgNode('title', {}, text),
     ]);
     if (!last) on(group, 'click', () => go(item.name));
@@ -1383,11 +1404,7 @@ const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
 function clearMarks(svg) {
   svg.classList.remove('has-focus', 'many-marks', 'shows-way', 'shows-commit');
   for (const node of nodes(svg, '.box, .line, .frame, .line-word')) node.classList.remove(...MARK_CLASSES);
-  for (const word of nodes(svg, '.mark-word, .stale-word')) {
-    word.hidden = true;
-    word.textContent = '';
-  }
-  for (const node of nodes(svg, '.line > .sign, .route-count')) node.remove();
+  for (const node of nodes(svg, '.mark-word, .stale-word, .line > .sign, .route-count')) node.remove();
   for (const box of nodes(svg, '.box')) {
     box.classList.remove('counted');
     sayBox(box, '');
@@ -1409,7 +1426,11 @@ function countBox(box, words) {
     badges.prepend(node);
     if (node.offsetWidth > badges.clientWidth) node.textContent = short;
   }
-  else pick(box, '.mark-word').after(node);
+  else {
+    const mark = pick(box, '.mark-word');
+    if (mark) mark.after(node);
+    else pick(box, '.l1').prepend(node);
+  }
   box.classList.add('counted');
   const line = node.closest('.flow .l1');
   if (line && line.scrollWidth > line.clientWidth) node.textContent = short;
@@ -1418,17 +1439,15 @@ function countBox(box, words) {
 
 function markBox(box, mark) {
   box.classList.add('marked', ...mark.classes);
-  const word = pick(box, '.mark-word');
   const path = box.matches('.path-box');
-  word.textContent = path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word;
-  word.dataset.word = mark.word;
+  const word = element('span', 'mark-word', path || mark.quiet || box.matches('.item:not(.quiet-box), .station') ? mark.word[0] : mark.word, { 'data-word': mark.word });
+  const item = box.matches('.item');
+  if (item) pick(box, '.label').after(word);
+  else pick(box, '.l1').prepend(word);
   if (path) pick(box.ownerSVGElement, '.frame').classList.add('marked', ...mark.classes);
-  word.hidden = false;
   if (mark.stale) {
     box.classList.add('stale');
-    const stale = pick(box, '.stale-word');
-    stale.textContent = NOT_UPDATED;
-    stale.hidden = false;
+    (item ? word : pick(box, '.flow div.label, .summary') || pick(box, '.text').lastChild).after(element('span', 'stale-word', NOT_UPDATED));
   }
   sayBox(box, `, ${mark.word}${mark.way ? `: ${mark.way}` : ''}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
 }
@@ -1622,14 +1641,12 @@ function placeDots(stage, x, y, k) {
   let step = 20 * k;
   while (step < 12) step *= 2;
   while (step > 48) step /= 2;
-  stage.style.setProperty('--dot-step', `${step}px`);
-  stage.style.setProperty('--dot-x', `${(-x * k) % step}px`);
-  stage.style.setProperty('--dot-y', `${(-y * k) % step}px`);
+  for (const [name, size] of Object.entries({ step, x: (-x * k) % step, y: (-y * k) % step })) stage.style.setProperty(`--dot-${name}`, `${size}px`);
 }
 
 const factsHeight = (stage) => pick(stage, '.facts')?.offsetHeight ?? 0;
 
-function makeCamera(stage, svg, percent, room) {
+const makeCamera = (function (stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0, start: 0 };
   let top = 0;
   let fitted = false;
@@ -1784,7 +1801,7 @@ function makeCamera(stage, svg, percent, room) {
       if (fitted) apply();
     },
   };
-}
+});
 
 function revealBox(stage, box, camera, room) {
   const s = rectOf(stage);
@@ -1817,7 +1834,7 @@ function followDrag(svg, camera, onClick) {
     if (still) return;
     try {
       svg.setPointerCapture(event.pointerId);
-    } catch (error) {
+    } catch {
     }
   });
   on(svg, 'pointermove', (event) => {
@@ -1888,7 +1905,7 @@ function changeSummary(data, levelChange) {
 }
 
 function impactLine(label, { usedBy, uses, inside }, routes) {
-  const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, { 'aria-hidden': 'true' });
+  const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, UNSAID);
   const name = element('strong', null, label);
   const [users, needs] = [usedBy, uses].map((walk) => {
     const depths = [...walk].filter(([name]) => !inside(name)).map(([, depth]) => depth);
@@ -2064,7 +2081,7 @@ function showPath(node, data, parts, open, root, actions, flash) {
       current(button);
       put(button, 'aria-current', 'location');
     }
-    append(node, [element('span', 'crumb-sign', '›', { 'aria-hidden': 'true' }), button]);
+    append(node, [element('span', 'crumb-sign', '›', UNSAID), button]);
   }
 }
 
@@ -2103,7 +2120,7 @@ const ROW_TEXT = /^(?:(\d*)([-+~?]?)\/)?(.+?)(\/?)$/s;
 
 const OUTSIDE = '//';
 
-function treeModel(data, changed) {
+const treeModel = (function (data, changed) {
   const { words, rows } = data.tree;
   const parts = [...data.now.parts, ...(data.change?.removedParts || [])];
   const left = new Set(changed ? parts : data.now.parts);
@@ -2196,7 +2213,7 @@ function treeModel(data, changed) {
   };
   leads('');
   return { nodes, paths, opened };
-}
+});
 
 function treeModels(data) {
   const change = once(() => treeModel(data, true));
@@ -2218,7 +2235,7 @@ function folderMark(view, marks) {
   };
 }
 
-function makeTree(aside, world) {
+const makeTree = (function (aside, world) {
   const tree = element('div', 'tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   const say = element('p', 'tree-say', null, { role: 'status' });
   aside.replaceChildren(element('div', 'aside-label', 'Parts'), tree, say);
@@ -2278,8 +2295,8 @@ function makeTree(aside, world) {
       return element('span', null, [name, slash && element('span', 'slash', slash)], part && { 'data-step': part.name, title: step.title });
     });
     append(item, [
-      key === '' ? element('span', 'repo-icon', null, { 'aria-hidden': 'true' })
-        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' }),
+      key === '' ? element('span', 'repo-icon', null, UNSAID)
+        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, UNSAID),
       !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
       element('span', 'name', names, { title: node.title }),
       node.why && element('span', 'why', node.why),
@@ -2416,7 +2433,7 @@ function makeTree(aside, world) {
   };
   onHover(tree, pointer);
   return { show, markFromMap, unfold };
-}
+});
 
 function section(cls, title, count, content) {
   const heading = element('h3', 'card-heading', [title, count === null ? null : element('span', 'count-chip', count)]);
@@ -2464,7 +2481,7 @@ function neighbourSection(cls, title, items, indirect, world) {
     ]);
   });
   return section(cls, title, items.length, [
-    rows.length > 0 ? element('ul', 'neighbours', rows) : element('p', 'none-here', 'None in this picture.'),
+    rows.length > 0 ? element('ul', 'neighbours', rows) : noneHere('None in this picture.'),
     indirect > 0 && element('p', 'indirect-count', `Indirect: ${plural(indirect, 'more part')}, through the parts above.`),
   ]);
 }
@@ -2613,7 +2630,7 @@ function findSection(name, title, hint, rowsOf, cls) {
   const draw = () => {
     const [size, rows] = rowsOf(routeFinder(field.value));
     list.replaceChildren();
-    append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
+    append(list, size > 0 ? rows : noneHere('No route of this app has this URL.'));
     pick(card, '.count-chip').textContent = size;
   };
   on(field, 'input', draw);
@@ -2804,16 +2821,15 @@ function reachSection(part, world) {
   const mine = appRoutes(part, world);
   if (!mine) return null;
   const show = (count, ...content) => section('to-check', 'Addresses to check', count, content);
-  const quiet = (text) => element('p', 'none-here', text);
   if (!isFollowed(mine, world.reach)) {
     return changed || nearestApp(part, world.parts).outputs.includes('library') || answers(part, world) ? null
-      : show(null, quiet(NO_ADDRESSES));
+      : show(null, noneHere(NO_ADDRESSES));
   }
   const numbers = routeNumbers(part, world, changed);
   const can = isCan(mine, world.reach, world);
   const used = usedWords(part, world, changed, can);
   const missing = missingWords(part, world);
-  if (numbers.size === 0) return show(null, quiet(`The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing);
+  if (numbers.size === 0) return show(null, noneHere(`The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing);
   return show(...checkRows(numbers, mine, used, can, world), missing);
 }
 
@@ -3114,9 +3130,9 @@ function wayCard(way, title, world) {
       element('div', 'card-kind', element('span', 'kind', `address of ${nearestApp(way.owner, world.parts).label}`)),
       element('div', 'card-buttons', cardButton('Close', false, () => world.close())),
     ]),
-    title.includes('…') && element('p', 'none-here', 'The map does not know the part of this address that it shows as “…”.'),
+    title.includes('…') && noneHere('The map does not know the part of this address that it shows as “…”.'),
     section('way', 'The way of this address', null, [element('ol', 'way-steps', way.steps.map((step) => element('li', 'way-step', [
-      element('span', 'way-number', step.number, { 'aria-hidden': 'true' }),
+      element('span', 'way-number', step.number, UNSAID),
       element('div', null, [step.items.map((own) => stepWords(own, way, world)).filter(Boolean).map((words) => element('div', 'way-words', words)), stepPlaces(step, world)]),
     ]))), packagesLine(way)]),
     passedSection(way, world),
@@ -3367,7 +3383,7 @@ function usedForSection(part, world) {
     ]);
   });
   return section('used-for', 'Used for', rows.length,
-    list.length > 0 ? element('ul', 'used-list', list) : element('p', 'none-here', 'No part of the code uses it in this map.'));
+    list.length > 0 ? element('ul', 'used-list', list) : noneHere('No part of the code uses it in this map.'));
 }
 
 function ownerOf(path, { nodes, paths }, parts) {
@@ -3414,7 +3430,7 @@ function cardHead(part, removed, box, world) {
     element('div', 'card-kind', kindAndOutputs(part)),
   ]);
   const words = box && world.view !== 'structure'
-    ? nodes(box, '.mark-word, .stale-word').filter((word) => !word.hidden) : [];
+    ? nodes(box, '.mark-word, .stale-word') : [];
   if (words.length > 0) {
     const marks = [...box.classList].filter((cls) => /^(m|i)-/.test(cls)).join(' ');
     append(head, element('div', `card-marks ${marks}`, words.map((word) => element('span', word.className, word.dataset.word || word.textContent))));
@@ -3446,7 +3462,7 @@ function aboutSection(part, removed, world) {
   const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
   const text = part.description;
   const bare = !isCode(part) || hasFacts(part);
-  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
+  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || noneHere('None.')));
   let content = [element('p', 'no-description', 'No description yet.'),
     element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.')];
   if (text) {
@@ -3627,7 +3643,7 @@ async function stoppedDate(response) {
     const body = await response.json();
     const expires = body && body.error && body.error.expires;
     return typeof expires === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(expires) ? expires.slice(0, 10) : null;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -3642,7 +3658,7 @@ async function loadShare() {
   let response;
   try {
     response = await fetch(`${SHARES_ROUTE}${id}`, { cache: 'no-store', credentials: 'omit' });
-  } catch (error) {
+  } catch {
     throw stopWith('no-network');
   }
   if (response.status === 404) throw stopWith('not-found');
@@ -3654,14 +3670,14 @@ async function loadShare() {
   let locked;
   try {
     locked = new Uint8Array(await response.arrayBuffer());
-  } catch (error) {
+  } catch {
     throw stopWith('no-network');
   }
   let data;
   try {
     const plain = await unlock(locked, key);
     data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain));
-  } catch (error) {
+  } catch {
     throw stopWith('wrong-key');
   }
   if (!knownSnapshot(data)) throw stopWith('unknown-format');
@@ -3687,23 +3703,23 @@ async function startPage() {
   startMap(loaded.data);
 }
 
-function startMap(data) {
+const startMap = (function (data) {
   const models = treeModels(data);
-  nameFrames(data, models.plain);
+  const home = [firstLevel(data)];
+  nameFrames(data.folders, home, models.plain);
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
-  for (const level of data.levels) {
-    for (const place of level.open?.startsWith('dir:') ? (level.change || level).boxes : []) {
-      if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, level.open);
-    }
+  for (const { open, change, boxes } of data.levels) for (const place of open?.startsWith('dir:') ? change?.boxes || boxes : []) {
+    if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, open);
   }
   const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
   const folders = data.folders.map((folder) => folderPart(folder.name, folder.label, folder.holder, folder.path, { folder }));
-  const quiet = new Map(quietParts(data.levels, models.plain));
+  const quiet = new Map(quietParts(home, models.plain));
   const parts = new Map([...data.now.parts.map(lift), ...quiet, ...folders]);
   const change = readChange(data);
   const removed = new Map((change?.removedParts || []).map(lift));
   const counts = new Map(data.change ? data.change.folders.map((item) => [item.folder, item]) : []);
   const drawn = new Map([...parts, ...removed]);
+  later = () => readRest(data, models.plain, [quiet, parts, drawn]);
   const pictures = makePictures(data.levels);
   const levels = { has: pictures.has, get: (open) => pictures.of(open, state.view, state.sel) };
   const [stage, svg, legend, note] = ['stage', 'map', 'legend', 'note'].map(byId);
@@ -3864,6 +3880,7 @@ function startMap(data) {
   }
 
   function go(next, how = {}) {
+    if (!how.first) finish();
     next.open ??= top;
     const follow = how.follow ?? (how.redraw ? state.follow : null);
     const commit = next.commit ?? null;
@@ -3920,8 +3937,9 @@ function startMap(data) {
   function readAddress(first) {
     const text = addressText();
     if (!first && text === address()) return;
-    const start = data.mode === 'shared' ? '' : data.start;
-    const { position, notices } = resolvePosition(readText(text === null ? start : text), map);
+    const start = text ?? (data.mode === 'shared' ? '' : data.start);
+    if (start) finish();
+    const { position, notices } = resolvePosition(readText(start), map);
     go({ view: position.view, open: position.open, sel: position.sel, commit: position.commit }, { notices, replace: true, first, follow: position.follow });
   }
 
@@ -3979,8 +3997,7 @@ function startMap(data) {
     if (camera.isAutomatic() || pendingFit) fit();
   });
   new ResizeObserver(() => camera.follow()).observe(stage);
-  on(window, 'popstate', () => readAddress(false));
-  on(window, 'hashchange', () => readAddress(false));
+  for (const type of ['popstate', 'hashchange']) on(window, type, () => readAddress(false));
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
@@ -3988,7 +4005,8 @@ function startMap(data) {
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
-}
+  requestAnimationFrame(() => setTimeout(finish));
+});
 
 startGround();
 startPage();
