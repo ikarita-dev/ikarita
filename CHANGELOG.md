@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
 ---
 
 # Changelog
@@ -26,13 +26,15 @@ New since `0.1.0-alpha.49`: **the map reads Next.js and React files that it coul
 - **A file `route.tsx` or `route.jsx` was not a route.** Now its URL is on the map. Such a file often makes the
   picture that a link shows.
 - **A component with an `&` in its text lost what it uses,** for example `Save & Close`: the addresses that it
-  asks, and its tables and services. In four public projects, 10 files had this. Now the map reads them completely.
+  asks, and its tables and services. In three public projects, 10 files had this. Now the map reads them completely.
 - When a part of a file still cannot be read, the route stays on the map, and the path of the request says
   `The map cannot read a part of route.ts, and this code uses it.` This still happens with an `&` in an
   attribute, for example `href="/x?a=1&b=2"`.
 
-**After the update:** the map can show more URLs, tables and services of a TypeScript app. Your next commit, or
-`ikarita map`, writes them.
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The map of a
+TypeScript or JavaScript app can then show more URLs, tables and services. Commit `docs/ikarita/`, `AGENTS.md`
+and the CI job file together. Then each person of the team needs `0.1.0-alpha.50`. Your descriptions stay. A link
+to a map that you shared before opens as before.
 
 ## `0.1.0-alpha.49` (2026-12-28)
 

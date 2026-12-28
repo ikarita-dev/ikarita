@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The release `0.1.0-alpha.50` is prepared on `release/0.1.0-alpha.50`: the map reads Next.js and React files that it could not read completely ([19a](/spec/19a-js-reader.md), D1109, D1110). Nothing is published.
 - A component with an `&` alone in its text (`Save & Close`) keeps what it uses ([19a](/spec/19a-js-reader.md), D1110), on `fix/next-route-urls`, for the next version; nothing is published.
 - A route file of Next.js with a typed SQL template keeps its URL, its tables and its services, and `route.tsx` is a route file ([19a](/spec/19a-js-reader.md), [22c](/spec/22c-website-api-pages.md), D1109), on `fix/next-route-urls`, for the next version; nothing is published.
 - The release `0.1.0-alpha.49` is published at 19:43 (run 52270808246, the tag on 38323031e): a commit and `open` are much faster in a large repository, a rule such as `lib/` does not stop the map, and the box of an app says the number of its pages.

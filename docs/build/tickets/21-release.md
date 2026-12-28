@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,13 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.50` is prepared on `release/0.1.0-alpha.50`, on 2026-12-28; nothing is published.
+It reads Next.js and React files that the parser refused ([19a](/spec/19a-js-reader.md),
+[22c](/spec/22c-website-api-pages.md), D1109, D1110). The release adds no crate. The map data keeps format 10 and
+the snapshot version 21. In 14 public projects there are 12 new URLs, and no URL, part or relation of the map is
+gone. The files read only in part went from 162 to 31. `map` of a made repository of 1 000 files takes the same
+time as before (0.37 s).
 
 The release `0.1.0-alpha.49` is published on 2026-12-28 at 19:43 (run 52270808246, the tag
 on 38323031e). It also repairs the two faults that the text of `0.1.0-alpha.48` names (D1108).

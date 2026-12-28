@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-28"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
 ---
 
 # Handoff — the state of 2026-12-28
@@ -19,8 +19,8 @@ and the newest entries of the [log](/log.md).
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
-- **Built, not published:** a route file of Next.js keeps its URL (I40, D1109), on `fix/next-route-urls`, for the
-  next version.
+- **Prepared, not published:** `0.1.0-alpha.50` on `release/0.1.0-alpha.50` (with `fix/next-route-urls`): a route
+  file of Next.js keeps its URL, and a component with an `&` in its text keeps what it uses (I40, D1109, D1110).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
@@ -40,7 +40,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `fix/next-route-urls`, the paused branch (above),
+- **Branches with work on them:** `release/0.1.0-alpha.50` (with
+  `fix/next-route-urls`), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.49`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
@@ -60,6 +61,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.50`** (prepared, not published): Next.js and React files that the parser refused (D1109, D1110,
+  [19a](/spec/19a-js-reader.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.49`** (run 52270808246): up to 8 parse children, the kept replies, one read of the
   committed map, the map for the next `open`, and the signature of the kept files (D1090 to D1092, D1100, D1101,
   D1103 to D1107, [03e](/spec/03e-command-runner.md), [13a](/spec/13a-compared-point.md)), the `.gitignore` of the

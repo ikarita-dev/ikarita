@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.49
+cargo install ikarita --locked --version 0.1.0-alpha.50
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.49
+cargo binstall ikarita@0.1.0-alpha.50
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -146,24 +146,20 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.48`
+## New since `0.1.0-alpha.49`
 
-**In a large repository, a commit and `ikarita open` are much faster.** In Excalidraw, a public
-project with about 850 code files, a commit takes 0.3 seconds in place of 1.0, and `ikarita open`
-after a commit 0.4 in place of 2.0. We measured on a Mac with an Apple M5. The first run uses
-more of the processor and can use more memory.
+**The map reads Next.js and React files that it could not read completely.** A route with a typed SQL
+query of Prisma lost its URL. A component with an `&` in its text, for example `Save & Close`, lost the
+addresses, the tables and the services that it uses. A file `route.tsx` was not a route.
 
-**ikarita keeps what it read,** in the folder `.git/ikarita` of the repository, and reads again only
-the files that changed. It has at most 128 MB of these results, they are never in a commit, and you
-can delete them at any time.
+**What you see now:** these URLs are on the map, and the path of a request goes through these files. When
+a part of a file still cannot be read, the route stays on the map and says it.
 
-**Security:** the point that `0.1.0-alpha.47` left open is repaired. A `.git` folder from somebody
-else can no longer make the map show a wrong text for an earlier commit.
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.49`. Your descriptions stay.
+of the team needs `0.1.0-alpha.50`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in

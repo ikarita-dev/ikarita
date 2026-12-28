@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
 ---
 
 ## Destination
@@ -211,6 +211,8 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.49` is the speed of a commit and of `open` in a large repository, and the signature of the
   kept files (`03e`, `09a`, `13a`, `13b`, D1090 to D1092, D1100, D1101, D1103 to D1108): it is released, with
   no new crate.
+  `0.1.0-alpha.50` repairs the read of Next.js and React files that the parser refused (`19a`, `22c`, D1109,
+  D1110): it is prepared, with no new crate.
 
 ## Decisions so far
 
