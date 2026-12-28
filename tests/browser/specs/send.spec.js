@@ -8,7 +8,7 @@
 
 const { test, expect } = require('../support/test');
 const { NAME } = require('../support/repo');
-const { pages, fileUrl, snapshot, shown } = require('../support/page');
+const { pages, fileUrl, snapshot, snapshotText, shown } = require('../support/page');
 
 // The page sends to the service on localhost: it needs its network.
 test.use({ offline: false });
@@ -106,7 +106,11 @@ test('Share sends only the locked map, after the click, copies the link, and Del
   const body = watched.requests[0].body;
   expect(body.subarray(0, 4).toString('latin1')).toBe('IKS1');
   const words = body.toString('latin1');
-  for (const text of ['shop-api', 'example-shop', snapshot(file).repository, key]) expect(words.includes(text), text).toBe(false);
+  // The locked bytes are random: a short name such as `repo` alone can be
+  // there by chance, so the test looks for it with its key.
+  const named = `"repository":${JSON.stringify(snapshot(file).repository)}`;
+  expect(snapshotText(file)).toContain(named);
+  for (const text of ['shop-api', 'example-shop', named, key]) expect(words.includes(text), text).toBe(false);
 
   // The link opens the map at its position.
   const reader = await context.newPage();

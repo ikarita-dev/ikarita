@@ -8,6 +8,8 @@ use std::ffi::OsString;
 use std::fs;
 use std::path::PathBuf;
 
+use serde_json::Value;
+
 use super::harness::{Ran, TestRepo};
 use super::messages::assert_error;
 
@@ -81,14 +83,27 @@ fn the_local_page_allows_only_its_share_service() {
     );
     assert_eq!(ran.code, Some(0), "{}", ran.stderr);
     assert_service(&written(&ran), "http://localhost:8787");
-    // The JSON result does not change.
+    // The JSON result does not change. Its page has a path with a process id
+    // and a hash, so the two results are compared: a search for the port in
+    // the text can find it there by chance.
+    let plain = json_of(&run(&repo, &["open", "--json"], None));
     let ran = run(
         &repo,
         &["open", "--service", "http://127.0.0.1:8787", "--json"],
         None,
     );
-    assert_eq!(ran.code, Some(0), "{}", ran.stderr);
-    assert!(!ran.stdout.contains("8787"));
+    assert_eq!(json_of(&ran), plain, "{}", ran.stdout);
+}
+
+/// The JSON of `open`, without the size of the page, which holds the address.
+fn json_of(ran: &Ran) -> Value {
+    assert_eq!(ran.code, Some(0), "{ran:?}");
+    let mut value: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    let bytes = value["open"]
+        .as_object_mut()
+        .and_then(|open| open.remove("bytes"));
+    assert!(bytes.is_some_and(|size| size.is_u64()), "{ran:?}");
+    value
 }
 
 #[test]
