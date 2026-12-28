@@ -101,12 +101,21 @@ function makeReader({ element, world, paths, put, codeHref }) {
   }
 
   // The numbers are one text next to the text, so a long file stays fast.
+  // The chosen line has a mark over the full width, and the text says it to a
+  // screen reader when it gets the focus.
   function lines(text, chosen) {
-    const count = text.replace(/\n$/, '').split('\n').length;
+    const all = text.replace(/\n$/, '').split('\n');
+    const count = all.length;
     const numbers = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => `${from + i}\n`).join('');
     const line = chosen > 0 && chosen <= count ? element('b', null, `${chosen}\n`) : null;
     const side = element('pre', 'read-numbers', line ? [numbers(1, chosen - 1), line, numbers(chosen + 1, count)] : numbers(1, count), { 'aria-hidden': 'true' });
-    return [element('div', 'read-lines', [side, element('pre', 'read-text', text)]), line];
+    const from = line && all.slice(0, chosen - 1).join('\n').length + (chosen > 1);
+    const own = line && `${all[chosen - 1]}\n`;
+    if (line) {
+      body.removeAttribute('aria-labelledby');
+      put(body, 'aria-label', `${title.textContent}, line ${chosen}: ${own.trim() || 'empty'}`);
+    }
+    return [element('div', 'read-lines', [side, element('pre', 'read-text', line ? [text.slice(0, from), element('mark', null, own), text.slice(from + own.length)] : text)]), line];
   }
 
   // `top` is the place in a text of the history, which has its entry.
@@ -124,6 +133,9 @@ function makeReader({ element, world, paths, put, codeHref }) {
       put(github, 'href', href);
       github.title = `The file at commit ${href.split('/')[6].slice(0, 7)}, in a new tab`;
     }
+    title.textContent = found.file;
+    body.removeAttribute('aria-label');
+    put(body, 'aria-labelledby', 'read-title');
     names = new Map();
     let line = null;
     let content;
@@ -134,7 +146,6 @@ function makeReader({ element, world, paths, put, codeHref }) {
     body.replaceChildren(...[found.note && element('p', 'read-say', found.note), content].filter(Boolean));
     body.classList.toggle('code', Boolean(found.text));
     shown = found.file;
-    title.textContent = found.file;
     back.hidden = entry().read < 2;
     if (reader.hidden) {
       reader.hidden = false;

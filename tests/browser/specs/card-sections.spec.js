@@ -1,6 +1,6 @@
 // No section of a card is lower than its content (12e). A class of a small
-// box gave its height to the section "What it does", and only the first line
-// of the description showed: a text that is cut is still in the page, so the
+// box gave its height to the section "What it does", and no line of the
+// description showed: a text that is cut is still in the page, so the
 // tests of the words passed.
 
 const fs = require('node:fs');

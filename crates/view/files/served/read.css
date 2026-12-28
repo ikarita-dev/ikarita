@@ -69,3 +69,7 @@
   .read-head { padding-left: 16px; }
   .read-body:not(.code) { padding: 16px 16px 48px; }
 }
+.read-lines .read-text { flex: 1; }
+/* The line that a place names: its number and its text, over the full width. */
+.read-lines :is(b, mark) { display: block; background: color-mix(in srgb, var(--accent) 20%, var(--bg)); color: var(--text); }
+.read-lines b { margin: 0 -12px; padding: 0 12px; }

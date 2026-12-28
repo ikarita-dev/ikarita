@@ -4,7 +4,7 @@ title: "ikarita spec 34a — read a file in the map"
 description: "A click on a file of the list Parts opens its text over the map of ikarita open: a Markdown file as a formatted document, each other text file with line numbers. How the server finds and opens the file, how a hostile file stays text, the links, the files that ikarita does not show, the limits, the history of the browser, the pages with no server, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T22:35:02+09:00" }
 ---
 
 A person looks at the map and wants to read a file: a document that says
@@ -40,6 +40,9 @@ hostile file stays only text. The local server is in
   (a removed part, line or entry point) stays a link to GitHub, because the
   disk has another text. A folder stays as it is in 12e. The text shows some
   lines above the line with the mark.
+- **The mark of a line**: a quiet background over the number and the text, as
+  wide as the text, also when it scrolls to the side. When the text gets the
+  focus, a screen reader says the file, the number of the line and its words.
 - **The place of the text**: it covers the picture and the card, not the
   list. So the person can click the next file. The bar at the top stays.
 - **The head**: the path of the file, the quiet link `On GitHub`, `Back` when
@@ -224,7 +227,7 @@ The rule cannot find a secret inside another file.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/read.js` and `/read.css`, as the server sends them | 13 352 | 16 000 |
+| `/read.js` and `/read.css`, as the server sends them | 14 064 | 16 000 |
 | more in the style and script of the local page | about 900 | 1 500 |
 | more in the program (release, macOS arm64) | about 350 000 (1.5 %) | none |
 

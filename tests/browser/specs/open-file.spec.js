@@ -14,7 +14,7 @@ test.use({ offline: false });
 
 const FILES = {
   'package.json': '{ "name": "shop" }\n',
-  'lib/index.js': '// Starts the shop.\nimport { cart } from "./cart.js";\nimport { key } from "./secrets.js";\nconsole.log(cart, key);\n',
+  'lib/index.js': '// Starts the shop.\nimport { cart } from "./cart.js";\nimport { key } from "./secrets.js";\n\nconsole.log(cart, key);\n// ' + 'A long line. '.repeat(60) + '\n',
   'lib/cart.js': `export const cart = () => 1;\n${'// a line\n'.repeat(200)}`,
   'lib/secrets.js': 'export const key = 1;\n',
   'README.md': '# The shop\n',
@@ -70,6 +70,22 @@ for (const width of [1440, 390]) {
         await place.click();
         await expect(title(page)).toHaveText('lib/index.js');
         await expect(page.locator('.read-numbers b')).toHaveText('2');
+        // The complete line has the mark, as wide as the text, also after a
+        // scroll to the side; a screen reader hears it.
+        await expect(page.getByRole('group', { name: 'lib/index.js, line 2: import { cart } from "./cart.js";' })).toBeFocused();
+        for (const left of [0, 400]) {
+          const at = await page.locator('.read-body').evaluate((body, x) => {
+            body.scrollLeft = x;
+            const of = (own) => { const { left: from, right, top, height } = own.getBoundingClientRect(); return { from, right, top, height }; };
+            return { body: of(body), room: body.clientWidth, mark: of(body.querySelector('mark')), number: of(body.querySelector('b')), look: getComputedStyle(body.querySelector('mark')).backgroundColor, ground: getComputedStyle(body).backgroundColor };
+          }, left);
+          expect(at.mark.right).toBeGreaterThanOrEqual(at.body.from + at.room - 1);
+          expect(at.number.from).toBeLessThanOrEqual(at.body.from + 1);
+          expect(Math.abs(at.mark.top - at.number.top)).toBeLessThan(1);
+          expect(Math.abs(at.mark.height - at.number.height)).toBeLessThan(1);
+          expect(at.look).not.toBe(at.ground);
+        }
+        await expect(page.locator('.read-text')).toHaveText(FILES['lib/index.js'], { useInnerText: false });
         if (pushed) await expect(github(page)).toHaveAttribute('href', `${base}lib/index.js#L2`);
         else await expect(github(page)).toHaveCount(0);
         // The text has the complete width: nothing of the head goes out.
