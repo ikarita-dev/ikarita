@@ -4,7 +4,7 @@ title: "ikarita spec 34a — read a file in the map"
 description: "A click on a file of the list Parts opens its text over the map of ikarita open: a Markdown file as a formatted document, each other text file with line numbers. How the server finds and opens the file, how a hostile file stays text, the links, the files that ikarita does not show, the limits, the history of the browser, the pages with no server, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T00:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
 ---
 
 A person looks at the map and wants to read a file: a document that says
@@ -30,10 +30,22 @@ hostile file stays only text. The local server is in
   part has a line, the text starts at this line. A part that is a folder, a
   content folder and a removed part have no button. Reason: a text over the
   picture at each click would hide the answer to "what does it impact".
+- **A place in the code** (D1111): in each list of a card (`Uses`, `Used by`,
+  `Code`, the entry points, the steps of an address, the place of a table) a
+  plain click on a place of now, or Enter, opens the text at this line, and
+  the line has its mark. The card is there again when the text closes, with
+  the focus on the place. A click with Cmd, Ctrl or Shift, or with the middle
+  button, opens the place on GitHub when it has an address there (12e). A
+  place with no address opens its text too. A place of the compared point
+  (a removed part, line or entry point) stays a link to GitHub, because the
+  disk has another text. A folder stays as it is in 12e.
 - **The place of the text**: it covers the picture and the card, not the
   list. So the person can click the next file. The bar at the top stays.
-- **The head**: the path of the file, `Back` when another text was open
-  before, and `Close`.
+- **The head**: the path of the file, the quiet link `On GitHub`, `Back` when
+  another text was open before, and `Close`. The link goes to the same file at
+  the commit of the map, and to the line that has the mark, in a new tab; its
+  title says the commit. It shows only when the file has an address (12e): not
+  for a file that is in no commit, and not when the commit is not on GitHub.
 - **A Markdown file** (`.md`, `.mdx`, `.markdown`): headings, lists, tables,
   task lists, code, quotes with their alert words (`Note`, `Warning`),
   footnotes and links. A line has at most 80 characters. The columns of a
@@ -68,9 +80,23 @@ holds the name of a file, so `Share` never sends it.
 
 A shared map, the page of `open --out` and the page in a file of `open`
 ([23c](/spec/23c-open-for-an-agent.md)) have no server. They never hold the text of a file, and they
-have no button `Read the file`. A click on a file with no part gives it the
-focus, as before, and a quiet line under the list says: `To read a file, run
-"ikarita open" on your own computer.`
+have no button `Read the file`. When the map has the address of the project on
+GitHub (`codeLinks.now`, 12e), the files open there (D1111):
+
+- **A file with no part** is a link: its row has the sign `↗` after the name,
+  and a screen reader says `Opens on GitHub in a new tab`. A click at any
+  place of the row, or Enter, opens the file at the commit of the map in a new
+  tab. It is a link of the browser, so Cmd, Ctrl and the middle button work.
+- **A file with a part** keeps its card. In the place of `Read the file` the
+  card has the link `Read the file on GitHub`, to the line of the part.
+- A removed file, and a file that is in no commit, is no link.
+
+With no such address, a click on a file with no part gives it the focus, and a
+quiet line under the list says: `To read a file, run "ikarita open" on your
+own computer.`
+
+The map covers only GitHub here: a project on another host has no address, and
+its page shows the quiet line.
 
 # How the page gets the text
 
@@ -197,7 +223,7 @@ The rule cannot find a secret inside another file.
 
 | What | Bytes | Limit |
 | --- | --- | --- |
-| `/read.js` and `/read.css`, as the server sends them | 12 443 | 16 000 |
+| `/read.js` and `/read.css`, as the server sends them | 13 333 | 16 000 |
 | more in the style and script of the local page | about 900 | 1 500 |
 | more in the program (release, macOS arm64) | about 350 000 (1.5 %) | none |
 
@@ -212,6 +238,11 @@ The rule cannot find a secret inside another file.
   bar at the top, the links, a stopped server, both grounds at 1440, 1024 and
   390 px, a page with no server, a hostile document with no request and no
   violation of the content policy, large files.
+- **How a file opens** (`open-file.spec.js`, the same browsers, 1440 and
+  390 px): a click and the keys on a place, with and without an address on
+  GitHub, the click with a key and with the middle button, the link in the
+  head, a file that cannot show, and the list and the card of a page in a file
+  and of a shared page. The test answers in place of GitHub.
 - By hand: the README files of three public repositories that start with HTML
   (fzf, bat and starship).
 

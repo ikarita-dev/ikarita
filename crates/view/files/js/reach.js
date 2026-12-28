@@ -229,9 +229,10 @@ function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
   };
   const more = others.length > 0 && moreRows(`${rows.length > 0 ? '+' : ''}${approximate(pathsIn(others))}: the code does not say it for sure`, paged(others));
   if (more && rows.length === 0) more.open = true;
+  const use = `${can ? 'can use' : 'uses'} ${used}`;
   const hints = [
-    rows.length > 0 ? `${rows[0].path ? 'Each of these routes' : 'Each route of the app'} ${can ? 'can use' : 'uses'} ${used}.`
-      : `The map found no route that ${can ? 'can use' : 'uses'} ${used} for sure.`,
+    rows.length > 0 ? `${rows[0].path ? 'Each of these routes' : 'Each route of the app'} ${use}.`
+      : `The map found no route that ${use} for sure.`,
     can && '"Can" means: the code of the route can reach it. A request does not always do it.',
   ];
   return [words, [element('p', 'route-hint', hints.filter(Boolean).join(' ')), paged(rows), more]];

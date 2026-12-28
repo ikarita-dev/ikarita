@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-28"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-28
@@ -21,6 +21,7 @@ and the newest entries of the [log](/log.md).
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
 - **Prepared, not published:** `0.1.0-alpha.50` on `release/0.1.0-alpha.50` (with `fix/next-route-urls`): a route
   file of Next.js keeps its URL, and a component with an `&` in its text keeps what it uses (I40, D1109, D1110).
+- **Built, for `0.1.0-alpha.51`:** a click on a file shows the file (D1111), on `fix/click-opens-the-file`.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
@@ -41,7 +42,7 @@ and the newest entries of the [log](/log.md).
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `release/0.1.0-alpha.50` (with
-  `fix/next-route-urls`), the paused branch (above),
+  `fix/next-route-urls`), `fix/click-opens-the-file`, the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.49`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the

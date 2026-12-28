@@ -83,12 +83,12 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "the oldest commit in this clone)",
         " this part after that.`",
         // 12f.
-        "The position names a view that does not exist: ",
+        "view that does not exist: ",
         "The position names a part that is not on this map: ",
         " The page shows home.",
-        "The position names a part that was removed: ",
+        "part that was removed: ",
         " The page shows the place that contained it.",
-        "The position names a part that is not in this picture: ",
+        "part that is not in this picture: ",
         // The button Share of a local page (D192 to D195).
         "'Link copied.'",
         "' Each person who has this link can open the map.'",

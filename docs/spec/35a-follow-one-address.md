@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -132,8 +132,8 @@ What the map does not follow
 - The tables of the function that answers are first, then the ones that the
   address names, then the most used.
 - Each place opens the file at its line in the page of the local server
-  ([34a](/spec/34a-read-files.md)). In a file or a shared map it is a link to
-  the commit, when there is one.
+  ([34a](/spec/34a-read-files.md)), as each other place of a card (D1111). In a
+  file or a shared map it is a link to the commit, when there is one.
 - In `Other files that it passes` a folder opens to its files, each one a link
   in the same way. These places have no line.
 - `can` means: the code of this address can reach it. A request does not

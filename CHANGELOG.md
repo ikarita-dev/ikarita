@@ -13,6 +13,24 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
+## `0.1.0-alpha.51`
+
+New since `0.1.0-alpha.50`: **a click on a file shows the file.**
+
+**Repaired:**
+
+- **A place in a card opens the file in the map.** In the page of `ikarita open`, a click on a place such as
+  `app/store.js:5` went to GitHub. For a private repository this can be only an error page. Now the text opens over the
+  map, at this line. Escape or Back returns to the card. A click with Cmd, Ctrl or the middle button still opens GitHub,
+  and the open file has the link `On GitHub`. Both exist only when the commit is on GitHub.
+- **A file of the list opens on a shared map too.** A click on a file such as `README.md` showed only
+  `To read a file, run "ikarita open"`. Now it opens the file on GitHub in a new tab, when the map knows the address, and
+  the row has the sign `↗`. The card of a part has `Read the file on GitHub`. The same is true for the maps of the page
+  [Examples](https://ikarita.dev/examples) and for the page of `open --out`. For a project on another host, the page
+  still says how to read the file.
+
+A shared map and a page in a file still hold no text of a file.
+
 ## `0.1.0-alpha.50` (2026-12-28)
 
 New since `0.1.0-alpha.49`: **the card shows the description of a part again, and the map reads Next.js and React files that it could not read completely.**

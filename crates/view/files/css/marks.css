@@ -6,9 +6,7 @@
 .m-affected { --mk: var(--affected); }
 .i-usedby { --mk: var(--usedby); }
 .i-uses { --mk: var(--uses); }
-.m-new, .m-changed, .m-removed, .m-affected, .i-usedby, .i-uses {
-  --mk-wash: color-mix(in srgb, var(--mk) var(--wash), var(--box));
-}
+.m-new, .m-changed, .m-removed, .m-affected, .i-usedby, .i-uses { --mk-wash: color-mix(in srgb, var(--mk) var(--wash), var(--box)); }
 
 /* A mark on a box: the border, the fill, the words. The mark stays under
    the pointer; the selected box keeps its border --text. */
@@ -24,15 +22,7 @@
 /* The words of a mark are inside the box, where no line goes (12c): first
    on line 1, where the kind word and the chips show only when they fit
    whole; "description not updated" under a description of one line. */
-.mark-word, .stale-word {
-  flex-shrink: 0;
-  max-width: 100%;
-  padding: 0 6px;
-  border: 1px solid;
-  font: 700 10px/12px var(--mono);
-  white-space: nowrap;
-  pointer-events: none;
-}
+.mark-word, .stale-word { flex-shrink: 0; max-width: 100%; padding: 0 6px; border: 1px solid; font: 700 10px/12px var(--mono); white-space: nowrap; pointer-events: none; }
 .mark-word { border-color: var(--mk); background: var(--mk); color: var(--bg); }
 .box.indirect .mark-word, .box.i-uses .mark-word, .box.m-affected .mark-word { background: var(--box); color: var(--mk); }
 .box.indirect .mark-word { padding: 0 3px; }

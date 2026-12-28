@@ -3,15 +3,7 @@
    controls that each area uses (12a, "The bar"). */
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body {
-  position: relative;
-  min-width: 1024px;
-  display: flex;
-  flex-direction: column;
-  font: 13px/1.45 var(--mono);
-  color: var(--text);
-  background: var(--bg);
-}
+body { position: relative; min-width: 1024px; display: flex; flex-direction: column; font: 13px/1.45 var(--mono); color: var(--text); background: var(--bg); }
 button { font: inherit; color: inherit; border-radius: 0; margin: 0; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -19,12 +11,7 @@ code { font: 0.92em var(--mono); background: var(--code-bg); padding: 0 3px; }
 noscript { display: block; padding: 60px 16px; text-align: center; color: var(--soft); }
 
 /* A tool button. */
-.tool {
-  background: var(--panel);
-  padding: 5px 10px;
-  font-weight: 600;
-  font-size: 13px;
-}
+.tool { background: var(--panel); padding: 5px 10px; font-weight: 600; font-size: 13px; }
 .tool:hover, .tool[aria-pressed="true"], .card-size:hover, .card-button:hover, .crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
 
 /* The small heading of an area, and the kind word of a part. */
@@ -38,19 +25,8 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }
 
 /* A segment: one border around its buttons. */
-.segment {
-  display: inline-flex;
-  background: var(--panel);
-}
-.segment button {
-  border: 0;
-  border-left: 1px solid var(--line-bright);
-  background: none;
-  padding: 5px 11px;
-  font-weight: 600;
-  color: var(--quiet);
-  cursor: pointer;
-}
+.segment { display: inline-flex; background: var(--panel); }
+.segment button { border: 0; border-left: 1px solid var(--line-bright); background: none; padding: 5px 11px; font-weight: 600; color: var(--quiet); cursor: pointer; }
 .segment button:first-child { border-left: 0; }
 .segment button:hover { background: var(--panel-3); color: var(--text); }
 .segment button[aria-pressed="true"] { background: var(--accent-fill); color: var(--bg); }

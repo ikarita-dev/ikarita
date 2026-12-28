@@ -91,7 +91,9 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
      part: the level that it is on, with the part selected.
    - `Read the file`, for a part whose place is in a file. It opens the text
      of this file; only a page of the local server has it
-     ([34a](/spec/34a-read-files.md), D811).
+     ([34a](/spec/34a-read-files.md), D811). A page with no server has the
+     link `Read the file on GitHub` in its place, with the same look, when
+     the place has an address (D1111).
    - `Close`, always. It removes the selection; the card closes at each
      size.
    A button: a 1 px border `--line-bright`, background `--panel`, padding
@@ -380,6 +382,11 @@ The page makes a link from a place with these rules:
   `^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/blob/[0-9a-f]{40}/$`;
   else it takes them as null. So a false snapshot cannot make a link to a
   different site.
+- On the page of the local server, a plain click on a place of now opens the
+  file over the map, also when the place has no address; it then is a button
+  with the look of a link ([34a](/spec/34a-read-files.md), D1111). Reason: an
+  address of a private repository gives an error page to a person who is not
+  signed in, and the tool cannot know it with no network.
 - A link opens in a new tab (`target="_blank"`, `rel="noopener
   noreferrer"`). Its colour is `--teal`, with an underline in
   `--line-bright` 2 px below the text; under the pointer the underline

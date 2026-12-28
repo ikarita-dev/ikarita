@@ -1,26 +1,11 @@
 /* The card (12e): small over the right side of the stage, or large. */
-.card {
-  top: 10px;
-  right: 10px;
-  bottom: 42px;
-  width: 380px;
-  display: flex;
-}
+.card { top: 10px; right: 10px; bottom: 42px; width: 380px; display: flex; }
 .card-body { flex: 1; min-width: 0; overflow-y: auto; padding: 18px 20px 28px; container: card / inline-size; }
 .card-content { font-size: 13px; color: var(--text); }
 /* The ground of the button of the size: the text of a scrolled card goes
    under it, and the head stays above it. */
 .card-content::before { content: ""; position: sticky; top: -18px; z-index: 1; display: block; height: 42px; margin: -18px -20px -24px; background: var(--raise); }
-.card-size {
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  background: var(--raise);
-}
+.card-size { top: 8px; right: 8px; z-index: 2; justify-content: center; width: 28px; height: 28px; padding: 0; background: var(--raise); }
 .card-size path { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; }
 
 .card-fold { right: 42px; }
@@ -29,41 +14,18 @@
 /* The head: 52 px of room at its right for the two buttons. */
 .card-head { position: relative; z-index: 1; padding-right: 52px; }
 .card-kind { flex-wrap: wrap; gap: 6px; margin-top: 5px; }
-.card-label {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-}
+.card-label { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 .card-marks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
 .card-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.card-button {
-  padding: 5px 11px;
-  background: var(--panel);
-  font-weight: 600;
-  color: var(--text);
-}
+.card-button { padding: 5px 11px; background: var(--panel); font-weight: 600; color: var(--text); text-decoration: none; }
 .card-button.primary { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--bg); }
 .card-button.primary:hover { opacity: 0.88; }
 
 .card-section { margin-top: 14px; padding: 14px 0 2px; border-top: 1px solid var(--line); }
 .card-heading { gap: 7px; margin: 0 0 8px; }
-.count-chip {
-  padding: 0 5px;
-  border: 1px solid var(--line);
-  background: var(--panel-3);
-  font-weight: 600;
-  letter-spacing: 0;
-}
+.count-chip { padding: 0 5px; border: 1px solid var(--line); background: var(--panel-3); font-weight: 600; letter-spacing: 0; }
 .card-section p { margin: 0 0 8px; }
-.block {
-  margin: 0 0 8px;
-  padding: 6px 8px;
-  overflow-x: auto;
-  background: var(--code-bg);
-  font: 0.92em/1.4 var(--mono);
-}
+.block { margin: 0 0 8px; padding: 6px 8px; overflow-x: auto; background: var(--code-bg); font: 0.92em/1.4 var(--mono); }
 .text-block + .text-block, .used-group + .used-group { margin-top: 10px; }
 .text-from { margin-bottom: 2px; font-size: 12px; }
 .no-description { color: var(--text); }
@@ -77,13 +39,7 @@
 .fact { padding: 2px 0; }
 .fact code { color: var(--soft); }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag {
-  padding: 0 7px;
-  border: 1px solid var(--line);
-  background: var(--panel-3);
-  font-size: 11px;
-  font-weight: 600;
-}
+.tag { padding: 0 7px; border: 1px solid var(--line); background: var(--panel-3); font-size: 11px; font-weight: 600; }
 
 /* Entry points and pages. */
 .entry { padding: 4px 0; }
@@ -91,14 +47,7 @@
 .entry-badge { flex-shrink: 0; min-width: 34px; text-align: center; }
 .entry-label { font-size: 12px; font-weight: 500; }
 .entry-place { padding-left: 42px; }
-.item-chip {
-  padding: 0 5px;
-  border: 1px solid var(--mk);
-  background: var(--mk-wash);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--mk);
-}
+.item-chip { padding: 0 5px; border: 1px solid var(--mk); background: var(--mk-wash); font-size: 11px; font-weight: 600; color: var(--mk); }
 
 .more-items summary { padding: 4px 0; font-size: 12px; color: var(--soft); cursor: pointer; }
 
@@ -114,12 +63,7 @@
 .neighbour-head { gap: 8px; }
 .line-sample { width: 26px; border-top: 2px solid var(--accent); opacity: var(--rest); }
 .line-sample.approximate { border-top-style: dashed; }
-.part-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-}
+.part-link { padding: 0; border: 0; background: none; text-align: left; }
 .neighbour-part, .used-part { font-size: 12.5px; font-weight: 600; color: var(--text); }
 .part-link:hover { text-decoration: underline; }
 .entry-label.card-button { padding: 1px 7px; text-align: left; }
@@ -132,12 +76,8 @@
 
 /* A place in the code. */
 .place { font-size: 11px; }
-.place.link {
-  color: var(--teal);
-  text-decoration: underline;
-  text-decoration-color: var(--line-bright);
-  text-underline-offset: 2px;
-}
+button.place { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.place.link { color: var(--teal); text-decoration: underline; text-decoration-color: var(--line-bright); text-underline-offset: 2px; }
 .place.link:hover { text-decoration-color: currentColor; }
 .stable-name { margin-top: 4px; font-size: 12px; }
 

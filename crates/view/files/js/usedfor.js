@@ -32,7 +32,7 @@ function usedForSection(part, world) {
   for (const user of rows) {
     // A folder of the picture only groups boxes: it is not in the path.
     const path = partsAbove(user, world.parts).filter((up) => !up.folder).map((up) => up.label).join(' › ');
-    groups.set(path, [...(groups.get(path) || []), user]);
+    addTo(groups, path, user);
   }
   const row = (user) => element('li', 'used-row', [
     partLink(user, 'used-part', world.go),
@@ -48,7 +48,7 @@ function usedForSection(part, world) {
     return element('li', 'used-group', [
       path && element('div', 'used-path', `${path} ›`),
       element('ul', 'used-rows', [
-        ...shown.sort((a, b) => codeOrder(a.label, b.label)).map(row),
+        ...shown.sort(byLabel).map(row),
         more && element('li', 'used-row used-more', withCode(more)),
       ]),
     ]);

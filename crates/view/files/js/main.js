@@ -130,7 +130,7 @@ const startMap = (function (data) {
     get reach() { return reach(); },
     ways: readWays(data),
     limits: limitsOf(data.now.notLookedFor, models.plain, parts),
-    leftOut: (data.now.leftOut || []).reduce((all, item) => all.set(item.app, [...(all.get(item.app) || []), item]), new Map()),
+    leftOut: (data.now.leftOut || []).reduce((all, item) => addTo(all, item.app, item), new Map()),
     // A related part in the card: its box in the view, else the part (12e).
     go: (name) => (boxesOf(svg, name).length > 0 ? select(name) : showPart(name)),
     open: openLevel,
@@ -143,7 +143,7 @@ const startMap = (function (data) {
   world.edit = (part, texts) => texts;
   const why = atServer?.({ data, svg, world, models, parts, state, go, drawMap });
   const tree = makeTree(byId('aside'), {
-    models, top, home: data.homeOpen, read: world.read, removed, open: openLevel, markOf: treeMark,
+    models, top, home: data.homeOpen, read: world.read, links, removed, open: openLevel, markOf: treeMark,
     isBox: (key) => quiet.has(key) || (levels.has(key) && key.startsWith('dir:')),
     show: (name) => (name === null ? levelOne() : showPart(name)),
     canOpen: (name) => name !== '' && insideOf(levelOf(name), inChange()) > 0,

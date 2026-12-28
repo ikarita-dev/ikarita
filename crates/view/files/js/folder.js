@@ -27,7 +27,7 @@ function folderGroup(place, part, look) {
 // `Inside` of a folder: each item as a link, by label, and the relations
 // between them.
 function insideSection(part, world) {
-  const items = part.folder.items.map((name) => world.parts.get(name)).sort((a, b) => codeOrder(a.label, b.label));
+  const items = part.folder.items.map((name) => world.parts.get(name)).sort(byLabel);
   const count = part.folder.relations;
   return section('inside-items', 'Inside', items.length, [
     element('ul', 'inside-list', items.map((item) => element('li', null, partLink(item, 'inside-part', world.show)))),

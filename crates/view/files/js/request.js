@@ -8,7 +8,7 @@ const QUIET_HEIGHT = 42;
 // The outline of a folder or a file, 14 × 11 px, as in the list.
 function pathIcon(folder) {
   const paths = folder ? ['M0.5 0.5H5L6.5 2.5H13.5V10.5H0.5Z', 'M0.5 4H13.5'] : ['M2.5 0.5H8L11.5 4V10.5H2.5Z'];
-  return svgNode('svg', { class: 'icon folder-icon', width: 14, height: 11, 'aria-hidden': 'true' }, paths.map((d) => svgNode('path', { d })));
+  return iconOf('icon folder-icon', paths);
 }
 
 // A name with a quiet final `/`, after its icon.

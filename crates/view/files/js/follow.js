@@ -137,7 +137,7 @@ function tableList(names, { uses }, items) {
   const rank = (name) => (written.has(name) ? 0 : 1);
   for (const name of [...names].sort((a, b) => rank(a) - rank(b))) {
     const [folder] = homes.find(([, own]) => own.has(name));
-    folders.set(folder, [...(folders.get(folder) || []), name]);
+    addTo(folders, folder, name);
   }
   // The last name of a folder, when no other one has it.
   const last = (folder) => folder.split('/').slice(-2).join('/');
@@ -211,9 +211,6 @@ function stepWords(step, { answer: first, builders, items }, world) {
 
 const firstRows = (rows, first, one) => [rows.slice(0, first), rows.length > first && moreRows(`+${plural(rows.length - first, one)}`, rows.slice(first))];
 
-// A place that opens its file: over the map on the local page, at its line.
-const placeLink = (world, place, text) => (world.read ? actionButton('place link', breakable(text), () => world.read(place.path, place.line)) : placeNode(world.links, place));
-
 // The places of a step, first one for each name. With more than one name in
 // the step, each place has its own.
 function stepPlaces({ items }, world) {
@@ -230,7 +227,7 @@ function stepPlaces({ items }, world) {
   const said = new Set();
   const isNew = new Set([...places.values()].filter(({ names }) => names.filter((name) => !said.has(name) && said.add(name)).length > 0));
   const rows = [...places].sort(([, a], [, b]) => (b === first) - (a === first) || isNew.has(b) - isNew.has(a)).map(([text, place]) => element('div', 'way-place', [
-    placeLink(world, place, text),
+    placeNode(world, place),
     element('span', 'way-names', ` ${[...new Set(place.names)].join(', ')}`),
   ]));
   return firstRows(rows, 3, 'more place');
@@ -243,11 +240,11 @@ function passedSection({ items, reached }, world) {
   const folders = new Map();
   for (const path of reached.keys()) {
     const folder = folderOf(path);
-    if (!named.has(path)) folders.set(folder, [...(folders.get(folder) || []), path]);
+    if (!named.has(path)) addTo(folders, folder, path);
   }
   const all = [...folders].sort((a, b) => b[1].length - a[1].length || codeOrder(a[0], b[0]));
   const rows = all.map(([folder, files]) => moreRows([breakable(folder), element('span', 'way-names', ` ${plural(files.length, 'file')}`)],
-    files.map((path) => element('div', 'way-place', placeLink(world, { path, line: null }, path)))));
+    files.map((path) => element('div', 'way-place', placeNode(world, { path, line: null })))));
   return rows.length > 0 && section('passes', 'Other files that it passes', all.reduce((sum, [, files]) => sum + files.length, 0), firstRows(rows, 5, 'more folder'));
 }
 

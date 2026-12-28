@@ -33,9 +33,9 @@ atServer = ({ data, svg, world, models, parts, state, go, drawMap }) => {
   // The edit of a description (29c, D526).
   world.edit = globalThis.{{NAME}}Editor?.({ element, describe }, data, () => go({ ...state }, { replace: true })) || world.edit;
   // The text of a file (`read.js`, 34a).
-  world.read = globalThis.{{NAME}}Reader?.({ element, paths });
+  world.read = globalThis.{{NAME}}Reader?.({ element, world, paths, put, codeHref });
   // The reasons of the changes (`why.js`).
-  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths,
+  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, placeNode, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths,
     move: (next, how) => go({ ...state, ...next }, how) });
 };
 

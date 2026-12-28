@@ -214,16 +214,14 @@ function comparedWords(compared, uncommitted) {
 
 // The tooltip: the full commit and the time.
 function comparedTitle(compared) {
-  return [compared.commit, compared.time].filter(Boolean).join(' · ');
+  return dotted([compared.commit, compared.time]);
 }
 
 // The mark of a row of the tree (12c, "The marks in the tree").
 function markInTree(name, view, change, removed, impact) {
   const item = view === 'change' && change ? change.part(name) : null;
   const kind = item?.change ? item.change : (view === 'change' && removed.has(name) && 'removed');
-  if (CHANGE_MARKS[kind] && kind !== 'may-be-affected') {
-    return { ...CHANGE_MARKS[kind], sign: CHANGE_MARKS[kind].word[0], light: false };
-  }
+  if (CHANGE_MARKS[kind] && kind !== 'may-be-affected') return { ...CHANGE_MARKS[kind], sign: CHANGE_MARKS[kind].word[0], light: false };
   if (item?.changedInside) return { cls: 'm-changed', word: CHANGED_INSIDE, sign: '~', light: true };
   const mark = view === 'impact' && impact ? impact.boxes.get(name) : null;
   return mark && { cls: mark.uses ? 'i-uses' : 'i-usedby', word: impactWord(mark), sign: mark.uses ? '▼' : '▲', light: !mark.direct };

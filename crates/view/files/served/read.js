@@ -8,7 +8,7 @@
 const PLAIN = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'ul', 'li', 'em', 'strong', 'del', 'code', 'br', 'hr', 'thead', 'tr', 'sup']);
 const OUTSIDE = /^(https?:\/\/|mailto:)/i;
 
-function makeReader({ element, paths }) {
+function makeReader({ element, world, paths, put, codeHref }) {
   const main = document.getElementById('main');
   const stage = document.getElementById('stage');
   const key = document.querySelector('meta[name="{{NAME}}-key"]').content;
@@ -20,8 +20,10 @@ function makeReader({ element, paths }) {
     return node;
   };
   const back = button('Back', () => window.history.back());
+  // The same file on GitHub, at the commit of the map.
+  const github = element('a', 'read-github', 'On GitHub', { target: '_blank', rel: 'noopener noreferrer' });
   const reader = element('section', 'read', [
-    element('div', 'read-head', [title, back, button('Close', () => close())]), body], { 'aria-labelledby': 'read-title' });
+    element('div', 'read-head', [title, github, back, button('Close', () => close())]), body], { 'aria-labelledby': 'read-title' });
   reader.hidden = true;
   main.append(reader);
 
@@ -98,9 +100,8 @@ function makeReader({ element, paths }) {
   }
 
   // The numbers are one text next to the text, so a long file stays fast.
-  function lines(text, at) {
+  function lines(text, chosen) {
     const count = text.replace(/\n$/, '').split('\n').length;
-    const chosen = Number((/^L(\d+)/.exec(at || '') || [])[1]) || 0;
     const numbers = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => `${from + i}\n`).join('');
     const line = chosen > 0 && chosen <= count ? element('b', null, `${chosen}\n`) : null;
     const side = element('pre', 'read-numbers', line ? [numbers(1, chosen - 1), line, numbers(chosen + 1, count)] : numbers(1, count), { 'aria-hidden': 'true' });
@@ -114,13 +115,21 @@ function makeReader({ element, paths }) {
       if (read) window.history.replaceState({ ...entry(), top: body.scrollTop }, '');
       window.history.pushState({ read: read + 1, file: found.file }, '');
     }
+    const chosen = Number(/^L(\d+)/.exec(at || '')?.[1]) || null;
+    // A file that is in no commit has no address.
+    const href = world.nodes.get(paths.get(found.file))?.sign !== '?' && codeHref(world.links, { path: found.file, line: chosen });
+    github.hidden = !href;
+    if (href) {
+      put(github, 'href', href);
+      github.title = `The file at commit ${href.split('/')[6].slice(0, 7)}, in a new tab`;
+    }
     names = new Map();
     let line = null;
     let content;
     if (found.message) content = element('p', 'read-say', found.message);
     else if (found.tree) content = element('article', 'read-document', found.tree.map(draw));
     else if (found.text === '') content = element('p', 'read-say', 'This file is empty.');
-    else [content, line] = lines(found.text, at);
+    else [content, line] = lines(found.text, chosen);
     body.replaceChildren(...[found.note && element('p', 'read-say', found.note), content].filter(Boolean));
     body.classList.toggle('code', Boolean(found.text));
     shown = found.file;
@@ -155,6 +164,8 @@ function makeReader({ element, paths }) {
     } catch (error) {
       found = { message: 'The map server stopped. Run {{NAME}} open again to read a file.' };
     }
+    // Back from the text before is not complete yet: its entry goes first.
+    if (leaving) await new Promise((next) => { window.addEventListener('popstate', next, { once: true }); });
     if (mine === last) show({ file, ...found }, at, top);
   }
 
@@ -197,11 +208,16 @@ function makeReader({ element, paths }) {
     close();
   }, true);
 
-  // `read(file, line)` from a row or from a card; `read(null)` when the map
-  // goes to another position.
-  return (file, line) => {
+  // `read(file, line)` from a row, or from a card with its click; `read(null)`
+  // when the map goes to another position.
+  return (file, line, event) => {
     if (file === null) return close(false);
-    const active = document.activeElement;
+    const from = event?.currentTarget;
+    // The browser opens the link to GitHub in a new tab.
+    if (from?.href && (event.metaKey || event.ctrlKey || event.shiftKey)) return undefined;
+    event?.preventDefault();
+    // Safari gives no focus to a button or a link at a click.
+    const active = from || document.activeElement;
     opener = active === document.body ? null : active;
     return load(file, line ? `L${line}` : null);
   };

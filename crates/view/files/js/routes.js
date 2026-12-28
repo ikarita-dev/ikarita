@@ -36,7 +36,7 @@ function filesSection(part, world) {
     const path = `${pathOf(part)}/${child.label}`;
     const chosen = [...world.parts.values()].filter((item) => item.role === 'data' && chooser(item) === path).map((item) => item.label);
     const count = (users.get(path) || []).size;
-    return [chosen.length > 0 && `chooses ${chosen.join(', ')}`, count && plural(count, 'part uses it', 'parts use it')].filter(Boolean).join(' · ');
+    return dotted([chosen.length > 0 && `chooses ${chosen.join(', ')}`, count && plural(count, 'part uses it', 'parts use it')]);
   });
 }
 
@@ -142,7 +142,7 @@ function routesSection(part, world) {
   // Only some frameworks name the page of a route.
   const paged = rows.some(({ page }) => page !== '—');
   const hint = paged && element('p', 'route-hint', 'At the left the URL, at the right the page that it shows (— is no page).');
-  const own = parseInt(part.facts.find((fact) => fact.name === 'urls').value, 10);
+  const own = parseInt(hasFact(part, 'urls').value, 10);
   const others = new Set(rows.map((row) => row.path)).size - own;
   const where = others > 0 && element('p', 'route-hint', `${part.label} has ${own} of them. ${others === 1 ? '1 is in another file' : `${others} are in other files`}.`);
   return findSection('routes', 'All routes', [where, hint], (finds) => {

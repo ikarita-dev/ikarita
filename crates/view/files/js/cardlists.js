@@ -51,7 +51,7 @@ function neighbourSection(cls, title, items, indirect, world) {
         partLink(world.parts.get(part), 'neighbour-part', world.go),
       ]),
       element('div', 'how', withCode(`${how}: ${foundWords(line, direct, reads)}`)),
-      element('div', 'places', (direct ? direct.found : []).map((found) => placeNode(world.links, found.place, false))),
+      element('div', 'places', (direct ? direct.found : []).map((found) => placeNode(world, found.place))),
     ]);
   });
   return section(cls, title, items.length, [
@@ -104,7 +104,7 @@ function entrySection(part, world) {
         : actionButton('entry-label card-button', ['Follow ', breakable(item.label.replace(/^ANY /, ''))], followRoute(owner, numberOf(item), world)),
       change && element('span', `item-chip m-${change}`, change),
     ]),
-    element('div', 'entry-place', [owner !== part && element('div', null, partLink(owner, 'owner', world.go)), placeNode(world.links, item.place, change === 'removed')]),
+    element('div', 'entry-place', [owner !== part && element('div', null, partLink(owner, 'owner', world.go)), placeNode(world, item.place, change === 'removed')]),
   ]);
   const list = (some) => longList('entry-list', some.map(row));
   items.sort(itemOrder);

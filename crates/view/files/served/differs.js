@@ -27,7 +27,7 @@ function tableWords(word, names) {
   return names.length === 1 || (names.length < 4 && text.length <= 24) ? text : `${word} ${names.length} ${word === 'calls' ? 'services' : word === 'shows' ? 'pages' : 'tables'}`;
 }
 
-function makeDiffers({ element, append, actionButton, section, plural, moreRows, nearestApp, holdsPath, svg, world }) {
+function makeDiffers({ element, append, actionButton, section, plural, moreRows, placeNode, nearestApp, holdsPath, svg, world }) {
   const get = globalThis.{{NAME}}Ask;
   const answers = new Map();
   const ask = (commit) => {
@@ -90,7 +90,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       }
     }
     const list = (title, rows) => element('div', 'table-users', [element('h4', 'table-title', [title, element('span', 'count-chip', rows.length)]), rows.length > 0 ? firstRows(rows, FIRST, 'more address', 'more addresses') : element('p', 'none-here', 'The map found none.')]);
-    const link = (place) => element('span', 'way-place', actionButton('place link', breakable(`${place.path}:${place.line}`), () => world.read(place.path, place.line)));
+    const link = (place) => element('span', 'way-place', placeNode(world, place));
     const { places = [], words, was, columns, foreignKeys } = made.get(name) || {};
     return element('div', 'table-card', [
       element('b', 'table-name', breakable(name, /(?<=_)/)),

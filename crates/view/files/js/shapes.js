@@ -43,9 +43,12 @@ function partIcon(part) {
     outside: ['M4 0H14L10 11H0Z'],
     job: ['M0 0H9.5L14 5.5L9.5 11H0Z'],
   }[key] || ['M0 2.4A7 2.4 0 0 1 14 2.4V8.6A7 2.4 0 0 1 0 8.6Z', 'M0 2.4A7 2.4 0 0 0 14 2.4'];
-  return svgNode('svg', { class: 'icon', width: 14, height: 11, 'aria-hidden': 'true' },
-    paths.map((d, at) => svgNode('path', at ? { class: 'extra', d } : { d })));
+  return iconOf('icon', paths);
 }
+
+// An icon of the list, 14 × 11 px.
+const iconOf = (look, paths) => svgNode('svg', { class: look, width: 14, height: 11, ...UNSAID },
+  paths.map((d, at) => svgNode('path', at ? { class: 'extra', d } : { d })));
 
 // The sign and the name of an outside service and a job (D216), and the
 // sign of a folder (20b).

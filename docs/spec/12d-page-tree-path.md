@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:44:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -211,7 +211,7 @@ OUTSIDE THE FOLDER
 | a click on a folder row that is a folder box of the map | shows the box, as the row of a part (D255) |
 | a click on the row of a folder with a quiet box | expands it and selects the quiet box, with its card; when it is selected and expanded, closes it (D759, D778) |
 | a click on another row with rows below it | expands or closes it; it changes no position (D167) |
-| a click on a file with no part | gives it the focus, which shows its reason, and opens its text over the map; it changes no position (D755, D810, [34a](/spec/34a-read-files.md)). A page with no server says how to read it |
+| a click on a file with no part | gives it the focus, which shows its reason, and opens its text over the map; it changes no position (D755, D810, [34a](/spec/34a-read-files.md)). On a page with no server the row is a link to the file on GitHub, with the sign `↗` (D1111); with no address there, the page says how to read it |
 | a click on a folder that does not open, or on a removed file | gives it the focus, which shows its reason; it changes no position (D755) |
 | a double click on the row of a part with parts inside | opens the part, and goes through a folder that is alone (D243, [The map of a level](/spec/12b-page-map.md)) |
 | a double click on another folder row | expands or closes it one time: the second click does nothing |

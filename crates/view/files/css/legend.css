@@ -3,14 +3,7 @@
 .views button[aria-selected="true"] { background: var(--accent-fill); color: var(--bg); }
 
 .note .tallies { display: inline-flex; gap: 6px; margin-right: 10px; }
-.note .tally {
-  padding: 0 6px;
-  border: 1px solid var(--mk);
-  background: var(--mk-wash);
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--mk);
-}
+.note .tally { padding: 0 6px; border: 1px solid var(--mk); background: var(--mk-wash); font-weight: 700; white-space: nowrap; color: var(--mk); }
 .note .impact-line { color: var(--soft); }
 .note .impact-sign { font-weight: 700; color: var(--mk); }
 .note .tally.zero { border-color: var(--line-bright); background: none; font-weight: 500; color: var(--quiet); }
@@ -20,55 +13,23 @@
 .facts .legend-button:hover, .facts .legend-button[aria-expanded="true"] { border-color: var(--text); }
 .facts .legend-button[aria-expanded="true"] { background: var(--text); }
 
-.legend {
-  left: 12px;
-  bottom: 40px;
-  z-index: 3;
-  width: 400px;
-  max-width: calc(100vw - 24px);
-  max-height: calc(100% - 60px);
-  overflow-y: auto;
-  padding: 0 16px 14px;
-}
+.legend { left: 12px; bottom: 40px; z-index: 3; width: 400px; max-width: calc(100vw - 24px); max-height: calc(100% - 60px); overflow-y: auto; padding: 0 16px 14px; }
 /* The page scrolls sideways below 1024 px (12a): the panel does not. */
 @media (max-width: 1023px) { .legend { position: fixed; max-height: 70vh; } }
 /* The head stays when the list scrolls. */
 .legend-head { position: sticky; top: 0; justify-content: space-between; padding: 10px 0 8px; background: var(--raise); }
 .legend-heading { margin: 0; }
-.legend-entries li {
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 9px;
-  align-items: start;
-  padding: 3px 0;
-  font-size: 12px;
-  color: var(--soft);
-}
+.legend-entries li { display: grid; grid-template-columns: 30px 1fr; gap: 9px; align-items: start; padding: 3px 0; font-size: 12px; color: var(--soft); }
 .legend-entries .role-sign { margin: 3px 0 0 7px; }
 .legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
 /* The last line: the tool and its version, quiet (D345). */
-.legend-version {
-  margin: 10px 0 0;
-  padding-top: 8px;
-  border-top: 1px solid var(--line);
-  font: 400 10.5px/14px var(--mono);
-}
+.legend-version { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font: 400 10.5px/14px var(--mono); }
 
 /* Under it, when the committed map is older: a line and a dot on
    `Legend` in the colour of `not updated` (D497). */
 .legend-older { margin: 6px 0 0; font-size: 12px; color: var(--earth); }
 .facts .legend-button.older { position: relative; }
-.legend-button.older::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 8px;
-  height: 8px;
-  border: 2px solid var(--bg);
-  border-radius: 50%;
-  background: var(--earth);
-}
+.legend-button.older::after { content: ""; position: absolute; top: -4px; right: -4px; width: 8px; height: 8px; border: 2px solid var(--bg); border-radius: 50%; background: var(--earth); }
 
 /* The samples of the legend. */
 .sample { display: inline-block; margin-top: 2px; }
@@ -85,33 +46,8 @@
 .sample.box.folder { border: 1px solid var(--box-line); background: linear-gradient(var(--box-line), var(--box-line)) 0 3px / 10px 1px no-repeat, var(--box); }
 .sample.line.m-new { border-top-color: var(--new); opacity: 1; }
 .sample.line.m-removed { border-top: 2px dashed var(--removed); opacity: 1; }
-.sign-sample {
-  left: 7px;
-  top: -7px;
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--mk);
-  background: var(--raise);
-  font: 700 10px/10px var(--mono);
-  text-align: center;
-  color: var(--mk);
-}
+.sign-sample { left: 7px; top: -7px; width: 12px; height: 12px; border: 1px solid var(--mk); background: var(--raise); font: 700 10px/10px var(--mono); text-align: center; color: var(--mk); }
 .sample.frame { position: relative; width: 26px; height: 18px; border: 1px solid var(--line-bright); border-radius: 5px; background: var(--frame-fill); }
-.sample.frame::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 2px;
-  width: 11px;
-  height: 6px;
-  border: 1px solid var(--box-line);
-}
-.word-sample {
-  justify-self: start;
-  padding: 0 6px;
-  border: 1px solid var(--earth);
-  background: var(--box);
-  font: 600 10px/14px var(--mono);
-  color: var(--earth);
-}
+.sample.frame::before { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 6px; border: 1px solid var(--box-line); }
+.word-sample { justify-self: start; padding: 0 6px; border: 1px solid var(--earth); background: var(--box); font: 600 10px/14px var(--mono); color: var(--earth); }
 .word-sample.none { padding: 0; border: 0; background: none; font: italic 400 11px/14px var(--mono); }

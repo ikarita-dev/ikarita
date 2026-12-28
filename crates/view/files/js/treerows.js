@@ -60,7 +60,7 @@ const treeModel = (function (data, changed) {
       const why = part ? [!same && part.label, words[word]].filter(Boolean).join(', ')
         : (words[word] ?? (folder || !owner ? '' : `part of ${partName(owner)}`));
       const node = add(parent, part ? part.name : `${folder ? 'dir:' : '/'}${path}`, name + slash,
-        { part, folder, sign, why, title: [path + slash, part ? partName(part) : why].filter(Boolean).join(' · ') });
+        { part, folder, sign, why, title: dotted([path + slash, part ? partName(part) : why]) });
       paths.set(path, node.key);
       if (isLost(found[0])) nodes.get(parent).lost = true;
       if (!parts[found[0]] && found.some(isLost)) node.lost = true;
@@ -75,7 +75,7 @@ const treeModel = (function (data, changed) {
   read('', rows.slice(first.length), '', root);
   if (left.size > 0) {
     add(null, OUTSIDE, 'Outside the folder');
-    [...left].sort((a, b) => codeOrder(a.label, b.label) || codeOrder(a.name, b.name)).forEach((part) => addPart(OUTSIDE, part));
+    [...left].sort((a, b) => byLabel(a, b) || codeOrder(a.name, b.name)).forEach((part) => addPart(OUTSIDE, part));
   }
 
   // A folder whose only row is a folder is one row with it, as on GitHub;

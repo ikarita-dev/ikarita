@@ -20,7 +20,7 @@ function labelLines(label, room) {
 function levelText(part, ending, width, readers) {
   const wraps = part.label.length * LABEL_CHAR > width - 22;
   // The way in says in the green mark that a click shows its routes (33a).
-  const [urls, most] = part.facts.find((fact) => fact.name === 'urls')?.value.split(/, (.*)/s) || [];
+  const [urls, most] = hasFact(part, 'urls')?.value.split(/, (.*)/s) || [];
   const words = urls ? most?.replace('of them ', '') : part.line || part.description?.summary;
   const facts = !isCode(part) || hasFacts(part);
   return [

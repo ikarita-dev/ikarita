@@ -26,9 +26,9 @@ function limitsOf(notLookedFor, model, parts) {
   return all;
 }
 
-function limitSection(limits, links) {
+function limitSection(limits, world) {
   return limits && section('limits', 'Not looked for here', null, element('ul', 'limit-list', limits.map(({ text, places }) => element('li', 'limit', [
     element('span', null, withCode(text)),
-    element('div', 'places', places.map((place) => placeNode(links, place, false))),
+    element('div', 'places', places.map((place) => placeNode(world, place))),
   ]))));
 }

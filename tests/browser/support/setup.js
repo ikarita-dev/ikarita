@@ -208,6 +208,7 @@ module.exports = async function setup() {
     'older-twenty-one': lockPlain(snapshotTwentyOne(), scratch, 'older-twenty-one'),
     'map-older': lockPlain(plainOfPage(pages.olderMap), scratch, 'map-older'),
     smallest: lockPlain(plainOfPage(pages['smallest-rust-table']), scratch, 'smallest'),
+    github: lockPlain(plainOfPage(pages.shopGithub), scratch, 'github'),
     unknown: lockPlain(`${JSON.stringify({ ...JSON.parse(fleetPlain), snapshot: 99 })}\n`, scratch, 'unknown'),
   };
   const service = await startService(path.join(scratch, 'service'), locks, {
@@ -215,6 +216,7 @@ module.exports = async function setup() {
     hostile: { lock: 'hostile', version: 'this', days: 30 },
     'map-older': { lock: 'map-older', version: 'this', days: 30 },
     smallest: { lock: 'smallest', version: 'this', days: 30 },
+    github: { lock: 'github', version: 'this', days: 30 },
     unknown: { lock: 'unknown', version: 'this', days: 30 },
     ...Object.fromEntries(olderVersions().map((version) => [`older-${version}`, { lock: olderForm(version), version, days: 30 }])),
     'expired-chromium': { lock: 'fleet', version: 'this', days: 1 },

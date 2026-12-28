@@ -84,7 +84,7 @@ function signPoint(path, frame) {
 // A square of 14 × 14 points with the sign in its middle.
 function addSign(line, text, frame) {
   const point = signPoint(pick(line, '.path'), frame);
-  line.appendChild(svgNode('g', { class: 'sign', 'aria-hidden': 'true' }, [
+  line.appendChild(svgNode('g', { class: 'sign', ...UNSAID }, [
     svgNode('rect', { x: point.x - 7, y: point.y - 7, width: 14, height: 14 }),
     svgNode('text', { x: point.x, y: point.y + 4 }, text),
   ]));

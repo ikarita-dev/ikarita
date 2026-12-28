@@ -45,11 +45,12 @@ function canonical(position, homeOpen) {
 // "From a position to what the page shows" (12f).
 function resolvePosition(found, map) {
   const notices = [];
+  const say = (what) => notices.push(`The position names a ${what}`);
   const home = { view: 'structure', open: map.homeOpen, sel: null };
   const absent = (item) => `The position names a part that is not on this map: ${item.shown}.`;
   let view = 'structure';
   if (found.view && VIEWS.includes(found.view.value)) view = found.view.value;
-  else if (found.view) notices.push(`The position names a view that does not exist: ${found.view.shown}.`);
+  else if (found.view) say(`view that does not exist: ${found.view.shown}.`);
   let open = map.homeOpen;
   let sel = null;
   // Only the local server has the commits (36a).
@@ -67,7 +68,7 @@ function resolvePosition(found, map) {
   else if (name !== undefined && map.isRemoved(name)) {
     ({ open } = map.removedPlace(name));
     if (view === 'change') sel = map.removedPlace(name).box;
-    else notices.push(`The position names a part that was removed: ${name}. The page shows the place that contained it.`);
+    else say(`part that was removed: ${name}. The page shows the place that contained it.`);
   } else if (name !== undefined && !map.isPart(name)) {
     return lost(absent(found.open));
   } else if (name !== undefined && !map.hasLevel(name)) {
@@ -85,7 +86,7 @@ function resolvePosition(found, map) {
       open = map.isRemoved(chosen) ? map.removedPlace(chosen).open : map.levelOf(chosen);
     }
     if (map.onLevel(open, chosen, view)) sel = chosen;
-    else notices.push(`The position names a part that is not in this picture: ${chosen}.`);
+    else say(`part that is not in this picture: ${chosen}.`);
   }
   return { position: { view, open, sel, commit }, notices };
 }

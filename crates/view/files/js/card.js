@@ -29,10 +29,12 @@ function cardHead(part, removed, box, world) {
   const inside = box && !outside && !box.matches('.open-part') && !removed
     ? insideOf(world.levels.get(part.name), world.view === 'change') : 0;
   const { path, line } = part.code;
+  const file = !removed && path && !hasFiles(part);
+  const href = file && codeHref(world.links, part.code);
   return append(head, element('div', 'card-buttons', [
     inside > 0 && cardButton(`Open · ${plural(inside, 'part')} inside`, true, (keyboard) => world.open(part.name, keyboard)),
     outside && cardButton('Go to this part', true, () => world.show(part.name)),
-    world.read && !removed && path && !hasFiles(part) && cardButton('Read the file', false, () => world.read(path, line)),
+    file && world.read ? actionButton('card-button', 'Read the file', (event) => world.read(path, line, event)) : href && codeLink('Read the file on GitHub', { href }, 'card-button'),
     cardButton('Close', false, () => world.close()),
   ]));
 }
@@ -101,10 +103,10 @@ function cardSections(part, removed, world) {
     part.tags.length > 0 && section('tags', 'Tags', null, element('div', 'tag-list', part.tags.map((tag) => element('span', 'tag', tag)))),
     !removed && entrySection(part, world),
     section('code', 'Code', null, [
-      element('div', null, placeNode(world.links, hasFiles(part) || (hasFacts(part) && part.code.path !== pathOf(part)) ? { path: `${pathOf(part)}/`, line: null } : part.code, removed)),
+      element('div', null, placeNode(world, hasFiles(part) || (hasFacts(part) && part.code.path !== pathOf(part)) ? { path: `${pathOf(part)}/`, line: null } : part.code, removed)),
       element('p', 'stable-name', [part.folder ? 'Name: ' : 'Stable name: ', element('code', null, part.name)]),
     ]),
-    !removed && limitSection(world.limits.get(part.name), world.links),
+    !removed && limitSection(world.limits.get(part.name), world),
   ];
   // A removed part has no neighbours of now (12e).
   const near = removed ? { uses: [], usedBy: [] } : neighboursOf(part, world);
@@ -117,7 +119,7 @@ function cardSections(part, removed, world) {
 // A button with only an icon, and the function that gives it its words.
 function iconButton(className, act) {
   const icon = svgNode('path');
-  const button = actionButton(className, svgNode('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
+  const button = actionButton(className, svgNode('svg', { width: 16, height: 16, ...UNSAID }, icon), act);
   return [button, (words, path) => {
     put(button, 'aria-label', words);
     button.title = words;

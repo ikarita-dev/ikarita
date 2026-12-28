@@ -84,12 +84,15 @@ const makeTree = (function (aside, world) {
       const part = node.steps.length > 1 && step.part;
       return element('span', null, [name, slash && element('span', 'slash', slash)], part && { 'data-step': part.name, title: step.title });
     });
+    // With no server, a file with no card is a link (34a).
+    const href = !world.read && key[0] === '/' && !/[-?]/.test(node.sign) && codeHref(world.links, { path: key.slice(1), line: null });
     append(item, [
       key === '' ? element('span', 'repo-icon', null, UNSAID)
         : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, UNSAID),
       // A part that is no folder and no file has the shape of its box.
       !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
-      element('span', 'name', names, { title: node.title }),
+      href ? codeLink(names, { title: node.title, href, tabindex: -1 }, 'name') : element('span', 'name', names, { title: node.title }),
+      href && element('span', 'out', '↗', { role: 'img', 'aria-label': 'Opens on GitHub in a new tab' }),
       node.why && element('span', 'why', node.why),
       markNode(ownMark(node) || (has && !open && state.view !== 'structure' && folderMark(state.view, marksBelow(node)))),
     ]);
@@ -185,7 +188,10 @@ const makeTree = (function (aside, world) {
     else {
       focusRow(rowOf(key));
       if (node.folder || node.sign === '-') return;
+      const link = pick(rowOf(key), 'a');
       if (world.read) world.read(key.slice(1));
+      // A click follows the link by itself; the key Enter does not.
+      else if (link) event || link.click();
       else say.textContent = 'To read a file, run "{{NAME}} open" on your own computer.';
     }
   };

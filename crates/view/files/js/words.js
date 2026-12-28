@@ -110,7 +110,8 @@ function isCode(part) {
   return part.role === 'app' || part.role === 'inside';
 }
 
-const hasFact = (part, name) => part.facts.some((fact) => fact.name === name);
+// The fact with this name, else nothing.
+const hasFact = (part, name) => part.facts.find((fact) => fact.name === name);
 
 // A folder of files: its facts take the place of a description (D503).
 const hasFiles = (part) => hasFact(part, 'files');

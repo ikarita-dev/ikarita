@@ -25,14 +25,7 @@
 
 /* The text of a box, in a foreignObject of the size of the box. The
    words of a mark are in the text, so inside the box (12c). */
-.text {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 11px 6px;
-  overflow: hidden;
-  font: 11px/1.3 var(--mono);
-  color: var(--text);
-}
+.text { display: flex; flex-direction: column; padding: 8px 11px 6px; overflow: hidden; font: 11px/1.3 var(--mono); color: var(--text); }
 .store > foreignObject .text { padding-top: 17px; }
 .folder > foreignObject .text { padding: 12px 11px 5px; }
 .folder .label { line-height: 16px; }
@@ -44,28 +37,11 @@
 .job > foreignObject .text { padding-right: 17px; }
 /* A chip or a badge that does not fit goes to a line that is not seen: it
    is never cut (D677). */
-.l1 {
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 6px;
-  height: 14px;
-  overflow: hidden;
-}
+.l1 { flex-wrap: wrap; align-content: flex-start; gap: 6px; height: 14px; overflow: hidden; }
 .role-sign { fill: none; stroke: var(--quiet); stroke-width: 1.2; }
-.chip {
-  padding: 0 5px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 12px;
-}
+.chip { padding: 0 5px; font-size: 10px; font-weight: 600; line-height: 12px; }
 .chip.outside-word { border-style: dashed; border-color: var(--faint); font-weight: 500; color: var(--quiet); }
-.label {
-  margin-top: 1px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-}
+.label { margin-top: 1px; font-size: 13.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
 .outside .label { font-size: 12.5px; min-width: 0; }
 .outside .l2 { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
 /* A long label has two tighter lines, and the description one that never
@@ -73,30 +49,14 @@
 .label.wraps { line-height: 1.2; }
 .label.wraps span { display: block; }
 .label.wraps + .summary { flex-shrink: 0; -webkit-line-clamp: 1; line-clamp: 1; }
-.summary {
-  margin-top: 1px;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
+.summary { margin-top: 1px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .summary.none { font-style: italic; }
 .summary code { font-size: 0.95em; }
 /* A package name never breaks at a hyphen (D442). */
 .summary code.whole { white-space: nowrap; }
-.l4 {
-  height: 17px;
-  margin-top: auto;
-}
+.l4 { height: 17px; margin-top: auto; }
 .badges { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; height: 15px; overflow: hidden; }
-.badge {
-  padding: 0 4px;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 13px;
-  letter-spacing: 0.02em;
-}
+.badge { padding: 0 4px; font-size: 9px; font-weight: 700; line-height: 13px; letter-spacing: 0.02em; }
 .inside {
   display: inline-flex;
   align-items: center;

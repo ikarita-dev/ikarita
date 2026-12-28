@@ -107,7 +107,7 @@ function pathGroup(places, open, go, texts) {
     if (next) nodes.push(pathNode('contains', `M${item.x + item.width} ${middle}H${next.x}`));
     let attributes = { class: 'path-box', transform: `translate(${item.x} ${item.y})` };
     if (last && open !== null) attributes = boxAttributes(item, 'box open-part path-box', text, open);
-    else if (!last) attributes = { ...attributes, class: 'path-box crumb', 'aria-hidden': 'true' };
+    else if (!last) attributes = { ...attributes, class: 'path-box crumb', ...UNSAID };
     const group = svgNode('g', attributes, [
       svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
       placedText({ ...item, height: PATH_HEIGHT }, '', element('div', 'l1', element('span', 'label', text))),

@@ -31,6 +31,12 @@ function breakable(text, after = /(?<=\/)/) {
   return text.split(after).map((piece, at) => [at > 0 && element('wbr'), piece]);
 }
 
+// The words that are there, in one line.
+const dotted = (words) => words.filter(Boolean).join(' · ');
+
+// Adds an item to the list of its key.
+const addTo = (all, key, item) => all.set(key, [...(all.get(key) || []), item]);
+
 function svgNode(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }
@@ -126,3 +132,4 @@ function codeOrder(a, b) {
   const at = x.findIndex((c, i) => c !== y[i]);
   return at === -1 || at >= y.length ? x.length - y.length : x[at].codePointAt(0) - y[at].codePointAt(0);
 }
+const byLabel = (a, b) => codeOrder(a.label, b.label);

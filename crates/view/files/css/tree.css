@@ -1,21 +1,8 @@
 /* The buttons `Parts` and `Share position`, the path, the tree, the tip
    and the live region (12a, 12d, 12f). */
 .parts, .share { display: inline-flex; align-items: center; gap: 7px; }
-.parts-icon {
-  position: relative;
-  width: 13px;
-  height: 11px;
-  border: 1.5px solid currentColor;
-}
-.parts-icon::after {
-  content: "";
-  position: absolute;
-  left: 1.5px;
-  top: 0;
-  bottom: 0;
-  width: 1.5px;
-  background: currentColor;
-}
+.parts-icon { position: relative; width: 13px; height: 11px; border: 1.5px solid currentColor; }
+.parts-icon::after { content: ""; position: absolute; left: 1.5px; top: 0; bottom: 0; width: 1.5px; background: currentColor; }
 
 /* The icon of `Share position` (D168). */
 .share-icon { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
@@ -23,23 +10,9 @@
 /* The path: each item but the open part becomes narrower when the path
    is too long; the open part is never cut. */
 .path { gap: 6px; overflow: hidden; }
-.crumb {
-  flex: 0 1 auto;
-  min-width: 0;
-  padding: 3px 8px;
-  background: var(--panel);
-  font-size: 12.5px;
-  font-weight: 600;
-}
+.crumb { flex: 0 1 auto; min-width: 0; padding: 3px 8px; background: var(--panel); font-size: 12.5px; font-weight: 600; }
 .crumb:hover { text-decoration: underline; }
-.crumb.current, .crumb.current:hover {
-  flex-shrink: 0;
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-  text-decoration: none;
-  cursor: default;
-}
+.crumb.current, .crumb.current:hover { flex-shrink: 0; border-color: var(--text); background: var(--text); color: var(--bg); text-decoration: none; cursor: default; }
 .crumb.current .crumb-kind { color: color-mix(in srgb, var(--bg) 72%, var(--text)); }
 @media (max-width: 760px) { .crumb-kind { display: none; } }
 .crumb-sign { font-size: 15px; }
@@ -52,19 +25,14 @@
 /* The rows of the tree. A row outside the window has no layout: the first
    picture does not wait for it (12g). */
 .tree { outline: none; }
-.row {
-  content-visibility: auto;
-  contain-intrinsic-height: 24px;
-  position: relative;
-  gap: 5px;
-  height: 24px;
-  padding-right: 6px;
-  font-size: 12.5px;
-  outline: none;
-}
+.row { content-visibility: auto; contain-intrinsic-height: 24px; position: relative; gap: 5px; height: 24px; padding-right: 6px; font-size: 12.5px; outline: none; }
 /* `display: block`, not the flex box of `.name` in the bar: the name is
    one line of text, cut with `…`. */
 .row .name { display: block; flex: 0 1 auto; min-width: 0; }
+/* A file on GitHub: its link covers the row. */
+.row a { color: inherit; }
+.row a:not(:hover) { text-decoration: none; }
+.row a::after { content: ""; position: absolute; inset: 0; }
 /* The reason of a row with no box, or the name of its part. A file shows
    it under the pointer or with the focus. */
 .row .why { flex: 1 1 0; min-width: 0; font-size: 11px; color: var(--quiet); }
@@ -73,13 +41,7 @@
 .row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
 .row.repository .name { font-weight: 600; }
 .repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
-.chev {
-  width: 12px;
-  font-size: 14px;
-  line-height: 16px;
-  text-align: center;
-  transition: transform 0.12s;
-}
+.chev { width: 12px; font-size: 14px; line-height: 16px; text-align: center; transition: transform 0.12s; }
 .chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
 .chev.turned { transform: rotate(90deg); }
 .icon { overflow: visible; }
@@ -92,15 +54,7 @@
 
 .row.open { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
 .row.open .name { font-weight: 700; }
-.row.open::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 2px;
-  bottom: 2px;
-  width: 3px;
-  background: var(--text);
-}
+.row.open::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; background: var(--text); }
 .row.selected { background: color-mix(in srgb, var(--text) 15%, transparent); color: var(--text); }
 .row.selected .slash, .row.selected .why { color: inherit; }
 .row.hint { outline: 1px dashed var(--line-bright); outline-offset: -1px; }
@@ -128,42 +82,20 @@
 
 /* The tip of the copy, under the right end of the bar. Not fixed: in a
    frame, WebKit then keeps the wheel and the page around does not scroll. */
-.tip {
-  right: 14px;
-  top: 56px;
-  z-index: 10;
-  max-width: 640px;
-  padding: 8px 12px;
-  font-size: 12px;
-}
+.tip { right: 14px; top: 56px; z-index: 10; max-width: 640px; padding: 8px 12px; font-size: 12px; }
 .tip strong { color: var(--text); }
 .tip-command { display: block; margin: 2px 0 6px; color: var(--text); }
 .tip-command:last-child { margin-bottom: 0; }
 .tip-line { margin-top: 6px; }
 /* The message of Share in a local page (D192). */
-.tip-field {
-  display: block;
-  width: 100%;
-  min-width: 480px;
-  margin: 4px 0 0;
-  padding: 3px 6px;
-  border-radius: 0;
-  background: var(--code-bg);
-  font: 12px var(--mono);
-  color: var(--text);
-}
+.tip-field { display: block; width: 100%; min-width: 480px; margin: 4px 0 0; padding: 3px 6px; border-radius: 0; background: var(--code-bg); font: 12px var(--mono); color: var(--text); }
 .tip-actions { display: flex; gap: 6px; margin-top: 8px; }
 .tip .tool { padding: 2px 9px; font-size: 12px; }
 .tip .tool:disabled { cursor: progress; opacity: 0.6; }
 .tool[aria-busy="true"] { cursor: progress; }
 
 /* The live region: read, not seen. */
-.live {
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
+.live { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (prefers-reduced-motion: reduce) {
   .chev { transition: none; }

@@ -21,18 +21,29 @@ function readLinks(data) {
   return { now: base(links.now), before: base(links.before), notCommitted: new Set(links.notCommitted || []) };
 }
 
-const codeLink = (text, attributes) => element('a', 'place link', text, { ...attributes, target: '_blank', rel: 'noopener noreferrer' });
+const codeLink = (text, attributes, look = 'place link') => element('a', look, text, { ...attributes, target: '_blank', rel: 'noopener noreferrer' });
 
-// `<path>:<line>` or `<path>`, a link only to that exact place; `before`
-// has no test of `notCommitted` (D146). A folder ends with `/` (28a).
-function placeNode(links, { path, line }, before) {
-  const text = breakable(line === null ? path : `${path}:${line}`);
+// The address of that exact place, or null; `before` has no test of
+// `notCommitted` (D146). A folder ends with `/` (28a).
+function codeHref(links, { path, line }, before) {
   const base = before ? links.before : links.now;
   const folder = path.endsWith('/');
   // A browser resolves `..`: the link would go to another repository.
-  if (!base || /(^|\/)\.\.?(\/|$)/.test(path) || (!before && [...links.notCommitted].some((file) => file === path || (folder && file.startsWith(path))))) return element('span', 'place', text);
-  const href = `${folder ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
-  return codeLink(text, { href });
+  if (!base || /(^|\/)\.\.?(\/|$)/.test(path) || (!before && [...links.notCommitted].some((file) => file === path || (folder && file.startsWith(path))))) return null;
+  return `${folder ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
+}
+
+// `<path>:<line>` or `<path>`. With a server, a plain click on a file of now
+// opens it over the map (34a); else the place is a link, or only text.
+function placeNode(world, place, before) {
+  const { path, line } = place;
+  const text = breakable(line === null ? path : `${path}:${line}`);
+  const href = codeHref(world.links, place, before);
+  const read = !before && !path.endsWith('/') && world.read && ((event) => world.read(path, line, event));
+  if (!href) return read ? actionButton('place link', text, read) : element('span', 'place', text);
+  const node = codeLink(text, { href });
+  if (read) on(node, 'click', read);
+  return node;
 }
 
 // A doc comment as plain text: paragraphs, blocks of ``` or ~~~, and

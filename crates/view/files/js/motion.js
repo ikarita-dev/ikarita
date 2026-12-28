@@ -32,9 +32,7 @@ function motionBefore(svg) {
   motionRun += 1;
   const boxes = new Map(nodes(svg, '.boxes > .box').map((box) => [box.dataset.part, box.getAttribute('transform')]));
   const lines = new Map();
-  for (const line of nodes(svg, '.lines > .line')) {
-    lines.set(keyOf(line), { d: pick(line, '.path').getAttribute('d'), head: pick(line, '.head').getAttribute('d') });
-  }
+  for (const line of nodes(svg, '.lines > .line')) lines.set(keyOf(line), { d: pick(line, '.path').getAttribute('d'), head: pick(line, '.head').getAttribute('d') });
   const frame = pick(svg, '.frame');
   return { boxes, lines, frame: frame?.getAttribute('height'), view: svg.getAttribute('viewBox') };
 }
@@ -79,9 +77,7 @@ function motionSteps(svg, before) {
   }
   const frame = pick(svg, '.frame');
   const height = frame?.getAttribute('height');
-  if (frame && before.frame && before.frame !== height) {
-    steps.push((p, e) => put(frame, 'height', p < 1 ? between(+before.frame, +height, e) : height));
-  }
+  if (frame && before.frame && before.frame !== height) steps.push((p, e) => put(frame, 'height', p < 1 ? between(+before.frame, +height, e) : height));
   const view = svg.getAttribute('viewBox');
   if (before.view && before.view !== view) {
     const a = numbersOf(before.view);
