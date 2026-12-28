@@ -31,15 +31,13 @@ function itemGroup(place, part, look) {
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',
       // What does not fit goes to a line that is not seen: the name is never cut for it (D789).
       frame || quiet ? [head, end] : [div('item-line', [span('item-head', head), end]), place.aside && div('says', place.aside)]),
-    svgNode('title', {}, place.more ? `${label}: ${place.more}` : label),
+    titleNode(place.more ? `${label}: ${place.more}` : label),
   ]);
 }
 
 // A quiet box (D759): the name and the reason of its row in the list, or
 // how much is inside (D773). The title has the complete reason (D874).
-function quietGroup(place, part, node) {
-  return itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: place.inside || node.why, more: node.why }, part, {});
-}
+const quietGroup = (place, part, node) => itemGroup({ ...place, look: 'small', height: QUIET_HEIGHT, name: node.label, text: place.inside || node.why, more: node.why }, part, {});
 
 // The quiet boxes of a level; one that is a part of another picture keeps
 // the name of the part.
@@ -86,9 +84,7 @@ function rowNode(row, open, holder) {
   return svgNode('foreignObject', { x: row.x, y: row.y, width: row.width, height: ROW_HEIGHT }, content);
 }
 
-function wordNode(word) {
-  return svgNode('text', { class: 'line-word', x: word.x, y: word.y }, word.text);
-}
+const wordNode = (word) => svgNode('text', { class: 'line-word', x: word.x, y: word.y }, word.text);
 
 // The lines of the request: into the way in, then into each other box whose
 // files declare URLs too.
@@ -142,7 +138,7 @@ function flowBox(place, part, look) {
       div('label', pathName(place.name, 'label').slice(1)),
       lines.map((line, at) => div('fact-line', at === 0 && look.routes ? markButton(line, look.routes, 'Show all routes') : line)),
     ]),
-    svgNode('title', {}, label),
+    titleNode(label),
   ]);
 }
 

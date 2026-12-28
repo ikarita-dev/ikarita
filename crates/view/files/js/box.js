@@ -100,6 +100,6 @@ function boxGroup(place, part, look) {
     pathNode('shape', path),
     extra && pathNode('shape-extra', extra),
     placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
-    svgNode('title', {}, label),
+    titleNode(label),
   ]);
 }

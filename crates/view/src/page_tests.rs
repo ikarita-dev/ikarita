@@ -146,7 +146,7 @@ fn a_link_to_the_code_has_the_one_form_of_12e() {
     ));
     assert!(code.contains(r"percent(name, /[A-Za-z0-9\-._~]/)"));
     assert!(code.contains(r"percent(name, /[A-Za-z0-9\-._~:/@]/)"));
-    assert!(code.contains("[...links.notCommitted].some((file) => file === path"));
+    assert!(code.contains("links.notCommitted.has(path)"));
 }
 
 /// 12f, "The keys": the page never takes a key with Ctrl, Cmd or Alt, and

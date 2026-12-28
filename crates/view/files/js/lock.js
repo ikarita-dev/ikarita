@@ -13,9 +13,10 @@ const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345678
 // The route of the locked bytes of a share (14b).
 const SHARES_ROUTE = '/api/v1/shares/';
 
-function lockFailure() {
-  return new Error('wrong-key');
-}
+const lockFailure = () => new Error('wrong-key');
+
+// The bytes of the pieces, one after the other.
+const joined = async (pieces) => new Uint8Array(await new Blob(pieces).arrayBuffer());
 
 // `wrong-key` over `largest` bytes (14d).
 async function throughStream(stream, input, largest) {
@@ -37,11 +38,5 @@ async function throughStream(stream, input, largest) {
     }
     chunks.push(value);
   }
-  const output = new Uint8Array(size);
-  let at = 0;
-  for (const chunk of chunks) {
-    output.set(chunk, at);
-    at += chunk.length;
-  }
-  return output;
+  return joined(chunks);
 }

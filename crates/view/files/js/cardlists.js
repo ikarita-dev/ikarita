@@ -8,14 +8,10 @@ function section(cls, title, count, content) {
 
 // The first 30 rows, then the rest behind `and N more` (D314).
 // What the map cannot say, one line for each fact.
-function notKnown(title, lines) {
-  return section('not-known', title, null, ul('not-known-list', lines.map((text) => li(null, text))));
-}
+const notKnown = (title, lines) => section('not-known', title, null, ul('not-known-list', lines.map((text) => li(null, text))));
 
 // The rows after the first ones, closed.
-function moreRows(words, rows) {
-  return element('details', 'more-items', [element('summary', null, words), rows]);
-}
+const moreRows = (words, rows) => element('details', 'more-items', [element('summary', null, words), rows]);
 
 function longList(cls, rows) {
   return [ul(cls, rows.slice(0, 30)),
@@ -36,9 +32,7 @@ function neighboursOf(part, { levels, relations, parts, top }) {
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
 }
 
-function partLink(part, cls, go) {
-  return actionButton(`part-link ${cls}`, [span('link-kind', part.word), ' ', part.label], () => go(part.name));
-}
+const partLink = (part, cls, go) => actionButton(`part-link ${cls}`, [span('link-kind', part.word), ' ', part.label], () => go(part.name));
 
 // A sample of the line, the other part, how the relation was found (D48),
 // and its places (D28).

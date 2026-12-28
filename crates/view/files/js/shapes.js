@@ -73,7 +73,7 @@ const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) 
 function roleSign(role, name) {
   const look = name ? { role: 'img', 'aria-label': name } : UNSAID;
   return svgNode('svg', { class: 'role-sign', width: 11, height: 11, ...look },
-    [name && svgNode('title', {}, name), ROLE_SIGNS[role][1].map((d) => svgNode('path', { d }))]);
+    [name && titleNode(name), ROLE_SIGNS[role][1].map((d) => svgNode('path', { d }))]);
 }
 
 // The name of a part for a title and for a screen reader: its word and its

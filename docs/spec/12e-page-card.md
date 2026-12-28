@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:32:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T08:57:00+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -94,9 +94,16 @@ after it (600, background `--panel-3`, a 1 px border `--line`, padding 0
      ([34a](/spec/34a-read-files.md), D811). A page with no server has the
      link `Read the file on GitHub` in its place, with the same look, when
      the place has an address (D1111).
-   - `Open the folder on GitHub`, for a part whose place is a folder, when
-     the folder has an address (D1113). On the page of the local server too:
-     the text of a folder does not exist. With no address there is no button.
+   - `Open the folder on GitHub`, for a part that is a folder, when the
+     folder has an address (D1113, D1115). On the page of the local server
+     too: the text of a folder does not exist. With no address there is no
+     button. A part is a folder when its name is the path of a folder: a
+     folder of code, of settings, of templates or of static files, a package
+     of Go, and an app or a package of JavaScript, PHP, Python, Ruby or Go. A
+     crate has a name and not a path, so its folder is the nearest one above
+     its code with a `Cargo.toml`. An app at the root opens the folder of the
+     repository. A module of Rust, a binary, a data store and an outside
+     service are not folders: they keep `Read the file`.
    - `Close`, always. It removes the selection; the card closes at each
      size.
    A button: a 1 px border `--line-bright`, background `--panel`, padding
@@ -207,8 +214,11 @@ section `Not known from the code`. `shown at (approximate)` has one item
 on each line. In the change view, the first fact lists the changed files:
 `7 files changed:`, then at most 5 paths, one on each line, then `+2 more`
 (D507), which opens the other paths (D1113). The line "Code" shows the folder, with `/` at its end, and links
-to `tree/<commit>/<path>/`. A folder whose first file is not
-committed has no link.
+to `tree/<commit>/<path>/`; so does the line "Code" of each other part that
+is a folder, but not of an app, whose line names the file that makes it an app
+(`package.json`, `src/lib.rs`), and not of the root (D1115). A folder has no
+link when each of its files on the map is new or changed since the commit: the
+map then does not know that the commit has this folder.
 
 ## Tags
 
@@ -521,6 +531,7 @@ has only its last name. A name with no server and no address stays text too.
 | D146 | A place in the code |
 | D1111 | A place in the code; The head of the card |
 | D1112 | When the card shows |
+| D1115 | The head of the card; Facts (a content folder) |
 | D1113 | The head of the card; The cards of the picture of a request; A name is never dead |
 | D147 | What it does (the labels of the two texts of a crate) |
 | D270 | The head of the card |

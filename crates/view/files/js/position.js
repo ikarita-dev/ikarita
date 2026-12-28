@@ -114,9 +114,7 @@ function addressOf(text) {
   return text === '' ? addressKey : `${addressKey}&${text}`;
 }
 
-function fullAddress(text) {
-  return `${window.location.href.split('#')[0]}#${addressOf(text)}`;
-}
+const fullAddress = (text) => `${window.location.href.split('#')[0]}#${addressOf(text)}`;
 
 // True when the page is in a frame (12b); the `try` keeps it safe.
 function inFrame() {

@@ -14,14 +14,10 @@ const SEND_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const SEND_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
 // `name` is a key of `sendReason`.
-function sendFailure(name, detail) {
-  return Object.assign(new Error(name), { detail });
-}
+const sendFailure = (name, detail) => Object.assign(new Error(name), { detail });
 
 // Bytes as base64url with no padding (RFC 4648, section 5).
-function base64urlText(bytes) {
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
-}
+const base64urlText = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 
 // The snapshot as `share` makes it (14c, step 3): the mode `shared`, no
 // name of a person (D596), nothing of the local server, and the edits of
@@ -49,14 +45,8 @@ function sharedSnapshot(position, ages) {
 async function sealShare(compressed, key, nonce) {
   const magic = new Uint8Array(LOCK_MAGIC);
   const aesKey = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
-  const sealed = new Uint8Array(await crypto.subtle.encrypt(
-    { name: 'AES-GCM', iv: nonce, additionalData: magic, tagLength: 128 }, aesKey, compressed,
-  ));
-  const locked = new Uint8Array(LOCK_HEADER + sealed.length);
-  locked.set(magic);
-  locked.set(nonce, magic.length);
-  locked.set(sealed, LOCK_HEADER);
-  return locked;
+  const sealed = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce, additionalData: magic, tagLength: 128 }, aesKey, compressed);
+  return joined([magic, nonce, sealed]);
 }
 
 // The steps 1 to 6 of the lock (14d) with a new key and nonce, and raw
@@ -78,7 +68,7 @@ let throughServer = null;
 // No cookie, cache, redirect or referrer; a stop after 60 s. Gives the
 // status and the JSON or null.
 async function askService(service, path, init) {
-  const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(SEND_WAIT) : undefined;
+  const signal = AbortSignal.timeout?.(SEND_WAIT);
   const { url, headers, lost, failed } = throughServer?.(path, init) || { url: `${service}${path}`, headers: init.headers, lost: 'network' };
   let response;
   try {
@@ -96,16 +86,16 @@ async function askService(service, path, init) {
 
 function refusal(status, body) {
   if (status === 429) return sendFailure('too-many');
-  const error = body?.error;
-  const message = error && typeof error.message === 'string' ? error.message.slice(0, 300) : '';
+  const text = body?.error?.message;
+  const message = typeof text === 'string' ? text.slice(0, 300) : '';
   return message ? sendFailure('refused', message) : sendFailure('answer');
 }
 
 // Lock, send, keep the token (14c, steps 3 to 9). Gives the link with the
 // key and the position.
 async function shareMap(service, position, ages) {
-  const subtle = globalThis.crypto && crypto.subtle;
-  if (!subtle || typeof CompressionStream !== 'function' || typeof fetch !== 'function') throw sendFailure('browser');
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle || !globalThis.CompressionStream || !globalThis.fetch) throw sendFailure('browser');
   const { key, locked } = await lockShare(new TextEncoder().encode(sharedSnapshot(position, ages)));
   const token = base64urlText(randomBytes(32));
   const digest = new Uint8Array(await subtle.digest('SHA-256', new TextEncoder().encode(token)));
@@ -130,11 +120,11 @@ async function shareMap(service, position, ages) {
 // The kept delete tokens (D194), never the key. Another local file can
 // write this list, so each item is checked.
 function keptTokens() {
-  let list;
+  let list = [];
   try {
-    list = JSON.parse(localStorage.getItem(SEND_RECORD) || '[]');
+    list = JSON.parse(localStorage.getItem(SEND_RECORD));
   } catch {
-    list = [];
+    // Not a list of this page.
   }
   const now = Date.now();
   return (Array.isArray(list) ? list : []).filter((item) => item && SEND_ID.test(item.id)
@@ -153,7 +143,7 @@ function keepToken(added, removedId) {
 function copyLater(linkPromise) {
   const clipboard = navigator.clipboard;
   try {
-    if (clipboard && typeof clipboard.write === 'function' && typeof ClipboardItem === 'function') {
+    if (clipboard?.write && globalThis.ClipboardItem) {
       const blob = linkPromise.then((link) => new Blob([link], { type: 'text/plain' }));
       blob.catch(() => {});
       return clipboard.write([new ClipboardItem({ 'text/plain': blob })]);

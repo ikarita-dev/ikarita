@@ -5,14 +5,10 @@
 // faint, or not shown (12b).
 const FULL_LINES = 40;
 
-function lineKey(from, to) {
-  return `${from}\n${to}`;
-}
+const lineKey = (from, to) => `${from}\n${to}`;
 
 // `direct` of a line is its index in `now.relations`, or null (14a).
-function directOf(line, relations) {
-  return line.direct === null ? null : relations[line.direct];
-}
+const directOf = ({ direct }, relations) => (direct === null ? null : relations[direct]);
 
 // True for the part `holder` and for each part inside it; null holds all.
 const isIn = (parts, name, holder) => name === holder || (parts.has(name) && isIn(parts, parts.get(name).parent, holder));
@@ -22,14 +18,11 @@ const isWithin = (parts, a, b) => isIn(parts, a.from, b.from) && isIn(parts, a.t
 
 // The folders at or inside the end of a line that the parts inside its start
 // read (28a).
-function folderReads(line, parts, relations) {
-  return relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && isWithin(parts, item, line)));
-}
+const folderReads = (line, parts, relations) => relations.flatMap((item) => item.found.filter((found) => found.fact === 'reads-folder' && isWithin(parts, item, line)));
 
 function lineGroup(place, parts, relations) {
-  const from = parts.get(place.from);
-  const to = parts.get(place.to);
-  let title = `${from ? from.label : place.from} uses ${to ? to.label : place.to}`;
+  const [from, to] = [place.from, place.to].map((name) => parts.get(name)?.label ?? name);
+  let title = `${from} uses ${to}`;
   if (place.removed) {
     title += ' — removed';
   } else {
@@ -42,7 +35,7 @@ function lineGroup(place, parts, relations) {
     'data-from': place.from,
     'data-to': place.to,
   }, [
-    svgNode('title', {}, title),
+    titleNode(title),
     pathNode('hit', place.path),
     pathNode('path', place.path),
     pathNode('head', arrowHead(place.arrow)),
@@ -111,7 +104,7 @@ function pathGroup(places, open, go, texts) {
     const group = svgNode('g', attributes, [
       svgNode('rect', { class: 'shape', width: item.width, height: PATH_HEIGHT, rx: 2.5 }),
       placedText({ ...item, height: PATH_HEIGHT }, '', div('l1', span('label', text))),
-      svgNode('title', {}, text),
+      titleNode(text),
     ]);
     if (!last) on(group, 'click', () => go(item.name));
     nodes.push(group);
@@ -185,9 +178,7 @@ function drawLevel(svg, view, entering) {
   svg.replaceChildren(path, frames, lines, words, boxes);
 }
 
-function boxesOf(svg, name) {
-  return nodes(svg, '.box').filter((box) => box.dataset.part === name);
-}
+const boxesOf = (svg, name) => nodes(svg, '.box').filter((box) => box.dataset.part === name);
 
 function linesOf(svg, name) {
   svg.drawHidden?.();

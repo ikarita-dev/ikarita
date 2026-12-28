@@ -106,9 +106,7 @@ const FOUND_WORDS = {
 
 // An app, or a part inside an app. The other roles show facts in place of
 // a description (02a).
-function isCode(part) {
-  return part.role === 'app' || part.role === 'inside';
-}
+const isCode = (part) => part.role === 'app' || part.role === 'inside';
 
 // The fact with this name, else nothing.
 const hasFact = (part, name) => part.facts.find((fact) => fact.name === name);
@@ -120,9 +118,7 @@ const hasFiles = (part) => hasFact(part, 'files');
 const pathOf = (part) => part.name.replace(/.*?:/, '');
 
 // Folders of files and routes need no description: they have facts.
-function hasFacts(part) {
-  return hasFiles(part) || hasFact(part, 'urls');
-}
+const hasFacts = (part) => hasFiles(part) || hasFact(part, 'urls');
 
 // The outputs that the word does not say: a `Vite website` is a website,
 // a program is a binary (D242).
@@ -144,9 +140,7 @@ function badgeWords(part) {
 }
 
 // `12 .svg` stays on one line.
-function storeFacts(part) {
-  return part.facts.map(({ name, value }) => [FACT_WORDS[name] || name, name === 'files' ? value.replace(/(\d) /g, '$1\u00a0') : value]);
-}
+const storeFacts = (part) => part.facts.map(({ name, value }) => [FACT_WORDS[name] || name, name === 'files' ? value.replace(/(\d) /g, '$1\u00a0') : value]);
 
 // How a line was found (12e): each word of `found` of `direct` (14a, or
 // null) once, then the parts inside, with what these read.

@@ -189,9 +189,7 @@ function wayWords(impact, name, label) {
 }
 
 // The word of an impact mark on a box: `▲ used by · direct`.
-function impactWord(mark) {
-  return `${mark.uses ? USES : USED_BY} · ${mark.direct ? 'direct' : 'indirect'}`;
-}
+const impactWord = (mark) => `${mark.uses ? USES : USED_BY} · ${mark.direct ? 'direct' : 'indirect'}`;
 
 // The words of the compared point (13a, "The words"), from `compared` and
 // `uncommitted` of the snapshot (14a).

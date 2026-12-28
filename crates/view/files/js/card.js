@@ -7,13 +7,23 @@ const SMALLER = 'M13.5 2.5 9.5 6.5M9.5 2.5v4h4M2.5 13.5 6.5 9.5M2.5 9.5h4v4';
 const FOLD = 'M3 12.5h10';
 const UNFOLD = 'M4 6l4 4 4-4';
 
-function cardButton(text, primary, action) {
-  return actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
+const cardButton = (text, primary, action) => actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
+
+// The place of a part that is a folder, else false; '' is the folder of the
+// repository. The name of a crate is not a path, so its folder is the
+// nearest one with a `Cargo.toml` (D1115).
+function homeOf(part, { paths }) {
+  const { path = '', line } = part.code;
+  const own = part.name.startsWith('crate:') ? [...paths.keys()].filter((name) => /(^|\/)Cargo.toml$/.test(name)).map((name) => name.slice(0, -10))
+    : [pathOf(part) === '.' ? '' : `${pathOf(part)}/`];
+  const home = own.filter((folder) => path.startsWith(folder)).sort().at(-1);
+  return part.role !== 'outside' && line === null && home !== undefined && { path: home, line };
 }
 
 // `box` on the drawing has the words of the mark and says if the part is
 // outside or open.
 function cardHead(part, removed, box, world) {
+  const home = homeOf(part, world);
   // The name, then the kind line (D270); the box has the kind word first.
   const head = div('card-head', [
     element('h2', removed ? 'card-label removed' : 'card-label', part.label),
@@ -32,7 +42,7 @@ function cardHead(part, removed, box, world) {
   return append(head, div('card-buttons', [
     inside > 0 && cardButton(`Open · ${plural(inside, 'part')} inside`, true, (keyboard) => world.open(part.name, keyboard)),
     outside && cardButton('Go to this part', true, () => world.show(part.name)),
-    !removed && path && !hasFiles(part) && openNode(world, part.code, path.endsWith('/') ? 'Open the folder on GitHub' : `Read the file${world.read ? '' : ' on GitHub'}`, 'card-button'),
+    !removed && (home || path) && openNode(world, home || part.code, home ? 'Open the folder on GitHub' : `Read the file${world.read ? '' : ' on GitHub'}`, 'card-button'),
     cardButton('Close', false, () => world.close()),
   ]));
 }
@@ -107,7 +117,7 @@ function cardSections(part, removed, world) {
     part.tags.length > 0 && section('tags', 'Tags', null, div('tag-list', part.tags.map((tag) => span('tag', tag)))),
     !removed && entrySection(part, world),
     section('code', 'Code', null, [
-      div(null, placeNode(world, hasFiles(part) || (hasFacts(part) && part.code.path !== pathOf(part)) ? { path: `${pathOf(part)}/`, line: null } : part.code, removed)),
+      div(null, placeNode(world, [part.role !== 'app' && homeOf(part, world)].find((home) => home?.path) || part.code, removed)),
       para('stable-name', [part.folder ? 'Name: ' : 'Stable name: ', coded(part.name)]),
     ]),
     !removed && limitSection(world.limits.get(part.name), world),

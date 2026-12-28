@@ -43,11 +43,10 @@ const dotted = (words) => words.filter(Boolean).join(' · ');
 // Adds an item to the list of its key.
 const addTo = (all, key, item) => all.set(key, [...(all.get(key) || []), item]);
 
-function svgNode(tag, attributes, content) {
-  return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
-}
+const svgNode = (tag, attributes, content) => filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 
 const pathNode = (cls, d) => svgNode('path', { class: cls, d });
+const titleNode = (words) => svgNode('title', null, words);
 
 // The words of a list with nothing in it, and a sign that no screen reader
 // says.
@@ -118,9 +117,7 @@ function onHover(node, light) {
 }
 
 // `1 part`, `2 parts`; `many` only for words that take more than an `s`.
-function plural(count, one, many = `${one}s`) {
-  return count === 1 ? `1 ${one}` : `${count} ${many}`;
-}
+const plural = (count, one, many = `${one}s`) => count === 1 ? `1 ${one}` : `${count} ${many}`;
 
 // A text with each part between two backticks in the code style, without
 // the backticks (12b, "The text of a box of the level").

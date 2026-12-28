@@ -49,9 +49,7 @@ function keyFromText(text) {
 
 // Decompresses raw DEFLATE with `DecompressionStream("deflate-raw")`, and
 // stops when the output becomes larger than 32 MiB (14d, step 4).
-function inflateRaw(compressed) {
-  return throughStream(new DecompressionStream('deflate-raw'), compressed, LOCK_LARGEST_PLAIN);
-}
+const inflateRaw = (compressed) => throughStream(new DecompressionStream('deflate-raw'), compressed, LOCK_LARGEST_PLAIN);
 
 // The plain text of locked bytes with a key of 32 bytes (both
 // `Uint8Array`): the steps 1 to 4 of the view (14d). Throws `wrong-key`.

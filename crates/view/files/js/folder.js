@@ -3,9 +3,7 @@
 
 // The counts of a folder in the change view (20a): each one that is not
 // 0, with its sign and its colour.
-function insideCounts(counts) {
-  return SUMMARY.slice(0, 3).filter((key) => counts[key] > 0).map((key) => [countNode(counts, key, ''), ' · ']);
-}
+const insideCounts = (counts) => SUMMARY.slice(0, 3).filter((key) => counts[key] > 0).map((key) => [countNode(counts, key, ''), ' · ']);
 
 // `look` is { insideCount, open, items (the labels), counts (or null) }.
 function folderGroup(place, part, look) {
@@ -20,7 +18,7 @@ function folderGroup(place, part, look) {
       div('summary', [look.counts && insideCounts(look.counts), look.items]),
       div('l4', [span('badges'), insideButton(look)]),
     ]),
-    svgNode('title', {}, `folder ${part.label}`),
+    titleNode(`folder ${part.label}`),
   ]);
 }
 

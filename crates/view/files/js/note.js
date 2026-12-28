@@ -1,9 +1,7 @@
 // The note under the bar (12a): the snapshot line, the summary of the
 // change view, and the impact help. Hidden with no item.
 
-function utcMinute(text) {
-  return `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
-}
+const utcMinute = (text) => `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
 
 // In a shared page with the stop date from the service (14e, D89).
 function snapshotLine(data) {

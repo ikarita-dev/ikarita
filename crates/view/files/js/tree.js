@@ -35,7 +35,7 @@ const makeTree = (function (aside, world) {
   const nodeOf = (key) => model().nodes.get(key);
   // The row of the repository holds the part of the root folder that has
   // no row; one row can have more than one key.
-  const keyOf = (name) => (nodeOf(name) || (nodeOf('').carries === name ? nodeOf('') : { key: null })).key;
+  const keyOf = (name) => (nodeOf(name) || (nodeOf('').carries === name && nodeOf('')))?.key ?? null;
   const rowOf = (key) => (key === null ? null : pick(tree, `[data-key="${CSS.escape(key)}"]`));
   const rows = () => nodes(tree, '.row');
   // From the repository down.

@@ -23,14 +23,16 @@ function readLinks(data) {
 
 const codeLink = (text, attributes, look = 'place link') => element('a', look, text, { ...attributes, target: '_blank', rel: 'noopener noreferrer' });
 
+const isFolder = (path) => /^$|\/$/.test(path);
+
 // The address of that exact place, or null; `before` has no test of
-// `notCommitted` (D146). A folder ends with `/` (28a).
+// `notCommitted` (D146). A folder ends with `/` (28a), and '' is the
+// folder of the repository.
 function codeHref(links, { path, line }, before) {
   const base = before ? links.before : links.now;
-  const folder = path.endsWith('/');
   // A browser resolves `..`: the link would go to another repository.
-  if (!base || /(^|\/)\.\.?(\/|$)/.test(path) || (!before && [...links.notCommitted].some((file) => file === path || (folder && file.startsWith(path))))) return null;
-  return `${folder ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
+  if (!base || /(^|\/)\.\.?(\/|$)/.test(path) || (!before && links.notCommitted.has(path))) return null;
+  return `${isFolder(path) ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
 }
 
 // The sign of a file that opens on GitHub and not in the map.
@@ -40,9 +42,13 @@ const outSign = () => span('out', '↗', { role: 'img', 'aria-label': 'Opens on 
 // opens it over the map (34a); else a link to GitHub. Null with neither.
 function openNode(world, place, content, look, before) {
   const { path, line } = place;
-  // A file that is in no commit has no address.
-  const href = (before || world.nodes.get(world.paths.get(path))?.sign !== '?') && codeHref(world.links, place, before);
-  const read = !before && !path.endsWith('/') && world.read && ((event) => world.read(path, line, event));
+  const isNew = (key) => world.nodes.get(key)?.sign === '?';
+  // A file that is in no commit has no address, and a folder with only such
+  // files.
+  const files = isFolder(path) ? [...world.paths].filter(([own, key]) => own.startsWith(path) && !world.nodes.get(key).folder) : [];
+  const isAbsent = files.length > 0 ? files.every(([own, key]) => isNew(key) || world.links.notCommitted.has(own)) : isNew(world.paths.get(path));
+  const href = (before || !isAbsent) && codeHref(world.links, place, before);
+  const read = !before && !isFolder(path) && world.read && ((event) => world.read(path, line, event));
   if (!href) return read ? actionButton(look, content, read) : null;
   const node = codeLink(content, { href }, look);
   if (read) on(node, 'click', read);

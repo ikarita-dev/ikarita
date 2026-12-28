@@ -55,9 +55,7 @@ function filesSection(part, world) {
 }
 
 // The file that sets the engine of a data store with no line, or undefined.
-function chooser(part) {
-  return part.facts.find((fact) => fact.name === 'schema' || fact.name === 'default-of')?.value.replace(/:\d+$/, '');
-}
+const chooser = (part) => part.facts.find((fact) => fact.name === 'schema' || fact.name === 'default-of')?.value.replace(/:\d+$/, '');
 
 const nearestApp = (part, parts) => [part, ...partsAbove(part, parts)].find((up) => up.role === 'app');
 // The picture that shows an address: the one of its App, when it has one.
