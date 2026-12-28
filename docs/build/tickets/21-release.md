@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:28:46+09:00" }
 ---
 
 ## Question
@@ -887,12 +887,13 @@ Examples. The release adds no crate. The map data keeps format 10 and the snapsh
 - **The page Examples.** The five maps are made again from the same commits. Campfire is the first. Each project
   has a link to its code at the commit of the map, its stack and its licence. The home page and the foot of
   the site link to the page. It says that the projects have no relation to ikarita.
-- **The home page** links to the code of the bike workshop in Next.js. This repository must be public before the
-  site is published.
+- **The home page** links to the code of the bike workshop in Next.js. This repository is public since
+  2026-12-28.
 - **The page.** The style and the script of the local page have 223 998 bytes (224 000): the next change of the
   page must make space first.
-- **The tests.** `cargo xtask ci` and the complete browser tests in Chromium, Firefox and WebKit run as the last
-  step, on the last commit itself.
+- **The tests.** The complete browser tests in Chromium, Firefox and WebKit: 1 716 pass and 13 are skipped, on
+  b40fa30b5. After it only the format of two files and this text changed. `cargo xtask ci` runs as the last step,
+  on the last commit itself.
 
 The release `0.1.0-alpha.47` is published on 2026-12-28 at 07:00 (run 52158995826, the tag
 on 92f68e321).
