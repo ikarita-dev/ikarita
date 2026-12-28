@@ -134,6 +134,18 @@ for (const width of [1440, 390]) {
     await opens(link, `${base}/blob/${data.commit.id}/hooks/pre-backup`);
     await opens(page.locator('.card-buttons').getByRole('link', { name: 'Open the folder on GitHub' }), `${base}/tree/${data.commit.id}/hooks/`);
     await expect(page.locator('.card-label')).toHaveText('hooks/');
+    // The words of a row show only when they are not the reason of the folder
+    // that holds it, at each depth.
+    await expect(inside(page).locator('.item-text')).toHaveCount(0);
+    await page.goto(`${address}#sel=dir:.github`);
+    await expect(page.locator('.card-label')).toHaveText('.github/');
+    for (const folder of await inside(page).locator('summary').all()) await folder.click();
+    const row = (text) => inside(page).locator('li').filter({ hasText: text }).last();
+    await expect(row('dependabot.yml').locator('.item-text')).toHaveText('settings');
+    await expect(row('publish-image.yml').locator('.item-text')).toHaveCount(0);
+    await expect(row('preapproved.md').locator('.item-text')).toHaveCount(0);
+    // The arrow of each open folder points down, when its movement ends.
+    for (const arrow of await inside(page).locator('summary .chev').all()) await expect(arrow).toHaveCSS('transform', 'matrix(0, 1, -1, 0, 0, 0)');
     // A folder inside opens in the same list.
     await page.goto(`${address}#sel=dir:docs`);
     await expect(page.locator('.card-label')).toHaveText('docs/');

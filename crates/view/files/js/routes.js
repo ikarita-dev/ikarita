@@ -6,12 +6,13 @@ const pathOfRow = ({ key, folder }) => `${key.replace(/^(dir:|\/)/, '')}${folder
 
 // The rows of a folder in the list; `note` gives the words of a row. A click
 // on a row does what it does in the list: a part and a folder with a box show
-// their card, another folder shows its rows, and a file opens.
+// their card, another folder shows its rows, and a file opens. Words that only
+// repeat the reason of the folder do not show.
 const listRows = (node, world, note) => longList('inside-list rows', node.children.map((key) => {
   const child = world.nodes.get(key);
   const { part, children, folder, label } = child;
   const words = note(child);
-  const end = words && span('item-text', words);
+  const end = words && words !== node.why && span('item-text', words);
   const name = pathName(label, 'row-name');
   let own = part ? partLink(part, 'inside-part', world.show) : world.parts.has(key) && actionButton('part-link', name, () => world.show(key));
   if (!own && children.length > 0) {

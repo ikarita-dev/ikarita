@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:32:36+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -177,7 +177,9 @@ or a link shows as written.
   tab with the sign `↗`. A folder with no card and with rows opens in the
   same list, under its name. A folder with no rows (the map does not look
   inside) opens on GitHub. With no server and no address the name is
-  only text.
+  only text. The words of a row show only when they are not the reason of the
+  folder that holds the row: `CI` on each file of `workflows/` says nothing
+  new.
 - A list shows 30 rows, then `and N more` (D314).
 
 ## Facts (a part that is not code)
