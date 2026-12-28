@@ -3,7 +3,7 @@
 use std::fs;
 
 use super::IgnoreRule;
-use super::tests::{Folder, git, setup};
+use crate::tests::{Folder, git, setup};
 
 fn rule(file: &str, line: &str, pattern: &str) -> Option<IgnoreRule> {
     Some(IgnoreRule {

@@ -336,8 +336,6 @@ mod gitlinks_tests;
 #[cfg(test)]
 mod history_tests;
 #[cfg(test)]
-mod ignore_tests;
-#[cfg(test)]
 mod paths_tests;
 #[cfg(test)]
 mod programs_tests;

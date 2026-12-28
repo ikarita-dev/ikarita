@@ -134,3 +134,6 @@ pub(crate) fn unquoted(line: &[u8]) -> Vec<u8> {
     }
     out
 }
+
+#[cfg(test)]
+mod tests;
