@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- The release `0.1.0-alpha.48` is prepared on `release/0.1.0-alpha.48`: the first picture of a repository with several programs, the inside of a folder of a Next.js or Rails app, and the page Examples ([14e](/spec/14e-shared-page.md)). The home page links to three of the public projects and to the code of the bike workshop. Nothing is published.
+- The release `0.1.0-alpha.47` is published at 07:00 (run 52158995826, the tag on 92f68e321): a card that folds, a button that follows a URL, a legend that closes, and the security repairs.
 - The last row of an open folder, for example `+8 more`, shows each file ([33i](/spec/33i-inside-a-folder.md)): the click did nothing, and the card of a file with no row did not open. In the picture of a repository the same row shows all libraries in the same picture. For `0.1.0-alpha.48`; nothing is published.
 - In a window of 760 px or less, for example on a phone, the list of the parts is closed at the start ([12d](/spec/12d-page-tree-path.md)). For `0.1.0-alpha.48`; nothing is published.
 - The first picture of a repository is easier to follow ([33j](/spec/33j-repository-picture.md), D1098): quiet frames around the libraries and around many services, one line for each App also in the view Change, and the same places in the three views. On `feat/inside-a-folder`, for `0.1.0-alpha.48`; nothing is published.

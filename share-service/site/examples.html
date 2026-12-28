@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <title>Examples: {{NAME}}</title>
-<meta name="description" content="Open the maps of public projects in Go, Rails, Laravel, Next.js and Rust. You install nothing. {{NAME}} made each map from the public code of the project, at one commit.">
+<meta name="description" content="Open the maps of public projects in Rails, Go, Laravel, Next.js and Rust. You install nothing. {{NAME}} made each map from the public code of the project, at one commit.">
 {{HEAD}}
 </head>
 <body>
@@ -12,7 +12,20 @@
 <div class="in">
 <h1>Maps of public projects</h1>
 <p class="ex-lede">Open the map of a real app. You install nothing. Click a box to see what it does and what uses it, or click <code>Change</code> to see its last 10 commits.</p>
-<p class="ex-note"><strong>These projects have no relation to {{NAME}}.</strong> {{NAME}} {{PROJECTS_VERSION}} made these maps on 26 December 2026 from their public code. Nobody of a project asked for its map or checked it. Each map shows one commit and does not follow the project after it.</p>
+<p class="ex-note"><strong>These projects have no relation to {{NAME}}.</strong> {{NAME}} {{PROJECTS_VERSION}} made these maps on 28 December 2026 from their public code. Nobody of a project asked for its map or checked it. Each map shows one commit and does not follow the project after it.</p>
+
+<section class="ex" aria-labelledby="campfire">
+<div class="ex-text">
+<h2 id="campfire"><a href="https://github.com/basecamp/once-campfire">Campfire</a></h2>
+<p class="ex-what">A chat app in Ruby on Rails, by 37signals.</p>
+<p>The complete chat has 98 routes and 15 tables in SQLite. A change in <code>message.rb</code> can reach 16 of the routes.</p>
+<p>Open <a href="/examples/once-campfire#open=ruby-folder:app/controllers"><code>controllers/</code></a>: each file has its URLs, the models that it asks and the pages that it shows.</p>
+<p class="ex-not"><strong>Not on this map:</strong> what uses Redis. The cache, the live messages and the jobs use it through libraries and settings, so its box has no line.</p>
+<p class="ex-facts">Code: <a href="https://github.com/basecamp/once-campfire/tree/65bcfa81d577617249c24fb7c4edb8bfc7e12c3f">basecamp/once-campfire at <code>65bcfa8</code></a>, <span class="nw">2026-12-24</span><br>Stack: Ruby on Rails, SQLite, Redis<br>Licence: <a href="https://github.com/basecamp/once-campfire/blob/65bcfa81d577617249c24fb7c4edb8bfc7e12c3f/MIT-LICENSE">MIT</a></p>
+<p><a class="btn" href="/examples/once-campfire">Open the map<span class="sr-only"> of Campfire</span></a></p>
+</div>
+<a class="shot" href="/examples/once-campfire" tabindex="-1" aria-hidden="true"><img src="/site/img/project-once-campfire.webp" width="1081" height="727" alt=""></a>
+</section>
 
 <section class="ex" aria-labelledby="miniflux">
 <div class="ex-text">
@@ -20,22 +33,10 @@
 <p class="ex-what">A feed reader in Go.</p>
 <p>145 of its 161 routes can use one folder, <code>internal/storage/</code>. This folder asks the 12 tables of PostgreSQL.</p>
 <p class="ex-not"><strong>Not on this map:</strong> some services that get an entry, for example Notion and Raindrop. A helper of the app makes these requests, and the map does not follow it yet.</p>
-<p class="ex-facts">Commit <a href="https://github.com/miniflux/v2/tree/a3a5bf320781422e50050c63875fe506bdb3344e"><code>a3a5bf3</code></a> of 2026-12-25<br>Licence <a href="https://github.com/miniflux/v2/blob/a3a5bf320781422e50050c63875fe506bdb3344e/LICENSE">Apache-2.0</a></p>
+<p class="ex-facts">Code: <a href="https://github.com/miniflux/v2/tree/a3a5bf320781422e50050c63875fe506bdb3344e">miniflux/v2 at <code>a3a5bf3</code></a>, <span class="nw">2026-12-25</span><br>Stack: Go, PostgreSQL<br>Licence: <a href="https://github.com/miniflux/v2/blob/a3a5bf320781422e50050c63875fe506bdb3344e/LICENSE">Apache-2.0</a></p>
 <p><a class="btn" href="/examples/miniflux">Open the map<span class="sr-only"> of Miniflux</span></a></p>
 </div>
-<a class="shot" href="/examples/miniflux" tabindex="-1" aria-hidden="true"><img src="/site/img/project-miniflux.webp" width="1420" height="728" alt=""></a>
-</section>
-
-<section class="ex" aria-labelledby="campfire">
-<div class="ex-text">
-<h2 id="campfire"><a href="https://github.com/basecamp/once-campfire">Campfire</a></h2>
-<p class="ex-what">A chat app in Ruby on Rails, by 37signals.</p>
-<p>The complete chat has 98 routes and 15 tables in SQLite. A change in <code>message.rb</code> can reach 16 of the routes.</p>
-<p class="ex-not"><strong>Not on this map:</strong> what uses Redis. Only libraries and settings use it, so its box has no line.</p>
-<p class="ex-facts">Commit <a href="https://github.com/basecamp/once-campfire/tree/65bcfa81d577617249c24fb7c4edb8bfc7e12c3f"><code>65bcfa8</code></a> of 2026-12-24<br>Licence <a href="https://github.com/basecamp/once-campfire/blob/65bcfa81d577617249c24fb7c4edb8bfc7e12c3f/MIT-LICENSE">MIT</a></p>
-<p><a class="btn" href="/examples/once-campfire">Open the map<span class="sr-only"> of Campfire</span></a></p>
-</div>
-<a class="shot" href="/examples/once-campfire" tabindex="-1" aria-hidden="true"><img src="/site/img/project-once-campfire.webp" width="1081" height="727" loading="lazy" alt=""></a>
+<a class="shot" href="/examples/miniflux" tabindex="-1" aria-hidden="true"><img src="/site/img/project-miniflux.webp" width="1422" height="689" loading="lazy" alt=""></a>
 </section>
 
 <section class="ex" aria-labelledby="laravel-io">
@@ -43,11 +44,11 @@
 <h2 id="laravel-io"><a href="https://github.com/laravelio/laravel.io">Laravel.io</a></h2>
 <p class="ex-what">The forum of the Laravel community, in Laravel. The guide uses it too.</p>
 <p>The forum and the articles share 7 tables. A change in the model <code>Tag</code> can reach 7 of the 59 routes.</p>
-<p class="ex-not"><strong>Not on this map:</strong> the parts of a page that Livewire runs, for example the button Like.</p>
-<p class="ex-facts">Commit <a href="https://github.com/laravelio/laravel.io/tree/7c834a795754da66705e5a29a822efd07dc875fe"><code>7c834a7</code></a> of 2026-11-29<br>Licence <a href="https://github.com/laravelio/laravel.io/blob/7c834a795754da66705e5a29a822efd07dc875fe/LICENSE.md">MIT</a></p>
+<p class="ex-not"><strong>Not on this map:</strong> what a request starts later. A route that uses a file only through an event or a queue is not in the list of that file.</p>
+<p class="ex-facts">Code: <a href="https://github.com/laravelio/laravel.io/tree/7c834a795754da66705e5a29a822efd07dc875fe">laravelio/laravel.io at <code>7c834a7</code></a>, <span class="nw">2026-11-29</span><br>Stack: PHP, Laravel, Livewire<br>Licence: <a href="https://github.com/laravelio/laravel.io/blob/7c834a795754da66705e5a29a822efd07dc875fe/LICENSE.md">MIT</a></p>
 <p><a class="btn" href="/examples/laravel-io">Open the map<span class="sr-only"> of Laravel.io</span></a></p>
 </div>
-<a class="shot" href="/examples/laravel-io" tabindex="-1" aria-hidden="true"><img src="/site/img/project-laravel-io.webp" width="988" height="731" loading="lazy" alt=""></a>
+<a class="shot" href="/examples/laravel-io" tabindex="-1" aria-hidden="true"><img src="/site/img/project-laravel-io.webp" width="951" height="736" loading="lazy" alt=""></a>
 </section>
 
 <section class="ex" aria-labelledby="saas-starter">
@@ -55,8 +56,9 @@
 <h2 id="saas-starter"><a href="https://github.com/nextjs/saas-starter">Next.js SaaS Starter</a></h2>
 <p class="ex-what">A template for a paid app in Next.js, with sign-in, teams and payments.</p>
 <p>It is small, so you can read the complete way: the middleware, the pages, the 5 tables and Stripe. Each of its 12 routes can use <code>lib/db/</code>.</p>
+<p>Open <a href="/examples/saas-starter#open=js-folder:lib"><code>lib/</code></a>: you see who uses each file, the tables, and the file that takes payments.</p>
 <p class="ex-not"><strong>Not on this map:</strong> which pages the middleware protects. The map only says that it runs before the routes.</p>
-<p class="ex-facts">Commit <a href="https://github.com/nextjs/saas-starter/tree/6e33e58b1e553a41fe22e6b941a7229a002de361"><code>6e33e58</code></a> of 2025-12-11<br>Licence <a href="https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/LICENSE">MIT</a></p>
+<p class="ex-facts">Code: <a href="https://github.com/nextjs/saas-starter/tree/6e33e58b1e553a41fe22e6b941a7229a002de361">nextjs/saas-starter at <code>6e33e58</code></a>, <span class="nw">2025-12-11</span><br>Stack: Next.js, Drizzle, PostgreSQL, Stripe<br>Licence: <a href="https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/LICENSE">MIT</a></p>
 <p><a class="btn" href="/examples/saas-starter">Open the map<span class="sr-only"> of Next.js SaaS Starter</span></a></p>
 </div>
 <a class="shot" href="/examples/saas-starter" tabindex="-1" aria-hidden="true"><img src="/site/img/project-saas-starter.webp" width="1096" height="716" loading="lazy" alt=""></a>
@@ -66,12 +68,12 @@
 <div class="ex-text">
 <h2 id="docs-rs"><a href="https://github.com/rust-lang/docs.rs">docs.rs</a></h2>
 <p class="ex-what">The site with the documentation of each Rust crate, in Rust with Axum.</p>
-<p>The repository has many crates. The map opens at the one that answers the requests: 46 URLs that can reach 12 tables of PostgreSQL.</p>
-<p class="ex-not"><strong>Not on this map:</strong> two routes whose path is not a fixed text in the code.</p>
-<p class="ex-facts">Commit <a href="https://github.com/rust-lang/docs.rs/tree/e251aaca2239b6eae9900fdf7fadce94aea59e55"><code>e251aac</code></a> of 2026-12-24<br>Licence <a href="https://github.com/rust-lang/docs.rs/blob/e251aaca2239b6eae9900fdf7fadce94aea59e55/LICENSE">MIT</a></p>
-<p><a class="btn" href="/examples/docs-rs#open=crate:docs_rs_web">Open the map<span class="sr-only"> of docs.rs</span></a></p>
+<p>One repository with 6 programs and 28 libraries. <code>docs_rs_web</code> answers the requests, with 82 URLs. The other programs run commands. Each library says how many programs and libraries use it.</p>
+<p class="ex-not"><strong>Not on this map:</strong> the routes of the sitemaps at the top of the site. The code makes their paths when it runs.</p>
+<p class="ex-facts">Code: <a href="https://github.com/rust-lang/docs.rs/tree/e251aaca2239b6eae9900fdf7fadce94aea59e55">rust-lang/docs.rs at <code>e251aac</code></a>, <span class="nw">2026-12-24</span><br>Stack: Rust, Axum, PostgreSQL<br>Licence: <a href="https://github.com/rust-lang/docs.rs/blob/e251aaca2239b6eae9900fdf7fadce94aea59e55/LICENSE">MIT</a></p>
+<p><a class="btn" href="/examples/docs-rs">Open the map<span class="sr-only"> of docs.rs</span></a></p>
 </div>
-<a class="shot" href="/examples/docs-rs#open=crate:docs_rs_web" tabindex="-1" aria-hidden="true"><img src="/site/img/project-docs-rs.webp" width="954" height="751" loading="lazy" alt=""></a>
+<a class="shot" href="/examples/docs-rs" tabindex="-1" aria-hidden="true"><img src="/site/img/project-docs-rs.webp" width="1038" height="739" loading="lazy" alt=""></a>
 </section>
 
 <section class="ex-end" aria-labelledby="yours">

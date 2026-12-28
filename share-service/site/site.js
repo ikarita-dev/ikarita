@@ -129,6 +129,8 @@ function wireMap() {
     const [address, name] = APPS[app];
     caption.querySelector('.app-name').textContent = name;
     caption.querySelector('a').href = address;
+    // The code of the other app is in no repository of its own.
+    caption.querySelector('.code').hidden = app !== 'next';
     frame.title = title + name;
     if (!wide.matches) return;
     const position = tab.dataset[app];

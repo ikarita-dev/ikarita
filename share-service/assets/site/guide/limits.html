@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.47 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.48 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Limits: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.47">
-<script src="/site/site.js?v=0.1.0-alpha.47"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.48">
+<script src="/site/site.js?v=0.1.0-alpha.48"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -122,7 +122,8 @@
 <li>in Go, the tables come from SQL text and GORM, not from ent, Bun, XORM and Squirrel, and the pages from <code>html/template</code> and templ;</li>
 <li>in Go, a database that only a build tag adds is not on the map;</li>
 <li>in Rust and Go, a table counts only when a <code>CREATE TABLE</code> of the repository or a model of GORM names it. Else the map says <code>approximate</code>, or shows no table;</li>
-<li>in an app with many packages that answer, the picture is high, so it opens small.</li>
+<li>in an app with many packages that answer, the picture is high, so it opens small;</li>
+<li>the picture of an open folder that tells the flow is only for Next.js and Rails. An open folder of Laravel, CakePHP, Rust, Go, Python or another framework shows its files and the lines between them.</li>
 </ul>
 </section>
 <section aria-labelledby="way">
@@ -221,7 +222,7 @@
 </section>
 <section aria-labelledby="page">
 <h2 id="page"><a href="#page">The page of the map</a></h2>
-<p>A folder with many layers of imports opens small. In <code>example-fleet</code>, <code>crates/</code> (24 parts in six layers) opens at 63 % in a window of 1440 × 900, and a large folder inside an app, for example one with 18 files, at about 51 % with the card open. Make it larger with Ctrl or Cmd and the wheel. In a window of 1024 × 768 the text is small: the first picture of a small CakePHP app opens at about 66 %. The page needs a window at least 1024 px wide; a narrower window scrolls it sideways.</p>
+<p>A folder with many layers of imports opens small. A large folder inside an app, for example one with 18 files, opens at about 51 % with the card open, in a window of 1440 × 900. Make it larger with Ctrl or Cmd and the wheel. In a window of 1024 × 768 the text is small: the first picture of a small CakePHP app opens at about 66 %. The page needs a window at least 1024 px wide; a narrower window scrolls it sideways.</p>
 <p>The text of a file shows only in the map of <code>ikarita open</code>, not in a map in a file and not in a shared map. It has no colours, and a file of more than 1 MB does not show.</p>
 <p>The page holds the complete map, so a very large app makes a large page: the largest that we measured has 11.8 MB. The list "Parts" shows at most 5 000 files that have no part; above it, the deepest folders show only the number of their files.</p>
 </section>

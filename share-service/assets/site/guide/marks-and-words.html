@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.47 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.48 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Marks and words of the map: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.47">
-<script src="/site/site.js?v=0.1.0-alpha.47"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.48">
+<script src="/site/site.js?v=0.1.0-alpha.48"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -91,11 +91,19 @@
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">Boxes and lines</a></h2>
 <p>The first picture shows the top of the repository. When the repository has only one app, the page opens this app. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript, Ruby, PHP and Python apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
-<p>A folder of the repository that holds two or more apps is one box on the first picture, for example <code>crates/</code>. It lists the names of its parts and has the button <code>6 inside ›</code>. Open it to see its parts and the lines between them.</p>
+<p>When the repository has several apps, the first picture shows the programs at the left, the libraries that they use beside them, and the data and the services below:</p>
+<ul class="g-list">
+<li>A folder with two or more apps is a frame around them, for example <code>crates/</code>.</li>
+<li><code>7 use it</code>: this number of apps uses the library.</li>
+<li><code>asks 12 of 28</code>: the program uses 12 of the 28 libraries of the folder. The line is one line for all of them. Select the program to see each one.</li>
+<li><code>calls 8 of 13</code>: the same for the outside services, when many lines go to them.</li>
+<li>The lines between two libraries are only on the cards. The head of the picture says how many there are.</li>
+<li>When no app uses another app, a database or a service, a folder with two or more apps is one closed box with the names of its parts.</li>
+</ul>
 <ul class="g-list">
 <li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby, PHP or Python, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
 <li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. ikarita never writes a description itself: with none, the box says so. A <a href="#folders">content folder or a static folder</a> shows its files in place of a description.</li>
-<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Only the first picture of an app that <a href="/guide/languages-and-frameworks#request">follows a request</a> goes from the left to the right.</li>
+<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Three pictures go from the left to the right: the one of a repository with several apps, the first one of an app that <a href="/guide/languages-and-frameworks#request">follows a request</a>, and an open folder of a Next.js or Rails app.</li>
 </ul>
 <p><code>Legend</code>, at the bottom, explains each sign of the view. Its button <code>Close</code>, or a click on the map, closes it.</p>
 </section>
@@ -103,11 +111,12 @@
 <h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
 <ul class="g-list">
 <li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
+<li>In a Next.js or a Rails app, the open folder has its files as rows, with their URLs and what each one does. At the left is who asks them, at the right what they use, and below the tables and the services. A row <code>+8 more</code> opens the complete list. The card names each relation, also the ones with no line in the picture.</li>
 <li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
 <li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>db/ · 6 inside</code>.</li>
 <li>Press Escape to go back to the box that you opened.</li>
 <li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
-<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list.</li>
+<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list. In a window of 760 px or less, the list is closed at the start.</li>
 <li>Click a file of the list to <a href="#file">read it</a>.</li>
 <li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
 </ul>

@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:35:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
 ---
 
 ## Question
@@ -872,7 +872,30 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
-The release `0.1.0-alpha.47` is prepared on `feat/fold-the-card`, on 2026-12-27; nothing is published.
+The release `0.1.0-alpha.48` is prepared on `release/0.1.0-alpha.48`, on 2026-12-28; nothing is published.
+A repository with several programs has a first picture that a person can read
+([33j](/spec/33j-repository-picture.md), D1089, D1098), and an open folder of a Next.js or Rails app tells the
+flow ([33i](/spec/33i-inside-a-folder.md), D1086 to D1088, D1097). The owner said yes to both and to the page
+Examples. The release adds no crate. The map data keeps format 10 and the snapshot has version 21 (D1096).
+
+- **The other stacks wait.** Laravel, Rust, Go, Python, CakePHP, other Ruby programs and plain TypeScript
+  show an open folder as before. The release text and the guide say it.
+- **The last row of an open folder.** The check of the guide found that a click on `+8 more` did nothing, and
+  that a file with no row had no card. Both are repaired.
+- **The size.** The page of ten public projects, against `0.1.0-alpha.47`: eight are 9 to 31 % smaller, one is
+  the same, and one small app is 3 % larger.
+- **The page Examples.** The five maps are made again from the same commits. Campfire is the first. Each project
+  has a link to its code at the commit of the map, its stack and its licence. The home page and the foot of
+  the site link to the page. It says that the projects have no relation to ikarita.
+- **The home page** links to the code of the bike workshop in Next.js. This repository must be public before the
+  site is published.
+- **The page.** The style and the script of the local page have 223 998 bytes (224 000): the next change of the
+  page must make space first.
+- **The tests.** `cargo xtask ci` and the complete browser tests in Chromium, Firefox and WebKit run as the last
+  step, on the last commit itself.
+
+The release `0.1.0-alpha.47` is published on 2026-12-28 at 07:00 (run 52158995826, the tag
+on 92f68e321).
 You can look behind the card, follow a URL from the card of its page, and close the legend (D1075 in
 [12c](/spec/12c-page-views.md), D1076 in [12e](/spec/12e-page-card.md), D1077 in
 [35a](/spec/35a-follow-one-address.md)). The owner asked for the three. The release adds no crate. The map

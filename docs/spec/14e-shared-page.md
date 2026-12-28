@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:01:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -212,13 +212,13 @@ the `Copy` buttons, which show only with the script.
 
 | Address | Page |
 | --- | --- |
-| `/` | the home page: what ikarita is, the live map of an example app with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet |
+| `/` | the home page: what ikarita is, the live map of an example app with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet. Below the live map: a link to its code on GitHub, only for the app in Next.js, whose code has a public repository, and a line with links to the maps of three known public projects and to `Examples` |
 | `/privacy` | that the service cannot read a shared map, what Cloudflare records, how long a link lives, how to report a shared map, the licence |
 | `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
 | `/guide/<page>` | the short pages `the-architecture-now`, `what-each-part-does`, `see-a-change` (`What changed`), `what-a-change-impacts`, `share-with-your-team`, `use-it-with-your-agent`; the reference `install-and-set-up`, `marks-and-words`, `languages-and-frameworks`, `keep-it-current`, `shared-links`, `agents-and-json`, `how-it-works`, `limits`, `commands`; and `read-the-map`, which has only the links to the new places |
 | `/example` | the live map: the view of this version with the snapshot of the bike workshop in Next.js (`js-next-workshop`) in its data block, in the mode `file` |
 | `/example/rails` | the same app in Rails (`ruby-rails-workshop`) (D925) |
-| `/examples` | the page `Examples` (the home page and the foot link to it), with a picture, the source, the licence, the commit and its date for each of five known public projects, what a person learns from its map and what is not on it. It says that the projects have no relation to ikarita |
+| `/examples` | the page `Examples` (the home page and the foot link to it), with a picture, the link to its code at the commit of the map, the date, the stack and the licence for each of five known public projects, Campfire first, what a person learns from its map and what is not on it. It says that the projects have no relation to ikarita |
 | `/examples/<name>` | the map of one project: `miniflux`, `once-campfire`, `laravel-io`, `saas-starter`, `docs-rs` |
 | `/robots.txt` | no search engine reads `/s/`, `/api/`, `/example` and the maps under `/examples/`; it names the sitemap |
 | `/sitemap.xml` | the home page, the page `Examples`, the privacy page and the pages of the guide (30b, D696) |

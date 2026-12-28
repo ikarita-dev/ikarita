@@ -16,7 +16,7 @@ async function openWay(page, inside) {
 }
 
 const at = (path) => `${service().origin}${path}`;
-const PROJECTS = ['miniflux', 'once-campfire', 'laravel-io', 'saas-starter', 'docs-rs'].map((name) => `/examples/${name}`);
+const PROJECTS = ['once-campfire', 'miniflux', 'laravel-io', 'saas-starter', 'docs-rs'].map((name) => `/examples/${name}`);
 const WIDTHS = [360, 390, 768, 1024, 1440];
 
 const SITE = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
@@ -87,6 +87,25 @@ test('each link inside the site opens, and its fragment exists', async ({ page, 
     const inside = hash.startsWith('#open=') ? `"name":"${hash.slice(6)}"` : `id="${hash.slice(1)}"`;
     if (hash) expect(await answer.text(), link).toContain(inside);
   }
+});
+
+test('each public project has its map, its code at the commit of the map, its stack and its licence', async ({ page, request }) => {
+  await page.goto(at('/examples'));
+  await expect(page.locator('.ex-note')).toContainText('These projects have no relation to ikarita.');
+  const projects = page.locator('section.ex');
+  expect(await projects.locator('.btn').evaluateAll((all) => all.map((own) => own.pathname))).toEqual(
+    ['once-campfire', 'miniflux', 'laravel-io', 'saas-starter', 'docs-rs'].map((name) => `/examples/${name}`));
+  for (const project of await projects.all()) {
+    const code = project.locator('.ex-facts a').first();
+    const [, name, commit] = (await code.getAttribute('href')).match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/tree\/([0-9a-f]{40})$/);
+    await expect(code).toHaveText(`${name} at ${commit.slice(0, 7)}`);
+    await expect(project.locator('.ex-facts')).toContainText(/Stack: .+Licence: (MIT|Apache-2\.0)/);
+    const map = await request.get(at(await project.locator('.btn').getAttribute('href')));
+    expect(await map.text(), name).toContain(commit);
+  }
+  // The home page names three of them, and links to all.
+  await page.goto(at('/'));
+  expect(await page.locator('.known a').evaluateAll((all) => all.map((own) => own.pathname))).toEqual(['/examples/once-campfire', '/examples/miniflux', '/examples/docs-rs', '/examples']);
 });
 
 // The addresses that the guide had before it became short: a link that a

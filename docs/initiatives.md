@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:37:04+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
 ---
 
 # Initiatives of the lead
@@ -59,5 +59,5 @@ The lead still asks the owner before it raises a limit that the owner set
 | later | 2026-12-27 | **Read the PHP code of a Livewire component in a Blade file.** Livewire 4 puts the class and the template in one file. The map finds this file from a page or a route (D1060), but it does not read its code: a changed model misses the address. | Questions 1 and 4. In the public app larapaper, 33 components are such files and 2 are classes. | not started: it waits for the feedback of the first readers. |
 | I35 | 2026-12-27 | **ClickHouse of a JavaScript app on the map.** The catalog knows ClickHouse for Python, not the package `@clickhouse/client`. | Question 1: the map of umami does not show one of its databases. | not started: it waits for the feedback of the first readers | none |
 | I36 | 2026-12-27 | **The outside shop of `vercel/commerce`.** The app calls Shopify at an address from a setting, so its map has no box for it. | Questions 1 and 4: the map is correct, but it does not name the service that gives all the data. | not started: it waits for the feedback of the first readers | none |
-| I37 | 2026-12-27 | **The first picture of a workspace with several apps.** It shows the apps and the packages side by side, and no request. | Question 1: a person must select an app before the picture says how a request moves. | not started: it waits for the feedback of the first readers | none |
+| I37 | 2026-12-27 | **The first picture of a workspace with several apps** ([33j](/spec/33j-repository-picture.md), D1089, D1098). It showed the apps and the packages side by side, and no request. Now each program says how a person reaches it, each library says who uses it, and the tables and services are below. | Question 1: a person must select an app before the picture says how a request moves. | built, for `0.1.0-alpha.48`; nothing is published. The owner said yes to the direction on 2026-12-28 | a program with no known URL, command, page or job has no row |
 | I38 | 2026-12-27 | **A comment in each pull request says what changed and which URLs to check** ([37a](/spec/37a-pull-request-comment.md), [37b](/spec/37b-comment-command.md), D1040 to D1057). The owner said yes to the feature on 2026-12-26. | Questions 3 and 4, for a person who reads the pull request and does not have ikarita. | built, for `0.1.0-alpha.46`; nothing is published, and no comment was written on GitHub yet. It is the last feature before the feedback of the first readers | for Rails, Go and Next.js the number is each URL that uses a changed file, so it can be high |

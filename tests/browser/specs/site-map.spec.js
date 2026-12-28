@@ -82,12 +82,19 @@ test('the switch shows the same tab in the other app, and Back leaves the page',
   await page.goto(HOME(), { waitUntil: 'networkidle' });
   await expect(app(page, 'Next.js')).toBeChecked();
   await page.locator('#tab-4').click();
+  // The link to the code is last in the line, so nothing moves when it goes.
+  const code = page.locator('.caption').getByRole('link', { name: 'See its code on GitHub' });
+  await expect(code).toHaveAttribute('href', 'https://github.com/ikarita-dev/bike-workshop');
+  const place = () => page.locator('.known').evaluate((own) => own.getBoundingClientRect().top + scrollY);
+  const before = await place();
   await page.locator('.same-app label', { hasText: 'Rails' }).click();
+  await expect(code).toBeHidden();
+  expect(await place()).toBe(before);
   await view(page, 'impact');
   await expect(box(page, SERVICES)).toHaveClass(/selected/);
   expect(await framed(page)).toBe(`/example/rails#view=impact&sel=${SERVICES}`);
-  await expect(page.locator('.caption')).toHaveText('The live map of a bike workshop, an example app in Rails. Open it full size');
-  await expect(page.locator('.caption a')).toHaveAttribute('href', '/example/rails');
+  await expect(page.locator('.caption')).toContainText('The live map of a bike workshop, an example app in Rails. Open it full size');
+  await expect(page.locator('.caption a').first()).toHaveAttribute('href', '/example/rails');
   await expect(page.locator('.frame iframe')).toHaveAttribute('title', 'The live map of a bike workshop in Rails');
   await expect(page.locator('#tab-4')).toHaveAttribute('aria-selected', 'true');
   await page.goBack();

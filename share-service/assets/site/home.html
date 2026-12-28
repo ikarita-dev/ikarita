@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.47 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.48 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>ikarita: the map of your code</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.47">
-<script src="/site/site.js?v=0.1.0-alpha.47"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.48">
+<script src="/site/site.js?v=0.1.0-alpha.48"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -85,7 +85,8 @@
 <figure class="shot small pan" data-app="rails" data-tab="tab-3" data-pan-start="0" hidden><img src="/site/img/rails-change.webp" width="895" height="606" loading="lazy" alt="The bike workshop in Rails: the payments are new: Stripe, the routes, controllers/ and services/ have a mark."></figure>
 <figure class="shot small pan" data-app="rails" data-tab="tab-4" data-pan-start="0" hidden><img src="/site/img/rails-impact.webp" width="894" height="606" loading="lazy" alt="The bike workshop in Rails: the folder services/ is selected, with the parts that use it and the parts that it uses."></figure>
 </div>
-<p class="caption">The live map of a bike workshop, an example app in <span class="app-name">Next.js</span>. <a href="/example">Open it full size</a></p>
+<p class="caption">The live map of a bike workshop, an example app in <span class="app-name">Next.js</span>. <a href="/example">Open it full size</a><span class="code"> · <a href="https://github.com/ikarita-dev/bike-workshop">See its code on GitHub</a></span></p>
+<p class="known">Or see the map of an app that you know: <a href="/examples/once-campfire">Campfire</a> by 37signals, <a href="/examples/miniflux">Miniflux</a>, <a href="/examples/docs-rs">docs.rs</a>. <a class="nw" href="/examples">All examples</a></p>
 </div>
 </section>
 
@@ -147,7 +148,7 @@
 <ol class="agent-steps" aria-labelledby="agent-steps">
 <li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code> and what is there already.</li>
 <li><strong>It shows a list and stops.</strong> The list says what it installs and what it changes. <a href="/guide/agents-and-json#list">See an example of the list</a></li>
-<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.47</span> and its skill for agents, with the official script.</li>
+<li><strong>It installs after your yes.</strong> <span class="nw">ikarita 0.1.0-alpha.48</span> and its skill for agents, with the official script.</li>
 <li><strong>It opens the map.</strong> It says what the map shows, and what it installed and changed.</li>
 </ol>
 <p class="agent-never">No <code>sudo</code>, no password, no change in your code. ikarita sends nothing unless you ask for a link.</p>
@@ -160,11 +161,11 @@
 <div class="option">
 <h4>macOS and Linux</h4>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.47</span> and the skill for your agents. No Rust needed.</p>
+<p class="option-note">It checks the download, and installs <span class="nw">ikarita 0.1.0-alpha.48</span> and the skill for your agents. No Rust needed.</p>
 </div>
 <div class="option">
 <h4>With Rust</h4>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.47</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.47" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.48</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.48" hidden>Copy</button></div>
 <p class="option-note">It builds ikarita in one to two minutes. It needs Rust 1.89 or later and a <span class="nw">C compiler.</span> <a class="nw" href="/guide/install-and-set-up#rust">The way with no build</a></p>
 </div>
 </div>
