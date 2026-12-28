@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:05:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T01:24:28+09:00" }
 ---
 
 # Changelog
@@ -13,7 +13,7 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
-## `0.1.0-alpha.51`
+## `0.1.0-alpha.51` (2026-12-29)
 
 New since `0.1.0-alpha.50`: **a click on a file shows the file.**
 
@@ -28,6 +28,7 @@ New since `0.1.0-alpha.50`: **a click on a file shows the file.**
   the row has the sign `↗`. The card of a part has `Read the file on GitHub`. The same is true for the maps of the page
   [Examples](https://ikarita.dev/examples) and for the page of `open --out`. A shared map of a repository with no
   GitHub link, for example on another host, still says how to read the file.
+- **In a short file, the line next to the numbers goes to the bottom of the page.** It stopped in the middle.
 
 A shared map and a page in a file still hold no text of a file. A map that you shared before keeps the page of its
 version: share it again to get the links.

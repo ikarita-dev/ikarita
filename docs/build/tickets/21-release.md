@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:05:51+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T01:24:28+09:00" }
 ---
 
 ## Question
@@ -879,7 +879,10 @@ crate. The map data keeps format 10 and the snapshot version 21. The page code h
 first picture takes 279 ms, and 277 ms in `0.1.0-alpha.50` in the same run. The maps of the page Examples use the
 view of this version.
 
-The release `0.1.0-alpha.50` is prepared on `release/0.1.0-alpha.50`, on 2026-12-28; nothing is published.
+The release `0.1.0-alpha.50` is published on 2026-12-29 at 01:23 (run 52330034506, the tag on 0ec0160ed), with
+15 crates and 6 files. The CI of `development` (run 52300842437) passed at the second try: the Intel Mac reached
+the limit of 45 minutes at the first. The CI of `main` (run 52315052051) passed at the third try: GitHub had no
+Mac for `test (macos-15)` two times. The release also shows the description of a part in the card again (D1112).
 It reads Next.js and React files that the parser refused ([19a](/spec/19a-js-reader.md),
 [22c](/spec/22c-website-api-pages.md), D1109, D1110). The release adds no crate. The map data keeps format 10 and
 the snapshot version 21. In 14 public projects there are 12 new URLs, and no URL, part or relation of the map is

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-29
+
+- The release `0.1.0-alpha.50` is published at 01:23 (run 52330034506, the tag on 0ec0160ed): the map reads Next.js and React files that it could not read completely, and the card shows the description of a part again.
+
 ## 2026-12-28
 
 - The line between the numbers and the text of a file goes to the bottom of the reader, also below a short text ([34a](/spec/34a-read-files.md)), in `0.1.0-alpha.51`.
