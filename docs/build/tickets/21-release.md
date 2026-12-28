@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:08:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T16:43:26+09:00" }
 ---
 
 ## Question
@@ -889,7 +889,9 @@ The map data keeps format 10 and the snapshot version 21.
   largest process has 861 MB (811 MB).
 - **The page.** The style and the script of the local page have 223 953 bytes (224 000).
 
-The release `0.1.0-alpha.48` is prepared on `release/0.1.0-alpha.48`, on 2026-12-28; nothing is published.
+The release `0.1.0-alpha.48` is published on 2026-12-28 at 16:41 (run 52245646334, the tag
+on 97703a189). Its release text names two faults that `0.1.0-alpha.49` repairs: the number of pages in a box, and
+a rule such as `lib/` that stops the map.
 A repository with several programs has a first picture that a person can read
 ([33j](/spec/33j-repository-picture.md), D1089, D1098), and an open folder of a Next.js or Rails app tells the
 flow ([33i](/spec/33i-inside-a-folder.md), D1086 to D1088, D1097). The owner said yes to both and to the page

@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T16:43:26+09:00" }
 ---
 
 # Initiatives of the lead
@@ -61,3 +61,5 @@ The lead still asks the owner before it raises a limit that the owner set
 | I36 | 2026-12-27 | **The outside shop of `vercel/commerce`.** The app calls Shopify at an address from a setting, so its map has no box for it. | Questions 1 and 4: the map is correct, but it does not name the service that gives all the data. | not started: it waits for the feedback of the first readers | none |
 | I37 | 2026-12-27 | **The first picture of a workspace with several apps** ([33j](/spec/33j-repository-picture.md), D1089, D1098). It showed the apps and the packages side by side, and no request. Now each program says how a person reaches it, each library says who uses it, and the tables and services are below. | Question 1: a person must select an app before the picture says how a request moves. | built, for `0.1.0-alpha.48`; nothing is published. The owner said yes to the direction on 2026-12-28 | a program with no known URL, command, page or job has no row |
 | I38 | 2026-12-27 | **A comment in each pull request says what changed and which URLs to check** ([37a](/spec/37a-pull-request-comment.md), [37b](/spec/37b-comment-command.md), D1040 to D1057). The owner said yes to the feature on 2026-12-26. | Questions 3 and 4, for a person who reads the pull request and does not have ikarita. | built, for `0.1.0-alpha.46`; nothing is published, and no comment was written on GitHub yet. It is the last feature before the feedback of the first readers | for Rails, Go and Next.js the number is each URL that uses a changed file, so it can be high |
+| I39 | 2026-12-28 | **The line from a frontend to its own backend, when the calls are in a generated client.** In a repository with Next.js and FastAPI the frontend asks the backend through a client that a tool made from its OpenAPI text, and the address is in a setting. The picture shows the two apps with no line between them. Seen in the public template `vintasoftware/nextjs-fastapi-template`. | Questions 1 and 4: how the two halves of an app fit together. | not started | none |
+| I40 | 2026-12-28 | **A route file of Next.js never loses its URL without a word.** A route file with a typed SQL template of Prisma (`$queryRaw<…>`) has no URL on the map, and nothing says so; the cause is not proved yet. A file `route.tsx` is not read as a route. Seen in the public repository formbricks. | Question 1: the list of the URLs is not complete. | not started | none |

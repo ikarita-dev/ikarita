@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The release `0.1.0-alpha.48` is published at 16:41 (run 52245646334, the tag on 97703a189): the first picture of a repository with several programs, the inside of a folder of a Next.js or Rails app, and the page Examples.
 - A rule such as `lib/` in the `.gitignore` of a repository stopped the update of the map at each commit. The map folder has a `.gitignore` of its own now ([09a](/spec/09a-committed-map.md), D1108). For `0.1.0-alpha.49`; nothing is published.
 - The box of a program in the picture of a repository says the number of its pages, and their URLs ([33j](/spec/33j-repository-picture.md)): it said the number of the rules that found them, so `1 page` for an app with seven. For `0.1.0-alpha.49`; nothing is published.
 - The release `0.1.0-alpha.49` is prepared on `release/0.1.0-alpha.49`: a commit and `open` are faster in a large repository, and the tool believes only the kept files of the same user ([03e](/spec/03e-command-runner.md), [13a](/spec/13a-compared-point.md)). Nothing is published.
