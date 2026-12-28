@@ -36,6 +36,7 @@ mod freshness {
     pub mod kept_descriptions;
     pub mod links_in_a_clone;
     pub mod managers;
+    pub mod map_ignore_file;
     pub mod merge_setting;
     pub mod merges;
     pub mod old_text;

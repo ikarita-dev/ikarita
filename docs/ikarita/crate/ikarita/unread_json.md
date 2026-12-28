@@ -41,7 +41,7 @@ None.
 - [module `ikarita::comment`](comment.md) · approximate · 2 relations of parts inside · [`src/comment/json.rs:8`](../../../../src/comment/json.rs#L8)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, path in the code · [`src/snapshot.rs:30`](../../../../src/snapshot.rs#L30)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Neighbours
 

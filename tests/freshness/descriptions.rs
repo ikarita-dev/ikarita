@@ -81,7 +81,7 @@ fn check_fails_on_a_changed_part_with_no_description_and_not_on_an_old_one() {
     assert_eq!(ran.code, Some(1), "{ran:?}");
     assert!(
         ran.stdout.ends_with(
-            "The map in docs/ikarita/ is current: 5 files.\n\
+            "The map in docs/ikarita/ is current: 6 files.\n\
              error: no description: src/alpha.rs. Run: ikarita describe src/alpha.rs \"<what it does>\" --by <you>\n\
              To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run \"ikarita check --descriptions warn\".\n"
         ),

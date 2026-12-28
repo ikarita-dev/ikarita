@@ -33,7 +33,7 @@ None.
 
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 2 relations of parts inside · [`src/snapshot/pictures.rs:12`](../../../../src/snapshot/pictures.rs#L12)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Neighbours
 

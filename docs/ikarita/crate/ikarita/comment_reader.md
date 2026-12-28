@@ -29,7 +29,7 @@ None.
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/comment_reader.rs:38`](../../../../src/comment_reader.rs#L38)
 - [module `ikarita::replies`](replies.md) · approximate · `use` line · [`src/comment_reader.rs:13`](../../../../src/comment_reader.rs#L13)
 
-Indirect: 45 more parts, through the parts above.
+Indirect: 46 more parts, through the parts above.
 
 ## Used by
 
@@ -37,7 +37,7 @@ Indirect: 45 more parts, through the parts above.
 - [module `ikarita::history`](history.md) · approximate · 1 relation of a part inside · [`src/history/addresses.rs:12`](../../../../src/history/addresses.rs#L12)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
 
-Indirect: 25 more parts, through the parts above.
+Indirect: 26 more parts, through the parts above.
 
 ## Neighbours
 

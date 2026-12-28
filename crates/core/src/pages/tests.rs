@@ -37,6 +37,7 @@ fn the_map_files_are_sorted_by_path_with_the_gitattributes() {
         paths,
         [
             ".gitattributes",
+            ".gitignore",
             "README.md",
             "crate/a.md",
             "crate/a/x.md",
@@ -51,6 +52,10 @@ fn the_map_files_are_sorted_by_path_with_the_gitattributes() {
             "# x-{name}-format: \"1\"\n# {name} writes each file of this folder. Do not edit them by hand.\n* text eol=lf merge={name}\n"
         )
     );
+    // Each rule names what the tool writes: never the description files.
+    assert!(file(&files, ".gitignore").ends_with(
+        "\n!/.gitattributes\n!/.gitignore\n!/README.md\n!/crate/\n!/crate/**/\n!/crate/**/*.md\n"
+    ));
     assert!(file(&files, "README.md").contains(&format!("\nx-{name}-version: \"1.2.3\"\n")));
     assert!(!file(&files, "crate/a.md").contains("version"));
 }

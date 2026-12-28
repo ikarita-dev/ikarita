@@ -48,6 +48,7 @@ pub use commit::{CommitError, Committed};
 pub use error::GitError;
 pub use export::{Export, Source};
 pub use history::{Hunks, Lines, PassedCommit, RawChange, StatusEntry, in_calls};
+pub use ignore::IgnoreRule;
 pub use reasons::Reason;
 pub use renames::Renames;
 pub use replace::{ReplaceError, Replaced};
@@ -334,6 +335,8 @@ mod freshness_tests;
 mod gitlinks_tests;
 #[cfg(test)]
 mod history_tests;
+#[cfg(test)]
+mod ignore_tests;
 #[cfg(test)]
 mod paths_tests;
 #[cfg(test)]

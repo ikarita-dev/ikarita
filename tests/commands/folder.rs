@@ -269,32 +269,25 @@ fn a_hard_link_to_a_map_file_is_deleted() {
     assert_eq!(ran.code, Some(0), "{}", ran.stdout);
 }
 
-/// Map files that git ignores: `map` and `check` name the first of them
-/// (10d, `map-folder-ignored`), also when the README is not ignored.
+/// Map files that git ignores: `map` and `check` name the first of them and
+/// the rule (10d, `map-folder-ignored`). A rule for a folder of the code does
+/// not count (`map_ignore_file`).
 #[test]
 fn map_files_that_git_ignores() {
-    let page = "docs/ikarita/crate/shop-notes.md";
-    for (rule, first) in [
-        ("docs/\n", "docs/ikarita/.gitattributes"),
-        ("docs/ikarita/crate/\n", page),
-    ] {
-        let repo = TestRepo::with_example("rust-one-crate");
-        repo.write(".gitignore", rule);
-        repo.commit_all();
-        let warning = format!(
-            "ikarita: git ignores {first}, so the map cannot be committed and \"ikarita check\" does not see it. Remove the rule that \"git check-ignore -v {first}\" shows.\n"
-        );
-        for args in [&["map"][..], &["map"], &["check"]] {
-            let ran = repo.run(args);
-            assert_eq!(without_setup(&ran.stderr), warning, "{rule} {args:?}");
-        }
-        let ran = repo.run(&["check", "--json"]);
-        let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
-        assert_eq!(
-            document["check"]["warnings"][0]["code"],
-            "map-folder-ignored"
-        );
+    let repo = TestRepo::with_example("rust-one-crate");
+    repo.write(".gitignore", "docs/\n");
+    repo.commit_all();
+    let warning = "ikarita: git ignores docs/ikarita/.gitattributes by the rule \"docs/\" (.gitignore, line 1), so the map cannot be committed and \"ikarita check\" does not see it. To commit the map, remove this rule.\n";
+    for args in [&["map"][..], &["map"], &["check"]] {
+        let ran = repo.run(args);
+        assert_eq!(without_setup(&ran.stderr), warning, "{args:?}");
     }
+    let ran = repo.run(&["check", "--json"]);
+    let document: Value = serde_json::from_str(&ran.stdout).expect("JSON");
+    assert_eq!(
+        document["check"]["warnings"][0]["code"],
+        "map-folder-ignored"
+    );
     // A map that git does not ignore gives no warning.
     let repo = TestRepo::with_example("rust-one-crate");
     assert_eq!(without_setup(&repo.run(&["map"]).stderr), "");

@@ -24,13 +24,13 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 14 relations of parts inside · [`crates/core/src/pages.rs:21`](../../../../crates/core/src/pages.rs#L21)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 14 relations of parts inside · [`crates/core/src/pages.rs:22`](../../../../crates/core/src/pages.rs#L22)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:219`](../../../../crates/core/src/pages/names.rs#L219)
 - [module `ikarita-core::hash`](hash.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/names.rs:10`](../../../../crates/core/src/pages/names.rs#L10)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:23`](../../../../crates/core/src/pages.rs#L23)
-- [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:24`](../../../../crates/core/src/pages.rs#L24)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/pages.rs:24`](../../../../crates/core/src/pages.rs#L24)
+- [module `ikarita-core::neighbours`](neighbours.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
 - [module `ikarita-core::places`](places.md) · approximate · 1 relation of a part inside · [`crates/core/src/pages/levels.rs:15`](../../../../crates/core/src/pages/levels.rs#L15)
-- [module `ikarita-core::reach`](reach.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
+- [module `ikarita-core::reach`](reach.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:26`](../../../../crates/core/src/pages.rs#L26)
 - [module `ikarita-core::request`](request.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/request.rs:12`](../../../../crates/core/src/pages/request.rs#L12)
 - [module `ikarita-core::services`](services.md) · approximate · 2 relations of parts inside · [`crates/core/src/pages/names.rs:219`](../../../../crates/core/src/pages/names.rs#L219)
 

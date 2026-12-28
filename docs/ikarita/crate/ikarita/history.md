@@ -55,7 +55,7 @@ None.
 - [module `ikarita::snapshot`](snapshot.md) · approximate · 1 relation of a part inside · [`src/history/links.rs:17`](../../../../src/history/links.rs#L17)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/history/kept.rs:18`](../../../../src/history/kept.rs#L18)
 
-Indirect: 34 more parts, through the parts above.
+Indirect: 35 more parts, through the parts above.
 
 ## Used by
 
@@ -67,7 +67,7 @@ Indirect: 34 more parts, through the parts above.
 - [module `ikarita::sharing`](sharing.md) · approximate · 2 relations of parts inside · [`src/sharing/answer.rs:9`](../../../../src/sharing/answer.rs#L9)
 - [module `ikarita::snapshot`](snapshot.md) · approximate · `use` line, and 1 relation of a part inside · [`src/snapshot.rs:24`](../../../../src/snapshot.rs#L24)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 

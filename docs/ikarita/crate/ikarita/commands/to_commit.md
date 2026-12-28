@@ -40,10 +40,11 @@ None.
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/commands/to_commit.rs:13`](../../../../../src/commands/to_commit.rs#L13)
 - [module `ikarita::agents`](../agents.md) · approximate · `use` line, path in the code · [`src/commands/to_commit.rs:16`](../../../../../src/commands/to_commit.rs#L16)
 - [module `ikarita::code_tree`](../code_tree.md) · approximate · `use` line, path in the code · [`src/commands/to_commit.rs:17`](../../../../../src/commands/to_commit.rs#L17)
-- [module `ikarita::description_file`](../description_file.md) · approximate · path in the code · [`src/commands/to_commit.rs:129`](../../../../../src/commands/to_commit.rs#L129)
+- [module `ikarita::description_file`](../description_file.md) · approximate · path in the code · [`src/commands/to_commit.rs:130`](../../../../../src/commands/to_commit.rs#L130)
 - [module `ikarita::guarded`](../guarded.md) · approximate · `use` line · [`src/commands/to_commit.rs:18`](../../../../../src/commands/to_commit.rs#L18)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/to_commit.rs:19`](../../../../../src/commands/to_commit.rs#L19)
-- [module `ikarita::setup`](../setup.md) · approximate · 2 relations of parts inside · [`src/commands/to_commit.rs:20`](../../../../../src/commands/to_commit.rs#L20)
+- [module `ikarita::ignored`](../ignored.md) · approximate · `use` line · [`src/commands/to_commit.rs:19`](../../../../../src/commands/to_commit.rs#L19)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/commands/to_commit.rs:20`](../../../../../src/commands/to_commit.rs#L20)
+- [module `ikarita::setup`](../setup.md) · approximate · 2 relations of parts inside · [`src/commands/to_commit.rs:21`](../../../../../src/commands/to_commit.rs#L21)
 
 ## Used by
 

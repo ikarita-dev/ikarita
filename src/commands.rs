@@ -30,11 +30,10 @@ use serde::Serialize;
 use crate::code_tree::CodeTree;
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
-use crate::folder::{FolderFile, Kind, answerable_by_git, listed, prefix};
+use crate::folder::{FolderFile, Kind, listed, prefix};
 use crate::guarded::start_inside;
-use crate::messages::{
-    internal, map_folder_ignored, of_git, read_from_files, tool_older, version_unreadable,
-};
+use crate::ignored::first_ignored;
+use crate::messages::{internal, of_git, read_from_files, tool_older, version_unreadable};
 use crate::output::Output;
 use crate::repository::Repository;
 use crate::version::stamp::{Stop, stamp};
@@ -197,35 +196,6 @@ fn code_map(
     map_tree(tree, &readers, &runner, contents).map_err(|error| ErrorMessage::of_core(&error))
 }
 
-/// The warning `map-folder-ignored` (10d) when git ignores a map file:
-/// then the map cannot be committed, and `check` does not see it. It
-/// names the first such path. A path in the list of the working folder is
-/// not ignored, so git runs (one call) only for the map files that are
-/// not in the list, and only for those that git can answer for: with no
-/// symbolic link and no other git repository on the way. The warning is
-/// only a help: when git still refuses, there is no warning, and the
-/// result of the command does not change.
-pub fn warn_when_ignored(repository: &Repository, files: &[MapFile], output: &mut Output) {
-    let root = &repository.root;
-    let mut absent: Vec<String> = files
-        .iter()
-        .map(|file| format!("{}{}", prefix(), file.path))
-        .filter(|path| repository.paths.binary_search(path).is_err())
-        .filter(|path| answerable_by_git(root, path))
-        .collect();
-    if absent.is_empty() {
-        return;
-    }
-    absent.sort();
-    if let Some(first) = repository
-        .ignored(&absent)
-        .ok()
-        .and_then(|ignored| ignored.into_iter().min())
-    {
-        output.warning(map_folder_ignored(&first));
-    }
-}
-
 /// "The paths that the tool adds" (11a): `git add` of each map file that the
 /// index does not have as it is in the working folder, and
 /// `git rm --cached` of each path of the index under the map folder that
@@ -238,7 +208,8 @@ pub fn warn_when_ignored(repository: &Repository, files: &[MapFile], output: &mu
 ///
 /// # Errors
 ///
-/// `git-failed`, or `write-failed` for the temporary file of the paths.
+/// `git-failed`, with the rule when git ignores a map file, or
+/// `write-failed` for the temporary file of the paths.
 pub fn add_map(
     repository: &Repository,
     index: Option<&Path>,
@@ -270,7 +241,7 @@ pub fn add_map(
         .filter(|path| fs::symlink_metadata(root.join(path)).is_err())
         .collect();
     git.add_paths(root, index, &add, &remove)
-        .map_err(|error| of_git(&error))
+        .map_err(|error| first_ignored(repository, &add).unwrap_or_else(|| of_git(&error)))
 }
 
 /// The path of the README of the map, from the root.

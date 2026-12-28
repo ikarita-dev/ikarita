@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T08:17:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -138,7 +138,7 @@ To commit only the map, you can run:
 1. One file line for each file that is `new`, `changed` or `deleted`,
    sorted by path in byte order. No line for an unchanged file.
 2. The summary. When nothing changed:
-   `The map in docs/ikarita/ is current: 34 files, nothing to write.`
+   `The map in docs/ikarita/ is current: 35 files, nothing to write.`
 3. Only when n is not 0, where n and m are the counts of
    [The core](/spec/07a-core-map.md):
    `<n> of <m> parts have no description. Write one with: ikarita describe
@@ -163,7 +163,7 @@ this paragraph out when `ikarita help hook` is a usage error.
 
 Standard error has the warning `foreign-file` of each foreign file of
 `09a`, the warnings `map-file-case` (step 5) and `map-folder-ignored`
-(git ignores a map file) of
+(git ignores the map folder, and by which rule) of
 [The commands: JSON and messages](/spec/10d-commands-output.md), which
 `check` gives too, the lines of the setup and of the repair of `11b`, the one line
 `hooks-missing` of the check of the hooks (D121, D188), and the notes of steps
@@ -470,14 +470,14 @@ whose description file git ignores has no line (D593).
 The map is current:
 
 ```text
-The map in docs/ikarita/ is current: 34 files.
+The map in docs/ikarita/ is current: 35 files.
 ```
 
 The map is current, and a part that the change touches has no
 description. In the mode `warn`, which is the default (exit 0):
 
 ```text
-The map in docs/ikarita/ is current: 34 files.
+The map in docs/ikarita/ is current: 35 files.
 warning: no description: crates/shop-api/src/refunds.rs. Run: ikarita describe crates/shop-api/src/refunds.rs "<what it does>" --by <you>
 This is only a warning: the check does not fail on it.
 ```
@@ -485,7 +485,7 @@ This is only a warning: the check does not fail on it.
 In the mode `fail` (exit 1):
 
 ```text
-The map in docs/ikarita/ is current: 34 files.
+The map in docs/ikarita/ is current: 35 files.
 error: no description: crates/shop-api/src/refunds.rs. Run: ikarita describe crates/shop-api/src/refunds.rs "<what it does>" --by <you>
 To make this a warning, set the variable IKARITA_DESCRIPTIONS to warn (on GitHub: a variable of the repository), or run "ikarita check --descriptions warn".
 ```

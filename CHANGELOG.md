@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T13:58:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 # Changelog
@@ -69,6 +69,18 @@ the kept files that have your signature. All others count as missing.
   for two seconds, in place of 0.5 GB.
 - The map for the next `open` is one more run, in the background. For the 10 000 files it took 3 to 5
   seconds and up to 690 MB. It stops when you close `ikarita open`.
+
+**Repaired:**
+
+- **Git ignored pages of the map, and then no commit updated it.** This happened when your `.gitignore` has a
+  rule such as `lib/` or `build/`, and an app has a folder of that name. The usual `.gitignore` for Python has
+  such rules. Each commit said `the map was not updated: "git add" failed`, and `ikarita check` failed in CI.
+  Now ikarita writes one more file, `docs/ikarita/.gitignore`, so that git takes each page. Your next commit, or
+  `ikarita map`, repairs the map. When you ignore the whole folder `docs/ikarita/`, ikarita changes nothing
+  there, and the message names your rule.
+- **The box of an app said `1 page` for an app with many pages.** This was in the first picture of a repository
+  with several programs, in `0.1.0-alpha.48`. It showed the number of kinds of pages. Now it shows the number
+  of pages, and their first URLs, for example `7 pages · /dashboard, /login …`.
 
 **Also new:**
 

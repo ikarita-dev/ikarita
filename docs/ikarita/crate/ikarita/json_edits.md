@@ -38,7 +38,7 @@ None.
 
 - [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:17`](../../../../src/commands/now.rs#L17)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Neighbours
 

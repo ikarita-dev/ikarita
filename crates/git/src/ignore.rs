@@ -1,11 +1,48 @@
 //! Which paths git ignores (`git check-ignore`), for the warning
-//! `map-folder-ignored` (10d).
+//! `map-folder-ignored` (10d), and the rule that decides.
 
 use std::path::Path;
 
 use super::{Git, GitError, failed};
 
+/// The rule that makes git ignore a path: the file of the rule as git names
+/// it, its line there, and the pattern.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct IgnoreRule {
+    pub file: String,
+    pub line: String,
+    pub pattern: String,
+}
+
 impl Git {
+    /// The rule that decides for the path (from the root), with
+    /// `git check-ignore -v`, which prints
+    /// `<file>:<line>:<pattern>\t<path>`; the file is in double quotes
+    /// when its name needs it. `None` when no rule ignores the path. The
+    /// index does not count: a tracked path can have a rule too.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn ignore_rule(&self, root: &Path, path: &str) -> Result<Option<IgnoreRule>, GitError> {
+        const COMMAND: &str = "git check-ignore";
+        let args = [
+            "-c",
+            "core.quotePath=false",
+            "check-ignore",
+            "-v",
+            "--no-index",
+            "--",
+            path,
+        ];
+        let finished = self.call(root, &args, COMMAND)?;
+        match finished.code {
+            Some(0) => Ok(rule_of(&finished.stdout).filter(|rule| !rule.pattern.starts_with('!'))),
+            Some(1) => Ok(None),
+            _ => Err(failed(COMMAND, &finished.stderr)),
+        }
+    }
+
     /// The paths (from the root) that git ignores and does not track,
     /// in the order of the list: `git check-ignore -- <paths>`, which
     /// exits 0 when it prints a path and 1 when git ignores none. It
@@ -37,6 +74,24 @@ impl Git {
         }
         Ok(found)
     }
+}
+
+/// The rule of one line of `git check-ignore -v`.
+fn rule_of(out: &[u8]) -> Option<IgnoreRule> {
+    let line = out.split(|byte| *byte == b'\n').next()?;
+    let text = String::from_utf8_lossy(line);
+    let (rule, _) = text.rsplit_once('\t')?;
+    // The first `:<digits>:` ends the name of the file.
+    let (at, line) = rule.match_indices(':').find_map(|(at, _)| {
+        let (number, _) = rule[at + 1..].split_once(':')?;
+        let is_number = !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit());
+        is_number.then_some((at, number))
+    })?;
+    Some(IgnoreRule {
+        file: String::from_utf8_lossy(&unquoted(&rule.as_bytes()[..at])).into_owned(),
+        line: line.to_owned(),
+        pattern: rule[at + line.len() + 2..].to_owned(),
+    })
 }
 
 /// A path as git prints it: in double quotes with C escapes (`\n`, `\t`,

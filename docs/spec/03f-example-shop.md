@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the example repository example-shop"
 description: "Specifies the content of the example repository example-shop and of its earlier form example-shop-before: the parts, the relations, the descriptions, the lines that the other spec files use, the Wrangler file, and the differences of the pair."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-19T00:53:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file specifies `example-shop`, the small and complete example
@@ -77,10 +77,10 @@ have no description: `crate:shop-notify`, `module:shop-api::state`,
 `module:shop-core::money`, `module:shop-store::migrate`,
 `go-package:tools/sync/internal/shopapi`.
 
-The committed map of `example-shop` has 34 files: one page for each of
-the 32 parts, `README.md` and `.gitattributes`. Each count of files of
-the commands (for example `34 files` in the line of `check`) counts
-`.gitattributes` as a file.
+The committed map of `example-shop` has 35 files: one page for each of
+the 32 parts, `README.md`, `.gitattributes` and `.gitignore`. Each count of files of
+the commands (for example `35 files` in the line of `check`) counts
+`.gitattributes` and `.gitignore` as files.
 
 # The relations inside
 

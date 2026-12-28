@@ -31,16 +31,17 @@ None.
 - [module `ikarita::description_file::renew`](renew.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:11`](../../../../../src/description_file/keep.rs#L11)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line · [`src/description_file/keep.rs:15`](../../../../../src/description_file/keep.rs#L15)
 - [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/description_file/keep.rs:16`](../../../../../src/description_file/keep.rs#L16)
-- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:18`](../../../../../src/description_file/keep.rs#L18)
-- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:21`](../../../../../src/description_file/keep.rs#L21)
-- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:22`](../../../../../src/description_file/keep.rs#L22)
-- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:23`](../../../../../src/description_file/keep.rs#L23)
+- [module `ikarita::ignored`](../ignored.md) · approximate · `use` line · [`src/description_file/keep.rs:17`](../../../../../src/description_file/keep.rs#L17)
+- [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/description_file/keep.rs:19`](../../../../../src/description_file/keep.rs#L19)
+- [module `ikarita::output`](../output.md) · approximate · `use` line · [`src/description_file/keep.rs:22`](../../../../../src/description_file/keep.rs#L22)
+- [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/keep.rs:23`](../../../../../src/description_file/keep.rs#L23)
+- [module `ikarita::version`](../version.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:24`](../../../../../src/description_file/keep.rs#L24)
 
 Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:19`](../../../../../src/commands/map.rs#L19)
+- [module `ikarita::commands`](../commands.md) · approximate · 1 relation of a part inside · [`src/commands/map.rs:18`](../../../../../src/commands/map.rs#L18)
 - [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:21`](../../../../../src/hook/events.rs#L21)
 
 Indirect: 2 more parts, through the parts above.

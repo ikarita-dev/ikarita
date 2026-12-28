@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- A rule such as `lib/` in the `.gitignore` of a repository stopped the update of the map at each commit. The map folder has a `.gitignore` of its own now ([09a](/spec/09a-committed-map.md), D1108). For `0.1.0-alpha.49`; nothing is published.
+- The box of a program in the picture of a repository says the number of its pages, and their URLs ([33j](/spec/33j-repository-picture.md)): it said the number of the rules that found them, so `1 page` for an app with seven. For `0.1.0-alpha.49`; nothing is published.
 - The release `0.1.0-alpha.49` is prepared on `release/0.1.0-alpha.49`: a commit and `open` are faster in a large repository, and the tool believes only the kept files of the same user ([03e](/spec/03e-command-runner.md), [13a](/spec/13a-compared-point.md)). Nothing is published.
 - The local server makes the map that the next `open` compares with, in the background ([13a](/spec/13a-compared-point.md), D1107), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.
 - `map`, `check` and the hook read each file of the committed map one time ([09a](/spec/09a-committed-map.md), D1106), on `perf/large-repositories`, for `0.1.0-alpha.49`; nothing is published.

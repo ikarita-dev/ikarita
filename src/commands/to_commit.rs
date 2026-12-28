@@ -16,6 +16,7 @@ use super::{Run, map_of_tree, prefix, readme_path};
 use crate::agents::{AGENTS, CLAUDE, Merged, merged};
 use crate::code_tree::CodeTree;
 use crate::guarded::{has_bytes, read_inside};
+use crate::ignored::leave_out_ignore_file;
 use crate::repository::Repository;
 use crate::setup::ci_job::{go_mod_of, job_paths, job_text, raised_text};
 use crate::setup::comment_job::{comment_job_of, comment_job_path};
@@ -226,7 +227,10 @@ fn is_right_alone(run: &Run, repository: &Repository, made: &Made, found: &Waiti
         }
     }
     files.sort();
-    map_of_tree(&code, run, made.stamp).is_ok_and(|(_, files)| files == made.files)
+    map_of_tree(&code, run, made.stamp).is_ok_and(|(_, mut files)| {
+        leave_out_ignore_file(repository, &mut files);
+        files == made.files
+    })
 }
 
 /// The file of the working folder in the exported tree; false when it does

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:08:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -936,6 +936,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1105 | 2026-12-28 | **`open` in a terminal answers before it starts the browser** (23b), as `open` with no terminal does. On a Linux with no desktop the page came 5 seconds late. The owner has not confirmed it yet. |
 | D1106 | 2026-12-28 | **The tool reads each file of the committed map one time** (09a). It read each one three times and opened each folder on its way again each time: 1.6 s of the 2.3 s of a map with 10 205 files and no change. The rules stay: no symbolic link, no other git repository, and each write opens and checks its place again. The owner has not confirmed it yet. |
 | D1107 | 2026-12-28 | **The local server prepares the map that the next `open` compares with** (13a). `open` after a commit made the map of the commit of the last look again, and the person waited for two maps. Now a run in the background makes it while the person reads the page: from an export of the commit, so it is exact, with a low priority and half of the parse children, and it stops when the server or the person needs the computer. The owner has not confirmed it yet. |
+| D1108 | 2026-12-28 | **The map folder has a `.gitignore` of its own, so a rule for a folder of the code hides no page** (09a, 10d). A new user found it: with the usual `.gitignore` for Python, `lib/` ignored the pages of an app with a folder `lib/`, and then no commit updated the map. The file names only what the tool writes, and not all files (`!*`): the description files that a person keeps private (D593) and files such as `.DS_Store` stay ignored. A person who ignores the whole folder keeps that, and the message names the rule. The owner has not confirmed it yet. |
 
 # Notes
 

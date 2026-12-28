@@ -35,7 +35,7 @@ None.
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line · [`src/description_file/renew.rs:13`](../../../../../src/description_file/renew.rs#L13)
 - [module `ikarita::version`](../version.md) · approximate · `use` line · [`src/description_file/renew.rs:14`](../../../../../src/description_file/renew.rs#L14)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Used by
 

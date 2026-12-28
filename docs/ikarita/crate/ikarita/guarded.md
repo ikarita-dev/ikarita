@@ -40,7 +40,7 @@ None.
 - [module `ikarita::settings`](settings.md) · approximate · `use` line · [`src/settings.rs:14`](../../../../src/settings.rs#L14)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line, and 1 relation of a part inside · [`src/setup.rs:31`](../../../../src/setup.rs#L31)
 
-Indirect: 19 more parts, through the parts above.
+Indirect: 20 more parts, through the parts above.
 
 ## Neighbours
 

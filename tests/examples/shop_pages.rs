@@ -110,8 +110,8 @@ fn the_pages_of_example_fleet_are_fast() {
     let took = started.elapsed();
     eprintln!("example-fleet: {} map files took {took:?}", files.len());
     assert!(took < LIMIT, "it took {took:?}");
-    // The README, .gitattributes and 154 pages.
-    assert_eq!(files.len(), 156);
+    // The README, .gitattributes, .gitignore and 154 pages.
+    assert_eq!(files.len(), 157);
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/example-fleet/repo");
     assert_eq!(problems(&fleet.map, &files, &repo), Vec::<String>::new());
 }

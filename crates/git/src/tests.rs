@@ -119,7 +119,7 @@ pub(crate) fn write_executable(path: &Path, text: &str) {
     fs::set_permissions(path, fs::Permissions::from_mode(0o755)).expect("a mode");
 }
 
-fn git(folder: &Path) -> Git {
+pub(super) fn git(folder: &Path) -> Git {
     Git::find(&env(folder), folder).expect("git on the PATH")
 }
 

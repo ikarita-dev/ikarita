@@ -169,7 +169,7 @@ fn is_descriptions(path: &str, bytes: &[u8]) -> bool {
 /// True when the bytes of the file of the name are a file of the tool: a
 /// `.md` whose first line is `---` and that has a line that starts with
 /// `x-<name>-format:` before the next line `---`; or `.gitattributes`
-/// whose first line starts with `# x-<name>-format:`. One `\r` at the end
+/// or `.gitignore` whose first line starts with `# x-<name>-format:`. One `\r` at the end
 /// of a line does not count, so a file of the tool with CR LF stays one
 /// (`check` reports it as `different`).
 #[must_use]
@@ -178,7 +178,7 @@ pub fn is_own(name: &str, bytes: &[u8]) -> bool {
         .split(|byte| *byte == b'\n')
         .map(|line| line.strip_suffix(b"\r").unwrap_or(line));
     let key = format!("x-{NAME}-format:");
-    if name == ".gitattributes" {
+    if matches!(name, ".gitattributes" | ".gitignore") {
         let comment = format!("# {key}");
         return lines
             .next()

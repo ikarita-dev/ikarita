@@ -11,13 +11,13 @@ use serde::Serialize;
 use super::check_descriptions::{Descriptions, base_of, check_descriptions, mode_of};
 use super::{
     Run, SetupAction, file_line, map_of_tree, readme_path, readme_version_of_tree, stopped,
-    warn_when_ignored,
 };
 use crate::code_tree::CodeTree;
 use crate::compare::{Group, case_aliases, groups};
 use crate::description_file::{EntryFiles, warn_orphans};
 use crate::errors::ErrorMessage;
 use crate::folder::{Kind, listed};
+use crate::ignored::{leave_out_ignore_file, warn_when_ignored};
 use crate::messages::{manifests_unread, map_file_case, map_older};
 use crate::output::{Output, Warning, json_document};
 use crate::repository::Repository;
@@ -95,7 +95,8 @@ pub fn check(
         different.push(readme.clone());
     }
     let code = CodeTree::working(&repository);
-    let (made, files) = map_of_tree(&code, run, &stamp.version)?;
+    let (made, mut files) = map_of_tree(&code, run, &stamp.version)?;
+    leave_out_ignore_file(&repository, &mut files);
     let (all, notes) = EntryFiles::load(root, &repository.paths)?;
     for note in notes {
         run.output.note(note);

@@ -29,8 +29,8 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:40`](../../../../../src/commands.rs#L40)
-- [module `ikarita::description_file`](../description_file.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:23`](../../../../../src/description_file/keep.rs#L23)
+- [module `ikarita::commands`](../commands.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands.rs:39`](../../../../../src/commands.rs#L39)
+- [module `ikarita::description_file`](../description_file.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:24`](../../../../../src/description_file/keep.rs#L24)
 - [module `ikarita::hook`](../hook.md) · approximate · 1 relation of a part inside · [`src/hook/events.rs:30`](../../../../../src/hook/events.rs#L30)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line · [`src/messages.rs:12`](../../../../../src/messages.rs#L12)
 

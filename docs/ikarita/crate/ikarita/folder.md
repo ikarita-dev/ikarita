@@ -30,7 +30,7 @@ None.
 - [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
 - [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
 
-Indirect: 46 more parts, through the parts above.
+Indirect: 47 more parts, through the parts above.
 
 ## Used by
 
@@ -38,6 +38,7 @@ Indirect: 46 more parts, through the parts above.
 - [module `ikarita::compare`](compare.md) · approximate · `use` line, path in the code · [`src/compare.rs:11`](../../../../src/compare.rs#L11)
 - [module `ikarita::description_file`](description_file.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/description_file.rs:24`](../../../../src/description_file.rs#L24)
 - [module `ikarita::hook`](hook.md) · approximate · 1 relation of a part inside · [`src/hook/folder.rs:13`](../../../../src/hook/folder.rs#L13)
+- [module `ikarita::ignored`](ignored.md) · approximate · `use` line, path in the code · [`src/ignored.rs:6`](../../../../src/ignored.rs#L6)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/merge_driver.rs:17`](../../../../src/merge_driver.rs#L17)
 - [module `ikarita::setup`](setup.md) · approximate · `use` line · [`src/setup.rs:30`](../../../../src/setup.rs#L30)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/write.rs:18`](../../../../src/write.rs#L18)

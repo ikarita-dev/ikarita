@@ -102,6 +102,7 @@ fn the_committed_pages_show_the_word_the_role_and_the_shape() {
         names,
         [
             ".gitattributes",
+            ".gitignore",
             "README.md",
             "data-store/postgres-@shop.md",
             "job/ruby-cron-@shop-nightly.md",

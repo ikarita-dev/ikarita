@@ -14,6 +14,7 @@ use crate::code_tree::CodeTree;
 use crate::commands::{Run, code_map_of_tree};
 use crate::errors::ErrorMessage;
 use crate::history::History;
+use crate::ignored::leave_out_ignore_file;
 use crate::messages::{
     description_moved, description_orphan, description_removed, descriptions_kept,
     descriptions_kept_partly, descriptions_renewed, manifests_unread, of_git,
@@ -92,8 +93,10 @@ pub fn keep(
         }
     }
     all.put_into(&mut made, code)?;
+    let mut files = map_files(&made.map, &made.reach, &stamp.version);
+    leave_out_ignore_file(repository, &mut files);
     Ok(Kept {
-        files: map_files(&made.map, &made.reach, &stamp.version),
+        files,
         changes: all.changes(&old),
         made,
         moved,
@@ -121,8 +124,10 @@ pub fn keep_commit(
     let mut all = old.clone();
     let renewed = renew(run, repository, (&mut all, &made, code), &[], stamp, base);
     all.put_into(&mut made, code)?;
+    let mut files = map_files(&made.map, &made.reach, &stamp.version);
+    leave_out_ignore_file(repository, &mut files);
     Ok(Kept {
-        files: map_files(&made.map, &made.reach, &stamp.version),
+        files,
         changes: all.changes(&old),
         made,
         moved: Vec::new(),

@@ -12,7 +12,6 @@ use super::first_map::{first_setup, job_setup, raise, resolve_conflicts, skill_s
 use super::to_commit;
 use super::{
     Run, SetupAction, file_line, part_counts, readme_path, readme_version_of_tree, stopped,
-    warn_when_ignored,
 };
 use crate::code_tree::CodeTree;
 use crate::compare::{Action, plan};
@@ -20,6 +19,7 @@ use crate::description_file::keep;
 use crate::descriptions::{asked, note_since_head};
 use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
+use crate::ignored::warn_when_ignored;
 use crate::messages::{
     foreign_file, map_file_case, map_folder_blocked, of_git, version_kept, write_failed,
 };

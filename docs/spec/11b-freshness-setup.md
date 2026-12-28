@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the setup and the check of the hooks"
 description: "Specifies the hook scripts and their installation, the merge setting, the check that the hooks of a repository call ikarita (D121) with its short line, the command ikarita hooks and the shared hook script (D188 to D190), the setup at the first map and in each other clone, the removal of the hooks by hand, and what the tool owns in docs/ikarita/."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:58:44+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file specifies how the hooks get into a repository with no step to
@@ -665,7 +665,7 @@ counts it.
 It is the first `map` when `docs/ikarita/README.md` does not exist in the
 working folder (D70). `map` then:
 
-1. writes the map folder (D71), with `.gitattributes`;
+1. writes the map folder (D71), with `.gitattributes` and `.gitignore`;
 2. installs the hooks and the merge setting (above), and checks them;
 3. writes the CI job file (`11c`), when no file with that path exists (a
    file with the same bytes is no action and no line; a write that fails

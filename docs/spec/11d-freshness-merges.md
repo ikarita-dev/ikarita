@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: merges"
 description: "Specifies the merge driver of the map folder, what git does with the map folder when two branches both changed the map, the one case that still gives a conflict (D122), and the repair after a conflict."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file specifies what happens to `docs/ikarita/` at a merge: the
@@ -43,7 +43,7 @@ file from the root:
    this driver for each file, D1083), and the current version and the other
    version are both **map files by their header** (the rule of "Which files are files of ikarita" in
    `09a`, for the file name of `<path>`: a `.md` with `x-ikarita-format`
-   in its header, or `.gitattributes` whose first line starts with
+   in its header, or `.gitattributes` or `.gitignore` whose first line starts with
    `# x-ikarita-format:`), it keeps the current version and exits 0. The
    content does not matter: the hook makes the whole map again from the
    merged code (D72).

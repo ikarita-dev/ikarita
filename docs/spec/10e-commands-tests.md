@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: tests"
 description: "Specifies the tests of the commands of ikarita: each command, each message, the help texts, the JSON documents, map, check, open, skill, the streams, the signals, the hooks, and the text of the skill."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:23:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file is the fifth file on the commands. It gives the tests of the
@@ -90,7 +90,7 @@ folder, and deletes the folder at the end.
    the key in upper case, with no change of the README by `map`); it
    changes no
    byte of the working folder and of the index. With no map yet,
-   `check --json` has `noMap` true, the 34 files of `example-shop` in the
+   `check --json` has `noMap` true, the 35 files of `example-shop` in the
    group `missing`, `counts.missing` 33, and `version.map` null.
 8. **open.** A fake `open` (macOS) or `xdg-open` (Linux) on the `PATH`
    records its arguments: it gets the absolute path, with no `#`. A fake

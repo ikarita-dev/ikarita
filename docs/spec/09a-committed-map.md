@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: folder, file names and header"
 description: "Specifies the folder docs/ikarita/, the files that the tool writes, overwrites and deletes there, the file name of the page of each part, and the header of each page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:04:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file is the first of five files on the committed map: the markdown
@@ -41,6 +41,7 @@ The map is in the folder `docs/ikarita/`, from the root of the repository
 | `README.md` | The first page: level 1 of the map (D101), `type: Map` |
 | one page for each part | `type: Part`, also for a part with no parts inside (D110) |
 | `.gitattributes` | The merge rule of the folder (below) |
+| `.gitignore` | The rules that let git take each page (below) |
 
 These are the **map files**. The tool computes all of them in memory
 before it writes one. When a reader stops with an error, the tool writes
@@ -74,6 +75,49 @@ The bytes of `docs/ikarita/.gitattributes` are these three lines:
   then shows the diff of the map, which is the change of the architecture
   (D66).
 
+## The file .gitignore
+
+(D1108) A page has the names of the folders of the code on its path, for
+example `js-app/nextjs~2dfrontend/lib/utils~2ets.md`. The root `.gitignore` of
+many repositories has a rule for a folder name: the usual one for Python has
+`lib/`, `build/`, `dist/`, `env/` and `var/`. Then git ignored such a page, and
+the `git add` of the hook failed, so no commit updated the map.
+
+The bytes of `docs/ikarita/.gitignore`, for a map with crates and data stores:
+
+```text
+# x-ikarita-format: "1"
+# ikarita writes each file of this folder. Do not edit them by hand.
+# git keeps each page, also when another rule ignores a folder of the same name.
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/crate/
+!/crate/**/
+!/crate/**/*.md
+!/data-store/
+!/data-store/**/
+!/data-store/**/*.md
+```
+
+- There are three rules for each folder of the map, in byte order. A file in a
+  deeper folder wins over the root `.gitignore`, over `.git/info/exclude` and
+  over the global file of the person.
+- **Not the one rule `!*`.** The rules name only what the tool writes. So a
+  person can still ignore `docs/ikarita/descriptions/` (29a, D593), and a file
+  such as `.DS_Store` that they ignore everywhere stays ignored.
+- **A person who ignores the whole map folder** (`docs/`, `docs/ikarita/`,
+  `docs/ikarita/*`) keeps that. No rule for a folder of the code ignores the
+  path `docs/ikarita/.gitignore`. When git does not list the file and a rule
+  ignores this path, the file is not a map file of that run, and the tool does not
+  write it. The warning `map-folder-ignored` (10d) names the rule. When the file
+  is already in a commit, the tracked pages stay tracked, git takes no new page,
+  and the warning and the line of the hook name the rule.
+- **A `.gitignore` that a person wrote in the folder** stays as it is: it is a
+  foreign file, and the tool then has no `.gitignore` of its own.
+- **The map of an older version** has no such file. The next `map`, or the hook
+  of the next commit, writes it and takes the pages that were never in a commit.
+
 ## Which files are files of ikarita
 
 A file in `docs/ikarita/` is a **file of ikarita** when each folder from
@@ -82,7 +126,7 @@ holds no `.git` (it is not another git repository), and:
 
 - its name ends in `.md`, its first line is `---`, and one line before the
   next line `---` starts with `x-ikarita-format:`; or
-- its name is `.gitattributes` and its first line starts with
+- its name is `.gitattributes` or `.gitignore`, and its first line starts with
   `# x-ikarita-format:`.
 
 One `\r` at the end of a line does not count, so a file of ikarita with
@@ -389,6 +433,7 @@ and each text gives valid YAML and one form of bytes. Example: the summary
 | D71 | The folder; The safety rule |
 | D72 | The file .gitattributes |
 | D122 | The file .gitattributes (the one conflict) |
+| D1108 | The file .gitignore |
 | D101 | The folder; The header |
 | D108 | Two more rules for each segment |
 | D110 | The folder; The file of each part |

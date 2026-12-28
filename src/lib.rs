@@ -22,6 +22,7 @@ pub mod folders_json;
 pub mod guarded;
 pub mod history;
 pub mod hook;
+pub mod ignored;
 pub mod json_edits;
 pub mod leaving;
 pub mod merge_driver;

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — freshness: the hooks"
 description: "Specifies the rule that keeps the committed map current, the command ikarita hook for each git event, the replacement of a commit (D120, specified in 11e), the paths that the hook adds, the failures of a hook, and which git events give a right map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:02:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 This file specifies how the committed map stays the map of the code: the
@@ -71,6 +71,12 @@ tests of the repository of ikarita repeat them (`11c`).
 
 So a partial commit gets the map of the content that is in the commit, not
 of the other changes in the working folder (D66).
+
+**A page that git ignores (D1108).** The hook writes the `.gitignore` of the map
+folder before `git add`, so a rule such as `lib/` of the repository ignores no
+page ([The committed map](/spec/09a-committed-map.md), "The file .gitignore").
+When a person ignores the whole folder, `git add` of a new page fails, and the
+line of the hook names the rule.
 
 # The git facts that the design uses
 

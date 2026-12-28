@@ -33,7 +33,7 @@ Indirect: 30 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::impact`](impact.md) · approximate · `use` line, path in the code · [`crates/core/src/impact.rs:12`](../../../../crates/core/src/impact.rs#L12)
-- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:24`](../../../../crates/core/src/pages.rs#L24)
+- [module `ikarita-core::pages`](pages.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/pages.rs:25`](../../../../crates/core/src/pages.rs#L25)
 
 Indirect: 4 more parts, through the parts above.
 

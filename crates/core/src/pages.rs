@@ -16,7 +16,8 @@ mod to_check;
 mod used_for;
 mod words;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
+use std::fmt::Write as _;
 
 use ikarita_model::{Map, NAME, Part, Relation, StableName};
 
@@ -46,15 +47,15 @@ pub fn map_folder() -> String {
     format!("docs/{NAME}")
 }
 
-/// The map files (09a, "The folder"): the README, the page of each part
-/// and `.gitattributes`, sorted by path. `version` is the version of the
+/// The map files (09a, "The folder"): the README, the page of each part,
+/// `.gitattributes` and `.gitignore`, sorted by path. `version` is the version of the
 /// tool, for `x-<name>-version` of the README (D154). `reach` has the
 /// routes of each file (33b), empty when no reader follows a request.
 #[must_use]
 pub fn map_files(map: &Map, reach: &Reach, version: &str) -> Vec<MapFile> {
     let all = levels(map, None);
     let pages = Pages::new(map, reach, &all);
-    let mut files = Vec::with_capacity(map.parts.len() + 2);
+    let mut files = Vec::with_capacity(map.parts.len() + 3);
     files.push(MapFile {
         path: ".gitattributes".to_owned(),
         bytes: gitattributes().into_bytes(),
@@ -69,6 +70,10 @@ pub fn map_files(map: &Map, reach: &Reach, version: &str) -> Vec<MapFile> {
             bytes: part_page::page(&pages, part).into_bytes(),
         });
     }
+    files.push(MapFile {
+        path: ".gitignore".to_owned(),
+        bytes: gitignore(&files).into_bytes(),
+    });
     files.sort_by(|a, b| a.path.cmp(&b.path));
     files
 }
@@ -97,6 +102,25 @@ fn gitattributes() -> String {
     format!(
         "# x-{NAME}-format: \"{PAGE_FORMAT}\"\n# {NAME} writes each file of this folder. Do not edit them by hand.\n* text eol=lf merge={NAME}\n"
     )
+}
+
+/// The bytes of `.gitignore` (09a): git takes each page, also when a rule
+/// of the repository, such as `lib/`, has the name of a folder of the map.
+/// The rules name only what the tool writes, so a rule of the person for the
+/// description files (29a) or for a file such as `.DS_Store` still counts.
+fn gitignore(files: &[MapFile]) -> String {
+    let folders: BTreeSet<&str> = files
+        .iter()
+        .filter_map(|file| Some(file.path.split_once('/')?.0))
+        .collect();
+    let mut text = format!(
+        "# x-{NAME}-format: \"{PAGE_FORMAT}\"\n# {NAME} writes each file of this folder. Do not edit them by hand.\n# git keeps each page, also when another rule ignores a folder of the same name.\n!/.gitattributes\n!/.gitignore\n!/README.md\n"
+    );
+    for folder in folders {
+        // Writing to a String cannot fail.
+        let _ = write!(text, "!/{folder}/\n!/{folder}/**/\n!/{folder}/**/*.md\n");
+    }
+    text
 }
 
 /// What the pages need of the map: the parts by name, the paths of their

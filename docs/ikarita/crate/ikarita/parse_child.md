@@ -32,16 +32,16 @@ None.
 - [module `ikarita::comment_reader`](comment_reader.md) · approximate · `use` line · [`src/parse_child.rs:16`](../../../../src/parse_child.rs#L16)
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/parse_child.rs:49`](../../../../src/parse_child.rs#L49)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 48 more parts, through the parts above.
 
 ## Used by
 
 - [binary `src/main.rs`](binary-ikarita.md) · approximate · path in the code · [`src/main.rs:13`](../../../../src/main.rs#L13)
-- [module `ikarita::commands`](commands.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands.rs:180`](../../../../src/commands.rs#L180)
+- [module `ikarita::commands`](commands.md) · approximate · path in the code, and 2 relations of parts inside · [`src/commands.rs:179`](../../../../src/commands.rs#L179)
 - [module `ikarita::comment_reader`](comment_reader.md) · approximate · path in the code · [`src/comment_reader.rs:61`](../../../../src/comment_reader.rs#L61)
 - [module `ikarita::replies`](replies.md) · approximate · path in the code · [`src/replies.rs:84`](../../../../src/replies.rs#L84)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 

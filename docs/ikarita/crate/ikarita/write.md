@@ -36,7 +36,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 - [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/write.rs:20`](../../../../src/write.rs#L20)
 
-Indirect: 43 more parts, through the parts above.
+Indirect: 44 more parts, through the parts above.
 
 ## Used by
 
@@ -48,7 +48,7 @@ Indirect: 43 more parts, through the parts above.
 - [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/sharing/record.rs:21`](../../../../src/sharing/record.rs#L21)
 - [module `ikarita::skill`](skill.md) · approximate · 1 relation of a part inside · [`src/skill/install.rs:12`](../../../../src/skill/install.rs#L12)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 

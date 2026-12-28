@@ -92,8 +92,8 @@ fn command(modules: usize, uses: usize) -> Command {
 }
 
 fn check(stdout: &str, modules: usize) {
-    // The README, `.gitattributes`, the page of the crate and of each module.
-    let files = format!("{} map files", modules + 3);
+    // The README, `.gitattributes`, `.gitignore`, the page of the crate and of each module.
+    let files = format!("{} map files", modules + 4);
     assert!(stdout.contains(&files), "{files}: {stdout}");
 }
 

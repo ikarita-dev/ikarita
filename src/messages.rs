@@ -5,7 +5,7 @@
 
 use std::io;
 
-use ikarita_git::{GitError, GitVersion};
+use ikarita_git::{GitError, GitVersion, IgnoreRule};
 use ikarita_model::NAME;
 
 use crate::errors::ErrorMessage;
@@ -279,15 +279,31 @@ pub fn map_older(map: &str, tool: &str) -> Notice {
     }
 }
 
-/// The warning `map-folder-ignored`: git ignores a map file, the path.
+/// The warning `map-folder-ignored`: git ignores a map file, the path, by
+/// the rule.
 #[must_use]
-pub fn map_folder_ignored(path: &str) -> Notice {
+pub fn map_folder_ignored(path: &str, rule: &IgnoreRule) -> Notice {
     Notice {
         code: "map-folder-ignored",
         message: format!(
-            "git ignores {path}, so the map cannot be committed and \"{NAME} check\" does not see it. Remove the rule that \"git check-ignore -v {path}\" shows."
+            "git ignores {path} by the rule \"{}\" ({}, line {}), so the map cannot be committed and \"{NAME} check\" does not see it. To commit the map, remove this rule.",
+            rule.pattern, rule.file, rule.line
         ),
     }
+}
+
+/// The error of `git add` when git ignores a map file, by the rule.
+#[must_use]
+pub fn add_ignored(path: &str, rule: &IgnoreRule) -> ErrorMessage {
+    ErrorMessage::new(
+        "git-failed",
+        &format!(
+            "git ignores {path} by the rule \"{}\" ({}, line {})",
+            rule.pattern, rule.file, rule.line
+        ),
+        "To commit the map, remove this rule.",
+        Vec::new(),
+    )
 }
 
 /// The warning `map-file-case`: a file of the tree is a map file with
