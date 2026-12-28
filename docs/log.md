@@ -3,6 +3,7 @@
 ## 2026-12-29
 
 - A click on a file in the card of a folder opens it, and each other name of a file in a card too ([12e](/spec/12e-page-card.md), [34a](/spec/34a-read-files.md), D1113), on `fix/panel-of-a-folder`, for `0.1.0-alpha.52`; nothing is published.
+- A mark in a full row of the picture keeps its width ([12c](/spec/12c-page-views.md), D1114), on `fix/panel-of-a-folder`.
 - The jobs `browser` of CI have 45 minutes, and the install of the browser stops after 5 minutes and tries one more time ([16b](/spec/16b-tests-release.md)).
 - The release `0.1.0-alpha.51` is published at 05:10 (run 52370906445, the tag on d97e01662): a click on a file shows the file.
 - The release `0.1.0-alpha.50` is published at 01:23 (run 52330034506, the tag on 0ec0160ed): the map reads Next.js and React files that it could not read completely, and the card shows the description of a part again.

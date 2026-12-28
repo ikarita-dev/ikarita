@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:34:36+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -276,7 +276,9 @@ the mark of that part ([The tree](/spec/12d-page-tree-path.md)).
 
 A mark in the tree: at least 17 px wide, 16 px high, padding 0 3 px, a
 1 px border in the colour of the mark, 700 12px, line height 14 px,
-centred. Filled: background in the colour of the mark, text `--bg`.
+centred. A mark never gets smaller, in the tree and in the picture (D1114):
+in a full row of a frame or in a small box the text gives way, with `…`.
+Filled: background in the colour of the mark, text `--bg`.
 Light: the wash as background, text in the colour of the mark. Its
 tooltip is the word of the mark. The row of a removed part shows only in
 the change view, with its name through a line and in `--removed`.
@@ -456,6 +458,7 @@ These rules complete the sections above (slice 17b):
 | D93, D115 | The marks (the accent); The impact view (the lines under the pointer) |
 | D99 | The marks; A mark on a line; The change view (summary); The legend of each view |
 | D107 | The marks in the tree |
+| D1114 | The marks in the tree (the width, also in the picture) |
 | D145 | A mark on a line in the change view; The impact view |
 | D167 | The marks in the tree (folder rows) |
 | D191 | The three views (a new view fits again) |

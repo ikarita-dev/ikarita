@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:34:36+09:00" }
 ---
 
 # Changelog
@@ -26,6 +26,9 @@ New since `0.1.0-alpha.51`: **each name of a file in a card opens the file.**
   database, the files behind `+2 more`, and the parts behind `3 more files with no description yet`.
 - **The button of a folder says what it does.** It said `Read the file on GitHub`. Now it says
   `Open the folder on GitHub`, and it is not there when the folder is not on GitHub.
+
+- **The sign of a changed file has its full width.** In a full row of the picture, for example `database.yml` with
+  `chooses SQLite`, the sign `~` was cut to half.
 
 On a page with no server and no GitHub link, for example for a project on another host, these names stay text.
 

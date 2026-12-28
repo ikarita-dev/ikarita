@@ -19,7 +19,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 
 /* A text that is cut with an ellipsis when it is too long. */
-.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .says, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
+.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .says, .quiet-box .item-text, .frame-row .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
 
 /* A panel over the page: the card, the legend and the tip. */
 .card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }
@@ -40,7 +40,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
    wins. */
 .bar, .name, .facts, .size, .l1, .l4, .item-head, .frame-row, .more-row, .legend-head, .path, .row, .card-size, .card-kind, .card-heading, .neighbour-head { display: flex; align-items: center; }
 .summary, .owner-path, .route, .way-words, .way-place, .tip-command, .card-label, .doc, .fact, .entry-label, .used-path, .part-link, .place, .stable-name { overflow-wrap: anywhere; }
-.tool, .segment, .bar, .name, .note, .l1, .role-sign, .chip, .label, .l4, .badge, .inside, .item-text, .route-count, .aside-word, .way-number, .way-lines, .share-icon, .crumb-sign, .repo-icon, .chev, .icon, .tmark, .line-sample { flex-shrink: 0; }
+.tool, .segment, .bar, .name, .note, .l1, .role-sign, .chip, .label, .l4, .badge, .inside, .item-text, .route-count, .aside-word, .row-sign, .way-number, .way-lines, .share-icon, .crumb-sign, .repo-icon, .chev, .icon, .tmark, .line-sample { flex-shrink: 0; }
 .tool, .segment, .chip, .badge, .inside, .route-field, .crumb, .tip-field, .card-size, .card-button { border: 1px solid var(--line-bright); }
 .l1, .label, .inside, .fact-line, .crumb, .row, .live { white-space: nowrap; }
 .map, .facts, .size, .legend, .sign-sample, .tip, .live, .card, .card-size { position: absolute; }

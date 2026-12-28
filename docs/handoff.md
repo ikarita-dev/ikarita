@@ -23,7 +23,7 @@ and the newest entries of the [log](/log.md).
   owner looks at it before the release.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
-- **Before the next change of the page:** the page of the local server has 103 bytes free of 224 000. Make space
+- **Before the next change of the page:** the page of the local server has 85 bytes free of 224 000. Make space
   first, with shorter code and never with a removed function.
 - **A layout for a phone matters more now** (D107, [12a](/spec/12a-interactive-page.md), "A narrow window"): the
   page is at least 1024 px wide, and people open a shared link on a phone. Nothing is built.
