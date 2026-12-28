@@ -148,7 +148,8 @@ fn a_missing_folder_gives_findings_not_an_error() {
         let missing = format!("share-service/assets/{path}: missing");
         assert!(findings.contains(&missing), "{findings:?}");
     }
-    fs::remove_dir_all(assets.join("v")).expect("removed");
+    // Only the view of this build: the maps of the projects can need an older one.
+    fs::remove_dir_all(assets.join("v").join(VERSION)).expect("removed");
     let findings = check(&repo, VERSION).expect("checked");
     assert_eq!(findings.len(), site.len() + view_files(VERSION).len());
     fs::remove_dir_all(repo).ok();
