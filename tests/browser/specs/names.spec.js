@@ -120,6 +120,9 @@ for (const width of [1440, 390]) {
     };
     const link = inside(page).getByRole('link', { name: 'pre-backup Opens on GitHub in a new tab' });
     await expect(link.locator('.out')).toBeVisible();
+    // The name is on one line: the words at its right take what is left.
+    expect(await link.locator('.row-name').evaluate((name) => name.getClientRects().length)).toBe(1);
+    expect(await link.locator('.row-name').evaluate((name) => name.offsetHeight / parseFloat(getComputedStyle(name).fontSize))).toBeLessThan(2);
     await opens(link, `${base}/blob/${data.commit.id}/hooks/pre-backup`);
     await opens(page.locator('.card-buttons').getByRole('link', { name: 'Open the folder on GitHub' }), `${base}/tree/${data.commit.id}/hooks/`);
     await expect(page.locator('.card-label')).toHaveText('hooks/');
