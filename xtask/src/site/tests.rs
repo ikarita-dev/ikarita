@@ -245,7 +245,7 @@ fn the_page_examples_has_each_map_at_its_commit() {
             super::between(&page, "\"now\":\"https://github.com/", "/blob/").expect("the source");
         assert!(list.contains(&format!("href=\"/examples/{name}")), "{name}");
         let tree = format!(
-            "https://github.com/{source}/tree/{commit}\"><code>{}</code>",
+            "https://github.com/{source}/tree/{commit}\">{source} at <code>{}</code>",
             &commit[..7]
         );
         assert!(list.contains(&tree), "{name}: {tree}");
