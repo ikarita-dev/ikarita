@@ -24,7 +24,7 @@ function showPath(node, data, parts, open, root, actions, flash) {
       current(button);
       put(button, 'aria-current', 'location');
     }
-    append(node, [element('span', 'crumb-sign', '›', { 'aria-hidden': 'true' }), button]);
+    append(node, [element('span', 'crumb-sign', '›', UNSAID), button]);
   }
 }
 

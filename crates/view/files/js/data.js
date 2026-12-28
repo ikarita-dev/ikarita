@@ -63,7 +63,7 @@ function readData() {
   try {
     const data = JSON.parse(block.textContent);
     return knownSnapshot(data) ? data : null;
-  } catch (error) {
+  } catch {
     return null;
   }
 }

@@ -132,7 +132,7 @@ function keptTokens() {
   let list;
   try {
     list = JSON.parse(localStorage.getItem(SEND_RECORD) || '[]');
-  } catch (error) {
+  } catch {
     list = [];
   }
   const now = Date.now();
@@ -157,7 +157,7 @@ function copyLater(linkPromise) {
       blob.catch(() => {});
       return clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
     }
-  } catch (error) {
+  } catch {
     // The fallback below.
   }
   return linkPromise.then((link) => clipboard.writeText(link));

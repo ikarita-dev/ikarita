@@ -54,5 +54,5 @@ function usedForSection(part, world) {
     ]);
   });
   return section('used-for', 'Used for', rows.length,
-    list.length > 0 ? element('ul', 'used-list', list) : element('p', 'none-here', 'No part of the code uses it in this map.'));
+    list.length > 0 ? element('ul', 'used-list', list) : noneHere('No part of the code uses it in this map.'));
 }

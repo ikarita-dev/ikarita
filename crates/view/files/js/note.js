@@ -33,7 +33,7 @@ function changeSummary(data, levelChange) {
 
 // The sentence of the impact view (12c, D187).
 function impactLine(label, { usedBy, uses, inside }, routes) {
-  const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, { 'aria-hidden': 'true' });
+  const sign = (cls, text) => element('span', `impact-sign ${cls}`, text, UNSAID);
   const name = element('strong', null, label);
   const [users, needs] = [usedBy, uses].map((walk) => {
     const depths = [...walk].filter(([name]) => !inside(name)).map(([, depth]) => depth);

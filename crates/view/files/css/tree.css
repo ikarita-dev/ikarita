@@ -71,7 +71,6 @@
 .row.bare:not(:hover, .lit, .selected) .name { color: var(--quiet); }
 .row.file:not(:hover, :focus) .why { display: none; }
 .row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
-.row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .row.repository .name { font-weight: 600; }
 .repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev {

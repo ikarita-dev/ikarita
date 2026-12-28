@@ -57,7 +57,7 @@ function aboutSection(part, removed, world) {
   const facts = part.facts.length > 0 && element('ul', 'facts-list', [changedFiles(part, world), ...storeFacts(part).map(([word, value]) => element('li', 'fact', [`${word} `, code(word, value)]))]);
   const text = part.description;
   const bare = !isCode(part) || hasFacts(part);
-  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || element('p', 'none-here', 'None.')));
+  if (bare && !text) return section('about', 'Facts', null, world.edit(part, facts || noneHere('None.')));
   let content = [element('p', 'no-description', 'No description yet.'),
     element('p', 'agent-will', 'Your agent will describe this part the next time it changes it.')];
   if (text) {

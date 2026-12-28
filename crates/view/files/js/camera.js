@@ -16,9 +16,7 @@ function placeDots(stage, x, y, k) {
   let step = 20 * k;
   while (step < 12) step *= 2;
   while (step > 48) step /= 2;
-  stage.style.setProperty('--dot-step', `${step}px`);
-  stage.style.setProperty('--dot-x', `${(-x * k) % step}px`);
-  stage.style.setProperty('--dot-y', `${(-y * k) % step}px`);
+  for (const [name, size] of Object.entries({ step, x: (-x * k) % step, y: (-y * k) % step })) stage.style.setProperty(`--dot-${name}`, `${size}px`);
 }
 
 const factsHeight = (stage) => pick(stage, '.facts')?.offsetHeight ?? 0;
@@ -254,7 +252,7 @@ function followDrag(svg, camera, onClick) {
     if (still) return;
     try {
       svg.setPointerCapture(event.pointerId);
-    } catch (error) {
+    } catch {
       // A pointer that is no longer active: the move works without it.
     }
   });

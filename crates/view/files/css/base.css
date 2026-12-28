@@ -28,7 +28,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .tool:hover, .tool[aria-pressed="true"], .card-size:hover, .card-button:hover, .crumb:hover { border-color: var(--quiet); background: var(--panel-3); color: var(--text); }
 
 /* The small heading of an area, and the kind word of a part. */
-.aside-label, .legend-heading, .card-heading { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
+.aside-label, .legend-heading, .card-heading, .row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 
 /* A text that is cut with an ellipsis when it is too long. */

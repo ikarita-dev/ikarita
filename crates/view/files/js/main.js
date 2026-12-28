@@ -1,6 +1,5 @@
-// The page: the position, the actions that change it, and the start
-// (12f). Each change goes through `go`, which draws each area. V8 reads a
-// large function in parentheses one time, not two times (12g).
+// The page: the position, its actions, and the start (12f). Each change goes
+// through `go`. V8 reads a large function in parentheses one time (12g).
 
 const startMap = (function (data) {
   const models = treeModels(data);
@@ -8,10 +7,8 @@ const startMap = (function (data) {
   // The folders are parts of the page with the role `folder` (20a); the
   // tree keeps the parts of the map data (12d).
   const held = new Map(data.folders.flatMap((folder) => folder.items.map((item) => [item, folder.name])));
-  for (const level of data.levels) {
-    for (const place of level.open?.startsWith('dir:') ? (level.change || level).boxes : []) {
-      if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, level.open);
-    }
+  for (const { open, change, boxes } of data.levels) for (const place of open?.startsWith('dir:') ? change?.boxes || boxes : []) {
+    if (place.removed && place.band === 'code' && !held.has(place.part)) held.set(place.part, open);
   }
   const lift = (part) => [part.name, held.has(part.name) ? { ...part, parent: held.get(part.name) } : part];
   const folders = data.folders.map((folder) => folderPart(folder.name, folder.label, folder.holder, folder.path, { folder }));
@@ -268,8 +265,8 @@ const startMap = (function (data) {
     // The second event of one move, after the page wrote the address.
     if (!first && text === address()) return;
     // A shared page starts at the position of the address only (12f).
-    const start = data.mode === 'shared' ? '' : data.start;
-    const { position, notices } = resolvePosition(readText(text === null ? start : text), map);
+    const start = text ?? (data.mode === 'shared' ? '' : data.start);
+    const { position, notices } = resolvePosition(readText(start), map);
     go({ view: position.view, open: position.open, sel: position.sel, commit: position.commit }, { notices, replace: true, first, follow: position.follow });
   }
 
@@ -332,13 +329,11 @@ const startMap = (function (data) {
     if (camera.isAutomatic() || pendingFit) fit();
   });
   new ResizeObserver(() => camera.follow()).observe(stage);
-  on(window, 'popstate', () => readAddress(false));
-  on(window, 'hashchange', () => readAddress(false));
+  for (const type of ['popstate', 'hashchange']) on(window, type, () => readAddress(false));
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  // sendshare.js, server.js or copy.js (D335).
-  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
+  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode); // In sendshare.js, server.js or copy.js (D335).
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

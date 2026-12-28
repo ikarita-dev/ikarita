@@ -97,8 +97,8 @@ function boxGroup(place, part, look) {
   const label = partName(part);
   const ending = insideButton(look);
   return svgNode('g', boxAttributes(place, classes.join(' '), label, part.name), [
-    svgNode('path', { class: 'shape', d: path }),
-    extra && svgNode('path', { class: 'shape-extra', d: extra }),
+    pathNode('shape', path),
+    extra && pathNode('shape-extra', extra),
     placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
     svgNode('title', {}, label),
   ]);

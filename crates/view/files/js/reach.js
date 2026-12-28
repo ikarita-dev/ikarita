@@ -197,17 +197,16 @@ function reachSection(part, world) {
   const mine = appRoutes(part, world);
   if (!mine) return null;
   const show = (count, ...content) => section('to-check', 'Addresses to check', count, content);
-  const quiet = (text) => element('p', 'none-here', text);
   if (!isFollowed(mine, world.reach)) {
     // Not for a library; the card has the routes of the part itself.
     return changed || nearestApp(part, world.parts).outputs.includes('library') || answers(part, world) ? null
-      : show(null, quiet(NO_ADDRESSES));
+      : show(null, noneHere(NO_ADDRESSES));
   }
   const numbers = routeNumbers(part, world, changed);
   const can = isCan(mine, world.reach, world);
   const used = usedWords(part, world, changed, can);
   const missing = missingWords(part, world);
-  if (numbers.size === 0) return show(null, quiet(`The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing);
+  if (numbers.size === 0) return show(null, noneHere(`The map found no route that ${can ? 'can use' : 'uses'} ${used}.`), missing);
   return show(...checkRows(numbers, mine, used, can, world), missing);
 }
 

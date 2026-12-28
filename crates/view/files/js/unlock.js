@@ -15,7 +15,7 @@ function lockFeatures() {
     // An older browser throws for a format that it does not know.
     new DecompressionStream('deflate-raw');
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 }
@@ -67,7 +67,7 @@ async function unlock(locked, key) {
       tagLength: 128,
     }, aesKey, locked.slice(LOCK_HEADER));
     return await inflateRaw(new Uint8Array(compressed));
-  } catch (error) {
+  } catch {
     throw lockFailure();
   }
 }

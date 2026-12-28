@@ -55,7 +55,7 @@ function neighbourSection(cls, title, items, indirect, world) {
     ]);
   });
   return section(cls, title, items.length, [
-    rows.length > 0 ? element('ul', 'neighbours', rows) : element('p', 'none-here', 'None in this picture.'),
+    rows.length > 0 ? element('ul', 'neighbours', rows) : noneHere('None in this picture.'),
     indirect > 0 && element('p', 'indirect-count', `Indirect: ${plural(indirect, 'more part')}, through the parts above.`),
   ]);
 }

@@ -13,7 +13,7 @@ function folderGroup(place, part, look) {
   const label = `folder ${part.label}, ${look.insideCount} inside`;
   return svgNode('g', boxAttributes(place, 'box folder', label, part.name), [
     boxShape(place),
-    svgNode('path', { class: 'shape-extra', d: `M0 10H${0.36 * w}L${0.36 * w + 10} 0` }),
+    pathNode('shape-extra', `M0 10H${0.36 * w}L${0.36 * w + 10} 0`),
     placedText(place, '', [
       element('div', 'l1', kindNodes(part)),
       element('div', 'label', part.label),

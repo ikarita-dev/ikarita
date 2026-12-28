@@ -85,8 +85,8 @@ const makeTree = (function (aside, world) {
       return element('span', null, [name, slash && element('span', 'slash', slash)], part && { 'data-step': part.name, title: step.title });
     });
     append(item, [
-      key === '' ? element('span', 'repo-icon', null, { 'aria-hidden': 'true' })
-        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, { 'aria-hidden': 'true' }),
+      key === '' ? element('span', 'repo-icon', null, UNSAID)
+        : element('span', `chev${has ? '' : ' none'}${open ? ' turned' : ''}`, has ? '›' : null, UNSAID),
       // A part that is no folder and no file has the shape of its box.
       !top && (node.alone ? partIcon(node.part) : pathIcon(node.folder)),
       element('span', 'name', names, { title: node.title }),

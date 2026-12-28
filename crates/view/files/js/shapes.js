@@ -68,7 +68,7 @@ function kindNodes(part) {
 const kindAndOutputs = (part) => [kindNodes(part), outputWords(part).map((word) => element('span', 'chip', word))];
 
 function roleSign(role, name) {
-  const look = name ? { role: 'img', 'aria-label': name } : { 'aria-hidden': 'true' };
+  const look = name ? { role: 'img', 'aria-label': name } : UNSAID;
   return svgNode('svg', { class: 'role-sign', width: 11, height: 11, ...look },
     [name && svgNode('title', {}, name), ROLE_SIGNS[role][1].map((d) => svgNode('path', { d }))]);
 }
@@ -81,7 +81,7 @@ function partName(part) {
 }
 
 // The outline of a box.
-const boxShape = ({ width, height }, r = 2.5) => svgNode('path', { class: 'shape', d: rounded(width, height, r) });
+const boxShape = ({ width, height }, r = 2.5) => pathNode('shape', rounded(width, height, r));
 
 // The arrow head: a triangle with its tip at the arrow point (12b).
 function arrowHead(arrow) {

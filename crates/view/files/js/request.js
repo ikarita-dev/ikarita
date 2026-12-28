@@ -98,8 +98,8 @@ const requestLines = ({ request }) => (request?.path ? [request, ...(request.oth
 // share (33c, D833).
 function requestNode({ part, path, arrow, arrows = [arrow], word }) {
   return svgNode('g', { class: arrow ? 'request' : 'request shared', ...(part && { 'data-part': part }) }, [
-    svgNode('path', { class: 'path', d: path }),
-    arrows.map((own) => svgNode('path', { class: 'head', d: arrowHead(own) })),
+    pathNode('path', path),
+    arrows.map((own) => pathNode('head', arrowHead(own))),
     wordNode(word),
   ]);
 }
