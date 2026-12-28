@@ -281,6 +281,7 @@ const OLDER_FORMS = {
   '0.1.0-alpha.44': 'older-twenty',
   '0.1.0-alpha.45': 'older-twenty',
   '0.1.0-alpha.46': 'older-twenty',
+  '0.1.0-alpha.47': 'older-twenty',
 };
 
 function olderForm(version) {
