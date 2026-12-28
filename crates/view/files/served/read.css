@@ -8,7 +8,7 @@
 .read-github { white-space: nowrap; font-size: 12px; color: var(--quiet); text-underline-offset: 3px; }
 .read-github:hover { color: var(--text); }
 .read-body { flex: 1; min-height: 0; overflow: auto; padding: 24px 32px 64px; }
-.read-body.code { padding: 0; }
+.read-body.code { display: flex; flex-direction: column; padding: 0; }
 .read-body:focus-visible { outline-offset: -2px; }
 .read-say { max-width: 70ch; margin: 0; color: var(--soft); }
 .read-body.code .read-say { padding: 14px 32px; }
@@ -56,8 +56,9 @@
 .read-table .center { text-align: center; }
 .read-table .right { text-align: right; }
 
-/* Another text file: the numbers stay at the left. */
-.read-lines { display: flex; width: max-content; min-width: 100%; font: 13px/1.5 var(--mono); }
+/* Another text file: the numbers stay at the left, and their line goes to
+   the bottom, also below a short text. */
+.read-lines { display: flex; flex: 1 0 auto; width: max-content; min-width: 100%; font: 13px/1.5 var(--mono); }
 .read-lines pre { margin: 0; font: inherit; }
 .read-lines .read-numbers { position: sticky; left: 0; flex-shrink: 0; min-width: 56px; padding: 14px 12px 64px; background: var(--bg); border-right: 1px solid var(--line); text-align: right; color: var(--quiet); user-select: none; -webkit-user-select: none; }
 .read-numbers b { color: var(--accent-strong); }

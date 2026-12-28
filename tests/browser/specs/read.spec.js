@@ -237,6 +237,42 @@ for (const [width, ground] of [[1440, 'ink'], [1440, 'paper'], [1024, 'ink'], [1
   });
 }
 
+for (const [width, ground] of [[1440, 'ink'], [1440, 'paper'], [390, 'ink'], [390, 'paper']]) {
+  test(`the line next to the numbers goes to the bottom of the text, ${width} px, ${ground}`, async ({ page }) => {
+    const files = {
+      'short.txt': 'one\ntwo\n',
+      'wide.txt': `${'a long line '.repeat(200)}\n`,
+      'long.txt': 'a line\n'.repeat(300),
+      // Too deep for a document: a sentence, then the text with its number.
+      'deep.md': `${'> '.repeat(500)}a\n`,
+    };
+    await reading(page, { 'package.json': '{ "name": "shop" }\n', 'index.js': 'console.log(1);\n', ...files }, async () => {
+      await page.locator(`#ground [data-ground="${ground}"]`).click();
+      for (const file of Object.keys(files)) {
+        await page.setViewportSize({ width: 1440, height: 850 });
+        await row(page, `/${file}`).click();
+        await expect(title(page)).toHaveText(file);
+        await page.setViewportSize({ width, height: 850 });
+        const at = await page.locator('.read-body').evaluate((body) => {
+          const side = body.querySelector('.read-numbers');
+          const look = getComputedStyle(side);
+          const below = () => body.getBoundingClientRect().top + body.clientHeight - side.getBoundingClientRect().bottom;
+          const start = below();
+          body.scrollTop = body.scrollHeight;
+          return { start, end: below(), scroll: body.scrollHeight - body.clientHeight, line: look.borderRightWidth, seen: look.borderRightColor !== look.backgroundColor };
+        });
+        expect(at.start, file).toBeLessThan(1);
+        expect(Math.abs(at.end), file).toBeLessThan(1);
+        expect([at.line, at.seen]).toEqual(['1px', true]);
+        // A short file does not scroll.
+        if (file === 'long.txt') expect(at.scroll, file).toBeGreaterThan(0);
+        else expect(at.scroll, file).toBe(0);
+        await page.keyboard.press('Escape');
+      }
+    });
+  });
+}
+
 test('a page with no server says where the text shows, and holds no text of a file', async ({ page }) => {
   const problems = await noProblems(page);
   for (const name of ['shop', 'shopLocal']) {

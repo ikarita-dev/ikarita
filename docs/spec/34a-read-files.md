@@ -4,7 +4,7 @@ title: "ikarita spec 34a — read a file in the map"
 description: "A click on a file of the list Parts opens its text over the map of ikarita open: a Markdown file as a formatted document, each other text file with line numbers. How the server finds and opens the file, how a hostile file stays text, the links, the files that ikarita does not show, the limits, the history of the browser, the pages with no server, the size and the tests."
 tags: [ikarita, spec, page, local-server]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T22:35:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:42:42+09:00" }
 ---
 
 A person looks at the map and wants to read a file: a document that says
@@ -59,7 +59,8 @@ hostile file stays only text. The local server is in
   person can open. When the document has no heading of level 1, the title
   of the front matter is its heading.
 - **Each other text file**: plain text with line numbers. There are no
-  colours of a syntax. The text does not wrap.
+  colours of a syntax. The text does not wrap. The line between the numbers and
+  the text goes to the bottom of the reader, also below a short text.
 - **The mark in the list**: the row of the file that shows has one look, a 1 px
   line and a background, for a file and for a part. The selected part has
   no mark in this time.
