@@ -83,7 +83,7 @@ fn a_file_with_an_error_keeps_its_imports_at_the_top() {
 }
 
 #[test]
-fn flow_is_read_with_tsx_and_jsx_with_an_ampersand_is_read_in_part() {
+fn flow_is_read_with_tsx_and_a_text_in_jsx_is_no_import() {
     let file = read(
         "src/flow.js",
         "// @flow\nimport type { A } from \"./a\";\nexport const f = (a: string): A => a;\n",
@@ -94,7 +94,7 @@ fn flow_is_read_with_tsx_and_jsx_with_an_ampersand_is_read_in_part() {
         "src/Cart.tsx",
         "// Shows the cart. It has no state.\n\nexport const Cart = () => <p>Don't import \"./no\" & stop</p>;\n",
     );
-    assert!(file.partial);
+    assert!(!file.partial);
     assert!(file.imports.is_empty());
     assert_eq!(
         file.doc.map(|doc| doc.text),

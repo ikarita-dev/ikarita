@@ -335,12 +335,15 @@ pub(crate) fn fixed_text(node: Node<'_>, source: &str) -> Option<String> {
 }
 
 mod grammar;
+mod jsx_text;
 mod tagged;
 
 pub(crate) use grammar::{Grammar, JsParser};
 
 #[cfg(test)]
 mod data_tests;
+#[cfg(test)]
+mod jsx_text_tests;
 #[cfg(test)]
 mod tagged_tests;
 #[cfg(test)]

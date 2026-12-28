@@ -4,7 +4,7 @@ title: "ikarita spec — the TypeScript and JavaScript reader: files, Apps, word
 description: "How the TypeScript and JavaScript reader finds its files and its Apps (packages, plain websites, Worker projects), gives their word, outputs and tags, which configuration it reads as data, its parser, its limits and its speed."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:03+09:00" }
 ---
 
 This file is the first of five files on the TypeScript and JavaScript
@@ -338,7 +338,7 @@ TypeScript: it refuses `<string>value`.
 | --- | --- |
 | A text in JSX or in a string that looks like an import; a regular expression with `//` or a quote | right: no false import |
 | JavaScript with Flow types | the JavaScript grammar refuses it. The reader then parses the file a second time with TSX, which reads the simple forms. Exact object types and `(x: any)` stay an error. |
-| `export type * from "./x"`, `import defer`, a `&` alone in JSX text, some nested template strings | valid code that the grammar does not know: an error |
+| `export type * from "./x"`, `import defer`, a `&` that begins no entity in the text of a JSX attribute (`href="/x?a=1&b=2"`), some nested template strings | valid code that the grammar does not know: an error |
 | A conflict of git, a half-written function | an error |
 
 ## A template with a type before it
@@ -359,6 +359,25 @@ when the three are true, so a text with HTML or a comment never changes:
 
 The hash of the code of a description (29a) uses the tree of the grammar alone, so
 no description becomes old.
+
+## An `&` alone in the text of JSX
+
+(D1110) JSX takes the `&` of `Save & Close` for a sign of the text. The grammar wants
+an entity (`&amp;`, `&#38;`, `&nbsp;`) and gives an error, so the component lost what it
+uses. When the tree of a TSX or JavaScript file has an error, the reader parses the text
+again with another sign in place of each such `&`:
+
+1. It looks at each `&` that is alone (no `&&`, no `&=`) and begins no entity.
+2. It parses the text one time with `|` in their place: `a | b` is good code too, so an
+   `&` in code gives no new error.
+3. An `&` counts only when this tree has JSX text at its place, in an element with its two
+   tags and no error. When the others are in code, in a string or in an attribute, the
+   reader parses the text again with a space in place of the ones that count only.
+
+The facts come from the text of the file, so each other `&` stays in them. A template
+with a type (above) and an `&` in one file use the same second parse. A file with no
+error and no such template has one parse. The hash of the code of a description uses the
+tree of the grammar alone here too.
 
 ## A file with an error
 
@@ -488,6 +507,7 @@ result, the order of the tables decides.
 | D228 | The limits |
 | D229 | The parser; The speed |
 | D1109 | A template with a type before it; A file with an error |
+| D1110 | An `&` alone in the text of JSX |
 
 # Related
 

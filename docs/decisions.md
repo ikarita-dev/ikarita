@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:14:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:03+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -938,6 +938,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1107 | 2026-12-28 | **The local server prepares the map that the next `open` compares with** (13a). `open` after a commit made the map of the commit of the last look again, and the person waited for two maps. Now a run in the background makes it while the person reads the page: from an export of the commit, so it is exact, with a low priority and half of the parse children, and it stops when the server or the person needs the computer. The owner has not confirmed it yet. |
 | D1108 | 2026-12-28 | **The map folder has a `.gitignore` of its own, so a rule for a folder of the code hides no page** (09a, 10d). A new user found it: with the usual `.gitignore` for Python, `lib/` ignored the pages of an app with a folder `lib/`, and then no commit updated the map. The file names only what the tool writes, and not all files (`!*`): the description files that a person keeps private (D593) and files such as `.DS_Store` stay ignored. A person who ignores the whole folder keeps that, and the message names the rule. The owner has not confirmed it yet. |
 | D1109 | 2026-12-28 | **A route file of Next.js does not lose its URL** (19a, 22c). The grammar of the parser does not know a type before a template (`` $queryRaw<Room[]>`…` ``), so the reader dropped the whole function with it: its URL, its tables, its services. The reader now parses the text with spaces in place of the type. For a form that the parser still cannot read, the names before the error count, so the route or the server action stays on the map with a gap. `route.tsx` and `route.jsx` are route files too, as in Next.js. The owner has not confirmed it yet. |
+| D1110 | 2026-12-28 | **A component with an `&` alone in its text keeps what it uses** (19a): `Save & Close`. The grammar of the parser takes the `&` for a broken entity, so the reader dropped the component. The reader parses such a file again, and only the tree of the second parse can say that an `&` is JSX text. An `&` in an attribute, for example in an address, is still an error for the parser: the map names the file. The owner has not confirmed it yet. |
 
 # Notes
 

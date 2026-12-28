@@ -3,7 +3,7 @@
 
 use tree_sitter::{Language, Parser, Tree};
 
-use super::{JsFile, facts_of, tagged};
+use super::{JsFile, facts_of, jsx_text, tagged};
 
 /// The three parsers of the reader; one for each run.
 pub(crate) struct JsParser {
@@ -46,7 +46,7 @@ impl JsParser {
     /// is parsed again with TSX, which reads the simple forms of Flow; the
     /// second tree counts when it has no error (19a).
     pub(crate) fn read_as(&mut self, grammar: Grammar, source: &str) -> JsFile {
-        self.typed_tree(grammar, source).map_or_else(
+        self.whole_tree(grammar, source).map_or_else(
             || JsFile {
                 partial: true,
                 ..JsFile::default()
@@ -55,25 +55,39 @@ impl JsParser {
         )
     }
 
-    /// The tree of a text by a grammar, which also reads a template with a
-    /// type before it (D1109).
-    fn typed_tree(&mut self, grammar: Grammar, source: &str) -> Option<Tree> {
+    /// The tree of a text by a grammar, which also reads two forms that the
+    /// grammar does not know: a template with a type before it (D1109), and
+    /// an `&` alone in JSX text (D1110).
+    fn whole_tree(&mut self, grammar: Grammar, source: &str) -> Option<Tree> {
         let tree = self.tree(grammar, source)?;
-        if grammar == Grammar::JavaScript {
-            return Some(tree);
-        }
-        let mut types = tagged::types(source);
+        let mut types = match grammar {
+            Grammar::JavaScript => Vec::new(),
+            Grammar::TypeScript | Grammar::Tsx => tagged::types(source),
+        };
         types.retain(|own| self.is_type(&source[own.clone()]));
-        if types.is_empty() {
+        let mut ands = match grammar {
+            Grammar::JavaScript | Grammar::Tsx if tree.root_node().has_error() => {
+                jsx_text::ands(source)
+            }
+            _ => Vec::new(),
+        };
+        let all = types.len() + ands.len();
+        if all == 0 {
             return Some(tree);
         }
-        let first = self.tree(grammar, &tagged::without(source, &types))?;
-        let all = types.len();
+        // `a | b` is good code too, so this text has no new error where the
+        // `&` is code. The tree then says which places are JSX text.
+        let text = jsx_text::with(&tagged::without(source, &types), &ands, '|');
+        let first = self.tree(grammar, &text)?;
         types.retain(|own| tagged::is_of_a_template(&first, own));
-        match types.len() {
+        ands.retain(|at| jsx_text::is_text(&first, *at));
+        match types.len() + ands.len() {
             0 => Some(tree),
             sure if sure == all => Some(first),
-            _ => self.tree(grammar, &tagged::without(source, &types)),
+            _ => {
+                let text = jsx_text::with(&tagged::without(source, &types), &ands, ' ');
+                self.tree(grammar, &text)
+            }
         }
     }
 
