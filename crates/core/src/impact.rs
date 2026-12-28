@@ -85,8 +85,7 @@ fn picture_for<'a>(level: &'a Level, selected: &StableName) -> &'a Level {
     let hidden = |part: &StableName| all.contains(part) && !shown.contains(part);
     let mut lines = full.lines.iter();
     let hides = lines.any(|line| {
-        (&line.from == selected && hidden(&line.to))
-            || (&line.to == selected && hidden(&line.from))
+        (&line.from == selected && hidden(&line.to)) || (&line.to == selected && hidden(&line.from))
     });
     if hides { full } else { level }
 }

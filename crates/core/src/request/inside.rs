@@ -62,15 +62,13 @@ pub(super) fn with_inside(
             .any(|more| more.count > 0)
     });
     let has_more = best.request.as_ref().is_some_and(|own| own.more.count > 0);
-    if has_more && best.request.as_ref().is_some_and(|own| own.inside.is_some()) {
-        best.in_full = Some(Box::new(make(
-            now,
-            before,
-            None,
-            work,
-            level.clone(),
-            true,
-        )));
+    if has_more
+        && best
+            .request
+            .as_ref()
+            .is_some_and(|own| own.inside.is_some())
+    {
+        best.in_full = Some(Box::new(make(now, before, None, work, level.clone(), true)));
     }
     if hides && changed.is_some() {
         let own = make(now, before, changed, work, level, false);
