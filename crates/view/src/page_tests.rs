@@ -129,7 +129,9 @@ fn the_page_starts_at_the_position_of_the_address_else_at_start() {
         "window.history[push && !window.history.state?.read ? 'pushState' : 'replaceState']"
     ));
     assert!(code.contains("!how.replace && (level || view || other)"));
-    assert!(code.contains("of ['popstate', 'hashchange']) on(window, type, () => readAddress(false))"));
+    assert!(
+        code.contains("of ['popstate', 'hashchange']) on(window, type, () => readAddress(false))")
+    );
 }
 
 /// 12e: the page accepts a base address only of the one form, so a false

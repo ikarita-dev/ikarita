@@ -261,8 +261,7 @@ const startMap = (function (data) {
     byId('live').textContent = `Follows ${title}: ${plural(way.steps.length, 'step')}`;
   }
 
-  // The start, Back, Forward and a new text after `#`: the position of the
-  // address, else `start` (12f, "Home and the start").
+  // The position of the address, else `start` (12f, "Home and the start").
   function readAddress(first) {
     const text = addressText();
     // The second event of one move, after the page wrote the address.
@@ -337,7 +336,8 @@ const startMap = (function (data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode); // In sendshare.js, server.js or copy.js (D335).
+  // sendshare.js, server.js or copy.js (D335).
+  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);

@@ -4001,7 +4001,7 @@ const startMap = (function (data) {
 
   startTabs((view) => go({ ...state, view }));
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
-  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode); // In sendshare.js, server.js or copy.js (D335).
+  startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
   svg.hidden = false;
   byId('size').hidden = false;
   readAddress(true);
