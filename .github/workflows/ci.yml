@@ -54,7 +54,9 @@ jobs:
           - macos-15 # macOS arm64
           - macos-15-intel # macOS x86-64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45 # the Intel Mac needs up to 30
+    # The Intel Mac needs 34 minutes at its normal speed, and it can be 1.5
+    # times slower. The other machines need less than 45.
+    timeout-minutes: ${{ matrix.runner == 'macos-15-intel' && 75 || 45 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
