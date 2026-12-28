@@ -15,11 +15,11 @@ that it names can be gone since then. The limits of today are in the
 
 ## `0.1.0-alpha.50` (2026-12-28)
 
-New since `0.1.0-alpha.49`: **the card shows the complete description of a part again, and the map reads Next.js and React files that it could not read completely.**
+New since `0.1.0-alpha.49`: **the card shows the description of a part again, and the map reads Next.js and React files that it could not read completely.**
 
 **Repaired:**
 
-- **The card showed only the first line of "What it does".** Since `0.1.0-alpha.48`, the description of a part and
+- **The card hid the text below "What it does".** Since `0.1.0-alpha.48`, the description of a part and
   its facts were cut in the card. Now the complete text shows. A link to a map that you shared with
   `0.1.0-alpha.48` or `0.1.0-alpha.49` still shows the cut text: share the map again.
 - **A route file could lose its URL.** This happened when its function has an SQL query with a type, for example
