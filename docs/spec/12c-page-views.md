@@ -72,7 +72,7 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
 - The word of the mark is the first item of line 1 of the text of the
   box ([The map of a level](/spec/12b-page-map.md)), so at the top left,
   inside the box. Its look: 700 10px, line height 12 px (14 px high with
-  the border, as a chip), padding 0 6 px, a 1 px border and a background
+  the border, as a chip), padding 0 6 px (0 4 px in a quiet box), a 1 px border and a background
   in the colour of the mark, text `--bg`, one line; it is never wider than
   the line. On a box with a mark, the kind word and each chip after the
   word show only when they fit whole on line 1 (they stay in the tooltip,

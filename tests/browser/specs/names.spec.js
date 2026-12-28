@@ -33,9 +33,17 @@ for (const name of EXAMPLES) {
     const routes = data.now.parts.flatMap((part) => [...part.entryPoints.filter((item) => item.interface === 'rest'), ...part.pages]).map((item) => item.label);
     const dead = {};
     const shown = new Set();
-    await page.goto(pageOf(data, info.outputPath(`${name}.html`)));
-    await expect(page.locator('#map .box').first()).toBeAttached();
+    const address = pageOf(data, info.outputPath(`${name}.html`));
+    let looks = 0;
     const look = async (position) => {
+      // WebKit lets a page write its address 100 times in 10 seconds, so a
+      // new page comes before that.
+      if (looks % 40 === 0) {
+        await page.goto('about:blank');
+        await page.goto(address);
+        await expect(page.locator('#map .box').first()).toBeAttached();
+      }
+      looks += 1;
       await page.evaluate((text) => new Promise((next) => {
         window.addEventListener('hashchange', () => requestAnimationFrame(() => setTimeout(next)), { once: true });
         window.location.hash = text;
