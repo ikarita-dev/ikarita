@@ -1070,7 +1070,7 @@ function itemGroup(place, part, look) {
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [
     boxShape(place, frame ? 8 : 2.5),
     placedText({ width: place.width, height: frame ? 40 : place.height }, '',
-      frame || quiet ? [head, end] : [element('div', 'item-line', [element('span', 'item-head', head), end]), place.aside && element('div', 'about', place.aside)]),
+      frame || quiet ? [head, end] : [element('div', 'item-line', [element('span', 'item-head', head), end]), place.aside && element('div', 'says', place.aside)]),
     svgNode('title', {}, place.more ? `${label}: ${place.more}` : label),
   ]);
 }

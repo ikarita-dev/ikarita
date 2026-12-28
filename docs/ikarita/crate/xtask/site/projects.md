@@ -20,7 +20,7 @@ x-ikarita-format: "1"
 >
 > A map stays as it is until someone makes it again
 > (`tests/browser/pictures/make.js projects`). So its page uses the view
-> of the version that made it, not the view of this version: the service
+> of `PROJECTS_VIEW`, not always the view of this version: the service
 > keeps the view of each version (D84).
 
 ## Entry points and pages

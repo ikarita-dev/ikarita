@@ -5,7 +5,7 @@
 // For each project it writes share-service/site/examples/<name>.json, the
 // snapshot of `open --out`, and site/img/project-<name>.webp, the map as
 // the page opens it. The view of the version that made the maps shows
-// them for ever: after a run, set PROJECTS_VERSION (xtask/src/site/
+// them for ever: after a run, set PROJECTS_VERSION and PROJECTS_VIEW (xtask/src/site/
 // projects.rs) to this version, and the commits and dates of the page.
 
 const fs = require('node:fs');

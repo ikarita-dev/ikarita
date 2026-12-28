@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:44:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:49:38+09:00" }
 ---
 
 # Changelog
@@ -15,10 +15,13 @@ that it names can be gone since then. The limits of today are in the
 
 ## `0.1.0-alpha.50` (2026-12-28)
 
-New since `0.1.0-alpha.49`: **the map reads Next.js and React files that it could not read completely.**
+New since `0.1.0-alpha.49`: **the card shows the complete description of a part again, and the map reads Next.js and React files that it could not read completely.**
 
 **Repaired:**
 
+- **The card showed only the first line of "What it does".** Since `0.1.0-alpha.48`, the description of a part and
+  its facts were cut in the card. Now the complete text shows. A link to a map that you shared with
+  `0.1.0-alpha.48` or `0.1.0-alpha.49` still shows the cut text: share the map again.
 - **A route file could lose its URL.** This happened when its function has an SQL query with a type, for example
   `` prisma.$queryRaw<Room[]>`SELECT …` ``. The map also lost the tables and the services that the function uses.
   Other TypeScript files with such a query, for example server actions, lost the same facts. Now the map reads

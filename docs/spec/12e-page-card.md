@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T01:56:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:49:49+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -31,6 +31,8 @@ and its words come from [The age of a description](/spec/13b-description-age.md)
   the left side of the stage
   ([The map of a level](/spec/12b-page-map.md), "The fit" and "Showing a
   box").
+- Each section is as high as its content: the card scrolls, and no section
+  cuts its text (D1112).
 - From `0.1.0-alpha.8` (D332, issue 13), the wheel over the card scrolls
   its body; the picture does not move.
 - The card: background `--raise`, a 1 px border `--text`, no shadow,

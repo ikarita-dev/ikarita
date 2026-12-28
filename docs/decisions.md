@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:49:38+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -939,6 +939,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1108 | 2026-12-28 | **The map folder has a `.gitignore` of its own, so a rule for a folder of the code hides no page** (09a, 10d). A new user found it: with the usual `.gitignore` for Python, `lib/` ignored the pages of an app with a folder `lib/`, and then no commit updated the map. The file names only what the tool writes, and not all files (`!*`): the description files that a person keeps private (D593) and files such as `.DS_Store` stay ignored. A person who ignores the whole folder keeps that, and the message names the rule. The owner has not confirmed it yet. |
 | D1109 | 2026-12-28 | **A route file of Next.js does not lose its URL** (19a, 22c). The grammar of the parser does not know a type before a template (`` $queryRaw<Room[]>`…` ``), so the reader dropped the whole function with it: its URL, its tables, its services. The reader now parses the text with spaces in place of the type. For a form that the parser still cannot read, the names before the error count, so the route or the server action stays on the map with a gap. `route.tsx` and `route.jsx` are route files too, as in Next.js. The owner has not confirmed it yet. |
 | D1110 | 2026-12-28 | **A component with an `&` alone in its text keeps what it uses** (19a): `Save & Close`. The grammar of the parser takes the `&` for a broken entity, so the reader dropped the component. The reader parses such a file again, and only the tree of the second parse can say that an `&` is JSX text. An `&` in an attribute, for example in an address, is still an error for the parser: the map names the file. The owner has not confirmed it yet. |
+| D1112 | 2026-12-28 | **No section of a card is lower than its content, and a test measures it** (12e). In `0.1.0-alpha.48` and `0.1.0-alpha.49` the card showed only the first line of "What it does" and of "Facts": the text of a small box (33i) and the section of the card had the same class `about`, and the box gave its height of 24 px to both. The class of the box is now `says`. No other class is shared by accident: a script listed each rule that matches an element of a card. No test saw the fault, because the tests of the card read the words, and a text that is cut is still in the page; the tests of cut words looked only at the boxes of the picture. The new test measures each section of the cards in four kinds of map, with a long description, at 1440 and 390 px. The maps of the page Examples use the view of `0.1.0-alpha.50`; a released view never changes, so a map that a person shared with one of the two versions keeps the fault until the person shares it again. |
 
 # Notes
 

@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::projects::PROJECTS_VERSION;
+use super::projects::{PROJECTS_VERSION, PROJECTS_VIEW};
 use super::{GUIDE, MOVED, REFERENCE, site_files};
 use crate::view::VERSION;
 
@@ -239,7 +239,7 @@ fn the_page_examples_has_each_map_at_its_commit() {
             .trim_start_matches("site/examples/")
             .trim_end_matches(".html");
         assert!(page.contains("<title>The map of "), "{name}");
-        assert!(page.contains(&format!("<script src=\"/v/{PROJECTS_VERSION}/view.js\">")));
+        assert!(page.contains(&format!("<script src=\"/v/{PROJECTS_VIEW}/view.js\">")));
         let commit = super::between(&page, "\"commit\":{\"id\":\"", "\"").expect("the commit");
         let source =
             super::between(&page, "\"now\":\"https://github.com/", "/blob/").expect("the source");

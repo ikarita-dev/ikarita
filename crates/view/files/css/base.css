@@ -32,7 +32,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 
 /* A text that is cut with an ellipsis when it is too long. */
-.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .about, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
+.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .says, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
 
 /* A panel over the page: the card, the legend and the tip. */
 .card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }

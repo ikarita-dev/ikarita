@@ -101,7 +101,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .aside-label, .legend-heading, .card-heading, .row.outside .name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); }
 .kind, .link-kind, .crumb-kind { font-size: 9.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 
-.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .about, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
+.frame-head .text, .path-box .label, .label, .label.wraps span, .mark-word, .stale-word, .fact-line, .says, .quiet-box .item-text, .facts .facts-text, .crumb, .row .name, .row .why, .way-lines div, .folded .card-label, .folded .kind, .on-way .row-name { overflow: hidden; text-overflow: ellipsis; }
 
 .card, .legend, .tip { background: var(--raise); border: 1px solid var(--text); }
 
@@ -380,8 +380,8 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .item-line > :not(.item-head) { display: flex; align-items: center; height: 100%; margin-left: auto; }
 .item .label { flex-shrink: 1; min-width: 0; margin: 0; font-size: 12px; }
 .open-folder .label { font-size: 14px; }
-.small .text:has(.about) { flex-direction: column; align-items: stretch; gap: 0; }
-.about { height: 24px; }
+.small .text:has(.says) { flex-direction: column; align-items: stretch; gap: 0; }
+.says { height: 24px; }
 .has-request .store .summary { display: block; white-space: pre-line; }
 .has-request .inside { font-size: 11px; line-height: 17px; }
 .has-request .kind, .has-request .badge, .has-request .chip { font-size: 10.5px; }
@@ -411,7 +411,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .flow.counted .kind { display: none; }
 .aside-word { margin-left: auto; }
 .fact-line { line-height: 14.5px; }
-.fact-line, .about { color: var(--soft); }
+.fact-line, .says { color: var(--soft); }
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
 .station .stale-word ~ .fact-line:last-child { display: none; }
 .has-flow .frame-row .item-text { margin-left: auto; }

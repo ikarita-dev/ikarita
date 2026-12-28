@@ -148,6 +148,9 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 ## New since `0.1.0-alpha.49`
 
+**The card shows the complete description of a part again.** Since `0.1.0-alpha.48`, the card showed only the
+first line of "What it does". If you shared a map with one of these two versions, share it again.
+
 **The map reads Next.js and React files that it could not read completely.** A route with a typed SQL
 query of Prisma lost its URL. A component with an `&` in its text, for example `Save & Close`, lost the
 addresses, the tables and the services that it uses. A file `route.tsx` was not a route.
