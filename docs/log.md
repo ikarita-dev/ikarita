@@ -2,6 +2,7 @@
 
 ## 2026-12-28
 
+- The release `0.1.0-alpha.51` is prepared on `release/0.1.0-alpha.51`: a click on a file shows the file ([34a](/spec/34a-read-files.md), D1111). Nothing is published.
 - The job `test` of CI has 75 minutes on the Intel Mac; the other machines keep 45. The first try of `0.1.0-alpha.50` (run 52300842437) stopped at 45 minutes there: the machine was about 1.5 times slower than normal, and no test hung.
 - A click on a place of a card opens the file over the map in the page of the local server, and a file of the list opens on GitHub on a page with no server ([34a](/spec/34a-read-files.md), [12e](/spec/12e-page-card.md), D1111), on `fix/click-opens-the-file`, for `0.1.0-alpha.51`; nothing is published.
 - The card shows the complete description again: since `0.1.0-alpha.48` it was cut to 24 px (D1112), on `fix/card-description`, for `0.1.0-alpha.50`; nothing is published.

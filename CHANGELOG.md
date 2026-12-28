@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:49:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:05:51+09:00" }
 ---
 
 # Changelog
@@ -21,15 +21,19 @@ New since `0.1.0-alpha.50`: **a click on a file shows the file.**
 
 - **A place in a card opens the file in the map.** In the page of `ikarita open`, a click on a place such as
   `app/store.js:5` went to GitHub. For a private repository this can be only an error page. Now the text opens over the
-  map, at this line, and the line has a mark. Escape or Back returns to the card. A click with Cmd, Ctrl or the middle button still opens GitHub,
-  and the open file has the link `On GitHub`. Both exist only when the commit is on GitHub.
+  map, at this line, and the line has a mark. Escape or Back returns to the card. A click with Cmd, Ctrl or the middle
+  button still opens GitHub, and the open file has the link `On GitHub`. Both exist only when the commit is on GitHub.
 - **A file of the list opens on a shared map too.** A click on a file such as `README.md` showed only
   `To read a file, run "ikarita open"`. Now it opens the file on GitHub in a new tab, when the map knows the address, and
   the row has the sign `↗`. The card of a part has `Read the file on GitHub`. The same is true for the maps of the page
-  [Examples](https://ikarita.dev/examples) and for the page of `open --out`. For a project on another host, the page
-  still says how to read the file.
+  [Examples](https://ikarita.dev/examples) and for the page of `open --out`. A shared map of a repository with no
+  GitHub link, for example on another host, still says how to read the file.
 
-A shared map and a page in a file still hold no text of a file.
+A shared map and a page in a file still hold no text of a file. A map that you shared before keeps the page of its
+version: share it again to get the links.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit `docs/ikarita/`,
+`AGENTS.md` and the CI job file together. Then each person of the team needs `0.1.0-alpha.51`. Your descriptions stay.
 
 ## `0.1.0-alpha.50` (2026-12-28)
 

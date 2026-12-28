@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:05:51+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,13 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.51` is prepared on `release/0.1.0-alpha.51`, on 2026-12-28; nothing is published.
+A click on a place of a card opens the file in the map, at its marked line, and a click on a file of a shared map
+opens it on GitHub ([34a](/spec/34a-read-files.md), [12e](/spec/12e-page-card.md), D1111). The release adds no
+crate. The map data keeps format 10 and the snapshot version 21. The page code has 223 985 of 224 000 bytes. The
+first picture takes 279 ms, and 277 ms in `0.1.0-alpha.50` in the same run. The maps of the page Examples use the
+view of this version.
 
 The release `0.1.0-alpha.50` is prepared on `release/0.1.0-alpha.50`, on 2026-12-28; nothing is published.
 It reads Next.js and React files that the parser refused ([19a](/spec/19a-js-reader.md),

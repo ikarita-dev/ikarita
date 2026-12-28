@@ -262,9 +262,7 @@ function followDrag(svg, camera, onClick) {
       press.moved = true;
       svg.classList.add('moving');
     }
-    if (press.moved) {
-      camera.moveBy(event.clientX - press.lastX, event.clientY - press.lastY);
-    }
+    if (press.moved) camera.moveBy(event.clientX - press.lastX, event.clientY - press.lastY);
     press.lastX = event.clientX;
     press.lastY = event.clientY;
   });

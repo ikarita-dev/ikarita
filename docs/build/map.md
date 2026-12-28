@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:05:51+09:00" }
 ---
 
 ## Destination
@@ -213,6 +213,8 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   no new crate.
   `0.1.0-alpha.50` repairs the read of Next.js and React files that the parser refused (`19a`, `22c`, D1109,
   D1110): it is prepared, with no new crate.
+  `0.1.0-alpha.51` opens a file with a click on a place of a card, and on a shared map on GitHub (`34a`, `12e`,
+  D1111): it is prepared, with no new crate.
 
 ## Decisions so far
 

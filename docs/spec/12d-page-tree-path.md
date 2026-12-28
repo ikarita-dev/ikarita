@@ -334,6 +334,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D870 | The reasons (a root package) |
 | D874 | The words of a quiet box in the picture |
 | D755 | The reasons; A click, a double click and the keys |
+| D1111 | A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |
 | D169 | Expanded rows (only the aside scrolls) |

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T21:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:15:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -443,7 +443,9 @@ The file `.github/workflows/ci.yml` runs on each push to `main` and
 `development` and on each pull request. Each action is pinned by its full
 commit hash. The workflow can only read the repository
 (`permissions: contents: read`), each checkout keeps no credential
-(`persist-credentials: false`), and each job stops after 30 minutes. The
+(`persist-credentials: false`), and each job stops after 30 minutes. The job
+`test` has 45 minutes, and 75 on the Intel Mac: it needs 34 there at its
+normal speed, and the machine can be 1.5 times slower. The
 jobs:
 
 | Job | Runner | Steps |

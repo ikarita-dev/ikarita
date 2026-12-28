@@ -42,9 +42,7 @@ const makeTree = (function (aside, world) {
   const above = (name) => {
     const keys = [];
     const start = nodeOf(keyOf(name));
-    for (let node = start && start.parent !== null ? nodeOf(start.parent) : null; node; node = node.parent === null ? null : nodeOf(node.parent)) {
-      keys.unshift(node.key);
-    }
+    for (let node = start && start.parent !== null ? nodeOf(start.parent) : null; node; node = node.parent === null ? null : nodeOf(node.parent)) keys.unshift(node.key);
     return keys;
   };
   // The part or the folder box of a row, or null (20b): of the name under
@@ -190,8 +188,9 @@ const makeTree = (function (aside, world) {
       if (node.folder || node.sign === '-') return;
       const link = pick(rowOf(key), 'a');
       if (world.read) world.read(key.slice(1));
-      // A click follows the link by itself; the key Enter does not.
-      else if (link) event || link.click();
+      // A click on the link follows it by itself. The key Enter does not, nor a
+      // click on the row when its content was not drawn yet, after a scroll.
+      else if (link) link.contains(event?.target) || link.click();
       else say.textContent = 'To read a file, run "{{NAME}} open" on your own computer.';
     }
   };

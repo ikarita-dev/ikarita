@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-28"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T23:05:51+09:00" }
 ---
 
 # Handoff — the state of 2026-12-28
@@ -21,7 +21,8 @@ and the newest entries of the [log](/log.md).
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
 - **Prepared, not published:** `0.1.0-alpha.50` on `release/0.1.0-alpha.50` (with `fix/next-route-urls`): a route
   file of Next.js keeps its URL, and a component with an `&` in its text keeps what it uses (I40, D1109, D1110).
-- **Built, for `0.1.0-alpha.51`:** a click on a file shows the file (D1111), on `fix/click-opens-the-file`.
+- **Prepared, not published:** `0.1.0-alpha.51` on `release/0.1.0-alpha.51` (with `fix/click-opens-the-file`): a
+  click on a file shows the file (D1111).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
@@ -42,7 +43,8 @@ and the newest entries of the [log](/log.md).
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `release/0.1.0-alpha.50` (with
-  `fix/next-route-urls`), `fix/click-opens-the-file`, the paused branch (above),
+  `fix/next-route-urls`), `release/0.1.0-alpha.51` (with
+  `fix/click-opens-the-file`), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.49`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
@@ -62,6 +64,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.51`** (prepared, not published): a click on a place of a card opens the file, and a file of a
+  shared map opens on GitHub (D1111, [34a](/spec/34a-read-files.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.50`** (prepared, not published): Next.js and React files that the parser refused (D1109, D1110,
   [19a](/spec/19a-js-reader.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.49`** (run 52270808246): up to 8 parse children, the kept replies, one read of the

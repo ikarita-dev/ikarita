@@ -40,4 +40,4 @@ body:
     attributes:
       label: The version of ikarita and your system
       description: "`ikarita --version` prints the version."
-      placeholder: For example 0.1.0-alpha.50 on macOS, arm64
+      placeholder: For example 0.1.0-alpha.51 on macOS, arm64

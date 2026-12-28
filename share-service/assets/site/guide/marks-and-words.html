@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.50 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.51 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Marks and words of the map: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.50">
-<script src="/site/site.js?v=0.1.0-alpha.50"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.51">
+<script src="/site/site.js?v=0.1.0-alpha.51"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -138,9 +138,9 @@
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/read.webp" width="1100" height="640" loading="lazy" alt="The file README.md of a CakePHP app, open as a formatted document beside the list Parts."></figure>
 <ul class="g-list">
 <li>A Markdown file shows as a document. Each other text file shows with line numbers. A link to another file of the repository opens that file.</li>
-<li>A file that is a part of the map shows its card first. Click <code>Read the file</code> on the card.</li>
+<li>A file that is a part of the map shows its card first. Click <code>Read the file</code> on the card. Or click a place, for example <code>store.js:5</code>: the file opens at this line. A click with Cmd, Ctrl or the middle button opens the place on GitHub.</li>
 <li>Press Escape or click <code>Close</code> to go back to the map. The Back button of the browser goes to the file before.</li>
-<li>A shared map and the page of <code>ikarita open --out</code> never hold the text of a file. There a click on a file opens nothing.</li>
+<li>A shared map and the page of <code>ikarita open --out</code> never hold the text of a file. There a click on a file opens it on GitHub in a new tab, when the commit of the map is there: the list shows ↗ after the name, and the card has <code>Read the file on GitHub</code>. For a project on another host, the page only says how to read the file.</li>
 <li>A file that usually holds a password or a key does not show, for example <code>.env</code> or <code>*.pem</code>. ikarita knows it only by its name.</li>
 <li>Not yet: images, a file of more than 1 MB, and the colours of the code.</li>
 </ul>

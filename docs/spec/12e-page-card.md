@@ -490,6 +490,8 @@ the scale and the place of the picture stay.
 | D1077 | Entry points and pages |
 | D117 | What it does |
 | D146 | A place in the code |
+| D1111 | A place in the code; The head of the card |
+| D1112 | When the card shows |
 | D147 | What it does (the labels of the two texts of a crate) |
 | D270 | The head of the card |
 | D331, D332 | When the card shows |
