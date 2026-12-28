@@ -48,6 +48,7 @@ pub(super) struct Apps<'a> {
 #[derive(Default)]
 struct Ways<'a> {
     urls: BTreeSet<&'a str>,
+    /// The URL of each page, or the path of a template.
     pages: BTreeSet<&'a str>,
     jobs: BTreeSet<&'a str>,
     commands: BTreeSet<&'a str>,
@@ -74,7 +75,7 @@ impl<'a> Ways<'a> {
                 Interface::Desktop => false,
             };
         }
-        let pages = part.pages.iter().map(|page| page.pattern.as_str());
+        let pages = part.pages.iter().map(|page| page.label.as_str());
         self.pages.extend(pages);
     }
 
@@ -95,9 +96,12 @@ impl<'a> Ways<'a> {
             .filter_map(|own| own.split(' ').nth(1))
             .collect();
         let commands = if sub.is_empty() { &self.commands } else { &sub };
+        // A template has no URL: the row of the URLs says how it is reached.
+        let in_pages = self.pages.iter().filter(|page| page.starts_with('/'));
+        let in_pages: BTreeSet<&str> = in_pages.copied().collect();
         let rows = [
             (self.urls.len(), "URL", "URLs", &self.urls),
-            (self.pages.len(), "page", "pages", &BTreeSet::new()),
+            (self.pages.len(), "page", "pages", &in_pages),
             (self.jobs.len(), "job", "jobs", &self.jobs),
             (self.commands.len(), "command", "commands", commands),
             (self.tools.len(), "tool", "tools", &self.tools),
@@ -109,6 +113,12 @@ impl<'a> Ways<'a> {
             let names = match one {
                 "URL" if has_gap => Some(NOT_READ.to_owned()),
                 "URL" => url_starts(names, room),
+                // `…` stands for the pages with no URL too.
+                "page" if names.len() < self.pages.len() => {
+                    let names = url_starts(names, room.saturating_sub(2));
+                    names.map(|own| format!("{} …", own.trim_end_matches(" …")))
+                }
+                "page" => url_starts(names, room),
                 _ => first_names(names, room),
             };
             match names {
@@ -282,3 +292,6 @@ fn is_product(part: &Part) -> bool {
 fn runs(part: &Part) -> bool {
     is_product(part) || part.outputs.iter().any(|own| *own != Output::Library)
 }
+
+#[cfg(test)]
+mod tests;

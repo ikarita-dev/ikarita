@@ -57,7 +57,7 @@
           "height": 84,
           "look": "large",
           "name": "shop-admin",
-          "text": "The desktop app for the staff of the shop.\n1 page",
+          "text": "The desktop app for the staff of the shop.\n2 pages",
           "kind": "crate"
         },
         {
@@ -1993,7 +1993,7 @@
           "height": 84,
           "look": "large",
           "name": "shop-admin",
-          "text": "The desktop app for the staff of the shop.\n1 page",
+          "text": "The desktop app for the staff of the shop.\n2 pages",
           "kind": "crate"
         },
         {
@@ -2422,7 +2422,7 @@
             "height": 84,
             "look": "large",
             "name": "shop-admin",
-            "text": "The desktop app for the staff of the shop.\n1 page",
+            "text": "The desktop app for the staff of the shop.\n2 pages",
             "kind": "crate"
           },
           {

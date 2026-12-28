@@ -4,7 +4,7 @@ title: "ikarita spec 33j — the first picture of a repository with several Apps
 description: "The first picture of a repository with several Apps: the programs with the way into each one, the libraries with the number of the Apps that use them, the tables and the services below, one line for many relations, the lines that are only on the cards, and the three views."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
 ---
 
 A repository with several Apps opened on closed folders: `crates/`, with a
@@ -31,7 +31,11 @@ From the left to the right:
    that runs and that no App uses. An arrow at its left says how the work comes in:
    `request`, `command` or `job`. The box has the first sentence of its
    description, and at most three rows: `82 URLs · /crate, /releases …`,
-   `1 page`, `33 commands · build, cdn …`, `2 jobs`, `2 tools`.
+   `7 pages · /dashboard, /login …`, `33 commands · build, cdn …`, `2 jobs`,
+   `2 tools`. A page counts one time for each URL, also when two files give it. A
+   template (`orders/list.html`) has no URL: it counts by its path, and the row
+   says only `26 pages`. The row never counts the rules that found the pages:
+   0.1.0-alpha.48 did, and said `1 page` for each number of pages of one rule.
 2. **The libraries.** One row for each one, with `7 use it`: the number of the
    Apps that use it.
 3. **At the far right, quieter:** each App that uses nothing and that no App

@@ -31,7 +31,7 @@
           "text": "9 programs"
         },
         {
-          "part": "js-app:apps/menu",
+          "part": "js-app:apps/pages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -41,12 +41,12 @@
           "width": 312,
           "height": 84,
           "look": "large",
-          "name": "menu",
-          "text": "The website menu.\n2 pages",
+          "name": "pages",
+          "text": "The website pages.\n7 pages · /a, /b, /c …",
           "kind": "Next.js app"
         },
         {
-          "part": "js-app:apps/guide",
+          "part": "js-app:apps/menu",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -56,12 +56,12 @@
           "width": 312,
           "height": 84,
           "look": "large",
-          "name": "guide",
-          "text": "The website guide.\n1 page",
+          "name": "menu",
+          "text": "The website menu.\n2 pages · / …",
           "kind": "Next.js app"
         },
         {
-          "part": "js-app:apps/lessons",
+          "part": "js-app:apps/guide",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -71,12 +71,12 @@
           "width": 312,
           "height": 84,
           "look": "large",
-          "name": "lessons",
-          "text": "The website lessons.\n1 page",
+          "name": "guide",
+          "text": "The website guide.\n1 page · /docs",
           "kind": "Next.js app"
         },
         {
-          "part": "js-app:apps/pages",
+          "part": "js-app:apps/lessons",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -86,8 +86,8 @@
           "width": 312,
           "height": 84,
           "look": "large",
-          "name": "pages",
-          "text": "The website pages.\n1 page",
+          "name": "lessons",
+          "text": "The website lessons.\n1 page · /learn",
           "kind": "Next.js app"
         },
         {
@@ -102,7 +102,7 @@
           "height": 84,
           "look": "large",
           "name": "paths",
-          "text": "The website paths.\n1 page",
+          "text": "The website paths.\n1 page · /",
           "kind": "Next.js app"
         },
         {
@@ -117,7 +117,7 @@
           "height": 84,
           "look": "large",
           "name": "walk",
-          "text": "The website walk.\n1 page",
+          "text": "The website walk.\n1 page · /far",
           "kind": "Next.js app"
         },
         {
@@ -132,7 +132,7 @@
           "height": 84,
           "look": "large",
           "name": "web",
-          "text": "The website web.\n1 page",
+          "text": "The website web.\n1 page · /",
           "kind": "Next.js app"
         },
         {
@@ -147,7 +147,7 @@
           "height": 84,
           "look": "large",
           "name": "shop",
-          "text": "The website shop.\n1 page",
+          "text": "The website shop.\n1 page · /",
           "kind": "Next.js app"
         },
         {
@@ -309,7 +309,7 @@
           "from": "js-app:apps/guide",
           "to": "content-folder:apps/guide/docs",
           "removed": false,
-          "path": "M420 276L460 276Q468 276 468 284L468 988Q468 996 460 996L284 996Q276 996 276 1004L276 1025",
+          "path": "M420 372L460 372Q468 372 468 380L468 988Q468 996 460 996L284 996Q276 996 276 1004L276 1025",
           "arrow": {
             "x": 276,
             "y": 1032,
@@ -318,14 +318,14 @@
           "word": {
             "text": "reads",
             "x": 476,
-            "y": 340
+            "y": 436
           }
         },
         {
           "from": "js-app:apps/lessons",
           "to": "content-folder:apps/lessons/content",
           "removed": false,
-          "path": "M420 372L472 372Q480 372 480 380L480 1025",
+          "path": "M420 468L472 468Q480 468 480 476L480 1025",
           "arrow": {
             "x": 480,
             "y": 1032,
@@ -334,14 +334,14 @@
           "word": {
             "text": "reads",
             "x": 488,
-            "y": 706
+            "y": 754
           }
         },
         {
           "from": "js-app:apps/pages",
           "to": "content-folder:apps/pages/posts",
           "removed": false,
-          "path": "M420 468L568 468Q576 468 576 476L576 1025",
+          "path": "M420 180L568 180Q576 180 576 188L576 1025",
           "arrow": {
             "x": 576,
             "y": 1032,
@@ -350,7 +350,7 @@
           "word": {
             "text": "reads",
             "x": 584,
-            "y": 754
+            "y": 610
           }
         },
         {
@@ -414,7 +414,7 @@
         }
       ],
       "request": {
-        "part": "js-app:apps/menu",
+        "part": "js-app:apps/pages",
         "path": "M12 156L101 156",
         "arrow": {
           "x": 108,
@@ -428,7 +428,7 @@
         },
         "others": [
           {
-            "part": "js-app:apps/guide",
+            "part": "js-app:apps/menu",
             "path": "M12 252L101 252",
             "arrow": {
               "x": 108,
@@ -442,7 +442,7 @@
             }
           },
           {
-            "part": "js-app:apps/lessons",
+            "part": "js-app:apps/guide",
             "path": "M12 348L101 348",
             "arrow": {
               "x": 108,
@@ -456,7 +456,7 @@
             }
           },
           {
-            "part": "js-app:apps/pages",
+            "part": "js-app:apps/lessons",
             "path": "M12 444L101 444",
             "arrow": {
               "x": 108,
