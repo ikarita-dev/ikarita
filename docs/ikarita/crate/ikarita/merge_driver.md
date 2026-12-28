@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`src/merge_driver.rs:15`](../../../../src/merge_driver.rs#L15)
 - [module `ikarita::folder`](folder.md) · approximate · `use` line · [`src/merge_driver.rs:17`](../../../../src/merge_driver.rs#L17)
 
-Indirect: 48 more parts, through the parts above.
+Indirect: 47 more parts, through the parts above.
 
 ## Used by
 

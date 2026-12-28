@@ -11,11 +11,15 @@ use crate::tests::name;
 use super::Look;
 
 mod alone;
+mod beside;
 mod changed;
+mod full;
+mod inside;
 mod libraries;
 mod maps;
 mod next;
 mod rails;
+mod stacks;
 mod tops;
 mod urls;
 mod words;

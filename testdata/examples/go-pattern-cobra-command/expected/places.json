@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-pattern-cobra-command",
-          "x": 65.5,
+          "x": 176.4,
           "y": 30,
-          "width": 211.2,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/cobracmds",
-          "x": 310.7,
-          "y": 30,
-          "width": 205.8,
+          "width": 229.2,
           "height": 34
         }
       ],
-      "contains": "M413.6 64C413.6 95 198 95 198 126L198 142L198 148",
+      "contains": "M291 64C291 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:cmd/shop",

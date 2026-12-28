@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T19:42:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -31,7 +31,7 @@ boxes and lines that only the change view shows are different.
 | View | Shows | Marks |
 | --- | --- | --- |
 | Structure | the boxes and the lines of now | none |
-| Change | the boxes and lines of now, plus each box with `changeOnly` true and each line with `removed` true; the frame with `frame.height` | new, changed, removed, may be affected, description not updated (D38, D44, D51, D53) |
+| Change | the boxes and lines of now, plus the removed ones: the picture `change` of the level when it has one (14a) | new, changed, removed, may be affected, description not updated (D38, D44, D51, D53) |
 | Impact | the boxes and the lines of now | used by and uses, direct and indirect, of the selected part (D47, D49) |
 
 What each part does is text on the box and on the card in each view
@@ -83,7 +83,10 @@ lines at rest (the accent) is `#22c55e` on ink and `#2e7de9` on paper
   complete words are in the tooltip, the aria label and the card.
 - The words of a mark are never on a border of the box: see "Where a line
   meets a box" in [The map of a level](/spec/12b-page-map.md).
-- The kind word on a box with a mark takes `--soft`.
+- An open folder with a mark has the border of the mark and not its fill: what
+  is in it did not all change (D1098). It keeps its words at the right, and a
+  small box too.
+- The kind word and the words at the right on a box with a mark take `--soft`.
 - The label of a removed part has a line through it, 1.5 px thick.
 - A box that is selected keeps its border `--text`, 2.4 points (the word
   of the mark still says the mark).
@@ -238,14 +241,18 @@ indirectly are only on the card.
 | Case | Words |
 | --- | --- |
 | n > 0 | `▲ If you change X, <n> parts that use it may break.` (n = 1: `1 part that uses it`); with i > 0, `, and <i> more through them` before the full stop |
-| n = 0 | `Nothing on the map uses X.` |
+| n = 0 | `Nothing in this picture uses X.` |
 | m > 0 | then ` ▼ It uses <m> parts.` (m = 1: `1 part`) |
-| m = 0 | then ` It uses no other part on the map.` |
+| m = 0 | then ` It uses no other part in this picture.` |
+
+The counts are the ones of the lines of the picture, so a sentence with 0 says
+`in this picture`. A picture of a folder does not draw each relation, and
+`on the map` was then false.
 
 The text is `--soft`. The signs `▲` and `▼` are 700, in `--usedby` and
 `--uses`, and hidden from a screen reader (`aria-hidden`): the words say
 the same. For example: `▲ If you change shop-core, 5 parts that use it
-may break. It uses no other part on the map.`
+may break. It uses no other part in this picture.`
 
 # The marks in the tree
 

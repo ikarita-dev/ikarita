@@ -2,56 +2,76 @@
   "now": [
     {
       "open": null,
-      "width": 546,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 485.2,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 1188,
+      "height": 216,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 12,
+        "width": 535,
         "height": 28,
-        "text": "python-workspace · 2 parts"
+        "text": "python-workspace · 3 parts · 1 line between libraries is on the cards"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "python-workspace",
-          "x": 126.2,
-          "y": 30,
-          "width": 148.8,
-          "height": 34
-        }
-      ],
-      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "python-app:apps/admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 98.6,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 48,
+          "look": "large",
+          "name": "acme-admin",
+          "text": "",
+          "kind": "Streamlit app"
         },
         {
           "part": "dir:packages",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 98.6,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 612,
+          "y": 60,
+          "width": 360,
+          "height": 132,
+          "look": "frame",
+          "name": "packages/",
+          "text": "2 libraries"
+        },
+        {
+          "part": "python-app:packages/tax",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "acme-tax",
+          "text": "1 uses it"
+        },
+        {
+          "part": "python-app:packages/money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 144,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "acme-money",
+          "text": "1 uses it"
         }
       ],
       "lines": [
@@ -59,21 +79,63 @@
           "from": "python-app:apps/admin",
           "to": "dir:packages",
           "removed": false,
-          "path": "M200.6 298L200.6 345",
+          "path": "",
           "arrow": {
-            "x": 200.6,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-app:apps/admin",
+          "to": "python-app:packages/tax",
+          "removed": false,
+          "path": "M408 108L408 114Q408 120 414 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 507,
+            "y": 111
           }
+        },
+        {
+          "from": "python-app:packages/tax",
+          "to": "python-app:packages/money",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      },
       "quiet": {
         "width": 120,
         "boxes": [
           [
             "broken",
-            371.2,
-            182
+            1044,
+            60
           ]
         ]
       }

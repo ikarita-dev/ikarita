@@ -2,6 +2,7 @@
 //! checks 2 to 5, and the rule of the words of a mark of 12b). Only the
 //! tests use this module.
 
+mod groups;
 mod request;
 mod route;
 mod words;

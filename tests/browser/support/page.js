@@ -4,6 +4,8 @@
 // position text of 12f, and the move to a position.
 
 const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const { pathToFileURL } = require('node:url');
 
 function pages() {
@@ -29,6 +31,16 @@ function snapshot(file) {
   return JSON.parse(snapshotText(file));
 }
 
+// The snapshot with complete levels, as the reader of the page makes them
+// (14a, "The levels").
+const { ROOT } = require('./repo');
+const { readLevels } = vm.runInThisContext(`(() => { ${fs.readFileSync(path.join(ROOT, 'crates/view/files/js/data.js'), 'utf8')}\nreturn { readLevels }; })()`);
+function complete(file) {
+  const data = snapshot(file);
+  readLevels(data);
+  return data;
+}
+
 // The encoding of a value of the position (12f, "The text").
 function encode(value) {
   return [...new TextEncoder().encode(value)].map((byte) => {
@@ -44,6 +56,13 @@ function canonical({ view = 'structure', open, sel = null }, homeOpen) {
   if (open !== homeOpen) items.push(`open=${open === null ? '' : encode(open)}`);
   if (sel !== null) items.push(`sel=${encode(sel)}`);
   return items.join('&');
+}
+
+// The levels that the page shows: the first one is not there when the App in
+// the root folder has its picture (07b, D1085).
+function shownLevels(data) {
+  const home = data.levels.find((level) => level.open === data.homeOpen);
+  return home.path.length > 1 || data.homeOpen === null ? data.levels : data.levels.filter((level) => level.open !== null);
 }
 
 // Records each problem of 12g 1 and 2 on the page: an error of the script,
@@ -123,4 +142,4 @@ function shown(page) {
   });
 }
 
-module.exports = { pages, secrets, fileUrl, snapshot, snapshotText, encode, canonical, watch, open, goTo, pace, selectBox, shown };
+module.exports = { pages, secrets, fileUrl, snapshot, complete, snapshotText, encode, canonical, shownLevels, watch, open, goTo, pace, selectBox, shown };

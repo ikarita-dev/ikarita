@@ -1,0 +1,157 @@
+//! The lines of the picture of a folder to its tables and its services (33i).
+
+use std::collections::btree_map::Entry;
+use std::collections::{BTreeMap, BTreeSet};
+
+use ikarita_model::{Role, StableName};
+
+use super::files::Files;
+use super::lines::{Drawn, Lines, ROWS, add};
+use super::tables;
+use super::words::REQUESTS;
+use crate::flow::service_word;
+use crate::request::LineLook;
+use crate::request::work::Access;
+
+/// The most services, when files outside the folder ask them.
+const SERVICES: usize = 8;
+
+type Lined = BTreeMap<(StableName, StableName), Asked>;
+
+/// What one box asks a database.
+struct Asked {
+    /// The relation that says it.
+    number: usize,
+    is_near: bool,
+    tables: BTreeMap<String, Access>,
+}
+
+impl Asked {
+    fn add(&mut self, tables: &BTreeMap<String, Access>) {
+        for (name, access) in tables {
+            let table = self.tables.entry(name.clone()).or_default();
+            *table = table.and(*access);
+        }
+    }
+}
+
+impl Files<'_> {
+    /// The box that asks for a file: its row, else the frame around it.
+    fn asker(&self, at: usize, drawn: &Drawn) -> (StableName, bool) {
+        let open = || (self.part(self.open).name.clone(), false);
+        let (name, is_box) = self.drawn(at, drawn).unwrap_or_else(open);
+        (name, is_box)
+    }
+
+    /// The lines to the tables and to the services (33i).
+    pub(super) fn add_asks(&self, drawn: &Drawn, found: &mut Lines) {
+        let mut tables: BTreeMap<(StableName, StableName), Asked> = BTreeMap::new();
+        for (&at, own) in &self.asks.tables {
+            let Some((store, number)) = self.store(at) else {
+                continue;
+            };
+            let is_near = self.own.contains(&at) || self.drawn(at, drawn).is_some();
+            let from = match self.is_model(at) {
+                // Each model says its table: the line is for all of them.
+                true if self.own.contains(&at) => self.index.name(self.open).clone(),
+                true if drawn.contains_key(self.index.name(self.group(at))) => {
+                    self.index.name(self.group(at)).clone()
+                }
+                _ => self.asker(at, drawn).0,
+            };
+            let pair = (from, self.part(store).name.clone());
+            let all = tables.entry(pair).or_insert_with(|| Asked {
+                number,
+                is_near: false,
+                tables: BTreeMap::new(),
+            });
+            all.is_near |= is_near;
+            all.add(own);
+        }
+        for (pair, asked) in self.join_rows(tables) {
+            let line = found.pairs.entry(pair).or_default();
+            if line.behind.is_empty() {
+                line.behind.push(asked.number);
+            }
+            line.look = LineLook {
+                word: tables::asks(&asked.tables, false),
+                quiet: !asked.is_near,
+            };
+        }
+        self.add_data(drawn, found);
+        // The services that the folder asks itself come first.
+        let mut services: Vec<(&usize, &BTreeSet<usize>)> = self.asks.services.iter().collect();
+        let is_own = |files: &BTreeSet<usize>| files.iter().any(|at| self.own.contains(at));
+        services.sort_by_key(|(at, files)| (!is_own(files), **at));
+        for (place, (&to, files)) in services.into_iter().enumerate() {
+            if place >= SERVICES && !is_own(files) {
+                found.hidden += 1;
+                continue;
+            }
+            for &at in files.iter().filter(|at| !self.own.contains(at)) {
+                let mut near = self.from(at);
+                let Some(number) = near.find(|own| own.to == to).map(|own| own.number) else {
+                    continue;
+                };
+                let (from, is_box) = self.asker(at, drawn);
+                let word = service_word(&self.part(to).word);
+                let look = LineLook {
+                    word: word.map(str::to_owned),
+                    quiet: !is_box,
+                };
+                add(found, (from, self.part(to).name.clone()), number, look);
+            }
+        }
+    }
+
+    /// The content that the files outside read for the folder, and a database
+    /// whose tables the map does not know.
+    fn add_data(&self, drawn: &Drawn, found: &mut Lines) {
+        let known: BTreeSet<StableName> = found.pairs.keys().map(|pair| pair.1.clone()).collect();
+        let used = self.uses().into_iter().filter(|own| {
+            let is_out = self.own.contains(&own.from) && !self.own.contains(&own.to);
+            is_out && self.part(own.to).role == Role::Inside && !self.only_names(own)
+        });
+        let used: BTreeSet<usize> = used.map(|own| own.to).collect();
+        for own in used.into_iter().flat_map(|at| self.from(at)) {
+            let to = self.part(own.to);
+            if to.role != Role::Data || !to.is_folder_part() && known.contains(&to.name) {
+                continue;
+            }
+            let (from, is_box) = self.asker(own.from, drawn);
+            let look = self.look(&own, is_box);
+            add(found, (from, to.name.clone()), own.number, look);
+        }
+    }
+
+    /// Many rows of one folder have one line to a database, from the folder:
+    /// each row says what it reads.
+    fn join_rows(&self, all: Lined) -> Lined {
+        let frame = |(from, to): &(StableName, StableName)| {
+            let at = self.index.find(from)?;
+            let (folder, most) = match self.own.contains(&at) || at == self.open {
+                true => (self.open, ROWS),
+                false => (self.group(at), REQUESTS),
+            };
+            Some(((self.index.name(folder).clone(), to.clone()), most))
+        };
+        let mut rows: BTreeMap<(StableName, StableName), usize> = BTreeMap::new();
+        for (pair, _) in all.keys().filter_map(frame) {
+            *rows.entry(pair).or_default() += 1;
+        }
+        let mut joined = Lined::new();
+        for (pair, asked) in all {
+            let group = frame(&pair).filter(|(group, most)| rows[group] > *most);
+            match joined.entry(group.map_or(pair, |own| own.0)) {
+                Entry::Vacant(free) => {
+                    free.insert(asked);
+                }
+                Entry::Occupied(mut own) => {
+                    own.get_mut().is_near |= asked.is_near;
+                    own.get_mut().add(&asked.tables);
+                }
+            }
+        }
+        joined
+    }
+}

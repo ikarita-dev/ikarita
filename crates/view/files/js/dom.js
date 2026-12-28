@@ -16,7 +16,7 @@ function append(node, content) {
 }
 
 function filled(node, attributes, content) {
-  for (const [key, value] of Object.entries(attributes || {})) node.setAttribute(key, String(value));
+  for (const [key, value] of Object.entries(attributes || {})) put(node, key, String(value));
   return append(node, content);
 }
 
@@ -31,7 +31,7 @@ function breakable(text, after = /(?<=\/)/) {
   return text.split(after).map((piece, at) => [at > 0 && element('wbr'), piece]);
 }
 
-function svgElement(tag, attributes, content) {
+function svgNode(tag, attributes, content) {
   return filled(document.createElementNS(SVG_NAMESPACE, tag), attributes, content);
 }
 
@@ -49,6 +49,12 @@ function once(make) {
 }
 
 const byId = (id) => document.getElementById(id);
+
+// The first node in `root` of a selector, an attribute, and the place of a
+// node in the window.
+const pick = (root, selector) => root.querySelector(selector);
+const put = (node, name, value) => node.setAttribute(name, value);
+const rectOf = (node) => node.getBoundingClientRect();
 
 // The nodes in `root` of a selector, and what `act` does at an event.
 const nodes = (root, selector) => [...root.querySelectorAll(selector)];

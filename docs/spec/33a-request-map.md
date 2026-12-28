@@ -4,7 +4,7 @@ title: "ikarita spec 33a — the map follows the folder tree and the path of a r
 description: "The new picture of an App: the same folders as on the disk, opened where a request passes (the way in, the code that answers, the data, the pages, the files for the browser), short words on the lines, the list Parts as the complete tree with a reason for each folder with no box, the card of the routes, the settings, and what a change of one file means for the pages."
 tags: [ikarita, spec, page, layout, tree]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:15:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -324,7 +324,8 @@ none.
 
 The picture of an open folder keeps the two rules. The parts outside it
 show their complete path (`templates/Admins/`). The words of the lines are on
-the card (D781). The size of the picture does not change when a card opens (D331).
+the card (D781); for a Next.js app they are on the lines too
+([33i](/spec/33i-inside-a-folder.md), D1086). The size of the picture does not change when a card opens (D331).
 
 # What the map did not look for
 

@@ -30,7 +30,7 @@ None.
 - [module `ikarita::guarded`](guarded.md) · approximate · `use` line · [`src/folder.rs:9`](../../../../src/folder.rs#L9)
 - [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/folder.rs:10`](../../../../src/folder.rs#L10)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 46 more parts, through the parts above.
 
 ## Used by
 

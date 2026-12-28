@@ -2,65 +2,57 @@
   "now": [
     {
       "open": null,
-      "width": 748,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 688,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 744,
+      "height": 630,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 12,
+        "width": 232,
         "height": 28,
         "text": "mixed-rails-go-cli · 6 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-rails-go-cli",
-          "x": 208.8,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        }
-      ],
-      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "go-module:cli",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "ruby-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": ".",
+          "text": "The shop: orders, payments and receipts for small sellers.",
+          "kind": "Rails app"
+        },
+        {
+          "part": "go-module:cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 492,
+          "y": 60,
+          "width": 228,
+          "height": 42,
+          "look": "small",
+          "name": "cli/",
+          "text": "Go module · no App uses it"
         },
         {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
+          "row": 1,
+          "x": 156,
+          "y": 192,
           "width": 204,
           "height": 96
         },
@@ -69,33 +61,33 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
+          "row": 1,
+          "x": 156,
+          "y": 324,
           "width": 204,
           "height": 96
         },
         {
           "part": "service:s3",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 456,
+          "width": 192,
+          "height": 54
         },
         {
           "part": "service:stripe",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 502,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 552,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -103,66 +95,99 @@
           "from": "ruby-app:.",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M351.9 298C351.9 321.5 172 321.5 172 345",
+          "path": "M264 132L264 185",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 264,
+            "y": 192,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 166
           }
         },
         {
           "from": "ruby-app:.",
           "to": "database:redis",
           "removed": false,
-          "path": "M468.1 298C468.1 321.5 410 321.5 410 345",
+          "path": "M372 132L372 330Q372 336 366 336L367 336",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 360,
+            "y": 336,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 334,
+            "y": 184
           }
         },
         {
           "from": "ruby-app:.",
           "to": "service:s3",
           "removed": false,
-          "path": "M390.6 298C390.6 321 289.4 321 289.4 344L289.4 456C289.4 475.5 172 475.5 172 495",
+          "path": "M144 132L144 460Q144 468 152 468L161 468",
           "arrow": {
-            "x": 172,
-            "y": 502,
-            "direction": "down"
+            "x": 168,
+            "y": 468,
+            "direction": "right"
+          },
+          "word": {
+            "text": "keeps files",
+            "x": 152,
+            "y": 304
           }
         },
         {
           "from": "ruby-app:.",
           "to": "service:stripe",
           "removed": false,
-          "path": "M429.4 298C429.4 321 292.6 321 292.6 344L292.6 456C292.6 475.5 410 475.5 410 495",
+          "path": "M384 132L384 556Q384 564 376 564L355 564",
           "arrow": {
-            "x": 410,
-            "y": 502,
-            "direction": "down"
+            "x": 348,
+            "y": 564,
+            "direction": "left"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 392,
+            "y": 376
           }
         }
       ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      },
       "quiet": {
-        "width": 142,
+        "width": 228,
         "boxes": [
           [
             "app/models",
-            552,
-            182,
+            492,
+            110,
             "4 parts inside"
           ],
           [
             "config",
-            552,
-            232,
+            492,
+            160,
             "1 file"
           ],
           [
             "lib",
-            552,
-            282,
+            492,
+            210,
             "1 part inside"
           ]
         ]
@@ -321,20 +346,20 @@
     },
     {
       "open": "ruby-folder:app",
-      "width": 437,
-      "height": 480,
-      "rowCount": 4,
+      "width": 1080,
+      "height": 396,
+      "rowCount": 1,
       "frame": {
-        "x": 65.6,
-        "y": 134,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 588,
+        "height": 288,
+        "heightNow": 288
       },
       "head": {
-        "x": 79.6,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 1 inside"
       },
@@ -342,83 +367,178 @@
         {
           "name": null,
           "text": "mixed-rails-go-cli",
-          "x": 30,
-          "y": 30,
+          "x": 189.8,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.4,
-          "y": 30,
+          "x": 388.2,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 334.4,
-          "y": 30,
+          "x": 494.2,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M370.4 64C370.4 95 165.2 95 165.2 126L165.2 142L165.2 148",
+      "contains": "M530.2 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 116.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 516,
+          "height": 216,
+          "look": "frame",
+          "name": "models/"
+        },
+        {
+          "part": "ruby-file:app/models/application_record.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb"
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 213,
+          "width": 444,
+          "height": 54,
+          "look": "small",
+          "name": "order.rb",
+          "aside": "One purchase of a customer: its lines, its total and its state."
+        },
+        {
+          "part": "ruby-folder:app/models/concerns",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 297,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "concerns/",
+          "text": "1 file"
         },
         {
           "part": "ruby-folder:lib",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 132.2,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 780,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "ruby-file:lib/tax_table.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 816,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "tax_table.rb"
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app/models",
-          "to": "ruby-folder:lib",
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:lib/tax_table.rb",
           "removed": false,
-          "path": "M218.2 298L218.2 318L218.2 334L218.2 389",
+          "path": "M600 228L820 228Q828 228 828 220L828 166",
           "arrow": {
-            "x": 218.2,
-            "y": 396,
+            "x": 828,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:app/models/concerns",
+          "removed": false,
+          "path": "M384 267L384 290",
+          "arrow": {
+            "x": 384,
+            "y": 297,
             "direction": "down"
           }
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "ruby-file:lib/tax_table.rb",
+          "removed": false,
+          "path": "M636 240L832 240Q840 240 840 232L840 166",
+          "arrow": {
+            "x": 840,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 582,
-      "height": 630,
-      "rowCount": 5,
+      "width": 1008,
+      "height": 420,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 516,
+        "height": 312,
+        "heightNow": 312
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 185.6,
+        "x": 108,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "Rails models · 3 inside"
       },
@@ -426,192 +546,118 @@
         {
           "name": null,
           "text": "mixed-rails-go-cli",
-          "x": 41.4,
-          "y": 30,
+          "x": 92.4,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 239.8,
-          "y": 30,
+          "x": 290.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 345.8,
-          "y": 30,
+          "x": 396.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 451.8,
-          "y": 30,
+          "x": 502.8,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M496.2 64C496.2 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "contains": "M547.2 58V84",
       "boxes": [
         {
           "part": "ruby-file:app/models/application_record.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb"
         },
         {
           "part": "ruby-file:app/models/order.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 165,
+          "width": 444,
+          "height": 54,
+          "look": "small",
+          "name": "order.rb",
+          "aside": "One purchase of a customer: its lines, its total and its state."
         },
         {
           "part": "ruby-folder:app/models/concerns",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "ruby-folder:lib",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 205,
-          "y": 546,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "ruby-file:app/models/order.rb",
-          "to": "ruby-folder:app/models/concerns",
-          "removed": false,
-          "path": "M371.2 298C371.2 321.5 291 321.5 291 345",
-          "arrow": {
-            "x": 291,
-            "y": 352,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "ruby-file:app/models/order.rb",
-          "to": "ruby-folder:lib",
-          "removed": false,
-          "path": "M448.8 298C448.8 321 410 321 410 344L410 456L410 468L410 484C410 511.5 291 511.5 291 539",
-          "arrow": {
-            "x": 291,
-            "y": 546,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "ruby-folder:app/models/concerns",
-      "width": 681,
-      "height": 436,
-      "rowCount": 4,
-      "frame": {
-        "x": 173.4,
-        "y": 242,
-        "width": 334,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 187.4,
-        "y": 256,
-        "width": 200,
-        "height": 28,
-        "text": "Rails concerns · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-rails-go-cli",
-          "x": 30,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app",
-          "text": "app",
-          "x": 334.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app/models",
-          "text": "models",
-          "x": 440.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app/models/concerns",
-          "text": "concerns",
-          "x": 546.4,
-          "y": 30,
-          "width": 104.4,
-          "height": 34
-        }
-      ],
-      "contains": "M598.6 64C598.6 87 467.3 87 467.3 110L467.3 180C467.3 207 287.4 207 287.4 234L287.4 250L287.4 256",
-      "boxes": [
-        {
-          "part": "ruby-file:app/models/order.rb",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 254.2,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 120,
+          "y": 252,
+          "width": 444,
+          "height": 120,
+          "look": "frame",
+          "name": "concerns/"
         },
         {
           "part": "ruby-file:app/models/concerns/priceable.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 238.4,
-          "y": 310,
+          "row": 0,
+          "x": 156,
+          "y": 297,
+          "width": 372,
+          "height": 54,
+          "look": "small",
+          "name": "priceable.rb",
+          "aside": "Gives a model a total from its lines."
+        },
+        {
+          "part": "ruby-folder:lib",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 708,
+          "y": 84,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "lib/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "ruby-file:lib/tax_table.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 129,
           "width": 204,
-          "height": 96
+          "height": 30,
+          "look": "small",
+          "name": "tax_table.rb"
         }
       ],
       "lines": [
@@ -619,31 +665,186 @@
           "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:app/models/concerns/priceable.rb",
           "removed": false,
-          "path": "M340.4 172C340.4 203 404.4 203 404.4 234L404.4 250L404.4 248L404.4 292C404.4 297.5 340.4 297.5 340.4 303",
+          "path": "M132 219L132 304Q132 312 140 312L149 312",
           "arrow": {
-            "x": 340.4,
-            "y": 310,
+            "x": 156,
+            "y": 312,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:lib/tax_table.rb",
+          "removed": false,
+          "path": "M564 204L748 204Q756 204 756 196L756 166",
+          "arrow": {
+            "x": 756,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-folder:app/models/concerns",
+          "removed": false,
+          "path": "M336 219L336 245",
+          "arrow": {
+            "x": 336,
+            "y": 252,
             "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "ruby-folder:app/models/concerns",
+      "width": 989,
+      "height": 240,
+      "rowCount": 1,
+      "frame": {
+        "x": 492,
+        "y": 84,
+        "width": 348,
+        "height": 132,
+        "heightNow": 132
+      },
+      "head": {
+        "x": 516,
+        "y": 94,
+        "width": 209,
+        "height": 28,
+        "text": "Rails concerns · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-rails-go-cli",
+          "x": 355.6,
+          "y": 24,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 554,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 660,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models",
+          "text": "models",
+          "x": 766,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models/concerns",
+          "text": "concerns",
+          "x": 872,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M924.2 58V70H816V84",
+      "boxes": [
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "app/models/order.rb",
+          "text": "uses 2 files"
+        },
+        {
+          "part": "ruby-file:app/models/concerns/priceable.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "priceable.rb",
+          "aside": "Gives a model a total from its lines."
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/models/order.rb",
+          "to": "ruby-file:app/models/concerns/priceable.rb",
+          "removed": false,
+          "path": "M384 144L521 144",
+          "arrow": {
+            "x": 528,
+            "y": 144,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:lib",
-      "width": 437,
-      "height": 436,
-      "rowCount": 4,
+      "width": 903,
+      "height": 252,
+      "rowCount": 1,
       "frame": {
-        "x": 65.6,
-        "y": 242,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 540,
+        "y": 84,
+        "width": 324,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 79.6,
-        "y": 256,
-        "width": 171.2,
+        "x": 564,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder lib · 1 inside"
       },
@@ -651,66 +852,99 @@
         {
           "name": null,
           "text": "mixed-rails-go-cli",
-          "x": 30,
-          "y": 30,
+          "x": 513.8,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.4,
-          "y": 30,
+          "x": 712.2,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:lib",
           "text": "lib",
-          "x": 334.4,
-          "y": 30,
+          "x": 818.2,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M370.4 64C370.4 87 321.2 87 321.2 110L321.2 180C321.2 207 165.2 207 165.2 234L165.2 250L165.2 256",
+      "contains": "M854.2 58V70H840V84",
       "boxes": [
         {
           "part": "ruby-folder:app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 132.2,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "app/",
+          "text": "1 of 3 use it"
+        },
+        {
+          "part": "ruby-file:app/models/order.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "models/order.rb",
+          "text": "uses 2 files"
         },
         {
           "part": "ruby-file:lib/tax_table.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 116.2,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "tax_table.rb",
+          "aside": "The tax rate of each country."
         }
       ],
       "lines": [
         {
-          "from": "ruby-folder:app",
+          "from": "ruby-file:app/models/order.rb",
           "to": "ruby-file:lib/tax_table.rb",
           "removed": false,
-          "path": "M218.2 172C218.2 203 267.8 203 267.8 234L267.8 250L267.8 248L267.8 292C267.8 297.5 218.2 297.5 218.2 303",
+          "path": "M396 192L584 192Q588 192 588 188L588 190",
           "arrow": {
-            "x": 218.2,
-            "y": 310,
-            "direction": "down"
+            "x": 588,
+            "y": 183,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

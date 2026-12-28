@@ -113,21 +113,13 @@
         {
           "name": null,
           "text": "python-flask-notes",
-          "x": 155.8,
+          "x": 199.8,
           "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 354.2,
-          "y": 30,
-          "width": 72,
+          "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M390.2 64C390.2 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M291 64C291 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "python-file:notes.py",
@@ -265,29 +257,21 @@
         {
           "name": null,
           "text": "python-flask-notes",
-          "x": 221.8,
+          "x": 274.8,
           "y": 30,
           "width": 164.4,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 420.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:app",
           "text": "app",
-          "x": 526.2,
+          "x": 473.2,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M562.2 64C562.2 87 306.8 87 306.8 110L306.8 180C306.8 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M509.2 64C509.2 87 306.8 87 306.8 110L306.8 180C306.8 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "python-file:notes.py",
@@ -493,18 +477,18 @@
     },
     {
       "open": "python-folder:app/main",
-      "width": 544,
+      "width": 438,
       "height": 738,
       "rowCount": 6,
       "frame": {
-        "x": 115.6,
+        "x": 62.6,
         "y": 242,
         "width": 312.4,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 129.6,
+        "x": 76.6,
         "y": 256,
         "width": 178.4,
         "height": 28,
@@ -520,17 +504,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:app",
           "text": "app",
-          "x": 334.4,
+          "x": 228.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -538,13 +514,13 @@
         {
           "name": "python-folder:app/main",
           "text": "main",
-          "x": 440.4,
+          "x": 334.4,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M477 64C477 87 386.7 87 386.7 110L386.7 180C386.7 207 218.8 207 218.8 234L218.8 250L218.8 256",
+      "contains": "M371 64C371 87 333.7 87 333.7 110L333.7 180C333.7 207 165.8 207 165.8 234L165.8 250L165.8 256",
       "boxes": [
         {
           "part": "python-file:app/__init__.py",
@@ -552,7 +528,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 173.9,
+          "x": 120.9,
           "y": 118,
           "width": 195.8,
           "height": 54
@@ -563,7 +539,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 169.8,
+          "x": 116.8,
           "y": 310,
           "width": 204,
           "height": 96
@@ -574,7 +550,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 169.8,
+          "x": 116.8,
           "y": 460,
           "width": 204,
           "height": 96
@@ -585,7 +561,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 5,
-          "x": 181.7,
+          "x": 128.7,
           "y": 654,
           "width": 180.2,
           "height": 54
@@ -596,9 +572,9 @@
           "from": "python-file:app/__init__.py",
           "to": "python-file:app/main/__init__.py",
           "removed": false,
-          "path": "M234.6 172C234.6 203 323.4 203 323.4 234L323.4 250L323.4 248L323.4 292C323.4 297 152.8 297 152.8 302L152.8 414C152.8 433.5 233 433.5 233 453",
+          "path": "M181.6 172C181.6 203 270.4 203 270.4 234L270.4 250L270.4 248L270.4 292C270.4 297 99.8 297 99.8 302L99.8 414C99.8 433.5 180 433.5 180 453",
           "arrow": {
-            "x": 233,
+            "x": 180,
             "y": 460,
             "direction": "down"
           }
@@ -607,9 +583,9 @@
           "from": "python-file:app/main/routes.py",
           "to": "python-file:app/__init__.py",
           "removed": false,
-          "path": "M309 179C309 206.5 326.6 206.5 326.6 234L326.6 250L326.6 248L326.6 292C326.6 301 271.8 301 271.8 310",
+          "path": "M256 179C256 206.5 273.6 206.5 273.6 234L273.6 250L273.6 248L273.6 292C273.6 301 218.8 301 218.8 310",
           "arrow": {
-            "x": 309,
+            "x": 256,
             "y": 172,
             "direction": "up"
           }
@@ -618,9 +594,9 @@
           "from": "python-file:app/main/routes.py",
           "to": "python-file:app/main/__init__.py",
           "removed": false,
-          "path": "M310.6 406L310.6 453",
+          "path": "M257.6 406L257.6 453",
           "arrow": {
-            "x": 310.6,
+            "x": 257.6,
             "y": 460,
             "direction": "down"
           }
@@ -629,9 +605,9 @@
           "from": "python-file:app/main/routes.py",
           "to": "python-file:app/models.py",
           "removed": false,
-          "path": "M233 406C233 429 152.8 429 152.8 452L152.8 564L152.8 576L152.8 592C152.8 619.5 271.8 619.5 271.8 647",
+          "path": "M180 406C180 429 99.8 429 99.8 452L99.8 564L99.8 576L99.8 592C99.8 619.5 218.8 619.5 218.8 647",
           "arrow": {
-            "x": 271.8,
+            "x": 218.8,
             "y": 654,
             "direction": "down"
           }

@@ -17,7 +17,7 @@ const QUIET_WORDS = /^(documents|test code|CI)$/;
 const QUIET_FILE = /\.(md|mdx|rst|adoc|txt)$|_test\.go$|\.(test|spec)\.\w+$|(^|\/)(tests?|__tests__)\//;
 
 function makeWhy(page) {
-  const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgElement, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
+  const { element, append, actionButton, section, plural, moreRows, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, svg, world, paths, move } = page;
   let [commits, unread, lost] = [[]];
   const [about, live] = ['note', 'live'].map((id) => document.getElementById(id));
   const differs = globalThis.{{NAME}}Differs(page);
@@ -167,7 +167,7 @@ function makeWhy(page) {
         if (!target) continue;
         const callers = from.length === 1 ? [routes] : answersOf(reach, target.holds).boxes.filter((place) => place !== target);
         for (const point of from.filter((own) => callers.some((place) => ends(place, own)))) {
-          node.before(svgElement('path', { class: 'why-path', d: `M${point.join(' ')}H${middle}V${to[1]}H${to[0] - 6}` }));
+          node.before(svgNode('path', { class: 'why-path', d: `M${point.join(' ')}H${middle}V${to[1]}H${to[0] - 6}` }));
           node.classList.add('why-near');
           group.querySelector('.line-word').classList.add('why-near');
           next.add(callers.find((place) => ends(place, point)));
@@ -198,7 +198,7 @@ function makeWhy(page) {
       const [left, middle] = [x.baseVal.value, y.baseVal.value + height.baseVal.value / 2];
       const frame = [...svg.querySelectorAll('.open-folder')].find((box) => box.dataset.part === node.dataset.part);
       const turn = frame ? placeOf(frame).x - 9 : right + 14;
-      request.append(svgElement('path', { class: 'why-path', d: `M${right} ${(top + end) / 2 + 12}H${turn}V${middle}H${left - 7}` }), svgElement('path', { class: 'head', d: arrowHead({ x: left - 1, y: middle }) }));
+      request.append(svgNode('path', { class: 'why-path', d: `M${right} ${(top + end) / 2 + 12}H${turn}V${middle}H${left - 7}` }), svgNode('path', { class: 'head', d: arrowHead({ x: left - 1, y: middle }) }));
       node.classList.add('why-near');
       for (const word of svg.querySelectorAll('.line-word[data-from]')) if (word.dataset.from === routes.part.name && word.textContent === 'runs') word.classList.add('why-near');
     }

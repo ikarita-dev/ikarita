@@ -37,6 +37,8 @@ Indirect: 1 more part, through the parts above.
 
 - [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line · [`crates/core/src/levels/one_map.rs:10`](../../../../../crates/core/src/levels/one_map.rs#L10)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

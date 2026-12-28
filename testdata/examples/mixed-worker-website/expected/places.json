@@ -2,56 +2,49 @@
   "now": [
     {
       "open": null,
-      "width": 430,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 370,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 492,
+      "height": 252,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 236,
+        "x": 108,
+        "y": 12,
+        "width": 246,
         "height": 28,
         "text": "mixed-worker-website · 2 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-worker-website",
-          "x": 125,
-          "y": 30,
-          "width": 180,
-          "height": 34
-        }
-      ],
-      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "crate:shop-worker",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 113,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "js-app:web",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 113,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-web",
+          "text": "1 page",
+          "kind": "Vite website"
+        },
+        {
+          "part": "crate:shop-worker",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-worker",
+          "text": "The Worker of the shop.",
+          "kind": "crate"
         }
       ],
       "lines": [
@@ -59,14 +52,33 @@
           "from": "crate:shop-worker",
           "to": "js-app:web",
           "removed": false,
-          "path": "M215 298L215 345",
+          "path": "M264 156L264 139",
           "arrow": {
-            "x": 215,
-            "y": 352,
-            "direction": "down"
+            "x": 264,
+            "y": 132,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 148
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "js-app:web",
+        "path": "M12 96L101 96",
+        "arrow": {
+          "x": 108,
+          "y": 96,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 87
+        }
+      }
     },
     {
       "open": "js-app:web",

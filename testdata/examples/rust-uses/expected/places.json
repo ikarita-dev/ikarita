@@ -2,102 +2,103 @@
   "now": [
     {
       "open": null,
-      "width": 820,
-      "height": 502,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 366,
-        "heightNow": 366
-      },
+      "width": 1056,
+      "height": 336,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 156.8,
+        "x": 108,
+        "y": 12,
+        "width": 483,
         "height": 28,
-        "text": "rust-uses · 5 parts"
+        "text": "rust-uses · 5 parts · 1 line between libraries is on the cards"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "rust-uses",
-          "x": 362.9,
-          "y": 30,
-          "width": 94.2,
-          "height": 34
-        }
-      ],
-      "contains": "M410 64C410 95 122.4 95 122.4 126L122.4 142L122.4 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 50,
-          "y": 188,
-          "width": 720,
-          "height": 300,
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 900,
+          "height": 252,
           "look": "frame",
-          "name": "crates/"
-        },
-        {
-          "part": "crate:uses-old",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 189,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "name": "crates/",
+          "text": "1 program"
         },
         {
           "part": "crate:uses-app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 427,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "uses-app",
+          "text": "The app of the example.",
+          "kind": "crate"
         },
         {
           "part": "crate:uses-core",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 376,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 144,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "uses-core",
+          "text": "2 use it"
         },
         {
           "part": "crate:uses-store",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 376,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 180,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "uses-store",
+          "text": "1 uses it"
         },
         {
           "part": "crate:uses_util",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 376,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 216,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "uses_util",
+          "text": "1 uses it"
+        },
+        {
+          "part": "crate:uses-old",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 252,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "uses-old"
         }
       ],
       "lines": [
@@ -105,45 +106,73 @@
           "from": "crate:uses-app",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M477.3 322C477.3 345.5 210.8 345.5 210.8 369",
+          "path": "M420 156L629 156",
           "arrow": {
-            "x": 210.8,
-            "y": 376,
-            "direction": "down"
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 147
           }
         },
         {
           "from": "crate:uses-app",
           "to": "crate:uses-store",
           "removed": false,
-          "path": "M529 322C529 345.5 410 345.5 410 369",
+          "path": "M408 180L408 186Q408 192 414 192L629 192",
           "arrow": {
-            "x": 410,
-            "y": 376,
-            "direction": "down"
+            "x": 636,
+            "y": 192,
+            "direction": "right"
           }
         },
         {
           "from": "crate:uses-app",
           "to": "crate:uses_util",
           "removed": false,
-          "path": "M580.7 322C580.7 345.5 648 345.5 648 369",
+          "path": "M396 180L396 220Q396 228 404 228L629 228",
           "arrow": {
-            "x": 648,
-            "y": 376,
-            "direction": "down"
+            "x": 636,
+            "y": 228,
+            "direction": "right"
           }
         },
         {
           "from": "crate:uses-old",
           "to": "crate:uses-core",
           "removed": false,
-          "path": "M291 322C291 345.5 133.2 345.5 133.2 369",
+          "path": "",
           "arrow": {
-            "x": 133.2,
-            "y": 376,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      },
+      "groups": [
+        {
+          "text": "4 libraries",
+          "x": 624,
+          "y": 108,
+          "width": 336,
+          "height": 180
         }
       ]
     },

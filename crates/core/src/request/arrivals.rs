@@ -51,6 +51,8 @@ impl Drawing<'_> {
                 number: usize::MAX,
                 frame: false,
             };
+            // No line passes over the word, and not its own one.
+            router.block(&request_word(y));
             let end = ends.get(&placed.item.part);
             if let Some(route) = end.and_then(|end| router.route(&start, end)) {
                 found.push(Arrival {

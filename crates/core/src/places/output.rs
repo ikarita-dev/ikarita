@@ -128,6 +128,7 @@ pub(super) fn output(
         lines,
         rows: Vec::new(),
         request: None,
+        groups: Vec::new(),
         flow: None,
         quiet: None,
         now: None,

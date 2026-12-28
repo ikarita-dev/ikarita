@@ -50,8 +50,6 @@ function levelText(part, ending, width, readers) {
 // 17 px padding on each side.
 function boxFacts(part, width, lines, readers) {
   const room = width - (part.role === 'outside' ? 34 : 22);
-  const chosen = part.chosen && chooser(part);
-  if (chosen) return ['chosen in ', element('code', null, chosen)];
   const words = packageWords(part, room, lines, readers);
   if (words) return words;
   const facts = storeFacts(part);
@@ -108,10 +106,10 @@ function boxGroup(place, part, look) {
   if (!isCode(part)) classes.push({ data: 'store', outside: 'outside-service' }[part.role] || part.role);
   const label = partName(part);
   const ending = insideButton(look);
-  return svgElement('g', boxAttributes(place, classes.join(' '), label, part.name), [
-    svgElement('path', { class: 'shape', d: path }),
-    extra && svgElement('path', { class: 'shape-extra', d: extra }),
+  return svgNode('g', boxAttributes(place, classes.join(' '), label, part.name), [
+    svgNode('path', { class: 'shape', d: path }),
+    extra && svgNode('path', { class: 'shape-extra', d: extra }),
     placedText(place, '', look.outside ? outsideText(part) : levelText(part, ending, w, look.readers)),
-    svgElement('title', {}, label),
+    svgNode('title', {}, label),
   ]);
 }

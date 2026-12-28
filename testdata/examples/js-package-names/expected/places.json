@@ -2,78 +2,116 @@
   "now": [
     {
       "open": null,
-      "width": 568,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 507.2,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 1260,
+      "height": 226,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 12,
+        "width": 217,
         "height": 28,
-        "text": "js-package-names · 2 parts"
+        "text": "js-package-names · 4 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "js-package-names",
-          "x": 126.2,
-          "y": 30,
-          "width": 148.8,
-          "height": 34
-        }
-      ],
-      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "js-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 98.6,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 48,
+          "look": "large",
+          "name": "shop",
+          "text": "",
+          "kind": "Node.js program"
         },
         {
-          "part": "dir:packages",
+          "part": "js-app:packages/a",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 98.6,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 60,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "a",
+          "text": "1 uses it"
+        },
+        {
+          "part": "js-app:packages/x",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1020,
+          "y": 60,
+          "width": 216,
+          "height": 42,
+          "look": "small",
+          "name": "packages/x/",
+          "text": "library · no App uses it"
+        },
+        {
+          "part": "js-app:packages/y",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1020,
+          "y": 110,
+          "width": 216,
+          "height": 42,
+          "look": "small",
+          "name": "packages/y/",
+          "text": "library · no App uses it"
         }
       ],
       "lines": [
         {
           "from": "js-app:.",
-          "to": "dir:packages",
+          "to": "js-app:packages/a",
           "removed": false,
-          "path": "M200.6 298L200.6 345",
+          "path": "M420 72L629 72",
           "arrow": {
-            "x": 200.6,
-            "y": 352,
-            "direction": "down"
+            "x": 636,
+            "y": 72,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 63
           }
         }
       ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      },
       "quiet": {
-        "width": 142,
+        "width": 216,
         "boxes": [
           [
             "src",
-            371.2,
-            182,
+            1020,
+            160,
             "2 parts inside"
           ]
         ]

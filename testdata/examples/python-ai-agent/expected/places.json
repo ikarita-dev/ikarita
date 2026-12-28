@@ -179,21 +179,13 @@
         {
           "name": null,
           "text": "python-ai-agent",
-          "x": 396.7,
+          "x": 476.4,
           "y": 30,
-          "width": 141,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": "reading-agent",
-          "x": 571.7,
-          "y": 30,
-          "width": 143.4,
+          "width": 159,
           "height": 34
         }
       ],
-      "contains": "M643.4 64C643.4 95 444.9 95 444.9 126L444.9 142L444.9 148",
+      "contains": "M555.9 64C555.9 95 444.9 95 444.9 126L444.9 142L444.9 148",
       "boxes": [
         {
           "part": "python-file:server.py",
@@ -398,29 +390,21 @@
         {
           "name": null,
           "text": "python-ai-agent",
-          "x": 245.2,
+          "x": 324.9,
           "y": 30,
           "width": 141,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "reading-agent",
-          "x": 420.2,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "python-folder:agent",
           "text": "agent",
-          "x": 579.6,
+          "x": 499.9,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M620.1 64C620.1 87 457 87 457 110L457 180C457 207 179.7 207 179.7 234L179.7 250L179.7 256",
+      "contains": "M540.4 64C540.4 87 457 87 457 110L457 180C457 207 179.7 207 179.7 234L179.7 250L179.7 256",
       "boxes": [
         {
           "part": "python-file:server.py",
@@ -593,18 +577,18 @@
     },
     {
       "open": "python-folder:tools",
-      "width": 476,
+      "width": 438,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 77.9,
+        "x": 59.2,
         "y": 242,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 91.9,
+        "x": 73.2,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -614,29 +598,21 @@
         {
           "name": null,
           "text": "python-ai-agent",
-          "x": 30,
+          "x": 91,
           "y": 30,
           "width": 141,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "reading-agent",
-          "x": 205,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
           "name": "python-folder:tools",
           "text": "tools",
-          "x": 364.4,
+          "x": 266,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M404.9 64C404.9 87 344.8 87 344.8 110L344.8 180C344.8 207 184.7 207 184.7 234L184.7 250L184.7 256",
+      "contains": "M306.5 64C306.5 87 326.1 87 326.1 110L326.1 180C326.1 207 166 207 166 234L166 250L166 256",
       "boxes": [
         {
           "part": "python-file:server.py",
@@ -644,7 +620,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 147.6,
+          "x": 128.9,
           "y": 118,
           "width": 180.2,
           "height": 54
@@ -655,7 +631,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 135.7,
+          "x": 117,
           "y": 310,
           "width": 204,
           "height": 96
@@ -666,7 +642,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 48.7,
+          "x": 30,
           "y": 504,
           "width": 172,
           "height": 54
@@ -677,7 +653,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 254.7,
+          "x": 236,
           "y": 504,
           "width": 172,
           "height": 54
@@ -688,9 +664,9 @@
           "from": "python-file:server.py",
           "to": "python-file:tools/search.py",
           "removed": false,
-          "path": "M237.7 172C237.7 203 294.5 203 294.5 234L294.5 250L294.5 248L294.5 292C294.5 297.5 237.7 297.5 237.7 303",
+          "path": "M219 172C219 203 275.8 203 275.8 234L275.8 250L275.8 248L275.8 292C275.8 297.5 219 297.5 219 303",
           "arrow": {
-            "x": 237.7,
+            "x": 219,
             "y": 310,
             "direction": "down"
           }
@@ -699,9 +675,9 @@
           "from": "python-file:tools/search.py",
           "to": "database:qdrant",
           "removed": false,
-          "path": "M198.9 406L198.9 426L198.9 442C198.9 469.5 134.7 469.5 134.7 497",
+          "path": "M180.2 406L180.2 426L180.2 442C180.2 469.5 116 469.5 116 497",
           "arrow": {
-            "x": 134.7,
+            "x": 116,
             "y": 504,
             "direction": "down"
           }
@@ -710,9 +686,9 @@
           "from": "python-file:tools/search.py",
           "to": "python-folder:agent",
           "removed": false,
-          "path": "M276.5 406L276.5 426L276.5 442C276.5 469.5 340.7 469.5 340.7 497",
+          "path": "M257.8 406L257.8 426L257.8 442C257.8 469.5 322 469.5 322 497",
           "arrow": {
-            "x": 340.7,
+            "x": 322,
             "y": 504,
             "direction": "down"
           }

@@ -2,56 +2,49 @@
   "now": [
     {
       "open": null,
-      "width": 423,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 362.8,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 492,
+      "height": 276,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 228.8,
+        "x": 108,
+        "y": 12,
+        "width": 239,
         "height": 28,
         "text": "mixed-react-fastapi · 2 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-react-fastapi",
-          "x": 125.3,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        }
-      ],
-      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "path": [],
+      "contains": null,
       "boxes": [
-        {
-          "part": "js-app:frontend",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 109.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "python-app:backend",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 109.4,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "market-api",
+          "text": "The API of a market.\n4 URLs · /api, /{rest:path}",
+          "kind": "FastAPI app"
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 168,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "market",
+          "text": "The pages of a market.\n1 page",
+          "kind": "website"
         }
       ],
       "lines": [
@@ -59,14 +52,49 @@
           "from": "js-app:frontend",
           "to": "python-app:backend",
           "removed": false,
-          "path": "M211.4 298L211.4 345",
+          "path": "M264 168L264 151",
           "arrow": {
-            "x": 211.4,
-            "y": 352,
-            "direction": "down"
+            "x": 264,
+            "y": 144,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 160
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-app:backend",
+        "path": "M12 108L101 108",
+        "arrow": {
+          "x": 108,
+          "y": 108,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 93
+        },
+        "others": [
+          {
+            "part": "js-app:frontend",
+            "path": "M12 216L101 216",
+            "arrow": {
+              "x": 108,
+              "y": 216,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 201
+            }
+          }
+        ]
+      }
     },
     {
       "open": "js-app:frontend",

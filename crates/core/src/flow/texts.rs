@@ -17,7 +17,7 @@ pub(super) fn count(number: usize, one: &str, many: &str) -> String {
 
 /// The words beside a number of URLs when the reader knows that it does not
 /// read each route of the App.
-const NOT_READ: &str = "more are not read";
+pub(crate) const NOT_READ: &str = "more are not read";
 
 /// The URLs of some starts, with the number of the files that have them.
 fn urls_of(starts: &[&RouteStart]) -> (String, String) {
@@ -89,12 +89,12 @@ pub(super) fn tops<'a>(
 }
 
 /// The path of a route: its label with no method.
-pub(super) fn path_of(label: &str) -> &str {
+pub(crate) fn path_of(label: &str) -> &str {
     label.split_once(' ').map_or(label, |(_, path)| path)
 }
 
 /// The most frequent starts of the URLs: `/users, /contacts, …`.
-pub(super) fn url_starts(urls: &BTreeSet<&str>) -> Option<String> {
+pub(crate) fn url_starts(urls: &BTreeSet<&str>, room: usize) -> Option<String> {
     let mut starts: BTreeMap<&str, usize> = BTreeMap::new();
     for url in urls.iter().filter(|url| **url != "/*") {
         let mut slashes = url.match_indices('/').map(|(at, _)| at);
@@ -104,21 +104,30 @@ pub(super) fn url_starts(urls: &BTreeSet<&str>) -> Option<String> {
     let mut starts: Vec<(&str, usize)> = starts.into_iter().collect();
     starts.sort_by_key(|(start, count)| (std::cmp::Reverse(*count), start.contains('.'), *start));
     let names: Vec<&str> = starts.iter().map(|(start, _)| *start).collect();
-    fit("", &names, names.len(), |left| {
-        if left == 0 {
-            String::new()
-        } else {
-            " …".to_owned()
-        }
-    })
+    names_in(&names, room)
+}
+
+/// The first names of a list: `build, cdn, database …`.
+pub(crate) fn first_names(names: &BTreeSet<&str>, room: usize) -> Option<String> {
+    names_in(&names.iter().copied().collect::<Vec<&str>>(), room)
+}
+
+fn names_in(names: &[&str], room: usize) -> Option<String> {
+    let end = |left| if left == 0 { "" } else { " …" }.to_owned();
+    fit(("", room), names, names.len(), end)
 }
 
 /// The first of these names that fit in one line, at most three; the end
 /// says that there are more. Never a cut name.
-fn fit(before: &str, names: &[&str], all: usize, end: impl Fn(usize) -> String) -> Option<String> {
+fn fit(
+    (before, room): (&str, usize),
+    names: &[&str],
+    all: usize,
+    end: impl Fn(usize) -> String,
+) -> Option<String> {
     (1..=names.len().min(3)).rev().find_map(|shown| {
         let text = format!("{before}{}{}", names[..shown].join(", "), end(all - shown));
-        (text.chars().count() <= ROOM).then_some(text)
+        (text.chars().count() <= room).then_some(text)
     })
 }
 
@@ -133,7 +142,7 @@ pub(super) fn main_tables(
     tables.sort_by_key(|(name, count)| (std::cmp::Reverse(*count), *name));
     let main = |(name, count): &&(&str, usize)| most.get(name).is_none_or(|most| count >= most);
     let names: Vec<&str> = tables.iter().filter(main).map(|(name, _)| *name).collect();
-    fit(before, &names, own.len(), |left| {
+    fit((before, ROOM), &names, own.len(), |left| {
         if left == 0 {
             String::new()
         } else {
@@ -145,7 +154,7 @@ pub(super) fn main_tables(
 /// The first names of a list of tables: `bikes, repairs, customers +4`.
 pub(crate) fn main_tables_of(tables: &[String]) -> Option<String> {
     let names: Vec<&str> = tables.iter().map(String::as_str).collect();
-    fit("", &names, names.len(), |left| match left {
+    fit(("", ROOM), &names, names.len(), |left| match left {
         0 => String::new(),
         left => format!(" +{left}"),
     })

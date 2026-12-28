@@ -39,7 +39,7 @@ function sample(classes) {
   if (classes === 'none') return element('span', 'sample word-sample none', 'no description yet');
   if (classes.startsWith('role ')) return roleSign(classes.slice(5), null);
   const node = element('span', `sample ${classes}`);
-  node.setAttribute('aria-hidden', 'true');
+  put(node, 'aria-hidden', 'true');
   if (classes === 'line m-new') append(node, element('span', 'sign-sample', '+'));
   if (classes === 'line m-removed') append(node, element('span', 'sign-sample', '−'));
   return node;
@@ -70,7 +70,7 @@ const VERSION_LINE = 'Version: {{NAME}} {{VERSION}}';
 // The version of an older committed map: a `<meta>` of the pages of
 // `open` only, never in a share (D497).
 function olderMap() {
-  const meta = document.querySelector('meta[name="{{NAME}}-map-older"]');
+  const meta = pick(document, 'meta[name="{{NAME}}-map-older"]');
   return meta?.content;
 }
 
@@ -84,9 +84,10 @@ const WAY_ENTRIES = [
 // with `Close` stays over the list when it scrolls.
 function showLegend(node, button, data, view, places, follows) {
   const has = (test) => places.boxes.some(test);
-  const entries = FRAME_ENTRIES.concat(
+  const entries = [].concat(
+    places.contains ? FRAME_ENTRIES : [],
     has((place) => place.part.startsWith('dir:') && place.look !== 'frame') ? [FOLDER_ENTRY] : [],
-    has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
+    places.open && has((place) => place.band.endsWith('level')) ? [OUTSIDE_ENTRY] : [],
     follows && view === 'structure' ? [] : VIEW_ENTRIES[view], follows ? WAY_ENTRIES : [], roleEntries(data), noDescriptionEntry(data),
   );
   node.replaceChildren(

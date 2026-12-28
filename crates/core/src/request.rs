@@ -11,6 +11,7 @@ mod deeper;
 mod drawing;
 mod folders;
 mod head;
+mod inside;
 mod items;
 mod join;
 mod layout;
@@ -20,6 +21,7 @@ mod lines;
 mod numbers;
 mod outside;
 mod places;
+mod repository;
 mod router;
 mod shapes;
 #[cfg(test)]
@@ -32,15 +34,22 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{StableName, Station};
 
+use crate::levels;
+
 pub(crate) use changed::Changed;
 pub use changed::More;
 pub(crate) use changed::choose_rows;
 pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
+pub use inside::Inside;
+pub(crate) use items::is_folder;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;
+pub(crate) use lines::JOBS;
 pub(crate) use numbers::files as kinds_of_files;
 pub(crate) use places::{decimal, path_of as drawn, places};
+pub use repository::Repository;
+pub(crate) use repository::{is_group, with_repository};
 pub(crate) use shapes::{Rect, on_grid, text_width};
 pub(crate) use urls::{Declared, add_urls, paths_by_app, urls_of_files};
 pub use work::Work;
@@ -60,6 +69,12 @@ pub struct Request {
     pub before: BTreeSet<(StableName, StableName)>,
     /// The words on a box outside the App: `7 tables` (33f).
     pub notes: BTreeMap<StableName, String>,
+    /// The complete list of the tables of a database, for its card (33i).
+    pub lists: BTreeMap<StableName, String>,
+    /// The sides of the picture of an open folder (33i).
+    pub inside: Option<Inside>,
+    /// The first picture of a repository with several Apps (33j).
+    pub repository: Option<Repository>,
 }
 
 /// The size of an item (33a, "The three sizes of an item"); a frame is an
@@ -94,6 +109,8 @@ pub struct Item {
     pub name: String,
     /// The line of facts of a large box, or the few words of a small one.
     pub text: Option<String>,
+    /// The first sentence of its description, below the name (33i).
+    pub about: Option<String>,
     pub items: Vec<Item>,
     /// The files and folders of a frame with no box of their own.
     pub rows: Vec<Row>,
@@ -130,6 +147,49 @@ pub struct LineLook {
     /// True for a line that shows only when a person selects one of its
     /// ends.
     pub quiet: bool,
+}
+
+impl Request {
+    /// The lines that only the cards have (33j), by their place in the list:
+    /// from one library to another, and the hidden ones of a folder.
+    pub(crate) fn on_cards<'a>(
+        &self,
+        lines: impl Iterator<Item = (&'a StableName, &'a StableName)>,
+    ) -> BTreeSet<usize> {
+        if self.repository.is_none() {
+            return BTreeSet::new();
+        }
+        let items = all_items(&self.items).into_iter();
+        let libraries = items.filter(|item| repository::is_library(item));
+        let libraries: BTreeSet<&StableName> = libraries.map(|item| &item.part).collect();
+        let lines = lines.zip(&self.lines).enumerate();
+        let on_cards = lines.filter(|(_, ((from, to), look))| {
+            let has_folder = levels::is_folder(from) || levels::is_folder(to);
+            look.quiet && has_folder || libraries.contains(from) && libraries.contains(to)
+        });
+        on_cards.map(|(at, _)| at).collect()
+    }
+
+    /// The folders of the picture of an open folder that can stand for files
+    /// with their own lines (33i), and the folders of the first picture with
+    /// their Apps (33j). None in the picture of an App.
+    #[cfg(any(test, feature = "reference"))]
+    pub(crate) fn folders(&self) -> Vec<(&StableName, &[StableName])> {
+        if let Some(own) = &self.repository {
+            let folders = own.folders.iter();
+            return folders.map(|(name, all)| (name, all.as_slice())).collect();
+        }
+        let Some(own) = &self.inside else {
+            return Vec::new();
+        };
+        let around = [&own.left, &own.right].into_iter();
+        let around = around.flat_map(|items| all_items(items));
+        let around = around.filter(|item| item.name.ends_with('/'));
+        let frames = all_items(&self.items).into_iter();
+        let frames = frames.filter(|item| item.look == Look::Frame);
+        let all = around.chain(frames);
+        all.map(|item| (&item.part, [].as_slice())).collect()
+    }
 }
 
 impl Item {

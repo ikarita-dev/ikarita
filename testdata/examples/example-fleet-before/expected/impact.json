@@ -3,18 +3,3460 @@
     "open": null,
     "selected": [
       {
-        "part": "d1:fleet-audit",
+        "part": "crate:fleet-admin",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-http-kit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-billing",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-api",
+        "boxes": [
+          {
+            "part": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-geo",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-http-kit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-notifications",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "r2:fleet-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-billing",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-tracking",
+            "to": "kv:CACHE",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-auth",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-billing",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-billing",
+            "to": "d1:fleet-audit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-cli",
+        "boxes": [
+          {
+            "part": "crate:fleet-auth",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-config",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-webhooks",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-dispatch",
+        "boxes": [
+          {
+            "part": "crate:fleet-auth",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-geo",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-geo",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-tracking",
+            "to": "kv:CACHE",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-drivers",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-errors",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-geo",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-domain",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-geo",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-legacy-import",
+        "boxes": [
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-orders",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-reports",
+        "boxes": [
+          {
+            "part": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-geo",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-billing",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "r2:fleet-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-tracking",
+            "to": "kv:CACHE",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-storage",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-telemetry",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-types",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-geo",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-domain",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-types",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-types",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-types",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-geo",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-types",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-types",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-config",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-errors",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-http-kit",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-telemetry",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-vehicles",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "crate:fleet-webhooks",
+        "boxes": [
+          {
+            "part": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-domain",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-http-kit",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "crate:fleet-types",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "r2:fleet-files",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-billing",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-config",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-errors",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-events",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-http-kit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-notifications",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-telemetry",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "dir:crates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "d1:fleet-audit",
+        "boxes": [
+          {
+            "part": "crate:fleet-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-events",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-billing",
             "to": "d1:fleet-audit",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-routing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-events",
+            "to": "d1:fleet-audit",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-events",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-notifications",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -22,15 +3464,188 @@
         "part": "d1:fleet-production",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:fleet-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-storage",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-storage",
             "to": "d1:fleet-production",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -60,34 +3675,74 @@
         ],
         "lines": [
           {
+            "from": "crate:fleet-api",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "r2:fleet-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-billing",
+            "to": "d1:fleet-audit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "r2:fleet-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-audit",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "d1:fleet-production",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "kv:CACHE",
+            "mark": "uses-direct"
+          },
+          {
             "from": "dir:crates",
             "to": "d1:fleet-audit",
             "mark": "uses-direct"
           },
           {
             "from": "dir:crates",
-            "to": "d1:fleet-production",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "dir:crates",
             "to": "kv:CACHE",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "dir:crates",
-            "to": "kv:SESSIONS",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "dir:crates",
-            "to": "r2:fleet-files",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "dir:tools",
+        "part": "go-module:tools/importer",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:tools/loadgen",
         "boxes": [],
         "lines": []
       },
@@ -95,13 +3750,54 @@
         "part": "kv:CACHE",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:fleet-api",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-tracking",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-webhooks",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "kv:CACHE",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-tracking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-tracking",
+            "to": "kv:CACHE",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
             "to": "kv:CACHE",
             "mark": "used-by-direct"
           }
@@ -111,15 +3807,79 @@
         "part": "kv:SESSIONS",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:fleet-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-api",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
             "to": "kv:SESSIONS",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-auth",
+            "to": "kv:SESSIONS",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -127,15 +3887,198 @@
         "part": "r2:fleet-files",
         "boxes": [
           {
-            "part": "dir:crates",
+            "part": "crate:fleet-admin",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-api",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-cli",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-dispatch",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-legacy-import",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-reports",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-storage",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "crate:fleet-webhooks",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "dir:crates",
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-admin",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-api",
             "to": "r2:fleet-files",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-cli",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-drivers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-dispatch",
+            "to": "crate:fleet-vehicles",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-legacy-import",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "crate:fleet-storage",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-reports",
+            "to": "r2:fleet-files",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-storage",
+            "to": "r2:fleet-files",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-auth",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-billing",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "crate:fleet-webhooks",
+            "to": "crate:fleet-orders",
+            "mark": "used-by-indirect"
           }
         ]
       }

@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-syntax-error",
-          "x": 227.4,
+          "x": 330.5,
           "y": 30,
-          "width": 141,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/scanner",
-          "x": 402.4,
-          "y": 30,
-          "width": 190.2,
+          "width": 159,
           "height": 34
         }
       ],
-      "contains": "M497.5 64C497.5 95 198 95 198 126L198 142L198 148",
+      "contains": "M410 64C410 95 198 95 198 126L198 142L198 148",
       "boxes": [
         {
           "part": "go-package:.",

@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.47
+cargo install ikarita --locked --version 0.1.0-alpha.48
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.47
+cargo binstall ikarita@0.1.0-alpha.48
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -153,27 +153,24 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.46`
+## New since `0.1.0-alpha.47`
 
-**Security: please update.** In a repository that you got with its `.git` folder, for example in
-an archive, older versions could write or delete files outside of it.
+**A repository with several programs has a first picture that you can read:** how you reach
+each program, which libraries they share, and which tables and services they ask.
+
+**An open folder shows how its files work together,** in Next.js and Rails apps: who uses it,
+its files with their URLs and tables, and what it uses. For the other stacks, an open folder
+shows the same picture as before; they come in later versions.
+
+**The site has [maps of five public projects](https://ikarita.dev/examples)** that you can open
+with nothing to install.
+
+`0.1.0-alpha.47` repaired a security fault. Update when you have an older version.
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
-
-**You can look behind the card.** The button `Fold the card` makes it one line. The selected
-box, its green lines and the place of the map stay.
-
-**You can follow a URL from the card of its page,** with a button such as `Follow /bikes`: the
-map then shows only what this URL uses.
-
-**The legend is easy to close,** with its button `Close` or a click on the map.
-
-`0.1.0-alpha.46` added [a comment in each pull
-request](https://ikarita.dev/guide/keep-it-current#pull-request): it says what changed and
-which URLs to check. `ikarita comment --on` turns it on.
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.47`. Your descriptions stay.
+of the team needs `0.1.0-alpha.48`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in

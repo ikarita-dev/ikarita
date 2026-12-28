@@ -46,7 +46,7 @@ test('the folder of the templates has its addresses, and each row says how many'
   expect(await addresses(page)).toEqual(['/*', '/books GET', '/books/{id} GET', '/members GET']);
   // No part uses the folder, so the note must not say that nothing uses it.
   await expect(page.locator('.impact-line')).toContainText('4 routes can use a file of templates/.');
-  await expect(page.locator('.impact-line')).not.toContainText('Nothing on the map uses');
+  await expect(page.locator('.impact-line')).not.toContainText('Nothing in this picture uses');
   await expect(page.locator('.card')).toContainText(/layout\.html\s*3 routes/);
 });
 

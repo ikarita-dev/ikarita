@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use ikarita_model::{FactKind, Map, Relation, Role, StableName, Station};
 
 use super::changed::{Changed, More};
+use super::inside::with_inside;
 use super::items::{Builder, Cut};
 use super::layout::{Layout, has_two_columns};
 use super::lines::{Boxes, Pairs};
@@ -49,7 +50,7 @@ pub(crate) fn with_request(
         .find(&app)
         .filter(|&at| !index.is_folder(at) && index.part(at).role == Role::App)
     else {
-        return level;
+        return with_inside(now, before, changed, work, level);
     };
     let builder = Builder {
         now: index,
@@ -288,12 +289,20 @@ fn make(
             lines: looks,
             before: old,
             notes: BTreeMap::new(),
+            lists: BTreeMap::new(),
+            inside: None,
+            repository: None,
         }),
         ..level
     }
 }
 
-fn line(map: &Map, pair: &(StableName, StableName), behind: &[usize], removed: bool) -> LevelLine {
+pub(super) fn line(
+    map: &Map,
+    pair: &(StableName, StableName),
+    behind: &[usize],
+    removed: bool,
+) -> LevelLine {
     let relations: Vec<_> = behind
         .iter()
         .map(|&number| &map.relations[number])

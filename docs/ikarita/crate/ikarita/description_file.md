@@ -40,7 +40,7 @@ None.
 - [module `ikarita::shown`](shown.md) · approximate · path in the code · [`src/description_file.rs:72`](../../../../src/description_file.rs#L72)
 - [module `ikarita::version`](version.md) · approximate · 2 relations of parts inside · [`src/description_file/keep.rs:23`](../../../../src/description_file/keep.rs#L23)
 
-Indirect: 35 more parts, through the parts above.
+Indirect: 34 more parts, through the parts above.
 
 ## Used by
 

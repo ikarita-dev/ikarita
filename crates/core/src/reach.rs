@@ -13,8 +13,11 @@ use asks::Asked;
 use ways::{One, Uses};
 
 mod asks;
+mod onward;
 mod ways;
 
+pub(crate) use onward::Ask;
+pub use onward::Onward;
 pub use ways::{WayFile, WayFunction, WayUse, Ways};
 
 /// The numbers of the routes that reach one file, sorted. The number of a
@@ -71,6 +74,8 @@ pub struct Reach {
     /// Each function that a request runs, also one that the way of the
     /// address does not name because it uses nothing (37a).
     pub runs: Runs,
+    /// What each file asks through the ones after it (33i).
+    pub onward: Onward,
 }
 
 impl Reach {
@@ -313,6 +318,7 @@ pub(crate) fn reach(map: &Map, all: &[ReaderFacts]) -> Reach {
         way_limits,
         route_gaps,
         runs,
+        onward: Onward::of(&graph, &uses),
     }
 }
 

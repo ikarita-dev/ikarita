@@ -223,21 +223,13 @@
         {
           "name": null,
           "text": "addresses-rust",
-          "x": 422.9,
+          "x": 471.4,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "crate:reach",
-          "text": "reach",
-          "x": 590.1,
-          "y": 30,
-          "width": 81,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M630.6 64C630.6 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M547 64C547 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "dir:src",

@@ -2,91 +2,91 @@
   "now": [
     {
       "open": null,
-      "width": 672,
-      "height": 502,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 567,
-        "height": 366,
-        "heightNow": 366
-      },
+      "width": 1320,
+      "height": 324,
+      "rowCount": 1,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 12,
+        "width": 232,
         "height": 28,
         "text": "addresses-own-host · 4 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "addresses-own-host",
-          "x": 253.8,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        }
-      ],
-      "contains": "M336 64C336 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 50,
-          "y": 188,
-          "width": 527,
-          "height": 300,
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 888,
+          "height": 240,
           "look": "frame",
-          "name": "crates/"
+          "name": "crates/",
+          "text": "2 programs · 1 library"
         },
         {
           "part": "crate:cli",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 115,
-          "y": 226,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "crate:status",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 353,
-          "y": 226,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "cli",
+          "text": "The command line of the shop.\n1 command · cli",
+          "kind": "crate"
         },
         {
           "part": "crate:api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 115,
-          "y": 376,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 204,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "api",
+          "text": "The API of the shop, on a Worker.",
+          "kind": "crate"
         },
         {
           "part": "crate:agent-card",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 353,
-          "y": 376,
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "agent-card",
+          "text": "1 uses it"
+        },
+        {
+          "part": "crate:status",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 60,
           "width": 204,
-          "height": 96
+          "height": 42,
+          "look": "small",
+          "name": "crates/status/",
+          "text": "crate · no App uses it"
         }
       ],
       "lines": [
@@ -94,25 +94,60 @@
           "from": "crate:api",
           "to": "crate:agent-card",
           "removed": false,
-          "path": "M319 424L346 424",
+          "path": "M420 216L640 216Q648 216 648 208L648 145",
           "arrow": {
-            "x": 353,
-            "y": 424,
-            "direction": "right"
+            "x": 648,
+            "y": 138,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 519,
+            "y": 207
           }
         },
         {
           "from": "crate:cli",
           "to": "crate:api",
           "removed": false,
-          "path": "M217 322L217 369",
+          "path": "M264 192L264 197",
           "arrow": {
-            "x": 217,
-            "y": 376,
+            "x": 264,
+            "y": 204,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "crate:cli",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "command",
+          "x": 12,
+          "y": 141
+        },
+        "others": [
+          {
+            "part": "crate:api",
+            "path": "M12 240L101 240",
+            "arrow": {
+              "x": 108,
+              "y": 240,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 231
+            }
+          }
+        ]
+      }
     }
   ],
   "compared": null

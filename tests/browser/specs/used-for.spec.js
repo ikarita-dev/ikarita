@@ -7,7 +7,7 @@
 
 const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
-const { pages, snapshot, canonical, watch, open, goTo, selectBox } = require('../support/page');
+const { pages, snapshot, complete, canonical, shownLevels, watch, open, goTo, selectBox } = require('../support/page');
 const { NEXT_PAGES } = require('../support/addresses');
 
 const card = (page) => page.locator('.card');
@@ -39,9 +39,9 @@ test('Used for lists the innermost users by the path of their parent, with their
   // A database has the section; a code part has none.
   await selectBox(page, 'database:postgresql');
   expect((await sectionTitles(page))[0]).toBe('Used for');
-  const data = snapshot(file);
+  const data = complete(file);
   const home = data.levels.find((level) => level.open === data.homeOpen);
-  const code = home.places.boxes.find((place) => place.band === 'code').part;
+  const code = home.boxes.find((place) => place.band === 'code').part;
   await goTo(page, canonical({ open: data.homeOpen, sel: code }, data.homeOpen));
   await expect(card(page).locator('.used-for')).toHaveCount(0);
   expect(await watched.all()).toEqual([]);
@@ -108,7 +108,7 @@ test('a card that opens or closes keeps the zoom; the picture moves so that the 
   const before = await viewBox();
   const zoom = await percent();
   // The rightmost box: the card opens over it.
-  const right = await page.locator('#map .box:not(.path-box)').evaluateAll((boxes) => boxes
+  const right = await page.locator('#map .box:not(.path-box, .open-folder)').evaluateAll((boxes) => boxes
     .map((box) => [box.getBoundingClientRect().right, box.dataset.part]).sort((a, b) => b[0] - a[0])[0][1]);
   await page.locator(`#map .box[data-part="${right}"]`).click();
   await expect(card(page)).toBeVisible();
@@ -122,8 +122,8 @@ test('a card that opens or closes keeps the zoom; the picture moves so that the 
   // The picture moved to the left, and the head of the frame stays at
   // the left side of the stage, complete.
   const head = await page.locator('#map .frame-head .text').boundingBox();
-  const frame = await page.locator('#map .frame').boundingBox();
-  expect(frame.x).toBeLessThan(stage.x);
+  const first = await page.locator('#map .box').evaluateAll((boxes) => Math.min(...boxes.map((own) => own.getBoundingClientRect().left)));
+  expect(first).toBeLessThan(stage.x);
   expect(head.x).toBeGreaterThanOrEqual(stage.x);
   expect(head.x + head.width).toBeLessThanOrEqual(left);
   // The card closes: the picture fits the full width again, at the same zoom.
@@ -154,11 +154,11 @@ for (const ground of ['ink', 'paper']) {
   test(`the automatic check on the addresses, the website line and the pages on ${ground}`, async ({ page }) => {
     const problems = [];
     for (const file of [pages().addresses, pages().website, pages().next]) {
-      const data = snapshot(file);
+      const data = complete(file);
       await open(page, file, '');
       if (ground === 'paper') await page.click('#ground [data-ground="paper"]');
-      for (const { open: level, places } of data.levels) {
-        for (const sel of [null, ...places.boxes.map((place) => place.part)]) {
+      for (const { open: level, boxes } of shownLevels(data)) {
+        for (const sel of [null, ...boxes.map((place) => place.part)]) {
           const text = canonical({ open: level, sel }, data.homeOpen);
           await goTo(page, text);
           for (const problem of await page.evaluate(inPage)) problems.push(`[${text}] ${problem}`);

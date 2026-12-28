@@ -3,6 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
+use super::projects::PROJECTS_VERSION;
 use super::{GUIDE, MOVED, REFERENCE, site_files};
 use crate::view::VERSION;
 
@@ -22,10 +23,15 @@ fn pages() -> Vec<(String, String)> {
         .collect()
 }
 
+/// A page of a live map: it is a page of the view, not of the site.
+fn is_map(path: &str) -> bool {
+    path.starts_with("site/example") && path != "site/examples.html"
+}
+
 #[test]
 fn each_page_has_its_title_its_description_and_the_preview_of_a_link() {
     for (path, page) in pages() {
-        if path.starts_with("site/example") {
+        if is_map(&path) {
             continue;
         }
         for part in [
@@ -122,7 +128,7 @@ fn each_page_names_the_version_in_the_address_of_the_style_and_the_script() {
     // A new release has a new address, so no browser keeps the style or
     // the script of an older release for its hour of cache (D201).
     for (path, page) in pages() {
-        if path.starts_with("site/example") {
+        if is_map(&path) {
             continue;
         }
         for file in ["site.css", "site.js"] {
@@ -198,7 +204,9 @@ fn the_sitemap_has_each_page_and_robots_txt_names_it() {
         .filter_map(|rest| rest.split_once("</loc>"))
         .map(|(address, _)| address.strip_prefix(&host).expect("the host"))
         .collect();
-    let mut expected = vec!["/".to_owned(), "/privacy".to_owned(), "/guide/".to_owned()];
+    let mut expected = ["/", "/examples", "/privacy", "/guide/"]
+        .map(str::to_owned)
+        .to_vec();
     expected.extend(
         GUIDE[1..]
             .iter()
@@ -209,7 +217,38 @@ fn the_sitemap_has_each_page_and_robots_txt_names_it() {
     assert_eq!(
         text("robots.txt"),
         format!(
-            "User-agent: *\nDisallow: /s/\nDisallow: /api/\nDisallow: /example\n\nSitemap: {host}/sitemap.xml\n"
+            "User-agent: *\nDisallow: /s/\nDisallow: /api/\nDisallow: /example$\nDisallow: /example/\nDisallow: /examples/\n\nSitemap: {host}/sitemap.xml\n"
         )
     );
+}
+
+/// The page Examples and the maps of the projects say the same: each map
+/// has its link and the link to its commit, and it uses the view of the
+/// version that the page names, not the view of this version.
+#[test]
+fn the_page_examples_has_each_map_at_its_commit() {
+    let list = text("examples.html");
+    let maps: Vec<(String, String)> = pages()
+        .into_iter()
+        .filter(|(path, _)| path.starts_with("site/examples/"))
+        .collect();
+    assert_eq!(list.matches("<section class=\"ex\"").count(), maps.len());
+    assert!(list.contains(&format!(" {PROJECTS_VERSION} made these maps on ")));
+    for (path, page) in maps {
+        let name = path
+            .trim_start_matches("site/examples/")
+            .trim_end_matches(".html");
+        assert!(page.contains("<title>The map of "), "{name}");
+        assert!(page.contains(&format!("<script src=\"/v/{PROJECTS_VERSION}/view.js\">")));
+        let commit = super::between(&page, "\"commit\":{\"id\":\"", "\"").expect("the commit");
+        let source =
+            super::between(&page, "\"now\":\"https://github.com/", "/blob/").expect("the source");
+        assert!(list.contains(&format!("href=\"/examples/{name}")), "{name}");
+        let tree = format!(
+            "https://github.com/{source}/tree/{commit}\">{source} at <code>{}</code>",
+            &commit[..7]
+        );
+        assert!(list.contains(&tree), "{name}: {tree}");
+        assert!(!page.contains("{{"), "{name}");
+    }
 }

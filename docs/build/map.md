@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:35:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:10+09:00" }
 ---
 
 ## Destination
@@ -205,7 +205,9 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.46` is the comment in a pull request (`37a`, `37b`, D1040 to D1057): it is released, with
   no new crate.
   `0.1.0-alpha.47` is a card that folds, a button that follows the URL of a page, and a legend that is
-  easy to close (`12e`, `35a`, `12c`, D1075 to D1077): it is in build, with no new crate.
+  easy to close (`12e`, `35a`, `12c`, D1075 to D1077): it is released, with no new crate.
+  `0.1.0-alpha.48` is the first picture of a repository with several programs, and the inside of a folder
+  of a Next.js or Rails app (`33i`, `33j`, D1086 to D1089, D1096 to D1098): it is prepared, with no new crate.
 
 ## Decisions so far
 

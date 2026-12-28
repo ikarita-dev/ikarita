@@ -7,7 +7,8 @@ use ikarita_model::{Map, Role, StableName};
 
 use super::{BoxMark, Counts, LevelChange, LineChange, Mark, NewOrRemoved};
 use crate::flow::folder_box;
-use crate::levels::{Level, LevelLine};
+use crate::levels::{Level, LevelLine, is_folder};
+use crate::request::is_group;
 
 /// The pairs (from, to) of the lines of each level of one map, by the
 /// open part.
@@ -71,7 +72,14 @@ pub(crate) fn level_change(
     // M: the boxes of the level whose part has a change mark.
     let changed = |part: &StableName| marks.contains_key(part);
     let mut affected: HashSet<&StableName> = HashSet::new();
-    for line in &level.lines {
+    // A line to a folder of libraries or to the services stands for lines that have their own
+    // place in the list (33j).
+    let is_one = |line: &&LevelLine| {
+        let own = level.request.as_ref();
+        own.is_some_and(|own| own.repository.is_some())
+            && (is_folder(&line.from) || is_folder(&line.to) || is_group(&line.to))
+    };
+    for line in level.lines.iter().filter(|line| !is_one(line)) {
         if changed(&line.to) && !changed(&line.from) {
             affected.insert(&line.from);
         }

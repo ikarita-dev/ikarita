@@ -2,6 +2,7 @@
 //! its boxes and lines, the picture that the places need (08a), its
 //! counts, and where the page starts.
 
+mod beside;
 mod folders;
 mod home;
 mod index;
@@ -14,13 +15,14 @@ use std::collections::{BTreeSet, HashSet};
 use ikarita_model::{Map, Relation, StableName};
 
 use crate::flow::{Flow, FlowPicture};
-use crate::request::{Changed, Request, Work, with_request};
+use crate::request::{Changed, More, Request, Work, with_request};
 use crate::tree::TopFolder;
 
+pub(crate) use beside::with_beside;
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub use home::{home_open, page_home};
 pub(crate) use index::Index;
-pub(crate) use one_map::MapLevels;
+pub(crate) use one_map::{MapLevels, first_level};
 
 /// The band of a box (07b, 08a).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -29,6 +31,9 @@ pub enum Band {
     Store,
     /// A job: above the code that it runs (21d, D284).
     Job,
+    /// Another App beside the App in the root folder, with a full box below
+    /// its frame (D1085).
+    Beside,
     UsesLevel,
     UsedByLevel,
 }
@@ -41,6 +46,7 @@ impl Band {
             Band::Code => "code",
             Band::Store => "store",
             Band::Job => "job",
+            Band::Beside => "beside",
             Band::UsesLevel => "uses-level",
             Band::UsedByLevel => "used-by-level",
         }
@@ -162,6 +168,9 @@ pub struct Level {
     /// The lines of the picture, by `from`, then `to`.
     pub lines: Vec<LevelLine>,
     pub facts: LevelFacts,
+    /// How many parts outside the App have no box: the head says it, and the
+    /// list has them (D1085).
+    pub more_outside: More,
     /// The folders and the parts that contain the open part, from the
     /// highest, then the open part: the path of the picture (20b).
     pub path: Vec<StableName>,
@@ -212,11 +221,17 @@ impl Level {
     #[must_use]
     pub fn page_picture(&self, map: &Map, repository: &str) -> LevelPicture {
         let texts = texts::PictureTexts { map, repository };
+        let mut picture = self.picture();
+        let request = picture.request.as_mut().map(|own| &mut own.notes);
+        let flow = picture.flow.as_mut().map(|own| &mut own.notes);
+        if let Some(notes) = request.or(flow) {
+            texts.chosen(&picture.boxes, notes);
+        }
         LevelPicture {
             path: texts.path(&self.path),
             head: Some(texts.head(self)),
             outside: texts.outside(self),
-            ..self.picture()
+            ..picture
         }
     }
 

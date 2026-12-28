@@ -36,29 +36,14 @@ None.
 ## Used by
 
 - [module `ikarita-core::request::folders`](folders.md) · approximate · `use` line, path in the code · [`crates/core/src/request/folders.rs:7`](../../../../../crates/core/src/request/folders.rs#L7)
+- [module `ikarita-core::request::inside`](inside.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/core/src/request/inside.rs:9`](../../../../../crates/core/src/request/inside.rs#L9)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line, path in the code · [`crates/core/src/request/items.rs:9`](../../../../../crates/core/src/request/items.rs#L9)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:9`](../../../../../crates/core/src/request/level.rs#L9)
+- [module `ikarita-core::request::repository`](repository.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/core/src/request/repository.rs:9`](../../../../../crates/core/src/request/repository.rs#L9)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/work.rs:8`](../../../../../crates/core/src/request/work.rs#L8)
 
 Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__change["module change"]:::outside
-  crate__ikarita_core__request__changed["module changed"]:::this
-  crate__ikarita_core__request__folders["module folders"]
-  crate__ikarita_core__request__items["module items"]
-  crate__ikarita_core__request__level["module level"]
-  crate__ikarita_core__request__work["module work"]
-  crate__ikarita_core__request__changed -.-> crate__ikarita_model
-  crate__ikarita_core__request__changed -.-> crate__ikarita_core__change
-  crate__ikarita_core__request__folders -.-> crate__ikarita_core__request__changed
-  crate__ikarita_core__request__items -.-> crate__ikarita_core__request__changed
-  crate__ikarita_core__request__level -.-> crate__ikarita_core__request__changed
-  crate__ikarita_core__request__work -.-> crate__ikarita_core__request__changed
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

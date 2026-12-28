@@ -30,7 +30,7 @@ None.
 - [module `ikarita::history`](history.md) · approximate · `use` line, path in the code · [`src/replies.rs:21`](../../../../src/replies.rs#L21)
 - [module `ikarita::parse_child`](parse_child.md) · approximate · path in the code · [`src/replies.rs:84`](../../../../src/replies.rs#L84)
 
-Indirect: 47 more parts, through the parts above.
+Indirect: 46 more parts, through the parts above.
 
 ## Used by
 

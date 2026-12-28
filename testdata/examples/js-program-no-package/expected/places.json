@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "js-program-no-package",
-          "x": 71.7,
+          "x": 115.7,
           "y": 30,
-          "width": 187.8,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": ".",
-          "x": 293.5,
-          "y": 30,
-          "width": 72,
+          "width": 205.8,
           "height": 34
         }
       ],
-      "contains": "M329.5 64C329.5 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "contains": "M218.6 64C218.6 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "js-file:server.js",
@@ -123,18 +115,18 @@
     },
     {
       "open": "js-folder:lib",
-      "width": 460,
+      "width": 366,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 77.3,
+        "x": 30,
         "y": 242,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 91.3,
+        "x": 44,
         "y": 256,
         "width": 171.2,
         "height": 28,
@@ -144,29 +136,21 @@
         {
           "name": null,
           "text": "js-program-no-package",
-          "x": 30,
+          "x": 35.7,
           "y": 30,
           "width": 187.8,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": ".",
-          "x": 251.8,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:lib",
           "text": "lib",
-          "x": 357.8,
+          "x": 257.5,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M393.8 64C393.8 87 337 87 337 110L337 180C337 207 176.9 207 176.9 234L176.9 250L176.9 256",
+      "contains": "M293.5 64C293.5 87 289.7 87 289.7 110L289.7 180C289.7 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "js-file:server.js",
@@ -174,7 +158,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 139.8,
+          "x": 92.5,
           "y": 118,
           "width": 180.2,
           "height": 54
@@ -185,7 +169,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 127.9,
+          "x": 80.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -196,9 +180,9 @@
           "from": "js-file:server.js",
           "to": "js-file:lib/read.js",
           "removed": false,
-          "path": "M229.9 172C229.9 203 279.5 203 279.5 234L279.5 250L279.5 248L279.5 292C279.5 297.5 229.9 297.5 229.9 303",
+          "path": "M182.6 172C182.6 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 182.6 297.5 182.6 303",
           "arrow": {
-            "x": 229.9,
+            "x": 182.6,
             "y": 310,
             "direction": "down"
           }

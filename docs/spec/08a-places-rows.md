@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the places: boxes and rows"
 description: "Specifies how the core calculates the place of each box in the picture of one level: the input, the sizes, the rows, the order in a row, the frame and the box of the open part, and the output."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:02:00+09:00" }
 ---
 
 This file specifies how the core calculates the place of each box in the
@@ -32,7 +32,7 @@ LevelPicture {
 }
 Box  { part: StableName, band: Band, removed: bool }
 Line { from: StableName, to: StableName, removed: bool }   // "from uses to"
-Band = "code" | "store" | "job" | "uses-level" | "used-by-level"
+Band = "code" | "store" | "job" | "beside" | "uses-level" | "used-by-level"
 ```
 
 | Band | Meaning |
@@ -42,6 +42,7 @@ Band = "code" | "store" | "job" | "uses-level" | "used-by-level"
 | `job` | from `0.1.0-alpha.7`, a job of the level (21d, D284) |
 | `uses-level` | a related outside part that uses a part of the level |
 | `used-by-level` | a related outside part that a part of the level uses |
+| `beside` | another App, in the picture of the App in the root folder (07b, D1085): only in the pictures of 33a and 33c |
 
 - `removed` is true for a box when its part exists only at the compared
   point or is now on a different level (`07b`), and for a line when its
@@ -334,8 +335,10 @@ between the path row and the frame. The output has these places as
 `now` only when a box of now, a line of now, the frame of now, the head
 or the line "contains" has another place than in step 3. Its `lines` have
 the order of `lines`: a removed line keeps its route of step 3, which
-these two views never draw. `now` has no `now`. A snapshot holds `now` in
-a short form ([The snapshot](/spec/14a-sharing.md), D271).
+these two views never draw. `now` has no `now`. A snapshot holds the
+places of now as the picture of the level, and the ones of step 3 as its
+picture `change`, with each value one time ([The snapshot](/spec/14a-sharing.md),
+"The levels"; D271, D1096).
 
 # The picture of a request and the quiet boxes
 
@@ -390,6 +393,10 @@ LevelPlaces { rows: [{ part, text, note?, more?, x, y, width }],
 BoxPlace    { look: "frame" | "large" | "small", name, text }
 LinePlace   { word: { text, x, y }, quiet: true }
 ```
+
+The first picture of a repository ([33j](/spec/33j-repository-picture.md)) also has
+`groups: [{ text, x, y, width, height }]`: the quiet frames around the libraries
+and around the services, each with its head. They are no parts.
 
 A picture of [33c](/spec/33c-request-map-rust.md) also has these keys:
 

@@ -124,7 +124,8 @@ html:not(.js) .small:not([hidden]) { display: block; }
 .same-app label:hover span { color: #fff; }
 .same-app input:checked + span { border-color: var(--map-accent); color: var(--map-accent-strong); font-weight: 600; }
 .same-app input:focus-visible + span, .same-app[data-keys] input:focus + span { outline: 2px solid #fff; outline-offset: 1px; }
-.caption { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
+.caption, .known { margin-top: var(--s-2); color: var(--muted); font-size: 15px; }
+.caption + .known { margin-top: 6px; }
 
 /* What is on the map, and what is not yet. */
 .limits { padding-bottom: var(--s-section); }

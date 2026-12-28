@@ -13,7 +13,12 @@
         "lines": [
           {
             "from": "php-app:apps/admin",
-            "to": "dir:packages",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
             "mark": "used-by-direct"
           }
         ]
@@ -22,15 +27,69 @@
         "part": "php-app:apps/admin",
         "boxes": [
           {
-            "part": "dir:packages",
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-app:packages/tax",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-app:apps/admin",
-            "to": "dir:packages",
+            "to": "php-app:packages/money",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/money",
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-app:apps/admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-app:apps/admin",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
           }
         ]
       }

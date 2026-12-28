@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the impact"
 description: "Specifies the impact of a selected part: the graph, the seeds, the walk, the marks of the boxes and the lines, the open part as the selected part, where the walk runs, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-17T17:43:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-28T09:05:00+09:00" }
 ---
 
 This file specifies the impact view: which boxes and lines get the marks
@@ -34,6 +34,10 @@ part) has no impact: no box and no line gets an impact mark.
   of the level (the boxes of the bands `code` and `store`). They count as
   one part.
 
+- In the picture of an open folder, a selected folder that stands for files
+  with their own lines starts with these files too
+  ([33i](/spec/33i-inside-a-folder.md), "What the picture does not draw").
+
 # The walk
 
 1. **Uses.** Give each seed the depth 0. In round k = 1, 2, …: each part
@@ -43,6 +47,9 @@ part) has no impact: no box and no line gets an impact mark.
 2. **Used by.** The same, against the lines: from `to` to `from`.
 3. A part with depth 1 is **direct**. A part with depth 2 or more is
    **indirect** (D49).
+4. In the picture of an open folder, the walk does not go on from a folder
+   that stands for its files, except from a seed (D1097). A part with a line
+   and no box is in the walk.
 
 # The mark of a box
 
@@ -55,6 +62,14 @@ in both results (a cycle of relations) gets one mark:
    the parts that can break when the selected part changes (D47).
 
 The seeds get no impact mark. The selected box has the selected look.
+
+# The picture of the marks
+
+When `+N more` hides the selected part or a direct neighbour of it, and the picture with
+each box has it, the page shows this picture, and the marks are the ones of that picture.
+
+On the first picture of a repository (33j), a folder stands for its Apps in the
+same way as in 33i. A line that only the cards have gets no mark.
 
 # The mark of a line
 

@@ -2,13 +2,15 @@
 //! draws them.
 
 use super::drawing::Drawing;
-use super::shapes::{Rect, text_width};
-use super::{Item, Request};
+use super::layout::Group;
+use super::shapes::{GRID, Rect, text_width};
+use super::{Item, Look, Request};
 use crate::levels::{Band, LevelPicture};
 use crate::places::{
-    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, QuietPlace,
-    QuietPlaces, RequestPlace, RowPlace, WordPlace, path_places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, GroupPlace, HeadPlace, LevelPlaces, LinePlace,
+    QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, path_places,
 };
+use ikarita_model::StableName;
 
 /// The length of an arrow head: the path ends at its start.
 const ARROW: i32 = 7;
@@ -60,7 +62,19 @@ impl Drawing<'_> {
             .layout
             .boxes
             .iter()
-            .map(|placed| box_place(placed.item, &placed.rect))
+            .map(|placed| {
+                let mut place = box_place(placed.item, &placed.rect);
+                let found = self.picture.boxes.iter();
+                if self.request.inside.is_some()
+                    && let Some(own) = found.into_iter().find(|own| own.part == place.part)
+                {
+                    place.band = own.band;
+                }
+                if let Some(own) = &self.request.repository {
+                    place.kind = own.kinds.get(&place.part).cloned();
+                }
+                place
+            })
             .collect();
         boxes.extend(self.outside.iter().map(|(item, rect)| BoxPlace {
             part: item.part.clone(),
@@ -76,8 +90,16 @@ impl Drawing<'_> {
             name: None,
             text: self.request.notes.get(&item.part).cloned(),
             kind: None,
-            aside: None,
+            aside: self.request.lists.get(&item.part).cloned(),
         }));
+        // A service in its frame is a row, with who asks it (33j).
+        let services = self.request.repository.as_ref();
+        if let Some(services) = services.and_then(|own| own.services.as_ref()) {
+            for place in boxes.iter_mut().filter(|own| services.has(&own.part)) {
+                place.look = Some(Look::Small);
+                place.text = services.users(&place.part).cloned();
+            }
+        }
         let looks = &self.request.lines;
         let lines = routed
             .routes
@@ -100,19 +122,46 @@ impl Drawing<'_> {
             })
             .collect();
         let head_text = self.picture.head.clone().unwrap_or_default();
-        let head = HeadPlace {
+        let mut head = HeadPlace {
             x: decimal(frame.x + 24),
             y: decimal(frame.y + 10),
             width: decimal(text_width(&head_text, 74) + 24).min(decimal(frame.width - 48)),
             height: decimal(28),
             text: head_text,
         };
+        if self.request.repository.is_some() {
+            head.y = decimal(GRID);
+            head.width = decimal(text_width(&head.text, 74) + 24);
+        }
         // The path is above the middle of the frame.
         let middle = f64::from(frame.x + frame.width / 2);
-        let path = path_places(self.picture, middle, 24.0);
+        let mut path = match self.request.repository {
+            // The picture has no frame around it to name.
+            Some(_) => Vec::new(),
+            None => path_places(self.picture, middle, 24.0),
+        };
+        // A long path above a small folder starts at the left border.
+        let first = path.first().map_or(0.0, |first| first.x.value());
+        let cut = f64::from(GRID) - first;
+        if self.request.inside.is_some() && cut > 0.0 {
+            for item in &mut path {
+                item.x = Decimal::of(item.x.value() + cut);
+            }
+        }
+        let ends = path
+            .last()
+            .map_or(0.0, |last| last.x.value() + last.width.value());
+        #[allow(clippy::cast_possible_truncation)]
+        let width = width.max(ends.ceil() as i32 + GRID);
         let contains = path.last().map(|last| {
-            let x = Decimal::of(last.x.value() + last.width.value() / 2.0);
-            format!("M{x} {}V{}", last.y.value() + last.height.value(), frame.y)
+            let x = last.x.value() + last.width.value() / 2.0;
+            let y = last.y.value() + last.height.value();
+            let to = x.min(f64::from(frame.right() - 2 * GRID));
+            let turn = match to < x {
+                true => format!("V{}H{}", y + f64::from(GRID), Decimal::of(to)),
+                false => String::new(),
+            };
+            format!("M{} {y}{turn}V{}", Decimal::of(x), frame.y)
         });
         let rows = &self.layout.rows;
         let mut requests = routed.requests.iter().map(|own| {
@@ -121,16 +170,25 @@ impl Drawing<'_> {
                 part: own.part.clone(),
                 path,
                 arrow,
-                word: word_place("request", &own.word),
+                word: word_place(self.way(own.part.as_ref()), &own.word),
                 others: Vec::new(),
             }
+        });
+        // The picture of a folder that no request reaches is one too (33i).
+        let is_own = self.request.inside.is_some() || self.request.repository.is_some();
+        let none = is_own.then(|| RequestPlace {
+            part: None,
+            path: String::new(),
+            arrow: path_of(&[]).1,
+            word: word_place("", &Rect::default()),
+            others: Vec::new(),
         });
         LevelPlaces {
             open: self.picture.open.clone(),
             width: u64::try_from(width).unwrap_or(0),
             height: u64::try_from(height).unwrap_or(0),
             row_count: 1 + usize::from(!self.outside.is_empty()),
-            frame: Some(FramePlace {
+            frame: self.request.repository.is_none().then(|| FramePlace {
                 x: decimal(frame.x),
                 y: decimal(frame.y),
                 width: decimal(frame.width),
@@ -156,13 +214,21 @@ impl Drawing<'_> {
                     width: decimal(row.rect.width),
                 })
                 .collect(),
-            request: requests.next().map(|first| RequestPlace {
+            request: requests.next().or(none).map(|first| RequestPlace {
                 others: requests.collect(),
                 ..first
             }),
+            groups: self.layout.groups.iter().map(group_place).collect(),
             flow: None,
             now: None,
         }
+    }
+
+    /// The word on a line from the left: how the work comes in.
+    fn way(&self, part: Option<&StableName>) -> &'static str {
+        let own = self.request.repository.as_ref();
+        let own = own.and_then(|own| own.ways.get(part?));
+        own.copied().unwrap_or("request")
     }
 
     fn quiet(&self) -> Option<QuietPlaces> {
@@ -177,6 +243,17 @@ impl Drawing<'_> {
                 })
                 .collect(),
         })
+    }
+}
+
+fn group_place(group: &Group) -> GroupPlace {
+    let rect = &group.rect;
+    GroupPlace {
+        text: group.text.clone(),
+        x: decimal(rect.x),
+        y: decimal(rect.y),
+        width: decimal(rect.width),
+        height: decimal(rect.height),
     }
 }
 
@@ -203,7 +280,7 @@ fn box_place(item: &Item, rect: &Rect) -> BoxPlace {
         name: Some(item.name.clone()),
         text: item.text.clone(),
         kind: None,
-        aside: None,
+        aside: item.about.clone(),
     }
 }
 

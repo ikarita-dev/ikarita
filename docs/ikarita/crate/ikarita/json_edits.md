@@ -18,7 +18,7 @@ The description file:
 
 > Finds the edits that make one JSON value from another one. A local page holds them, so its button Share sends the same map as the command share.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4871be2.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit 4871be2. The code changed after this text.
 
 The doc comment:
 

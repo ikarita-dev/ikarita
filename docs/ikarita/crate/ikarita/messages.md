@@ -35,7 +35,7 @@ None.
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
 - [module `ikarita::version`](version.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:13`](../../../../src/messages.rs#L13)
 
-Indirect: 43 more parts, through the parts above.
+Indirect: 42 more parts, through the parts above.
 
 ## Used by
 

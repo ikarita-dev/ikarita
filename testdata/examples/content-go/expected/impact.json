@@ -65,8 +65,38 @@
     "open": "go-module:.",
     "selected": [
       {
+        "part": "content-folder:content",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:internal/pages/locales",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "content-folder:internal/pages/locales",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "dir:.",
         "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:internal/pages/locales",
+            "mark": "uses-direct"
+          },
           {
             "part": "static-folder:static",
             "mark": "uses-direct"
@@ -77,6 +107,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:.",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "content-folder:internal/pages/locales",
+            "mark": "uses-direct"
+          },
           {
             "from": "dir:.",
             "to": "static-folder:static",

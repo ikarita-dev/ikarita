@@ -32,9 +32,9 @@ None.
 - [module `ikarita-core::change`](../change.md) · approximate · `use` line, path in the code · [`crates/core/src/change.rs:17`](../../../../../crates/core/src/change.rs#L17)
 - [module `ikarita-core::levels::index`](~69ndex.md) · approximate · `use` line · [`crates/core/src/levels/index.rs:12`](../../../../../crates/core/src/levels/index.rs#L12)
 - [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line · [`crates/core/src/levels/one_map.rs:8`](../../../../../crates/core/src/levels/one_map.rs#L8)
-- [module `ikarita-core::levels::texts`](texts.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:7`](../../../../../crates/core/src/levels/texts.rs#L7)
+- [module `ikarita-core::levels::texts`](texts.md) · approximate · `use` line · [`crates/core/src/levels/texts.rs:9`](../../../../../crates/core/src/levels/texts.rs#L9)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

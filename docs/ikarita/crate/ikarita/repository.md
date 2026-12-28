@@ -28,7 +28,7 @@ None.
 - [module `ikarita::errors`](errors.md) · approximate · `use` line · [`src/repository.rs:12`](../../../../src/repository.rs#L12)
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/repository.rs:13`](../../../../src/repository.rs#L13)
 
-Indirect: 48 more parts, through the parts above.
+Indirect: 47 more parts, through the parts above.
 
 ## Used by
 

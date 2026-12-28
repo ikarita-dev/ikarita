@@ -58,6 +58,36 @@
     "open": "ruby-folder:app",
     "selected": [
       {
+        "part": "ruby-file:app/models/divider.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/gap.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/magic.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/nodoc.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/rubocop.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/yard.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "ruby-folder:app",
         "boxes": [],
         "lines": []
@@ -77,6 +107,21 @@
   {
     "open": "ruby-folder:app/models",
     "selected": [
+      {
+        "part": "ruby-file:app/models/admin/compact.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/admin/outer.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/admin/report.rb",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "ruby-file:app/models/divider.rb",
         "boxes": [],
@@ -149,6 +194,11 @@
     "selected": [
       {
         "part": "ruby-file:app/services/billing.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/services/billing/invoice.rb",
         "boxes": [],
         "lines": []
       },

@@ -2,155 +2,165 @@
   "now": [
     {
       "open": null,
-      "width": 1058,
-      "height": 778,
-      "rowCount": 6,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 998,
-        "height": 642,
-        "heightNow": 642
-      },
+      "width": 840,
+      "height": 786,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 185.6,
+        "x": 108,
+        "y": 12,
+        "width": 195,
         "height": 28,
         "text": "services-php · 11 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "services-php",
-          "x": 470.2,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        }
-      ],
-      "contains": "M529 64C529 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
-          "part": "php-app:fixed",
+          "part": "php-app:chosen",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-app:plain",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "chosen",
+          "text": "A Laravel app whose .env.example names the engine.",
+          "kind": "Laravel app"
         },
         {
           "part": "php-app:driver",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "driver",
+          "text": "A Symfony app with a driver in doctrine.yaml, and Redis.",
+          "kind": "Symfony app"
         },
         {
-          "part": "php-app:chosen",
+          "part": "php-app:fixed",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 784,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 252,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "fixed",
+          "text": "A Laravel app that fixes its engine.",
+          "kind": "Laravel app"
+        },
+        {
+          "part": "php-app:plain",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 348,
+          "width": 312,
+          "height": 48,
+          "look": "large",
+          "name": "plain",
+          "text": "",
+          "kind": "PHP website"
         },
         {
           "part": "php-app:queue",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 420,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "queue",
+          "text": "A program that uses only the queue of AWS.",
+          "kind": "PHP program"
         },
         {
           "part": "php-app:unknown",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 492,
+          "y": 60,
+          "width": 240,
+          "height": 42,
+          "look": "small",
+          "name": "unknown/",
+          "text": "Symfony app · no App uses it"
         },
         {
           "part": "database:mysql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 189,
-          "y": 502,
+          "row": 1,
+          "x": 84,
+          "y": 552,
           "width": 204,
-          "height": 96
+          "height": 112,
+          "text": "1 table\ntrees"
         },
         {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 502,
+          "row": 1,
+          "x": 324,
+          "y": 552,
           "width": 204,
-          "height": 96
+          "height": 112,
+          "text": "1 table\nbills"
         },
         {
           "part": "database:redis",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 665,
-          "y": 502,
+          "row": 1,
+          "x": 564,
+          "y": 552,
           "width": 204,
           "height": 96
         },
         {
           "part": "service:amazon-sqs",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 308,
-          "y": 652,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 84,
+          "y": 708,
+          "width": 192,
+          "height": 54
         },
         {
           "part": "service:stripe",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 652,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 312,
+          "y": 708,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -158,65 +168,90 @@
           "from": "php-app:chosen",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M847.2 298C847.2 321 765.4 321 765.4 344L765.4 456C765.4 475.5 567.8 475.5 567.8 495",
+          "path": "M420 120L426 120Q432 120 432 126L432 545",
           "arrow": {
-            "x": 567.8,
-            "y": 502,
+            "x": 432,
+            "y": 552,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 305,
+            "y": 340
           }
         },
         {
           "from": "php-app:chosen",
           "to": "service:stripe",
           "removed": false,
-          "path": "M924.8 298C924.8 321 817.4 321 817.4 344L817.4 456C817.4 475 648 475 648 494L648 606L648 645",
+          "path": "M420 108L532 108Q540 108 540 116L540 712Q540 720 532 720L499 720",
           "arrow": {
-            "x": 648,
-            "y": 652,
-            "direction": "down"
+            "x": 492,
+            "y": 720,
+            "direction": "left"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 548,
+            "y": 184
           }
         },
         {
           "from": "php-app:driver",
           "to": "database:mysql",
           "removed": false,
-          "path": "M609.2 298C609.2 321 527.4 321 527.4 344L527.4 456C527.4 475.5 342.7 475.5 342.7 495",
+          "path": "M108 216L102 216Q96 216 96 222L96 545",
           "arrow": {
-            "x": 342.7,
-            "y": 502,
+            "x": 96,
+            "y": 552,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 58,
+            "y": 280
           }
         },
         {
           "from": "php-app:driver",
           "to": "database:redis",
           "removed": false,
-          "path": "M686.8 298C686.8 321 768.6 321 768.6 344L768.6 456C768.6 475.5 767 475.5 767 495",
+          "path": "M420 216L568 216Q576 216 576 224L576 545",
           "arrow": {
-            "x": 767,
-            "y": 502,
+            "x": 576,
+            "y": 552,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 584,
+            "y": 388
           }
         },
         {
           "from": "php-app:fixed",
           "to": "database:mysql",
           "removed": false,
-          "path": "M172 298C172 321 231.5 321 231.5 344L231.5 456C231.5 475.5 239.3 475.5 239.3 495",
+          "path": "M108 312L102 312Q96 312 96 318L96 545",
           "arrow": {
-            "x": 239.3,
-            "y": 502,
+            "x": 96,
+            "y": 552,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 104,
+            "y": 412
           }
         },
         {
           "from": "php-app:plain",
           "to": "database:mysql",
           "removed": false,
-          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 495",
+          "path": "M108 384L102 384Q96 384 96 390L96 545",
           "arrow": {
-            "x": 291,
-            "y": 502,
+            "x": 96,
+            "y": 552,
             "direction": "down"
           }
         },
@@ -224,25 +259,48 @@
           "from": "php-app:plain",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M448.8 298C448.8 321 530.6 321 530.6 344L530.6 456C530.6 475.5 490.2 475.5 490.2 495",
+          "path": "M420 384L436 384Q444 384 444 392L444 545",
           "arrow": {
-            "x": 490.2,
-            "y": 502,
+            "x": 444,
+            "y": 552,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 452,
+            "y": 472
           }
         },
         {
           "from": "php-app:queue",
           "to": "service:amazon-sqs",
           "removed": false,
-          "path": "M410 448L410 494L410 606L410 645",
+          "path": "M300 492L300 712Q300 720 292 720L283 720",
           "arrow": {
-            "x": 410,
-            "y": 652,
-            "direction": "down"
+            "x": 276,
+            "y": 720,
+            "direction": "left"
+          },
+          "word": {
+            "text": "calls",
+            "x": 308,
+            "y": 544
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-app:chosen",

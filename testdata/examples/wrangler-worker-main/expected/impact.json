@@ -145,6 +145,40 @@
         "part": "d1:loose",
         "boxes": [],
         "lines": []
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [
+          {
+            "part": "d1:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:app",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "d1:b-db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:admin-worker",
+            "to": "d1:admin",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:app-worker",
+            "to": "d1:app",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "crate:lib",
+            "to": "d1:b-db",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },

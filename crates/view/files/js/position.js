@@ -63,7 +63,7 @@ function resolvePosition(found, map) {
     return lost(`This map cannot follow the address ${found.follow.shown}.`);
   }
   const name = found.open ? found.open.value : undefined;
-  if (name === '') open = null;
+  if (name === '') open = map.top;
   else if (name !== undefined && map.isRemoved(name)) {
     ({ open } = map.removedPlace(name));
     if (view === 'change') sel = map.removedPlace(name).box;

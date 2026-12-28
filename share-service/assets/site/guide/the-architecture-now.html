@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.47 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.48 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>The architecture now: the guide of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.47">
-<script src="/site/site.js?v=0.1.0-alpha.47"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.48">
+<script src="/site/site.js?v=0.1.0-alpha.48"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -103,7 +103,18 @@
 <li>Below, outside this picture: a cylinder holds data, and a slanted box is a service outside your app.</li>
 </ul>
 <p>The boxes are your own folders. A line says that one part uses another. Click <code>15 inside ›</code> to see the parts inside a box, and press Escape to go back. <code>Legend</code> explains each sign.</p>
+<p>In a Next.js or a Rails app, an open folder tells its part of the way: who asks it, each file with its URLs and what it does, the files that it uses, and below them the tables and the services. In the other frameworks an open folder shows its files and the lines between them.</p>
 <p>Click a box to see its card and its green lines. When the card covers a part of the map, click <code>Fold the card</code>, the line at its top right: the card becomes one line, and the green lines stay.</p>
+</section>
+<section aria-labelledby="several">
+<h2 id="several"><a href="#several">A repository with several programs</a></h2>
+<p>The first picture then shows the programs, and not one app:</p>
+<ul class="g-list">
+<li>At the left, each program with its way in: a <strong>request</strong>, a <strong>command</strong> or a <strong>job</strong>.</li>
+<li>Beside them, the libraries. <code>7 use it</code> is the number of the programs and libraries that use one.</li>
+<li>Below, the databases with their tables, and the outside services.</li>
+</ul>
+<p>Example: <a href="/examples/docs-rs">the map of docs.rs</a>, with 6 programs and 28 libraries. Click <code>18 inside ›</code> on a program to see its own first picture.</p>
 </section>
 <section aria-labelledby="follow">
 <h2 id="follow"><a href="#follow">Follow one address</a></h2>
@@ -128,7 +139,7 @@
 </div>
 <div class="foot-cols">
 <nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
-<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
 <nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
 <nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
 </div>

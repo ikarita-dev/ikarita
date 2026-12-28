@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-two-package-names",
-          "x": 104.5,
+          "x": 192,
           "y": 30,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/zoo",
-          "x": 318.5,
-          "y": 30,
-          "width": 159,
+          "width": 198,
           "height": 34
         }
       ],
-      "contains": "M398 64C398 95 183.6 95 183.6 126L183.6 142L183.6 148",
+      "contains": "M291 64C291 95 183.6 95 183.6 126L183.6 142L183.6 148",
       "boxes": [
         {
           "part": "go-package:animals",

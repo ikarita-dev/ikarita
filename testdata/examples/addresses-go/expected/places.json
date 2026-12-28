@@ -135,21 +135,13 @@
         {
           "name": null,
           "text": "addresses-go",
-          "x": 194.4,
+          "x": 281.9,
           "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/pay",
-          "x": 346,
-          "y": 30,
-          "width": 159,
+          "width": 135.6,
           "height": 34
         }
       ],
-      "contains": "M425.5 64C425.5 95 296.7 95 296.7 126L296.7 142L296.7 148",
+      "contains": "M349.7 64C349.7 95 296.7 95 296.7 126L296.7 142L296.7 148",
       "boxes": [
         {
           "part": "go-package:.",

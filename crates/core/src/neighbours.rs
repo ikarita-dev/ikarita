@@ -4,6 +4,8 @@
 //! indirect parts.
 
 use std::collections::HashMap;
+#[cfg(any(test, feature = "reference"))]
+use std::collections::HashSet;
 
 use ikarita_model::{Map, Relation, StableName};
 
@@ -50,12 +52,35 @@ pub(crate) struct Graph<'a> {
     pub uses: Vec<Vec<(usize, &'a LevelLine)>>,
     /// For each box, the lines to it: (the other end, the line).
     pub used_by: Vec<Vec<(usize, &'a LevelLine)>>,
+    /// The names after these ones have no box.
+    #[cfg(any(test, feature = "reference"))]
+    pub box_count: usize,
 }
 
 impl<'a> Graph<'a> {
     /// The graph of the boxes and the lines of now of a level.
     pub(crate) fn new(level: &'a Level) -> Self {
-        let names: Vec<&StableName> = level.boxes_of_now().map(|item| &item.part).collect();
+        Self::of(level, level.boxes_of_now().map(|item| &item.part).collect())
+    }
+
+    /// The same with the parts that have a line and no box (33i).
+    #[cfg(any(test, feature = "reference"))]
+    pub(crate) fn with_ends(level: &'a Level) -> Self {
+        let mut names: Vec<&StableName> = level.boxes_of_now().map(|item| &item.part).collect();
+        let box_count = names.len();
+        let mut known: HashSet<&StableName> = names.iter().copied().collect();
+        for name in level.lines_of_now().flat_map(|line| [&line.from, &line.to]) {
+            if known.insert(name) {
+                names.push(name);
+            }
+        }
+        Graph {
+            box_count,
+            ..Self::of(level, names)
+        }
+    }
+
+    fn of(level: &'a Level, names: Vec<&'a StableName>) -> Self {
         let number: HashMap<&StableName, usize> = names
             .iter()
             .enumerate()
@@ -70,6 +95,8 @@ impl<'a> Graph<'a> {
             }
         }
         Graph {
+            #[cfg(any(test, feature = "reference"))]
+            box_count: names.len(),
             names,
             number,
             uses,
@@ -80,9 +107,14 @@ impl<'a> Graph<'a> {
     /// The depth of each box in a walk from the seeds (07b, 07d), on the
     /// lines from `from` to `to` (`uses`) or against them (`used_by`).
     /// The seeds have depth 0; a box that the walk does not reach has
-    /// none.
+    /// none. It does not go on from the boxes in `stops`.
     #[cfg(any(test, feature = "reference"))]
-    pub(crate) fn depths(&self, seeds: &[usize], against: bool) -> Vec<Option<usize>> {
+    pub(crate) fn depths(
+        &self,
+        seeds: &[usize],
+        against: bool,
+        stops: &HashSet<usize>,
+    ) -> Vec<Option<usize>> {
         let edges = if against { &self.used_by } else { &self.uses };
         let mut depth: Vec<Option<usize>> = vec![None; self.names.len()];
         let mut round: Vec<usize> = Vec::new();
@@ -97,6 +129,9 @@ impl<'a> Graph<'a> {
             k += 1;
             let mut next = Vec::new();
             for at in round {
+                if k > 1 && stops.contains(&at) {
+                    continue;
+                }
                 for &(other, _) in &edges[at] {
                     if depth[other].is_none() {
                         depth[other] = Some(k);

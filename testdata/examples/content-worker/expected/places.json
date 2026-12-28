@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "content-worker",
-          "x": 65.1,
+          "x": 121.4,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "library",
-          "x": 232.3,
-          "y": 30,
-          "width": 96.6,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M280.6 64C280.6 95 144 95 144 126L144 142L144 148",
+      "contains": "M197 64C197 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "js-folder:src",
@@ -133,18 +125,18 @@
     },
     {
       "open": "js-folder:src",
-      "width": 412,
+      "width": 366,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 53.3,
+        "x": 30,
         "y": 134,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 67.3,
+        "x": 44,
         "y": 148,
         "width": 171.2,
         "height": 28,
@@ -154,29 +146,21 @@
         {
           "name": null,
           "text": "content-worker",
-          "x": 30,
+          "x": 63,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "library",
-          "x": 197.2,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 309.8,
+          "x": 230.2,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M345.8 64C345.8 95 152.9 95 152.9 126L152.9 142L152.9 148",
+      "contains": "M266.2 64C266.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "js-file:src/index.ts",
@@ -184,7 +168,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 103.9,
+          "x": 80.6,
           "y": 202,
           "width": 204,
           "height": 96
@@ -195,7 +179,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 119.9,
+          "x": 96.6,
           "y": 396,
           "width": 172,
           "height": 54
@@ -206,9 +190,9 @@
           "from": "js-file:src/index.ts",
           "to": "static-folder:public",
           "removed": false,
-          "path": "M205.9 298L205.9 318L205.9 334L205.9 389",
+          "path": "M182.6 298L182.6 318L182.6 334L182.6 389",
           "arrow": {
-            "x": 205.9,
+            "x": 182.6,
             "y": 396,
             "direction": "down"
           }

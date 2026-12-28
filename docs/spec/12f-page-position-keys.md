@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the position and the keys"
 description: "Specifies the position of the interactive page: its exact text in the address, the encoding, the defaults, home, the start, a position that names a part that does not exist, the history of the browser, Share position and the button Share of a local page, and the keys and the rules of accessibility."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
 ---
 
 This file specifies the position of the interactive page (D81): its text,
@@ -53,6 +53,9 @@ key      = "view" / "open" / "sel" / "commit" / "follow"
   an unknown key, an item with no `=`, and each repeat of a key after the
   first. The key `k` is the key of a shared page
   ([Sharing](/spec/14a-sharing.md)); it is not part of the position.
+- When the App in the root folder is the first picture, there is no other
+  picture of the repository (07b, D1085): `open=` in an old link is the
+  picture of that App, with the selected part when it has a box there.
 - `open=` (empty) is written only when the reader looks at level 1 and
   `homeOpen` is not null. With `homeOpen` null, level 1 is the default and
   `open` is left out. The open part is left out when it is `homeOpen`.
@@ -70,7 +73,7 @@ Examples in `example-shop`
 | the card of the open part `crate:shop-api` | `open=crate:shop-api&sel=crate:shop-api` |
 
 In `rust-one-crate`, where `homeOpen` is `crate:one`: home is the empty
-text, and shows `crate:one` open; level 1 is `open=`.
+text, and shows `crate:one` open. `open=` shows the same picture.
 
 ## From a position to what the page shows
 
@@ -91,7 +94,8 @@ the bar, until the next change of the position.
 
 - **`follow`** comes before these steps. When the map can follow an address
   with this label, first one of the App `open`, the page shows the structure
-  of its App with the address; `view` and `sel` are not used. Else the page
+  of its App with the address; `view` and `sel` are not used. An open folder
+  whose picture has each step of the address stays open (33i, D1088). Else the page
   shows home with the notice
   `This map cannot follow the address <label>. The page shows home.`
 - "Home" in step 2 is home itself: the structure view, the open part of
@@ -123,7 +127,8 @@ the bar, until the next change of the position.
 - A click on the name "ikarita" goes home (D104). It closes the card.
 - The automatic open applies only at the start and at home (D109): a
   position with no `open` key has `homeOpen` open. The path, the tree and
-  the Escape key show level 1 itself (`open=`) (D109).
+  the Escape key show level 1 itself (`open=`) (D109), when it is another
+  picture (D1085).
 - **The start of a page of the mode `local` or `file`**
   ([The interactive page](/spec/12a-interactive-page.md)). When the
   address of the page has a `#`

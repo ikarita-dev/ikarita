@@ -31,7 +31,7 @@ None.
 - [module `ikarita-core::request::folders`](folders.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:10`](../../../../../crates/core/src/request/folders.rs#L10)
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · `use` line · [`crates/core/src/request/numbers.rs:8`](../../../../../crates/core/src/request/numbers.rs#L8)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

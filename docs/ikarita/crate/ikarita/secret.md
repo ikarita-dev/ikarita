@@ -30,7 +30,7 @@ None.
 - [module `ikarita::skill`](skill.md) · approximate · `use` line · [`src/secret.rs:18`](../../../../src/secret.rs#L18)
 - [module `ikarita::write`](write.md) · approximate · `use` line · [`src/secret.rs:19`](../../../../src/secret.rs#L19)
 
-Indirect: 48 more parts, through the parts above.
+Indirect: 47 more parts, through the parts above.
 
 ## Used by
 

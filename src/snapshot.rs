@@ -3,6 +3,9 @@
 //! `share` makes it with the same code and locks it (D84, D89).
 
 mod levels;
+mod pictures;
+mod places_of_now;
+mod route;
 
 use serde::Serialize;
 use serde_json::Value;
@@ -26,10 +29,9 @@ use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
 use crate::unread_json::UnreadData;
 
-/// The version of the snapshot document (14a): 20 since the way of an address
-/// has the code that it asks, its gaps and the nearest tables (35c). The map
-/// data is of format 10 (33g, D914).
-pub const SNAPSHOT: u32 = 20;
+/// The version of the snapshot document (14a): 21 since the levels have their
+/// short form. The map data is of format 10 (33g, D914).
+pub const SNAPSHOT: u32 = 21;
 
 /// The mode of a page (12a, "The three modes").
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

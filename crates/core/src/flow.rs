@@ -32,10 +32,10 @@ use crate::tree::TopFolder;
 
 pub(crate) use apps::flows;
 pub(crate) use level::with_flows;
-pub(crate) use outside::{notes, service_word};
+pub(crate) use outside::{is_sql, mail_notes, notes, service_word};
 pub(crate) use places::places;
 pub use places::{FlowPlaces, SharedPlace};
-pub(crate) use texts::main_tables_of as main_tables;
+pub(crate) use texts::{NOT_READ, first_names, main_tables_of as main_tables, path_of, url_starts};
 
 /// The column of a box of `src/`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

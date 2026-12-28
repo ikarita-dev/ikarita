@@ -1,0 +1,2684 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "cron-trigger:reminders",
+        "boxes": [
+          {
+            "part": "dir:packages",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:packages",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "dir:packages",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:packages",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "dir:packages",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "dir:packages",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "dir:packages",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "dir:packages",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:packages",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:workers/reminders",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "dir:packages",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:packages",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "dir:packages",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:SENT",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "dir:packages",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "dir:packages",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:.",
+            "to": "dir:packages",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "dir:packages",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "dir:packages",
+    "selected": [
+      {
+        "part": "dir:packages",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/mail",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:workers/reminders",
+        "boxes": [
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "cron-trigger:reminders",
+        "boxes": [
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/mail",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:workers/reminders",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/layout.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:db",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/bikes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-folder:db",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:db",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "kv:SENT",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-app:packages/mail",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/mail",
+    "selected": [
+      {
+        "part": "js-app:packages/mail",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-folder:packages/mail/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:packages/mail/src",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:workers/reminders",
+        "boxes": [
+          {
+            "part": "js-folder:packages/mail/src",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-folder:packages/mail/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:packages/mail/src",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/mail/src",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-folder:packages/mail/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:packages/mail/src",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:packages/mail/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-folder:packages/mail/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:packages/mail/src",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:packages/money",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-folder:packages/money/src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/money/src",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-folder:packages/money/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:workers/reminders",
+    "selected": [
+      {
+        "part": "cron-trigger:reminders",
+        "boxes": [
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-folder:workers/reminders/src",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-folder:workers/reminders/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:workers/reminders/src",
+            "to": "js-app:packages/mail",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/mail",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-folder:workers/reminders/src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-folder:workers/reminders/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:workers/reminders/src",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:workers/reminders",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-folder:workers/reminders/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:workers/reminders/src",
+            "to": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:workers/reminders/src",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-folder:workers/reminders/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:workers/reminders/src",
+            "to": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/bikes/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/layout.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/repairs.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/repairs/new",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/bikes",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/bikes",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/money",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/bikes/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/repairs.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/bikes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/repairs",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/new/actions.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/new/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/repairs.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:app/repairs/new",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/repairs/new",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/new/actions.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/new/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/repairs.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/page.tsx",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/page.tsx",
+            "to": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/repairs/new",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:db",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/bikes/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/repairs/new/actions.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/client.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/repairs.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/client.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:db/schema.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "js-file:db/schema.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:db",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/bikes/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/repairs/new/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/bikes/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/repairs/new/actions.ts",
+            "to": "js-file:db/repairs.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:db/client.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/repairs.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:db/schema.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:packages/mail/src",
+    "selected": [
+      {
+        "part": "js-app:workers/reminders",
+        "boxes": [
+          {
+            "part": "js-file:packages/mail/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-file:packages/mail/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:packages/mail/src/index.ts",
+            "to": "service:resend",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/mail/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-file:packages/mail/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:packages/mail/src/index.ts",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/mail/src",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "service:resend",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-file:packages/mail/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:packages/mail/src/index.ts",
+            "to": "service:resend",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:resend",
+        "boxes": [
+          {
+            "part": "js-app:workers/reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:packages/mail/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:workers/reminders",
+            "to": "js-file:packages/mail/src/index.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:packages/mail/src/index.ts",
+            "to": "service:resend",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:packages/money/src",
+    "selected": [
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "js-file:packages/money/src/index.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/money/src/index.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:packages/money/src/index.ts",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/money/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:packages/money/src",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "js-file:packages/money/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:workers/reminders/src",
+    "selected": [
+      {
+        "part": "cron-trigger:reminders",
+        "boxes": [
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:workers/reminders/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:workers/reminders/src/waiting.ts",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-file:workers/reminders/src/index.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-app:packages/mail",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-file:workers/reminders/src/waiting.ts",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:packages/mail",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:workers/reminders/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-file:workers/reminders/src/index.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-app:packages/mail",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:workers/reminders/src/index.ts",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:workers/reminders/src/waiting.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-file:workers/reminders/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-app:packages/mail",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-file:workers/reminders/src/waiting.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:workers/reminders/src/waiting.ts",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:workers/reminders/src/index.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-file:workers/reminders/src/index.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-file:workers/reminders/src/waiting.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:workers/reminders/src",
+        "boxes": [
+          {
+            "part": "cron-trigger:reminders",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "cron-trigger:reminders",
+            "to": "js-file:workers/reminders/src/index.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:workers/reminders/src/index.ts",
+            "to": "js-app:packages/mail",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

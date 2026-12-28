@@ -1,12 +1,12 @@
 ---
 type: Handoff
-title: "Handoff — the state of 2026-12-25"
+title: "Handoff — the state of 2026-12-28"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:35:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
 ---
 
-# Handoff — the state of 2026-12-25
+# Handoff — the state of 2026-12-28
 
 Read this first when the work resumes. Then read the
 [brief](/brief.md) (the four questions), the [build map](/build/map.md)
@@ -14,19 +14,19 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.46` (2026-12-28, run 52137885128), tag
-  `v0.1.0-alpha.46` on `07074789c`. Fifteen crates on crates.io, the GitHub Release with the
+- **Published:** `0.1.0-alpha.47` (2026-12-28 07:00, run 52158995826), tag
+  `v0.1.0-alpha.47` on `92f68e321`. Fifteen crates on crates.io, the GitHub Release with the
   four archives, the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
-- **Prepared, not published:** `0.1.0-alpha.47` on `release/0.1.0-alpha.47`: the card folds to one line, a URL in
-  the card of its page is a button `Follow <URL>`, and the legend has a button `Close`. All are wishes of
-  the owner. The site and its pictures are made again.
-  It also has security repairs: ikarita follows no link out of a repository (D1093 to D1095).
+- **Prepared, not published:** `0.1.0-alpha.48` on `release/0.1.0-alpha.48`: the first picture of a
+  repository with several programs, the inside of a folder of a Next.js or Rails app, and the page Examples
+  with the maps of five public projects. The owner said yes to the three.
+- **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
+  plain TypeScript.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then comes the feedback of other engineers.
-- **Waits for the owner:** the first real comment in a pull request, and the page Examples with maps of public projects, on
-  `docs/examples-of-known-projects`.
+- **Waits for the owner:** the first real comment in a pull request.
 - **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. Its state is in
   `docs/TASKS.md` of that branch. Keep the branch.
 - **The second part of the audit** (a reader answers questions with only the map) waits: the
@@ -40,10 +40,10 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.47` (with
-  `feat/fold-the-card`), the paused branch (above),
+- **Branches with work on them:** `release/0.1.0-alpha.48` (with
+  `feat/inside-a-folder` and `docs/examples-of-known-projects`), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.46`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.47`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -61,7 +61,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.47`** (prepared, not published): the card folds to one line (D1076,
+- **`0.1.0-alpha.48`** (prepared, not published): the first picture of a repository with several programs
+  (D1089, D1098, [33j](/spec/33j-repository-picture.md)), and an open folder that tells the flow in Next.js
+  and Rails apps (D1086 to D1088, D1097, [33i](/spec/33i-inside-a-folder.md)). Snapshot 21 (D1096), map data
+  format 10.
+- **`0.1.0-alpha.47`** (run 52158995826): the card folds to one line (D1076,
   [12e](/spec/12e-page-card.md)), the card of a page has the button `Follow <URL>` (D1077,
   [35a](/spec/35a-follow-one-address.md)), and the legend has a button `Close` (D1075,
   [12c](/spec/12c-page-views.md)). Snapshot 20, map data format 10.

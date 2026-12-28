@@ -157,21 +157,13 @@
         {
           "name": null,
           "text": "content-python",
-          "x": 320.6,
+          "x": 384.7,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": "herbarium",
-          "x": 487.8,
-          "y": 30,
-          "width": 112.2,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M543.9 64C543.9 95 407.3 95 407.3 126L407.3 142L407.3 148",
+      "contains": "M460.3 64C460.3 95 407.3 95 407.3 126L407.3 142L407.3 148",
       "boxes": [
         {
           "part": "python-folder:herbarium",
@@ -309,29 +301,21 @@
         {
           "name": null,
           "text": "content-python",
-          "x": 256.5,
+          "x": 320.6,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "herbarium",
-          "x": 423.7,
-          "y": 30,
-          "width": 94.2,
-          "height": 34
-        },
-        {
           "name": "python-folder:herbarium",
           "text": "herbarium",
-          "x": 551.9,
+          "x": 487.8,
           "y": 30,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M608 64C608 95 201.5 95 201.5 126L201.5 142L201.5 148",
+      "contains": "M543.9 64C543.9 95 201.5 95 201.5 126L201.5 142L201.5 148",
       "boxes": [
         {
           "part": "python-file:herbarium/main.py",

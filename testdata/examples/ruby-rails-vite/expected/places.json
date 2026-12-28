@@ -47,20 +47,20 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 567,
-      "height": 328,
-      "rowCount": 3,
+      "width": 459,
+      "height": 276,
+      "rowCount": 1,
       "frame": {
-        "x": 84.1,
-        "y": 134,
-        "width": 398.8,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 98.1,
-        "y": 148,
-        "width": 264.8,
+        "x": 108,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "browser code javascript · 1 inside"
       },
@@ -68,68 +68,88 @@
         {
           "name": null,
           "text": "ruby-rails-vite",
-          "x": 30,
-          "y": 30,
+          "x": 45.5,
+          "y": 24,
           "width": 141,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 205,
-          "y": 30,
-          "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 220.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 417,
-          "y": 30,
+          "x": 326.5,
+          "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M477 64C477 95 230.5 95 230.5 126L230.5 142L230.5 148",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "js-folder:app/javascript/entrypoints",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 181.5,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 252,
+          "height": 96,
+          "look": "frame",
+          "name": "entrypoints/"
+        },
+        {
+          "part": "js-file:app/javascript/entrypoints/application.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "application.js"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "js-folder:app/javascript/entrypoints",
-      "width": 711,
-      "height": 328,
-      "rowCount": 3,
+      "width": 569,
+      "height": 216,
+      "rowCount": 1,
       "frame": {
-        "x": 174,
-        "y": 134,
-        "width": 362.8,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 188,
-        "y": 148,
-        "width": 228.8,
+        "x": 108,
+        "y": 94,
+        "width": 239,
         "height": 28,
         "text": "folder entrypoints · 1 inside"
       },
@@ -137,59 +157,66 @@
         {
           "name": null,
           "text": "ruby-rails-vite",
-          "x": 30,
-          "y": 30,
+          "x": 12,
+          "y": 24,
           "width": 141,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 205,
-          "y": 30,
-          "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 187,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 417,
-          "y": 30,
+          "x": 293,
+          "y": 24,
           "width": 102,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript/entrypoints",
           "text": "entrypoints",
-          "x": 553,
-          "y": 30,
+          "x": 429,
+          "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M616.9 64C616.9 95 302.4 95 302.4 126L302.4 142L302.4 148",
+      "contains": "M492.9 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/entrypoints/application.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 253.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "application.js"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-app:.",
@@ -214,21 +241,13 @@
         {
           "name": null,
           "text": "ruby-rails-vite",
-          "x": 167.5,
+          "x": 211.5,
           "y": 30,
-          "width": 141,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 342.5,
-          "y": 30,
-          "width": 72,
+          "width": 159,
           "height": 34
         }
       ],
-      "contains": "M378.5 64C378.5 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "contains": "M291 64C291 95 133.2 95 133.2 126L133.2 142L133.2 148",
       "boxes": [
         {
           "part": "config-folder:config",
@@ -257,20 +276,20 @@
     },
     {
       "open": "ruby-folder:app",
-      "width": 582,
-      "height": 328,
-      "rowCount": 3,
+      "width": 456,
+      "height": 420,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 312,
+        "heightNow": 312
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 2 inside"
       },
@@ -278,71 +297,108 @@
         {
           "name": null,
           "text": "ruby-rails-vite",
-          "x": 114.5,
-          "y": 30,
+          "x": 134.5,
+          "y": 24,
           "width": 141,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 289.5,
-          "y": 30,
-          "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 395.5,
-          "y": 30,
+          "x": 309.5,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M431.5 64C431.5 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M345.5 58V84",
       "boxes": [
         {
           "part": "js-folder:app/javascript",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "javascript/"
+        },
+        {
+          "part": "js-folder:app/javascript/entrypoints",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
           "width": 204,
-          "height": 96
+          "height": 30,
+          "look": "small",
+          "name": "entrypoints/",
+          "text": "1 file"
         },
         {
           "part": "ruby-folder:app/models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 0,
+          "x": 120,
+          "y": 252,
+          "width": 276,
+          "height": 120,
+          "look": "frame",
+          "name": "models/"
+        },
+        {
+          "part": "ruby-file:app/models/plant.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 297,
           "width": 204,
-          "height": 96
+          "height": 54,
+          "look": "small",
+          "name": "plant.rb",
+          "aside": "A plant in the garden."
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 536,
-      "height": 328,
-      "rowCount": 3,
+      "width": 443,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
-        "x": 108.1,
-        "y": 134,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 122.1,
-        "y": 148,
-        "width": 185.6,
+        "x": 108,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "Rails models · 1 inside"
       },
@@ -350,51 +406,59 @@
         {
           "name": null,
           "text": "ruby-rails-vite",
-          "x": 30,
-          "y": 30,
+          "x": 61.1,
+          "y": 24,
           "width": 141,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 205,
-          "y": 30,
-          "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 311,
-          "y": 30,
+          "x": 236.1,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 417,
-          "y": 30,
+          "x": 342.1,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M461.4 64C461.4 95 214.9 95 214.9 126L214.9 142L214.9 148",
+      "contains": "M386.5 58V70H384V84",
       "boxes": [
         {
           "part": "ruby-file:app/models/plant.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 165.9,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "plant.rb",
+          "aside": "A plant in the garden."
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

@@ -1,20 +1,20 @@
 //! The JSON form of the places (08a, "The output"; 08b, "The text form"):
 //! the names of the keys of 08a, in the form of the map data (02c), and
 //! each number in the text form of 08b. The tests compare it with
-//! `expected/places.json` (03b); a snapshot holds it without the keys that
-//! the page never reads (14a, D162).
+//! `expected/places.json` (03b); a snapshot has a shorter form (14a, "The
+//! levels").
 
 mod frame;
-mod now;
 mod number;
-mod request;
+pub(crate) mod request;
 
 use serde::Serialize;
 
 use ikarita_core::{Arrow, BoxPlace, LevelPlaces, LinePlace, PathPlace};
 use ikarita_model::StableName;
 
-use frame::{FrameData, HeadData};
+use frame::FrameData;
+pub(crate) use frame::HeadData;
 pub use number::Number;
 use request::{ItemData, RequestData, WordData, is_false};
 
@@ -86,78 +86,10 @@ impl<'a> LevelData<'a> {
     }
 }
 
-/// The places of one level in a snapshot (14a, D162): the JSON form
-/// without `open` (the `open` of the level holds it), `rowCount` and the
-/// `row` of each box, which the page never reads.
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct SnapshotPlaces<'a> {
-    width: u64,
-    height: u64,
-    frame: Option<FrameData>,
-    head: Option<HeadData<'a>>,
-    path: Vec<SnapshotPath<'a>>,
-    contains: Option<&'a str>,
-    boxes: Vec<SnapshotBox<'a>>,
-    lines: Vec<LineData<'a>>,
-    #[serde(flatten)]
-    request: RequestData<'a>,
-    /// The places of now (D271) in their short form, only when they are
-    /// not these.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    now: Option<NowData<'a>>,
-}
-
-impl<'a> SnapshotPlaces<'a> {
-    /// The form of the places of one level in a snapshot.
-    #[must_use]
-    pub fn of(placed: &'a LevelPlaces) -> Self {
-        SnapshotPlaces {
-            width: placed.width,
-            height: placed.height,
-            frame: placed.frame.as_ref().map(FrameData::of),
-            head: placed.head.as_ref().map(HeadData::of),
-            path: placed.path.iter().map(SnapshotPath::of).collect(),
-            contains: placed.contains.as_deref(),
-            boxes: placed.boxes.iter().map(SnapshotBox::of).collect(),
-            lines: placed.lines.iter().map(LineData::in_snapshot).collect(),
-            request: RequestData::of(placed),
-            now: placed.now.as_deref().map(|now| {
-                // In the picture of a request, a removed box moves the
-                // others in both directions: all its places are here.
-                if now.request.is_some() || has_other_frame(placed, now) {
-                    NowData::Whole(Box::new(SnapshotPlaces::of(now)))
-                } else {
-                    NowData::Short(now::SnapshotNow::of(placed, now))
-                }
-            }),
-        }
-    }
-}
-
-/// True when an open folder has another size in the places of now: the short
-/// form has only the y of a box.
-fn has_other_frame(placed: &LevelPlaces, now: &LevelPlaces) -> bool {
-    let frames = now.boxes.iter().filter(|item| item.look.is_some());
-    let size = |item: &BoxPlace| (item.x, item.width, item.height);
-    frames.into_iter().any(|item| {
-        let old = placed.boxes.iter().find(|own| own.part == item.part);
-        old.map(size) != Some(size(item))
-    })
-}
-
-/// The places of now in a snapshot.
-#[derive(Serialize)]
-#[serde(untagged)]
-enum NowData<'a> {
-    Short(now::SnapshotNow<'a>),
-    Whole(Box<SnapshotPlaces<'a>>),
-}
-
 /// A path box in a snapshot: `{ name, x, y, width }` (20b); the page
 /// knows the text from the name and the height of a path box.
 #[derive(Serialize)]
-struct SnapshotPath<'a> {
+pub(crate) struct SnapshotPath<'a> {
     name: Option<&'a StableName>,
     x: Number,
     y: Number,
@@ -165,7 +97,7 @@ struct SnapshotPath<'a> {
 }
 
 impl<'a> SnapshotPath<'a> {
-    fn of(item: &'a PathPlace) -> Self {
+    pub(crate) fn of(item: &'a PathPlace) -> Self {
         SnapshotPath {
             name: item.name.as_ref(),
             x: Number(item.x),
@@ -175,19 +107,15 @@ impl<'a> SnapshotPath<'a> {
     }
 }
 
-/// A box in a snapshot: `BoxData` without `row`. `removed` and `changeOnly`
-/// are there only when they are true, and an open folder leaves out the name
-/// that the page has from its path: the page of `example-fleet` stays under
-/// its limit.
+/// A box in a snapshot: `BoxData` without `row` and `changeOnly`. `removed` is
+/// there only when it is true.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-struct SnapshotBox<'a> {
-    part: &'a StableName,
+pub(crate) struct SnapshotBox<'a, N> {
+    part: N,
     band: &'static str,
     #[serde(skip_serializing_if = "is_false")]
     removed: bool,
-    #[serde(skip_serializing_if = "is_false")]
-    change_only: bool,
     x: Number,
     y: Number,
     width: Number,
@@ -196,18 +124,17 @@ struct SnapshotBox<'a> {
     item: ItemData<'a>,
 }
 
-impl<'a> SnapshotBox<'a> {
-    fn of(item: &'a BoxPlace) -> Self {
+impl<'a, N> SnapshotBox<'a, N> {
+    pub(crate) fn of(item: &'a BoxPlace, part: N) -> Self {
         SnapshotBox {
-            part: &item.part,
+            part,
             band: item.band.as_str(),
             removed: item.removed,
-            change_only: item.change_only,
             x: Number(item.x),
             y: Number(item.y),
             width: Number(item.width),
             height: Number(item.height),
-            item: ItemData::in_snapshot(item),
+            item: ItemData::of(item),
         }
     }
 }
@@ -274,9 +201,7 @@ impl<'a> BoxData<'a> {
 struct LineData<'a> {
     from: &'a StableName,
     to: &'a StableName,
-    /// In a snapshot only when it is true.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    removed: Option<bool>,
+    removed: bool,
     path: &'a str,
     arrow: ArrowData,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -297,18 +222,11 @@ impl<'a> LineData<'a> {
         LineData {
             from: &line.from,
             to: &line.to,
-            removed: Some(line.removed),
+            removed: line.removed,
             path: &line.path,
             arrow: ArrowData::of(&line.arrow),
             word: line.word.as_ref().map(WordData::of),
             quiet: line.quiet,
-        }
-    }
-
-    fn in_snapshot(line: &'a LinePlace) -> Self {
-        LineData {
-            removed: line.removed.then_some(true),
-            ..Self::of(line)
         }
     }
 }

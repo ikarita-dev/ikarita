@@ -15,6 +15,13 @@ function foldWord(rows) {
   return all(/ file$/) ? 'files' : all(/module$/) ? 'modules' : 'parts';
 }
 
+// The tables that the files of the open folder ask (33i), when the box names
+// only some of them, or when a file outside asks one for the folder.
+function tablesSection(part, { places }) {
+  const lines = places.boxes.find((place) => place.part === part.name)?.aside?.split('\n');
+  return lines && section('tables', 'Tables asked from here', lines.length, longList('facts-list', lines.map((line) => element('li', 'fact', breakable(line)))));
+}
+
 function usedForSection(part, world) {
   const found = new Map(world.relations.filter((r) => r.to === part.name && world.parts.has(r.from)).map((r) => [r.from, r]));
   const users = [...found.keys()].map((name) => world.parts.get(name));

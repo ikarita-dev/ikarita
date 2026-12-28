@@ -1,0 +1,1 @@
+{ "name": "@bike-desk/money", "private": true, "description": "Shows an amount in euros.", "main": "src/index.ts" }

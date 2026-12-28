@@ -93,8 +93,8 @@
     {
       "open": "go-module:.",
       "width": 1056,
-      "height": 384,
-      "rowCount": 1,
+      "height": 532,
+      "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 60,
@@ -113,21 +113,13 @@
         {
           "name": null,
           "text": "content-go",
-          "x": 410.5,
+          "x": 498,
           "y": 12,
-          "width": 102,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "bakery.dev/shop",
-          "x": 546.5,
-          "y": 12,
-          "width": 159,
+          "width": 120,
           "height": 34
         }
       ],
-      "contains": "M626 46V60",
+      "contains": "M558 46V60",
       "boxes": [
         {
           "part": "dir:.",
@@ -232,9 +224,53 @@
           "name": "web/site/",
           "text": "1 .css, 1 .html",
           "kind": "static folder"
+        },
+        {
+          "part": "content-folder:content",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 412,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "content-folder:internal/pages/locales",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 412,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
+        {
+          "from": "dir:.",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "M198 348L198 405",
+          "arrow": {
+            "x": 198,
+            "y": 412,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:.",
+          "to": "content-folder:internal/pages/locales",
+          "removed": false,
+          "path": "M426 348L426 405",
+          "arrow": {
+            "x": 426,
+            "y": 412,
+            "direction": "down"
+          }
+        },
         {
           "from": "dir:.",
           "to": "static-folder:static",

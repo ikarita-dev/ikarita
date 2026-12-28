@@ -126,6 +126,22 @@
             "mark": "uses-direct"
           }
         ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:api",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },

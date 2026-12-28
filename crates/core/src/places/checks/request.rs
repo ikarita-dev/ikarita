@@ -3,7 +3,8 @@
 //! line crosses a box or a row, and no word is on a line, a box or a word.
 
 use super::super::{BoxPlace, LevelPlaces, LinePlace, QUIET_HEIGHT, WordPlace};
-use super::{Rect, near};
+use super::{Rect, groups, near};
+use crate::levels::Band;
 use crate::request::Look;
 
 /// Points of a path with its corners as they were before they got round.
@@ -146,10 +147,11 @@ pub(super) fn problems(placed: &LevelPlaces) -> Vec<String> {
     for line in lines() {
         let name = format!("the line {} -> {}", line.from, line.to);
         let mut points = corners(&line.path);
-        // Not to a box that `+N more` hides.
-        if placed.flow.is_some() && line.path.is_empty() && line.quiet {
+        // Not to a box that `+N more` hides, or to a file with no box (33i).
+        if line.path.is_empty() && line.quiet {
             let has_box = |part| placed.boxes.iter().any(|item| &item.part == part);
-            if !(has_box(&line.from) && has_box(&line.to)) {
+            // The first picture has lines that are only on the cards (33j).
+            if placed.open.is_none() || !(has_box(&line.from) && has_box(&line.to)) {
                 continue;
             }
         }
@@ -278,8 +280,10 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
     });
     for item in &items {
         let rect = Rect::of(item);
+        // A row at a side of an open folder (33i).
+        let is_beside = matches!(item.band, Band::UsesLevel | Band::UsedByLevel);
         if let Some(app) = app
-            && inside(rect, app) != item.look.is_some()
+            && inside(rect, app) != (item.look.is_some() && !is_beside)
         {
             problems.push(format!("the box {} is not in its App", item.part));
         }
@@ -288,9 +292,9 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
                 continue;
             }
             let below = format!("{}/", frame.part.key());
-            // The name of a part of `src/` has no path (33c): the examples
-            // compare its file with the frame.
-            let belongs = if placed.flow.is_some() {
+            // The name of a part of `src/` (33c) or of a crate (33j) has no
+            // path: the examples compare its file with the frame.
+            let belongs = if placed.flow.is_some() || placed.open.is_none() {
                 inside(rect, Rect::of(frame))
             } else {
                 item.part.key().starts_with(&below)
@@ -306,21 +310,37 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
             }
         }
     }
+    problems.extend(groups::problems(placed));
     problems
 }
 
 fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &str) -> Vec<String> {
-    let on_side = |part: &ikarita_model::StableName, (x, y): (f64, f64)| {
-        placed.boxes.iter().filter(|b| &b.part == part).any(|item| {
-            let rect = Rect::of(item);
-            let x_side = near(x, rect.x) || near(x, rect.right());
-            let y_side = near(y, rect.y) || near(y, rect.bottom());
-            (x_side && y > rect.y && y < rect.bottom())
-                || (y_side && x > rect.x && x < rect.right())
-        })
+    let is_on = |rect: Rect, (x, y): (f64, f64)| {
+        let x_side = near(x, rect.x) || near(x, rect.right());
+        let y_side = near(y, rect.y) || near(y, rect.bottom());
+        (x_side && y > rect.y && y < rect.bottom()) || (y_side && x > rect.x && x < rect.right())
     };
+    // The box of the App itself is its frame (D1085).
+    let frame = placed.frame.as_ref().map(|frame| Rect {
+        x: frame.x.value(),
+        y: frame.y.value(),
+        width: frame.width.value(),
+        height: frame.height.value(),
+    });
+    let on_side = |part: &ikarita_model::StableName, at: (f64, f64)| {
+        let is_app = Some(part) == placed.open.as_ref();
+        let boxes = placed.boxes.iter().filter(|b| &b.part == part);
+        let rects = boxes
+            .map(Rect::of)
+            .chain(frame.into_iter().filter(|_| is_app));
+        rects.into_iter().any(|rect| is_on(rect, at))
+    };
+    // A joined line ends at a quiet frame (33j).
+    let last = points[points.len() - 1];
+    let mut groups = placed.groups.iter().map(groups::rect);
+    let to_group = groups.any(|rect| is_on(rect, last));
     let mut problems = Vec::new();
-    if !on_side(&line.from, points[0]) || !on_side(&line.to, points[points.len() - 1]) {
+    if !on_side(&line.from, points[0]) || !(to_group || on_side(&line.to, last)) {
         problems.push(format!("{name} does not start and end on its boxes"));
     }
     problems

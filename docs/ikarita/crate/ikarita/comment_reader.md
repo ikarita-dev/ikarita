@@ -29,7 +29,7 @@ None.
 - [module `ikarita::readers`](readers.md) · approximate · path in the code · [`src/comment_reader.rs:38`](../../../../src/comment_reader.rs#L38)
 - [module `ikarita::replies`](replies.md) · approximate · `use` line · [`src/comment_reader.rs:13`](../../../../src/comment_reader.rs#L13)
 
-Indirect: 46 more parts, through the parts above.
+Indirect: 45 more parts, through the parts above.
 
 ## Used by
 

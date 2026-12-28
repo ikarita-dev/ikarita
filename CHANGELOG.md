@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:10:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,53 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.48` (2026-12-28)
+
+New since `0.1.0-alpha.47`: **a repository with several programs has a first picture that you can read,
+and an open folder shows how its files work together.**
+
+**A repository with several programs.** Before, the first picture showed closed boxes, and you had to
+select a program before you saw how it works. Now:
+
+- Each program has a row that says how you reach it: its URLs, its command, its pages or its jobs.
+- Each library says how many programs and libraries use it.
+- The tables and the services outside are below, with the programs that ask them.
+- A long list ends with a row such as `+18 more`. A click on it shows all.
+
+**An open folder tells the flow, in Next.js and Rails apps.** Before, an open folder showed boxes with
+the same words on many lines. Now the picture goes from the left to the right:
+
+- At the left: the URLs and the files that use this folder.
+- In the middle: its files, each one with its URL, or with the tables that it reads or writes.
+- At the right and below: the folders, the tables and the services that it uses.
+- The files that do the most are first. In a folder with many files, a click on the last row, for example
+  `+8 more`, shows all of them, in columns.
+
+The other stacks come in later versions: Laravel, Rust, Go, Python, CakePHP, other Ruby programs and other
+TypeScript or JavaScript code. Until then, an open folder of such an app shows the same picture as before.
+
+**The card has each relation.** The picture leaves some lines out, so that you can read it. The card of a
+part has all of them.
+
+**Also new:**
+
+- The box of a database shows the end of a long path, for example `chosen in …/pyproject.toml`. Before,
+  the border of the box cut the path.
+- The page of most apps is a smaller file. We measured ten public projects: eight are 9 to 31 % smaller,
+  one is the same, and one small app is 3 % larger.
+- On a phone, the list `Parts` is closed when the page opens, so that you see the map first.
+- The site has a page [Examples](https://ikarita.dev/examples), with the maps of five public projects:
+  Campfire, Miniflux, Laravel.io, the Next.js SaaS Starter and docs.rs. These projects have no relation to
+  ikarita.
+
+**A commit with no visible output updates the map too.** When a script or an agent threw away the
+output of `git commit` or of ikarita, the map was not updated and there was no message. Now the work
+is done.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person of the team needs
+`0.1.0-alpha.48`. Your descriptions stay. A link to a map that you shared before opens as before.
 
 ## `0.1.0-alpha.47` (2026-12-28)
 

@@ -91,21 +91,13 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 502.6,
+          "x": 558.9,
           "y": 24,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 708.8,
-          "y": 24,
-          "width": 96.6,
+          "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M757.1 58V84",
+      "contains": "M654 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -492,29 +484,21 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 214.6,
+          "x": 270.9,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 420.8,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 533.4,
+          "x": 477.1,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M569.4 64C569.4 87 307 87 307 110L307 180C307 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M513.1 64C513.1 87 307 87 307 110L307 180C307 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -698,18 +682,18 @@
     },
     {
       "open": "php-folder:app/Actions",
-      "width": 582,
+      "width": 469,
       "height": 588,
       "rowCount": 5,
       "frame": {
-        "x": 123.7,
+        "x": 67.4,
         "y": 242,
         "width": 334,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 137.7,
+        "x": 81.4,
         "y": 256,
         "width": 200,
         "height": 28,
@@ -725,17 +709,9 @@
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 236.2,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 348.8,
+          "x": 236.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -743,13 +719,13 @@
         {
           "name": "php-folder:app/Actions",
           "text": "Actions",
-          "x": 454.8,
+          "x": 342.2,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M503.1 64C503.1 87 391.1 87 391.1 110L391.1 180C391.1 207 237.7 207 237.7 234L237.7 250L237.7 256",
+      "contains": "M390.5 64C390.5 87 337.4 87 337.4 110L337.4 180C337.4 207 181.4 207 181.4 234L181.4 250L181.4 256",
       "boxes": [
         {
           "part": "php-folder:app/Http",
@@ -757,7 +733,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 204.7,
+          "x": 148.4,
           "y": 118,
           "width": 172,
           "height": 54
@@ -768,7 +744,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 188.7,
+          "x": 132.4,
           "y": 310,
           "width": 204,
           "height": 96
@@ -779,7 +755,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 204.7,
+          "x": 148.4,
           "y": 504,
           "width": 172,
           "height": 54
@@ -790,9 +766,9 @@
           "from": "php-file:app/Actions/SellTicket.php",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M290.7 406L290.7 426L290.7 442L290.7 497",
+          "path": "M234.4 406L234.4 426L234.4 442L234.4 497",
           "arrow": {
-            "x": 290.7,
+            "x": 234.4,
             "y": 504,
             "direction": "down"
           }
@@ -801,9 +777,9 @@
           "from": "php-folder:app/Http",
           "to": "php-file:app/Actions/SellTicket.php",
           "removed": false,
-          "path": "M290.7 172C290.7 203 354.7 203 354.7 234L354.7 250L354.7 248L354.7 292C354.7 297.5 290.7 297.5 290.7 303",
+          "path": "M234.4 172C234.4 203 298.4 203 298.4 234L298.4 250L298.4 248L298.4 292C298.4 297.5 234.4 297.5 234.4 303",
           "arrow": {
-            "x": 290.7,
+            "x": 234.4,
             "y": 310,
             "direction": "down"
           }
@@ -833,23 +809,15 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 187.9,
+          "x": 244.2,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 394.1,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 506.7,
+          "x": 450.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -857,13 +825,13 @@
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 612.7,
+          "x": 556.4,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M649.3 64C649.3 87 537.3 87 537.3 110L537.3 180C537.3 207 383.9 207 383.9 234L383.9 250L383.9 256",
+      "contains": "M593 64C593 87 539.9 87 539.9 110L539.9 180C539.9 207 383.9 207 383.9 234L383.9 250L383.9 256",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -1035,23 +1003,15 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 199.7,
+          "x": 256,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 405.9,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 518.5,
+          "x": 462.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1059,7 +1019,7 @@
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 624.5,
+          "x": 568.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1067,13 +1027,13 @@
         {
           "name": "php-folder:app/Http/Controllers",
           "text": "Controllers",
-          "x": 730.5,
+          "x": 674.2,
           "y": 30,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M794.4 64C794.4 87 426 87 426 110L426 180C426 207 162 207 162 234L162 250L162 256",
+      "contains": "M738.1 64C738.1 87 426 87 426 110L426 180C426 207 162 207 162 234L162 250L162 256",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -1344,23 +1304,15 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 391.2,
+          "x": 447.5,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 597.4,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "php-folder:app",
           "text": "app",
-          "x": 710,
+          "x": 653.7,
           "y": 30,
           "width": 72,
           "height": 34
@@ -1368,13 +1320,13 @@
         {
           "name": "php-folder:app/Models",
           "text": "Models",
-          "x": 816,
+          "x": 759.7,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M860.4 64C860.4 87 556.9 87 556.9 110L556.9 180C556.9 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M804.1 64C804.1 87 556.9 87 556.9 110L556.9 180C556.9 207 147.6 207 147.6 234L147.6 250L147.6 256",
       "boxes": [
         {
           "part": "php-file:app/helpers.php",
@@ -1799,29 +1751,21 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 52.1,
+          "x": 108.4,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "php-app:.",
-          "text": "theatre",
-          "x": 258.3,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "template-folder:resources/views",
           "text": "resources/views",
-          "x": 370.9,
+          "x": 314.6,
           "y": 30,
           "width": 159,
           "height": 34
         }
       ],
-      "contains": "M450.4 64C450.4 87 394 87 394 110L394 180C394 207 183.6 207 183.6 234L183.6 250L183.6 256",
+      "contains": "M394.1 64L394 110L394 180C394 207 183.6 207 183.6 234L183.6 250L183.6 256",
       "boxes": [
         {
           "part": "php-folder:app",

@@ -92,6 +92,7 @@ function cardSections(part, removed, world) {
     !removed && [
       reachSection(part, world), routesSection(part, world), filesSection(part, world),
       // "Used for" comes first: what the app uses the service for (D322).
+      part.role === 'data' && tablesSection(part, world),
       (part.role === 'outside' || part.role === 'data') && usedForSection(part, world),
     ],
     part.folder ? insideSection(part, world) : aboutSection(part, removed, world),
@@ -115,12 +116,12 @@ function cardSections(part, removed, world) {
 
 // A button with only an icon, and the function that gives it its words.
 function iconButton(className, act) {
-  const icon = svgElement('path');
-  const button = actionButton(className, svgElement('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
+  const icon = svgNode('path');
+  const button = actionButton(className, svgNode('svg', { width: 16, height: 16, 'aria-hidden': 'true' }, icon), act);
   return [button, (words, path) => {
-    button.setAttribute('aria-label', words);
+    put(button, 'aria-label', words);
     button.title = words;
-    icon.setAttribute('d', path);
+    put(icon, 'd', path);
   }];
 }
 
@@ -154,9 +155,10 @@ function makeCard(stage, covered, onSize, onFold) {
   function setFolded(on) {
     if (on) top = body.scrollTop;
     card.classList.toggle('folded', on);
-    fold.setAttribute('aria-expanded', !on);
+    put(fold, 'aria-expanded', !on);
     sayFold(on ? 'Show the card' : 'Fold the card', on ? UNFOLD : FOLD);
-    body.scrollTop = top;
+    // To set it makes the browser place the complete page.
+    if (top) body.scrollTop = top;
   }
   const below = () => !large() && !folded() && card.offsetTop > stage.clientHeight / 4;
   setLarge(false);
@@ -164,7 +166,7 @@ function makeCard(stage, covered, onSize, onFold) {
   function fill(key, label, nodes) {
     card.hidden = false;
     card.classList.remove('of-way');
-    card.setAttribute('aria-label', label);
+    put(card, 'aria-label', label);
     content.replaceChildren();
     append(content, nodes);
     if (shown !== key) body.scrollTop = top = 0;
@@ -187,7 +189,7 @@ function makeCard(stage, covered, onSize, onFold) {
       setLarge(false);
       fill(way, `Card of the address ${title}`, wayCard(way, title, world));
       card.classList.add('of-way');
-      if (focus) content.querySelector('.card-button').focus();
+      if (focus) pick(content, '.card-button').focus();
     },
     // The list of the changes, and one change (`why.js`): it comes when a
     // selection ends, so it is not folded.

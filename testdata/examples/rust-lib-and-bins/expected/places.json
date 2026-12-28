@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "rust-lib-and-bins",
-          "x": 280.5,
+          "x": 340.7,
           "y": 30,
-          "width": 156.6,
-          "height": 34
-        },
-        {
-          "name": "crate:shop-cli",
-          "text": "shop-cli",
-          "x": 471.1,
-          "y": 30,
-          "width": 104.4,
+          "width": 174.6,
           "height": 34
         }
       ],
-      "contains": "M523.3 64C523.3 95 144 95 144 126L144 142L144 148",
+      "contains": "M428 64C428 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "dir:src",

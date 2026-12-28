@@ -1,0 +1,216 @@
+---
+type: Spec
+title: "ikarita spec 33i — the inside of a folder tells the flow"
+description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
+tags: [ikarita, spec, page, layout]
+status: draft
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
+---
+
+The first picture of an App says how a request passes. A click on a folder in
+it opened a picture that said almost nothing: large boxes, `lib/` as one closed
+box, the database as a name, and lines with no word. This picture now answers
+the same questions as the first one, for one folder.
+
+**The stacks with this picture: Next.js and Rails** (an app and an engine). Each
+other stack keeps the picture that it had, until the order of work below reaches
+it.
+
+# What the reader sees
+
+From the left to the right:
+
+1. **Who asks the folder.** The code before the routes (`proxy.ts`), with the
+   arrow `request` and the lines `runs`. Then each folder with files that use
+   the open one: at most four files show as rows, with `4 of 17 use it`; more
+   files are one box, `14 files use it`.
+2. **The folder.** Its files are rows, in the order of the flow: a file with a
+   URL, then the files that it uses. The folders in it are last, and open while
+   there is room. A row has the name, at most two words about what the file
+   does (`/repairs`, `finishRepair`, `on the server`, `runs in the browser`,
+   `reads 2 tables`), and the first sentence of its description. A folder with
+   more than 12 parts has another order: see "A full folder".
+3. **What the folder uses.** Each folder outside shows only the files that this
+   folder uses, with what each one does, and `3 of 6 used here`.
+4. **Below: the tables and the services.** The database names the tables that
+   the folder asks, with `read`, `written` or `read and written`, and `3 of 6
+   tables`. The number is for all files of the folder and of the folders in it,
+   also the ones with no row.
+
+The picture must fit a screen, so the text stays large. The tables and the
+services leave their place below when the picture is at least 5 % larger then:
+
+- below the open folder, beside a tall column of files at the right;
+- at the right, or below the files at the right, when there is room.
+
+The path above a small folder starts at the left border when it is longer than
+the picture.
+
+A row that says nothing new has no words. The map never guesses: a word is
+there only when a fact of a reader says it.
+
+# Rails
+
+The rules are the same. These facts are different:
+
+- A page of a controller is a template and has no URL. The row says the URLs of
+  the routes: `GET /cabinet`, or the shortest path of many ones, `/comments +23`.
+- `config/routes.rb` has its own box at the left, with `181 URLs`. A file with
+  the routes of more than four files has one line `runs`, to their folder.
+- **The tables come from the models** (33f). The row of a model says
+  `table stories`. The map does not know which code reads and which code writes
+  a table, so the database shows only the names. A folder that uses a model asks
+  its table: the card says `through app/models/story.rb`. An association
+  between two models does not count.
+- All models of one folder have one line to the database, from the folder:
+  `reads and writes`, as in the first picture.
+- A folder of templates has no part for each file. Its row counts the files.
+- The tasks that start by time stand below, with the services.
+
+All kinds of folders of a Rails app have this picture: controllers, models,
+jobs, mailers, helpers, templates, `config/`, `lib/`, and the browser code.
+
+# A full folder
+
+A person who opens a folder with 81 files finds the rows of the first picture
+again. The order of the rows is:
+
+1. the rows that the first picture has for this folder, with the same words;
+2. the files and the folders with a URL;
+3. the files with a word, the ones that ask the most tables and services first,
+   then the ones that the most files use;
+4. the folders in it: the ones with the most files that ask a table or a
+   service first, then the ones that the most files use;
+5. the files with no word. A row says `14 files use it` when it says nothing
+   else.
+
+A row with no word is never before a row with one.
+
+A click on the last row, `+18 more`, shows the picture with each file. This
+picture also shows when a person selects a file that has no row, for example in
+the list, and in the view Impact for a neighbour that has no row. It can have
+some hundred quiet lines: there, one of them can pass over another one.
+
+In this picture the rows are in columns, so a person can read them:
+
+- The rows of the short picture keep their places and their order, at the top of
+  the first column. The others come below them and in the next columns.
+- There are one to eight columns: the number that shows the picture the largest
+  on a screen of 1440 × 900. A folder of 81 files has four.
+- A row that the short picture does not have shows its name and its word. Its
+  description is on its card.
+- A row that a commit removed is the last one, so no other row moves for it.
+
+# The tables and the services of all files
+
+- The map follows the sure steps from each function of the folder. A table or a
+  service that such a step asks belongs to the folder, also when a file outside
+  asks it.
+- The line comes from the row of the file when it is in the picture, else from
+  the frame around it. Many rows of one folder outside have one line to the
+  database, from their folder.
+- The card of the database has the section `Tables asked from here`: each
+  table, with `through db/customers.ts` or `through other files` when no file
+  of the folder asks it itself. The section is there when the box does not name
+  all tables or when a table comes through another file. The picture never says
+  `through`.
+- The files outside that ask no table of their own, for example the one that
+  opens the connection, have no box when the file of the folder says its
+  tables itself. Nothing is lost: see "What the picture does not draw".
+- A box at the left has only its lines to the folder: what it asks for itself is
+  not about this folder.
+
+# What the picture does not draw
+
+The picture leaves out boxes and joins lines, but the reader also asks what a
+change can break. So each relation of the folder is in the level (D1097):
+
+- For each file outside that a file of the folder uses, or that uses one,
+  there is a line with the exact file, also when it has no box or when only
+  its folder has one. The line is quiet, and with no box it has no route.
+- The end in the folder is the row of the file, and also the part directly in
+  the folder that holds it: the card of a closed folder names the same files.
+- **The card** names the exact files in `Uses` and `Used by`, and not the
+  folder that stands for them.
+- **Impact** counts each file one time. A folder that stands for its files has
+  their mark when they have no box, and is not counted. No way goes through
+  such a folder: two files in it can have nothing to do with each other. When
+  a person selects such a folder, the walk starts at its files too
+  ([07d](/spec/07d-core-impact.md)).
+
+# The words on the lines
+
+The words are the ones of the first picture ([33a](/spec/33a-request-map.md)):
+`request`, `runs`, `shows`, `requests`, `asks`, `reads`, `writes`, and the words
+of the services. A line to one table has its name. The same word shows one time
+for the lines of one row into one folder.
+
+A line is quiet, and shows only with a selected end, when:
+
+- the code only names a type or the schema of a table: no request goes from one
+  file to the other;
+- its file has no row of its own, and another line says the same;
+- the picture has more than 18 lines with no word.
+
+With more than 26 lines, the lines to a folder outside go to its frame and not
+to each file. The card keeps the complete lists (D1086).
+
+# The limits
+
+| What | At most | Then |
+| --- | --- | --- |
+| rows of the open folder | 12 | `+N more` |
+| rows of a folder in it | 6 | `+N more` |
+| files of one folder outside | 6 | `+N more` |
+| files outside in all | 14; fewer with more than six folders outside, so the picture is not too tall | the folder is one box |
+| lines of a request or `runs`, one for each row | 4 | one line to the folder |
+| lines of the rows to one database or to one closed box | 6 | one line from the folder |
+| names of tables on the database | 8 | `+N more`, and all of them on the card |
+| services that only files outside ask | 8 with the other ones | `N more outside, in the list` |
+| lines of one box outside to the rows, and of the rows of one folder outside to a database | 4 | one line to or from the folder |
+
+The files that the code only names count in `used here` and in `+N more`.
+
+# The view Change
+
+A changed file that `+N more` hides takes the place of the last row with no
+change (33a, D794). When more files changed than fit, the row says it: `+9 more,
+2 changed`. It is the same for the files of a folder outside. A changed job or
+service that is only in the list also takes the place of one with no change, and
+the head says the ones that do not fit: `7 more outside, in the list, 4
+changed`.
+
+# The way of an address
+
+`Follow <URL>` stays on the open folder when its picture has each step of the
+way (35a): the box of each file, or `+N more` of the open folder, and each table
+and service. Else the way shows on the first picture, as before. The address of
+the page keeps the open folder. A file says only the tables that it asks itself.
+
+# The data
+
+- `with_inside` of the core makes the picture from the map, the steps and the
+  tables of the readers. The page only draws it (D91).
+- A new fact `schemas` of a reader says where the code defines a table and
+  asks nothing.
+- The drawing is the one of the first picture ([33b](/spec/33b-request-map-work.md)).
+  Its lines look near their second box first. A quiet line that needs more than
+  400 steps of the search takes a good route, and not the best one: the pictures
+  of a repository with 1 600 folders are ready in about half a second.
+
+# What the first version does not do yet
+
+- The other stacks: Laravel, Rust, Go, Python (Django, FastAPI), CakePHP and
+  plain TypeScript, in this order. Sinatra and other Ruby programs keep the old
+  picture too.
+- A folder outside that a commit removed has no box in the view Change.
+
+# The tests
+
+- The core: each rule of the places for 1, 12 and 200 folders, the words, the
+  callers, and a removed file; the order of a full folder, the tables of its
+  files with no row, a changed file behind `+N more`, and a changed job with no
+  box.
+- The browser: the list of the tables on the card, `Follow` on the open folder,
+  and `Follow` with a step that is not in it.
+- The examples of a Next.js app and of a Rails app have the new places.

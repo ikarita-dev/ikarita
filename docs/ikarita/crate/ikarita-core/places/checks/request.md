@@ -24,21 +24,28 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · path in the code · [`crates/core/src/places/checks/request.rs:313`](../../../../../../crates/core/src/places/checks/request.rs#L313)
-- [module `ikarita-core::request`](../../request.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/request.rs:7`](../../../../../../crates/core/src/places/checks/request.rs#L7)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · path in the code · [`crates/core/src/places/checks/request.rs:330`](../../../../../../crates/core/src/places/checks/request.rs#L330)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/places/checks/request.rs:7`](../../../../../../crates/core/src/places/checks/request.rs#L7)
+- [module `ikarita-core::places::checks::groups`](groups.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/request.rs:6`](../../../../../../crates/core/src/places/checks/request.rs#L6)
+- [module `ikarita-core::request`](../../request.md) · approximate · `use` line, path in the code · [`crates/core/src/places/checks/request.rs:8`](../../../../../../crates/core/src/places/checks/request.rs#L8)
 
 ## Used by
 
-None.
+- [module `ikarita-core::places::checks::groups`](groups.md) · approximate · `use` line · [`crates/core/src/places/checks/groups.rs:6`](../../../../../../crates/core/src/places/checks/groups.rs#L6)
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__levels["module levels"]:::outside
+  crate__ikarita_core__places__checks__groups["module groups"]
   crate__ikarita_core__places__checks__request["module request"]:::this
   crate__ikarita_core__request["module request"]:::outside
+  crate__ikarita_core__places__checks__groups -.-> crate__ikarita_core__places__checks__request
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_model
+  crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__levels
+  crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__places__checks__groups
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__request
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

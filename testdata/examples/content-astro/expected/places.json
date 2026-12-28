@@ -113,21 +113,13 @@
         {
           "name": null,
           "text": "content-astro",
-          "x": 166.9,
+          "x": 219.3,
           "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
-          "name": "js-app:.",
-          "text": "garden",
-          "x": 326.3,
-          "y": 30,
-          "width": 88.8,
+          "width": 143.4,
           "height": 34
         }
       ],
-      "contains": "M370.7 64C370.7 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "contains": "M291 64C291 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "js-folder:src",
@@ -222,29 +214,21 @@
         {
           "name": null,
           "text": "content-astro",
-          "x": 54.6,
+          "x": 107.6,
           "y": 30,
           "width": 125.4,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "garden",
-          "x": 214,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 320,
+          "x": 267,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M356 64C356 95 170.3 95 170.3 126L170.3 142L170.3 148",
+      "contains": "M303 64C303 95 170.3 95 170.3 126L170.3 142L170.3 148",
       "boxes": [
         {
           "part": "js-folder:src/pages",
@@ -350,23 +334,15 @@
         {
           "name": null,
           "text": "content-astro",
-          "x": 64.8,
+          "x": 117.8,
           "y": 30,
           "width": 125.4,
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "garden",
-          "x": 224.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 330.2,
+          "x": 277.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -374,13 +350,13 @@
         {
           "name": "js-folder:src/pages",
           "text": "pages",
-          "x": 436.2,
+          "x": 383.2,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M476.7 64C476.7 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "contains": "M423.7 64C423.7 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "js-file:src/pages/notes.astro",
@@ -454,18 +430,18 @@
     },
     {
       "open": "js-folder:src/pages/blog",
-      "width": 611,
+      "width": 505,
       "height": 480,
       "rowCount": 4,
       "frame": {
-        "x": 149.1,
+        "x": 96.1,
         "y": 134,
         "width": 312.4,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 163.1,
+        "x": 110.1,
         "y": 148,
         "width": 178.4,
         "height": 28,
@@ -481,17 +457,9 @@
           "height": 34
         },
         {
-          "name": "js-app:.",
-          "text": "garden",
-          "x": 189.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "js-folder:src",
           "text": "src",
-          "x": 295.4,
+          "x": 189.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -499,7 +467,7 @@
         {
           "name": "js-folder:src/pages",
           "text": "pages",
-          "x": 401.4,
+          "x": 295.4,
           "y": 30,
           "width": 72,
           "height": 34
@@ -507,13 +475,13 @@
         {
           "name": "js-folder:src/pages/blog",
           "text": "blog",
-          "x": 507.4,
+          "x": 401.4,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M544 64C544 95 252.3 95 252.3 126L252.3 142L252.3 148",
+      "contains": "M438 64C438 95 199.3 95 199.3 126L199.3 142L199.3 148",
       "boxes": [
         {
           "part": "js-file:src/pages/blog/[slug].astro",
@@ -521,7 +489,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 203.3,
+          "x": 150.3,
           "y": 202,
           "width": 204,
           "height": 96
@@ -532,7 +500,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 184,
+          "x": 131,
           "y": 396,
           "width": 242.6,
           "height": 54
@@ -543,9 +511,9 @@
           "from": "js-file:src/pages/blog/[slug].astro",
           "to": "js-file:src/content.config.ts",
           "removed": false,
-          "path": "M305.3 298L305.3 318L305.3 334L305.3 389",
+          "path": "M252.3 298L252.3 318L252.3 334L252.3 389",
           "arrow": {
-            "x": 305.3,
+            "x": 252.3,
             "y": 396,
             "direction": "down"
           }

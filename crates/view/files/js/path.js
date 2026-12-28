@@ -5,20 +5,15 @@ const TREE_KEY = '{{NAME}}.tree';
 
 // `go(name)` opens a level (null: level 1), `keep()` removes the
 // selection; `flash` when a new level came in.
-function showPath(node, data, parts, open, actions, flash) {
-  if (open === null) {
-    node.replaceChildren(element('span', 'path-root', data.repository, { title: 'The top of the repository' }));
-    return;
-  }
-  // The only App of the root folder with the name of the repository is one
-  // step with the repository (D429, D436).
-  const roots = [...parts.values()].filter((part) => part.parent === null && part.name.endsWith(':.')).length;
-  const merged = (part) => roots === 1 && part.parent === null && part.name.endsWith(':.') && part.label === data.repository;
+function showPath(node, data, parts, open, root, actions, flash) {
+  // The App whose picture is the one of the repository is one step with it;
+  // else the step of the repository says what it is (D1085).
+  const name = [root === null && element('span', 'crumb-kind', 'repository'), ' ', data.repository];
   const chain = [];
-  for (let part = parts.get(open); part; part = parts.get(part.parent)) if (!merged(part)) chain.unshift(part);
+  for (let part = parts.get(open); part; part = parts.get(part.parent)) if (part.name !== root) chain.unshift(part);
   const item = (content, title, action) => actionButton('crumb', content, (event) => action(event.detail === 0), title && { title });
   const current = (button) => { button.className = flash ? 'crumb current flash' : 'crumb current'; };
-  const top = item(data.repository, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard));
+  const top = item(name, 'Go to the top of the repository', (keyboard) => actions.go(null, keyboard));
   if (chain.length === 0) current(top);
   node.replaceChildren(top);
   for (const part of chain) {
@@ -27,7 +22,7 @@ function showPath(node, data, parts, open, actions, flash) {
     const button = last ? item(content, null, actions.keep) : item(content, `Go to ${part.label}`, (keyboard) => actions.go(part.name, keyboard));
     if (last) {
       current(button);
-      button.setAttribute('aria-current', 'location');
+      put(button, 'aria-current', 'location');
     }
     append(node, [element('span', 'crumb-sign', '›', { 'aria-hidden': 'true' }), button]);
   }
@@ -37,13 +32,13 @@ function showPath(node, data, parts, open, actions, flash) {
 // while the page follows an address (35a), until a person opens it:
 // `hold(on)`.
 function startPartsButton(button, main, aside, changed) {
-  let shown = kept(TREE_KEY) !== 'hidden';
+  let shown = (kept(TREE_KEY) || (matchMedia('(max-width: 760px)').matches && 'hidden')) !== 'hidden';
   let held = false;
   const apply = () => {
     const on = shown && !held;
     aside.hidden = !on;
     main.classList.toggle('no-aside', !on);
-    button.setAttribute('aria-pressed', on);
+    put(button, 'aria-pressed', on);
   };
   on(button, 'click', () => {
     shown = held || !shown;
@@ -62,7 +57,7 @@ function startPartsButton(button, main, aside, changed) {
 }
 
 function levelWords(data, parts, level, open) {
-  const count = plural(level.data.facts.parts, 'part');
+  const count = plural(level.facts.parts, 'part');
   if (open === null) return `${data.repository}, ${count}`;
   return `${parts.get(open).word} ${parts.get(open).label}, ${count} inside`;
 }

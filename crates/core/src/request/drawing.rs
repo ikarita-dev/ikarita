@@ -6,14 +6,18 @@ use std::collections::BTreeMap;
 use ikarita_model::{StableName, Station};
 
 use super::arrivals::Arrival;
-use super::layout::Layout;
-use super::outside::{self, LEFT, MARGIN, TOP};
-use super::router::{End, Router};
+use super::layout::{Layout, Placed};
+use super::outside::{self, LEFT, TOP};
+use super::router::Router;
 use super::shapes::{GRID, Rect, text_width};
 use super::words::{self, Taken};
 use super::work::{self, Below};
-use super::{Item, Look, Request};
-use crate::levels::{Band, LevelPicture, PictureBox};
+use super::{Item, Look, Request, inside, repository};
+use crate::levels::{LevelPicture, PictureBox};
+
+mod ends;
+mod long;
+mod room;
 
 /// The height of the head of a frame that no line passes.
 const HEAD: i32 = 36;
@@ -46,6 +50,21 @@ impl<'a> Drawing<'a> {
         items: &'a [Item],
         all: bool,
     ) -> Self {
+        if let (Some(open), Some(inside)) = (&picture.open, &request.inside) {
+            let draw = |columns| {
+                let layout = inside::layout(open, items, request, inside, picture, columns);
+                Drawing::around(picture, request, layout, all)
+            };
+            return Drawing::largest(draw, inside.first > 0);
+        }
+        if let Some(own) = &request.repository {
+            let is_long = |folder: &Item| {
+                let libraries = folder.items.iter().filter(|own| own.look == Look::Small);
+                libraries.count() > repository::LIBRARIES + 1
+            };
+            let draw = |columns| Drawing::of_repository(picture, request, items, own, all, columns);
+            return Drawing::largest(draw, items.iter().any(is_long));
+        }
         let empty = picture.open.as_ref();
         let mut layout = match empty {
             Some(app) => Layout::new(app, items, request.more, LEFT, TOP),
@@ -67,112 +86,37 @@ impl<'a> Drawing<'a> {
                 f64::from(height + outside::ABOVE + below),
             )
         });
-        let mut drawing = Drawing {
-            picture,
-            request,
-            layout,
-            outside: Vec::new(),
-            all,
-        };
-        let known = |name: &StableName| {
-            let mut boxes = drawing.layout.boxes.iter();
-            boxes.find(|placed| &placed.item.part == name)
-        };
-        let mut middles: BTreeMap<&StableName, Vec<i32>> = BTreeMap::new();
-        for (line, look) in picture.lines.iter().zip(&request.lines) {
-            if look.quiet || (line.removed && !all) {
-                continue;
-            }
-            for (end, other) in [(&line.from, &line.to), (&line.to, &line.from)] {
-                if let (None, Some(other)) = (known(end), known(other)) {
-                    let middle = other.rect.x + other.rect.width / 2;
-                    middles.entry(end).or_default().push(middle);
-                }
-            }
-        }
-        let boxes: Vec<&PictureBox> = picture
-            .boxes
-            .iter()
-            .filter(|item| (all || !item.removed) && known(&item.part).is_none())
-            .filter(|item| item.band != Band::Code)
-            .collect();
-        let (frame, notes) = (&drawing.layout.frame, &request.notes);
-        drawing.outside = match &below {
+        let (boxes, middles) = Drawing::ends_of(picture, request, &layout, all);
+        let (frame, notes) = (&layout.frame, &request.notes);
+        let outside = match &below {
             Some(below) => below.place(picture, &boxes, &middles, frame, notes),
             None => outside::place(picture, &boxes, &middles, frame, notes),
         };
-        drawing
+        Drawing {
+            picture,
+            request,
+            layout,
+            outside,
+            all,
+        }
     }
 
-    /// Each box that a line can start or end at.
-    fn ends(&self) -> BTreeMap<&StableName, End> {
-        let rows = self.rows();
-        let inside = self.layout.boxes.iter().map(|placed| {
-            let is_row = rows.contains(&&placed.item.part);
-            (
-                &placed.item.part,
-                if is_row {
-                    work::on_lines(&placed.rect)
-                } else {
-                    placed.rect
-                },
-                placed.item.look == Look::Frame,
-            )
-        });
-        let outside = self
-            .outside
-            .iter()
-            .map(|(item, rect)| (&item.part, *rect, false));
-        inside
-            .chain(outside)
-            .enumerate()
-            .map(|(number, (name, rect, frame))| {
-                (
-                    name,
-                    End {
-                        rect,
-                        number,
-                        frame,
-                    },
-                )
-            })
-            .collect()
-    }
-
-    pub(super) fn frames(&self) -> Vec<Rect> {
-        let frames = self.layout.boxes.iter();
-        frames
-            .filter(|placed| placed.item.look == Look::Frame)
-            .map(|placed| placed.rect)
-            .chain([self.layout.frame])
-            .collect()
-    }
-
-    /// The boxes, the rows and the heads: no line and no word is there.
-    pub(super) fn taken(&self) -> Vec<Rect> {
-        let boxes = self.layout.boxes.iter();
-        boxes
-            .filter(|placed| placed.item.look != Look::Frame)
-            .map(|placed| placed.rect)
-            .chain(self.outside.iter().map(|(_, rect)| *rect))
-            .chain(self.layout.rows.iter().map(|row| row.rect))
-            .chain(self.layout.quiet.iter().map(|(_, rect)| *rect))
-            .chain(self.frames().iter().map(|frame| Rect {
-                x: frame.x + GRID + 1,
-                y: frame.y + 1,
-                width: frame.width - 2 * GRID - 2,
-                height: HEAD - 2,
-            }))
-            .collect()
-    }
-
-    pub(super) fn size(&self) -> (i32, i32) {
-        let frame = self.layout.frame;
-        let bottom = self.outside.iter().map(|(_, rect)| rect.bottom()).max();
-        (
-            frame.right() + MARGIN,
-            bottom.unwrap_or(0).max(frame.bottom()) + MARGIN,
-        )
+    /// The picture of an open folder (33i).
+    fn around(
+        picture: &'a LevelPicture,
+        request: &'a Request,
+        layout: Layout<'a>,
+        all: bool,
+    ) -> Self {
+        let (boxes, middles) = Drawing::ends_of(picture, request, &layout, all);
+        let outside = inside::outside_boxes(picture, &boxes, &middles, &layout, &request.notes);
+        Drawing {
+            picture,
+            request,
+            layout,
+            outside,
+            all,
+        }
     }
 
     /// The routes of all lines: the ones that show first, then their words,
@@ -183,6 +127,36 @@ impl<'a> Drawing<'a> {
         let mut taken = self.taken();
         for rect in &taken {
             router.block(rect);
+        }
+        router.direct = self.request.repository.is_some();
+        if self.request.inside.is_some() {
+            router.direct = true;
+            router.is_long = self.request.items.len() > inside::ROWS;
+            // No line passes the boxes of the path.
+            router.block(&Rect {
+                x: 0,
+                y: 0,
+                width,
+                height: outside::TOP - 2 * GRID,
+            });
+        }
+        if self.request.repository.is_some() {
+            // No line passes the head.
+            router.block(&Rect {
+                x: 0,
+                y: 0,
+                width,
+                height: 3 * GRID,
+            });
+            // A line passes beside a folder that has none of its ends.
+            router.closed = true;
+            // Only the ways into the programs are at the left.
+            router.avoid(&Rect {
+                x: 0,
+                y: 0,
+                width: outside::LEFT - 2 * GRID,
+                height,
+            });
         }
         let frames = self.frames();
         for frame in &frames {
@@ -220,12 +194,24 @@ impl<'a> Drawing<'a> {
         // The lines back to the folder of the routes are first: between two
         // columns with many lines, their word needs its place.
         let whole = self.layout.boxes.iter().find(|placed| placed.item.whole);
-        let is_back = |from: &StableName, to: &StableName| {
-            whole.is_some_and(|whole| {
-                let from = ends.get(from).filter(|from| !from.frame);
-                *to == whole.item.part && from.is_some_and(|from| from.rect.x > whole.rect.x)
-            })
+        // The lines to the libraries are first too: a program says beside itself
+        // how many it asks (33j).
+        let is_first = |to: &StableName| {
+            let mut boxes = self.layout.boxes.iter();
+            let is_large = |own: &Placed| own.item.look == Look::Large;
+            self.request.repository.is_some()
+                && boxes.any(|own| own.item.part == *to && !is_large(own))
         };
+        let is_back = |from: &StableName, to: &StableName| {
+            is_first(to)
+                || whole.is_some_and(|whole| {
+                    let from = ends.get(from).filter(|from| !from.frame);
+                    *to == whole.item.part && from.is_some_and(|from| from.rect.x > whole.rect.x)
+                })
+        };
+        let all_ends = self.picture.lines.iter();
+        let on_cards = all_ends.map(|line| (&line.from, &line.to));
+        let on_cards = self.request.on_cards(on_cards);
         for (quiet, back) in [(false, true), (false, false), (true, false)] {
             // The line to the answer first, then by the order of the path.
             let mut order: Vec<(usize, usize)> = Vec::new();
@@ -239,12 +225,14 @@ impl<'a> Drawing<'a> {
             }
             order.sort_unstable();
             let first = lines.len();
+            router.quiet = quiet;
             for &(_, at) in &order {
                 let line = &self.picture.lines[at];
                 let route = ends
                     .get(&line.from)
-                    .zip(ends.get(&line.to))
-                    .and_then(|(from, to)| router.route(from, to))
+                    .zip(self.end_of(at, &line.to, &ends))
+                    .filter(|_| !on_cards.contains(&at))
+                    .and_then(|(from, to)| router.route(from, &to))
                     .unwrap_or_default();
                 let route = self.to_borders(route, &line.from, &line.to);
                 lines.push(route.clone());
@@ -278,6 +266,20 @@ impl<'a> Drawing<'a> {
     /// The line from the left into the way in, with its word outside the
     /// frame of the App.
     fn request_line(&self) -> Option<Arrival> {
+        if let Some(inside) = &self.request.inside {
+            // To the folder, when no box has a line of its own (33i).
+            let mut boxes = self.layout.boxes.iter();
+            let is_said = boxes.any(|placed| placed.item.declares);
+            let y = self.layout.frame.y + 2 * GRID;
+            return (inside.urls > 0 && !is_said).then(|| Arrival {
+                part: None,
+                route: vec![(GRID, y), (self.layout.frame.x, y)],
+                word: request_word(y),
+            });
+        }
+        if self.request.repository.is_some() {
+            return None;
+        }
         let mut boxes = self.layout.boxes.iter();
         let large = boxes.find(|placed| {
             placed.item.look == Look::Large && placed.item.stations.contains(&Station::WayIn)

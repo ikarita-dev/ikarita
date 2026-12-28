@@ -3,13 +3,14 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Map, Role, StableName};
+use ikarita_model::{Map, Part, Relation, Role, StableName, TableAccess};
 
 use super::changed::More;
 use super::items::is_folder;
 use super::lines::{Boxes, Pairs};
 use super::{Item, LineLook, Look, all_items};
 use crate::levels::Index;
+use crate::reach::Onward;
 use crate::run::ReaderFacts;
 
 mod below;
@@ -35,6 +36,110 @@ pub struct Work {
     pub functions: BTreeMap<(String, String), usize>,
     /// The tables that each file asks, the most asked first.
     pub tables: BTreeMap<String, Vec<String>>,
+    /// The tables that each file reads and writes itself (33i).
+    pub asked: BTreeMap<String, BTreeMap<String, Access>>,
+    /// The tables that each class of a model stands for (33f): this does not
+    /// say which code reads or writes them.
+    pub models: BTreeMap<String, BTreeMap<String, Access>>,
+    /// The files that a request passes from one to the next (33i).
+    pub steps: BTreeMap<String, BTreeSet<String>>,
+    /// The files that only say which tables there are, with their number.
+    pub schemas: BTreeMap<String, usize>,
+    /// The number of the tables of each App.
+    pub counts: BTreeMap<StableName, usize>,
+    /// What each file asks through the ones after it (33i).
+    pub onward: Onward,
+}
+
+/// What the code does with a table.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Access {
+    pub reads: bool,
+    pub writes: bool,
+}
+
+impl Access {
+    pub(super) fn and(self, other: Access) -> Access {
+        Access {
+            reads: self.reads || other.reads,
+            writes: self.writes || other.writes,
+        }
+    }
+
+    /// The word of a line.
+    pub(super) fn verb(self) -> Option<&'static str> {
+        match (self.reads, self.writes) {
+            (true, true) => Some("reads and writes"),
+            (true, false) => Some("reads"),
+            (false, true) => Some("writes"),
+            (false, false) => None,
+        }
+    }
+
+    /// The word beside the name of a table.
+    pub(super) fn state(self) -> &'static str {
+        match (self.reads, self.writes) {
+            (true, true) => "read and written",
+            (false, true) => "written",
+            (true, false) => "read",
+            (false, false) => "",
+        }
+    }
+}
+
+impl Work {
+    /// True for an App whose folders have the picture of 33i.
+    pub(super) fn opens(&self, app: &Part) -> bool {
+        let stacks = ["Next.js app", "Rails app", "Rails engine"];
+        stacks.contains(&app.word.as_str())
+    }
+
+    /// True when no request goes from one file to the other: the code only
+    /// names a type or the schema. A file with no step at all is not known.
+    pub(super) fn only_names(&self, from: &str, to: &str) -> bool {
+        let steps = self.steps.get(from);
+        self.schemas.contains_key(to) || steps.is_some_and(|own| !own.contains(to))
+    }
+}
+
+/// The steps and the tables of the files, for the pictures of the folders.
+fn files(found: &mut Work, all: &[ReaderFacts]) {
+    for own in all.iter().flat_map(|own| &own.facts.steps) {
+        let (from, to) = (&own.from.path, &own.to.path);
+        if from != to {
+            let own = found.steps.entry(from.clone()).or_default();
+            own.insert(to.clone());
+        }
+    }
+    // The file of a schema has the tables, and it asks none of them.
+    let schemas = all.iter().flat_map(|own| &own.facts.schemas);
+    let schemas: BTreeSet<(&str, Option<u32>)> = schemas
+        .map(|place| (place.path.as_str(), place.line))
+        .collect();
+    for own in all.iter().flat_map(|own| &own.facts.tables) {
+        if schemas.contains(&(own.place.path.as_str(), own.place.line)) {
+            continue;
+        }
+        let tables = found.asked.entry(own.from.path.clone()).or_default();
+        let access = tables.entry(own.table.clone()).or_default();
+        match own.access {
+            TableAccess::Read => access.reads = true,
+            TableAccess::Write => access.writes = true,
+        }
+    }
+    let only = |path: &&str| !found.asked.contains_key(*path);
+    let mut paths: BTreeMap<String, usize> = BTreeMap::new();
+    for path in schemas.iter().map(|(path, _)| *path).filter(only) {
+        *paths.entry(path.to_owned()).or_default() += 1;
+    }
+    found.schemas = paths;
+    for own in all.iter().flat_map(|own| &own.facts.model_tables) {
+        let path = &own.path;
+        if !found.schemas.contains_key(path) {
+            let tables = found.models.entry(path.clone()).or_default();
+            tables.insert(own.table.clone(), Access::default());
+        }
+    }
 }
 
 /// The work of the files, from the facts of the readers.
@@ -47,6 +152,7 @@ pub(crate) fn work(all: &[ReaderFacts]) -> Work {
             .collect(),
         ..Work::default()
     };
+    files(&mut found, all);
     if found.sign_ins.is_empty() {
         return found;
     }
@@ -121,7 +227,8 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) -> bool {
         .into_iter()
         .filter(closed)
         .filter_map(|item| {
-            let files = Files::new(index, index.find(&item.part)?, work);
+            let relations = index.map.relations.iter();
+            let files = Files::new(index, index.find(&item.part)?, work, relations);
             Some((files.weight()?, Reverse(&item.part), files))
         });
     let Some((_, Reverse(part), files)) = found.max_by_key(|(weight, name, _)| (*weight, *name))
@@ -141,6 +248,21 @@ pub(super) fn open(items: &mut [Item], index: &Index, work: &Work) -> bool {
         item.opened = Some(opened);
     }
     true
+}
+
+/// The rows of a folder when it is the open one of the helpers: none when it
+/// hides no way to a service.
+pub(super) fn rows_of<'a>(
+    index: &'a Index<'a>,
+    at: usize,
+    work: &'a Work,
+    relations: impl Iterator<Item = &'a Relation>,
+) -> Vec<Item> {
+    let files = Files::new(index, at, work, relations);
+    match files.weight() {
+        Some(_) => files.rows().0,
+        None => Vec::new(),
+    }
 }
 
 /// The rows of the open folder of a picture.
@@ -212,7 +334,7 @@ fn files_in(index: &Index, at: usize) -> Vec<usize> {
     let mut found = Vec::new();
     let mut next = index.children[at].clone();
     while let Some(at) = next.pop() {
-        if is_folder(index.part(at)) {
+        if index.is_folder(at) || is_folder(index.part(at)) {
             next.extend(&index.children[at]);
         } else {
             found.push(at);

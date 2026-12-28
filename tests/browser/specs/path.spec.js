@@ -3,7 +3,7 @@
 // folder in it (19d, need 13; D243).
 
 const { test, expect } = require('../support/test');
-const { pages, snapshot, canonical, open, goTo, selectBox, shown } = require('../support/page');
+const { pages, complete, canonical, open, goTo, selectBox, shown } = require('../support/page');
 const { NAME } = require('../support/repo');
 
 const WEB = 'js-app:web';
@@ -18,7 +18,7 @@ test('a click on a part whose only content is a folder goes to the content of th
   await open(page, pages().jsSteps);
   await inside(page, WEB).click();
   expect(await shown(page)).toMatchObject({ open: APP, sel: null, hash: `open=${APP}` });
-  expect(await crumbs(page)).toEqual(['shop', 'Vite website web', 'folder src', 'folder app']);
+  expect(await crumbs(page)).toEqual(['repository shop', 'Vite website web', 'folder src', 'folder app']);
   await expect(page.locator('#aside .row.open')).toHaveAttribute('data-key', APP);
   await expect(page.locator('#live')).toHaveText('folder app, 2 parts inside');
   // Back goes to the click, and Forward to the content again.
@@ -69,13 +69,13 @@ test('Escape goes back to the box of the click, and a step of the path shows tha
 });
 
 test('a part with one part in it still opens itself', async ({ page }) => {
-  const data = snapshot(pages().shop);
-  const only = data.levels.filter((item) => item.open !== null && item.data.parts.length === 1);
+  const data = complete(pages().shop);
+  const only = data.levels.filter((item) => item.open !== null && item.parts.length === 1);
   expect(only.length).toBeGreaterThan(0);
   for (const item of only) {
     // The level whose picture has the box: a folder of the page can hold
     // a top part (crate:shop-admin and its binary, D366).
-    const parent = data.levels.find((level) => level.places.boxes.some((place) => place.part === item.open)).open;
+    const parent = data.levels.find((level) => level.boxes.some((place) => place.part === item.open)).open;
     await open(page, pages().shop, canonical({ open: parent }, data.homeOpen));
     await inside(page, item.open).click();
     expect((await shown(page)).open).toBe(item.open);
@@ -84,12 +84,12 @@ test('a part with one part in it still opens itself', async ({ page }) => {
 
 test('no text, tip or label of the page has the word "level"', async ({ page }) => {
   for (const name of ['shop', 'jsSteps', 'limits']) {
-    const data = snapshot(pages()[name]);
+    const data = complete(pages()[name]);
     await open(page, pages()[name], 'open=');
     await page.click('#facts .legend-button');
-    for (const { open: part, places } of data.levels) {
+    for (const { open: part, boxes } of data.levels) {
       for (const view of ['structure', 'change', 'impact']) {
-        const { part: sel } = places.boxes.find((place) => !place.changeOnly);
+        const { part: sel } = boxes[0];
         await goTo(page, canonical({ view, open: part, sel: view === 'change' ? null : sel }, data.homeOpen));
         const found = await page.evaluate(() => {
           const texts = [document.title, document.body.textContent];
@@ -111,8 +111,8 @@ test('the head of the first picture is the name of the repository and its number
   await expect(page.locator('#map .path-box .label')).toHaveText(['shop']);
   await expect(page.locator('#title')).toHaveCount(0);
   expect(await page.title()).toBe(`${NAME} — shop`);
-  await expect(page.locator('#path')).toHaveText('shop');
-  await expect(page.locator('#path .path-root')).toHaveAttribute('title', 'The top of the repository');
+  await expect(page.locator('#path')).toHaveText('repository shop');
+  await expect(page.locator('#path .crumb')).toHaveAttribute('title', 'Go to the top of the repository');
 });
 
 test('"N inside" is green in ink and the strong accent in paper, with contrast in each view', async ({ page }) => {
@@ -150,7 +150,6 @@ test('a chip shows only an output that the word does not say', async ({ page }) 
   await open(page, pages().jsServed, 'open=');
   await expect(box(page, WEB).locator('.kind')).toHaveText('Vite website');
   await expect(box(page, WEB).locator('.chip')).toHaveCount(0);
-  await expect(box(page, 'crate:shop-worker').locator('.chip').first()).toBeVisible();
   await selectBox(page, WEB);
   await expect(page.locator('.card .card-kind .chip')).toHaveCount(0);
   await open(page, pages().jsSteps);

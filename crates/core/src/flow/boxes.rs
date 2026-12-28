@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{Interface, Map, Output, Part, StableName};
 
 use super::source::{OTHERS, inside, joined};
-use super::texts::{aside, count, main_tables, url_starts};
+use super::texts::{ROOM, aside, count, main_tables, url_starts};
 use super::{Column, FlowBox, folder_box};
 
 /// The part with this name.
@@ -187,7 +187,7 @@ fn lines(child: &Child, column: Column, most: &BTreeMap<&str, usize>) -> Vec<Str
             );
         }
     } else {
-        lines.extend(url_starts(&child.urls));
+        lines.extend(url_starts(&child.urls, ROOM));
         if let Some(main) = main_tables(&format!("{number}: "), &child.tables, most) {
             lines.push(main);
         } else if !child.tables.is_empty() {

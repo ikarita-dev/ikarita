@@ -111,6 +111,7 @@ impl Facts {
         sort_unique(&mut self.variables);
         sort_unique(&mut self.tables);
         sort_unique(&mut self.model_tables);
+        sort_unique(&mut self.schemas);
         sort_unique(&mut self.open_queries);
         sort_unique(&mut self.tables_made);
         sort_unique(&mut self.sign_ins);

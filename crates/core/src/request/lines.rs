@@ -14,7 +14,7 @@ use crate::levels::Index;
 const SENDS: &str = "sends e-mails";
 
 /// The most jobs with a line to one box.
-const JOBS: usize = 3;
+pub(crate) const JOBS: usize = 3;
 
 /// The lines of one map in the picture: for each pair of boxes, the numbers
 /// of the relations behind the line.

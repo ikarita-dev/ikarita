@@ -2,78 +2,71 @@
   "now": [
     {
       "open": null,
-      "width": 771,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 711,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 684,
+      "height": 474,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 12,
+        "width": 232,
         "height": 28,
         "text": "ruby-rails-esbuild · 4 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "ruby-rails-esbuild",
-          "x": 208.8,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        }
-      ],
-      "contains": "M291 64C291 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "js-app:cli-site",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "cli-site",
+          "text": "1 page",
+          "kind": "website"
         },
         {
           "part": "ruby-app:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 156,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": ".",
+          "text": "The phone desk: calls between the support team and the customers.\n1 page",
+          "kind": "Rails app"
         },
         {
           "part": "service:anthropic",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 300,
+          "width": 192,
+          "height": 54
         },
         {
           "part": "service:twilio",
-          "band": "store",
+          "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 1,
+          "x": 168,
+          "y": 396,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -81,50 +74,90 @@
           "from": "ruby-app:.",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M371.2 298C371.2 321.5 172 321.5 172 345",
+          "path": "M264 240L264 293",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 264,
+            "y": 300,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 274
           }
         },
         {
           "from": "ruby-app:.",
           "to": "service:twilio",
           "removed": false,
-          "path": "M448.8 298C448.8 321.5 410 321.5 410 345",
+          "path": "M156 240L156 402Q156 408 162 408L161 408",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 168,
+            "y": 408,
+            "direction": "right"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 44,
+            "y": 328
           }
         }
       ],
+      "request": {
+        "part": "js-app:cli-site",
+        "path": "M12 96L101 96",
+        "arrow": {
+          "x": 108,
+          "y": 96,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 87
+        },
+        "others": [
+          {
+            "part": "ruby-app:.",
+            "path": "M12 204L101 204",
+            "arrow": {
+              "x": 108,
+              "y": 204,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 189
+            }
+          }
+        ]
+      },
       "quiet": {
-        "width": 165,
+        "width": 168,
         "boxes": [
           [
             "app",
-            552,
-            182,
+            492,
+            60,
             "14 parts inside"
           ],
           [
             "config",
-            552,
-            232,
+            492,
+            110,
             "1 file"
           ],
           [
             "public",
-            552,
-            282,
+            492,
+            160,
             "3 files"
           ],
           [
             "test/javascript",
-            552,
-            332
+            492,
+            210
           ]
         ]
       }
@@ -184,20 +217,20 @@
     },
     {
       "open": "js-folder:app/javascript",
-      "width": 591,
-      "height": 630,
-      "rowCount": 5,
+      "width": 602,
+      "height": 558,
+      "rowCount": 2,
       "frame": {
-        "x": 95.8,
-        "y": 134,
-        "width": 398.8,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 480,
+        "height": 336,
+        "heightNow": 336
       },
       "head": {
-        "x": 109.8,
-        "y": 148,
-        "width": 264.8,
+        "x": 108,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "browser code javascript · 2 inside"
       },
@@ -205,224 +238,104 @@
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
+          "x": 58.8,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.4,
-          "y": 30,
+          "x": 257.2,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 334.4,
-          "y": 30,
+          "x": 363.2,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "js-folder:app/javascript",
           "text": "javascript",
-          "x": 440.4,
-          "y": 30,
+          "x": 469.2,
+          "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M500.4 64C500.4 95 242.2 95 242.2 126L242.2 142L242.2 148",
+      "contains": "M529.2 58V84",
       "boxes": [
         {
           "part": "js-file:app/javascript/application.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 193.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 408,
+          "height": 54,
+          "look": "small",
+          "name": "application.js",
+          "aside": "The entry of the browser code: it starts the controllers."
         },
         {
           "part": "js-folder:app/javascript/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 193.2,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "service:anthropic",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 102.1,
-          "y": 546,
-          "width": 180.2,
-          "height": 54
-        },
-        {
-          "part": "service:twilio",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 316.3,
-          "y": 546,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-file:app/javascript/application.js",
-          "to": "js-folder:app/javascript/controllers",
-          "removed": false,
-          "path": "M295.2 298L295.2 345",
-          "arrow": {
-            "x": 295.2,
-            "y": 352,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "js-folder:app/javascript/controllers",
-          "to": "service:anthropic",
-          "removed": false,
-          "path": "M256.4 448L256.4 468L256.4 484C256.4 511.5 192.2 511.5 192.2 539",
-          "arrow": {
-            "x": 192.2,
-            "y": 546,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "js-folder:app/javascript/controllers",
-          "to": "service:twilio",
-          "removed": false,
-          "path": "M334 448L334 468L334 484C334 511.5 402.3 511.5 402.3 539",
-          "arrow": {
-            "x": 402.3,
-            "y": 546,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "js-folder:app/javascript/controllers",
-      "width": 735,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 106.1,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 120.1,
-        "y": 256,
-        "width": 228.8,
-        "height": 28,
-        "text": "folder controllers · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "ruby-folder:app",
-          "text": "app",
-          "x": 334.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/javascript",
-          "text": "javascript",
-          "x": 440.4,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
-          "name": "js-folder:app/javascript/controllers",
-          "text": "controllers",
-          "x": 576.4,
-          "y": 30,
-          "width": 127.8,
-          "height": 34
-        }
-      ],
-      "contains": "M640.3 64C640.3 87 493.7 87 493.7 110L493.7 180C493.7 207 234.5 207 234.5 234L234.5 250L234.5 256",
-      "boxes": [
-        {
-          "part": "js-file:app/javascript/application.js",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 257.5,
-          "y": 118,
-          "width": 219.2,
-          "height": 54
-        },
-        {
-          "part": "js-file:app/javascript/controllers/summary_controller.js",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 146.1,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 216,
+          "width": 408,
+          "height": 180,
+          "look": "frame",
+          "name": "controllers/"
         },
         {
           "part": "js-file:app/javascript/controllers/phone_controller.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 384.1,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 261,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "phone_controller.js",
+          "text": "sends messages",
+          "aside": "Calls a customer from the browser."
+        },
+        {
+          "part": "js-file:app/javascript/controllers/summary_controller.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 321,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "summary_controller.js",
+          "text": "asks a service",
+          "aside": "Writes a short summary of a call."
         },
         {
           "part": "service:anthropic",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 174,
-          "y": 504,
-          "width": 180.2,
+          "row": 1,
+          "x": 120,
+          "y": 480,
+          "width": 192,
           "height": 54
         },
         {
@@ -430,10 +343,10 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 388.2,
-          "y": 504,
-          "width": 172,
+          "row": 1,
+          "x": 348,
+          "y": 480,
+          "width": 180,
           "height": 54
         }
       ],
@@ -442,36 +355,294 @@
           "from": "js-file:app/javascript/application.js",
           "to": "js-file:app/javascript/controllers/phone_controller.js",
           "removed": false,
-          "path": "M367.1 172C367.1 203 451.6 203 451.6 234L451.6 250L451.6 248L451.6 292C451.6 297.5 486.1 297.5 486.1 303",
+          "path": "M132 183L132 268Q132 276 140 276L149 276",
           "arrow": {
-            "x": 486.1,
-            "y": 310,
-            "direction": "down"
+            "x": 156,
+            "y": 276,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 140,
+            "y": 209
           }
+        },
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M324 183L324 209",
+          "arrow": {
+            "x": 324,
+            "y": 216,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "js-file:app/javascript/controllers/phone_controller.js",
           "to": "service:twilio",
           "removed": false,
-          "path": "M486.1 406L486.1 426L486.1 442C486.1 469.5 474.2 469.5 474.2 497",
+          "path": "M492 300L498 300Q504 300 504 306L504 473",
           "arrow": {
-            "x": 474.2,
-            "y": 504,
+            "x": 504,
+            "y": 480,
             "direction": "down"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 392,
+            "y": 388
           }
         },
         {
           "from": "js-file:app/javascript/controllers/summary_controller.js",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M248.1 406L248.1 426L248.1 442C248.1 469.5 264.1 469.5 264.1 497",
+          "path": "M300 375L300 473",
           "arrow": {
-            "x": 264.1,
-            "y": 504,
+            "x": 300,
+            "y": 480,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 308,
+            "y": 437
+          }
+        },
+        {
+          "from": "js-folder:app/javascript/controllers",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M288 396L288 473",
+          "arrow": {
+            "x": 288,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/javascript/controllers",
+          "to": "service:twilio",
+          "removed": false,
+          "path": "M360 396L360 473",
+          "arrow": {
+            "x": 360,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/javascript/controllers",
+      "width": 1214,
+      "height": 414,
+      "rowCount": 2,
+      "frame": {
+        "x": 660,
+        "y": 84,
+        "width": 408,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 684,
+        "y": 94,
+        "width": 239,
+        "height": 28,
+        "text": "folder controllers · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "ruby-rails-esbuild",
+          "x": 526.9,
+          "y": 24,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "ruby-app:.",
+          "text": ".",
+          "x": 725.3,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 831.3,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/javascript",
+          "text": "javascript",
+          "x": 937.3,
+          "y": 24,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/javascript/controllers",
+          "text": "controllers",
+          "x": 1073.3,
+          "y": 24,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M1137.2 58V70H1044V84",
+      "boxes": [
+        {
+          "part": "js-file:app/javascript/application.js",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "app/javascript/application.js",
+          "text": "uses phone_controller.js"
+        },
+        {
+          "part": "js-file:app/javascript/controllers/phone_controller.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 696,
+          "y": 129,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "phone_controller.js",
+          "text": "sends messages",
+          "aside": "Calls a customer from the browser."
+        },
+        {
+          "part": "js-file:app/javascript/controllers/summary_controller.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 696,
+          "y": 189,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "summary_controller.js",
+          "text": "asks Anthropic",
+          "aside": "Writes a short summary of a call."
+        },
+        {
+          "part": "service:anthropic",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 660,
+          "y": 336,
+          "width": 192,
+          "height": 54
+        },
+        {
+          "part": "service:twilio",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 888,
+          "y": 336,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-file:app/javascript/controllers/phone_controller.js",
+          "removed": false,
+          "path": "M552 144L689 144",
+          "arrow": {
+            "x": 696,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 609,
+            "y": 135
+          }
+        },
+        {
+          "from": "js-file:app/javascript/controllers/phone_controller.js",
+          "to": "service:twilio",
+          "removed": false,
+          "path": "M1032 168L1038 168Q1044 168 1044 174L1044 329",
+          "arrow": {
+            "x": 1044,
+            "y": 336,
+            "direction": "down"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 932,
+            "y": 256
+          }
+        },
+        {
+          "from": "js-file:app/javascript/controllers/summary_controller.js",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M840 243L840 329",
+          "arrow": {
+            "x": 840,
+            "y": 336,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 848,
+            "y": 293
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-app:.",
@@ -611,20 +782,20 @@
     },
     {
       "open": "ruby-folder:app",
-      "width": 820,
-      "height": 630,
-      "rowCount": 5,
+      "width": 960,
+      "height": 660,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 552,
+        "height": 528,
+        "heightNow": 528
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 4 inside"
       },
@@ -632,83 +803,148 @@
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 221.8,
-          "y": 30,
+          "x": 171.8,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 420.2,
-          "y": 30,
+          "x": 370.2,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 526.2,
-          "y": 30,
+          "x": 476.2,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M562.2 64C562.2 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M512.2 58V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 480,
+          "height": 156,
+          "look": "frame",
+          "name": "controllers/"
+        },
+        {
+          "part": "ruby-file:app/controllers/application_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "application_controller.rb"
+        },
+        {
+          "part": "ruby-file:app/controllers/calls_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 213,
+          "width": 408,
+          "height": 54,
+          "look": "small",
+          "name": "calls_controller.rb",
+          "aside": "Starts and lists the calls."
         },
         {
           "part": "js-folder:app/javascript",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 312,
+          "width": 480,
+          "height": 180,
+          "look": "frame",
+          "name": "javascript/"
         },
         {
-          "part": "template-folder:app/views",
+          "part": "js-file:app/javascript/application.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 357,
+          "width": 408,
+          "height": 54,
+          "look": "small",
+          "name": "application.js",
+          "aside": "The entry of the browser code: it starts the controllers."
+        },
+        {
+          "part": "js-folder:app/javascript/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 441,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "controllers/",
+          "text": "2 files"
         },
         {
           "part": "ruby-folder:app/models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 513,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "models/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:app/views",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 549,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "views/",
+          "text": "3 files"
         },
         {
           "part": "service:anthropic",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 216.9,
-          "y": 546,
-          "width": 180.2,
+          "row": 1,
+          "x": 744,
+          "y": 84,
+          "width": 192,
           "height": 54
         },
         {
@@ -716,76 +952,161 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 431.1,
-          "y": 546,
-          "width": 172,
+          "row": 1,
+          "x": 744,
+          "y": 180,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "js-file:app/javascript/application.js",
+          "to": "js-folder:app/javascript/controllers",
+          "removed": false,
+          "path": "M360 411L360 434",
+          "arrow": {
+            "x": 360,
+            "y": 441,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 368,
+            "y": 430
+          }
+        },
+        {
           "from": "js-folder:app/javascript",
           "to": "service:anthropic",
           "removed": false,
-          "path": "M371.2 298C371.2 321 291 321 291 344L291 456L291 468L291 484C291 511.5 307 511.5 307 539",
+          "path": "M600 348L640 348Q648 348 648 340L648 140Q648 132 656 132L737 132",
           "arrow": {
-            "x": 307,
-            "y": 546,
-            "direction": "down"
-          }
+            "x": 744,
+            "y": 132,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "js-folder:app/javascript",
           "to": "service:twilio",
           "removed": false,
-          "path": "M448.8 298C448.8 321 529 321 529 344L529 456L529 468L529 484C529 511.5 549.8 511.5 549.8 539",
+          "path": "M600 360L712 360Q720 360 720 352L720 236Q720 228 728 228L737 228",
           "arrow": {
-            "x": 549.8,
-            "y": 546,
-            "direction": "down"
+            "x": 744,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/javascript/controllers",
+          "to": "service:anthropic",
+          "removed": false,
+          "path": "M564 456L652 456Q660 456 660 448L660 140Q660 132 668 132L737 132",
+          "arrow": {
+            "x": 744,
+            "y": 132,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 668,
+            "y": 196
+          }
+        },
+        {
+          "from": "js-folder:app/javascript/controllers",
+          "to": "service:twilio",
+          "removed": false,
+          "path": "M552 441L552 428Q552 420 560 420L664 420Q672 420 672 412L672 236Q672 228 680 228L737 228",
+          "arrow": {
+            "x": 744,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 440,
+            "y": 428
+          }
+        },
+        {
+          "from": "ruby-file:app/controllers/calls_controller.rb",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M564 252L604 252Q612 252 612 260L612 522Q612 528 606 528L607 528",
+          "arrow": {
+            "x": 600,
+            "y": 528,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 574,
+            "y": 304
           }
         },
         {
           "from": "ruby-folder:app/controllers",
           "to": "ruby-folder:app/models",
           "removed": false,
-          "path": "M172 298C172 321.5 410 321.5 410 345",
+          "path": "M132 288L132 506",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 132,
+            "y": 513,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "ruby-folder:app/models",
           "to": "service:twilio",
           "removed": false,
-          "path": "M410 448L410 468L410 484C410 511.5 484.4 511.5 484.4 539",
+          "path": "M588 513L588 508Q588 504 592 504L724 504Q732 504 732 496L732 234Q732 228 738 228L737 228",
           "arrow": {
-            "x": 484.4,
-            "y": 546,
-            "direction": "down"
+            "x": 744,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 740,
+            "y": 370
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/controllers",
-      "width": 599,
-      "height": 480,
-      "rowCount": 4,
+      "width": 900,
+      "height": 276,
+      "rowCount": 1,
       "frame": {
-        "x": 38.1,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 52.1,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 94,
+        "width": 232,
         "height": 28,
         "text": "Rails controllers · 2 inside"
       },
@@ -793,102 +1114,142 @@
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
+          "x": 12,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.4,
-          "y": 30,
+          "x": 210.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 334.4,
-          "y": 30,
+          "x": 316.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/controllers",
           "text": "controllers",
-          "x": 440.4,
-          "y": 30,
+          "x": 422.4,
+          "y": 24,
           "width": 127.8,
           "height": 34
         }
       ],
-      "contains": "M504.3 64C504.3 95 162.9 95 162.9 126L162.9 142L162.9 148",
+      "contains": "M486.3 58V70H408V84",
       "boxes": [
         {
           "part": "ruby-file:app/controllers/application_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 78.1,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "application_controller.rb"
         },
         {
           "part": "ruby-file:app/controllers/calls_controller.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 316.1,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 165,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "calls_controller.rb",
+          "aside": "Starts and lists the calls."
         },
         {
           "part": "ruby-folder:app/models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 213.1,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 540,
+          "y": 84,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "app/models/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "ruby-file:app/models/call.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "call.rb",
+          "text": "sends messages"
         }
       ],
       "lines": [
         {
           "from": "ruby-file:app/controllers/calls_controller.rb",
-          "to": "ruby-folder:app/models",
+          "to": "ruby-file:app/models/call.rb",
           "removed": false,
-          "path": "M418.1 298L418.1 318L418.1 334C418.1 361.5 299.1 361.5 299.1 389",
+          "path": "M396 204L580 204Q588 204 588 196L588 166",
           "arrow": {
-            "x": 299.1,
-            "y": 396,
-            "direction": "down"
+            "x": 588,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 477,
+            "y": 195
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "ruby-folder:app/models",
-      "width": 582,
-      "height": 588,
-      "rowCount": 5,
+      "width": 988,
+      "height": 390,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 564,
+        "y": 84,
+        "width": 324,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 185.6,
+        "x": 588,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "Rails models · 2 inside"
       },
@@ -896,124 +1257,170 @@
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 41.4,
-          "y": 30,
+          "x": 476.4,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 239.8,
-          "y": 30,
+          "x": 674.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 345.8,
-          "y": 30,
+          "x": 780.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app/models",
           "text": "models",
-          "x": 451.8,
-          "y": 30,
+          "x": 886.8,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M496.2 64C496.2 87 405.9 87 405.9 110L405.9 180C405.9 207 136.8 207 136.8 234L136.8 250L136.8 256",
+      "contains": "M931.2 58V70H864V84",
       "boxes": [
         {
           "part": "ruby-folder:app/controllers",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 193.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/calls_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "calls_controller.rb",
+          "text": "uses call.rb"
         },
         {
           "part": "ruby-file:app/models/application_record.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb"
         },
         {
           "part": "ruby-file:app/models/call.rb",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 165,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "call.rb",
+          "text": "sends messages",
+          "aside": "One phone call with a customer."
         },
         {
           "part": "service:twilio",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 205,
-          "y": 504,
-          "width": 172,
+          "row": 1,
+          "x": 636,
+          "y": 312,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "ruby-file:app/models/call.rb",
-          "to": "service:twilio",
+          "from": "ruby-file:app/controllers/calls_controller.rb",
+          "to": "ruby-file:app/models/call.rb",
           "removed": false,
-          "path": "M410 406L410 426L410 442C410 469.5 291 469.5 291 497",
+          "path": "M420 192L593 192",
           "arrow": {
-            "x": 291,
-            "y": 504,
-            "direction": "down"
+            "x": 600,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 495,
+            "y": 183
           }
         },
         {
-          "from": "ruby-folder:app/controllers",
-          "to": "ruby-file:app/models/call.rb",
+          "from": "ruby-file:app/models/call.rb",
+          "to": "service:twilio",
           "removed": false,
-          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M720 219L720 305",
           "arrow": {
-            "x": 410,
-            "y": 310,
+            "x": 720,
+            "y": 312,
             "direction": "down"
+          },
+          "word": {
+            "text": "sends messages",
+            "x": 728,
+            "y": 269
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:app/views",
-      "width": 552,
-      "height": 328,
-      "rowCount": 3,
+      "width": 516,
+      "height": 276,
+      "rowCount": 1,
       "frame": {
-        "x": 105.1,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 119.1,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "templates views · 1 inside"
       },
@@ -1021,68 +1428,96 @@
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
+          "x": 12.3,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.4,
-          "y": 30,
+          "x": 210.7,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 334.4,
-          "y": 30,
+          "x": 316.7,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "template-folder:app/views",
           "text": "views",
-          "x": 440.4,
-          "y": 30,
+          "x": 422.7,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M480.9 64C480.9 95 222.7 95 222.7 126L222.7 142L222.7 148",
+      "contains": "M463.2 58V70H408V84",
       "boxes": [
         {
           "part": "template-folder:app/views/pwa",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 173.7,
-          "y": 202,
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "pwa/"
+        },
+        {
+          "part": "js-file:app/views/pwa/service-worker.js",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
           "width": 204,
-          "height": 96
+          "height": 30,
+          "look": "small",
+          "name": "service-worker.js"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:app/views/pwa",
-      "width": 649,
-      "height": 328,
-      "rowCount": 3,
+      "width": 613,
+      "height": 216,
+      "rowCount": 1,
       "frame": {
-        "x": 160.8,
-        "y": 134,
-        "width": 326.8,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 174.8,
-        "y": 148,
-        "width": 192.8,
+        "x": 108,
+        "y": 94,
+        "width": 202,
         "height": 28,
         "text": "templates pwa · 1 inside"
       },
@@ -1090,59 +1525,74 @@
         {
           "name": null,
           "text": "ruby-rails-esbuild",
-          "x": 30,
-          "y": 30,
+          "x": 12,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "ruby-app:.",
           "text": ".",
-          "x": 228.4,
-          "y": 30,
+          "x": 210.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "ruby-folder:app",
           "text": "app",
-          "x": 334.4,
-          "y": 30,
+          "x": 316.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "template-folder:app/views",
           "text": "views",
-          "x": 440.4,
-          "y": 30,
+          "x": 422.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "template-folder:app/views/pwa",
           "text": "pwa",
-          "x": 546.4,
-          "y": 30,
+          "x": 528.4,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M582.4 64C582.4 95 271.2 95 271.2 126L271.2 142L271.2 148",
+      "contains": "M564.4 58V70H384V84",
       "boxes": [
         {
           "part": "js-file:app/views/pwa/service-worker.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 222.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "service-worker.js"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

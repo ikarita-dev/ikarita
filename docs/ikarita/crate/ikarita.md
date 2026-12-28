@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 55 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
 - [crate `ikarita-exec`](ikarita-exec.md) · exact · Cargo dependency, path in the code, and 18 relations of parts inside · [`Cargo.toml:88`](../../../Cargo.toml#L88)
 - [crate `ikarita-git`](ikarita-git.md) · exact · Cargo dependency, and 36 relations of parts inside · [`Cargo.toml:89`](../../../Cargo.toml#L89)
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 114 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 113 relations of parts inside · [`Cargo.toml:79`](../../../Cargo.toml#L79)
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:81`](../../../Cargo.toml#L81)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, and 1 relation of a part inside · [`Cargo.toml:83`](../../../Cargo.toml#L83)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency · [`Cargo.toml:85`](../../../Cargo.toml#L85)
@@ -57,7 +57,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 45 parts inside, 9 related parts outside and 277 relations.
+This part has 44 parts inside, 9 related parts outside and 274 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -115,7 +115,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::output`](ikarita/output.md) · Standard output and standard error (10a): the result on standard output, each error, warning and note on standard error with the prefix `<name>: `, colour only where it is allowed, and the items of `warnings` of the JSON result. · uses 4, used by 8
 - [module `ikarita::position`](ikarita/position.md) · The position text that `open` and `share` take (10a, "The position text"; 12f, "The text"): the strict check of its steps 1 to 4, and its canonical text, which becomes `start` of the snapshot (14a). · uses 2, used by 2
 - [module `ikarita::repository`](ikarita/repository.md) · The repository of a command (10a, "The repository"; 03a): git and its version, the root of the working folder, and the list of its files. · uses 4, used by 8
-- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 11, used by 3
+- [module `ikarita::snapshot`](ikarita/snapshot.md) · The snapshot (14a, "The snapshot"): the one JSON document that the interactive page draws. · uses 10, used by 3
 
 ### Row 10
 
@@ -131,7 +131,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita::folders_json`](ikarita/folders_json.md) · Puts the folders of the map into the page, with the boxes inside each folder and the number of relations between them. · uses 2, used by 1
 - [module `ikarita::json_edits`](ikarita/json_edits.md) · Finds the edits that make one JSON value from another one. · uses 0, used by 1
 - [module `ikarita::leaving`](ikarita/leaving.md) · Decides which new files a page or a share that leaves the computer must not name: each file in no commit, except the one that a part of code comes from and the file by which a reader finds an App. · uses 4, used by 2
-- [module `ikarita::levels_json`](ikarita/levels_json.md) · The JSON form of the levels (07b, "The lines of a level", "The data of a level for the views"): the names of the keys of 07b, in the form of the map data (02c). · uses 2, used by 1
 - [module `ikarita::place`](ikarita/place.md) · A file below a trusted folder, reached through the handle of each folder on its way (09a, 13a): no symbolic link is followed, so nothing is read, written or deleted outside of the trusted folder, also when a folder is replaced by a link during the run. · uses 0, used by 7
 - [module `ikarita::places_json`](ikarita/places_json.md) · The JSON form of the places (08a, "The output"; 08b, "The text form"): the names of the keys of 08a, in the form of the map data (02c), and each number in the text form of 08b. · uses 2, used by 1
 - [module `ikarita::reach_json`](ikarita/reach_json.md) · Writes, in the data of the page, the routes that reach each file. · uses 2, used by 1

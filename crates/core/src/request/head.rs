@@ -51,7 +51,12 @@ impl LevelPicture {
             })
             .collect();
         // A top folder with a part has the name of its row too.
-        if let Some(request) = &mut self.request {
+        let is_repository = {
+            let own = self.request.as_ref();
+            own.is_some_and(|own| own.repository.is_some())
+        };
+        let own = self.request.as_mut().filter(|_| !is_repository);
+        if let Some(request) = own {
             for item in &mut request.items {
                 let path = facts.folders.get(&item.part);
                 let row =
@@ -62,7 +67,8 @@ impl LevelPicture {
                 }
             }
         }
-        if let Some(request) = &mut self.request {
+        let own = self.request.as_mut().filter(|_| !is_repository);
+        if let Some(request) = own {
             for item in &mut request.items {
                 add_urls_in(facts, item);
                 find_arrivals(facts, item);
@@ -74,9 +80,16 @@ impl LevelPicture {
             let part = folder.part.and_then(|at| map.parts.get(at));
             part.map(|part| &part.name)
         };
+        let is_beside = |name: &StableName| {
+            let mut boxes = self.boxes.iter();
+            boxes.any(|item| item.band == Band::Beside && item.part == *name)
+        };
         self.quiet = top
             .folders
             .iter()
+            .filter(|folder| {
+                !is_repository || !drawn.iter().any(|(_, path)| is_below(folder, path))
+            })
             .filter(|folder| {
                 let is_folder = |name: &str| {
                     let path = name.strip_prefix(FOLDER_PREFIX);
@@ -88,6 +101,9 @@ impl LevelPicture {
                         || !drawn.iter().any(|(part, path)| {
                             has_box(folder, part, path) || carried(folder) == Some(&part.name)
                         }))
+                    && !drawn
+                        .iter()
+                        .any(|(part, path)| is_beside(&part.name) && has_box(folder, part, path))
             })
             .cloned()
             .collect();
@@ -114,6 +130,7 @@ impl LevelPicture {
             }
         }
         if (self.request.is_some() || self.flow.is_some())
+            && !is_repository
             && !top.files.is_empty()
             && let Some(head) = &mut self.head
             && let Some(at) = head.rfind(" · ")

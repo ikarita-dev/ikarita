@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "rust-one-crate",
-          "x": 78.6,
+          "x": 146.6,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "crate:shop-notes",
-          "text": "shop-notes",
-          "x": 245.8,
-          "y": 30,
-          "width": 120,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M305.8 64C305.8 95 160.2 95 160.2 126L160.2 142L160.2 148",
+      "contains": "M222.2 64C222.2 95 160.2 95 160.2 126L160.2 142L160.2 148",
       "boxes": [
         {
           "part": "dir:src",

@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-request-workshop",
-          "x": 499.9,
+          "x": 606.9,
           "y": 12,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/workshop",
-          "x": 706.1,
-          "y": 12,
-          "width": 198,
+          "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M805.1 46V60",
+      "contains": "M702 46V60",
       "boxes": [
         {
           "part": "dir:.",

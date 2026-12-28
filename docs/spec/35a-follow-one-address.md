@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T21:25:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T00:39:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -48,7 +48,9 @@ There is no new screen and no question (D851).
 
 # The picture
 
-The same first picture, with each box in the same place (D853).
+The same first picture, with each box in the same place (D853). `Follow` in the
+card of a part of an open folder stays on that folder when its picture has each
+step (33i, D1088).
 
 - **The way is strong:** the routes, the box of the code that answers, each
   box whose code uses a table, the box where the line to the store starts, the

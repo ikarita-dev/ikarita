@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-pattern-chi-route",
-          "x": 144.1,
+          "x": 255,
           "y": 12,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/chiroutes",
-          "x": 358.1,
-          "y": 12,
-          "width": 205.8,
+          "width": 198,
           "height": 34
         }
       ],
-      "contains": "M461 46V60",
+      "contains": "M354 46V60",
       "boxes": [
         {
           "part": "dir:.",

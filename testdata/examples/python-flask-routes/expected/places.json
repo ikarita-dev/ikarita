@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "python-flask-routes",
-          "x": 56.4,
+          "x": 112.7,
           "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": "library",
-          "x": 262.6,
-          "y": 30,
-          "width": 96.6,
+          "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M310.9 64C310.9 95 154.8 95 154.8 126L154.8 142L154.8 148",
+      "contains": "M207.8 64C207.8 95 154.8 95 154.8 126L154.8 142L154.8 148",
       "boxes": [
         {
           "part": "python-folder:library",
@@ -121,29 +113,21 @@
         {
           "name": null,
           "text": "python-flask-routes",
-          "x": 321.3,
+          "x": 377.6,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "library",
-          "x": 527.5,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "python-folder:library",
           "text": "library",
-          "x": 640.1,
+          "x": 583.8,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M688.4 64C688.4 95 144 95 144 126L144 142L144 148",
+      "contains": "M632.1 64C632.1 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "python-file:library/__init__.py",
@@ -272,18 +256,18 @@
     },
     {
       "open": "python-folder:library/api",
-      "width": 564,
+      "width": 451,
       "height": 586,
       "rowCount": 5,
       "frame": {
-        "x": 129.1,
+        "x": 72.8,
         "y": 242,
         "width": 305.2,
         "height": 342,
         "heightNow": 342
       },
       "head": {
-        "x": 143.1,
+        "x": 86.8,
         "y": 256,
         "width": 171.2,
         "height": 28,
@@ -299,7 +283,7 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
+          "name": "python-folder:library",
           "text": "library",
           "x": 236.2,
           "y": 30,
@@ -307,23 +291,15 @@
           "height": 34
         },
         {
-          "name": "python-folder:library",
-          "text": "library",
-          "x": 348.8,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "python-folder:library/api",
           "text": "api",
-          "x": 461.4,
+          "x": 348.8,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M497.4 64C497.4 87 396.6 87 396.6 110L396.6 180C396.6 207 228.7 207 228.7 234L228.7 250L228.7 256",
+      "contains": "M384.8 64C384.8 87 340.3 87 340.3 110L340.3 180C340.3 207 172.4 207 172.4 234L172.4 250L172.4 256",
       "boxes": [
         {
           "part": "python-file:library/__init__.py",
@@ -331,7 +307,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 183.8,
+          "x": 127.5,
           "y": 118,
           "width": 195.8,
           "height": 54
@@ -342,7 +318,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 179.7,
+          "x": 123.4,
           "y": 310,
           "width": 204,
           "height": 96
@@ -353,7 +329,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 4,
-          "x": 179.7,
+          "x": 123.4,
           "y": 460,
           "width": 204,
           "height": 96
@@ -364,9 +340,9 @@
           "from": "python-file:library/__init__.py",
           "to": "python-file:library/api/__init__.py",
           "removed": false,
-          "path": "M281.7 172C281.7 203 331.3 203 331.3 234L331.3 250L331.3 248L331.3 292C331.3 297.5 281.7 297.5 281.7 303",
+          "path": "M225.4 172C225.4 203 275 203 275 234L275 250L275 248L275 292C275 297.5 225.4 297.5 225.4 303",
           "arrow": {
-            "x": 281.7,
+            "x": 225.4,
             "y": 310,
             "direction": "down"
           }
@@ -375,9 +351,9 @@
           "from": "python-file:library/api/__init__.py",
           "to": "python-file:library/api/readers.py",
           "removed": false,
-          "path": "M281.7 406L281.7 453",
+          "path": "M225.4 406L225.4 453",
           "arrow": {
-            "x": 281.7,
+            "x": 225.4,
             "y": 460,
             "direction": "down"
           }

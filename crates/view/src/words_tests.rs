@@ -39,8 +39,8 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'part that uses it', 'parts that use it')} may break${",
         "`, and ${users.more} more through them`",
         "'Select a part to see its lines.'",
-        "'Nothing on the map uses '",
-        "' It uses no other part on the map.'",
+        "'Nothing in this picture uses '",
+        "' It uses no other part in this picture.'",
         // 12e, "Not looked for here".
         "'Not looked for here'",
         // 13a, "The words".

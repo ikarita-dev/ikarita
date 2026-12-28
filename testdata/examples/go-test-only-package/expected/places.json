@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "go-test-only-package",
-          "x": 92.8,
+          "x": 192,
           "y": 30,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "go-module:.",
-          "text": "example.com/ledger",
-          "x": 306.8,
-          "y": 30,
-          "width": 182.4,
+          "width": 198,
           "height": 34
         }
       ],
-      "contains": "M398 64C398 95 194.4 95 194.4 126L194.4 142L194.4 148",
+      "contains": "M291 64C291 95 194.4 95 194.4 126L194.4 142L194.4 148",
       "boxes": [
         {
           "part": "go-package:.",

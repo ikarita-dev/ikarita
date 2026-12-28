@@ -53,11 +53,6 @@
             "from": "crate:uses-app",
             "to": "crate:uses-core",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "crate:uses-old",
-            "to": "crate:uses-core",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -69,13 +64,7 @@
             "mark": "uses-direct"
           }
         ],
-        "lines": [
-          {
-            "from": "crate:uses-old",
-            "to": "crate:uses-core",
-            "mark": "uses-direct"
-          }
-        ]
+        "lines": []
       },
       {
         "part": "crate:uses-store",
@@ -108,6 +97,11 @@
             "mark": "used-by-direct"
           }
         ]
+      },
+      {
+        "part": "dir:crates",
+        "boxes": [],
+        "lines": []
       }
     ]
   },

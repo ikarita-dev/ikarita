@@ -29,41 +29,23 @@ None.
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · `use` line, path in the code · [`crates/core/src/request/layout.rs:7`](../../../../../crates/core/src/request/layout.rs#L7)
 - [module `ikarita-core::tree`](../tree.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/layout.rs:9`](../../../../../crates/core/src/request/layout.rs#L9)
 
-Indirect: 23 more parts, through the parts above.
+Indirect: 27 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
+- [module `ikarita-core::request::drawing`](drawing.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/core/src/request/drawing.rs:9`](../../../../../crates/core/src/request/drawing.rs#L9)
+- [module `ikarita-core::request::inside`](inside.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:10`](../../../../../crates/core/src/request/inside/layout.rs#L10)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/items.rs:10`](../../../../../crates/core/src/request/items.rs#L10)
-- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
+- [module `ikarita-core::request::level`](level.md) · approximate · `use` line, path in the code · [`crates/core/src/request/level.rs:12`](../../../../../crates/core/src/request/level.rs#L12)
+- [module `ikarita-core::request::places`](places.md) · approximate · `use` line · [`crates/core/src/request/places.rs:5`](../../../../../crates/core/src/request/places.rs#L5)
+- [module `ikarita-core::request::repository`](repository.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/repository/layout.rs:14`](../../../../../crates/core/src/request/repository/layout.rs#L14)
 - [module `ikarita-core::request::work`](work.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/below.rs:8`](../../../../../crates/core/src/request/work/below.rs#L8)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__places["module places"]:::outside
-  crate__ikarita_core__request__drawing["module drawing"]
-  crate__ikarita_core__request__items["module items"]
-  crate__ikarita_core__request__layout["module layout"]:::this
-  crate__ikarita_core__request__level["module level"]
-  crate__ikarita_core__request__shapes["module shapes"]
-  crate__ikarita_core__request__work["module work"]
-  crate__ikarita_core__tree["module tree"]:::outside
-  crate__ikarita_core__request__drawing -.-> crate__ikarita_core__request__layout
-  crate__ikarita_core__request__items -.-> crate__ikarita_core__request__layout
-  crate__ikarita_core__request__layout -.-> crate__ikarita_model
-  crate__ikarita_core__request__layout -.-> crate__ikarita_core__places
-  crate__ikarita_core__request__layout -.-> crate__ikarita_core__request__shapes
-  crate__ikarita_core__request__layout -.-> crate__ikarita_core__tree
-  crate__ikarita_core__request__level -.-> crate__ikarita_core__request__layout
-  crate__ikarita_core__request__work -.-> crate__ikarita_core__request__layout
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

@@ -113,21 +113,13 @@
         {
           "name": null,
           "text": "python-airflow",
-          "x": 131,
+          "x": 175,
           "y": 30,
-          "width": 133.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 298.2,
-          "y": 30,
-          "width": 72,
+          "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M334.2 64C334.2 87 242.8 87 242.8 110L242.8 180C242.8 207 197.6 207 197.6 234L197.6 250L197.6 256",
+      "contains": "M250.6 64C250.6 87 242.8 87 242.8 110L242.8 180C242.8 207 197.6 207 197.6 234L197.6 250L197.6 256",
       "boxes": [
         {
           "part": "airflow-dag:daily_sales",
@@ -211,29 +203,21 @@
         {
           "name": null,
           "text": "python-airflow",
-          "x": 236.8,
+          "x": 289.8,
           "y": 30,
           "width": 133.2,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 404,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:dags",
           "text": "dags",
-          "x": 510,
+          "x": 457,
           "y": 30,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M546.6 64C546.6 87 402.2 87 402.2 110L402.2 180C402.2 207 133.2 207 133.2 234L133.2 250L133.2 256",
+      "contains": "M493.6 64C493.6 87 402.2 87 402.2 110L402.2 180C402.2 207 133.2 207 133.2 234L133.2 250L133.2 256",
       "boxes": [
         {
           "part": "airflow-dag:daily_sales",
@@ -340,18 +324,18 @@
     },
     {
       "open": "python-folder:dags/sales",
-      "width": 521,
+      "width": 415,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 100.3,
+        "x": 47.3,
         "y": 242,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 114.3,
+        "x": 61.3,
         "y": 256,
         "width": 185.6,
         "height": 28,
@@ -367,17 +351,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": ".",
-          "x": 197.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:dags",
           "text": "dags",
-          "x": 303.2,
+          "x": 197.2,
           "y": 30,
           "width": 72,
           "height": 34
@@ -385,13 +361,13 @@
         {
           "name": "python-folder:dags/sales",
           "text": "sales",
-          "x": 409.2,
+          "x": 303.2,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M449.7 64C449.7 87 386.7 87 386.7 110L386.7 180C386.7 207 207.1 207 207.1 234L207.1 250L207.1 256",
+      "contains": "M343.7 64C343.7 87 333.7 87 333.7 110L333.7 180C333.7 207 154.1 207 154.1 234L154.1 250L154.1 256",
       "boxes": [
         {
           "part": "python-file:dags/daily_sales.py",
@@ -399,7 +375,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 150.5,
+          "x": 97.5,
           "y": 118,
           "width": 219.2,
           "height": 54
@@ -410,7 +386,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 158.1,
+          "x": 105.1,
           "y": 310,
           "width": 204,
           "height": 96
@@ -421,9 +397,9 @@
           "from": "python-file:dags/daily_sales.py",
           "to": "python-file:dags/sales/add_up.py",
           "removed": false,
-          "path": "M260.1 172C260.1 203 316.9 203 316.9 234L316.9 250L316.9 248L316.9 292C316.9 297.5 260.1 297.5 260.1 303",
+          "path": "M207.1 172C207.1 203 263.9 203 263.9 234L263.9 250L263.9 248L263.9 292C263.9 297.5 207.1 297.5 207.1 303",
           "arrow": {
-            "x": 260.1,
+            "x": 207.1,
             "y": 310,
             "direction": "down"
           }

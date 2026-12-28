@@ -16,11 +16,16 @@
         "part": "js-file:app/javascript/application.js",
         "boxes": [
           {
-            "part": "js-folder:app/javascript/controllers",
+            "part": "js-file:app/javascript/controllers/editor_controller.js",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/editor_controller.js",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-file:app/javascript/application.js",
             "to": "js-folder:app/javascript/controllers",
@@ -29,9 +34,36 @@
         ]
       },
       {
+        "part": "js-file:app/javascript/controllers/editor_controller.js",
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/application.js",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/editor_controller.js",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "js-folder:app/javascript",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "js-file:app/javascript/controllers/editor_controller.js",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/editor_controller.js",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "js-folder:app/javascript/controllers",
@@ -42,6 +74,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:app/javascript/application.js",
+            "to": "js-file:app/javascript/controllers/editor_controller.js",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-file:app/javascript/application.js",
             "to": "js-folder:app/javascript/controllers",
@@ -133,12 +170,54 @@
         "lines": []
       },
       {
-        "part": "ruby-folder:app",
+        "part": "ruby-file:app/channels/notes_channel.rb",
         "boxes": [],
         "lines": []
       },
       {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/notes_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "ruby-folder:app/channels",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/channels/application_cable",
         "boxes": [],
         "lines": []
       },
@@ -152,6 +231,11 @@
         ],
         "lines": [
           {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
             "mark": "uses-direct"
@@ -162,11 +246,16 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/notes_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
           {
             "from": "ruby-folder:app/controllers",
             "to": "ruby-folder:app/models",
@@ -179,6 +268,16 @@
   {
     "open": "ruby-folder:app/channels",
     "selected": [
+      {
+        "part": "ruby-file:app/channels/application_cable/channel.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/channels/application_cable/connection.rb",
+        "boxes": [],
+        "lines": []
+      },
       {
         "part": "ruby-file:app/channels/notes_channel.rb",
         "boxes": [],
@@ -228,36 +327,20 @@
         "part": "ruby-file:app/controllers/notes_controller.rb",
         "boxes": [
           {
-            "part": "ruby-folder:app/models",
+            "part": "ruby-file:app/models/note.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "ruby-file:app/controllers/notes_controller.rb",
-            "to": "ruby-folder:app/models",
+            "to": "ruby-file:app/models/note.rb",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "ruby-folder:app/controllers",
-        "boxes": [
-          {
-            "part": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-file:app/controllers/notes_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "ruby-folder:app/models",
+        "part": "ruby-file:app/models/note.rb",
         "boxes": [
           {
             "part": "ruby-file:app/controllers/notes_controller.rb",
@@ -267,32 +350,6 @@
         "lines": [
           {
             "from": "ruby-file:app/controllers/notes_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "ruby-folder:app/models",
-    "selected": [
-      {
-        "part": "ruby-file:app/models/application_record.rb",
-        "boxes": [],
-        "lines": []
-      },
-      {
-        "part": "ruby-file:app/models/note.rb",
-        "boxes": [
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-folder:app/controllers",
             "to": "ruby-file:app/models/note.rb",
             "mark": "used-by-direct"
           }
@@ -308,9 +365,51 @@
         ],
         "lines": [
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "ruby-file:app/controllers/notes_controller.rb",
             "to": "ruby-file:app/models/note.rb",
             "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "ruby-file:app/controllers/notes_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/note.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/models/note.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/notes_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/notes_controller.rb",
+            "to": "ruby-file:app/models/note.rb",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -318,13 +417,13 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
-            "part": "ruby-folder:app/controllers",
+            "part": "ruby-file:app/controllers/notes_controller.rb",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "ruby-folder:app/controllers",
+            "from": "ruby-file:app/controllers/notes_controller.rb",
             "to": "ruby-file:app/models/note.rb",
             "mark": "used-by-direct"
           }

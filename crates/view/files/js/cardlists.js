@@ -24,16 +24,15 @@ function longList(cls, rows) {
 
 // The lines of now of the level of the parent, and the parts at depth 2
 // or more of the impact walk (07b).
-function neighboursOf(part, { levels, relations, parts }) {
-  const level = levels.get(part.parent ?? '');
-  const lines = [];
-  (level ? level.places.lines : []).forEach((place, at) => {
-    if (!place.removed) lines.push({ from: place.from, to: place.to, line: level.data.lines[at] });
-  });
-  const items = (mine, other) => lines.filter((item) => item[mine] === part.name)
-    .map((item) => ({ part: item[other], line: item.line, direct: directOf(item.line, relations), reads: folderReads(item, parts, relations) }))
+function neighboursOf(part, { levels, relations, parts, top }) {
+  // Another App is a box of the picture of the App in the root folder.
+  const level = levels.get(part.parent ?? (isCode(part) && part.name !== top ? top : null));
+  const lines = (level ? level.lines : []).filter((line) => !line.removed && parts.has(line.to));
+  const frames = level ? framesOf(level, parts) : new Map();
+  const items = (mine, other) => lines.filter((item) => item[mine] === part.name && !frames.has(item[other]))
+    .map((item) => ({ part: item[other], line: item, direct: directOf(item, relations), reads: folderReads(item, parts, relations) }))
     .sort((a, b) => codeOrder(a.part, b.part));
-  const indirect = (forward) => [...walkFrom([part.name], lines, forward)].filter(([name, depth]) => depth > 1 && !isIn(parts, name, part.name)).length;
+  const indirect = (forward) => [...walkFrom([part.name], lines, forward, frames)].filter(([name, depth]) => depth > 1 && !frames.has(name) && !isIn(parts, name, part.name)).length;
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
 }
 

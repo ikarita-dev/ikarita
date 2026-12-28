@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "rust-binary-uses-library",
-          "x": 250.8,
+          "x": 295.4,
           "y": 30,
-          "width": 211.2,
-          "height": 34
-        },
-        {
-          "name": "crate:tool",
-          "text": "tool",
-          "x": 496,
-          "y": 30,
-          "width": 73.2,
+          "width": 229.2,
           "height": 34
         }
       ],
-      "contains": "M532.6 64C532.6 95 129.6 95 129.6 126L129.6 142L129.6 148",
+      "contains": "M410 64C410 95 129.6 95 129.6 126L129.6 142L129.6 148",
       "boxes": [
         {
           "part": "dir:src",

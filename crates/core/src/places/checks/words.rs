@@ -120,7 +120,7 @@ pub fn problems(placed: &LevelPlaces) -> Vec<String> {
             continue;
         }
         let look = match item.band {
-            Band::Code => Look::Code,
+            Band::Code | Band::Beside => Look::Code,
             Band::Store | Band::Job => Look::Store,
             Band::UsesLevel | Band::UsedByLevel => Look::Outside,
         };

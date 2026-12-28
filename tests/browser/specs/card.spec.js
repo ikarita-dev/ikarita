@@ -65,7 +65,7 @@ test('each card has the name first and the kind line under it', async ({ page })
   await open(page, file, 'view=change&sel=crate:shop-legacy-export');
   expect(await headOrder(page)).toEqual(['h2.card-label', 'div.card-kind']);
   await expect(page.getByRole('heading', { level: 2, name: 'shop-legacy-export' })).toBeVisible();
-  expect([...seen].sort()).toEqual(expect.arrayContaining(['code', 'folder', 'outside', 'store']));
+  expect([...seen].sort()).toEqual(expect.arrayContaining(['code', 'outside', 'store']));
   // A box keeps the kind word above the name.
   const box = await page.locator('#map .box[data-part="crate:shop-api"] .text').evaluate((text) =>
     [...text.children].map((node) => node.className));
@@ -236,15 +236,34 @@ test('a page load starts on the kept ground and with the kept tree', async ({ pa
   expect(await watched.all()).toEqual([]);
 });
 
-test('a page whose data cannot be read shows the page of an error', async ({ page }, info) => {
-  const broken = path.join(info.outputDir, 'broken.html');
-  fs.mkdirSync(info.outputDir, { recursive: true });
-  fs.writeFileSync(broken, fs.readFileSync(pages().shop, 'utf8').replace(/"snapshot":\d+/, '"snapshot":99'));
-  const watched = await watch(page, broken);
-  await page.goto(`${fileUrl(broken)}#`);
-  await expect(page.locator('.error h1')).toHaveText('The map cannot be opened');
-  await expect(page.locator('.error p')).toHaveText(`The data in this page cannot be read. Run "${NAME} open" again.`);
-  await expect(page.locator('#map')).toBeHidden();
-  await expect(page.locator('#ground')).toBeVisible();
-  expect(await watched.all()).toEqual([]);
-});
+// Another version, a cut text, and levels with something that is not there
+// (14a, "The levels"): the page shows no half picture.
+const inLevels = (from, to) => (text) => {
+  const at = text.indexOf('"levels":[{"open":null,"width"');
+  return text.slice(0, at) + text.slice(at).replace(from, to);
+};
+const BROKEN = {
+  'another version': (text) => text.replace(/"snapshot":\d+/, '"snapshot":99'),
+  'a cut text': (text) => text.replace(/("levels":\[\{"open":null,"width".{2000}).*?(<\/script>)/s, '$1$2'),
+  'a part that is not there': inLevels(/("boxes":\[\{"part":)\d+/, '$199999'),
+  'a box that is not there': inLevels('"boxes":[', '"boxes":[99999,'),
+  'a line that is not there': inLevels('"lines":[', '"lines":[99999,'),
+  'a level with no lines': inLevels('"lines":[', '"other":['),
+};
+for (const [name, change] of Object.entries(BROKEN)) {
+  test(`a page whose data cannot be read shows the page of an error: ${name}`, async ({ page }, info) => {
+    const broken = path.join(info.outputDir, 'broken.html');
+    fs.mkdirSync(info.outputDir, { recursive: true });
+    const text = fs.readFileSync(pages().shop, 'utf8');
+    const at = text.indexOf('{"snapshot":');
+    fs.writeFileSync(broken, text.slice(0, at) + change(text.slice(at)));
+    expect(change(text.slice(at))).not.toBe(text.slice(at));
+    const watched = await watch(page, broken);
+    await page.goto(`${fileUrl(broken)}#`);
+    await expect(page.locator('.error h1')).toHaveText('The map cannot be opened');
+    await expect(page.locator('.error p')).toHaveText(`The data in this page cannot be read. Run "${NAME} open" again.`);
+    await expect(page.locator('#map')).toBeHidden();
+    await expect(page.locator('#ground')).toBeVisible();
+    expect(await watched.all()).toEqual([]);
+  });
+}

@@ -173,11 +173,16 @@ pub fn build_map(
     map.check().map_err(|problem| CoreError::Internal {
         message: format!("the map data breaks a rule of the model: {problem}"),
     })?;
-    let reach = reach::reach(&map, &all);
+    let mut reach = reach::reach(&map, &all);
     let flows = flows(&map, &all, &listed);
     let tables = crate::request::tables(&map, &all);
     let tables_made = tables_made(&all);
-    let work = crate::request::work(&all);
+    let mut work = crate::request::work(&all);
+    work.onward = std::mem::take(&mut reach.onward);
+    work.counts = tables
+        .iter()
+        .map(|(app, own)| (app.clone(), own.len()))
+        .collect();
     let unread = crate::unread::unread(tree, &all);
     Ok(CoreMap {
         map,

@@ -2,65 +2,71 @@
   "now": [
     {
       "open": null,
-      "width": 964,
-      "height": 628,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 904,
-        "height": 492,
-        "heightNow": 492
-      },
+      "width": 1188,
+      "height": 396,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 178.4,
+        "x": 108,
+        "y": 12,
+        "width": 187,
         "height": 28,
         "text": "content-rust · 5 parts"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "content-rust",
-          "x": 351.2,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        }
-      ],
-      "contains": "M410 64C410 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "path": [],
+      "contains": null,
       "boxes": [
+        {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 888,
+          "height": 156,
+          "look": "frame",
+          "name": "crates/",
+          "text": "1 program · 1 library"
+        },
         {
           "part": "crate:api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "api",
+          "text": "The server of the garden.\n2 URLs · /plants, /tips",
+          "kind": "crate"
         },
         {
           "part": "crate:guide",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "guide",
+          "text": "1 uses it"
         },
         {
           "part": "content-folder:content",
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 502,
+          "row": 1,
+          "x": 96,
+          "y": 276,
           "width": 204,
           "height": 96
         },
@@ -69,9 +75,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 502,
+          "row": 1,
+          "x": 336,
+          "y": 276,
           "width": 204,
           "height": 96
         },
@@ -80,9 +86,9 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 502,
+          "row": 1,
+          "x": 576,
+          "y": 276,
           "width": 204,
           "height": 96
         }
@@ -92,65 +98,135 @@
           "from": "crate:api",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M358.3 298C358.3 321 291 321 291 344L291 456C291 475.5 172 475.5 172 495",
+          "path": "M264 192L264 269",
           "arrow": {
-            "x": 172,
-            "y": 502,
+            "x": 264,
+            "y": 276,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 272,
+            "y": 238
           }
         },
         {
           "from": "crate:api",
           "to": "content-folder:crates/api/data",
           "removed": false,
-          "path": "M410 298C410 321 291 321 291 344L291 456C291 475.5 410 475.5 410 495",
+          "path": "M348 192L348 269",
           "arrow": {
-            "x": 410,
-            "y": 502,
+            "x": 348,
+            "y": 276,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 356,
+            "y": 238
           }
         },
         {
           "from": "crate:api",
           "to": "crate:guide",
           "removed": false,
-          "path": "M461.7 298C461.7 321.5 410 321.5 410 345",
+          "path": "M420 120L629 120",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 111
           }
         },
         {
           "from": "crate:guide",
           "to": "content-folder:crates/guide/tips",
           "removed": false,
-          "path": "M410 448C410 471.5 648 471.5 648 495",
+          "path": "M768 138L768 269",
           "arrow": {
-            "x": 648,
-            "y": 502,
+            "x": 768,
+            "y": 276,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 776,
+            "y": 211
           }
+        },
+        {
+          "from": "dir:crates",
+          "to": "content-folder:content",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:crates",
+          "to": "content-folder:crates/api/data",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:crates",
+          "to": "content-folder:crates/guide/tips",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
         }
       ],
+      "request": {
+        "part": "crate:api",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 141
+        }
+      },
       "quiet": {
         "width": 120,
         "boxes": [
           [
             "assets",
-            790,
-            182,
+            1044,
+            60,
             "1 file"
           ],
           [
             "notes",
-            790,
-            232
+            1044,
+            110
           ],
           [
             "samples",
-            790,
-            282
+            1044,
+            160
           ]
         ]
       }

@@ -49,17 +49,19 @@ pub(crate) fn service_word(word: &str) -> Option<&'static str> {
     found.map_or(Some("calls"), |(_, does)| Some(*does))
 }
 
+pub(crate) fn is_sql(part: &Part) -> bool {
+    let engine = part.word.strip_suffix(" database");
+    part.role == Role::Data && engine.is_some_and(|engine| SQL.contains(&engine))
+}
+
 /// The one SQL database of these parts. With two, the text of the SQL does
 /// not say which one has a table.
 pub(super) fn sql_store<'n>(
     map: &Map,
     names: impl Iterator<Item = &'n StableName>,
 ) -> Option<StableName> {
-    let is_sql = |part: &&Part| {
-        let engine = part.word.strip_suffix(" database");
-        part.role == Role::Data && engine.is_some_and(|engine| SQL.contains(&engine))
-    };
-    let mut found = names.filter_map(|name| find(map, name)).filter(is_sql);
+    let found = names.filter_map(|name| find(map, name));
+    let mut found = found.filter(|part| is_sql(part));
     let first = found.next()?;
     found.next().is_none().then(|| first.name.clone())
 }
@@ -75,11 +77,16 @@ pub(crate) fn notes(
     if let Some(store) = sql_store(map, names.iter()).filter(|_| tables > 0) {
         notes.insert(store, count(tables, "table", "tables"));
     }
-    let parts = names.iter().filter_map(|name| find(map, name));
-    for part in parts.filter(|part| part.word == MAIL_SERVER) {
-        notes.insert(part.name.clone(), "host in the settings".to_owned());
-    }
+    notes.extend(mail_notes(names.iter().filter_map(|name| find(map, name))));
     notes
+}
+
+/// A mail server has only the name of its setting.
+pub(crate) fn mail_notes<'n>(
+    parts: impl Iterator<Item = &'n Part>,
+) -> impl Iterator<Item = (StableName, String)> {
+    let parts = parts.filter(|part| part.word == MAIL_SERVER);
+    parts.map(|part| (part.name.clone(), "host in the settings".to_owned()))
 }
 
 #[cfg(test)]

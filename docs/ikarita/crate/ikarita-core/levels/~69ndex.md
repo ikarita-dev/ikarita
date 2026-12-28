@@ -35,6 +35,8 @@ None.
 - [module `ikarita-core::levels::lines`](lines.md) · approximate · `use` line · [`crates/core/src/levels/lines.rs:14`](../../../../../crates/core/src/levels/lines.rs#L14)
 - [module `ikarita-core::levels::one_map`](one_map.md) · approximate · `use` line, path in the code · [`crates/core/src/levels/one_map.rs:9`](../../../../../crates/core/src/levels/one_map.rs#L9)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

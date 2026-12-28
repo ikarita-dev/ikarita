@@ -261,6 +261,27 @@
     "open": "crate:library-desk",
     "selected": [
       {
+        "part": "crate:ledger",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:ledger",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "crate:ledger",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "crate:library-desk",
         "boxes": [
           {
@@ -319,6 +340,10 @@
         "part": "database:postgresql",
         "boxes": [
           {
+            "part": "crate:ledger",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "module:library-desk::admin",
             "mark": "used-by-direct"
           },
@@ -364,6 +389,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "crate:ledger",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
           {
             "from": "dir:src",
             "to": "database:postgresql",
@@ -545,6 +575,10 @@
         "part": "dir:src",
         "boxes": [
           {
+            "part": "crate:ledger",
+            "mark": "uses-direct"
+          },
+          {
             "part": "database:postgresql",
             "mark": "uses-direct"
           },
@@ -558,6 +592,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "crate:ledger",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:src",
+            "to": "crate:ledger",
+            "mark": "uses-direct"
+          },
           {
             "from": "dir:src",
             "to": "database:postgresql",

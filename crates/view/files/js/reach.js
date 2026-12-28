@@ -275,7 +275,7 @@ function paintReach(svg, world, chosen) {
     const part = world.parts.get(box.dataset.part);
     const mine = part && appRoutes(part, world);
     // A row with its own address says more than a number (33g).
-    if (!mine || !isFollowed(mine, world.reach) || box.querySelector('.address')) continue;
+    if (!mine || !isFollowed(mine, world.reach) || pick(box, '.address')) continue;
     const own = changed ? box.matches('.m-changed, .m-new') : part === chosen;
     let numbers = routeNumbers(part, world, changed && own);
     if (!own) {

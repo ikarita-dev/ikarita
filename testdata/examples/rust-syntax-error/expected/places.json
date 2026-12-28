@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "rust-syntax-error",
-          "x": 153.7,
+          "x": 221.7,
           "y": 30,
-          "width": 156.6,
-          "height": 34
-        },
-        {
-          "name": "crate:shop-parse",
-          "text": "shop-parse",
-          "x": 344.3,
-          "y": 30,
-          "width": 120,
+          "width": 174.6,
           "height": 34
         }
       ],
-      "contains": "M404.3 64C404.3 95 151.2 95 151.2 126L151.2 142L151.2 148",
+      "contains": "M309 64C309 95 151.2 95 151.2 126L151.2 142L151.2 148",
       "boxes": [
         {
           "part": "dir:src",
@@ -167,29 +159,21 @@
         {
           "name": null,
           "text": "rust-syntax-error",
-          "x": 83.3,
+          "x": 151.3,
           "y": 30,
           "width": 156.6,
           "height": 34
         },
         {
-          "name": "crate:shop-parse",
-          "text": "shop-parse",
-          "x": 273.9,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
           "name": "module:shop-parse::parser",
           "text": "parser",
-          "x": 409.9,
+          "x": 341.9,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M454.3 64C454.3 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M386.3 64C386.3 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "module:shop-parse::parser::rules",
@@ -218,18 +202,18 @@
     },
     {
       "open": "module:shop-parse::parser::rules",
-      "width": 574,
+      "width": 438,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 127,
+        "x": 59,
         "y": 134,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 141,
+        "x": 73,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -245,17 +229,9 @@
           "height": 34
         },
         {
-          "name": "crate:shop-parse",
-          "text": "shop-parse",
-          "x": 220.6,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
           "name": "module:shop-parse::parser",
           "text": "parser",
-          "x": 356.6,
+          "x": 220.6,
           "y": 30,
           "width": 72,
           "height": 34
@@ -263,13 +239,13 @@
         {
           "name": "module:shop-parse::parser::rules",
           "text": "rules",
-          "x": 462.6,
+          "x": 326.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M503.1 64C503.1 95 233.8 95 233.8 126L233.8 142L233.8 148",
+      "contains": "M367.1 64C367.1 95 165.8 95 165.8 126L165.8 142L165.8 148",
       "boxes": [
         {
           "part": "module:shop-parse::parser::rules::table",
@@ -277,7 +253,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 184.8,
+          "x": 116.8,
           "y": 202,
           "width": 204,
           "height": 96

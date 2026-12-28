@@ -2,54 +2,144 @@
   "now": [
     {
       "open": null,
-      "width": 582,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 1044,
+      "height": 708,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 178.4,
+        "x": 108,
+        "y": 12,
+        "width": 520,
         "height": 28,
-        "text": "example-shop · 4 parts"
+        "text": "example-shop · 9 parts · 2 lines between libraries are on the cards"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "example-shop",
-          "x": 232.2,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        }
-      ],
-      "contains": "M291 64C291 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 888,
+          "height": 360,
+          "look": "frame",
+          "name": "crates/",
+          "text": "3 programs · 3 libraries"
+        },
+        {
+          "part": "crate:shop-api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 96,
+          "look": "large",
+          "name": "shop-api",
+          "text": "The public API of the shop.\n4 URLs · /orders, /products\n2 tools · find_product, place_order",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 216,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "shop-admin",
+          "text": "The desktop app for the staff of the shop.\n1 page",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 312,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "shop-cli",
+          "text": "The command-line tool of the shop.\n2 commands · export, import",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-core",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shop-core",
+          "text": "5 use it"
+        },
+        {
+          "part": "crate:shop-store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 144,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shop-store",
+          "text": "3 use it"
+        },
+        {
+          "part": "crate:shop-notify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 180,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shop-notify",
+          "text": "1 uses it"
         },
         {
           "part": "go-module:tools/sync",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 0,
+          "x": 108,
+          "y": 444,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "tools/sync",
+          "text": "Package sync copies the product list of the supplier into the shop each night.\n1 command · sync",
+          "kind": "Go module"
+        },
+        {
+          "part": "r2:shop-files",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 432,
+          "y": 588,
           "width": 204,
           "height": 96
         },
@@ -58,48 +148,256 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "r2:shop-files",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
+          "row": 1,
+          "x": 672,
+          "y": 588,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "crate:shop-admin",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "M420 228L616 228Q624 228 624 220L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 507,
+            "y": 219
+          }
+        },
+        {
+          "from": "crate:shop-admin",
+          "to": "crate:shop-store",
+          "removed": false,
+          "path": "M420 240L604 240Q612 240 612 232L612 164Q612 156 620 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "M420 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 111
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-notify",
+          "removed": false,
+          "path": "M420 192L629 192",
+          "arrow": {
+            "x": 636,
+            "y": 192,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-store",
+          "removed": false,
+          "path": "M420 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "r2:shop-files",
+          "removed": false,
+          "path": "M420 180L436 180Q444 180 444 188L444 581",
+          "arrow": {
+            "x": 444,
+            "y": 588,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 452,
+            "y": 388
+          }
+        },
+        {
+          "from": "crate:shop-cli",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "M420 324L616 324Q624 324 624 316L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 507,
+            "y": 315
+          }
+        },
+        {
+          "from": "crate:shop-cli",
+          "to": "crate:shop-store",
+          "removed": false,
+          "path": "M420 336L604 336Q612 336 612 328L612 164Q612 156 620 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-notify",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:shop-store",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:shop-store",
+          "to": "d1:shop-production",
+          "removed": false,
+          "path": "M948 156L988 156Q996 156 996 164L996 592Q996 600 988 600L883 600",
+          "arrow": {
+            "x": 876,
+            "y": 600,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 382
+          }
+        },
+        {
+          "from": "crate:shop-store",
+          "to": "r2:shop-files",
+          "removed": false,
+          "path": "M948 156L954 156Q960 156 960 162L960 208Q960 216 952 216L656 216Q648 216 648 224L648 594Q648 600 642 600L643 600",
+          "arrow": {
+            "x": 636,
+            "y": 600,
+            "direction": "left"
+          }
+        },
+        {
           "from": "dir:crates",
           "to": "d1:shop-production",
           "removed": false,
-          "path": "M133.2 298C133.2 321.5 172 321.5 172 345",
+          "path": "",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "dir:crates",
           "to": "r2:shop-files",
           "removed": false,
-          "path": "M210.8 298C210.8 321.5 410 321.5 410 345",
+          "path": "",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "part": "crate:shop-api",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        },
+        "others": [
+          {
+            "part": "crate:shop-admin",
+            "path": "M12 264L101 264",
+            "arrow": {
+              "x": 108,
+              "y": 264,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 249
+            }
+          },
+          {
+            "part": "crate:shop-cli",
+            "path": "M12 360L101 360",
+            "arrow": {
+              "x": 108,
+              "y": 360,
+              "direction": "right"
+            },
+            "word": {
+              "text": "command",
+              "x": 12,
+              "y": 345
+            }
+          },
+          {
+            "part": "go-module:tools/sync",
+            "path": "M12 492L101 492",
+            "arrow": {
+              "x": 108,
+              "y": 492,
+              "direction": "right"
+            },
+            "word": {
+              "text": "command",
+              "x": 12,
+              "y": 477
+            }
+          }
+        ]
+      }
     },
     {
       "open": "crate:shop-admin",
@@ -1640,54 +1938,159 @@
   "compared": [
     {
       "open": null,
-      "width": 582,
-      "height": 478,
-      "rowCount": 4,
-      "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
-      },
+      "width": 1044,
+      "height": 792,
+      "rowCount": 2,
+      "frame": null,
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 178.4,
+        "x": 108,
+        "y": 12,
+        "width": 520,
         "height": 28,
-        "text": "example-shop · 4 parts"
+        "text": "example-shop · 9 parts · 2 lines between libraries are on the cards"
       },
-      "path": [
-        {
-          "name": null,
-          "text": "example-shop",
-          "x": 232.2,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        }
-      ],
-      "contains": "M291 64C291 95 133.2 95 133.2 126L133.2 142L133.2 148",
+      "path": [],
+      "contains": null,
       "boxes": [
         {
           "part": "dir:crates",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 60,
+          "width": 888,
+          "height": 444,
+          "look": "frame",
+          "name": "crates/",
+          "text": "3 programs · 3 libraries"
+        },
+        {
+          "part": "crate:shop-api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 108,
+          "width": 312,
+          "height": 96,
+          "look": "large",
+          "name": "shop-api",
+          "text": "The public API of the shop.\n4 URLs · /orders, /products\n2 tools · find_product, place_order",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 216,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "shop-admin",
+          "text": "The desktop app for the staff of the shop.\n1 page",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-cli",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 312,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "shop-cli",
+          "text": "The command-line tool of the shop.\n2 commands · export, import",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-legacy-export",
+          "band": "code",
+          "removed": true,
+          "changeOnly": true,
+          "row": 0,
+          "x": 108,
+          "y": 408,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "shop-legacy-export",
+          "text": "Writes the orders in the format of the old shop.",
+          "kind": "crate"
+        },
+        {
+          "part": "crate:shop-core",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 108,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shop-core",
+          "text": "5 use it"
+        },
+        {
+          "part": "crate:shop-store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 144,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shop-store",
+          "text": "3 use it"
+        },
+        {
+          "part": "crate:shop-notify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 180,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "shop-notify",
+          "text": "1 uses it"
         },
         {
           "part": "go-module:tools/sync",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 0,
+          "x": 108,
+          "y": 528,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "tools/sync",
+          "text": "Package sync copies the product list of the supplier into the shop each night.\n1 command · sync",
+          "kind": "Go module"
+        },
+        {
+          "part": "r2:shop-files",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 432,
+          "y": 672,
           "width": 204,
           "height": 96
         },
@@ -1696,48 +2099,687 @@
           "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "r2:shop-files",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
+          "row": 1,
+          "x": 672,
+          "y": 672,
           "width": 204,
           "height": 96
         }
       ],
       "lines": [
         {
+          "from": "crate:shop-admin",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "M420 228L616 228Q624 228 624 220L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 507,
+            "y": 219
+          }
+        },
+        {
+          "from": "crate:shop-admin",
+          "to": "crate:shop-store",
+          "removed": false,
+          "path": "M420 240L604 240Q612 240 612 232L612 164Q612 156 620 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "M420 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 111
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-notify",
+          "removed": false,
+          "path": "M420 192L629 192",
+          "arrow": {
+            "x": 636,
+            "y": 192,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-store",
+          "removed": false,
+          "path": "M420 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-api",
+          "to": "r2:shop-files",
+          "removed": false,
+          "path": "M420 180L436 180Q444 180 444 188L444 665",
+          "arrow": {
+            "x": 444,
+            "y": 672,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 452,
+            "y": 460
+          }
+        },
+        {
+          "from": "crate:shop-cli",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "M420 324L616 324Q624 324 624 316L624 126Q624 120 630 120L629 120",
+          "arrow": {
+            "x": 636,
+            "y": 120,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 507,
+            "y": 315
+          }
+        },
+        {
+          "from": "crate:shop-cli",
+          "to": "crate:shop-store",
+          "removed": false,
+          "path": "M420 336L604 336Q612 336 612 328L612 164Q612 156 620 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "crate:shop-legacy-export",
+          "to": "crate:shop-store",
+          "removed": true,
+          "path": "M420 420L604 420Q612 420 612 412L612 164Q612 156 620 156L629 156",
+          "arrow": {
+            "x": 636,
+            "y": 156,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 620,
+            "y": 376
+          }
+        },
+        {
+          "from": "crate:shop-notify",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:shop-store",
+          "to": "crate:shop-core",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "crate:shop-store",
+          "to": "d1:shop-production",
+          "removed": false,
+          "path": "M948 156L988 156Q996 156 996 164L996 676Q996 684 988 684L883 684",
+          "arrow": {
+            "x": 876,
+            "y": 684,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 424
+          }
+        },
+        {
+          "from": "crate:shop-store",
+          "to": "r2:shop-files",
+          "removed": false,
+          "path": "M948 156L954 156Q960 156 960 162L960 208Q960 216 952 216L668 216Q660 216 660 224L660 676Q660 684 652 684L643 684",
+          "arrow": {
+            "x": 636,
+            "y": 684,
+            "direction": "left"
+          }
+        },
+        {
           "from": "dir:crates",
           "to": "d1:shop-production",
           "removed": false,
-          "path": "M133.2 298C133.2 321.5 172 321.5 172 345",
+          "path": "",
           "arrow": {
-            "x": 172,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "dir:crates",
           "to": "r2:shop-files",
           "removed": false,
-          "path": "M210.8 298C210.8 321.5 410 321.5 410 345",
+          "path": "",
           "arrow": {
-            "x": 410,
-            "y": 352,
+            "x": 0,
+            "y": 0,
             "direction": "down"
-          }
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "part": "crate:shop-api",
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        },
+        "others": [
+          {
+            "part": "crate:shop-admin",
+            "path": "M12 264L101 264",
+            "arrow": {
+              "x": 108,
+              "y": 264,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 249
+            }
+          },
+          {
+            "part": "crate:shop-cli",
+            "path": "M12 360L101 360",
+            "arrow": {
+              "x": 108,
+              "y": 360,
+              "direction": "right"
+            },
+            "word": {
+              "text": "command",
+              "x": 12,
+              "y": 345
+            }
+          },
+          {
+            "part": "go-module:tools/sync",
+            "path": "M12 576L101 576",
+            "arrow": {
+              "x": 108,
+              "y": 576,
+              "direction": "right"
+            },
+            "word": {
+              "text": "command",
+              "x": 12,
+              "y": 561
+            }
+          }
+        ]
+      },
+      "now": {
+        "open": null,
+        "width": 1044,
+        "height": 708,
+        "rowCount": 2,
+        "frame": null,
+        "head": {
+          "x": 108,
+          "y": 12,
+          "width": 520,
+          "height": 28,
+          "text": "example-shop · 9 parts · 2 lines between libraries are on the cards"
+        },
+        "path": [],
+        "contains": null,
+        "boxes": [
+          {
+            "part": "dir:crates",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 84,
+            "y": 60,
+            "width": 888,
+            "height": 360,
+            "look": "frame",
+            "name": "crates/",
+            "text": "3 programs · 3 libraries"
+          },
+          {
+            "part": "crate:shop-api",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 108,
+            "y": 108,
+            "width": 312,
+            "height": 96,
+            "look": "large",
+            "name": "shop-api",
+            "text": "The public API of the shop.\n4 URLs · /orders, /products\n2 tools · find_product, place_order",
+            "kind": "crate"
+          },
+          {
+            "part": "crate:shop-admin",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 108,
+            "y": 216,
+            "width": 312,
+            "height": 84,
+            "look": "large",
+            "name": "shop-admin",
+            "text": "The desktop app for the staff of the shop.\n1 page",
+            "kind": "crate"
+          },
+          {
+            "part": "crate:shop-cli",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 108,
+            "y": 312,
+            "width": 312,
+            "height": 84,
+            "look": "large",
+            "name": "shop-cli",
+            "text": "The command-line tool of the shop.\n2 commands · export, import",
+            "kind": "crate"
+          },
+          {
+            "part": "crate:shop-core",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 636,
+            "y": 108,
+            "width": 312,
+            "height": 30,
+            "look": "small",
+            "name": "shop-core",
+            "text": "5 use it"
+          },
+          {
+            "part": "crate:shop-store",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 636,
+            "y": 144,
+            "width": 312,
+            "height": 30,
+            "look": "small",
+            "name": "shop-store",
+            "text": "3 use it"
+          },
+          {
+            "part": "crate:shop-notify",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 636,
+            "y": 180,
+            "width": 312,
+            "height": 30,
+            "look": "small",
+            "name": "shop-notify",
+            "text": "1 uses it"
+          },
+          {
+            "part": "go-module:tools/sync",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 108,
+            "y": 444,
+            "width": 312,
+            "height": 84,
+            "look": "large",
+            "name": "tools/sync",
+            "text": "Package sync copies the product list of the supplier into the shop each night.\n1 command · sync",
+            "kind": "Go module"
+          },
+          {
+            "part": "r2:shop-files",
+            "band": "store",
+            "removed": false,
+            "changeOnly": false,
+            "row": 1,
+            "x": 432,
+            "y": 588,
+            "width": 204,
+            "height": 96
+          },
+          {
+            "part": "d1:shop-production",
+            "band": "store",
+            "removed": false,
+            "changeOnly": false,
+            "row": 1,
+            "x": 672,
+            "y": 588,
+            "width": 204,
+            "height": 96
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-core",
+            "removed": false,
+            "path": "M420 228L616 228Q624 228 624 220L624 126Q624 120 630 120L629 120",
+            "arrow": {
+              "x": 636,
+              "y": 120,
+              "direction": "right"
+            },
+            "word": {
+              "text": "asks",
+              "x": 507,
+              "y": 219
+            }
+          },
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-store",
+            "removed": false,
+            "path": "M420 240L604 240Q612 240 612 232L612 164Q612 156 620 156L629 156",
+            "arrow": {
+              "x": 636,
+              "y": 156,
+              "direction": "right"
+            }
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-core",
+            "removed": false,
+            "path": "M420 120L629 120",
+            "arrow": {
+              "x": 636,
+              "y": 120,
+              "direction": "right"
+            },
+            "word": {
+              "text": "asks",
+              "x": 513,
+              "y": 111
+            }
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-notify",
+            "removed": false,
+            "path": "M420 192L629 192",
+            "arrow": {
+              "x": 636,
+              "y": 192,
+              "direction": "right"
+            }
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-store",
+            "removed": false,
+            "path": "M420 156L629 156",
+            "arrow": {
+              "x": 636,
+              "y": 156,
+              "direction": "right"
+            }
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "r2:shop-files",
+            "removed": false,
+            "path": "M420 180L436 180Q444 180 444 188L444 581",
+            "arrow": {
+              "x": 444,
+              "y": 588,
+              "direction": "down"
+            },
+            "word": {
+              "text": "asks",
+              "x": 452,
+              "y": 388
+            }
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-core",
+            "removed": false,
+            "path": "M420 324L616 324Q624 324 624 316L624 126Q624 120 630 120L629 120",
+            "arrow": {
+              "x": 636,
+              "y": 120,
+              "direction": "right"
+            },
+            "word": {
+              "text": "asks",
+              "x": 507,
+              "y": 315
+            }
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-store",
+            "removed": false,
+            "path": "M420 336L604 336Q612 336 612 328L612 164Q612 156 620 156L629 156",
+            "arrow": {
+              "x": 636,
+              "y": 156,
+              "direction": "right"
+            }
+          },
+          {
+            "from": "crate:shop-legacy-export",
+            "to": "crate:shop-store",
+            "removed": true,
+            "path": "M420 420L604 420Q612 420 612 412L612 164Q612 156 620 156L629 156",
+            "arrow": {
+              "x": 636,
+              "y": 156,
+              "direction": "right"
+            },
+            "word": {
+              "text": "asks",
+              "x": 620,
+              "y": 376
+            }
+          },
+          {
+            "from": "crate:shop-notify",
+            "to": "crate:shop-core",
+            "removed": false,
+            "path": "",
+            "arrow": {
+              "x": 0,
+              "y": 0,
+              "direction": "down"
+            },
+            "quiet": true
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "removed": false,
+            "path": "",
+            "arrow": {
+              "x": 0,
+              "y": 0,
+              "direction": "down"
+            },
+            "quiet": true
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "d1:shop-production",
+            "removed": false,
+            "path": "M948 156L988 156Q996 156 996 164L996 592Q996 600 988 600L883 600",
+            "arrow": {
+              "x": 876,
+              "y": 600,
+              "direction": "left"
+            },
+            "word": {
+              "text": "asks",
+              "x": 1004,
+              "y": 382
+            }
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "r2:shop-files",
+            "removed": false,
+            "path": "M948 156L954 156Q960 156 960 162L960 208Q960 216 952 216L656 216Q648 216 648 224L648 594Q648 600 642 600L643 600",
+            "arrow": {
+              "x": 636,
+              "y": 600,
+              "direction": "left"
+            }
+          },
+          {
+            "from": "dir:crates",
+            "to": "d1:shop-production",
+            "removed": false,
+            "path": "",
+            "arrow": {
+              "x": 0,
+              "y": 0,
+              "direction": "down"
+            },
+            "quiet": true
+          },
+          {
+            "from": "dir:crates",
+            "to": "r2:shop-files",
+            "removed": false,
+            "path": "",
+            "arrow": {
+              "x": 0,
+              "y": 0,
+              "direction": "down"
+            },
+            "quiet": true
+          }
+        ],
+        "request": {
+          "part": "crate:shop-api",
+          "path": "M12 156L101 156",
+          "arrow": {
+            "x": 108,
+            "y": 156,
+            "direction": "right"
+          },
+          "word": {
+            "text": "request",
+            "x": 12,
+            "y": 147
+          },
+          "others": [
+            {
+              "part": "crate:shop-admin",
+              "path": "M12 264L101 264",
+              "arrow": {
+                "x": 108,
+                "y": 264,
+                "direction": "right"
+              },
+              "word": {
+                "text": "request",
+                "x": 12,
+                "y": 249
+              }
+            },
+            {
+              "part": "crate:shop-cli",
+              "path": "M12 360L101 360",
+              "arrow": {
+                "x": 108,
+                "y": 360,
+                "direction": "right"
+              },
+              "word": {
+                "text": "command",
+                "x": 12,
+                "y": 345
+              }
+            },
+            {
+              "part": "go-module:tools/sync",
+              "path": "M12 492L101 492",
+              "arrow": {
+                "x": 108,
+                "y": 492,
+                "direction": "right"
+              },
+              "word": {
+                "text": "command",
+                "x": 12,
+                "y": 477
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "open": "crate:shop-admin",

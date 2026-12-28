@@ -24,7 +24,7 @@ pub(super) struct Builder<'a, 'm> {
 }
 
 /// True for a part of a folder: the key of its name is not its file.
-pub(super) fn is_folder(part: &Part) -> bool {
+pub(crate) fn is_folder(part: &Part) -> bool {
     part.role == Role::Inside && part.span.is_none() && part.name.key() != part.code.path
 }
 
@@ -131,6 +131,7 @@ impl<'m> Builder<'_, 'm> {
                 whole: false,
                 leaf: None,
                 opened: None,
+                about: None,
             })
             .collect()
     }
@@ -181,6 +182,7 @@ impl<'m> Builder<'_, 'm> {
             whole: is_whole,
             leaf: None,
             opened: None,
+            about: None,
         }
     }
 

@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{Part, Role, StableName};
+use ikarita_model::{Part, Relation, Role, StableName};
 
 use super::{LINES, Opened, ROWS, RowLine, Work, files_in, words};
 use crate::levels::Index;
@@ -27,7 +27,13 @@ pub(super) struct Files<'a> {
 }
 
 impl<'a> Files<'a> {
-    pub(super) fn new(index: &'a Index<'a>, at: usize, work: &'a Work) -> Self {
+    /// `relations` has each one with an end in these files.
+    pub(super) fn new(
+        index: &'a Index<'a>,
+        at: usize,
+        work: &'a Work,
+        relations: impl Iterator<Item = &'a Relation>,
+    ) -> Self {
         let all = files_in(index, at);
         let own: BTreeSet<usize> = all.iter().copied().collect();
         let mut files = Files {
@@ -40,7 +46,7 @@ impl<'a> Files<'a> {
             uses: BTreeMap::new(),
             users: BTreeMap::new(),
         };
-        for relation in &index.map.relations {
+        for relation in relations {
             let (Some(from), Some(to)) = (index.find(&relation.from), index.find(&relation.to))
             else {
                 continue;
@@ -243,6 +249,7 @@ impl<'a> Files<'a> {
             whole: false,
             leaf: None,
             opened: None,
+            about: None,
         }
     }
 

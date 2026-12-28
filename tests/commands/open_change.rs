@@ -97,6 +97,13 @@ fn texts(value: &Value) -> Vec<&str> {
         .collect()
 }
 
+/// The parts of a list of boxes.
+fn texts_of(boxes: &Value) -> BTreeSet<String> {
+    let boxes = boxes.as_array().expect("boxes").iter();
+    let part = |item: &Value| item["part"].as_str().expect("a part").to_owned();
+    boxes.map(part).collect()
+}
+
 /// The marks of each level agree with its places and its counts (07c,
 /// "The counts of a level"; 12c, "The change view").
 fn check_levels(snapshot: &Value) {
@@ -107,7 +114,7 @@ fn check_levels(snapshot: &Value) {
         .iter()
         .filter_map(|part| part["name"].as_str())
         .collect();
-    let levels = snapshot["levels"].as_array().expect("levels");
+    let levels = super::long_form::levels(snapshot);
     let marks = change["levels"]
         .as_array()
         .expect("the change of the levels");
@@ -115,7 +122,13 @@ fn check_levels(snapshot: &Value) {
     for (level, marked) in levels.iter().zip(marks) {
         let open = &level["open"];
         assert_eq!(&marked["open"], open);
-        let places = &level["places"];
+        // The view Change has its own picture only when it is another one.
+        let places = level.get("change").unwrap_or(level);
+        let mut now = texts_of(&level["boxes"]);
+        // The parts that `+N more` hides in the view Structure (33j).
+        if let Some(full) = level.get("full") {
+            now.extend(texts_of(&full["boxes"]));
+        }
         let boxes: Vec<&Value> = places["boxes"].as_array().expect("boxes").iter().collect();
         let mark_of = |part: &str| {
             marked["boxes"]
@@ -128,9 +141,13 @@ fn check_levels(snapshot: &Value) {
         let mut counts = [0_u64; 4];
         for place in &boxes {
             let part = place["part"].as_str().expect("a part");
-            if place["changeOnly"] == true {
+            if !now.contains(part) {
                 assert!(removed.contains(part), "{open}: {part} is change only");
                 assert_eq!(mark_of(part), Some("removed"), "{open}: {part}");
+            }
+            // A folder of the first picture: its Apps have the marks (33j).
+            if open.is_null() && place["look"] == "frame" {
+                continue;
             }
             let at = match mark_of(part) {
                 Some("new") => 0,
@@ -187,11 +204,27 @@ fn the_page_of_example_fleet_holds_the_change_since_example_fleet_before() {
     assert_eq!(snapshot["change"], expected_change("example-fleet"));
     check_levels(&snapshot);
     check_lines(&snapshot);
-    // Level 1 has the folders closed: each changed part is inside one.
-    let first = &snapshot["change"]["levels"][0]["counts"];
+    // Level 1 has the Apps in their folder (33j).
+    let level = &snapshot["change"]["levels"][0];
+    let first = &level["counts"];
     assert_eq!(
         (&first["new"], &first["changed"], &first["removed"]),
-        (&Value::from(0), &Value::from(2), &Value::from(0))
+        (&Value::from(1), &Value::from(4), &Value::from(1))
+    );
+    // The one line for many libraries is new only for the new program, and
+    // the program that is gone has one removed line.
+    let lines = level["lines"].as_array().expect("lines").iter();
+    let joined = lines.filter(|line| line["to"] == "dir:crates");
+    let joined: Vec<(&Value, &Value)> = joined
+        .map(|line| (&line["from"], &line["change"]))
+        .collect();
+    let (gone, new) = ("crate:fleet-legacy-import", "crate:fleet-simulator");
+    assert_eq!(
+        joined,
+        [
+            (&Value::from(gone), &Value::from("removed")),
+            (&Value::from(new), &Value::from("new"))
+        ]
     );
 }
 
@@ -206,11 +239,11 @@ fn the_page_of_example_shop_holds_the_change_and_says_it_is_not_committed() {
     assert_eq!(snapshot["change"], expected_change("example-shop"));
     check_levels(&snapshot);
     check_lines(&snapshot);
-    // 07c, "The counts of a level": level 1 of this pair, with the folder
-    // `crates/` closed (20a), and the picture of `crates/`.
+    // 07c, "The counts of a level": level 1 of this pair, with the Apps in
+    // the folder `crates/` (33j), and the picture of `crates/`.
     assert_eq!(
         snapshot["change"]["levels"][0]["counts"],
-        serde_json::json!({ "new": 0, "changed": 2, "removed": 0, "mayBeAffected": 1 })
+        serde_json::json!({ "new": 1, "changed": 4, "removed": 1, "mayBeAffected": 3 })
     );
     let crates = snapshot["change"]["levels"]
         .as_array()

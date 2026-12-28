@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "ruby-rack-sinatra",
-          "x": 62.1,
+          "x": 106.1,
           "y": 30,
-          "width": 156.6,
-          "height": 34
-        },
-        {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 252.7,
-          "y": 30,
-          "width": 72,
+          "width": 174.6,
           "height": 34
         }
       ],
-      "contains": "M288.7 64C288.7 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "ruby-file:app.rb",
@@ -123,18 +115,18 @@
     },
     {
       "open": "ruby-folder:lib",
-      "width": 429,
+      "width": 366,
       "height": 436,
       "rowCount": 4,
       "frame": {
-        "x": 61.7,
+        "x": 30,
         "y": 242,
         "width": 305.2,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 75.7,
+        "x": 44,
         "y": 256,
         "width": 171.2,
         "height": 28,
@@ -144,29 +136,21 @@
         {
           "name": null,
           "text": "ruby-rack-sinatra",
-          "x": 30,
+          "x": 51.3,
           "y": 30,
           "width": 156.6,
           "height": 34
         },
         {
-          "name": "ruby-app:.",
-          "text": ".",
-          "x": 220.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "ruby-folder:lib",
           "text": "lib",
-          "x": 326.6,
+          "x": 241.9,
           "y": 30,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M362.6 64C362.6 87 317.3 87 317.3 110L317.3 180C317.3 207 161.3 207 161.3 234L161.3 250L161.3 256",
+      "contains": "M277.9 64C277.9 87 285.6 87 285.6 110L285.6 180C285.6 207 129.6 207 129.6 234L129.6 250L129.6 256",
       "boxes": [
         {
           "part": "ruby-file:app.rb",
@@ -174,7 +158,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 128.3,
+          "x": 96.6,
           "y": 118,
           "width": 172,
           "height": 54
@@ -185,7 +169,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 112.3,
+          "x": 80.6,
           "y": 310,
           "width": 204,
           "height": 96
@@ -196,9 +180,9 @@
           "from": "ruby-file:app.rb",
           "to": "ruby-file:lib/prices.rb",
           "removed": false,
-          "path": "M214.3 172C214.3 203 263.9 203 263.9 234L263.9 250L263.9 248L263.9 292C263.9 297.5 214.3 297.5 214.3 303",
+          "path": "M182.6 172C182.6 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 182.6 297.5 182.6 303",
           "arrow": {
-            "x": 214.3,
+            "x": 182.6,
             "y": 310,
             "direction": "down"
           }

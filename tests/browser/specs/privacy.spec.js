@@ -10,7 +10,7 @@ const os = require('node:os');
 const fs = require('node:fs');
 const { test, expect } = require('@playwright/test');
 const { AUTHOR, USER } = require('../support/repo');
-const { pages, secrets, snapshot, snapshotText } = require('../support/page');
+const { pages, secrets, snapshot, complete, snapshotText } = require('../support/page');
 
 // Each string value of a JSON value.
 function strings(value, out = []) {
@@ -36,7 +36,10 @@ for (const key of ['shop', 'fleet', 'shopGithub', 'shopUntracked']) {
     const page = fs.readFileSync(file, 'utf8');
     for (const text of forbidden()) expect(page.includes(text), `the page holds ${text}`).toBe(false);
     // 1. No string of the snapshot is an absolute path.
-    for (const text of strings(snapshot(file))) {
+    // Also a name that the levels hold only as a number (14a, "The levels").
+    const levels = strings(complete(file).levels);
+    for (const text of forbidden()) expect(levels.some((own) => own.includes(text)), `a level holds ${text}`).toBe(false);
+    for (const text of strings(snapshot(file)).concat(levels)) {
       expect(/^(\/|[A-Za-z]:[\\/])/.test(text), `an absolute path: ${text}`).toBe(false);
     }
   });
@@ -67,19 +70,14 @@ test('the snapshot inside the page has its encoding and its keys (14a, 4)', () =
       'homeOpen', 'folders', 'tree', 'now', ...followed, 'compared', 'change', 'levels', 'ages', 'codeLinks', 'descriptionFiles', 'served']);
     expect(data.mode).toBe('file');
     let direct = 0;
-    for (const level of data.levels) {
-      expect(level.data.lines.length).toBe(level.places.lines.length);
-      level.data.lines.forEach((line, at) => {
-        expect(Object.keys(line).sort()).toEqual(['direct', 'exact', 'insideCount']);
-        const place = level.places.lines[at];
-        if (place.removed) {
-          expect(line.direct).toBeNull();
-        } else if (line.direct !== null) {
-          const relation = data.now.relations[line.direct];
-          expect([relation.from, relation.to]).toEqual([place.from, place.to]);
-          direct += 1;
-        }
-      });
+    const { levels } = complete(pages()[key]);
+    for (const line of levels.flatMap((level) => [level, level.change, level.full]).filter(Boolean).flatMap((level) => level.lines)) {
+      if (line.removed) expect(line.direct).toBeNull();
+      else if (line.direct !== null) {
+        const relation = data.now.relations[line.direct];
+        expect([relation.from, relation.to]).toEqual([line.from, line.to]);
+        direct += 1;
+      }
     }
     expect(direct).toBeGreaterThan(0);
   }

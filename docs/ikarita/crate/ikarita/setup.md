@@ -42,7 +42,7 @@ None.
 - [module `ikarita::skill`](skill.md) · approximate · `use` line · [`src/setup.rs:34`](../../../../src/setup.rs#L34)
 - [module `ikarita::write`](write.md) · approximate · 1 relation of a part inside · [`src/setup/safe_write.rs:14`](../../../../src/setup/safe_write.rs#L14)
 
-Indirect: 38 more parts, through the parts above.
+Indirect: 37 more parts, through the parts above.
 
 ## Used by
 

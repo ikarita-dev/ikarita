@@ -72,8 +72,8 @@ pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_su
 #[cfg(any(test, feature = "reference"))]
 pub use places::checks as places_checks;
 pub use places::{
-    Arrow, BoxPlace, Decimal, Direction, FramePlace, HeadPlace, LevelPlaces, LinePlace, OpenPlace,
-    PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
+    Arrow, BoxPlace, Decimal, Direction, FramePlace, GroupPlace, HeadPlace, LevelPlaces, LinePlace,
+    OpenPlace, PathPlace, QuietPlace, QuietPlaces, RequestPlace, RowPlace, WordPlace, places,
 };
 pub use reach::{Reach, Reached, Runs, WayFile, WayFunction, WayUse, Ways};
 pub use request::{Item, LineLook, Look, More, Request, Row as FrameRow};

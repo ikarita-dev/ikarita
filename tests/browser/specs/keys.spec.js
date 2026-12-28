@@ -103,7 +103,7 @@ test('Tab goes through the bar, the tree, the boxes and the size controls in ord
   const watched = await watch(page, file);
   await open(page, file, '');
   const boxes = await page.locator('#map .box').evaluateAll((nodes) => nodes.map((node) => `box ${node.dataset.part}`));
-  const expected = ['home', 'parts', 'Structure', 'Change', 'Impact', 'share', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 22);
+  const expected = ['home', 'parts', 'repository repo', 'Structure', 'Change', 'Impact', 'share', 'ink', 'paper', 'tree', ...boxes, 'Legend', 'smaller', 'larger', 'fit'].slice(0, 23);
   const stops = [];
   await page.locator('body').focus();
   for (let at = 0; at < expected.length; at += 1) {

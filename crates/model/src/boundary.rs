@@ -105,6 +105,9 @@ pub struct Facts {
     pub tables: Vec<TableFact>,
     /// The tables of the models (33f).
     pub model_tables: Vec<ModelTable>,
+    /// The places in the code that say which table there is, and that read
+    /// nothing: they are in `tables` too (33i).
+    pub schemas: Vec<Place>,
     /// The queries of a request whose table the code does not name (35a).
     pub open_queries: Vec<OpenQuery>,
     /// Where the code makes the tables of `tables` (36b).

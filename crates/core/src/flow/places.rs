@@ -276,6 +276,7 @@ fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces
                 others: Vec::new(),
             }
         }),
+        groups: Vec::new(),
         flow: Some(FlowPlaces {
             shared: shared_lines(picture, flow, &layout),
             captions: layout

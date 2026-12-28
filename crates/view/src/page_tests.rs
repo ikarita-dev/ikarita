@@ -53,7 +53,6 @@ fn the_script_has_the_words_of_the_tree_the_path_the_card_and_the_position() {
         "'Outside the folder'",
         " · inside this folder`",
         "`${CHANGED_INSIDE} this folder`",
-        "'The top of the repository'",
         "'Go to the top of the repository'",
         "`Go to ${part.label}`",
         &format!("'{NAME}.tree'"),

@@ -183,6 +183,34 @@
       "open": null,
       "boxes": [
         {
+          "part": "crate:shop-admin",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-api",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-cli",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-core",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-legacy-export",
+          "mark": "removed"
+        },
+        {
+          "part": "crate:shop-notify",
+          "mark": "new"
+        },
+        {
+          "part": "crate:shop-store",
+          "mark": "changed"
+        },
+        {
           "part": "d1:shop-production",
           "mark": "changed"
         },
@@ -195,12 +223,28 @@
           "mark": "may-be-affected"
         }
       ],
-      "lines": [],
+      "lines": [
+        {
+          "from": "crate:shop-api",
+          "to": "crate:shop-notify",
+          "change": "new"
+        },
+        {
+          "from": "crate:shop-legacy-export",
+          "to": "crate:shop-store",
+          "change": "removed"
+        },
+        {
+          "from": "crate:shop-notify",
+          "to": "crate:shop-core",
+          "change": "new"
+        }
+      ],
       "counts": {
-        "new": 0,
-        "changed": 2,
-        "removed": 0,
-        "mayBeAffected": 1
+        "new": 1,
+        "changed": 4,
+        "removed": 1,
+        "mayBeAffected": 3
       }
     },
     {

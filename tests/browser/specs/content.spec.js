@@ -11,16 +11,16 @@ const PUBLIC = 'static-folder:public';
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
 const spaces = (text) => text.replace(/\u00a0/g, ' ');
 
-test('the first picture shows the content folder below its App, with its files', async ({ page }) => {
+test('the first picture shows the content folder below the folders of its App, with its files', async ({ page }) => {
   const file = pages().content;
   const watched = await watch(page, file);
   await open(page, file, 'open=');
   const content = box(page, CONTENT);
   await expect(content.locator('.summary')).toHaveText(/^files 3\s\.mdx, 1\s\.md$/);
-  const [app, folder] = [await box(page, 'js-app:.').boundingBox(), await content.boundingBox()];
-  expect(folder.y).toBeGreaterThan(app.y + app.height);
-  await expect(page.locator(`#map .line.approximate[data-from="js-app:."][data-to="${CONTENT}"] title`))
-    .toHaveText('school-web uses content — approximate, reads content, 1 relation of a part inside');
+  const [lib, folder] = [await box(page, 'js-folder:lib').boundingBox(), await content.boundingBox()];
+  expect(folder.y).toBeGreaterThan(lib.y + lib.height);
+  await expect(page.locator(`#map .line.approximate[data-from="js-folder:lib"][data-to="${CONTENT}"] title`))
+    .toHaveText('lib uses content — approximate, reads content, 1 relation of a part inside');
   expect(await watched.all()).toEqual([]);
 });
 

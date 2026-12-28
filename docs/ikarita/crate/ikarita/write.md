@@ -36,7 +36,7 @@ None.
 - [module `ikarita::messages`](messages.md) · approximate · `use` line · [`src/write.rs:19`](../../../../src/write.rs#L19)
 - [module `ikarita::place`](place.md) · approximate · `use` line, path in the code · [`src/write.rs:20`](../../../../src/write.rs#L20)
 
-Indirect: 44 more parts, through the parts above.
+Indirect: 43 more parts, through the parts above.
 
 ## Used by
 

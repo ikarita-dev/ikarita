@@ -7,14 +7,14 @@
 
 const { test, expect } = require('../support/test');
 const { inPage, afterFit } = require('../support/checks');
-const { pages, snapshot, canonical, watch, open, goTo, shown } = require('../support/page');
+const { pages, complete, canonical, shownLevels, watch, open, goTo, shown } = require('../support/page');
 
 const WINDOWS = [{ width: 1440, height: 900 }, { width: 1280, height: 800 }];
 
 // The boxes of now of a level that the impact view selects in turn: each
 // box (and the open part), or the first box of each row.
 function impactSelections(level, each) {
-  const now = level.places.boxes.filter((place) => !place.changeOnly);
+  const now = level.boxes;
   if (each) return now.map((place) => place.part.replace(/^file:/, '/')).concat(level.open === null ? [] : [level.open]);
   const rows = new Map();
   for (const place of now) {
@@ -26,7 +26,7 @@ function impactSelections(level, each) {
 // Each combination of a page: its position and a name for the report.
 function combinations(data, each) {
   const list = [];
-  for (const level of data.levels) {
+  for (const level of shownLevels(data)) {
     for (const view of ['structure', 'change', 'impact']) {
       list.push({ view, open: level.open, sel: null, legend: true });
     }
@@ -42,7 +42,7 @@ for (const [example, key, each] of [['example-shop', 'shop', true], ['example-fl
       test(`${example} on ${ground} in ${size.width} × ${size.height}`, async ({ page }) => {
         test.setTimeout(600_000);
         const file = pages()[key];
-        const data = snapshot(file);
+        const data = complete(file);
         await page.setViewportSize(size);
         const watched = await watch(page, file);
         await open(page, file, '');

@@ -115,7 +115,7 @@ function findSection(name, title, hint, rowsOf, cls) {
     const [size, rows] = rowsOf(routeFinder(field.value));
     list.replaceChildren();
     append(list, size > 0 ? rows : element('p', 'none-here', 'No route of this app has this URL.'));
-    card.querySelector('.count-chip').textContent = size;
+    pick(card, '.count-chip').textContent = size;
   };
   on(field, 'input', draw);
   // Enter follows the only address that is left (35a). An address for each

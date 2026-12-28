@@ -1,4 +1,4 @@
-/* ikarita 0.1.0-alpha.47 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). */
+/* ikarita 0.1.0-alpha.48 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). */
 // The script of the site (D180). Each page works without it; it adds the
 // Copy buttons, the tabs of the live map, and the start place of a picture
 // that moves sideways on a phone. It writes no HTML (14e, "Safety").
@@ -130,6 +130,8 @@ function wireMap() {
     const [address, name] = APPS[app];
     caption.querySelector('.app-name').textContent = name;
     caption.querySelector('a').href = address;
+    // The code of the other app is in no repository of its own.
+    caption.querySelector('.code').hidden = app !== 'next';
     frame.title = title + name;
     if (!wide.matches) return;
     const position = tab.dataset[app];

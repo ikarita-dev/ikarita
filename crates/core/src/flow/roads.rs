@@ -100,6 +100,7 @@ impl<'l, 'a> Roads<'l, 'a> {
             (Spot::Below(rect, row), Spot::Box(a)) => {
                 reversed(self.down(a, &rect, row, number, false))
             }
+            (Spot::Below(a, up), Spot::Below(b, down)) => self.below(&a, up, &b, down),
             _ => Road::new(),
         }
     }
@@ -153,6 +154,29 @@ impl<'l, 'a> Roads<'l, 'a> {
         let source = self.layout.source;
         let x = (to.x + to.width / 2).clamp(source.x + 24, source.right() - 24);
         self.fall(vec![(x, source.bottom())], to, row, number)
+    }
+
+    /// Between two boxes below: under the row of the higher one, then to the
+    /// other one from there.
+    fn below(&self, a: &Rect, up: usize, b: &Rect, down: usize) -> Road {
+        if up > down {
+            return reversed(self.below(b, down, a, up));
+        }
+        let boxes = self.layout.outside.iter();
+        let row = boxes.filter(|(_, _, own)| *own == up);
+        let y = row.map(|(_, rect, _)| rect.bottom()).max().unwrap_or(0) + 12;
+        let middle = |rect: &Rect| rect.x + rect.width / 2;
+        let start = vec![(middle(a), a.bottom()), (middle(a), y)];
+        if up == down {
+            return [start, vec![(middle(b), y), (middle(b), b.bottom())]].concat();
+        }
+        if down == up + 1 {
+            return [start, vec![(middle(b), y), (middle(b), b.y)]].concat();
+        }
+        let gap = b.x - 12;
+        let above = b.y - 18;
+        let end = vec![(gap, y), (gap, above), (middle(b), above), (middle(b), b.y)];
+        [start, end].concat()
     }
 
     fn down(&self, a: &Placed, to: &Rect, row: usize, number: i32, drops: bool) -> Road {

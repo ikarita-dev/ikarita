@@ -68,21 +68,13 @@
         {
           "name": null,
           "text": "python-read-in-part",
-          "x": 75,
+          "x": 123.5,
           "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": "parts",
-          "x": 281.2,
-          "y": 30,
-          "width": 81,
+          "width": 190.2,
           "height": 34
         }
       ],
-      "contains": "M321.7 64C321.7 95 165.6 95 165.6 126L165.6 142L165.6 148",
+      "contains": "M218.6 64C218.6 95 165.6 95 165.6 126L165.6 142L165.6 148",
       "boxes": [
         {
           "part": "python-folder:parts",
@@ -121,29 +113,21 @@
         {
           "name": null,
           "text": "python-read-in-part",
-          "x": 94.4,
+          "x": 147.4,
           "y": 30,
           "width": 172.2,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "parts",
-          "x": 300.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
           "name": "python-folder:parts",
           "text": "parts",
-          "x": 406.6,
+          "x": 353.6,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M447.1 64C447.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "contains": "M394.1 64C394.1 95 136.8 95 136.8 126L136.8 142L136.8 148",
       "boxes": [
         {
           "part": "python-file:parts/broken.py",
