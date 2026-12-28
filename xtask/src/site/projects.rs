@@ -14,7 +14,7 @@ use ikarita_view::service;
 use super::{Error, between, folder, map_page, named, read};
 
 /// The version that made the maps of the projects.
-pub const PROJECTS_VERSION: &str = "0.1.0-alpha.48";
+pub const PROJECTS_VERSION: &str = "0.1.0-alpha.49";
 
 /// The page of the view of `PROJECTS_VERSION`: of this build when the site
 /// has the same version, else the one that the service keeps.
