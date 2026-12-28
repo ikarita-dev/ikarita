@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:32:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:34:12+09:00" }
 ---
 
 # Changelog
@@ -13,9 +13,9 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
-## `0.1.0-alpha.52`
+## `0.1.0-alpha.52` (2026-12-29)
 
-New since `0.1.0-alpha.51`: **each name of a file in a card opens the file.**
+New since `0.1.0-alpha.51`: **each name of a file or a folder in a card opens.**
 
 **Repaired:**
 
@@ -30,6 +30,10 @@ New since `0.1.0-alpha.51`: **each name of a file in a card opens the file.**
   `chooses SQLite`, the sign `~` was cut to half.
 
 On a page with no server and no GitHub link, for example for a project on another host, these names stay text.
+A map that you shared before keeps the page of its version: share it again to get the links.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit `docs/ikarita/`,
+`AGENTS.md` and the CI job file together. Then each person of the team needs `0.1.0-alpha.52`. Your descriptions stay.
 
 ## `0.1.0-alpha.51` (2026-12-29)
 

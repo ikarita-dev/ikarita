@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The release `0.1.0-alpha.52` is prepared on `release/0.1.0-alpha.52`: each name of a file or a folder in a card opens ([12e](/spec/12e-page-card.md), D1113). Nothing is published.
 - A click on a file in the card of a folder opens it, and each other name of a file in a card too ([12e](/spec/12e-page-card.md), [34a](/spec/34a-read-files.md), D1113), on `fix/panel-of-a-folder`, for `0.1.0-alpha.52`; nothing is published.
 - A mark in a full row of the picture keeps its width ([12c](/spec/12c-page-views.md), D1114), on `fix/panel-of-a-folder`.
 - The jobs `browser` of CI have 45 minutes, and the install of the browser stops after 5 minutes and tries one more time ([16b](/spec/16b-tests-release.md)).

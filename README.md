@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.51
+cargo install ikarita --locked --version 0.1.0-alpha.52
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.51
+cargo binstall ikarita@0.1.0-alpha.52
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -153,21 +153,21 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.50`
+## New since `0.1.0-alpha.51`
 
-**A click on a place in a card opens the file in the map,** at its marked line. Before, a place such as
-`app/store.js:5` went to GitHub, where a private repository can show only an error page. This is in the page of
-`ikarita open`.
+**Each name of a file or a folder in a card opens.** The card of a folder such as `hooks/` listed its files, and
+a click on them did nothing. Now a click opens the file over the map in the page of `ikarita open`, and on GitHub
+on a shared map. The files of a change and the file that sets a database open too.
 
-**On a shared map of a public project, a click on a file opens it on GitHub.** Before, the page only said how
-to run ikarita. The map must know the address: a shared map of a repository with no GitHub link still says how
-to read the file.
+**The button of a folder says `Open the folder on GitHub`.** It said `Read the file on GitHub`.
+
+A shared map of a repository with no GitHub link still shows these names as text.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.51`. Your descriptions stay.
+of the team needs `0.1.0-alpha.52`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in

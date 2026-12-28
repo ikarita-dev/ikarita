@@ -32,6 +32,14 @@ for (const width of [1440, 390]) {
       await expect(page.locator('.tree-say')).toBeEmpty();
       await expect(row(`/${file}`).getByRole('img', { name: 'Opens on GitHub in a new tab' })).toBeVisible();
     }
+    // The same file in the card of its folder, and the folder (D1113).
+    if (width === 390) await page.goto(`${service().origin}/examples/once-campfire?again#sel=dir:hooks`);
+    const card = page.locator('.card');
+    for (const [name, address] of [['pre-backup', `${BASE}hooks/pre-backup`], ['Open the folder on GitHub', `${BASE.replace('/blob/', '/tree/')}hooks/`]]) {
+      const [tab] = await Promise.all([context.waitForEvent('page'), card.getByRole('link', { name }).click()]);
+      await tab.waitForURL(address);
+      await tab.close();
+    }
     expect(problems).toEqual([]);
   });
 }

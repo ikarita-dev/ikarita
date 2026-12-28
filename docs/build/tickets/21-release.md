@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:34:12+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,12 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.52` is prepared on `release/0.1.0-alpha.52`, on 2026-12-29; nothing is published.
+Each name of a file or a folder in a card opens ([12e](/spec/12e-page-card.md), [34a](/spec/34a-read-files.md),
+D1113), and a mark in a full row keeps its width (D1114). The release adds no crate. The map data keeps format 10
+and the snapshot version 21. The page code has 223 946 of 224 000 bytes. The first picture takes 279 ms, and
+277 ms in `0.1.0-alpha.51` in the same run. The maps of the page Examples use the view of this version.
 
 The release `0.1.0-alpha.51` is published on 2026-12-29 at 05:10 (run 52370906445, the tag on d97e01662). The CI of
 `development` (run 52337454294) passed at the sixth try: GitHub had no Mac. The CI of `main` (run 52361196875)
