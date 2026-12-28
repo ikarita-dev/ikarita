@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:29:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T20:44:43+09:00" }
 ---
 
 # Changelog
@@ -13,7 +13,7 @@ that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
 
-## `0.1.0-alpha.50`
+## `0.1.0-alpha.50` (2026-12-28)
 
 New since `0.1.0-alpha.49`: **the map reads Next.js and React files that it could not read completely.**
 
