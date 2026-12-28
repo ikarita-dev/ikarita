@@ -156,7 +156,7 @@
 <p>This alpha has these known limits. The commands and the format of the map can still change before 0.1.0.</p>
 <ul class="g-list">
 <li>There is no version for Windows and no Homebrew formula yet.</li>
-<li>The readers of code parse in a child process. On macOS this child has no memory limit, because macOS does not enforce one: a hostile file can make it use some hundreds of megabytes. The child gives its memory back when it ends.</li>
+<li>The readers of code parse in a child process. On macOS this child has no memory limit, because macOS does not enforce one: a hostile file can make it use some hundreds of megabytes. A large repository has up to eight such processes: a repository that we made to use the most memory took 2.2 GB for two seconds. Each child gives its memory back when it ends.</li>
 <li>The Rust reader keeps at most 10 000 different paths of one file. Over this budget, the map does not show all the relations of that file and says so. The largest real file that we measured has about 3 000.</li>
 <li>The Rust reader does not read a file when one function has a very long list of some forms: about 20 000 <code>match</code> arms such as <code>1 | 7 =&gt; { x }</code>, or about 6 600 arms with an <code>if</code> or branches <code>else if</code>. A long list of plain arms (<code>1 =&gt; "one",</code>) is read. The map says that it did not read the file, and maps the other files. People do not write such code, but generated code can reach it. The <a href="https://github.com/{{NAME}}-dev/{{NAME}}/blob/main/docs/spec/04a-rust-reader.md">spec of the reader</a> has the measured numbers.</li>
 </ul>

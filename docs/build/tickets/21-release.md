@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T12:47:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T13:58:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,23 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.49` is prepared on `release/0.1.0-alpha.49`, on 2026-12-28; nothing is published.
+In a large repository a commit and `open` are faster ([03e](/spec/03e-command-runner.md),
+[09a](/spec/09a-committed-map.md), [13a](/spec/13a-compared-point.md), D1090 to D1092, D1100, D1101, D1104 to
+D1107), and the tool believes only the kept files that the same user wrote (D1103). The release adds no crate.
+The map data keeps format 10 and the snapshot version 21.
+
+- **The same map.** `map --dry-run --json` of 205 repositories (the examples, made repositories, Django and
+  Excalidraw) gives the same bytes as `0.1.0-alpha.48`, in a run that keeps the results and in one that uses them.
+- **The time after the merge**, the medians of three rounds against `0.1.0-alpha.48`, in seconds. Excalidraw: a
+  commit 0.99 and 0.28, `map` with no change 0.95 and 0.27, `open` the first time 1.96 and 0.85, again 1.02 and
+  0.37, after a commit 1.96 and 0.38. A made repository of 1 000 files: 1.15 and 0.26, 1.13 and 0.25, 2.11 and
+  0.75, 1.13 and 0.34, 2.14 and 0.35. The numbers of 10 000 files are of the branch before the merge, against
+  `0.1.0-alpha.47`.
+- **The cost.** The first run of 10 000 files takes 13.0 s of processor time (`0.1.0-alpha.48`: 10.6 s), and its
+  largest process has 861 MB (811 MB).
+- **The page.** The style and the script of the local page have 223 942 bytes (224 000).
 
 The release `0.1.0-alpha.48` is prepared on `release/0.1.0-alpha.48`, on 2026-12-28; nothing is published.
 A repository with several programs has a first picture that a person can read

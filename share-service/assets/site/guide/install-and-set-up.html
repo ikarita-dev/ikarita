@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.48 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.49 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Install and set up: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.48">
-<script src="/site/site.js?v=0.1.0-alpha.48"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.49">
+<script src="/site/site.js?v=0.1.0-alpha.49"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -93,15 +93,15 @@
 <p>ikarita needs git 2.31 or later. To read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more: no <code>cargo</code>, no toolchain and no Node.js.</p>
 <h3>macOS and Linux</h3>
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
-<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.48</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.49</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the skill for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 <p>ikarita runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.</p>
-<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.48</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.48</code>.</p>
+<p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.49</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.49</code>.</p>
 <p><code class="g-long">IKARITA_VERSION=&lt;version&gt;</code> installs another version, <code class="g-long">IKARITA_INSTALL_DIR=&lt;folder&gt;</code> another folder, and <code>IKARITA_NO_SKILL=1</code> no skill. Put the variable before <code>sh</code>, for example <code>| IKARITA_NO_SKILL=1 sh</code>.</p>
 <h3 id="rust"><a href="#rust">With Rust</a></h3>
 <p><code>cargo install</code> builds ikarita in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
-<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.48</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.48" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.49</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.49" hidden>Copy</button></div>
 <p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
-<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.48</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.48" hidden>Copy</button></div>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">ikarita@0.1.0-alpha.49</span></code><button type="button" class="copy" data-copy="cargo binstall ikarita@0.1.0-alpha.49" hidden>Copy</button></div>
 <p>Each version is a pre-release for now, so both cargo commands name it.</p>
 </section>
 <section aria-labelledby="binaries">
@@ -137,6 +137,7 @@ To commit the map, you can run:
 <li>It writes <code>.github/workflows/ikarita.yml</code>, a CI job that runs <code>ikarita check</code> at each push and pull request, with the base commit of the change. Commit it. At a new version of ikarita, a file that you did not change is written again; in a file that you changed, only the line <code>IKARITA_VERSION</code> changes. A file of <code>0.1.0-alpha.8</code> or older that you changed gives no base commit, so the check of the descriptions does not run. To add it, give the step that runs <code>ikarita check</code> the variable <code>IKARITA_BASE</code> with the value <code class="g-long">$&#123;&#123; github.event_name == 'pull_request' &amp;&amp; 'HEAD^1' || github.event.before }}</code>, and give the checkout <code>fetch-depth: 0</code>.</li>
 <li>It installs the skill for agents in <code>~/.claude/skills/ikarita/</code> and <code>~/.agents/skills/ikarita/</code>, each only when <code>~/.claude</code> or <code>~/.agents</code> is there, and prints where. It never writes over a skill that ikarita did not write. After an update of ikarita, the next <code>map</code> updates the skill. It does nothing in CI, with <code>ikarita map --no-skill</code>, or when <code>IKARITA_NO_SKILL=1</code> is set.</li>
 <li>Each <code>ikarita map</code> writes a short block of rules for any agent into <code>AGENTS.md</code> at the root, between <code>&lt;!-- ikarita:start … --&gt;</code> and <code>&lt;!-- ikarita:end --&gt;</code>, and keeps it current: read <code>docs/ikarita/</code> before you change code, write the description of each part that you change and that has none, and write the reason in the body of each commit. It makes <code>AGENTS.md</code> when there is none, and never changes a line outside the block. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code> (<code>@AGENTS.md</code>). The hook puts the block into the commit only when the file has no other change that is not staged. It does nothing in CI, with <code>ikarita map --no-agents</code>, or when <code>IKARITA_NO_AGENTS=1</code> is set.</li>
+<li>It keeps two things that make the next run faster, and none of them is ever in a commit. In <code>.git/ikarita</code>, it keeps what it read from your code, and the time of your last look. The results of the code files have at most 128 MB for each repository; above it, ikarita deletes the oldest ones. In the cache folder of your user (<code class="g-long">~/Library/Caches/ikarita/secret</code> on macOS, <code class="g-long">~/.cache/ikarita/secret</code> on Linux), it keeps one random number: with it, ikarita knows the files that it kept itself. The number is no password and it never leaves your computer. You can delete both at any time.</li>
 </ul>
 </section>
 <section aria-labelledby="commit">
@@ -170,6 +171,8 @@ To commit the map, you can run:
 <ol class="g-list">
 <li>Delete the four scripts that ikarita wrote: <code>.git/hooks/pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>, each only when its second line starts with <code># Written by ikarita</code>.</li>
 <li>Move each <code class="g-long">.git/hooks/before-ikarita/&lt;event&gt;</code> back to <code>.git/hooks/&lt;event&gt;</code>.</li>
+<li>Delete the folder <code>.git/ikarita</code>. There ikarita keeps what makes the next run faster and the time of your last look. It is never in a commit, and you can delete it at any time.</li>
+<li>After the last repository, delete the folder of ikarita in the cache folder of your user: <code class="g-long">~/Library/Caches/ikarita</code> on macOS, <code class="g-long">~/.cache/ikarita</code> on Linux. It has the pages of <code>ikarita open</code> and the random number for the kept files.</li>
 <li>Remove the merge driver: <code class="g-long">git config --local --remove-section merge.ikarita</code>.</li>
 </ol>
 <p>The next <code>ikarita map</code>, <code>check</code>, <code>open</code> or <code>share</code> installs the hooks and the merge driver again while the repository has <code>docs/ikarita/</code>. No option of ikarita stops this.</p>
@@ -177,7 +180,7 @@ To commit the map, you can run:
 </section>
 <section aria-labelledby="source">
 <h2 id="source"><a href="#source">Build from source</a></h2>
-<p>A build from source (a clone, <code>cargo install --path</code> or <code>--git</code>) is not a release: crates.io can lack its version. So it writes no CI job file and never raises the version of a map, and a new map gets its version with <code>+source</code> (for example <code>0.1.0-alpha.48+source</code>). The first release build (from crates.io, or a binary of a release) that runs on that map gives it its own version and writes the CI job file. A map that a build from source made with a newer version than this alpha still needs that build until the version is published, because this alpha does not write over it.</p>
+<p>A build from source (a clone, <code>cargo install --path</code> or <code>--git</code>) is not a release: crates.io can lack its version. So it writes no CI job file and never raises the version of a map, and a new map gets its version with <code>+source</code> (for example <code>0.1.0-alpha.49+source</code>). The first release build (from crates.io, or a binary of a release) that runs on that map gives it its own version and writes the CI job file. A map that a build from source made with a newer version than this alpha still needs that build until the version is published, because this alpha does not write over it.</p>
 </section>
 
 </main>

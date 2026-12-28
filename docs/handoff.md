@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-28"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T13:58:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-28
@@ -22,6 +22,8 @@ and the newest entries of the [log](/log.md).
 - **Prepared, not published:** `0.1.0-alpha.48` on `release/0.1.0-alpha.48`: the first picture of a
   repository with several programs, the inside of a folder of a Next.js or Rails app, and the page Examples
   with the maps of five public projects. The owner said yes to the three.
+- **Prepared, not published:** `0.1.0-alpha.49` on `release/0.1.0-alpha.49` (with `perf/large-repositories`):
+  a commit and `open` are faster in a large repository, and the tool believes only the kept files of the same user.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
@@ -61,6 +63,10 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.49`** (prepared, not published): up to 8 parse children, the kept replies, one read of the
+  committed map, the map for the next `open`, and the signature of the kept files (D1090 to D1092, D1100, D1101,
+  D1103 to D1107, [03e](/spec/03e-command-runner.md), [13a](/spec/13a-compared-point.md)). Snapshot 21, map data
+  format 10.
 - **`0.1.0-alpha.48`** (prepared, not published): the first picture of a repository with several programs
   (D1089, D1098, [33j](/spec/33j-repository-picture.md)), and an open folder that tells the flow in Next.js
   and Rails apps (D1086 to D1088, D1097, [33i](/spec/33i-inside-a-folder.md)). Snapshot 21 (D1096), map data

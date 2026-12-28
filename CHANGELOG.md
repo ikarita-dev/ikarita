@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T13:58:00+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,77 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.49` (2026-12-28)
+
+New since `0.1.0-alpha.48`: **in a large repository, a commit and `ikarita open` are much faster.**
+
+**You wait less.** We measured what a person waits for, in seconds, on a Mac with an Apple M5 (10 cores,
+32 GB). Each number is the median of three rounds.
+
+| | Excalidraw, before | Excalidraw, now | 10 000 files, before | 10 000 files, now |
+| --- | --- | --- | --- | --- |
+| `git commit` | 1.0 | 0.3 | 11.1 | 1.2 |
+| `git commit`, with a change that you did not stage | 1.2 | 0.5 | 12.9 | 3.0 |
+| `ikarita map`, when nothing changed | 1.0 | 0.3 | 10.2 | 1.2 |
+| `ikarita open`, the first time | 2.0 | 0.9 | 19.0 | 5.3 |
+| `ikarita open`, again | 1.0 | 0.4 | 9.2 | 1.5 |
+| `ikarita open`, after a commit | 2.0 | 0.4 | 19.1 | 1.6 |
+
+- Excalidraw is a public project with about 850 TypeScript and JavaScript files. "Before" is
+  `0.1.0-alpha.48`.
+- The repository with 10 000 TypeScript files is not a real project: we made it for this test. "Before" is
+  `0.1.0-alpha.47`.
+- In a small repository, you see little difference. On a computer with fewer cores, the first run gains less.
+
+**Why it is faster:**
+
+- In a large repository, up to eight processes read the code at the same time.
+- ikarita keeps the result of each file that it read. The next run reads again only the files that changed.
+  Go is the exception: each run reads the Go packages again.
+- While you read the page of `ikarita open`, ikarita prepares the map for the next `open`.
+- The hook gives git only the map files that changed.
+
+The map is the same as before. We compared the two versions on 205 test repositories and public projects:
+each map has the same bytes.
+
+**What ikarita keeps on your computer.** Nothing of this is in a commit, and nothing leaves your computer.
+You can delete both at any time; the next run is then slower, one time.
+
+- The results are in the folder `.git/ikarita` of each repository. They have at most 128 MB for each
+  repository; above it, the oldest ones go. The results of the 10 000 files need about 14 MB.
+- One small file with a random number is in the cache folder of your user:
+  `~/Library/Caches/ikarita/secret` on macOS, `~/.cache/ikarita/secret` on Linux. ikarita signs the files
+  that it keeps with this number. It is no password.
+
+**Security: the open point of `0.1.0-alpha.47` is repaired.** A `.git` folder from somebody else could hold
+a wrong map of an earlier commit, and the view of the changes then showed a wrong text. Now ikarita uses only
+the kept files that have your signature. All others count as missing.
+
+**What it costs:**
+
+- The first run uses more of the processor, for a shorter time: 13 seconds of processor time in place of
+  10.6 for the 10 000 files, and 1.2 in place of 0.8 for Excalidraw. The added processes have a low
+  priority, so that your other programs go first.
+- The first run can use more memory. The largest process has 861 MB in place of 811 MB for the 10 000 files,
+  and 74 MB in place of 40 MB for Excalidraw. A repository that we made to use the most memory took 2.2 GB
+  for two seconds, in place of 0.5 GB.
+- The map for the next `open` is one more run, in the background. For the 10 000 files it took 3 to 5
+  seconds and up to 690 MB. It stops when you close `ikarita open`.
+
+**Also new:**
+
+- When an agent runs `ikarita open`, the page does not wait for the dates of the descriptions any more. A card
+  can then say `The age of the description was not ready for this page.` Load the page again to see the date.
+- On a Linux computer with no desktop, the page of `ikarita open` came five seconds late. Now it comes at once.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person of the team needs
+`0.1.0-alpha.49`. Your descriptions stay. A link to a map that you shared before opens as before.
+
+The first run after the update reads all the code. ikarita also does not use the time of your last look from
+an older version. So the first `ikarita open` can compare with another commit than you expect; the page says
+which one. From the second `open` on, it is as before.
 
 ## `0.1.0-alpha.48` (2026-12-28)
 

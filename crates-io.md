@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.48
+cargo install ikarita --locked --version 0.1.0-alpha.49
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.48
+cargo binstall ikarita@0.1.0-alpha.49
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -146,24 +146,24 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.47`
+## New since `0.1.0-alpha.48`
 
-**A repository with several programs has a first picture that you can read:** how you reach
-each program, which libraries they share, and which tables and services they ask.
+**In a large repository, a commit and `ikarita open` are much faster.** In Excalidraw, a public
+project with about 850 code files, a commit takes 0.3 seconds in place of 1.0, and `ikarita open`
+after a commit 0.4 in place of 2.0. We measured on a Mac with an Apple M5. The first run uses
+more of the processor and can use more memory.
 
-**An open folder shows how its files work together,** in Next.js and Rails apps: who uses it,
-its files with their URLs and tables, and what it uses. For the other stacks, an open folder
-shows the same picture as before; they come in later versions.
+**ikarita keeps what it read,** in the folder `.git/ikarita` of the repository, and reads again only
+the files that changed. It has at most 128 MB of these results, they are never in a commit, and you
+can delete them at any time.
 
-**The site has [maps of five public projects](https://ikarita.dev/examples)** that you can open
-with nothing to install.
-
-`0.1.0-alpha.47` repaired a security fault. Update when you have an older version.
+**Security:** the point that `0.1.0-alpha.47` left open is repaired. A `.git` folder from somebody
+else can no longer make the map show a wrong text for an earlier commit.
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.48`. Your descriptions stay.
+of the team needs `0.1.0-alpha.49`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in
