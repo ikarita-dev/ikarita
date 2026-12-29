@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: links, text from the code and the
 description: "Specifies the links, the text from the code in a page, and, line by line, the README page of docs/ikarita/ (level 1) and the page of each part: the path, the facts, what it does, the entry points and pages, Uses, Used by, Neighbours and Inside."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:52:58+09:00" }
 ---
 
 This file is the third of five files on the committed map. It specifies
@@ -122,7 +122,12 @@ text of the form `:word:` (a GitHub emoji). Each reader and the core give
 their fixed texts as one list (with `entries of <pattern> over the limit
 of the map` for each pattern identifier). A test checks each text of each
 list, and that each text of the map of each example is in a list. A
-reader that adds a text that breaks this rule fails that test. With no
+reader that adds a text that breaks this rule fails that test. Three texts
+have something of the repository in them
+([39d](/spec/39d-nothing-silent.md)): the name of a table in `the table
+<name>, which no CREATE TABLE of the repository makes`, and a number in the
+two lines `<number> more …`. Such a name has only ASCII letters, digits and
+`_`, starts with a letter and does not end with `_`, so it is safe too. With no
 entry in `notLookedFor`, the section has the line `None.`. When
 entries with that text have places, one sub-item for each place follows
 the item, in the order of the model:

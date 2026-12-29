@@ -36,12 +36,23 @@ pub fn is_safe(text: &str) -> bool {
     !(bad_char || bad_underscore || emoji)
 }
 
+/// True for a text with the name of a table in it (39d): the only name of
+/// the code that a text of `notLookedFor` has.
+fn is_of_a_table(text: &str) -> bool {
+    let name = text
+        .strip_prefix("the table ")
+        .and_then(|rest| rest.strip_suffix(", which no CREATE TABLE of the repository makes"));
+    name.is_some_and(|name| {
+        name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') && is_safe(name)
+    })
+}
+
 /// Each text of `notLookedFor` of the map that is in no list.
 pub fn not_listed(map: &Map) -> Vec<String> {
     let all = all_texts();
     map.not_looked_for
         .iter()
-        .filter(|entry| !all.contains(&entry.text))
+        .filter(|entry| !all.contains(&entry.text) && !is_of_a_table(&entry.text))
         .map(|entry| format!("the text of notLookedFor {:?} is in no list", entry.text))
         .collect()
 }
@@ -74,6 +85,20 @@ fn the_check_finds_a_text_that_is_not_safe() {
     }
     assert!(is_safe("ok: a, b"));
     assert!(is_safe("net/http routes on a mux"));
+}
+
+#[test]
+fn only_a_safe_name_of_a_table_can_be_in_a_text() {
+    let of = |name| {
+        is_of_a_table(&format!(
+            "the table {name}, which no CREATE TABLE of the repository makes"
+        ))
+    };
+    assert!(of("plant_visits"));
+    for name in ["_visits", "visits_", "a b", "a*b"] {
+        assert!(!of(name), "{name}");
+    }
+    assert!(!is_of_a_table("the table visits"));
 }
 
 /// The texts of a code file that the map reads only in part (29a, D985):
