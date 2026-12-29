@@ -35,7 +35,7 @@ test.beforeEach(({ context }) => context.route('https://github.com/**', (route) 
 // The new tab that `act` opens.
 async function tabOf(page, act) {
   const [tab] = await Promise.all([page.context().waitForEvent('page'), act()]);
-  await tab.waitForURL(/^https:/);
+  await tab.waitForURL(/^https:/, { waitUntil: 'commit' });
   const url = tab.url();
   expect(await tab.evaluate(() => window.opener)).toBeNull();
   await tab.close();
