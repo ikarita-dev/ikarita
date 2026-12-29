@@ -12,8 +12,10 @@
 //!   `share-service/assets/v/<version>/` and of `share-service/assets/site/`
 //!   are not exactly the files and the bytes that the task writes: a
 //!   missing file, other bytes, or an extra file (the job `view` and the
-//!   job `prepare` of the release).
+//!   job `prepare` of the release). With no version, it checks each folder of
+//!   `share-service/assets/v/` (`kept.rs`: the job `view` and `cargo xtask ci`).
 
+pub mod kept;
 #[cfg(test)]
 mod tests;
 

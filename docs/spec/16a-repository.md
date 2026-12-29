@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:54:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:54:52+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -286,6 +286,9 @@ which writes the six files to `share-service/assets/v/<version>/`, as
   of the release). A missing folder gives a finding for each of its
   files. So the check also finds a site that is missing, or that is older
   than a change of a source in `site/`.
+  `cargo xtask view --check` with no version checks each folder of `assets/v/`:
+  a view with a tag is the one of its tag and is never removed, and a view with
+  no tag is the one of this build (D84, the job `view` of `16b`).
   Until the release of a version, no folder of `assets/v/` and no
   `assets/site/` is committed.
 - `package.json` pins the version of `wrangler`, the only Node.js tool of
@@ -366,7 +369,8 @@ Rules:
   dead code. So on a Mac the task also runs the same clippy for
   `x86_64-unknown-linux-musl`, with `zig` and `cargo-zigbuild`. It installs
   nothing: when the target or a tool is not there, one line says that the step
-  is skipped, and which one is missing.
+  is skipped, and which one is missing. It also runs `cargo xtask view --check`,
+  the check of the job `view`.
   The other steps use the newest Rust, which accepts code that the oldest one
   refuses. So the task also runs the command of the job `msrv` with `check` in
   the place of `build`, with the `rust-version` of `Cargo.toml`. A test compares

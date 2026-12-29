@@ -69,9 +69,9 @@ None.
 
 ## Used by
 
-- [module `xtask::view`](view.md) · approximate · `use` line · [`xtask/src/view.rs:27`](../../../../xtask/src/view.rs#L27)
+- [module `xtask::view`](view.md) · approximate · `use` line · [`xtask/src/view.rs:29`](../../../../xtask/src/view.rs#L29)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

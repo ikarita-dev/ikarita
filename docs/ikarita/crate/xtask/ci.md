@@ -17,7 +17,8 @@ x-ikarita-format: "1"
 > The task `ci`: runs on this computer the steps of the jobs `lint` and
 > `test` of `.github/workflows/ci.yml` (16b), in their order, and stops at
 > the first step that fails. On a Mac it also runs clippy for Linux. It also
-> checks the program with the oldest Rust, as the job `msrv`.
+> checks the program with the oldest Rust, as the job `msrv`, and the folders
+> of the views, as the job `view`.
 
 ## Entry points and pages
 
@@ -25,15 +26,16 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/ci.rs:16`](../../../../xtask/src/ci.rs#L16)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`xtask/src/ci.rs:18`](../../../../xtask/src/ci.rs#L18)
-- [module `xtask::git`](git.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:19`](../../../../xtask/src/ci.rs#L19)
-- [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/ci.rs:20`](../../../../xtask/src/ci.rs#L20)
-- [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/ci.rs:20`](../../../../xtask/src/ci.rs#L20)
-- [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/ci.rs:20`](../../../../xtask/src/ci.rs#L20)
-- [module `xtask::readme`](readme.md) · approximate · `use` line · [`xtask/src/ci.rs:20`](../../../../xtask/src/ci.rs#L20)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/ci.rs:17`](../../../../xtask/src/ci.rs#L17)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`xtask/src/ci.rs:19`](../../../../xtask/src/ci.rs#L19)
+- [module `xtask::git`](git.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:20`](../../../../xtask/src/ci.rs#L20)
+- [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/ci.rs:21`](../../../../xtask/src/ci.rs#L21)
+- [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/ci.rs:21`](../../../../xtask/src/ci.rs#L21)
+- [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/ci.rs:21`](../../../../xtask/src/ci.rs#L21)
+- [module `xtask::readme`](readme.md) · approximate · `use` line · [`xtask/src/ci.rs:21`](../../../../xtask/src/ci.rs#L21)
+- [module `xtask::view`](view.md) · approximate · `use` line · [`xtask/src/ci.rs:21`](../../../../xtask/src/ci.rs#L21)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

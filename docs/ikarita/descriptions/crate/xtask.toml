@@ -27,3 +27,10 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-29T17:51:08+09:00
 commit = "c3ab679b2e20cfd97d4602aa9045c8904845811c"
 code = "sha256:8299775fca2bc8f8"
+
+["module:xtask::view::kept"]
+text = "Says which views of the share service stay: each view of a version with a tag, unchanged, and the view of this build. A view that was never published must go."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T02:56:10+09:00
+commit = "f3b011893e2a1453a8a840554cd4e643466bfe37"
+code = "sha256:98eb81e27e32c436"

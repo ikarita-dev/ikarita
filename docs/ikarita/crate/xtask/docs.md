@@ -36,7 +36,7 @@ None.
 - [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/docs.rs:10`](../../../../xtask/src/docs.rs#L10)
 - [module `xtask::view`](view.md) · approximate · path in the code · [`xtask/src/docs.rs:84`](../../../../xtask/src/docs.rs#L84)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

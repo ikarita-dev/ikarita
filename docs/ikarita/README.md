@@ -60,7 +60,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`xtask/src/files.rs:54`](../../xtask/src/files.rs#L54)
   - [`xtask/src/readme.rs:81`](../../xtask/src/readme.rs#L81)
   - [`xtask/src/site.rs:107`](../../xtask/src/site.rs#L107)
-  - [`xtask/src/view.rs:100`](../../xtask/src/view.rs#L100)
+  - [`xtask/src/view.rs:102`](../../xtask/src/view.rs#L102)
+  - [`xtask/src/view/kept.rs:66`](../../xtask/src/view/kept.rs#L66)
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
   - [`src/main.rs:10`](../../src/main.rs#L10)
@@ -87,7 +88,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 1030 parts have no description.
+0 of 1031 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

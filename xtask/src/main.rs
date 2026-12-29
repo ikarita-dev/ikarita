@@ -43,7 +43,8 @@ Tasks:
           the version of this build and the pages of the share service
           to share-service/assets/ (or <folder>); cargo xtask view --check
           <version> fails when share-service/assets/v/<version>/ is not
-          the view of this build (14b, 16a, 16b)";
+          the view of this build; with no version, it checks each
+          folder of share-service/assets/v/ (14b, 16a, 16b)";
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -114,6 +115,10 @@ fn view_task(args: &[String]) -> ExitCode {
             "view --check",
             repository_root().and_then(|root| view::check(&root, version)),
         ),
+        ["--check"] => (
+            "view --check",
+            repository_root().and_then(|root| view::kept::check(&root, &GitEnv::from_process())),
+        ),
         [version] if !version.starts_with('-') => (
             "view",
             repository_root().and_then(|root| view::write(&root, version, None)),
@@ -124,7 +129,7 @@ fn view_task(args: &[String]) -> ExitCode {
         ),
         _ => {
             eprintln!(
-                "xtask view: expected <version> [--out <folder>], or --check <version>\n\n{USAGE}"
+                "xtask view: expected <version> [--out <folder>], or --check [<version>]\n\n{USAGE}"
             );
             return ExitCode::from(2);
         }

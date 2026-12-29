@@ -1,7 +1,8 @@
 //! The task `ci`: runs on this computer the steps of the jobs `lint` and
 //! `test` of `.github/workflows/ci.yml` (16b), in their order, and stops at
 //! the first step that fails. On a Mac it also runs clippy for Linux. It also
-//! checks the program with the oldest Rust, as the job `msrv`.
+//! checks the program with the oldest Rust, as the job `msrv`, and the folders
+//! of the views, as the job `view`.
 
 mod linux;
 mod oldest;
@@ -17,7 +18,7 @@ use ikarita_model::NAME;
 
 use crate::error::Error;
 use crate::git::GitEnv;
-use crate::{lines, mark, name, readme};
+use crate::{lines, mark, name, readme, view};
 
 /// The folder of the target folders of `cargo package`, from the root.
 /// The packaged crates have the version of the workspace, so cargo takes
@@ -65,6 +66,7 @@ fn steps(package_target: &str, oldest: &str) -> Vec<Step> {
         Step::Task("name", name::check),
         Step::Task("readme", readme::check),
         Step::Task("mark", mark::check),
+        Step::Task("view --check", view::kept::check),
         cargo(&["deny", "--workspace", "check"]),
         Step::Remove(PACKAGE_TARGET),
         cargo(&[
