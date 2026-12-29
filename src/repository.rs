@@ -129,11 +129,16 @@ impl Repository {
     pub fn tree(&self) -> Tree {
         let kind = |path: &str| fs::symlink_metadata(self.root.join(path));
         let mut folders: HashMap<&str, bool> = HashMap::new();
+        // A submodule is a folder, or nothing when it was deleted (39d).
+        let mut can_have_submodules = false;
         let files = self
             .paths
             .iter()
             .filter(|path| {
-                kind(path).is_ok_and(|meta| meta.is_file())
+                let own = kind(path);
+                let is_folder_or_absent = own.as_ref().map_or(true, fs::Metadata::is_dir);
+                can_have_submodules |= is_folder_or_absent && !path.ends_with('/');
+                own.is_ok_and(|meta| meta.is_file())
                     && path.match_indices('/').all(|(at, _)| {
                         let folder = &path[..at];
                         *folders.entry(folder).or_insert_with(|| {
@@ -146,21 +151,12 @@ impl Repository {
         Tree {
             root: self.root.clone(),
             files,
-            submodules: self.submodules(),
+            submodules: if can_have_submodules {
+                // Without an answer of git there is none.
+                self.git.submodules(&self.root).unwrap_or_default()
+            } else {
+                Vec::new()
+            },
         }
-    }
-
-    /// The submodules of the index (39d). Git runs only when a path of the
-    /// list is no file and no link: a submodule is a folder, or nothing when
-    /// it was deleted. Without an answer of git there is none.
-    fn submodules(&self) -> Vec<String> {
-        let mut paths = self.paths.iter().filter(|path| !path.ends_with('/'));
-        let is_folder_or_absent = |path: &String| {
-            fs::symlink_metadata(self.root.join(path)).map_or(true, |meta| meta.is_dir())
-        };
-        if !paths.any(is_folder_or_absent) {
-            return Vec::new();
-        }
-        self.git.submodules(&self.root).unwrap_or_default()
     }
 }

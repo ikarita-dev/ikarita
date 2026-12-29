@@ -80,6 +80,9 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
     let position = Position::parse(options.position.unwrap_or(""))?;
     // 2. The repository and git, the repair of the setup and the hooks.
     let repository = Repository::open(run.folder, run.env)?;
+    // For a page in a file, git answers while the tool reads the code (39d).
+    let ask = repository.hidden_files();
+    let asked = options.out.is_some().then(|| std::thread::spawn(ask));
     let (setup, _) = repair(&repository, run.env, run.output, true, Report::Silent);
     let target = match options.out {
         Some(given) => Target::Out {
@@ -163,7 +166,7 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
                 look_recorded: record_look(run, &now),
                 ..done.clone()
             };
-            finish(run, &repository, &done, options.json);
+            finish(run, &repository.hidden_files()(), &done, options.json);
         };
         let complete = || {
             write(&now.all_ages.all());
@@ -195,14 +198,18 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
         look_recorded,
         ..done
     };
-    finish(run, &repository, &done, options.json);
+    let hidden = match asked {
+        Some(asked) => asked.join().unwrap_or_default(),
+        None => repository.hidden_files()(),
+    };
+    finish(run, &hidden, &done, options.json);
     Ok(0)
 }
 
 /// 10. The note of the ignored files and of the skill, then the result.
-fn finish(run: &mut Run, repository: &Repository, done: &Done, json: bool) {
+fn finish(run: &mut Run, hidden: &[String], done: &Done, json: bool) {
     // After the page, which this must not hold (39d).
-    if let Some(notice) = code_ignored(&repository.hidden_files()()) {
+    if let Some(notice) = code_ignored(hidden) {
         run.output.note(notice);
     }
     for notice in crate::skill::outdated(run.env, run.folder, run.version) {

@@ -29,7 +29,7 @@ None.
 - [crate `ikarita-git`](../ikarita-git.md) · approximate · 6 relations of parts inside · [`src/commands/check_descriptions.rs:9`](../../../../src/commands/check_descriptions.rs#L9)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 18 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 3 relations of parts inside · [`src/commands/share.rs:10`](../../../../src/commands/share.rs#L10)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:130`](../../../../src/commands/open.rs#L130)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:133`](../../../../src/commands/open.rs#L133)
 - [module `ikarita::agents`](agents.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:151`](../../../../src/commands/map.rs#L151)
 - [module `ikarita::cli`](cli.md) · approximate · 2 relations of parts inside · [`src/commands/describe.rs:10`](../../../../src/commands/describe.rs#L10)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line, and 7 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
