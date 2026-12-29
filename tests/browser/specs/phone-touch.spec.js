@@ -179,6 +179,20 @@ test('Chromium gives a click for a tap 200 ms after a move', async ({ page, brow
   expect(await measure(page, browserName, 'the page')).toEqual([]);
 });
 
+// The reason that this works on Linux, checked on each machine: the browser keeps
+// no move of 8 px or more. It does not tell the page about each smaller one.
+test('the page takes the moves of a finger from the browser', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium has a real finger that moves');
+  await page.evaluate(() => {
+    window.moves = [];
+    window.addEventListener('touchmove', ({ touches, cancelable, defaultPrevented }) => window.moves.push([touches[0].clientX, cancelable, defaultPrevented]), { passive: true });
+  });
+  await fingers(page, browserName, [[50, 650, 90, 650]]);
+  await expect.poll(() => page.evaluate(() => window.moves.at(-1))).toEqual([90, true, true]);
+  const kept = await page.evaluate(() => window.moves.filter(([x, , isTaken]) => x >= 58 && !isTaken));
+  expect(kept).toEqual([]);
+});
+
 // Two other forms of the repair, only to compare them on each machine: this
 // test prints, and it does not judge. `the end alone` takes the form of the page
 // away.
