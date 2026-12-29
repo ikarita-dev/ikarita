@@ -115,8 +115,8 @@ fn each_command_of_the_text_is_accepted() {
 #[test]
 fn the_length() {
     let text = text("0.1.0");
-    // 118 lines since the link in the comment of a pull request (D1121).
-    assert!(text.lines().count() <= 118);
+    // 115 lines since the section "Show the map to the person" (D537).
+    assert!(text.lines().count() <= 115);
     for line in text
         .lines()
         .filter(|line| !line.starts_with("description:"))

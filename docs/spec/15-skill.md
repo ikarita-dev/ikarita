@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:58:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:05:05+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -112,16 +112,14 @@ and CI runs `ikarita check`. It does not show changes that are not committed.
 
 ## Show the map to the person
 
-When the person asks to see the map of a repository (no `docs/ikarita/`
-needed):
+When the person asks to see the map (it needs no `docs/ikarita/`):
 
 - The person is at this computer: run `ikarita open`. It opens the browser and
   ends; its server stops 30 minutes after the last page closed. If it fails or
   gives only a file, a sandbox perhaps blocks it: ask to allow the command.
-- The person wants a link to copy, is somewhere else, or you run in the
-  cloud: also run `ikarita share --days 7 --json`, and write its `link` in
-  your reply. Give the link only to the person who asked: each person
-  with the complete link can open the map until the link stops.
+- The person wants a link, is somewhere else, or you run in the cloud: also
+  run `ikarita share --days 7 --json`. Give its `link` only to the person who
+  asked: each person with the complete link can open the map until it stops.
 - The person wants the map in each pull request comment on GitHub: run
   `ikarita comment --on --link` only after a yes. Say first who can open it:
   each reader of the pull request, so in a public repository everybody.
@@ -166,9 +164,8 @@ tool and model:
 - Folders that only group parts and languages that `ikarita` does not read
   yet get none.
 
-A commit names each changed part with no description. `ikarita check` in CI
-fails on them only with `required = true` in `ikarita.toml`. Never change
-that setting by yourself.
+A commit names each changed part with no description. CI fails on them only
+with `required = true` in `ikarita.toml`. Never change that by yourself.
 
 ## Write the reason of a commit
 
@@ -216,7 +213,7 @@ style of the repository for the subject.
   person asks: it sets up the map, the hooks, a CI job and this skill.
 ````
 
-The text has 118 lines, the header included (at most 118: the skill stays
+The text has 115 lines, the header included (at most 115: the skill stays
 short; the limit was 100 before the section "Show the map to the person",
 D537). From `0.1.0-alpha.19`, "Write a missing description" has one way,
 `ikarita describe`, so it needs no rule for each language (D590, D591).

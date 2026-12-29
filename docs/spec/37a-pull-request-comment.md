@@ -4,7 +4,7 @@ title: "ikarita spec 37a — a comment in the pull request"
 description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map, which is off at the start, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:57:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:05:05+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -189,9 +189,9 @@ with no link. Each of the two changes the file of the other one, when no person 
   network, as before (D1048). A change of no part makes no comment and no shared map.
 - **(D1123) A map of a comment stops after 7 days**, and the comment says the last day (UTC). A map of
   an older push stays until its own last day. To stop it before, a later run needs the key that
-  deletes it. There is no safe place for this key: a comment, a log, a summary and an artifact are
-  open to each person who can read the pull request, and GitHub says to keep no secret in the cache of
-  Actions. A secret of the repository would be one more thing to set up, and a job cannot write one.
+  deletes it. A run can keep something only in
+  places that a person who can read the repository can read too, so there is no safe place for this
+  key. A secret of the repository would be one more thing to set up, and a job cannot write one.
 - **(D1124) The comment never fails because of the link.** When the service does not answer, refuses,
   or needs more than 60 seconds, the comment has the command, and the summary of the job has the
   reason.
