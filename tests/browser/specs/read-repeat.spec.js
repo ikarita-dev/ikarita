@@ -1,7 +1,8 @@
-// A measurement for 0.1.0-alpha.55 only, which goes away in the next version.
+// A measurement that stays until the cause is known.
 // In 2 of 43 rounds of WebKit on Linux, the text of `deep.md` did not come
 // after a click, in the test of read-hostile.spec.js. This repeats the steps
-// and says what happens. It never fails for a slow or a lost click.
+// and says what happens, also while a second page keeps the machine busy,
+// because the steps before the fault were slow too. It never fails for a slow or a lost click.
 
 const { test } = require('../support/test');
 const { reading } = require('../support/reading');
@@ -10,8 +11,10 @@ const { trace } = require('../support/read-trace');
 test.use({ offline: false });
 
 const TIMES = 12;
-// No new step starts after this time, so all of it ends in about 2 minutes.
-const END = 85_000;
+// The new pages after this number have a busy page beside them.
+const QUIET = 6;
+// No new step starts after this time: 24 good tries need about 40 s.
+const END = 55_000;
 const SLOW = 2_000;
 const HANG = 15_000;
 const FILES = {
@@ -54,18 +57,47 @@ test('how long a deep file needs after a very large one', async ({ page, browser
     console.log(`${name}: deep.md ${times.length} times, ${times.length - good.length} not there, the slowest ${good.length ? Math.max(...good) : '-'} ms, all ${times.map((time) => time ?? 'x').join(' ')}`);
   };
 
-  const fresh = [];
-  while (fresh.length < TIMES && inTime()) {
+  // A second page that draws the large document again and again.
+  let isBusy = false;
+  const work = async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const own = await context.newPage();
+    let drawn = 0;
+    await reading(own, FILES, async () => {
+      if (await open(own, 'many.md', '.read-document') === null) return;
+      // Not with a click: WebKit refuses more than 100 history entries in 10 s.
+      while (isBusy) {
+        await own.evaluate(() => {
+          const old = document.querySelector('.read-document');
+          const next = old.cloneNode(true);
+          old.replaceWith(next);
+          return next.offsetHeight;
+        });
+        drawn += 1;
+      }
+    }, { allow: true });
+    await context.close();
+    return drawn;
+  };
+
+  const [quiet, loaded] = [[], []];
+  const newPage = async (name, times) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const own = await context.newPage();
     await reading(own, FILES, async () => {
       const seen = await trace(own);
       await open(own, 'lines.txt', '.read-text');
-      await step(own, seen, `new page ${fresh.length + 1}`, fresh);
+      await step(own, seen, `${name} ${times.length + 1}`, times);
     }, { allow: true });
     await context.close();
-  }
-  say('a new page each time', fresh);
+  };
+  while (quiet.length < QUIET && inTime()) await newPage('new page', quiet);
+  say('a new page each time', quiet);
+  isBusy = true;
+  const working = work().catch((error) => `an error: ${error.message}`);
+  while (loaded.length < TIMES - QUIET && inTime()) await newPage('new page on a busy machine', loaded);
+  isBusy = false;
+  say(`a new page beside a busy one, which drew many.md ${await working} times`, loaded);
 
   const same = [];
   await reading(page, FILES, async () => {

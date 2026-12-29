@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:43:00+09:00" }
 ---
 
 ## Question
@@ -892,6 +892,12 @@ second try of the same commit this job was green. The run was green at the fourt
 machine in the first three. **The cause of the red test is not known.** The code is old: the same test failed on
 2026-12-28 in run 52294976821. The next version, `0.1.0-alpha.55`, has a measurement that looks for the cause in CI
 (`tests/browser/specs/read-repeat.spec.js`).
+
+The measurement of `0.1.0-alpha.55` in CI (run 52517054580) was green: 24 of 24 texts came, the slowest after 156 ms, and the
+limit of the test is 5 s. So a slow machine alone does not explain the fault. With a fault in 1 of 20 tries, 24 good
+tries still happen in about 3 of 10 cases, so this is no proof that it is gone. In the two red runs, the steps before were
+slow too (4.1 and 4.9 s). So the measurement stays in `0.1.0-alpha.56`, and 6 of its 12 new pages now have a second page
+beside them that draws the large document again and again. It ends in less than 60 s.
 
 The comment of a pull request can have a link to the map, off at the start ([37a](/spec/37a-pull-request-comment.md),
 [37b](/spec/37b-comment-command.md), D1121 to D1124), and in the view Change everything that did not change is pale

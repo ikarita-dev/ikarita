@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-29"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:43:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-29
@@ -22,7 +22,8 @@ and the newest entries of the [log](/log.md).
 - **Open:** a test of the phone layout (D1116 to D1120) on a real phone. The owner accepted it from the pictures.
 - **Open:** one try of the link in the comment of a pull request (D1121 to D1124) in `ikarita-dev/bike-workshop`.
 - **Open, the cause is not known:** in WebKit on Linux, the text of a file sometimes does not come
-  (`read-hostile.spec.js:74`, runs 52294976821 and 52493693836). `0.1.0-alpha.55` has a measurement for it.
+  (`read-hostile.spec.js:74`, runs 52294976821 and 52493693836). The measurement
+  of `0.1.0-alpha.55` was green; it stays in `0.1.0-alpha.56`, now also on a busy machine.
 - **Prepared, not published:** `0.1.0-alpha.55` on `release/0.1.0-alpha.55` (with `docs/two-doors`): the Docs of the site
   ([39a](/spec/39a-two-doors.md), D1127 to D1129).
 - **Prepared, not published:** `0.1.0-alpha.56` on `release/0.1.0-alpha.56` (with `docs/your-stack`): the limits of the
