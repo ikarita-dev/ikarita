@@ -28,7 +28,9 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-python::request::reach::said`](said.md) · approximate · `use` line · [`crates/reader-python/src/request/reach/said.rs:9`](../../../../../../crates/reader-python/src/request/reach/said.rs#L9)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -37,7 +39,9 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__request__code["module code"]:::outside
   crate__ikarita_reader_python__request__outline["module outline"]:::outside
+  crate__ikarita_reader_python__request__reach__said["module said"]
   crate__ikarita_reader_python__request__reach__tables["module tables"]:::this
+  crate__ikarita_reader_python__request__reach__said -.-> crate__ikarita_reader_python__request__reach__tables
   crate__ikarita_reader_python__request__reach__tables -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__reach__tables -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__reach__tables -.-> crate__ikarita_reader_python__request__outline

@@ -7,6 +7,7 @@ use crate::{facts, run};
 mod board;
 mod limits;
 mod print;
+mod unread;
 
 /// The facts of a FastAPI app with these files.
 fn facts_of(files: &[(&str, &str)]) -> Facts {

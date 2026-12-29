@@ -11,7 +11,9 @@ use super::code::{Code, Id, Value};
 use super::outline::{Bind, Ex};
 use super::{OPEN_TABLE, RequestFacts, entry};
 
+mod said;
 mod tables;
+mod unread;
 mod values;
 
 pub(super) struct Reach<'c, 'r> {
@@ -94,10 +96,16 @@ impl<'r> Reach<'_, 'r> {
                 *first = place.min(first.clone());
             }
         }
-        let places: BTreeSet<&Place> = open.iter().map(|own| &own.place).collect();
-        let entries = places
-            .into_iter()
-            .map(|place| entry(OPEN_TABLE, place.clone()));
+        let unread = self.unread(&seen);
+        let query = |(id, line): (Id, u32)| OpenQuery {
+            from: self.stop(id),
+            place: Place::line(self.code.paths[id.file], line),
+        };
+        open.extend(unread.unknown.into_iter().map(query));
+        let places: BTreeSet<Place> = open.iter().map(|own| own.place.clone()).collect();
+        // The first page names their library, and not each of them.
+        open.extend(unread.built.into_iter().map(query));
+        let entries = places.into_iter().map(|place| entry(OPEN_TABLE, place));
         facts.entries.extend(entries);
         facts.functions = seen.iter().map(|id| self.lines(*id)).collect();
         facts.functions.sort();

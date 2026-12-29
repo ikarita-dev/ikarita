@@ -74,7 +74,7 @@ impl<'r> Reach<'_, 'r> {
 
 /// True for a text that can be SQL, also for a part that has a whole query in
 /// it: `EXISTS (SELECT 1 FROM people WHERE …)`.
-fn is_sql(text: &str) -> bool {
+pub(super) fn is_sql(text: &str) -> bool {
     sql::is_sql(text)
         || text
             .split_once("SELECT ")
