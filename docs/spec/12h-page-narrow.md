@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T13:43:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:12:45+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -103,6 +103,13 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 - The first finger on the screen starts from nothing. So when the page did not
   hear the end of an older finger, for example on a tablet that turned, no tap
   is lost.
+- The page takes each move of a finger on the map from the browser
+  (`preventDefault` on `touchmove`, after the first 8 px). Without this, Chromium
+  on Linux gave no click for the next tap: up to about 50 ms after a slow move,
+  and at least 600 ms after a fast one (300 px in 62 ms). The probable cause is
+  that the browser goes on with a fast move by itself, and the next tap only
+  stops that. No real Android phone was measured. The card, the list and the line
+  of facts scroll as before.
 - Two fingers make the picture larger or smaller around the point between
   them. The page itself does not become larger.
 - A tap that hits no target takes the nearest one within 22 px: a box, the
@@ -122,11 +129,9 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   is inside the screen, and the box is visible.
 - A test checks the start of the five maps of the page Examples at 360 and 390 px:
   the first box and the box beside it show, or the first box and the boxes below it.
-- Chromium on Linux gives no click for a tap about 30 ms after a move of the
-  map, so this tap opens no card. It is not known how long this lasts, and not
-  if a phone does it too. A test prints on each machine for which gaps the
-  browser gives a click. It fails when a tap 200 ms or more after a move gives
-  none, or when the next tap gives none.
+- A test prints on each machine for which gaps between a move of the map and a
+  tap the browser gives a click. It fails when a tap 200 ms or more after a move
+  gives none, or when the next tap gives none.
 - A test checks that a computer asks for none of the two files.
 
 # Not in this layout

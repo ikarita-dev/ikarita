@@ -1,5 +1,6 @@
 
 const one = (selector) => document.querySelector(selector);
+const on = (node, type, act) => node.addEventListener(type, act, true);
 const rectOf = (node) => node.getBoundingClientRect();
 const apart = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 
@@ -21,18 +22,16 @@ function moveStart(from, top, wide, high) {
   const boxes = [...document.querySelectorAll('#map .box:not(.path-box, .open-folder, .quiet-box)')].map(placeOf)
     .sort(([a, b], [c, d]) => a + b - c - d);
   const [x, y, width, height] = boxes[0] ?? [];
-  const next = boxes.find((own) => own[0] >= x + width && shared(own[1], own[3], y, height) > 0);
-  if (!next) return from;
-  const [nextX, , size] = next;
+  const [nextX, , size] = boxes.find(([a, b, , d]) => a >= x + width && shared(b, d, y, height) > 0) ?? [];
+  if (!size) return from;
   const seen = (at) => boxes.reduce((sum, [a, b, c, d]) => sum + shared(a, c, at, wide) * shared(b, d, top, high), 0);
   const to = shared(nextX, size, x - 8, wide) > size / 3 ? x - 8 : Math.min(nextX + size * NEXT - wide, x + width - REST);
   return to > from && seen(to) > seen(from) ? to : from;
 }
 
 function makeStart({ camera: { view }, state }) {
-  let last = null;
-  let whole = false;
-  one('#fit').addEventListener('click', () => { whole = true; }, true);
+  let [last, whole] = [];
+  on(one('#fit'), 'click', () => { whole = true; });
   return (width, height) => {
     const now = [state.open, view.width, view.height, view.start, width].join();
     const k = Math.min(START, width / START_WIDTH);
@@ -68,9 +67,9 @@ function followFingers({ camera }, narrow) {
   const [stage, svg] = ['#stage', '#map'].map(one);
   const fingers = new Map();
   let [from, moved, aim] = [];
-  const listen = (type, act) => stage.addEventListener(type, (event) => {
+  const listen = (type, act) => on(stage, type, (event) => {
     if (narrow.matches && svg.contains(event.target)) act(event);
-  }, true);
+  });
   listen('pointerdown', (event) => {
     if (event.isPrimary) fingers.clear();
     if (fingers.size === 0) [from, moved, aim] = [event, false, null];
@@ -94,15 +93,18 @@ function followFingers({ camera }, narrow) {
     const { left, top } = rectOf(stage);
     if (before > 0 && after > 0) camera.scaleAt(after / before, x - left, y - top);
   });
-  for (const type of ['pointerup', 'pointercancel']) {
-    listen(type, (event) => {
-      if (!fingers.delete(event.pointerId)) return;
-      if (type === 'pointerup' && !moved) aim = nearest(svg, event);
-      if (!moved && !aim) return;
-      event.stopPropagation();
-      svg.dispatchEvent(new PointerEvent('pointercancel', event));
-    });
-  }
+  listen('touchmove', (event) => {
+    if (moved) event.preventDefault();
+  });
+  const end = (event) => {
+    if (!fingers.delete(event.pointerId)) return;
+    if (event.type === 'pointerup' && !moved) aim = nearest(svg, event);
+    if (!moved && !aim) return;
+    event.stopPropagation();
+    svg.dispatchEvent(new PointerEvent('pointercancel', event));
+  };
+  listen('pointerup', end);
+  listen('pointercancel', end);
   listen('click', (event) => {
     if (!event.isTrusted || event.detail === 0 || !(moved || aim)) return;
     event.stopPropagation();
@@ -126,18 +128,18 @@ function makeList({ state }, narrow) {
     say();
   };
   new MutationObserver(say).observe(button, { attributeFilter: ['aria-pressed'] });
-  button.addEventListener('click', (event) => {
+  on(button, 'click', (event) => {
     if (!narrow.matches) return;
     event.stopImmediatePropagation();
     show(!isOpen());
-  }, true);
-  document.addEventListener('keydown', (event) => {
+  });
+  on(document, 'keydown', (event) => {
     if (event.key !== 'Escape' || !isOpen() || event.defaultPrevented || one('.reading')) return;
     event.stopPropagation();
     show(false);
     button.focus();
-  }, true);
-  aside.addEventListener('click', (event) => {
+  });
+  on(aside, 'click', (event) => {
     if (!isOpen() || event.target.closest('.chev:not(.none), a, .file:not(.repository)')) return;
     const key = event.target.closest('.row')?.dataset.key;
     const before = position();
@@ -145,7 +147,7 @@ function makeList({ state }, narrow) {
       const row = key !== undefined && one(`.row[data-key="${CSS.escape(key)}"]`);
       if (key === '' || before !== position() || row?.matches('.selected')) show(false);
     });
-  }, true);
+  });
   return show;
 }
 
@@ -160,21 +162,21 @@ export function start(page, narrow) {
   followFingers(page, narrow);
   const showList = makeList(page, narrow);
   const change = () => {
-    const on = narrow.matches;
-    camera.view.place = on ? place : null;
-    share.data = on ? 'Share' : words;
+    const { matches } = narrow;
+    camera.view.place = matches ? place : null;
+    share.data = matches ? 'Share' : words;
     showList(false);
-    if (on) one('.folded .card-fold')?.click();
-    if (on && state.sel === null && state.follow === null) {
+    if (matches) one('.folded .card-fold')?.click();
+    if (matches && state.sel === null && state.follow === null) {
       one('#note').append(hint);
       one('#note').hidden = false;
     } else hint.remove();
     fit();
     document.documentElement.classList.add('phone-ready');
   };
-  one('#map').addEventListener('click', ({ target }) => {
+  on(one('#map'), 'click', ({ target }) => {
     if (narrow.matches && target.closest('.box')) one('.folded .card-fold')?.click();
-  }, true);
+  });
   narrow.addEventListener('change', change);
   change();
 }

@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-- The lost tap of CI run 52445360217 has a known cause: Chromium on Linux gives no click for a tap about 30 ms after a move of the map. A test now measures for which gaps this is so ([12h](/spec/12h-page-narrow.md)). The page is not changed.
+- The lost tap of CI run 52445360217 has a known cause: Chromium on Linux gives no click for a tap soon after a move of the map. Run 52451953489 measured it: no click at 20 and 51 ms after a slow move, and none from 20 to 600 ms after a fast one; the second tap always worked. The page now takes the moves of a finger from the browser ([12h](/spec/12h-page-narrow.md)). It is not yet measured on Linux with this repair, and not on a real Android phone.
 - The second try to install a browser in CI waits for the packages of the first one ([16b](/spec/16b-tests-release.md)). The limit of 5 minutes ended `npx` but not `apt-get`, which held the lock, so the second try failed at once (run 52435227463).
 - The release `0.1.0-alpha.53` is prepared on `release/0.1.0-alpha.53`: a layout for a phone ([12h](/spec/12h-page-narrow.md), D1116 to D1120) and the button of a folder ([12e](/spec/12e-page-card.md), D1115). Nothing is published.
 - The release `0.1.0-alpha.52` is published at 09:56 (run 52415156729, the tag on 223fc86c9): each name of a file or a folder in a card opens.

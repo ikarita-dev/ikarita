@@ -2,6 +2,7 @@
 // loads this file by its address only in a window under 1024 px (`narrow.js`).
 
 const one = (selector) => document.querySelector(selector);
+const on = (node, type, act) => node.addEventListener(type, act, true);
 const rectOf = (node) => node.getBoundingClientRect();
 const apart = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 
@@ -32,9 +33,8 @@ function moveStart(from, top, wide, high) {
   const boxes = [...document.querySelectorAll('#map .box:not(.path-box, .open-folder, .quiet-box)')].map(placeOf)
     .sort(([a, b], [c, d]) => a + b - c - d);
   const [x, y, width, height] = boxes[0] ?? [];
-  const next = boxes.find((own) => own[0] >= x + width && shared(own[1], own[3], y, height) > 0);
-  if (!next) return from;
-  const [nextX, , size] = next;
+  const [nextX, , size] = boxes.find(([a, b, , d]) => a >= x + width && shared(b, d, y, height) > 0) ?? [];
+  if (!size) return from;
   const seen = (at) => boxes.reduce((sum, [a, b, c, d]) => sum + shared(a, c, at, wide) * shared(b, d, top, high), 0);
   const to = shared(nextX, size, x - 8, wide) > size / 3 ? x - 8 : Math.min(nextX + size * NEXT - wide, x + width - REST);
   return to > from && seen(to) > seen(from) ? to : from;
@@ -44,9 +44,8 @@ function moveStart(from, top, wide, high) {
 // word `request`, else at its first box, with the top of its frame. `Fit`
 // shows all of it.
 function makeStart({ camera: { view }, state }) {
-  let last = null;
-  let whole = false;
-  one('#fit').addEventListener('click', () => { whole = true; }, true);
+  let [last, whole] = [];
+  on(one('#fit'), 'click', () => { whole = true; });
   return (width, height) => {
     const now = [state.open, view.width, view.height, view.start, width].join();
     const k = Math.min(START, width / START_WIDTH);
@@ -88,9 +87,9 @@ function followFingers({ camera }, narrow) {
   const [stage, svg] = ['#stage', '#map'].map(one);
   const fingers = new Map();
   let [from, moved, aim] = [];
-  const listen = (type, act) => stage.addEventListener(type, (event) => {
+  const listen = (type, act) => on(stage, type, (event) => {
     if (narrow.matches && svg.contains(event.target)) act(event);
-  }, true);
+  });
   listen('pointerdown', (event) => {
     // The first finger on the screen: the end of an older one was not heard, for
     // example because the window became wide under it.
@@ -117,16 +116,21 @@ function followFingers({ camera }, narrow) {
     const { left, top } = rectOf(stage);
     if (before > 0 && after > 0) camera.scaleAt(after / before, x - left, y - top);
   });
-  for (const type of ['pointerup', 'pointercancel']) {
-    listen(type, (event) => {
-      if (!fingers.delete(event.pointerId)) return;
-      if (type === 'pointerup' && !moved) aim = nearest(svg, event);
-      if (!moved && !aim) return;
-      // Not a tap on the empty map: the page ends its press with no click.
-      event.stopPropagation();
-      svg.dispatchEvent(new PointerEvent('pointercancel', event));
-    });
-  }
+  // After a fast move a browser can hold a gesture of its own, and the next tap
+  // only stops it (Chromium on Linux). A move that it does not get has none.
+  listen('touchmove', (event) => {
+    if (moved) event.preventDefault();
+  });
+  const end = (event) => {
+    if (!fingers.delete(event.pointerId)) return;
+    if (event.type === 'pointerup' && !moved) aim = nearest(svg, event);
+    if (!moved && !aim) return;
+    // Not a tap on the empty map: the page ends its press with no click.
+    event.stopPropagation();
+    svg.dispatchEvent(new PointerEvent('pointercancel', event));
+  };
+  listen('pointerup', end);
+  listen('pointercancel', end);
   listen('click', (event) => {
     if (!event.isTrusted || event.detail === 0 || !(moved || aim)) return;
     event.stopPropagation();
@@ -153,21 +157,21 @@ function makeList({ state }, narrow) {
   };
   // The page writes its own value at each move.
   new MutationObserver(say).observe(button, { attributeFilter: ['aria-pressed'] });
-  button.addEventListener('click', (event) => {
+  on(button, 'click', (event) => {
     if (!narrow.matches) return;
     event.stopImmediatePropagation();
     show(!isOpen());
-  }, true);
-  document.addEventListener('keydown', (event) => {
+  });
+  on(document, 'keydown', (event) => {
     // The text of a file over the list closes first.
     if (event.key !== 'Escape' || !isOpen() || event.defaultPrevented || one('.reading')) return;
     event.stopPropagation();
     show(false);
     button.focus();
-  }, true);
+  });
   // A name that shows a part or a folder closes the list; a folder that only
   // opens its rows does not.
-  aside.addEventListener('click', (event) => {
+  on(aside, 'click', (event) => {
     if (!isOpen() || event.target.closest('.chev:not(.none), a, .file:not(.repository)')) return;
     const key = event.target.closest('.row')?.dataset.key;
     const before = position();
@@ -175,7 +179,7 @@ function makeList({ state }, narrow) {
       const row = key !== undefined && one(`.row[data-key="${CSS.escape(key)}"]`);
       if (key === '' || before !== position() || row?.matches('.selected')) show(false);
     });
-  }, true);
+  });
   return show;
 }
 
@@ -192,12 +196,12 @@ export function start(page, narrow) {
   const showList = makeList(page, narrow);
   // The page writes the note again at the first tap: the hint goes with it.
   const change = () => {
-    const on = narrow.matches;
-    camera.view.place = on ? place : null;
-    share.data = on ? 'Share' : words;
+    const { matches } = narrow;
+    camera.view.place = matches ? place : null;
+    share.data = matches ? 'Share' : words;
     showList(false);
-    if (on) one('.folded .card-fold')?.click();
-    if (on && state.sel === null && state.follow === null) {
+    if (matches) one('.folded .card-fold')?.click();
+    if (matches && state.sel === null && state.follow === null) {
       one('#note').append(hint);
       one('#note').hidden = false;
     } else hint.remove();
@@ -205,9 +209,9 @@ export function start(page, narrow) {
     document.documentElement.classList.add('phone-ready');
   };
   // A tap on a box opens its card, also when the changes are one line.
-  one('#map').addEventListener('click', ({ target }) => {
+  on(one('#map'), 'click', ({ target }) => {
     if (narrow.matches && target.closest('.box')) one('.folded .card-fold')?.click();
-  }, true);
+  });
   narrow.addEventListener('change', change);
   change();
 }

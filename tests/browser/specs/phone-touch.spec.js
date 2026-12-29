@@ -121,10 +121,9 @@ test('each tap soon after a move of the map opens a card, 20 times', async ({ pa
 });
 
 // A measure: after which gap does Chromium give a click for a tap that follows a
-// move? It prints one line on each machine. A real finger can tap 200 ms after a
-// move, and a second time after a lost tap: these two must give a click.
-test('Chromium gives a click for a tap 200 ms after a move', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium', 'only Chromium has a real finger that moves');
+// move? It prints one line on each machine, and gives the lost taps that a real
+// finger can make: 200 ms or more after a move, or a second time.
+async function measure(page, browserName, name) {
   const session = await page.context().newCDPSession(page);
   const sent = [];
   const send = (type, x, y) => sent.push(session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }));
@@ -134,7 +133,7 @@ test('Chromium gives a click for a tap 200 ms after a move', async ({ page, brow
     fast: { x: 0, y: -300, steps: 6, pause: 10 },
   };
   const [lines, lost] = [[], []];
-  for (const [name, move] of Object.entries(moves)) {
+  for (const [speed, move] of Object.entries(moves)) {
     const results = [];
     for (const gap of [20, 50, 100, 150, 200, 300, 600]) {
       await bring(page, shape(ROUTES), 195, 600);
@@ -162,17 +161,72 @@ test('Chromium gives a click for a tap 200 ms after a move', async ({ page, brow
       const [one, two] = [clicks.some((time) => time >= first && time < second), clicks.some((time) => time >= second)];
       const result = `${first - end} ms ${one ? 'yes' : `NO, then ${two ? 'yes' : 'NO'} after ${second - first} ms`}`;
       results.push(`${gap}: ${result}`);
-      if (!one && (first - end >= 200 || !two)) lost.push(`${name}, ${result}`);
+      if (!one && (first - end >= 200 || !two)) lost.push(`${speed}, ${result}`);
       move.time = end - start;
       // The next measure starts with no card.
       await wait(300);
       await tap(page, browserName, 20, 200);
       await expect(card(page)).toBeHidden();
     }
-    lines.push(`${name} move of ${Math.round(Math.hypot(move.x, move.y))} px in ${move.time} ms [${results.join('; ')}]`);
+    lines.push(`${speed} move of ${Math.round(Math.hypot(move.x, move.y))} px in ${move.time} ms [${results.join('; ')}]`);
   }
-  console.log(`A click for a tap after a move, ${browserName} on ${process.platform}: ${lines.join(' ')}`);
-  expect(lost).toEqual([]);
+  console.log(`A click for a tap after a move, ${name}, ${browserName} on ${process.platform}: ${lines.join(' ')}`);
+  return lost;
+}
+
+test('Chromium gives a click for a tap 200 ms after a move', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium has a real finger that moves');
+  expect(await measure(page, browserName, 'the page')).toEqual([]);
+});
+
+// Two other forms of the repair, only to compare them on each machine: this
+// test prints, and it does not judge. `the end alone` takes the form of the page
+// away.
+for (const [name, isAlone] of [['the end alone', true], ['the moves and the end', false]]) {
+  test(`a measure of another form: ${name}`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'only Chromium has a real finger that moves');
+    await page.evaluate((alone) => {
+      let [from, moved] = [];
+      const hear = (type, act) => window.addEventListener(type, act, { capture: true, passive: false });
+      hear('touchstart', ({ touches }) => { [from, moved] = [touches[0], false]; });
+      hear('touchmove', (event) => {
+        const { clientX, clientY } = event.touches[0];
+        if (Math.hypot(clientX - from.clientX, clientY - from.clientY) >= 8) moved = true;
+        if (alone) event.stopImmediatePropagation();
+      });
+      hear('touchend', (event) => { if (moved) event.preventDefault(); });
+    }, isAlone);
+    await measure(page, browserName, name);
+  });
+}
+
+// The page takes the moves of a finger only on the map.
+test('a finger scrolls the list, the card and the line of facts', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium has a real finger that moves');
+  const scrolls = async (selector) => {
+    const at = await rect(page, selector);
+    const top = () => page.evaluate(([x, y]) => {
+      let sum = 0;
+      for (let node = document.elementFromPoint(x, y); node; node = node.parentElement) sum += node.scrollTop;
+      return sum;
+    }, [at.left + 60, (at.top + at.bottom) / 2]);
+    const y = Math.min(at.bottom, 844) - 8;
+    expect(await top(), selector).toBe(0);
+    await fingers(page, browserName, [[at.left + 60, y, at.left + 60, y - 150]]);
+    await expect.poll(top, selector).toBeGreaterThan(0);
+  };
+  await openPhone(page, 'docs-rs');
+  await ready(page);
+  await scrolls('.facts-text');
+  await openPhone(page, CAMPFIRE);
+  await ready(page);
+  await bring(page, shape(ROUTES), 195, 250);
+  const at = await rect(page, shape(ROUTES));
+  await tap(page, browserName, at.left + 40, at.top + 20);
+  await expect(card(page)).toBeVisible();
+  await scrolls('.card-body');
+  await page.locator('#parts').click();
+  await scrolls('#aside');
 });
 
 // A tablet that turns under a finger: the page of a computer hears the end of
@@ -196,7 +250,7 @@ test('a tap opens a card after a finger whose end was not heard', async ({ page,
 test('a finger that moves some px on a box is a tap', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'only a real finger makes a click');
   const at = await rect(page, shape(ROUTES));
-  await fingers(page, browserName, [[at.left + 40, at.top + 20, at.left + 44, at.top + 22]], 2);
+  await fingers(page, browserName, [[at.left + 40, at.top + 20, at.left + 45, at.top + 25]], 4);
   await expect(page.locator('.card-label')).toHaveText('routes.rb');
   expect((await rect(page, shape(ROUTES))).left).toBe(at.left);
 });
