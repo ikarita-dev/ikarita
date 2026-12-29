@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:54:52+09:00" }
 ---
 
 ## Question
@@ -890,6 +890,10 @@ it is in `0.1.0-alpha.57`. The commit is bcb9d29c9, on `release/0.1.0-alpha.56`.
 | `development`, 52543106252 | 2 | under 300 ms | green; `test (macos-15)` got no machine |
 | `development`, 52543106252 | 7 | - | all 14 jobs green |
 | `main`, 52567803288 | 1 | 328 ms (page 176.9 ms, reference page 136.3 ms) | red |
+
+Its view was in `share-service/assets/v/` and is removed: with no tag, no share of it exists (D84). `0.1.0-alpha.57`
+still had the folder, and the job `view` was red for it (run 52574785296, the browsers were green).
+No check on a computer saw it before, because `cargo xtask ci` did not run this check. Now it does.
 
 The page had come near to the limit in many small steps, the largest one in `0.1.0-alpha.49`. The repair is D1142.
 

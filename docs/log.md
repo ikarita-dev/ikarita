@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The view of `0.1.0-alpha.56` is removed: this version was never published. The job `view` was red for it. D84 now says which views stay: each one with a tag. `cargo xtask ci` runs the same check ([16b](/spec/16b-tests-release.md)).
 - `0.1.0-alpha.56` is not published (D1143): the test of the first picture was red in two of three rounds, 304 ms on `development` (run 52543106252) and 328 ms on `main` (run 52567803288), and the limit is 300 ms. `0.1.0-alpha.57` has all of it, with the faster page. See [21](/build/tickets/21-release.md).
 - The release `0.1.0-alpha.57` is prepared on `release/0.1.0-alpha.57`: a word for routes and tables that are missing, the menu of the site on a phone, the clearer map of a comment, and the faster first picture ([39d](/spec/39d-nothing-silent.md), D1133 to D1138, D1142). Nothing is published.
 - The first picture of the interactive page is faster (D1142), for `0.1.0-alpha.57`: 0.96 of the reference page, before 1.08; on the normal machine 249 ms, before 280 ms. The page draws the same pixels: a script compared the old and the new code with the data of all examples. The style and the script have 1 502 free bytes under the limit of 224 000. Nothing is published.

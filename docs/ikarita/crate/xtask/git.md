@@ -33,12 +33,15 @@ None.
 
 ## Used by
 
-- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:19`](../../../../xtask/src/ci.rs#L19)
+- [module `xtask::ci`](ci.md) · approximate · `use` line, path in the code · [`xtask/src/ci.rs:20`](../../../../xtask/src/ci.rs#L20)
 - [module `xtask::files`](files.md) · approximate · `use` line · [`xtask/src/files.rs:13`](../../../../xtask/src/files.rs#L13)
 - [module `xtask::lines`](lines.md) · approximate · `use` line · [`xtask/src/lines.rs:16`](../../../../xtask/src/lines.rs#L16)
 - [module `xtask::mark`](mark.md) · approximate · `use` line · [`xtask/src/mark.rs:14`](../../../../xtask/src/mark.rs#L14)
 - [module `xtask::name`](name.md) · approximate · `use` line · [`xtask/src/name.rs:21`](../../../../xtask/src/name.rs#L21)
 - [module `xtask::readme`](readme.md) · approximate · `use` line · [`xtask/src/readme.rs:17`](../../../../xtask/src/readme.rs#L17)
+- [module `xtask::view`](view.md) · approximate · 1 relation of a part inside · [`xtask/src/view/kept.rs:18`](../../../../xtask/src/view/kept.rs#L18)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

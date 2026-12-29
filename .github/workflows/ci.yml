@@ -297,41 +297,8 @@ jobs:
           fetch-tags: true
       - name: Install the Rust of rust-toolchain.toml
         run: rustup toolchain install
+      # A view of a version with a tag never changes and is never removed. A
+      # view with no tag was never published: it can go, and it can stay only
+      # when it is the view of this build (D84). It needs the tags.
       - name: Check the views
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          set -euo pipefail
-          views=share-service/assets/v
-          # The commit before the push or the pull request; none for a new
-          # branch: then each folder counts as one that existed before.
-          if [ -z "${BASE:-}" ] || ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
-            BASE=""
-          fi
-          failed=0
-          if [ -n "$BASE" ]; then
-            for old in $(git ls-tree --name-only "$BASE" "$views/" 2>/dev/null); do
-              if [ ! -d "$old" ]; then
-                echo "$old was removed: a view is never removed (D84)"
-                failed=1
-              fi
-            done
-          fi
-          # A released view has the bytes of its tag. A view before its tag
-          # can be made again while the release is prepared, so it must be
-          # the view that this build makes. The working tree is compared,
-          # with the files that git does not track.
-          for folder in "$views"/*/; do
-            [ -d "$folder" ] || continue
-            version=$(basename "$folder")
-            if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
-              if ! git diff --quiet "v$version" -- "$views/$version" \
-                || [ -n "$(git ls-files --others -- "$views/$version")" ]; then
-                echo "$views/$version is not the view of the tag v$version: a released view never changes (D84)"
-                failed=1
-              fi
-            else
-              cargo xtask view --check "$version" || failed=1
-            fi
-          done
-          exit "$failed"
+        run: cargo xtask view --check

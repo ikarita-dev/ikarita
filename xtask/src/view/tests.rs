@@ -77,7 +77,7 @@ fn the_task_refuses_another_version() {
     fs::remove_dir_all(out).ok();
 }
 
-fn copy_folder(from: &Path, to: &Path) {
+pub fn copy_folder(from: &Path, to: &Path) {
     fs::create_dir_all(to).expect("a folder");
     for entry in fs::read_dir(from).expect("the sources") {
         let entry = entry.expect("an entry");
