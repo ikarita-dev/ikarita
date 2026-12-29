@@ -41,6 +41,7 @@ fn made(test: &str) -> CoreMap {
     let tree = Tree {
         root: root.clone(),
         files,
+        submodules: Vec::new(),
     };
     let made = map_tree(
         &tree,

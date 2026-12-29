@@ -132,6 +132,8 @@ pub fn build_map(
     let reads = folder_parts::reads(&all, &tree.files);
     uses.extend(reads.uses);
     joined.extend(reads.entries);
+    // The code that no manifest and no reader has (39d).
+    joined.extend(crate::outside::outside(tree));
     let mut parts: Vec<&PartFact> = all
         .iter()
         .flat_map(|facts| &facts.facts.parts)

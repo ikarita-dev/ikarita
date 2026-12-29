@@ -30,7 +30,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 18 relations of parts inside · [`src/commands.rs:27`](../../../../src/commands.rs#L27)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 3 relations of parts inside · [`src/commands/share.rs:10`](../../../../src/commands/share.rs#L10)
 - [crate `ikarita-view`](../ikarita-view.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:130`](../../../../src/commands/open.rs#L130)
-- [module `ikarita::agents`](agents.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:148`](../../../../src/commands/map.rs#L148)
+- [module `ikarita::agents`](agents.md) · approximate · 2 relations of parts inside · [`src/commands/map.rs:151`](../../../../src/commands/map.rs#L151)
 - [module `ikarita::cli`](cli.md) · approximate · 2 relations of parts inside · [`src/commands/describe.rs:10`](../../../../src/commands/describe.rs#L10)
 - [module `ikarita::code_tree`](code_tree.md) · approximate · `use` line, and 7 relations of parts inside · [`src/commands.rs:30`](../../../../src/commands.rs#L30)
 - [module `ikarita::comment`](comment.md) · approximate · 2 relations of parts inside · [`src/commands/comment.rs:14`](../../../../src/commands/comment.rs#L14)
@@ -61,7 +61,7 @@ None.
 - [module `ikarita::tree_json`](tree_json.md) · approximate · 1 relation of a part inside · [`src/commands/now.rs:23`](../../../../src/commands/now.rs#L23)
 - [module `ikarita::unread_json`](unread_json.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../src/commands/open/differs.rs#L15)
 - [module `ikarita::version`](version.md) · approximate · `use` line, and 4 relations of parts inside · [`src/commands.rs:40`](../../../../src/commands.rs#L40)
-- [module `ikarita::write`](write.md) · approximate · 4 relations of parts inside · [`src/commands/map.rs:31`](../../../../src/commands/map.rs#L31)
+- [module `ikarita::write`](write.md) · approximate · 4 relations of parts inside · [`src/commands/map.rs:32`](../../../../src/commands/map.rs#L32)
 
 Indirect: 14 more parts, through the parts above.
 

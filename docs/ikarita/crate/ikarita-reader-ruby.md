@@ -63,7 +63,7 @@ flowchart TB
 
 ## Inside
 
-This part has 30 parts inside, 2 related parts outside and 173 relations.
+This part has 30 parts inside, 2 related parts outside and 174 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -85,11 +85,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-ruby::child`](ikarita-reader-ruby/child.md) · The parse of the reader in its parse child (27a, "The limits"; 03e; D163). · uses 5, used by 15
 - [module `ikarita-reader-ruby::inflections`](ikarita-reader-ruby/inflections.md) · The calls of `config/initializers/inflections.rb` as data (27e, "The inflection rules"): `inflect.irregular "a", "b"`, `inflect.uncountable "a"` and `inflect.acronym "A"` with literal words. · uses 9, used by 1
 - [module `ikarita-reader-ruby::jobs`](ikarita-reader-ruby/jobs.md) · The jobs of the declared schedules (27e, "Jobs from declared schedules"; D206, D418): the tasks of `config/recurring.yml` of Solid Queue, the keys of the schedule of sidekiq-cron and sidekiq-scheduler, and the `every` blocks of `config/schedule.rb` of whenever. · uses 11, used by 1
-- [module `ikarita-reader-ruby::tables`](ikarita-reader-ruby/tables.md) · The table of each model of a Rails app (33f). · uses 9, used by 1
+- [module `ikarita-reader-ruby::tables`](ikarita-reader-ruby/tables.md) · The table of each model of a Rails app (33f). · uses 10, used by 1
 
 ### Row 4
 
-- [module `ikarita-reader-ruby::entries`](ikarita-reader-ruby/entries.md) · What the Ruby reader did not look for (27a, "The entries of what the map did not look for"; 27c; D46): the texts and their entries. · uses 6, used by 6
+- [module `ikarita-reader-ruby::entries`](ikarita-reader-ruby/entries.md) · What the Ruby reader did not look for (27a, "The entries of what the map did not look for"; 27c; D46): the texts and their entries. · uses 6, used by 7
 - [module `ikarita-reader-ruby::services`](ikarita-reader-ruby/services.md) · The gems of the catalog as services and databases, Active Record and the environment variables (27c, "Gems as services and databases", "Variables"; D408 to D411). · uses 10, used by 2
 
 ### Row 5

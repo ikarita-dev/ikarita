@@ -38,7 +38,7 @@ const LANGUAGES: &[(&str, &[&str])] = &[
 ];
 
 /// True when a folder of the path has a skipped name (03a).
-fn is_skipped(path: &str) -> bool {
+pub(crate) fn is_skipped(path: &str) -> bool {
     let mut names: Vec<&str> = path.split('/').collect();
     names.pop();
     names

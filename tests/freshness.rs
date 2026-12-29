@@ -39,6 +39,7 @@ mod freshness {
     pub mod map_ignore_file;
     pub mod merge_setting;
     pub mod merges;
+    pub mod nothing_silent;
     pub mod old_text;
     pub mod old_text_request;
     pub mod old_tool;

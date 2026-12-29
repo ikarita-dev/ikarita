@@ -15,6 +15,7 @@ use super::values::{Value, Values};
 use super::{OPEN_TABLE, OPEN_TEMPLATE, RequestFacts, entry};
 
 mod kept;
+mod schema;
 
 pub(super) struct Reach<'r, 'i, 'a> {
     pub values: &'r Values<'i, 'a>,
@@ -30,6 +31,7 @@ struct Own {
     units: BTreeMap<Unit, bool>,
     tables: BTreeMap<(String, TableAccess, Place), bool>,
     entries: BTreeSet<(&'static str, Place)>,
+    missing: BTreeSet<(String, Place)>,
     pages: BTreeMap<String, bool>,
 }
 
@@ -58,6 +60,7 @@ impl Reach<'_, '_, '_> {
         let mut steps: BTreeSet<StepFact> = BTreeSet::new();
         let mut tables: BTreeMap<(Stop, String, TableAccess, Place), bool> = BTreeMap::new();
         let mut entries = BTreeSet::new();
+        let mut missing: BTreeMap<String, Place> = BTreeMap::new();
         let mut pages = BTreeSet::new();
         let mut seen: HashSet<Unit> = HashSet::new();
         let mut front = Vec::new();
@@ -102,6 +105,10 @@ impl Reach<'_, '_, '_> {
                     .or_default() |= sure;
             }
             entries.extend(own.entries);
+            for (table, place) in own.missing {
+                let first = missing.entry(table).or_insert_with(|| place.clone());
+                *first = place.min(first.clone());
+            }
         }
         facts.steps.extend(steps);
         let tables = tables.into_iter();
@@ -117,6 +124,7 @@ impl Reach<'_, '_, '_> {
         let entries = entries.into_iter();
         let entries: Vec<NotLookedFor> = entries.map(|(text, own)| entry(text, own)).collect();
         facts.entries.extend(entries);
+        facts.entries.extend(self.not_made(missing));
         pages
     }
 
@@ -277,6 +285,12 @@ impl Reach<'_, '_, '_> {
         let schema = self.schema();
         let tables = sql::tables(&schema.with_ends(&text));
         let place = Place::line(self.values.index.path_of(function), line);
+        if !schema.is_empty() {
+            let missing = sql::sure_tables(&text).into_iter();
+            let missing = missing.filter(|table| schema.table(table).is_none());
+            own.missing
+                .extend(missing.map(|table| (table, place.clone())));
+        }
         for named in &tables.named {
             let table = match schema.table(&named.table) {
                 Some(table) => Some((table.to_owned(), true)),
@@ -291,37 +305,5 @@ impl Reach<'_, '_, '_> {
         if tables.open && tables.complete {
             own.entries.insert((OPEN_TABLE, place));
         }
-    }
-
-    /// The tables that the repository makes: the `.sql` files in the order
-    /// of their paths, then the texts of the code.
-    fn schema(&self) -> &Schema {
-        self.schema.get_or_init(|| {
-            let mut schema = Schema::default();
-            let files = self.files.all.iter();
-            for path in files.filter(|path| sql::is_schema_file(path)) {
-                if let Some(text) = (self.files.read)(path).filter(|text| sql::makes_tables(text)) {
-                    schema.read(sql::without_down(&text));
-                }
-            }
-            for source in &self.values.index.functions {
-                // A function that undoes a migration drops its tables.
-                if source.item.name.to_ascii_lowercase().starts_with("down") {
-                    continue;
-                }
-                for step in &source.item.steps {
-                    if let Step::Text(text, _) = step
-                        && sql::makes_tables(text)
-                    {
-                        schema.read(sql::without_down(text));
-                    }
-                }
-            }
-            // The models of GORM are tables with no SQL text.
-            for table in gorm::tables(self.values, self.migrated()) {
-                schema.insert(&table);
-            }
-            schema
-        })
     }
 }

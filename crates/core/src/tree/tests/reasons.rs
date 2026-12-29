@@ -200,6 +200,7 @@ fn a_folder_below_a_root_package_says_what_is_in_it() {
     let tree = Tree {
         root: "/none".into(),
         files: files.clone(),
+        submodules: Vec::new(),
     };
     let page = StepFact {
         from: Stop::file("main.go"),

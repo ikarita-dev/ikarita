@@ -7,7 +7,7 @@ use super::{Follower, Reached, Value};
 use crate::request::follow::names::{Def, Space};
 use crate::request::outline::{At, MethodCall, Names, Step, Text, TypeKind, TypeText};
 use crate::request::words::{is_query_method, is_same_method};
-use ikarita_model::sql::tables;
+use ikarita_model::sql::{sure_tables, tables};
 
 /// One function as it is followed.
 pub(super) struct Run<'f, 'a> {
@@ -276,6 +276,12 @@ impl Run<'_, '_> {
             return;
         }
         let schema = (self.follower.schema)();
+        if !schema.is_empty() {
+            let missing = sure_tables(text).into_iter();
+            let missing = missing.filter(|table| schema.table(table).is_none());
+            let missing = missing.map(|table| (table, place.clone()));
+            self.reached.missing.extend(missing);
+        }
         for named in found.named {
             let known = schema.table(&named.table);
             let sure = known.is_some();

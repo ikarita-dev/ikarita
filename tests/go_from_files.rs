@@ -29,6 +29,7 @@ mod support {
         Tree {
             root: root.to_owned(),
             files,
+            submodules: Vec::new(),
         }
     }
 

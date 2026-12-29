@@ -49,15 +49,16 @@ None.
 - [module `ikarita-git::reading`](reading.md) · approximate · `use` line · [`crates/git/src/history.rs:30`](../../../../crates/git/src/history.rs#L30)
 - [module `ikarita-git::unwritten`](unwritten.md) · approximate · 1 relation of a part inside · [`crates/git/src/history/pass.rs:16`](../../../../crates/git/src/history/pass.rs#L16)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-git::changes`](changes.md) · approximate · `use` line · [`crates/git/src/changes.rs:13`](../../../../crates/git/src/changes.rs#L13)
 - [module `ikarita-git::commit`](commit.md) · approximate · `use` line · [`crates/git/src/commit.rs:6`](../../../../crates/git/src/commit.rs#L6)
 - [module `ikarita-git::gitlinks`](gitlinks.md) · approximate · `use` line · [`crates/git/src/gitlinks.rs:7`](../../../../crates/git/src/gitlinks.rs#L7)
+- [module `ikarita-git::ignored_files`](ignored_files.md) · approximate · `use` line · [`crates/git/src/ignored_files.rs:6`](../../../../crates/git/src/ignored_files.rs#L6)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 
@@ -67,6 +68,7 @@ flowchart TB
   crate__ikarita_git__commit["module commit"]
   crate__ikarita_git__gitlinks["module gitlinks"]
   crate__ikarita_git__history["module history"]:::this
+  crate__ikarita_git__ignored_Ufiles["module ignored_files"]
   crate__ikarita_git__programs["module programs"]
   crate__ikarita_git__reading["module reading"]
   crate__ikarita_git__unwritten["module unwritten"]
@@ -77,6 +79,7 @@ flowchart TB
   crate__ikarita_git__history -.-> crate__ikarita_git__programs
   crate__ikarita_git__history -.-> crate__ikarita_git__reading
   crate__ikarita_git__history -.-> crate__ikarita_git__unwritten
+  crate__ikarita_git__ignored_Ufiles -.-> crate__ikarita_git__history
   classDef this stroke-width:3px
 ```
 

@@ -70,6 +70,15 @@ pub(super) fn reach(
                 place: place.clone(),
             });
         }
+        for (table, place) in &reached.missing {
+            let first = facts
+                .missing
+                .entry(table.clone())
+                .or_insert_with(|| place.clone());
+            if place < first {
+                first.clone_from(place);
+            }
+        }
         let asked = reached.open.iter().map(|place| OpenQuery {
             from: from.clone(),
             place: place.clone(),

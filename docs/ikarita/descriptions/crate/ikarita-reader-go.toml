@@ -27,3 +27,10 @@ by = "claude-code/claude-opus-5-6"
 at = 2026-12-25T11:33:42+09:00
 commit = "bd2454f3a41adc602b6fffbcca9bf94d236b80ba"
 code = "sha256:4d279584902d8906"
+
+["module:ikarita-reader-go::request::reach::schema"]
+text = "Reads the tables that a Go repository makes, and finds the ones that a query names and that nothing makes."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T20:44:34+09:00
+commit = "8fab62d6c87fcb83209c05fcb15a6c8b3f90934e"
+code = "sha256:a04df1d4eebf78b4"

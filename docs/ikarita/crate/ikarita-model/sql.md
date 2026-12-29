@@ -24,11 +24,11 @@ None.
 
 ## Uses
 
-- [module `ikarita-model::repo_path`](repo_path.md) · approximate · 1 relation of a part inside · [`crates/model/src/sql/schema.rs:11`](../../../../crates/model/src/sql/schema.rs#L11)
+- [module `ikarita-model::repo_path`](repo_path.md) · approximate · 2 relations of parts inside · [`crates/model/src/sql/missing.rs:9`](../../../../crates/model/src/sql/missing.rs#L9)
 
 ## Used by
 
-- [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/request/outline/expr.rs:38`](../../../../crates/reader-go/src/request/outline/expr.rs#L38)
+- [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 3 relations of parts inside · [`crates/reader-go/src/request/outline/expr.rs:38`](../../../../crates/reader-go/src/request/outline/expr.rs#L38)
 - [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/request/schema.rs:8`](../../../../crates/reader-php/src/request/schema.rs#L8)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 6 relations of parts inside · [`crates/reader-rust/src/request/follow/values.rs:15`](../../../../crates/reader-rust/src/request/follow/values.rs#L15)
 
@@ -51,7 +51,7 @@ flowchart TB
 
 ## Inside
 
-This part has 7 parts inside, 1 related part outside and 15 relations.
+This part has 8 parts inside, 1 related part outside and 17 relations.
 
 ```mermaid
 flowchart TB
@@ -61,6 +61,7 @@ flowchart TB
     crate__ikarita_model__sql__in_Utext["module in_text"]
     crate__ikarita_model__sql__keys["module keys"]
     crate__ikarita_model__sql__made["module made"]
+    crate__ikarita_model__sql__missing["module missing"]
     crate__ikarita_model__sql__relations["module relations"]
     crate__ikarita_model__sql__schema["module schema"]
     crate__ikarita_model__sql__words["module words"]
@@ -72,6 +73,8 @@ flowchart TB
   crate__ikarita_model__sql__keys -.-> crate__ikarita_model__sql__columns
   crate__ikarita_model__sql__keys -.-> crate__ikarita_model__sql__words
   crate__ikarita_model__sql__made -.-> crate__ikarita_model__sql__keys
+  crate__ikarita_model__sql__missing -.-> crate__ikarita_model__repo_Upath
+  crate__ikarita_model__sql__missing -.-> crate__ikarita_model__sql__words
   crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__columns
   crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__in_Utext
   crate__ikarita_model__sql__relations -.-> crate__ikarita_model__sql__made
@@ -87,6 +90,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-model::sql::missing`](sql/missing.md) · Names the tables that a query uses and that nothing in the repository makes. · uses 2, used by 0
 - [module `ikarita-model::sql::relations`](sql/relations.md) · The tables that point to another one (36c): what each statement of the migrations does to the foreign keys, and the lists of now. · uses 3, used by 0
 - [module `ikarita-model::sql::schema`](sql/schema.md) · The tables that a repository makes: its `.sql` files, and the texts with `CREATE TABLE`. · uses 5, used by 0
 
@@ -99,4 +103,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-model::sql::columns`](sql/columns.md) · The columns that a table has now (36b): the ones of `CREATE TABLE`, and then each `ALTER TABLE` in the order of the migrations. · uses 1, used by 4
-- [module `ikarita-model::sql::words`](sql/words.md) · The words of an SQL text: the names with no quotes and no schema, and the signs. · uses 0, used by 4
+- [module `ikarita-model::sql::words`](sql/words.md) · The words of an SQL text: the names with no quotes and no schema, and the signs. · uses 0, used by 5

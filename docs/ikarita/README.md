@@ -20,7 +20,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
-  - [`src/commands/open/served.rs:82`](../../src/commands/open/served.rs#L82)
+  - [`src/commands/open/served.rs:88`](../../src/commands/open/served.rs#L88)
   - [`src/serve/routes.rs:166`](../../src/serve/routes.rs#L166)
   - [`src/sharing/address.rs:16`](../../src/sharing/address.rs#L16)
 - calls over the network with no fixed address or path in the code
@@ -43,7 +43,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`crates/reader-rust/src/child.rs:259`](../../crates/reader-rust/src/child.rs#L259)
   - [`crates/reader-rust/src/workspaces/paths.rs:94`](../../crates/reader-rust/src/workspaces/paths.rs#L94)
   - [`crates/reader-wrangler/src/lib.rs:196`](../../crates/reader-wrangler/src/lib.rs#L196)
-  - [`src/code_tree.rs:133`](../../src/code_tree.rs#L133)
+  - [`src/code_tree.rs:134`](../../src/code_tree.rs#L134)
   - [`src/commands/open/browser.rs:82`](../../src/commands/open/browser.rs#L82)
   - [`src/commands/open/page_file.rs:97`](../../src/commands/open/page_file.rs#L97)
   - [`src/commands/open/running.rs:45`](../../src/commands/open/running.rs#L45)
@@ -87,7 +87,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 1001 parts have no description.
+0 of 1005 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

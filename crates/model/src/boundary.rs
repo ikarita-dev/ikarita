@@ -79,6 +79,9 @@ pub trait Reader: Send + Sync {
 pub struct Tree {
     pub root: PathBuf,
     pub files: Vec<String>,
+    /// The path of each submodule in the index, checked out or not, sorted:
+    /// its code is in another repository (39d).
+    pub submodules: Vec<String>,
 }
 
 /// The facts of one reader.

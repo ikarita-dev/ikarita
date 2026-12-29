@@ -37,6 +37,7 @@ impl RepoCopy {
             tree: Tree {
                 root: root.clone(),
                 files: files.keys().cloned().collect(),
+                submodules: Vec::new(),
             },
         };
         fs::create_dir_all(&root)?;

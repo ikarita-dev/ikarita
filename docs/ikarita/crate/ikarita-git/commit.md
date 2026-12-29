@@ -25,7 +25,7 @@ None.
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/commit.rs:6`](../../../../crates/git/src/commit.rs#L6)
 - [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/commit.rs:7`](../../../../crates/git/src/commit.rs#L7)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

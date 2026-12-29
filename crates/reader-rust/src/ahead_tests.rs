@@ -85,6 +85,7 @@ fn read(root: &Path, with_channel: bool) -> (Facts, Asked) {
     let tree = Tree {
         root: root.to_owned(),
         files: list,
+        submodules: Vec::new(),
     };
     let asked = Arc::default();
     let runner = Runner {

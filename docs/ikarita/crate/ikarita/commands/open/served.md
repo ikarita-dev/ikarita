@@ -25,7 +25,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:109`](../../../../../../src/commands/open/served.rs#L109)
+- [crate `ikarita-view`](../../../ikarita-view.md) · approximate · path in the code, and 1 relation of a part inside · [`src/commands/open/served.rs:115`](../../../../../../src/commands/open/served.rs#L115)
 - [module `ikarita::commands::now`](../now.md) · approximate · `use` line · [`src/commands/open/served.rs:16`](../../../../../../src/commands/open/served.rs#L16)
 - [module `ikarita::commands::open::browser`](browser.md) · approximate · `use` line · [`src/commands/open/served.rs:11`](../../../../../../src/commands/open/served.rs#L11)
 - [module `ikarita::commands::open::differs`](differs.md) · approximate · `use` line, path in the code · [`src/commands/open/served.rs:12`](../../../../../../src/commands/open/served.rs#L12)

@@ -76,6 +76,7 @@ impl<'a> CodeTree<'a> {
             tree: Tree {
                 root: export.tree.clone(),
                 files: export.files.clone(),
+                submodules: export.submodules.clone(),
             },
             from: Content::Export(git, top, Box::new(export)),
         })

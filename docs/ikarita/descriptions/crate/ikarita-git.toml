@@ -14,6 +14,13 @@ at = 2026-12-26T11:39:24+09:00
 commit = "7ed8f6b94a406a972b376f01a459e308975a4638"
 code = "sha256:051e5a4cf93823b6"
 
+["module:ikarita-git::ignored_files"]
+text = "Asks git for the files that it ignores and whose names a list of patterns gives, for the note of map and open about routes and tables."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T20:44:34+09:00
+commit = "8fab62d6c87fcb83209c05fcb15a6c8b3f90934e"
+code = "sha256:2082704bf65bc5b8"
+
 ["module:ikarita-git::reading"]
 text = "Compares the working folder with a commit and leaves the git index of the person as it is. It gives git a copy of the index to read, because git diff can write the index."
 by = "claude-code/claude-opus-5-6"

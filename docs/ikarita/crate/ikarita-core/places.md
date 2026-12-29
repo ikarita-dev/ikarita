@@ -35,7 +35,7 @@ None.
 - [module `ikarita-core::request`](request.md) · approximate · `use` line, and 4 relations of parts inside · [`crates/core/src/places.rs:32`](../../../../crates/core/src/places.rs#L32)
 - [module `ikarita-core::tree`](tree.md) · approximate · 1 relation of a part inside · [`crates/core/src/places/quiet.rs:8`](../../../../crates/core/src/places/quiet.rs#L8)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Used by
 

@@ -58,7 +58,7 @@ flowchart TB
 
 ## Inside
 
-This part has 21 parts inside, 1 related part outside and 32 relations.
+This part has 22 parts inside, 1 related part outside and 35 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -71,12 +71,12 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-git::environment`](ikarita-git/environment.md) · The environment of each git call: a variable of git that holds a path gets an absolute path, because each call runs in another folder. · uses 0, used by 0
 - [module `ikarita-git::error`](ikarita-git/error.md) · Says why a call of git gave no result, with the first line of its message. · uses 1, used by 0
 - [module `ikarita-git::filtered`](ikarita-git/filtered.md) · The files under a clean filter (Git LFS, a line-end filter) in a comparison with the working folder (13a, D1079). · uses 5, used by 0
-- [module `ikarita-git::gitlinks`](ikarita-git/gitlinks.md) · The gitlinks of the index (`git ls-files --stage`), for the safety rule of the map folder (09a, step 1): a submodule at a path in any letter case, also one that is not checked out, whose folder is empty. · uses 1, used by 0
+- [module `ikarita-git::hooks`](ikarita-git/hooks.md) · The calls for the hooks and their setup (11a, 11b): the paths in the git folder, the git setting, and the revisions. · uses 0, used by 0
 
 ### Row 2
 
-- [module `ikarita-git::hooks`](ikarita-git/hooks.md) · The calls for the hooks and their setup (11a, 11b): the paths in the git folder, the git setting, and the revisions. · uses 0, used by 0
 - [module `ikarita-git::ignore`](ikarita-git/ignore.md) · Which paths git ignores (`git check-ignore`), for the warning `map-folder-ignored` (10d), and the rule that decides. · uses 0, used by 0
+- [module `ikarita-git::ignored_files`](ikarita-git/ignored_files.md) · Asks git for the files that it ignores and whose names a list of patterns gives, for the note of map and open about routes and tables. · uses 2, used by 0
 - [module `ikarita-git::reasons`](ikarita-git/reasons.md) · Reads the commits between two points from git, with the words that their authors wrote and the files of each one, so that the view Change can say why the code changed. · uses 0, used by 0
 - [module `ikarita-git::renames`](ikarita-git/renames.md) · The renames between `HEAD` and the index or the working folder (29a, "Moves and removals"): the entry of a description file follows its part. · uses 2, used by 0
 - [module `ikarita-git::replace`](ikarita-git/replace.md) · The replacement of `HEAD` with a tree (11e; D120, D160): the same parents, the same message byte for byte, the same author and committer, and a signature again with the same key when the commit had one. · uses 2, used by 0
@@ -92,12 +92,13 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
-- [module `ikarita-git::history`](ikarita-git/history.md) · The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, the counts of the commits after it, and the reads of the links to the code (`links`). · uses 4, used by 3
+- [module `ikarita-git::history`](ikarita-git/history.md) · The calls of the git history for the change view (13a, 13b): the changes that are not committed, the looks that are ancestors of `HEAD` (`ancestry`), a shallow clone, the author time of a commit, the hunks of a file against `HEAD`, the last change of the lines of a description, the counts of the commits after it, and the reads of the links to the code (`links`). · uses 4, used by 4
 - [module `ikarita-git::unwritten`](ikarita-git/unwritten.md) · Decides which files of a commit the export leaves empty, and gives their content from git when something asks for it. · uses 2, used by 4
 
 ### Row 6
 
-- [module `ikarita-git::export`](ikarita-git/export.md) · The export of a tree (13a, "The export"): the regular files of a commit, or of an index, written to a new temporary folder outside the repository, with each filter of the git configuration turned off, so that no program of the user runs and no network is used (D59). · uses 3, used by 1
+- [module `ikarita-git::export`](ikarita-git/export.md) · The export of a tree (13a, "The export"): the regular files of a commit, or of an index, written to a new temporary folder outside the repository, with each filter of the git configuration turned off, so that no program of the user runs and no network is used (D59). · uses 4, used by 2
+- [module `ikarita-git::gitlinks`](ikarita-git/gitlinks.md) · The gitlinks of the index (`git ls-files --stage`), for the safety rule of the map folder (09a, step 1): a submodule at a path in any letter case, also one that is not checked out, whose folder is empty. · uses 1, used by 1
 - [module `ikarita-git::index`](ikarita-git/~69ndex.md) · The calls on an index (11a, 11d): the fast path of the hook, the tree of an index, the paths that the tool adds, the unmerged paths, and the repair of the index after `git commit <paths>`. · uses 2, used by 2
 - [module `ikarita-git::programs`](ikarita-git/programs.md) · The programs that a repository can name for git (13a, "No program of the repository"; D1078). · uses 0, used by 10
 - [module `ikarita-git::reading`](ikarita-git/reading.md) · Compares the working folder with a commit and leaves the git index of the person as it is. · uses 2, used by 2

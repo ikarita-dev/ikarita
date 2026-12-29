@@ -298,7 +298,8 @@ pub(crate) fn facts(repo: &[String], run: &Run, files: &mut RbFiles) -> Result<F
     list.extend(jobs.entries);
     parts.extend(jobs.parts);
     all.extend(jobs.uses);
-    let model_tables = crate::tables::of_apps(repo, run, &by_app, &own, &rules, files)?;
+    let (model_tables, entries) = crate::tables::of_apps(repo, run, &by_app, &own, &rules, files)?;
+    list.extend(entries);
     let of_steps = request::steps(
         repo,
         run,

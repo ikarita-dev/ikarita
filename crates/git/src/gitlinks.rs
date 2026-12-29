@@ -23,24 +23,40 @@ impl Git {
     ///
     /// `Failed` when the call fails.
     pub fn gitlinks(&self, root: &Path, path: &str) -> Result<Vec<String>, GitError> {
+        self.links(root, &[&format!(":(top,literal,icase){path}")])
+    }
+
+    /// The path (from the root) of each submodule of the index, sorted.
+    ///
+    /// # Errors
+    ///
+    /// `Failed` when the call fails.
+    pub fn submodules(&self, root: &Path) -> Result<Vec<String>, GitError> {
+        self.links(root, &[])
+    }
+
+    fn links(&self, root: &Path, paths: &[&str]) -> Result<Vec<String>, GitError> {
         const COMMAND: &str = "git ls-files";
-        let pathspec = format!(":(top,literal,icase){path}");
-        let args = ["ls-files", "-z", "--stage", "--", &pathspec];
+        let args = [&["ls-files", "-z", "--stage", "--"], paths].concat();
         let more = variables(&NO_GLOBAL_MAGIC);
         let called = self.call_with(root, &args, COMMAND, &more, None)?;
         let finished = succeeded(called, COMMAND)?;
-        // Each entry is `<mode> <object> <stage>\t<path>`.
-        let mut found: Vec<String> = finished
-            .stdout
-            .split(|byte| *byte == 0)
-            .filter(|entry| entry.starts_with(GITLINK))
-            .filter_map(|entry| {
-                let at = entry.iter().position(|byte| *byte == b'\t')?;
-                Some(String::from_utf8_lossy(&entry[at + 1..]).into_owned())
-            })
-            .collect();
-        found.sort();
-        found.dedup();
-        Ok(found)
+        Ok(links_of(&finished.stdout))
     }
+}
+
+/// The path of each gitlink in the output of `git ls-files -z --stage`,
+/// sorted: each entry is `<mode> <object> <stage>\t<path>`.
+pub(crate) fn links_of(stdout: &[u8]) -> Vec<String> {
+    let mut found: Vec<String> = stdout
+        .split(|byte| *byte == 0)
+        .filter(|entry| entry.starts_with(GITLINK))
+        .filter_map(|entry| {
+            let at = entry.iter().position(|byte| *byte == b'\t')?;
+            Some(String::from_utf8_lossy(&entry[at + 1..]).into_owned())
+        })
+        .collect();
+    found.sort();
+    found.dedup();
+    found
 }

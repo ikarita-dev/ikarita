@@ -33,7 +33,7 @@ None.
 - [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/filtered.rs:19`](../../../../crates/git/src/filtered.rs#L19)
 - [module `ikarita-git::unwritten`](unwritten.md) · approximate · `use` line · [`crates/git/src/filtered.rs:20`](../../../../crates/git/src/filtered.rs#L20)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

@@ -31,6 +31,7 @@ pub(crate) fn tree(files: &[&str]) -> Tree {
     Tree {
         root: PathBuf::from("/example/root"),
         files,
+        submodules: Vec::new(),
     }
 }
 

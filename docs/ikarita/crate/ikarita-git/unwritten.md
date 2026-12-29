@@ -35,16 +35,16 @@ None.
 - [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/unwritten.rs:12`](../../../../crates/git/src/unwritten.rs#L12)
 - [module `ikarita-git::temp`](temp.md) · approximate · `use` line · [`crates/git/src/unwritten.rs:10`](../../../../crates/git/src/unwritten.rs#L10)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:16`](../../../../crates/git/src/export.rs#L16)
+- [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:17`](../../../../crates/git/src/export.rs#L17)
 - [module `ikarita-git::filtered`](filtered.md) · approximate · `use` line · [`crates/git/src/filtered.rs:20`](../../../../crates/git/src/filtered.rs#L20)
 - [module `ikarita-git::history`](history.md) · approximate · 1 relation of a part inside · [`crates/git/src/history/pass.rs:16`](../../../../crates/git/src/history/pass.rs#L16)
 - [module `ikarita-git::working`](working.md) · approximate · `use` line · [`crates/git/src/working.rs:9`](../../../../crates/git/src/working.rs#L9)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

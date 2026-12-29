@@ -35,7 +35,7 @@ None.
 - [module `ikarita-git::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/git/src/working.rs:8`](../../../../crates/git/src/working.rs#L8)
 - [module `ikarita-git::unwritten`](unwritten.md) · approximate · `use` line · [`crates/git/src/working.rs:9`](../../../../crates/git/src/working.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

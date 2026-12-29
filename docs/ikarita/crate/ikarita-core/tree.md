@@ -40,7 +40,7 @@ None.
 - [module `ikarita-core::request`](request.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:122`](../../../../crates/core/src/tree/reasons.rs#L122)
 - [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/tree/reasons.rs:15`](../../../../crates/core/src/tree/reasons.rs#L15)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Used by
 

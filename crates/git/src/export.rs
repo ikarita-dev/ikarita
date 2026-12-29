@@ -11,6 +11,7 @@ use std::fs::{self, OpenOptions};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
+use super::gitlinks::links_of;
 use super::programs::Programs;
 use super::temp::write_error;
 use super::unwritten::write_list;
@@ -41,6 +42,8 @@ pub struct Export {
     /// in byte order. A path that is not valid UTF-8 is left out, as in the
     /// list of the working folder.
     pub files: Vec<String>,
+    /// The path of each submodule of the index, sorted.
+    pub submodules: Vec<String>,
     /// The blob of each file that no reader reads.
     blobs: BTreeMap<String, String>,
     /// Those that are not empty in the tree.
@@ -66,6 +69,9 @@ impl Export {
         self.blobs.get(path).map(String::as_str)
     }
 }
+
+/// The regular files of an index, the blob of each, and the submodules.
+type Listed = (Vec<String>, Vec<String>, Vec<String>);
 
 /// The modes of the regular files of an index (13a, step 3).
 const REGULAR: [&[u8]; 2] = [b"100644", b"100755"];
@@ -98,7 +104,7 @@ impl Git {
             }
             Source::Index(index) => index.to_path_buf(),
         };
-        let (files, all) = self.regular_files(top, &index)?;
+        let (files, all, submodules) = self.regular_files(top, &index)?;
         let tree = folder.path().join("tree");
         fs::create_dir(&tree).map_err(|error| write_error(&tree, &error))?;
         let list = folder.path().join("paths");
@@ -124,6 +130,7 @@ impl Git {
             index,
             tree,
             files,
+            submodules,
             blobs,
             written,
         })
@@ -141,12 +148,9 @@ impl Git {
 
     /// The paths of the entries of stage 0 whose mode is a regular file:
     /// `git ls-files -z --stage` on the index (step 3). A symbolic link and
-    /// a submodule are not exported, nor a path outside of the repository. With the blob of each.
-    fn regular_files(
-        &self,
-        top: &Path,
-        index: &Path,
-    ) -> Result<(Vec<String>, Vec<String>), GitError> {
+    /// a submodule are not exported, nor a path outside of the repository. With
+    /// the blob of each, and the paths of the submodules.
+    fn regular_files(&self, top: &Path, index: &Path) -> Result<Listed, GitError> {
         const COMMAND: &str = "git ls-files";
         let more = [("GIT_INDEX_FILE", index.as_os_str())];
         let args = ["ls-files", "-z", "--stage"];
@@ -170,7 +174,8 @@ impl Git {
             .collect();
         files.sort();
         files.dedup();
-        Ok(files.into_iter().unzip())
+        let (files, blobs) = files.into_iter().unzip();
+        Ok((files, blobs, links_of(&finished.stdout)))
     }
 
     /// `git <off> checkout-index -z --stdin --prefix=<tree>/` with the

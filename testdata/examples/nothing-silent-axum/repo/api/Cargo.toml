@@ -1,0 +1,11 @@
+[package]
+name = "garden-api"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "The beds of a shared garden."
+
+[dependencies]
+axum = "0.8"
+sqlx = { version = "0.8", features = ["postgres"] }
+tokio = { version = "1", features = ["full"] }

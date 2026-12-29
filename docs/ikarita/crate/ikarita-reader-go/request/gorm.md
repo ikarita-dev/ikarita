@@ -34,7 +34,7 @@ Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-go::request::reach`](reach.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/request/reach.rs:10`](../../../../../crates/reader-go/src/request/reach.rs#L10)
+- [module `ikarita-reader-go::request::reach`](reach.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-go/src/request/reach.rs:10`](../../../../../crates/reader-go/src/request/reach.rs#L10)
 
 ## Neighbours
 

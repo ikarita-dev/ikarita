@@ -28,6 +28,13 @@ at = 2026-12-25T01:13:44+09:00
 commit = "57fb140ffabb306a09c959f9f217bcd95a00aa56"
 code = "sha256:58dbb6af8d22b49c"
 
+["module:ikarita-model::sql::missing"]
+text = "Names the tables that a query uses and that nothing in the repository makes. It gives no name when it is not sure, because a false line is worse than none."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T20:44:33+09:00
+commit = "8fab62d6c87fcb83209c05fcb15a6c8b3f90934e"
+code = "sha256:c22f6c25c35b5f2a"
+
 ["module:ikarita-model::tokens"]
 text = "Counts the tokens of a code file before its parse, so that the readers of JavaScript, Ruby and PHP refuse a file that would take too much time or memory."
 by = "claude-code/claude-opus-5-6"

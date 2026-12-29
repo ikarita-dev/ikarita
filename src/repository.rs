@@ -12,6 +12,29 @@ use ikarita_model::{NAME, Tree};
 use crate::errors::ErrorMessage;
 use crate::messages::{git_too_old, not_a_repository, of_git};
 
+/// The files where a framework keeps its routes and its tables (39d).
+const WITH_ROUTES_OR_TABLES: [&str; 14] = [
+    "**/routes/*.php",
+    "**/config/routes.php",
+    "**/config/routes.rb",
+    "**/config/routes/*.rb",
+    "**/db/schema.rb",
+    "**/db/structure.sql",
+    "**/schema.prisma",
+    "**/urls.py",
+    "**/app/**/route.ts",
+    "**/app/**/route.js",
+    "**/app/**/page.tsx",
+    "**/app/**/page.jsx",
+    "**/app/**/page.ts",
+    "**/app/**/page.js",
+];
+
+/// True for a folder that is never the code of the person.
+fn is_of_others(name: &str) -> bool {
+    name.starts_with('.') || ["node_modules", "vendor", "target", "testdata"].contains(&name)
+}
+
 /// The working folder of a git repository.
 pub struct Repository {
     git: Git,
@@ -73,6 +96,18 @@ impl Repository {
             .map_err(|error| of_git(&error))
     }
 
+    /// The question for the files with routes or tables that git ignores. It
+    /// has its own copies, so that another thread can ask it.
+    pub fn hidden_files(&self) -> impl Fn() -> Vec<String> + Send + 'static {
+        let (git, root) = (self.git.clone(), self.root.clone());
+        move || {
+            let found = git.ignored_files(&root, &WITH_ROUTES_OR_TABLES);
+            let mut found = found.unwrap_or_default();
+            found.retain(|path| !path.split('/').any(is_of_others));
+            found
+        }
+    }
+
     /// The gitlinks of the index (submodules, also those that are not
     /// checked out) at `docs` or below it, in any letter case, from the
     /// root, sorted (09a, the safety rule, step 1).
@@ -111,6 +146,21 @@ impl Repository {
         Tree {
             root: self.root.clone(),
             files,
+            submodules: self.submodules(),
         }
+    }
+
+    /// The submodules of the index (39d). Git runs only when a path of the
+    /// list is no file and no link: a submodule is a folder, or nothing when
+    /// it was deleted. Without an answer of git there is none.
+    fn submodules(&self) -> Vec<String> {
+        let mut paths = self.paths.iter().filter(|path| !path.ends_with('/'));
+        let is_folder_or_absent = |path: &String| {
+            fs::symlink_metadata(self.root.join(path)).map_or(true, |meta| meta.is_dir())
+        };
+        if !paths.any(is_folder_or_absent) {
+            return Vec::new();
+        }
+        self.git.submodules(&self.root).unwrap_or_default()
     }
 }

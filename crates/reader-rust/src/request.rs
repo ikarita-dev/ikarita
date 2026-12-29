@@ -3,7 +3,7 @@
 //! and the tables that it can reach.
 
 use std::cell::OnceCell;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
     Budget, EntryPoint, FunctionLines, Interface, NotFollowed, NotLookedFor, OpenQuery, PartFact,
@@ -32,7 +32,7 @@ use crate::uses::lookup;
 use follow::{Answer, AxumRoute, Follower, Index, Libraries, Routers};
 use not_followed::not_followed;
 use reach::reach;
-use schema::{schema, tables_made};
+use schema::{not_made, schema, tables_made};
 use templates::Templates;
 use way_limits::way_limits;
 
@@ -60,6 +60,8 @@ pub(crate) struct RequestFacts {
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
     pub open_queries: Vec<OpenQuery>,
+    /// The tables that no `CREATE TABLE` makes, with their first query (39d).
+    pub missing: BTreeMap<String, Place>,
     pub tables_made: Vec<TableMade>,
     pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
@@ -169,6 +171,8 @@ pub(crate) fn request_facts(
     }
     let reached = reach(&follower, front, &mut facts);
     facts.tables_made = tables_made(&facts.tables, schema);
+    let missing = std::mem::take(&mut facts.missing);
+    facts.entries.extend(not_made(missing, files));
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();
     let mut templates = Templates::new(files, served, reads);
     let mut shown = BTreeSet::new();

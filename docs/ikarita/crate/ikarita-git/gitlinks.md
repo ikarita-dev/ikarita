@@ -30,14 +30,18 @@ Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-git::export`](export.md) · approximate · `use` line · [`crates/git/src/export.rs:14`](../../../../crates/git/src/export.rs#L14)
+
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_git__export["module export"]
   crate__ikarita_git__gitlinks["module gitlinks"]:::this
   crate__ikarita_git__history["module history"]
+  crate__ikarita_git__export -.-> crate__ikarita_git__gitlinks
   crate__ikarita_git__gitlinks -.-> crate__ikarita_git__history
   classDef this stroke-width:3px
 ```

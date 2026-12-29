@@ -28,6 +28,7 @@ mod merge;
 mod neighbours;
 mod not_looked_for;
 mod not_read;
+mod outside;
 mod pages;
 mod places;
 mod reach;
@@ -115,6 +116,7 @@ fn without_map(tree: &Tree) -> Tree {
     Tree {
         root: tree.root.clone(),
         files: files.cloned().collect(),
+        submodules: tree.submodules.clone(),
     }
 }
 

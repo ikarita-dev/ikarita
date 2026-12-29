@@ -35,7 +35,7 @@ None.
 - [module `ikarita-core::request`](request.md) · approximate · `use` line · [`crates/core/src/differs.rs:16`](../../../../crates/core/src/differs.rs#L16)
 - [module `ikarita-core::source`](source.md) · approximate · `use` line · [`crates/core/src/differs.rs:17`](../../../../crates/core/src/differs.rs#L17)
 
-Indirect: 28 more parts, through the parts above.
+Indirect: 29 more parts, through the parts above.
 
 ## Used by
 

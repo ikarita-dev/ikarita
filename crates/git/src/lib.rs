@@ -22,6 +22,7 @@ mod gitlinks;
 mod history;
 mod hooks;
 mod ignore;
+mod ignored_files;
 mod index;
 mod programs;
 mod reading;

@@ -1,9 +1,9 @@
 //! The tables that the repository makes, with the place of each one (33d, 36b).
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::sql::{self, Schema};
-use ikarita_model::{Place, TableFact, TableMade};
+use ikarita_model::{NotLookedFor, Place, TableFact, TableMade};
 
 use super::Files;
 use super::outline::{Outline, Step, TextPart};
@@ -73,4 +73,10 @@ pub(super) fn tables_made<'s>(
     }
     found.sort_by(|a, b| a.table.cmp(&b.table));
     found
+}
+
+/// The entries of the tables that no `CREATE TABLE` makes (39d).
+pub(super) fn not_made(missing: BTreeMap<String, Place>, files: &Files<'_>) -> Vec<NotLookedFor> {
+    let paths = files.set.iter().map(String::as_str);
+    sql::not_made(missing, "Cargo.toml", paths, files.read)
 }

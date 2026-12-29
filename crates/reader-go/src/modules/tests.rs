@@ -9,6 +9,7 @@ fn tree(files: &[&str]) -> Tree {
     Tree {
         root: PathBuf::from("/nowhere"),
         files: files.iter().map(|file| (*file).to_owned()).collect(),
+        submodules: Vec::new(),
     }
 }
 

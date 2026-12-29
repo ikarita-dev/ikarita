@@ -1,0 +1,5 @@
+# By hand from the code, before the program ran (39d).
+# seeds: the query has an open end. sheds: an array of texts makes it.
+jobs/nightly.rs Rust files outside a Cargo package
+api/src/visits.rs:7 the table gardeners, which no CREATE TABLE of the repository makes
+api/src/visits.rs:7 the table visits, which no CREATE TABLE of the repository makes

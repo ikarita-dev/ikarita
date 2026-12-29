@@ -32,14 +32,14 @@ None.
 
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/changes.rs:13`](../../../../crates/git/src/changes.rs#L13)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-git::history`](history.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/git/src/history.rs:28`](../../../../crates/git/src/history.rs#L28)
 - [module `ikarita-git::renames`](renames.md) · approximate · `use` line, path in the code · [`crates/git/src/renames.rs:5`](../../../../crates/git/src/renames.rs#L5)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

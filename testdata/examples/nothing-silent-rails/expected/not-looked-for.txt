@@ -1,0 +1,3 @@
+# By hand from the code, before the program ran (39d).
+# The place must be a file: the one that makes the app.
+config/application.rb the tables of a Rails app with no db/schema.rb and no db/structure.sql

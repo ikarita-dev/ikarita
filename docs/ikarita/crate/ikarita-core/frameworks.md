@@ -34,7 +34,7 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · 1 relation of a part inside · [`crates/core/src/frameworks/followed.rs:6`](../../../../crates/core/src/frameworks/followed.rs#L6)
 - [module `ikarita-core::run`](run.md) · approximate · 1 relation of a part inside · [`crates/core/src/frameworks/followed.rs:8`](../../../../crates/core/src/frameworks/followed.rs#L8)
 
-Indirect: 30 more parts, through the parts above.
+Indirect: 31 more parts, through the parts above.
 
 ## Used by
 

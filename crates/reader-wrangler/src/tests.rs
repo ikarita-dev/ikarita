@@ -200,6 +200,7 @@ fn it_recognises_a_wrangler_file_outside_the_skipped_folders() {
     let tree = ikarita_model::Tree {
         root: std::path::PathBuf::from("/nowhere"),
         files: Vec::new(),
+        submodules: Vec::new(),
     };
     assert_eq!(WranglerReader.read(&tree, &NoRunner), Ok(Facts::default()));
 }

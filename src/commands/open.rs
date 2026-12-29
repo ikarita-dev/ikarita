@@ -20,7 +20,7 @@ use super::now::Now;
 use super::{Run, older_map};
 use crate::errors::ErrorMessage;
 use crate::history::{DescriptionAge, time};
-use crate::messages::{bad_service, look_not_recorded, map_older};
+use crate::messages::{bad_service, code_ignored, look_not_recorded, map_older};
 use crate::position::Position;
 use crate::repository::Repository;
 use crate::setup::{Report, repair};
@@ -163,7 +163,7 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
                 look_recorded: record_look(run, &now),
                 ..done.clone()
             };
-            finish(run, &done, options.json);
+            finish(run, &repository, &done, options.json);
         };
         let complete = || {
             write(&now.all_ages.all());
@@ -195,12 +195,16 @@ pub fn open(run: &mut Run, options: Options) -> Result<i32, ErrorMessage> {
         look_recorded,
         ..done
     };
-    finish(run, &done, options.json);
+    finish(run, &repository, &done, options.json);
     Ok(0)
 }
 
-/// 10. The note of the skill, then the result.
-fn finish(run: &mut Run, done: &Done, json: bool) {
+/// 10. The note of the ignored files and of the skill, then the result.
+fn finish(run: &mut Run, repository: &Repository, done: &Done, json: bool) {
+    // After the page, which this must not hold (39d).
+    if let Some(notice) = code_ignored(&repository.hidden_files()()) {
+        run.output.note(notice);
+    }
     for notice in crate::skill::outdated(run.env, run.folder, run.version) {
         run.output.note(notice);
     }

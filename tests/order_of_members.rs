@@ -32,6 +32,7 @@ fn facts(files: &[(String, String)]) -> Facts {
     let tree = Tree {
         root: folder.0.clone(),
         files: paths,
+        submodules: Vec::new(),
     };
     let runner = LanguageRunner::with_path(&tree.root, None).expect("a runner");
     RustReader.read(&tree, &runner).expect("the facts")

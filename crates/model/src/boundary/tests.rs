@@ -248,6 +248,7 @@ fn a_reader_runs_through_the_boundary_from_threads() {
     let tree = Tree {
         root: PathBuf::from("/tmp/a"),
         files: vec!["Cargo.toml".to_owned(), "src/lib.rs".to_owned()],
+        submodules: Vec::new(),
     };
     let runner = FixedRunner;
     let results: Vec<Result<Facts, ReaderError>> = std::thread::scope(|scope| {

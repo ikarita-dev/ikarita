@@ -30,6 +30,8 @@ pub(crate) const PATH_NOT_FIXED: &str = "routes whose path is not a fixed text";
 pub(crate) const UNREADABLE_JOBS: &str = "job files that cannot be read";
 pub(crate) const NO_CODE: &str = "jobs whose code is not on the map";
 pub(crate) const IN_CODE_JOBS: &str = "job schedules in code";
+pub(crate) const NO_SCHEMA: &str =
+    "the tables of a Rails app with no db/schema.rb and no db/structure.sql";
 
 /// Each fixed text of `notLookedFor` that the reader gives (09c): a test
 /// checks that each one is safe as markdown.
@@ -55,6 +57,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
         UNREADABLE_JOBS,
         NO_CODE,
         IN_CODE_JOBS,
+        NO_SCHEMA,
         ikarita_model::HOST_NOT_FIXED,
         ikarita_model::FOLDER_NOT_FIXED,
         ikarita_model::NO_WAY_IN,

@@ -16,7 +16,7 @@ use crate::commands::Run;
 use crate::commands::now::Now;
 use crate::errors::ErrorMessage;
 use crate::history::time;
-use crate::messages::{look_not_recorded, served_lines, server_failed};
+use crate::messages::{code_ignored, look_not_recorded, served_lines, server_failed};
 use crate::repository::Repository;
 use crate::serve::describe::Editor;
 use crate::serve::door::Door;
@@ -71,7 +71,13 @@ pub fn serve_page(run: &mut Run, page: Page) -> Result<i32, ErrorMessage> {
                 next();
             });
             let words = served_lines(&repository_name, &place, opened);
-            start(|| run.output.result(&words));
+            start(|| {
+                run.output.result(&words);
+                // The page has its answers, so this holds nothing (39d).
+                if let Some(notice) = code_ignored(&page.repository.hidden_files()()) {
+                    run.output.note(notice);
+                }
+            });
         });
     });
     unreachable!("nothing closes the listener")

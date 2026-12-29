@@ -1,0 +1,3 @@
+# By hand from the code, before the program ran (39d).
+tools/seed/main.go Go files outside a module
+api/cmd/desk/main.go:27 the table visits, which no CREATE TABLE of the repository makes

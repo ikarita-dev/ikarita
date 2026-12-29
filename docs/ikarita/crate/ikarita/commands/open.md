@@ -42,7 +42,7 @@ None.
 - [module `ikarita::setup`](../setup.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:26`](../../../../../src/commands/open.rs#L26)
 - [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/open.rs:27`](../../../../../src/commands/open.rs#L27)
 - [module `ikarita::shown`](../shown.md) · approximate · 2 relations of parts inside · [`src/commands/open/result.rs:14`](../../../../../src/commands/open/result.rs#L14)
-- [module `ikarita::skill`](../skill.md) · approximate · path in the code · [`src/commands/open.rs:204`](../../../../../src/commands/open.rs#L204)
+- [module `ikarita::skill`](../skill.md) · approximate · path in the code · [`src/commands/open.rs:208`](../../../../../src/commands/open.rs#L208)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/open.rs:28`](../../../../../src/commands/open.rs#L28)
 - [module `ikarita::unread_json`](../unread_json.md) · approximate · 2 relations of parts inside · [`src/commands/open/differs.rs:15`](../../../../../src/commands/open/differs.rs#L15)
 - [module `ikarita::write`](../write.md) · approximate · 3 relations of parts inside · [`src/commands/open/background.rs:115`](../../../../../src/commands/open/background.rs#L115)

@@ -279,6 +279,28 @@ pub fn map_older(map: &str, tool: &str) -> Notice {
     }
 }
 
+/// The note `code-ignored` of `map` and `open` (39d): the files with routes or
+/// tables that git ignores. `None` when there is none.
+#[must_use]
+pub fn code_ignored(paths: &[String]) -> Option<Notice> {
+    let (first, more) = paths.split_first()?;
+    let (more, end) = match more.len() {
+        0 => (String::new(), "it is"),
+        1 => (
+            " and 1 more file with routes or tables".to_owned(),
+            "they are",
+        ),
+        many => (
+            format!(" and {many} more files with routes or tables"),
+            "they are",
+        ),
+    };
+    Some(Notice {
+        code: "code-ignored",
+        message: format!("git ignores {first}{more}, so {end} not on the map."),
+    })
+}
+
 /// The warning `map-folder-ignored`: git ignores a map file, the path, by
 /// the rule.
 #[must_use]

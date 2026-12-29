@@ -21,7 +21,8 @@ use crate::errors::ErrorMessage;
 use crate::folder::{listed, on_disk};
 use crate::ignored::warn_when_ignored;
 use crate::messages::{
-    foreign_file, map_file_case, map_folder_blocked, of_git, version_kept, write_failed,
+    code_ignored, foreign_file, map_file_case, map_folder_blocked, of_git, version_kept,
+    write_failed,
 };
 use crate::output::{Warning, json_document};
 use crate::repository::Repository;
@@ -80,6 +81,8 @@ pub fn map(
 ) -> Result<i32, ErrorMessage> {
     let repository = Repository::open(run.folder, run.env)?;
     let root = &repository.root;
+    // Git answers while the tool reads the code (39d).
+    let hidden = std::thread::spawn(repository.hidden_files());
     // Only for its notes and its errors.
     Settings::load_noted(root, run.output)?;
     let listed = listed(root, &repository.paths);
@@ -183,7 +186,11 @@ pub fn map(
     for notice in crate::skill::outdated(run.env, run.folder, run.version) {
         run.output.note(notice);
     }
+    let hidden = || code_ignored(&hidden.join().unwrap_or_default());
     if json {
+        if let Some(notice) = hidden() {
+            run.output.note(notice);
+        }
         let result = MapResult {
             dry_run,
             first,
@@ -229,6 +236,10 @@ pub fn map(
         };
         let text = text(&plan.actions, &counts, &shown);
         run.output.result(&text);
+        // The last line, so that the person sees it.
+        if let Some(notice) = hidden() {
+            run.output.note(notice);
+        }
     }
     Ok(0)
 }

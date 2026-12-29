@@ -46,6 +46,8 @@ pub(crate) struct Reached {
     pub functions: BTreeMap<usize, bool>,
     /// The tables; false for a name that no `CREATE TABLE` has.
     pub tables: BTreeMap<TableUse, bool>,
+    /// The tables that a query names and that no `CREATE TABLE` makes (39d).
+    pub missing: BTreeSet<(String, Place)>,
     /// The types with a template.
     pub templates: BTreeSet<usize>,
     /// The files with the SQL that it runs.

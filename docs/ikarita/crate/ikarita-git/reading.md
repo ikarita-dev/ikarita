@@ -43,7 +43,7 @@ None.
 - [module `ikarita-git::filtered`](filtered.md) · approximate · `use` line · [`crates/git/src/filtered.rs:18`](../../../../crates/git/src/filtered.rs#L18)
 - [module `ikarita-git::history`](history.md) · approximate · `use` line · [`crates/git/src/history.rs:30`](../../../../crates/git/src/history.rs#L30)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

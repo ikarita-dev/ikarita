@@ -114,6 +114,7 @@ pub fn not_looked_for_texts() -> Vec<String> {
             ikarita_model::SERVED_NOT_HERE,
             ikarita_model::SERVED_WITH_CODE,
         ])
+        .chain(crate::outside::TEXTS)
         .map(str::to_owned)
         .chain(all_outside())
         .collect()
