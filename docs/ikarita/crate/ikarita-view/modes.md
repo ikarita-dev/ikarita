@@ -24,7 +24,7 @@ None.
 
 - [module `ikarita-view::served`](served.md) · approximate · `use` line, path in the code · [`crates/view/src/modes.rs:3`](../../../../crates/view/src/modes.rs#L3)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 

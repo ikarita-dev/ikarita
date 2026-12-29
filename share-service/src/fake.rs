@@ -49,7 +49,7 @@ impl Fake {
 
     /// A view of a version in the assets.
     pub fn with_view(self, version: &str) -> Fake {
-        for file in ["view.html", "ground.js", "view.css", "view.js"] {
+        for file in crate::pages::VIEW_FILES {
             self.assets.borrow_mut().insert(
                 format!("/v/{version}/{file}"),
                 format!("{version} {file}").into_bytes(),

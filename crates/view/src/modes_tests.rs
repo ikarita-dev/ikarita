@@ -134,7 +134,7 @@ fn inline_code(page: &str) -> usize {
 fn the_style_and_the_script_of_each_delivery_are_at_most_224_000_bytes() {
     let local = inline_code(&local_page(VERSION, "{}", Some(SERVICE), None));
     let file = inline_code(&local_page(VERSION, "{}", None, None));
-    let [_, ground, style, view] = service::files(VERSION);
+    let [_, ground, style, view, ..] = service::files(VERSION);
     let shared = ground.1.len() + style.1.len() + view.1.len();
     let key = "0".repeat(64);
     let served = inline_code(&crate::served_page(VERSION, "{}", SERVICE, &key, None).0);

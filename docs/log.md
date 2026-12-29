@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The page has a layout for a phone and a narrow window ([12h](/spec/12h-page-narrow.md), D1116 and D1117, I41), on `feat/phone-layout`; the owner has not accepted it and nothing is published.
 - The card of a part that is a folder opens this folder on GitHub, and not one file deep in it ([12e](/spec/12e-page-card.md), D1115), on `fix/folder-that-is-a-part`, for `0.1.0-alpha.53`; nothing is published.
 - Two tests could fail by chance and do not any more. The test of `open --service` looked for `8787` in a result whose page path has a process id and a hash; it failed one time on a Mac of CI (run 52394891238). It now compares the result with the one of a run without `--service`. The test of `Share` looked for the name `repo` in locked bytes, which are random.
 - The release `0.1.0-alpha.52` is prepared on `release/0.1.0-alpha.52`: each name of a file or a folder in a card opens ([12e](/spec/12e-page-card.md), D1113). Nothing is published.

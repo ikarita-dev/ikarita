@@ -113,7 +113,7 @@ function kept(key) {
 // `light(true)` for the pointer over or the focus in a node, `light(false)`
 // when it goes out.
 function onHover(node, light) {
-  for (const [type, isOver] of [['mouseover', true], ['mouseout', false], ['focusin', true], ['focusout', false]]) on(node, type, light(isOver));
+  ['mouseover', 'mouseout', 'focusin', 'focusout'].forEach((type, at) => on(node, type, light(at % 2 === 0)));
 }
 
 // `1 part`, `2 parts`; `many` only for words that take more than an `s`.

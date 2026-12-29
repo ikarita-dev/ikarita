@@ -1,0 +1,115 @@
+// The layout for a narrow screen (12h): what `phone.css` cannot do. The page
+// loads this file by its address only in a window under 1024 px (`narrow.js`).
+
+const one = (selector) => document.querySelector(selector);
+
+// The scale of the start, and the width that shows the first box and the
+// start of the next one at this scale.
+const START = 0.85;
+const START_WIDTH = 460;
+
+// The start of a picture that is too large to read on this screen: at the
+// word `request`, else at its first box, with the top of its frame. `Fit`
+// shows all of it.
+function makeStart({ camera: { view }, state }) {
+  let last = null;
+  let whole = false;
+  one('#fit').addEventListener('click', () => { whole = true; }, true);
+  return (width, height) => {
+    const now = [state.open, view.width, view.height, view.start, width].join();
+    const k = Math.min(START, width / START_WIDTH);
+    const isKnown = now === last;
+    last = now;
+    if (whole || Math.min((width - 16) / view.width, height / (view.height - view.start)) >= k) {
+      whole = false;
+      return false;
+    }
+    // The same picture: it stays where it is, also when a panel opens.
+    if (isKnown) return true;
+    const boxOf = (selector) => one(`#map ${selector}`)?.getBBox();
+    const word = boxOf('.request:not(.shared) .line-word');
+    const frame = boxOf('.frame');
+    const first = one('#map .boxes > .box');
+    const [, x, y] = /translate\((\S+) (\S+)\)/.exec(first?.getAttribute('transform')) || [0, 0, 0];
+    view.k = k;
+    view.x = word ? word.x - 8 / k : Math.max(-8 / k, Number(x) + (first?.getBBox().width ?? 0) / 2 - width / 2 / k);
+    view.y = Math.max(view.start, (frame?.y ?? 0) - 12 / k);
+    // The way in stays on the screen when the frame is high.
+    const at = word ? word.y : Number(y);
+    if ((at - view.y) * k > height * 0.7) view.y = at - height * 0.4 / k;
+    return true;
+  };
+}
+
+// The list "Parts" over the screen. The page keeps its own choice for a wide
+// window, so this one has a class of its own.
+function makeList({ state }, narrow) {
+  const [button, aside, main] = ['#parts', '#aside', '#stage'].map(one);
+  const root = document.documentElement;
+  const isOpen = () => root.matches('.list-open');
+  const words = button.lastChild.data;
+  const say = () => {
+    const pressed = narrow.matches ? String(isOpen()) : String(!aside.hidden);
+    if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
+    button.lastChild.data = isOpen() ? 'Close' : words;
+  };
+  const show = (on) => {
+    root.classList.toggle('list-open', on);
+    main.inert = on;
+    say();
+  };
+  // The page writes its own value at each move.
+  new MutationObserver(say).observe(button, { attributeFilter: ['aria-pressed'] });
+  button.addEventListener('click', (event) => {
+    if (!narrow.matches) return;
+    event.stopImmediatePropagation();
+    show(!isOpen());
+  }, true);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    event.stopPropagation();
+    show(false);
+    button.focus();
+  }, true);
+  // A name that shows a part or a folder closes the list; a folder that only
+  // opens its rows does not.
+  aside.addEventListener('click', (event) => {
+    if (!isOpen() || event.target.closest('.chev:not(.none), a')) return;
+    const key = event.target.closest('.row')?.dataset.key;
+    const before = `${state.open} ${state.sel}`;
+    setTimeout(() => {
+      const row = key !== undefined && one(`.row[data-key="${CSS.escape(key)}"]`);
+      if (key === '' || before !== `${state.open} ${state.sel}` || row?.matches('.selected')) show(false);
+    });
+  }, true);
+  return show;
+}
+
+// Starts the layout, and changes it with the width of the window.
+export function start(page, narrow) {
+  const { camera, state, fit } = page;
+  const place = makeStart(page);
+  const share = one('#share').lastChild;
+  const words = share.data;
+  const hint = document.createElement('span');
+  hint.className = 'help';
+  hint.textContent = 'Tap a box to see what it does. Drag to see more.';
+  const showList = makeList(page, narrow);
+  // The page writes the note again at the first tap: the hint goes with it.
+  const change = () => {
+    const on = narrow.matches;
+    camera.view.place = on ? place : null;
+    share.data = on ? 'Share' : words;
+    showList(false);
+    const fold = one('.folded .card-fold');
+    if (on && fold) fold.click();
+    if (on && state.sel === null && state.follow === null) {
+      one('#note').append(hint);
+      one('#note').hidden = false;
+    } else hint.remove();
+    fit();
+    document.documentElement.classList.add('phone-ready');
+  };
+  narrow.addEventListener('change', change);
+  change();
+}

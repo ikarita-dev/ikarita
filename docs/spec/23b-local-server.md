@@ -4,7 +4,7 @@ title: "ikarita spec — the local server of open, its safety, the size and the 
 description: "How ikarita open serves the page from 127.0.0.1 in a terminal, so that a person can edit and commit a description: the port, the key, the requests, what stays one file, the Share button through the server, what the page does when the server stops, the size within 180 000 bytes, and the tests. The second of two files on 0.1.0-alpha.10."
 tags: [ikarita, spec, alpha-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T07:41:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
 ---
 
 This file is the second of two files on `0.1.0-alpha.10`.
@@ -83,6 +83,7 @@ removed with its route (D350, D397).
 | `GET /map/<ticket>` | the first time 303 to the address of the page, then 403 (`23c`, D1022) |
 | `GET /`, `GET /map/<other text>` | 403, with a short page that has no data |
 | `GET /edit.js` | the script of the edit part (`text/javascript; charset=utf-8`), public |
+| `GET /phone.css`, `GET /phone.js` | the layout of a narrow screen ([12h](/spec/12h-page-narrow.md)), public; the page asks for them only there |
 | `GET /edit.css` | the style of the edit part (`text/css; charset=utf-8`), public |
 | `GET /read.js`, `GET /read.css` | the script and the style of the text of a file (34a), public |
 | `POST /read` | the text of one file of the list of the map (34a) |

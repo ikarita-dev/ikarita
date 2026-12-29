@@ -17,6 +17,8 @@ pub(crate) const ONLY_SERVED: &str = "js/server.js";
 /// the button `Share`, the questions of the page.
 pub const LIMITS: [usize; 7] = [24_000, 16_000, 21_500, 21_500, 3_000, 16_000, 2_000];
 
+use crate::phone;
+
 const JS: &str = "text/javascript; charset=utf-8";
 const CSS: &str = "text/css; charset=utf-8";
 
@@ -69,7 +71,8 @@ pub struct ServedFile {
 
 /// The files that the local server sends next to its page. A script is
 /// `"use strict";` and one function that runs at once; it registers its
-/// function for the page.
+/// function for the page. The last two are for a narrow screen, and the page
+/// asks for them itself (12h).
 #[must_use]
 pub fn files(version: &str) -> Vec<ServedFile> {
     FILES
@@ -91,6 +94,18 @@ pub fn files(version: &str) -> Vec<ServedFile> {
                 },
             }
         })
+        .chain([
+            ServedFile {
+                path: "/phone.css",
+                kind: CSS,
+                text: phone::style(version),
+            },
+            ServedFile {
+                path: "/phone.js",
+                kind: JS,
+                text: phone::script(version),
+            },
+        ])
         .collect()
 }
 
@@ -116,7 +131,9 @@ mod tests {
 
     #[test]
     fn the_served_parts_are_in_no_delivery_and_have_their_limits() {
-        let files = files("0.1.0");
+        let mut files = files("0.1.0");
+        // The two files of a narrow screen have their own limit (`phone.rs`).
+        files.truncate(super::FILES.len());
         // The last two parts have no style.
         let (pairs, alone) = files.split_at(2 * (LIMITS.len() - 2));
         assert_eq!(alone.len(), 2);

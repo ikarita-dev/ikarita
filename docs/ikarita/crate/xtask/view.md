@@ -18,7 +18,7 @@ x-ikarita-format: "1"
 > of the service for the share service, or checks a written view.
 >
 > - `cargo xtask view <version> [--out <folder>]` writes `v/<version>/`
->   (the four files of the view) and `site/` (the pages, the style, the
+>   (the six files of the view) and `site/` (the pages, the style, the
 >   script, the fonts and the pictures of the site, `site.rs`) under
 >   `share-service/assets/`, or
 >   under `<folder>` (the tests make their assets there, so that no test

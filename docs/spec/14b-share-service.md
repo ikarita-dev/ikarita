@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T00:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -117,7 +117,7 @@ The routes, with no other route:
   `GET /site/<path>` answers only the types of a file of a page (`css`,
   `js`, `woff2`, `webp`, `png`, `svg`, `txt`), with no segment that starts
   with a dot; each other path, also the `.html` file of a page, is the page
-  `no-page`. `GET /v/<v>/<file>` answers only the four files of
+  `no-page`. `GET /v/<v>/<file>` answers only the files of
   a view, for a `<v>` of the form of `Ikarita-Version`.
 - When the file of a page of an error is missing, the Worker answers a
   minimal HTML page with the words of `service-error`.
@@ -347,8 +347,10 @@ bindings (D142):
 The service keeps the view of each released version of the tool, and each
 share records its version (D84).
 
-- The view of version `<v>` is four files of the assets, served at
-  `/v/<v>/`: `view.html`, `ground.js`, `view.css` and `view.js`. It is the
+- The view of version `<v>` is six files of the assets, served at
+  `/v/<v>/`: `view.html`, `ground.js`, `view.css`, `view.js`, and for a
+  narrow screen `phone.css` and `phone.js` ([12h](/spec/12h-page-narrow.md);
+  a view before it has no such file, and its address answers 404). It is the
   same HTML, style and scripts as the local page of that version, without
   data (D84); the local page holds them inside one file
   ([The interactive page](/spec/12a-interactive-page.md)).

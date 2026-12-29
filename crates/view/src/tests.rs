@@ -318,7 +318,7 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
     // own function and shows each lit part (D1000), and for
     // the list of the changes, which stands beside the picture.
     assert!(camera.contains(
-        "    else {\n      const k = scale(beside ? cw - fitRoom : cw, ah);\n      camera.k = k;"
+        "    else if (!camera.place?.(cw, ah)) {\n      const k = scale(beside ? cw - fitRoom : cw, ah);\n      camera.k = k;"
     ));
     assert!(camera.contains("Math.max(scale(stage.clientWidth, height), CLEAR)"));
     assert!(camera.contains("camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;"));
@@ -326,8 +326,8 @@ fn the_card_keeps_the_zoom_and_the_move_to_a_box_uses_the_width_that_the_card_le
     assert!(read("js/level.js").contains(
         "'data-at': `${head.x} ${head.y} ${(frame ? frame.x + frame.width : places.width) - head.width}`"
     ));
-    assert!(camera.contains("function revealBox(stage, box, camera, room) {"));
+    assert!(camera.contains("function revealBox(stage, box, camera, card) {"));
     let main = read("js/main.js");
-    assert!(main.contains("revealBox(stage, box, camera, card.room())"));
+    assert!(main.contains("revealBox(stage, box, camera, card);"));
     assert!(!main.contains("revealBox(stage, box, camera);"));
 }

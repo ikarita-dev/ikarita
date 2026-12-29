@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T03:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -49,8 +49,9 @@ or the snapshot, the lock and the share service (see
   scripts, without the data) give the view of the share service (D84).
   Each delivery holds only the script files that it can run, so the
   three scripts are not the same (D335). The local page holds the
-  code inline. The share service gives it as four files at `/v/<v>/`:
-  `view.html`, `ground.js`, `view.css` and `view.js`, with no inline
+  code inline. The share service gives it as files at `/v/<v>/`:
+  `view.html`, `ground.js`, `view.css` and `view.js`, and `phone.css` and
+  `phone.js` for a narrow screen, with no inline
   script and no inline style ([The share service](/spec/14b-share-service.md),
   [The repository of ikarita](/spec/16a-repository.md)). Only the way to
   get the data is different
@@ -334,8 +335,11 @@ each size and each move (D499).
 
 # A narrow window
 
-The page of v0 is made for a window of 1280 × 800 px or more. A layout for
-a narrow window is after v0 (D107).
+The page of v0 is made for a window of 1280 × 800 px or more. From
+D1116 a page with an address has a layout of its own in a window
+under 1024 px ([The page on a phone](/spec/12h-page-narrow.md)). The
+rest of this section is for a page in a file (`open --out`) and for a page in
+a frame, which keep the layout of a computer.
 
 - The page has a minimum width of 1024 px (`body { min-width: 1024px }`; D784, before it 1040).
   In a narrower window the browser scrolls the page sideways, and each
@@ -344,7 +348,7 @@ a narrow window is after v0 (D107).
   line of facts is cut with `…`; its tooltip gives the whole text.
 
 The page of v0 has no search in the tree, no mark "may be affected" in
-the tree, no layout for a narrow window and no font file inside it: these
+the tree and no font file inside it: these
 are after v0 (D107, [After v0](/spec/17-after-v0.md)). The size and the
 speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 

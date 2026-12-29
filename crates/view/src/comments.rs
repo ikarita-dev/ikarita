@@ -119,7 +119,7 @@ mod tests {
         let text = delivered_style("0.1.0");
         assert_eq!(words(&source), words(&text));
         assert!(!text.contains("/*"));
-        let [_, _, (_, css), _] = service::files("0.1.0");
+        let [_, _, (_, css), ..] = service::files("0.1.0");
         assert_eq!(css, text, "the view of the service has the same style");
     }
 
