@@ -10,11 +10,11 @@ const { trace } = require('../support/read-trace');
 
 test.use({ offline: false });
 
-const TIMES = 12;
-// The new pages after this number have a busy page beside them.
-const QUIET = 6;
-// No new step starts after this time: 24 good tries need about 40 s.
-const END = 55_000;
+// The most tries of each part, and its own share of the 60 s: no new try
+// starts after it. In `0.1.0-alpha.56` the first two parts used all the time,
+// and the last one had no try.
+const TIMES = { same: 12, quiet: 6, loaded: 6 };
+const SHARE = { same: 15_000, quiet: 20_000, loaded: 20_000 };
 const SLOW = 2_000;
 const HANG = 15_000;
 const FILES = {
@@ -29,7 +29,11 @@ test('how long a deep file needs after a very large one', async ({ page, browser
   test.skip(!process.env.CI || browserName !== 'webkit' || process.platform !== 'linux', 'only WebKit on the Linux of CI');
   test.setTimeout(4 * 60_000);
   const start = Date.now();
-  const inTime = () => Date.now() - start < END;
+  // Tries again until the part has its number of tries or its time is over.
+  const part = async (kind, times, again) => {
+    const from = Date.now();
+    while (times.length < TIMES[kind] && Date.now() - from < SHARE[kind]) await again();
+  };
   // Clicks the row of a file: the time until its text shows, or null.
   const open = async (own, name, shown, most = HANG) => {
     const from = Date.now();
@@ -53,6 +57,10 @@ test('how long a deep file needs after a very large one', async ({ page, browser
     console.log(`${name}: after one more click, deep.md ${words(await open(own, 'deep.md', '.read-say', 5_000))}\n  ${await seen.report()}`);
   };
   const say = (name, times) => {
+    if (times.length === 0) {
+      console.log(`${name}: NOT MEASURED, no try in its time. This is no good result.`);
+      return;
+    }
     const good = times.filter((time) => time !== null);
     console.log(`${name}: deep.md ${times.length} times, ${times.length - good.length} not there, the slowest ${good.length ? Math.max(...good) : '-'} ms, all ${times.map((time) => time ?? 'x').join(' ')}`);
   };
@@ -80,7 +88,16 @@ test('how long a deep file needs after a very large one', async ({ page, browser
     return drawn;
   };
 
-  const [quiet, loaded] = [[], []];
+  // The same page first: the test that failed opens `deep.md` in the page that
+  // showed `many.md`, after `lines.txt`.
+  const [same, quiet, loaded] = [[], [], []];
+  await reading(page, FILES, async () => {
+    const seen = await trace(page);
+    await open(page, 'lines.txt', '.read-text');
+    await part('same', same, () => step(page, seen, `same page ${same.length + 1}`, same));
+  }, { allow: true });
+  say('the same page', same);
+
   const newPage = async (name, times) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const own = await context.newPage();
@@ -91,19 +108,12 @@ test('how long a deep file needs after a very large one', async ({ page, browser
     }, { allow: true });
     await context.close();
   };
-  while (quiet.length < QUIET && inTime()) await newPage('new page', quiet);
+  await part('quiet', quiet, () => newPage('new page', quiet));
   say('a new page each time', quiet);
   isBusy = true;
   const working = work().catch((error) => `an error: ${error.message}`);
-  while (loaded.length < TIMES - QUIET && inTime()) await newPage('new page on a busy machine', loaded);
+  await part('loaded', loaded, () => newPage('new page on a busy machine', loaded));
   isBusy = false;
   say(`a new page beside a busy one, which drew many.md ${await working} times`, loaded);
-
-  const same = [];
-  await reading(page, FILES, async () => {
-    const seen = await trace(page);
-    while (same.length < TIMES && inTime()) await step(page, seen, `same page ${same.length + 1}`, same);
-  }, { allow: true });
-  say('the same page', same);
   console.log(`the measurement needed ${Date.now() - start} ms`);
 });

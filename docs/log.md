@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-30
+
+- The measurement of the red test of WebKit was green in the CI of `0.1.0-alpha.56` (run 52543106252), but its third part had no try. For `0.1.0-alpha.57`, each part has its own share of the time, and a part with no try says so. The cause is still open ([21](/build/tickets/21-release.md)).
+
 ## 2026-12-29
 
 - The release `0.1.0-alpha.55` is published at 23:36 (run 52537857890, the tag on 4af0423c2): the site has its Docs. The CI of `main` (run 52530310484) was green at the first try, and the one of `development` (run 52517054580) at the third try, because `test (macos-15)` got no machine before.
