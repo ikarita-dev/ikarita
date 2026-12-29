@@ -3,6 +3,7 @@
 ## 2026-12-29
 
 - The release `0.1.0-alpha.54` is published at 20:40 (run 52508709919, the tag on b1593583e): the comment of a pull request can open the change on the map. The first try of the CI of `main` (run 52493693836) was red in `browser (webkit)`, `read-hostile.spec.js:74`; the second try of the same commit was green there. The cause is not known. The same test failed on 2026-12-28 (run 52294976821), and `0.1.0-alpha.55` measures it.
+- The release `0.1.0-alpha.56` is prepared on `release/0.1.0-alpha.56`: the limits of the own app, the table of the frameworks, and the double click ([39b](/spec/39b-your-stack.md), D1130 to D1132). Nothing is published.
 - The second step of the Docs ([39b](/spec/39b-your-stack.md), I45, I46, D1130, D1131) is built on `docs/your-stack`, for `0.1.0-alpha.56`. A map says only what it did not look for in its own apps. The table of the frameworks comes from the code, and a test compares it with the examples; seven "yes" had no example, and they have one now. The lead decided it; the owner has not confirmed it. Nothing is published.
 - The true reasons for a route or a table that is not on the map are tried by hand ([39c](/spec/39c-routes-or-tables-missing.md)): in ten cases the tool gives no reason or no name. No text and no decision yet.
 - I47, the way of one address in Rails, and I48, the path of a request in Python, are written down, not decided.

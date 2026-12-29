@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.55
+cargo install ikarita --locked --version 0.1.0-alpha.56
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.55
+cargo binstall ikarita@0.1.0-alpha.56
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -147,25 +147,22 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.54`
+## New since `0.1.0-alpha.55`
 
-**The site has [Docs](https://ikarita.dev/docs/).** The guide stays short: one example for each question. Docs has one
-page for each thing that you look for:
+**The first page of the map says what is missing for your own app.** Before, each map said that it did not look for
+"SQL tables", also when its picture showed them. Now it has the limits of the frameworks that it found, for example
+`the path of a request, and the tables of a database, outside the Laravel app`.
 
-- your stack: TypeScript and JavaScript, Ruby, PHP, Python, Rust and Go;
-- each command, each setting, and each file that ikarita writes;
-- the comment in a pull request, and your own share service;
-- the problems and their repairs, and the limits.
+**The table of the frameworks is proven.** For each "yes" of
+[what each framework has](https://ikarita.dev/docs/frameworks), a test makes the map of an example app.
 
-The links to the pages before still work.
-
-**The pictures of the site show the map of today,** and the texts also say what a finger does on a phone.
+**Repaired:** two fast clicks on two files of the list could show only the first one.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.55`. Your descriptions stay.
+of the team needs `0.1.0-alpha.56`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in

@@ -872,6 +872,12 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
+The release `0.1.0-alpha.56` is prepared on `release/0.1.0-alpha.56`, on 2026-12-29; nothing is published. The first page
+of a map has the limits of its own apps (D1130), a test proves the table of the frameworks (D1131), and a double click
+is two clicks on one row (D1132): [39b](/spec/39b-your-stack.md). The lead decided the three; the owner has not
+confirmed them. The release adds no crate. The map data keeps format 10 and the snapshot version 21. The page that `open`
+writes to a file with the button `Share` has 223 990 of 224 000 bytes of style and script.
+
 The release `0.1.0-alpha.55` is prepared on `release/0.1.0-alpha.55`, on 2026-12-29; nothing is published. The site has the
 Docs, 27 pages in six groups, in place of the nine pages of the reference ([39a](/spec/39a-two-doors.md), D1127 to D1129),
 and each old address leads to its new place. All pictures of the map on the site were made again with

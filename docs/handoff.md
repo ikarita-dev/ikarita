@@ -25,10 +25,12 @@ and the newest entries of the [log](/log.md).
   (`read-hostile.spec.js:74`, runs 52294976821 and 52493693836). `0.1.0-alpha.55` has a measurement for it.
 - **Prepared, not published:** `0.1.0-alpha.55` on `release/0.1.0-alpha.55` (with `docs/two-doors`): the Docs of the site
   ([39a](/spec/39a-two-doors.md), D1127 to D1129).
+- **Prepared, not published:** `0.1.0-alpha.56` on `release/0.1.0-alpha.56` (with `docs/your-stack`): the limits of the
+  own app, the table of the frameworks from the code, and the double click ([39b](/spec/39b-your-stack.md), D1130 to D1132).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 71 free, a shared map 1 967, the page of the local server 7 678. The files
+  to a file with the button `Share` has 10 free, a shared map 1 906, the page of the local server 7 617. The files
   of the phone have 5 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
@@ -48,7 +50,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.55` (with `docs/two-doors`),
+- **Branches with work on them:** `release/0.1.0-alpha.56` (with `docs/your-stack`),
+  `release/0.1.0-alpha.55` (with `docs/two-doors`),
   `proto/own-tap` (a click of the page itself, not used), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.54`, for example
@@ -69,6 +72,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.56`** (prepared, not published): the first page of a map has the limits of its own apps, and a test
+  proves the table of the frameworks ([39b](/spec/39b-your-stack.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.55`** (prepared, not published): the site has its Docs, and its pictures show the page of today
   ([39a](/spec/39a-two-doors.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.54`** (run 52508709919): a link to the map in the comment of a pull request

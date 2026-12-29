@@ -222,6 +222,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.54` gives the comment of a pull request a link to the map, and the change stands out in the view
   Change (`37a`, `37b`, `38a`, D1121 to D1126): it is released, with no new crate.
   `0.1.0-alpha.55` gives the site its Docs (`39a`, D1127 to D1129): it is prepared, with no new crate.
+  `0.1.0-alpha.56` says what is missing for the own app and proves the table of the frameworks (`39b`, D1130 to D1132): it is prepared, with no new crate.
 
 ## Decisions so far
 

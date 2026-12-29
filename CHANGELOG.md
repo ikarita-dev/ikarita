@@ -13,6 +13,35 @@ that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
 
+## `0.1.0-alpha.56`
+
+New since `0.1.0-alpha.55`: **the first page of a map says what is missing for your own app.**
+
+**New: the limits of your own frameworks.** The first page, `docs/ikarita/README.md`, has the list "What the map did not
+look for". Each map had the same lines: that it did not look for `SQL tables`, and not for `the difference between a read
+and a write`. For most apps, that was wrong: the picture shows the tables, and which code can read or write them. Now
+the list comes from the apps of your repository:
+
+- **An app that the map follows** (Laravel, CakePHP, Rails, Next.js, Axum, and Go with net/http, chi, Gin, Echo or
+  gorilla/mux) has only its own limits. For example, a Rails app has `which code of a Rails app reads a table, and which
+  code writes it`.
+- **Other code beside it** has one line, for example `the path of a request, and the tables of a database, outside the
+  Laravel app`.
+- **A repository with no such app** has two lines: the path of a request, and the tables of a database.
+
+**New: a test proves [the table of the frameworks](https://ikarita.dev/docs/frameworks).** The table says what the map has
+for each framework. It was written by hand. Now it comes from the code, and a test makes the map of an example app for
+each answer. The table has one more row: which code can read or write a table. No other answer changed.
+
+**Repaired:** two fast clicks on two rows of the list "Parts" are two clicks. Near the border of two rows, the
+computer can count them as one double click. Then the second file did not show, or the second part opened.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. In the map, only its first
+page changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job
+file too. Then each person of the team needs `0.1.0-alpha.56`. Your descriptions stay.
+
 ## `0.1.0-alpha.55`
 
 New since `0.1.0-alpha.54`: **the site has Docs, with one page for each thing that you look for.**
