@@ -10,12 +10,13 @@ const UNFOLD = 'M4 6l4 4 4-4';
 const cardButton = (text, primary, action) => actionButton(primary ? 'card-button primary' : 'card-button', text, (event) => action(event.detail === 0));
 
 // The place of a part that is a folder, else false; '' is the folder of the
-// repository. The name of a crate is not a path, so its folder is the
-// nearest one with a `Cargo.toml` (D1115).
+// repository. When the name of an app is not a path (a crate), its folder is
+// the nearest one with a `Cargo.toml` (D1115).
 function homeOf(part, { paths }) {
   const { path = '', line } = part.code;
-  const own = part.name.startsWith('crate:') ? [...paths.keys()].filter((name) => /(^|\/)Cargo.toml$/.test(name)).map((name) => name.slice(0, -10))
-    : [pathOf(part) === '.' ? '' : `${pathOf(part)}/`];
+  const named = pathOf(part) === '.' ? '' : `${pathOf(part)}/`;
+  const own = path.startsWith(named) || part.role !== 'app' ? [named]
+    : [...paths.keys()].flatMap((name) => name.split(/^(.*\/|)Cargo.toml$/)[1] ?? []);
   const home = own.filter((folder) => path.startsWith(folder)).sort().at(-1);
   return part.role !== 'outside' && line === null && home !== undefined && { path: home, line };
 }

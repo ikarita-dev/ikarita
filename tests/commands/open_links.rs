@@ -128,7 +128,7 @@ fn a_changed_file_of_the_map_is_not_committed_and_has_no_link() {
         snapshot["codeLinks"]["now"],
         format!("https://github.com/example-org/example-shop/blob/{commit}/").as_str()
     );
-    assert!(page.contains("[...links.notCommitted].some((file) => file === path"));
+    assert!(page.contains("links.notCommitted.has(path)"));
     // D162: the commit is its full name only.
     let commit = snapshot["commit"].as_object().expect("the commit");
     assert_eq!(commit.keys().collect::<Vec<_>>(), ["id"]);
