@@ -4,7 +4,7 @@ title: "ikarita spec 39c — my routes or my tables are not there: the true reas
 description: "Each reason for a route or a table that is not on the map, tried by hand in a copy of an example repository, with the place where the tool says the reason today, and the ten cases where it says nothing. The material for the first text of 0.1.0-alpha.57; the text is not written."
 tags: [ikarita, spec, site, docs, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:46:00+09:00" }
 ---
 
 The first open question of [39b](/spec/39b-your-stack.md) is `My routes or my tables are not there. What
@@ -38,7 +38,8 @@ do I do?`. This file has what is true, not the words for the person. Each row wa
 | The code is a test or an example | `examples/tiny.rs` | Only the line of each map, `tests, examples, benchmarks and build scripts` |
 | Go: a build constraint | `extra_windows.go` | Only the line of each Go map, with no file when the package has other files |
 | The crate is not a member of the workspace | `extra/Cargo.toml` | First page and card, with the file |
-| **The code has no manifest**, and the repository has no other app of this language | a `.go` file with no `go.mod`, a `.rs` file with no `Cargo.toml`, a `.py` file | **Nothing** |
+| **Go or Rust code with no manifest** in a folder above it | a `.go` file with no `go.mod`, a `.rs` file with no `Cargo.toml` | **Nothing**, when the repository has an app that is read. With none, `ikarita map` stops and names the manifests |
+| Python, PHP, Ruby or JavaScript outside a project | `svc/main.py` in a repository in Rust | First page: for example `Python files outside a Python project`. A Python file in a folder of scripts, such as `tools/`, has only the line `tests, examples, benchmarks and build scripts` |
 | The language is not read | Java | The first page and the page of the map: `not read: Java 1 file` |
 | **git ignores the file** | `routes/api.php` in `.gitignore` | **Nothing** |
 | **The app is in a submodule** | `git submodule add` | **Nothing** |
@@ -54,7 +55,8 @@ file that is not committed yet, and `src/app/` of Next.js. All of them are on th
 | The library writes the queries | Diesel; ent | First page: `tables of Diesel and SeaORM`, `tables that Go code uses through ent`. Axum: the card of the address names the library |
 | Next.js with another library | TypeORM, Supabase | First page: `tables of a Next.js app that do not come from Prisma or Drizzle`. The card: `The map finds no table. Perhaps it uses some.` It does not name TypeORM. It names the call of Supabase |
 | The name is not a fixed text | `format!("SELECT * FROM {t}")` | First page and card of the file, with the line. The card of the address: `The map cannot name the table of 1 query.`, with the line |
-| **No `CREATE TABLE` in the repository** (Axum) | a database of another team | Only one line of the list "What the map does not follow", on each card. **It does not name the table or the query** |
+| **No `CREATE TABLE` for this table** (Axum, Go), and the repository has some for other tables | a table of another team | Axum: only one line of the list "What the map does not follow", on each card. **It does not name the table or the query.** Go drops the name in the same way in its code; I did not try it |
+| No `CREATE TABLE` at all (Axum, Go) | the migrations are in another repository | This is not a reason: the map shows the tables, as approximate |
 | Only a job or a command uses it | a job each night | First page, from `0.1.0-alpha.56`. It does not name the table |
 | **Rails: no `db/schema.rb`, and no name in the model** | the schema is not committed | **Nothing**: the box of the models has no number of tables |
 | Next.js: the database is in another package | a monorepo | The card: `The map finds no table. Perhaps it uses some.`, and the file of the package. It does not say that this package has the tables |
@@ -67,12 +69,10 @@ file that is not committed yet, and `src/app/` of Next.js. All of them are on th
 In the order of the number of people that I expect, which is not measured:
 
 1. git ignores the file, or the app is in a submodule.
-2. Code with no manifest: Go, Rust and Python. PHP has a line for it, with the file: `PHP files
-   outside a composer.json and a website`. JavaScript had one in the try with a monorepo. The Python reader has such
-   a line too, but it did not come in a repository with no Python project.
+2. Go and Rust code with no manifest. The other languages have a line for it, with the file.
 3. Filament, and other packages that add routes with classes.
 4. A Rails app with no schema.
-5. A table with no `CREATE TABLE` in an Axum app: the reader sees the name in the SQL text and leaves it
+5. A table with no `CREATE TABLE` in an Axum or a Go app that has other ones: the reader sees the name in the SQL text and leaves it
    out with no word.
 6. Next.js: `rewrites`, `redirects` and a custom server.
 7. A route from a macro: the map does not give the line.
@@ -80,9 +80,8 @@ In the order of the number of people that I expect, which is not measured:
 9. Next.js: the database in another package, and a library such as TypeORM, have no name on the card.
 10. Laravel with the models directly in `app/`: no box, with no word about it.
 
-A text can help for each of them, because the person can check it in a minute. But a line in the
-map is better for 1, 2, 4 and 5: nothing may go away with no word. That is work on the code, and
-**nobody decided it**.
+A text can help for each of them, because the person can check it in a minute. The lead chose a line of the
+map for 1, 2, 4 and 5 in `0.1.0-alpha.57` (the draft 39d), and only the text for the others. The owner has not confirmed it.
 
 # What the text of `0.1.0-alpha.57` can say
 
