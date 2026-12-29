@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:08:55+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -955,6 +955,9 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1124 | 2026-12-29 | **The comment never fails because of the link, and a fork gets none** (37b). With no link, the comment has the command and the summary has the reason. Reason: the text is the answer, and the picture is more. A stranger must not send maps in the name of the repository. |
 | D1125 | 2026-12-29 | **In the view Change, each box with no mark is quiet, at its place, always and with no button** ([38a](/spec/38a-only-the-change.md); it completes D145). Reason: a person had to look for the changed boxes between boxes that were as strong. No box moves or goes away, because the map follows the folder tree. A button would ask the person to choose. Proposed by the lead; the owner has not confirmed it. |
 | D1126 | 2026-12-29 | **A quiet box of the view Change has the strength 0.6, and the view Impact keeps 0.4** (38a). Reason: at 0.4 the small words were too weak on a phone and in a large picture, and in the view Change a person still looks for the way to the change. Proposed by the lead; the owner has not confirmed it. |
+| D1127 | 2026-12-29 | **The site has two doors: Guide and Docs** ([39a](/spec/39a-two-doors.md)). The guide keeps its seven short pages. Docs has six groups and one page for each question, in place of the nine pages of the reference. Reason: the answer to one question was on several pages, and one fact had several places. |
+| D1128 | 2026-12-29 | **The address of a page of Docs has no group in it, and each old address leads to its new place, also with its section** (39a). Reason: a page can change its group, and a link that a person saved must not break. |
+| D1129 | 2026-12-29 | **From the code come the help, the list of general limits and the number of services; the table of the frameworks comes later** (39a, I46). Reason: the table needs a test over the example repositories, together with the texts of each framework. |
 
 # Notes
 

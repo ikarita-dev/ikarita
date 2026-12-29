@@ -16,6 +16,9 @@
 //!   with that line, the same on the home page and on the page `Start`.
 //! - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 //!   link to the next page (`{{GUIDE_NEXT}}`), from `site/guide.rs`.
+//! - Each page of the Docs gets the menu of its groups (`{{DOCS_MENU}}`),
+//!   and the first one the list of all pages (`{{DOCS_GROUPS}}`), from
+//!   `site/docs.rs`.
 //! - `site.css` is the style files of `css/` in the order of `STYLES`;
 //!   `site.js` is the licence comment and `site.js`.
 //! - The fonts with their licence texts, the pictures and the icon are
@@ -24,7 +27,7 @@
 //!   `{{NAME}}`, `{{NAME_UPPER}}` and `{{VERSION}}`: the install script
 //!   installs the version of the site by default (D531).
 //! - `sitemap.xml` has the address of each page that a search engine may
-//!   read: the home page, the privacy page and the guide (D696).
+//!   read: the home page, the privacy page, the guide and the Docs (D696).
 //! - `example.html` and `example-rails.html` are the view of this version
 //!   with the snapshot of a bike workshop in its data block
 //!   (`example/next.json`, `example/rails.json`), for the live map of the
@@ -40,9 +43,11 @@ use ikarita_view::{data_block, named, service};
 
 use crate::error::Error;
 
+mod docs;
 mod guide;
 pub mod projects;
 
+use docs::{docs_address, docs_groups, docs_menu};
 use guide::{GUIDE, MOVED, REFERENCE, guide_address, guide_menu, guide_next};
 use projects::{PROJECTS_VERSION, projects};
 
@@ -61,7 +66,7 @@ const PAGES: [&str; 7] = [
 ];
 
 /// The style files of `css/`, joined in this order into `site.css`.
-const STYLES: [&str; 10] = [
+const STYLES: [&str; 11] = [
     "tokens",
     "base",
     "chrome",
@@ -70,6 +75,7 @@ const STYLES: [&str; 10] = [
     "agent",
     "page",
     "guide",
+    "docs",
     "examples",
     "platforms",
 ];
@@ -131,15 +137,18 @@ fn head(part: &str, page: &str) -> String {
     head
 }
 
-/// One page with its parts and tokens. `guide` is the name of a page of
-/// the guide.
-fn page(root: &Path, version: &str, source: &str, guide: Option<&str>) -> Result<String, Error> {
+/// The door of the site that a page is behind, with the name of the page.
+#[derive(Clone, Copy)]
+enum Door<'a> {
+    None,
+    Guide(&'a str),
+    Docs(&'a str),
+}
+
+/// One page with its parts and tokens.
+fn page(root: &Path, version: &str, source: &str, door: Door) -> Result<String, Error> {
     let source = source_text(root, source)?;
-    let current = if guide.is_some() {
-        " aria-current=\"page\""
-    } else {
-        ""
-    };
+    let mark = |here: bool| if here { " aria-current=\"page\"" } else { "" };
     let mut text = source
         .replace(
             "{{HEAD}}",
@@ -149,7 +158,8 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<&str>) -> Result
             "{{BAR}}",
             source_text(root, "parts/bar.html")?
                 .trim_end()
-                .replace("{{GUIDE_CURRENT}}", current)
+                .replace("{{GUIDE_CURRENT}}", mark(matches!(door, Door::Guide(_))))
+                .replace("{{DOCS_CURRENT}}", mark(matches!(door, Door::Docs(_))))
                 .as_str(),
         )
         .replace("{{FOOT}}", source_text(root, "parts/foot.html")?.trim_end())
@@ -167,11 +177,15 @@ fn page(root: &Path, version: &str, source: &str, guide: Option<&str>) -> Result
         )
         .replace("{{PROJECTS_VERSION}}", PROJECTS_VERSION)
         .replace("{{LICENCE}}", &licence_line(version));
-    if let Some(name) = guide {
-        text = text
+    text = match door {
+        Door::Guide(name) => text
             .replace("{{GUIDE_MENU}}", &guide_menu(name))
-            .replace("{{GUIDE_NEXT}}", &guide_next(name));
-    }
+            .replace("{{GUIDE_NEXT}}", &guide_next(name)),
+        Door::Docs(name) => text
+            .replace("{{DOCS_MENU}}", &docs_menu(name))
+            .replace("{{DOCS_GROUPS}}", &docs_groups()),
+        Door::None => text,
+    };
     let text = text.replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase());
     Ok(named(&text, version))
 }
@@ -203,7 +217,8 @@ fn sitemap() -> String {
     let guide = GUIDE
         .iter()
         .chain(&REFERENCE)
-        .map(|(name, _)| guide_address(name));
+        .map(|(name, _)| guide_address(name))
+        .chain(docs::names().map(docs_address));
     let urls: String = ["/", "/examples", "/privacy"]
         .map(str::to_owned)
         .into_iter()
@@ -241,14 +256,21 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
     for name in PAGES {
         files.push((
             format!("site/{name}"),
-            page(root, version, name, None)?.into_bytes(),
+            page(root, version, name, Door::None)?.into_bytes(),
         ));
     }
     for (name, _) in GUIDE.iter().chain(&REFERENCE).chain(&MOVED) {
         let source = format!("guide/{name}.html");
         files.push((
             format!("site/{source}"),
-            page(root, version, &source, Some(name))?.into_bytes(),
+            page(root, version, &source, Door::Guide(name))?.into_bytes(),
+        ));
+    }
+    for name in docs::names() {
+        let source = format!("docs/{name}.html");
+        files.push((
+            format!("site/{source}"),
+            page(root, version, &source, Door::Docs(name))?.into_bytes(),
         ));
     }
     let mut style = String::new();

@@ -1,0 +1,72 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>TypeScript and JavaScript: the docs of {{NAME}}</title>
+<meta name="description" content="What the map shows for TypeScript and JavaScript, for Next.js, and what it does not show.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>TypeScript and JavaScript</h1>
+<p class="g-lede">What the map shows for your apps and websites, and for Next.js. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<section aria-labelledby="typescript">
+<h2 id="typescript"><a href="#typescript">What the map shows</a></h2>
+<ul class="g-list">
+<li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
+<li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
+<li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
+<li>Tests, scripts, configuration files and one-time helpers that only a script uses are no parts. The card of the app gives their numbers, for example <code class="g-long">Not on the map: 50 tests, 4 helpers.</code></li>
+<li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
+</ul>
+</section>
+<section aria-labelledby="next">
+<h2 id="next"><a href="#next">Next.js</a></h2>
+<p>The first picture <a href="/docs/frameworks#request">follows a request</a>. The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. A folder such as <code>lib/</code> is open when it hides a way: you see the file that <code>signs in</code>, the file that <code>sends e-mails</code> and the file that <code>takes payments</code>. The map finds the sign-in of Better Auth, NextAuth, Clerk, AuthKit, Auth0 and Lucia, not one that you wrote by hand. An open folder also tells the flow.</p>
+</section>
+<section aria-labelledby="next-way">
+<h2 id="next-way"><a href="#next-way">The way of one address in Next.js</a></h2>
+<p>In a Next.js app, the way of one address is complete only for some kinds of code. When the map sees a gap, the card says it:</p>
+<div class="pan g-grid"><table class="g-table">
+<thead><tr><th scope="col">The code of the app</th><th scope="col">The way</th></tr></thead>
+<tbody>
+<tr><th scope="row">Prisma or Drizzle in the app itself, server actions, API routes, <code>fetch</code> with a fixed address</th><td>the tables and the services, also through a relation of a query</td></tr>
+<tr><th scope="row">NextAuth or Better Auth</th><td>what the library runs says <code>Perhaps</code>: the e-mail, the check of a person, and its own tables when the app names them</td></tr>
+<tr><th scope="row">SQL text, Supabase</th><td>the card says that it cannot name the table</td></tr>
+<tr><th scope="row">a database or a service in another package of the repository</th><td>the card names the package and does not follow it</td></tr>
+<tr><th scope="row">an address that the code makes from a variable</th><td>the card says it</td></tr>
+<tr><th scope="row">a service that the map does not follow, through a package that gets a key, an address or a value of the environment</th><td>the last line of the way names the package</td></tr>
+<tr><th scope="row">tRPC, a job, a layout, the middleware, or an address outside that the code makes itself</th><td>only the list "What the map does not follow" says it</td></tr>
+</tbody>
+</table></div>
+<p>So for an app such as <code>nextjs/saas-starter</code> the way is almost complete, and for an app that uses Supabase or has its database in a package it has mostly gaps.</p>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What it does not show</a></h2>
+<p>The map does not find yet:</p>
+<ul class="g-list">
+<li>The routes of Express, Hono, Fastify, Remix and React Router, and the server routes of Nuxt (the pages and routes of Next.js, Astro and SvelteKit, and the pages of Nuxt, are on the map).</li>
+<li>The code that uses a database of a Wrangler file of Cloudflare.</li>
+<li>A call by path through <code>useSWR</code>.</li>
+<li>The template of a Vue, Svelte or Astro component: a component that a template uses with no import line (global registration, the auto-imports of Nuxt) has no line to it. The first page of the map says so.</li>
+</ul>
+<p>In Next.js, these limits stay too:</p>
+<ul class="g-list">
+<li>The tables come from Prisma and Drizzle, not from another library and not from SQL text.</li>
+<li>The address of a call that the code makes from a variable, a property or a function is not on the map. A route of <code>rewrites</code>, <code>redirects</code> or a custom server is not read.</li>
+<li id="to-check">The list <a href="/guide/marks-and-words#to-check">Addresses to check</a> does not have an address that uses the file only through a URL that the code makes from a variable, a rewrite or a job.</li>
+</ul>
+</section>
+<section aria-labelledby="example">
+<h2 id="example"><a href="#example">An example</a></h2>
+<p>The Next.js SaaS Starter is a template for a paid app, with sign-in, teams and payments.</p>
+<p><a href="/examples/saas-starter">Open the map of the Next.js SaaS Starter</a>, or read <a href="/examples#saas-starter">what it does not show</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

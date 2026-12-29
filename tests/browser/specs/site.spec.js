@@ -51,12 +51,12 @@ for (const path of [...PAGES, ...Object.keys(POLICIES).slice(1)]) {
   });
 }
 
-test('an address that is not a page says so, with the ways on, and /guide goes to /guide/', async ({ page }) => {
-  for (const path of ['/guide/none', '/privacy/', '/docs', '/guide/start']) {
+test('an address that is not a page says so, with the ways on, and /guide and /docs go to their first page', async ({ page }) => {
+  for (const path of ['/guide/none', '/privacy/', '/docs/none', '/docs/index', '/guide/start']) {
     const answer = await page.goto(at(path));
     expect(answer.status(), path).toBe(404);
     await expect(page.locator('main h1')).toHaveText('This page does not exist');
-    expect(await page.locator('main a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['/', '/guide/']);
+    expect(await page.locator('main a').evaluateAll((all) => all.map((a) => a.getAttribute('href')))).toEqual(['/', '/guide/', '/docs/']);
     await expect(page.locator('main')).not.toContainText('map cannot be opened');
   }
   // An address of a shared map keeps the words of the shared map.
@@ -66,8 +66,10 @@ test('an address that is not a page says so, with the ways on, and /guide goes t
     await expect(page.locator('main h1')).toHaveText('The map cannot be opened');
     await expect(page.locator('main .message')).toContainText('This shared map does not exist.');
   }
-  await page.goto(at('/guide'));
-  expect(new URL(page.url()).pathname).toBe('/guide/');
+  for (const door of ['/guide', '/docs']) {
+    await page.goto(at(door));
+    expect(new URL(page.url()).pathname).toBe(`${door}/`);
+  }
 });
 
 test('each link inside the site opens, and its fragment exists', async ({ page, request }) => {

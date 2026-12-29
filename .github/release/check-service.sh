@@ -14,10 +14,14 @@ set -euo pipefail
 assets=share-service/assets
 fetched=$(mktemp)
 files=$(cd "$assets" && find "v/$VERSION" site -type f ! -path 'site/*.html' | sort)
-pages="/ /privacy /example /examples /guide/ /install.sh /llms.txt /setup.md /sitemap.xml"
+pages="/ /privacy /example /examples /guide/ /docs/ /install.sh /llms.txt /setup.md /sitemap.xml"
 for page in "$assets"/site/guide/*.html; do
   name=$(basename "$page" .html)
   if [ "$name" != start ]; then pages="$pages /guide/$name"; fi
+done
+for page in "$assets"/site/docs/*.html; do
+  name=$(basename "$page" .html)
+  if [ "$name" != index ]; then pages="$pages /docs/$name"; fi
 done
 
 code() {

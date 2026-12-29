@@ -7,7 +7,7 @@
   padding-inline: var(--pad);
 }
 
-/* The bar. On a phone it keeps the name, Guide and Install. */
+/* The bar. On a phone it keeps the name, Guide, Docs and Install. */
 .bar { position: relative; z-index: 2; }
 .bar .in { display: flex; align-items: center; gap: var(--s-4); min-height: 80px; }
 .tag {
@@ -78,4 +78,10 @@
   .bar .in { gap: var(--s-2); min-height: 68px; }
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-4); }
   .foot .in { padding-block: 48px 56px; }
+}
+/* The two doors and Install have their place before the word alpha. */
+@media (max-width: 430px) {
+  .bar .tag { display: none; }
+  .nav { gap: 16px; }
+  .bar .btn { padding: 0 14px; }
 }

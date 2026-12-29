@@ -98,9 +98,11 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         );
         assert_eq!(answer.header("Content-Type"), Some(kind), "{path}");
     }
-    let moved = send(&fake, Sent::new("GET", "/guide"), NOW);
-    assert_eq!(moved.status, 301);
-    assert_eq!(moved.header("Location"), Some("/guide/"));
+    for (path, to) in [("/guide", "/guide/"), ("/docs", "/docs/")] {
+        let moved = send(&fake, Sent::new("GET", path), NOW);
+        assert_eq!(moved.status, 301);
+        assert_eq!(moved.header("Location"), Some(to));
+    }
     for path in [
         "/guide/read-the-map",
         "/guide/start",

@@ -1,0 +1,74 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Limits: the docs of {{NAME}}</title>
+<meta name="description" content="What the map does not look for, the limits of its page, and the limits of this alpha.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Limits</h1>
+<p class="g-lede">What the map does not show. The first page of your own map, <code>docs/{{NAME}}/README.md</code>, lists the limits that it has for your code.</p>
+<section aria-labelledby="not-there">
+<h2 id="not-there"><a href="#not-there">What is not on the map</a></h2>
+<p>The map shows only what it looks for. So two parts with no line between them can still be related. The map does not look for:</p>
+<ul class="g-list">
+<li>calls over the network with no fixed address or path in the code</li>
+<li>SQL tables</li>
+<li>the difference between a read and a write</li>
+<li>UTCP entry points</li>
+<li>entry points of frameworks with no pattern</li>
+<li>outside services and databases that no package of the catalog names</li>
+<li>services that the code reaches by an address from configuration or a variable</li>
+<li>services at an address that the code gives to a function of its own, which sends the request</li>
+<li>tests, examples, benchmarks and build scripts</li>
+<li>content folders that the code names by a path that is not a fixed text</li>
+<li>a static folder that a configuration of the framework moves</li>
+<li>pages that show a content folder through more than 6 steps, or with no line of the map</li>
+<li>the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux</li>
+</ul>
+<p>Two lines of this list say too much. For the frameworks that have <a href="/docs/frameworks#request">the path of a request</a>, the map does show the tables. For all of them except Rails, it also says <code>can read</code> and <code>can write</code>.</p>
+<p>When a limit applies to one place in the code, for example a file with a syntax error, the card of that part shows it under <strong>Not looked for here</strong>. The first page of the map, <code>docs/{{NAME}}/README.md</code>, lists each limit of your map.</p>
+</section>
+<section aria-labelledby="languages">
+<h2 id="languages"><a href="#languages">For your language</a></h2>
+<ul class="g-list">
+<li><a href="/docs/javascript#limits">TypeScript and JavaScript</a>, with Next.js</li>
+<li><a href="/docs/ruby#limits">Ruby and Rails</a></li>
+<li><a href="/docs/php#limits">PHP</a>: Laravel, CakePHP and Symfony</li>
+<li><a href="/docs/python#limits">Python</a></li>
+<li><a href="/docs/rust#limits">Rust</a></li>
+<li><a href="/docs/go#limits">Go</a></li>
+<li><a href="/guide/limits#services">Services, jobs and folders</a>, for each language</li>
+</ul>
+</section>
+<section aria-labelledby="page">
+<h2 id="page"><a href="#page">The page of the map</a></h2>
+<ul class="g-list">
+<li>A folder with many layers of imports, or a list of some hundreds of files, opens small. Make it larger with Ctrl or Cmd and the wheel.</li>
+<li>A window under 1024 px has a layout for a phone. Only the page of <code>{{NAME}} open --out</code> does not have it: there a narrower window scrolls sideways.</li>
+<li>The text of a file shows only in the map of <code>{{NAME}} open</code>, not in a map in a file and not in a shared map. It has no colours, and a file of more than 1 MB does not show.</li>
+<li>The page holds the complete map, so a very large app makes a large page: the largest that we measured has 11.8 MB.</li>
+<li>The list "Parts" shows at most 5 000 files that have no part. Above it, the deepest folders show only the number of their files.</li>
+</ul>
+</section>
+<section aria-labelledby="program">
+<h2 id="program"><a href="#program">The program</a></h2>
+<p>The commands and the format of the map can still change before 0.1.0.</p>
+<ul class="g-list">
+<li>There is no version for Windows and no Homebrew formula yet.</li>
+<li>The readers of code run in up to eight child processes. On macOS a child has no memory limit, because macOS does not enforce one: a hostile file can make it use some hundreds of megabytes. A repository that we made to use the most memory took 2.2 GB for two seconds.</li>
+<li>Tests, scripts, configuration files and helpers that only a script uses are left out. The card of the app gives their numbers.</li>
+<li>The hooks do not update the map at each kind of commit. <a href="/docs/problems#repair">When CI says that the map is old</a></li>
+</ul>
+<p>Each limit has an issue in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/tree/main/docs/issues">docs/issues</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

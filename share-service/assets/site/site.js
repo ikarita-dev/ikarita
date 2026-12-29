@@ -164,7 +164,19 @@ function wireMap() {
   show();
 }
 
+// The menu of the Docs can be higher than the window: it starts at the
+// place of its page.
+function showPlace() {
+  const here = document.querySelector('.g-menu-docs [aria-current="page"]');
+  if (!here) return;
+  const menu = here.closest('.g-menu-docs');
+  const [own, frame] = [here.getBoundingClientRect(), menu.getBoundingClientRect()];
+  const seen = Math.min(frame.bottom, window.innerHeight);
+  if (own.bottom > seen - 40) menu.scrollTop = own.top - (frame.top + seen) / 2;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  showPlace();
   wireCopy();
   wireMap();
   wireWays();

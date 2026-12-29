@@ -1,13 +1,13 @@
 ---
 type: Spec
 title: "ikarita spec 39a — two doors on the site: Guide and Docs, the first step"
-description: "A draft, not built: the site gets a second door, Docs, with six groups in place of the nine pages of the reference. The pages and their addresses, where each section of today goes, what is cut, what comes from the code, how each old address leads to its new place, and what the tests check."
+description: "In build for 0.1.0-alpha.55: the site gets a second door, Docs, with six groups in place of the nine pages of the reference. The pages and their addresses, where each section of today goes, what is cut, what comes from the code, how each old address leads to its new place, and what the tests check."
 tags: [ikarita, spec, site, docs]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T16:44:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:08:55+09:00" }
 ---
 
-This is a draft. No code exists, and no text moved yet.
+The lead accepted this plan on 2026-12-29 (D1127 to D1129). It is in build for `0.1.0-alpha.55`.
 
 # The problem
 
@@ -18,23 +18,11 @@ CI fail?" or "what does the map show for my Rails app?".
   table, the path of a request, Ruby, and the limits of Ruby.
 - **One fact has several places.** The hooks have five, the skill has three, the CI job has four, and
   "how to keep the descriptions out of git" is two times on one page.
-- **A text in two places becomes wrong in one.** The three faults below come from this.
+- **A text in two places becomes wrong in one.** Two sentences of the reference were wrong for this reason until `0.1.0-alpha.54`.
 - **Rust and Go have no page and no section of their own.** Their facts are in the sections of other things.
 
 The guide keeps its seven short pages. It answers the four questions with one example each. Docs says
 each fact one time.
-
-# Three sentences that are wrong today
-
-| Where | It says | True is |
-| --- | --- | --- |
-| `limits`, "The page of the map" | the page needs a window of 1024 px, and a narrower one scrolls | since `0.1.0-alpha.53` this is so only for a page of `open --out` |
-| `how-it-works`, "What each command does" | `share` and `unshare` are the only commands that use the network | `comment --link` does too, from `0.1.0-alpha.54`; the same page says it correctly above |
-| `limits`, "What is not on the map" | the map does not look for SQL tables and for the difference between a read and a write | for the frameworks that follow a request, the map shows tables and says `can read` and `can write` |
-
-The first two are only texts of the site. The third is also a text of the tool (`GENERAL` in
-`crates/core/src/not_looked_for.rs`): each committed map has it, so its repair changes each map one
-time. It is a step of its own.
 
 # The two doors
 
@@ -57,8 +45,7 @@ time. It is a step of its own.
 | --- | --- | --- |
 | `/docs/install` | Install | `install-and-set-up`: Install, Binaries, Build from source |
 | `/docs/first-map` | Your first map | `install-and-set-up`: Make the first map, Commit it, Open it. `agents-and-json`: The skill |
-| `/docs/keep-it-current` | Keep it current | `keep-it-current`: At a commit, Check it, In CI, With your own folder of hooks |
-| `/docs/pull-request-comment` | A comment in each pull request | `keep-it-current`: A comment in each pull request, with the link |
+| `/docs/keep-it-current` | Keep it current | `keep-it-current`: At a commit, Check it, In CI (then one line with a link to the comment in a pull request), With your own folder of hooks |
 | `/docs/agents` | Your agent | `agents-and-json`: When your agent installs, What the agent runs, Ask before a change, Ask after a change, What to tell your agent |
 | `/docs/update-and-remove` | Update and remove | `install-and-set-up`: Update, Remove |
 
@@ -103,6 +90,7 @@ of a request, the first sentence says it.
 | Address | Title | From |
 | --- | --- | --- |
 | `/docs/shared-links` | Shared links | `shared-links`, without the last two sections |
+| `/docs/pull-request-comment` | A comment in each pull request | `keep-it-current`: A comment in each pull request, with the link |
 | `/docs/your-own-service` | Host your own service | `shared-links`: The share service, Host your own service |
 | `/privacy` | Privacy | stays at its address; the menu links to it |
 
@@ -141,14 +129,12 @@ No limit is cut. The change says in its commit where each limit went.
 | Text | Today | In this step |
 | --- | --- | --- |
 | The help of each command | a copy by hand, and a test compares it | `cargo xtask docs --write` puts it in the page, as `readme --write` does; the test stays |
-| The table of the frameworks | written by hand, with no test | one table in `crates/core`, and the page gets it from there |
 | The list "What is not on the map" | a copy by hand, and a test compares it | written from `GENERAL` |
-| The names of the frameworks in the last line of `GENERAL` | one fixed sentence | built from the same table; the text stays the same |
 | The number of services in the catalog (`82`) | written by hand | counted from the catalog |
 
-The table of the frameworks must not be a second place where a person writes "yes". So a test runs the
-example repository of each framework that `testdata/examples` has. For each "yes" the map must have the
-fact, and for each "not yet" it must not. A new ability with no change of the table then fails the test.
+The table of the frameworks moves as it is. The second step (I46) is one table in `crates/core`, and a
+test that runs the example repository of each framework: for each "yes" the map must have the fact, and
+for each "not yet" it must not.
 
 The interactive page does not change, so its limit of 224 000 bytes has no part in this.
 
@@ -174,13 +160,12 @@ page, the foot and the page Privacy link to the new addresses directly.
    to an `id` that exists on it. The list of the old addresses is a file of the tests.
 2. No page of the site links to an old address.
 3. Each page of Docs is in one group, in the menu, on `/docs/` and in the sitemap, one time.
-4. The help, the table, the list of `GENERAL` and the number of services are equal to the code.
-5. The table is true for each example repository, as above.
-6. Each variable that the program and `install.sh` read is on Settings, and no other.
-7. Each page of Docs has at most 900 words, except Commands.
-8. The checks of each page of the site stay: no error, no request to another origin, the contrast, 360 to
+4. The help, the list of `GENERAL` and the number of services are equal to the code.
+5. Each variable that the program and `install.sh` read is on Settings, and no other.
+6. Each page of Docs has at most 900 words, except Commands.
+7. The checks of each page of the site stay: no error, no request to another origin, the contrast, 360 to
    1440 px with no sideways scroll, the keyboard, and no JavaScript (14e).
-9. `check-service.sh` asks for each page of `/docs/` and one old address after a release.
+8. `check-service.sh` asks for each page of `/docs/` and one old address after a release.
 
 One fact in one place cannot be tested by a program. The person who reviews reads the list of cuts.
 
@@ -198,10 +183,3 @@ Each step is one commit, and all are in one release: half of the Docs would be w
 - New texts, new pictures and a search. The six older pictures of the view Change come with their script.
 - A repair of the text of `GENERAL` about tables, because it changes each committed map.
 - A translation.
-
-# Open for the lead
-
-1. **The comment in a pull request** is in Set up, because a person turns it on one time. It could also be in
-   Sharing and privacy. Proposal: Set up, with a link from Shared links.
-2. **The two wrong sentences of the site** (1024 px, the network). Proposal: repair them now in
-   `0.1.0-alpha.54`, because the second one becomes wrong with this version.

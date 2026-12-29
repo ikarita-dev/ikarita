@@ -61,11 +61,11 @@ pub async fn answer(
         }
         return site::page(platform, &page, &settings.report_address).await;
     }
-    if path == "/guide" {
+    if path == "/guide" || path == "/docs" {
         if !reads {
             return answer::method(&method, READ);
         }
-        return answer::moved("/guide/");
+        return answer::moved(&format!("{path}/"));
     }
     if let Some((version, name)) = path
         .strip_prefix("/v/")

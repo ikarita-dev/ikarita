@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Problems and repairs: the docs of ikarita</title>
+<meta name="description" content="What to do when CI says that the map is old, at a merge conflict, and when a hook prints a line that you do not know.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Problems and repairs: the docs of ikarita">
+<meta property="og:description" content="What to do when CI says that the map is old, at a merge conflict, and when a hook prints a line that you do not know.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>Problems and repairs</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install</a></li>
+<li><a href="/guide/install-and-set-up#map">Your first map</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/agents-and-json">Your agent</a></li>
+<li><a href="/guide/install-and-set-up#update">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/guide/marks-and-words">Boxes and lines</a></li>
+<li><a href="/guide/marks-and-words#card">Cards and files</a></li>
+<li><a href="/guide/agents-and-json#describe">Descriptions</a></li>
+<li><a href="/guide/marks-and-words#last-look">What changed</a></li>
+<li><a href="/guide/marks-and-words#impact">Impact and addresses</a></li>
+<li><a href="/guide/marks-and-words#services">Services, jobs and folders</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems" aria-current="page">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install</a></li>
+<li><a href="/guide/install-and-set-up#map">Your first map</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/agents-and-json">Your agent</a></li>
+<li><a href="/guide/install-and-set-up#update">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/guide/marks-and-words">Boxes and lines</a></li>
+<li><a href="/guide/marks-and-words#card">Cards and files</a></li>
+<li><a href="/guide/agents-and-json#describe">Descriptions</a></li>
+<li><a href="/guide/marks-and-words#last-look">What changed</a></li>
+<li><a href="/guide/marks-and-words#impact">Impact and addresses</a></li>
+<li><a href="/guide/marks-and-words#services">Services, jobs and folders</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems" aria-current="page">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Problems and repairs</h1>
+<p class="g-lede">Find the line that you see. Below it is what it means and what to do.</p>
+<section aria-labelledby="repair">
+<h2 id="repair"><a href="#repair">“The map in docs/ikarita/ is not the map of the code”</a></h2>
+<p>CI, or <code>ikarita check</code>, found code that changed and a map that did not. The hooks do not run at a rebase, at a cherry-pick or a revert of several commits, at <code>git commit --no-verify</code>, or at a merge on GitHub. Write the map yourself, and commit it:</p>
+<div class="command"><code>ikarita map</code><button type="button" class="copy" data-copy="ikarita map" hidden>Copy</button></div>
+<div class="command"><code>git add docs/ikarita &amp;&amp; git commit -m "Update the map"</code><button type="button" class="copy" data-copy="git add docs/ikarita &amp;&amp; git commit -m &quot;Update the map&quot;" hidden>Copy</button></div>
+<p>After an update of ikarita, the check fails one time too: see <a href="/guide/install-and-set-up#update">Update</a>.</p>
+</section>
+<section aria-labelledby="hooks">
+<h2 id="hooks"><a href="#hooks">“the map does not update at each commit”</a></h2>
+<p>Your git uses its own folder of hooks, or a hook manager writes them. Run this one time, and do what it says:</p>
+<div class="command"><code>ikarita hooks</code><button type="button" class="copy" data-copy="ikarita hooks" hidden>Copy</button></div>
+<p><a href="/guide/keep-it-current#hooks">What it does with your folder of hooks</a></p>
+</section>
+<section aria-labelledby="no-description">
+<h2 id="no-description"><a href="#no-description">“no description: src/pay.ts”</a></h2>
+<p>The commit changed a part that has no description. It passes. The line has the command that describes the part. <a href="/guide/agents-and-json#describe">All about descriptions</a></p>
+</section>
+<section aria-labelledby="cannot-read">
+<h2 id="cannot-read"><a href="#cannot-read">“cannot read web/package.json:4”</a></h2>
+<p>ikarita cannot read this file, for example because it has a conflict mark of git. Its parts are not on the map until you repair it. All other parts stay on the map, and in Change the parts of this file are not "removed". The hook keeps their descriptions, and says so:</p>
+<pre class="g-out"><code>ikarita: cannot read web/package.json:4 (a conflict of git), so ikarita keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.</code></pre>
+<p>Versions before 0.1.0-alpha.38 removed the descriptions. <code class="g-long">git log --stat -- docs/ikarita/descriptions</code> finds the commit. <code class="g-long">git restore --source=&lt;commit&gt;^ -- &lt;file&gt;</code> takes the file from the commit before it. Then run <code>ikarita map</code>.</p>
+</section>
+<section aria-labelledby="conflict">
+<h2 id="conflict"><a href="#conflict">A merge conflict</a></h2>
+<p>Resolve the conflicts in the code. Then run <code>ikarita map</code>, which resolves <code>docs/ikarita/</code>, and finish with <code>git commit</code>.</p>
+</section>
+<section aria-labelledby="replaced">
+<h2 id="replaced"><a href="#replaced">“the map was added to the commit … it is now …”</a></h2>
+<p>At a merge, a cherry-pick or a revert, git makes the commit before the hook can add the map. So the hook replaces that new commit with the same commit plus the map: the same parents, message, author, committer and signing key. The line names both commits. The commit exists only in your clone at that time, so no shared history changes.</p>
+<p>When ikarita cannot copy the commit exactly (for example a commit signed with a key that is not your default key), it replaces nothing and says so. CI then finds the old map.</p>
+<p>To undo a merge or a pick that ikarita replaced, reset to <code>ORIG_HEAD</code> (after a merge) or, right after it, to <code>HEAD@{2}</code>. <code>HEAD@{1}</code> is the replaced commit, not the commit before. The entry of <code>git reflog</code> names the commit to reset to.</p>
+</section>
+<section aria-labelledby="base">
+<h2 id="base"><a href="#base">CI names no part with no description</a></h2>
+<p>At a new version of ikarita, a CI job file that you did not change is written again. In a file that you changed, only the line <code>IKARITA_VERSION</code> changes. So a changed file of <code>0.1.0-alpha.8</code> or older gives no base commit, and the check of the descriptions does not run.</p>
+<p>Give the step that runs <code>ikarita check</code> the variable <code>IKARITA_BASE</code> with this value, and give the checkout <code>fetch-depth: 0</code>:</p>
+<pre class="g-out"><code>$&#123;&#123; github.event_name == 'pull_request' &amp;&amp; 'HEAD^1' || github.event.before }}</code></pre>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Go: the docs of {{NAME}}</title>
+<meta name="description" content="What the map shows for Go modules and for a web app with net/http, chi, Gin, Echo or gorilla/mux, and what it does not show.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Go</h1>
+<p class="g-lede">What the map shows for your Go modules and for a web app. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<section aria-labelledby="shows">
+<h2 id="shows"><a href="#shows">What the map shows</a></h2>
+<ul class="g-list">
+<li>The parts are the Go modules and their packages. A module is a box with cut corners. A line between two packages is an import.</li>
+<li>{{NAME}} runs <code>go list</code> when the computer has <code>go</code>. With no <code>go</code>, or an old one, it reads the files alone and says so. It never builds or runs your code.</li>
+<li>Each run reads the Go packages again. For the other languages, {{NAME}} reads only the files that changed.</li>
+<li>A Go module of the catalog gives the box of its service or database.</li>
+<li>The content folders that the code reads, for example with <code>os.ReadFile("content/faq.md")</code>, and the static folders that it serves or embeds, for example with <code>http.Dir("static")</code> or <code>//go:embed</code>. <a href="/guide/marks-and-words#folders">All about folders</a></li>
+</ul>
+</section>
+<section aria-labelledby="web">
+<h2 id="web"><a href="#web">A web app</a></h2>
+<ul class="g-list">
+<li>With net/http, chi, Gin, Echo or gorilla/mux, the first picture <a href="/docs/frameworks#request">follows a request</a>.</li>
+<li>The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
+<li>A changed file has the list of the <a href="/guide/marks-and-words#to-check">addresses to check</a>. A click on an address selects its code.</li>
+</ul>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What it does not show</a></h2>
+<ul class="g-list">
+<li>The way of one address, and what is different for it after a change, are not there yet.</li>
+<li>The path of a request is only for the five routers above. An app with Fiber has a box for each top folder.</li>
+<li>The tables do not come from ent, Bun, XORM and Squirrel.</li>
+<li>A table counts only when a <code>CREATE TABLE</code> of the repository or a model of GORM names it. Else the map says <code>approximate</code>, or shows no table.</li>
+<li>A database that only a build tag adds is not on the map.</li>
+<li id="to-check">The list Addresses to check does not have an address that uses the file only through the middleware of a router, an interface of a library, a function that a library or a template calls, a function in a field or a list, or a job or a goroutine that starts outside the request.</li>
+<li>A static folder shows for net/http, Gin, Echo and Fiber, not for another library. For the routes of Fiber, the card of a folder has no <code>shown at</code>.</li>
+</ul>
+</section>
+<section aria-labelledby="example">
+<h2 id="example"><a href="#example">An example</a></h2>
+<p>Miniflux is a feed reader in Go, with PostgreSQL.</p>
+<p><a href="/examples/miniflux">Open the map of Miniflux</a>, or read <a href="/examples#miniflux">what it does not show</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

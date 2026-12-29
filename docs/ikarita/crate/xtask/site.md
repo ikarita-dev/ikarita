@@ -32,6 +32,9 @@ x-ikarita-format: "1"
 >   with that line, the same on the home page and on the page `Start`.
 > - Each page of the guide also gets its menu (`{{GUIDE_MENU}}`) and the
 >   link to the next page (`{{GUIDE_NEXT}}`), from `site/guide.rs`.
+> - Each page of the Docs gets the menu of its groups (`{{DOCS_MENU}}`),
+>   and the first one the list of all pages (`{{DOCS_GROUPS}}`), from
+>   `site/docs.rs`.
 > - `site.css` is the style files of `css/` in the order of `STYLES`;
 >   `site.js` is the licence comment and `site.js`.
 > - The fonts with their licence texts, the pictures and the icon are
@@ -40,7 +43,7 @@ x-ikarita-format: "1"
 >   `{{NAME}}`, `{{NAME_UPPER}}` and `{{VERSION}}`: the install script
 >   installs the version of the site by default (D531).
 > - `sitemap.xml` has the address of each page that a search engine may
->   read: the home page, the privacy page and the guide (D696).
+>   read: the home page, the privacy page, the guide and the Docs (D696).
 > - `example.html` and `example-rails.html` are the view of this version
 >   with the snapshot of a bike workshop in its data block
 >   (`example/next.json`, `example/rails.json`), for the live map of the
@@ -54,9 +57,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:38`](../../../../xtask/src/site.rs#L38)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:39`](../../../../xtask/src/site.rs#L39)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:41`](../../../../xtask/src/site.rs#L41)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:41`](../../../../xtask/src/site.rs#L41)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:42`](../../../../xtask/src/site.rs#L42)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:44`](../../../../xtask/src/site.rs#L44)
 
 ## Used by
 
@@ -81,12 +84,13 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 1 related part outside and 1 relation.
+This part has 3 parts inside, 1 related part outside and 1 relation.
 
 ```mermaid
 flowchart TB
   crate__ikarita_view("crate ikarita-view · library"):::outside
   subgraph crate__xtask__site ["module site"]
+    crate__xtask__site__docs["module docs"]
     crate__xtask__site__guide["module guide"]
     crate__xtask__site__projects["module projects"]
   end
@@ -98,5 +102,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `xtask::site::docs`](site/docs.md) · Keeps the six groups of the Docs with the address, the title and one line of each page, and makes their menu and the list on the first page. · uses 0, used by 0
 - [module `xtask::site::guide`](site/guide.md) · Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page. · uses 0, used by 0
 - [module `xtask::site::projects`](site/projects.md) · The maps of known public projects (the page Examples): for each file `share-service/site/examples/<name>.json`, a snapshot at one commit of the project, one page `site/examples/<name>.html`. · uses 1, used by 0

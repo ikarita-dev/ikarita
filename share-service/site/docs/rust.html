@@ -1,0 +1,65 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Rust: the docs of {{NAME}}</title>
+<meta name="description" content="What the map shows for a Cargo workspace and for an Axum app, and what it does not show.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Rust</h1>
+<p class="g-lede">What the map shows for a Cargo workspace and for a web app with Axum. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<section aria-labelledby="shows">
+<h2 id="shows"><a href="#shows">What the map shows</a></h2>
+<ul class="g-list">
+<li>The parts are the crates and the modules of a Cargo workspace. {{NAME}} reads the files. It never builds or runs your code, and it needs no <code>cargo</code> and no toolchain.</li>
+<li>In a repository with several programs, each library says how many use it, for example <code>7 use it</code>. <a href="/guide/marks-and-words#boxes">All the words of the boxes</a></li>
+<li>A line between two crates comes from a Cargo dependency.</li>
+<li>A crate of the catalog gives the box of its service or database.</li>
+<li>The content folders that the code reads, for example with <code class="g-long">include_str!("../data/terms.json")</code>, and the static folders that it serves or embeds, for example with <code>ServeDir::new("assets")</code> or rust-embed. <a href="/guide/marks-and-words#folders">All about folders</a></li>
+</ul>
+</section>
+<section aria-labelledby="axum">
+<h2 id="axum"><a href="#axum">A web app with Axum</a></h2>
+<ul class="g-list">
+<li>The first picture <a href="/docs/frameworks#request">follows a request</a>. The tables come from the SQL in your code, the pages from Askama.</li>
+<li>Click an address to see <a href="/guide/marks-and-words#follow">its way</a>: the code that answers, the tables that it can read and write, and the page. {{NAME}} reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres).</li>
+<li>A click on the name of a table shows <a href="/guide/marks-and-words#tables">its columns, a query to copy, and the tables that point to it</a>.</li>
+<li>After a change, the card says <a href="/guide/marks-and-words#different">what each address does now</a> that it did not do before.</li>
+<li><code>more are not read</code> beside a number of URLs means that the app also uses a router that {{NAME}} does not read, for example <code>utoipa-axum</code>.</li>
+</ul>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What it does not show</a></h2>
+<p>The map does not look for:</p>
+<ul class="g-list">
+<li>calls through a trait, and code inside macro calls;</li>
+<li>relations through a re-export, a glob import or a method call;</li>
+<li>code that a <code>cfg</code> condition or a feature turns off.</li>
+</ul>
+<p>In a web app, these limits stay too:</p>
+<ul class="g-list">
+<li>The path of a request is only for Axum. An app with Actix or Rocket has a box for each top folder.</li>
+<li>The tables do not come from Diesel and SeaORM. When the app uses one of them or a similar library, the card names it and says that tables can be missing.</li>
+<li>The pages come only from Askama.</li>
+<li>A table counts only when a <code>CREATE TABLE</code> of the repository names it. Else the map says <code>approximate</code>, or shows no table.</li>
+<li id="to-check">The list <a href="/guide/marks-and-words#to-check">Addresses to check</a> does not have an address that uses the file only through a layer, a job, a function that a template calls or a trait of a library.</li>
+<li>A static folder shows for tower-http, Actix, Rocket, Warp, rust-embed and include_dir, not for another library. For the routes of Actix, Rocket and Warp, the card of a folder has no <code>shown at</code>.</li>
+<li>A folder that the code names inside another macro, for example <code>lazy_static!</code>, is not on the map.</li>
+</ul>
+<p id="budget">The reader has a budget for one file, which only generated code can reach: more than 10 000 different paths, or one function with many thousands of long <code>match</code> arms. Then the map does not have all of that file, or does not have the file. It says so, and it maps the other files. The <a href="https://github.com/{{NAME}}-dev/{{NAME}}/blob/main/docs/spec/04a-rust-reader.md">spec of the reader</a> has the numbers.</p>
+</section>
+<section aria-labelledby="example">
+<h2 id="example"><a href="#example">An example</a></h2>
+<p>docs.rs is the site with the documentation of each Rust crate, with Axum: 6 programs and 28 libraries in one repository.</p>
+<p><a href="/examples/docs-rs">Open the map of docs.rs</a>, or read <a href="/examples#docs-rs">what it does not show</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

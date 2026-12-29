@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-share-service::site"
-description: "The pages and the files of the site (D180, 14e \"The pages of the service\"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the live maps at `/example` and `/example/rails`, the page Examples at `/examples` with its maps at `/examples/<name>`, `/robots.txt`, `/sitemap.xml`, the install script at `/install.sh`, the pages for agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`."
+description: "The pages and the files of the site (D180, 14e \"The pages of the service\"): `/`, `/privacy`, the guide at `/guide/` and `/guide/<page>`, the Docs at `/docs/` and `/docs/<page>`, the live maps at `/example` and `/example/rails`, the page Examples at `/examples` with its maps at `/examples/<name>`, `/robots.txt`, `/sitemap.xml`, the install script at `/install.sh`, the pages for agents at `/llms.txt` and `/setup.md`, and the files at `/site/<path>`."
 x-ikarita-format: "1"
 ---
 
@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > The pages and the files of the site (D180, 14e "The pages of the
 > service"): `/`, `/privacy`, the guide at `/guide/` and
-> `/guide/<page>`, the live maps at `/example` and
+> `/guide/<page>`, the Docs at `/docs/` and `/docs/<page>`, the live maps at `/example` and
 > `/example/rails`, the page Examples at `/examples` with its maps at
 > `/examples/<name>`, `/robots.txt`,
 > `/sitemap.xml`, the install script at `/install.sh`, the pages for

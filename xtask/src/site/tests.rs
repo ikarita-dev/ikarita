@@ -3,6 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
+use super::docs::{GROUPS, docs_address, names};
 use super::projects::{PROJECTS_VERSION, PROJECTS_VIEW};
 use super::{GUIDE, MOVED, REFERENCE, site_files};
 use crate::view::VERSION;
@@ -71,6 +72,57 @@ fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
             Some(link) => assert!(page.contains(&link), "{name}"),
             None => assert!(!page.contains("g-next"), "{name}"),
         }
+    }
+}
+
+/// Each page of the Docs is one time in the menu, on the first page and in
+/// one group, and no file of the folder has no place in it (39a).
+#[test]
+fn each_page_of_the_docs_is_in_one_group_and_in_the_menu() {
+    let pages = pages();
+    let page = |name: &str| {
+        let path = format!("site/docs/{name}.html");
+        let found = pages.iter().find(|(own, _)| *own == path);
+        &found.expect("a page of the Docs").1
+    };
+    let all = || GROUPS.iter().flat_map(|(_, pages)| pages.iter());
+    for own in all() {
+        let link = format!("<li><a href=\"{}\">{}</a>", own.address, own.title);
+        // The two forms of the menu, and the list of the first page.
+        let (text, _) = page("index").split_once("<footer").expect("the foot");
+        assert_eq!(text.matches(&link).count(), 3, "{link}");
+        assert!(!own.line.is_empty() && !own.line.ends_with('.'), "{link}");
+        let Some(name) = own.address.strip_prefix("/docs/") else {
+            continue;
+        };
+        let text = page(name);
+        assert!(text.contains(&format!("<title>{}: ", own.title)), "{name}");
+        // Docs in the bar, and the page in the two forms of the menu.
+        assert_eq!(text.matches(" aria-current=\"page\"").count(), 3, "{name}");
+    }
+    let files = pages
+        .iter()
+        .filter(|(path, _)| path.starts_with("site/docs/"))
+        .count();
+    let sources = std::fs::read_dir(root().join("share-service/site/docs"));
+    assert_eq!(sources.expect("the folder").count(), files);
+}
+
+/// A page of the Docs is short: one question, at most 900 words. The page
+/// with the help of each command is the exception (39a).
+#[test]
+fn each_page_of_the_docs_has_at_most_900_words() {
+    for (path, page) in pages() {
+        if !path.starts_with("site/docs/") || path == "site/docs/commands.html" {
+            continue;
+        }
+        let main = super::between(&page, "<main", "</main>").expect("its text");
+        let words: usize = main
+            .split('<')
+            .filter_map(|part| part.split_once('>'))
+            .map(|(_, text)| text.split_whitespace().count())
+            .sum();
+        assert!(words <= 900, "{path} has {words} words");
     }
 }
 
@@ -213,6 +265,7 @@ fn the_sitemap_has_each_page_and_robots_txt_names_it() {
             .chain(&REFERENCE)
             .map(|(name, _)| format!("/guide/{name}")),
     );
+    expected.extend(names().map(docs_address));
     assert_eq!(found, expected);
     assert_eq!(
         text("robots.txt"),

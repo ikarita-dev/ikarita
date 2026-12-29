@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Rust: the docs of ikarita</title>
+<meta name="description" content="What the map shows for a Cargo workspace and for an Axum app, and what it does not show.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Rust: the docs of ikarita">
+<meta property="og:description" content="What the map shows for a Cargo workspace and for an Axum app, and what it does not show.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>Rust</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install</a></li>
+<li><a href="/guide/install-and-set-up#map">Your first map</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/agents-and-json">Your agent</a></li>
+<li><a href="/guide/install-and-set-up#update">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/guide/marks-and-words">Boxes and lines</a></li>
+<li><a href="/guide/marks-and-words#card">Cards and files</a></li>
+<li><a href="/guide/agents-and-json#describe">Descriptions</a></li>
+<li><a href="/guide/marks-and-words#last-look">What changed</a></li>
+<li><a href="/guide/marks-and-words#impact">Impact and addresses</a></li>
+<li><a href="/guide/marks-and-words#services">Services, jobs and folders</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust" aria-current="page">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/guide/install-and-set-up">Install</a></li>
+<li><a href="/guide/install-and-set-up#map">Your first map</a></li>
+<li><a href="/guide/keep-it-current">Keep it current</a></li>
+<li><a href="/guide/agents-and-json">Your agent</a></li>
+<li><a href="/guide/install-and-set-up#update">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/guide/marks-and-words">Boxes and lines</a></li>
+<li><a href="/guide/marks-and-words#card">Cards and files</a></li>
+<li><a href="/guide/agents-and-json#describe">Descriptions</a></li>
+<li><a href="/guide/marks-and-words#last-look">What changed</a></li>
+<li><a href="/guide/marks-and-words#impact">Impact and addresses</a></li>
+<li><a href="/guide/marks-and-words#services">Services, jobs and folders</a></li>
+<li><a href="/guide/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust" aria-current="page">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Rust</h1>
+<p class="g-lede">What the map shows for a Cargo workspace and for a web app with Axum. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<section aria-labelledby="shows">
+<h2 id="shows"><a href="#shows">What the map shows</a></h2>
+<ul class="g-list">
+<li>The parts are the crates and the modules of a Cargo workspace. ikarita reads the files. It never builds or runs your code, and it needs no <code>cargo</code> and no toolchain.</li>
+<li>In a repository with several programs, each library says how many use it, for example <code>7 use it</code>. <a href="/guide/marks-and-words#boxes">All the words of the boxes</a></li>
+<li>A line between two crates comes from a Cargo dependency.</li>
+<li>A crate of the catalog gives the box of its service or database.</li>
+<li>The content folders that the code reads, for example with <code class="g-long">include_str!("../data/terms.json")</code>, and the static folders that it serves or embeds, for example with <code>ServeDir::new("assets")</code> or rust-embed. <a href="/guide/marks-and-words#folders">All about folders</a></li>
+</ul>
+</section>
+<section aria-labelledby="axum">
+<h2 id="axum"><a href="#axum">A web app with Axum</a></h2>
+<ul class="g-list">
+<li>The first picture <a href="/docs/frameworks#request">follows a request</a>. The tables come from the SQL in your code, the pages from Askama.</li>
+<li>Click an address to see <a href="/guide/marks-and-words#follow">its way</a>: the code that answers, the tables that it can read and write, and the page. ikarita reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres).</li>
+<li>A click on the name of a table shows <a href="/guide/marks-and-words#tables">its columns, a query to copy, and the tables that point to it</a>.</li>
+<li>After a change, the card says <a href="/guide/marks-and-words#different">what each address does now</a> that it did not do before.</li>
+<li><code>more are not read</code> beside a number of URLs means that the app also uses a router that ikarita does not read, for example <code>utoipa-axum</code>.</li>
+</ul>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What it does not show</a></h2>
+<p>The map does not look for:</p>
+<ul class="g-list">
+<li>calls through a trait, and code inside macro calls;</li>
+<li>relations through a re-export, a glob import or a method call;</li>
+<li>code that a <code>cfg</code> condition or a feature turns off.</li>
+</ul>
+<p>In a web app, these limits stay too:</p>
+<ul class="g-list">
+<li>The path of a request is only for Axum. An app with Actix or Rocket has a box for each top folder.</li>
+<li>The tables do not come from Diesel and SeaORM. When the app uses one of them or a similar library, the card names it and says that tables can be missing.</li>
+<li>The pages come only from Askama.</li>
+<li>A table counts only when a <code>CREATE TABLE</code> of the repository names it. Else the map says <code>approximate</code>, or shows no table.</li>
+<li id="to-check">The list <a href="/guide/marks-and-words#to-check">Addresses to check</a> does not have an address that uses the file only through a layer, a job, a function that a template calls or a trait of a library.</li>
+<li>A static folder shows for tower-http, Actix, Rocket, Warp, rust-embed and include_dir, not for another library. For the routes of Actix, Rocket and Warp, the card of a folder has no <code>shown at</code>.</li>
+<li>A folder that the code names inside another macro, for example <code>lazy_static!</code>, is not on the map.</li>
+</ul>
+<p id="budget">The reader has a budget for one file, which only generated code can reach: more than 10 000 different paths, or one function with many thousands of long <code>match</code> arms. Then the map does not have all of that file, or does not have the file. It says so, and it maps the other files. The <a href="https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/04a-rust-reader.md">spec of the reader</a> has the numbers.</p>
+</section>
+<section aria-labelledby="example">
+<h2 id="example"><a href="#example">An example</a></h2>
+<p>docs.rs is the site with the documentation of each Rust crate, with Axum: 6 programs and 28 libraries in one repository.</p>
+<p><a href="/examples/docs-rs">Open the map of docs.rs</a>, or read <a href="/examples#docs-rs">what it does not show</a>.</p>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

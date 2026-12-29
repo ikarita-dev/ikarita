@@ -1,6 +1,6 @@
 //! The pages and the files of the site (D180, 14e "The pages of the
 //! service"): `/`, `/privacy`, the guide at `/guide/` and
-//! `/guide/<page>`, the live maps at `/example` and
+//! `/guide/<page>`, the Docs at `/docs/` and `/docs/<page>`, the live maps at `/example` and
 //! `/example/rails`, the page Examples at `/examples` with its maps at
 //! `/examples/<name>`, `/robots.txt`,
 //! `/sitemap.xml`, the install script at `/install.sh`, the pages for
@@ -52,6 +52,7 @@ pub fn page_of(path: &str) -> Option<Page> {
         "/examples" => page("examples.html", SITE_POLICY),
         "/privacy" => page("privacy.html", SITE_POLICY),
         "/guide/" => page("guide/start.html", SITE_POLICY),
+        "/docs/" => page("docs/index.html", SITE_POLICY),
         "/example" => page("example.html", EXAMPLE_POLICY),
         "/example/rails" => page("example-rails.html", EXAMPLE_POLICY),
         _ => {
@@ -60,15 +61,24 @@ pub fn page_of(path: &str) -> Option<Page> {
                     .then(|| page(&format!("examples/{name}.html"), EXAMPLE_POLICY))
                     .flatten();
             }
-            let name = path.strip_prefix("/guide/")?;
-            (is_slug(name) && name != "start")
-                .then(|| page(&format!("guide/{name}.html"), SITE_POLICY))
+            // The first page of a door has only the address of its folder.
+            let (door, first, name) = [("guide", "start"), ("docs", "index")]
+                .into_iter()
+                .find_map(|(door, first)| {
+                    let name = path
+                        .strip_prefix('/')?
+                        .strip_prefix(door)?
+                        .strip_prefix('/')?;
+                    Some((door, first, name))
+                })?;
+            (is_slug(name) && name != first)
+                .then(|| page(&format!("{door}/{name}.html"), SITE_POLICY))
                 .flatten()
         }
     }
 }
 
-/// A name of a page of the guide or of the map of a project: 1 to 40
+/// A name of a page of the guide, of the Docs or of the map of a project: 1 to 40
 /// characters of `a-z` and `-`.
 fn is_slug(name: &str) -> bool {
     (1..=40).contains(&name.len()) && name.bytes().all(|b| b.is_ascii_lowercase() || b == b'-')
@@ -182,6 +192,8 @@ mod tests {
             page_of("/guide/read-the-map"),
             page("guide/read-the-map.html", SITE_POLICY)
         );
+        assert_eq!(page_of("/docs/"), page("docs/index.html", SITE_POLICY));
+        assert_eq!(page_of("/docs/ruby"), page("docs/ruby.html", SITE_POLICY));
         assert_eq!(page_of("/examples"), page("examples.html", SITE_POLICY));
         assert_eq!(
             page_of("/examples/docs-rs"),
@@ -195,6 +207,10 @@ mod tests {
         for other in [
             "/guide",
             "/guide/start",
+            "/docs",
+            "/docs/index",
+            "/docs/a/b",
+            "",
             "/guide/Read",
             "/guide/a/b",
             "/guide/../home",

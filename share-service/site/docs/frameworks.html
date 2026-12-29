@@ -1,0 +1,70 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>What each framework has: the docs of {{NAME}}</title>
+<meta name="description" content="What the map has for CakePHP, Laravel, Rails, Next.js, Axum, Go and for another framework.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>What each framework has</h1>
+<p class="g-lede">What the map has for your framework. The page of your language, in the menu, has the details.</p>
+<section aria-labelledby="frameworks">
+<h2 id="frameworks"><a href="#frameworks">The table</a></h2>
+<div class="pan g-grid"><table class="g-table">
+<thead><tr><td></td><th scope="col">CakePHP, Laravel</th><th scope="col">Ruby on Rails</th><th scope="col">Next.js</th><th scope="col">Rust: Axum</th><th scope="col">Go: net/http, chi, Gin, Echo, gorilla/mux</th><th scope="col">Another framework</th></tr></thead>
+<tbody>
+<tr><th scope="row">The path of a request</th><td>yes</td><td>yes</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes</td><td>yes</td><td>no: a box for each top folder</td></tr>
+<tr><th scope="row">Addresses to check</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Follow one address</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">Where and why the code changed</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes, without the way of a request</td></tr>
+<tr><th scope="row">Different now</th><td>yes</td><td>not yet</td><td>not yet</td><td>yes</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">Where a table is made</th><td>yes, from the migrations and SQL files</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">The columns of a table, and a query to copy</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">The tables that a foreign key joins with a table</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+</tbody>
+</table></div>
+<p><strong>Another framework</strong> is, for example, Symfony, Django, FastAPI, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The map says in "What the map did not look for" that it does not have the path of a request for them.</p>
+</section>
+<section aria-labelledby="request">
+<h2 id="request"><a href="#request">The path of a request</a></h2>
+<p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages. The boxes are your own folders. The map has this picture for the frameworks with <code>yes</code> in the first row of the table.</p>
+<p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>. The card of the database names the file and the line that choose it.</p>
+<p>In a Rust or a Go app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. A request does not always do it. Click <code>+N more</code> to see each of the smaller boxes.</p>
+<ul class="g-list">
+<li>A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
+<li>In an app with many packages that answer, the picture is high, so it opens small.</li>
+<li>The picture of an open folder that tells the flow is only for Next.js and Rails. An open folder of another framework shows its files and the lines between them.</li>
+</ul>
+</section>
+<section aria-labelledby="way">
+<h2 id="way"><a href="#way">The way of one address</a></h2>
+<p>The way of one address is only for CakePHP, Laravel, Next.js and Axum. It does not have:</p>
+<ul class="g-list">
+<li>the code before the address: the sign-in, the permissions and the middleware;</li>
+<li>the events and the jobs that its code starts;</li>
+<li>a table that only a facade, an interface of a service container or a package reaches;</li>
+<li>the queries that the page itself starts.</li>
+</ul>
+<p>For Next.js, see <a href="/docs/javascript#next-way">what is complete</a>.</p>
+<p>"Different now" is for CakePHP, Laravel and Axum. It compares the tables, the services and the pages that an address uses, so it does not see a new condition or a new text. An address that the map finds no more can still be there: the card says <code>The map no longer finds</code>.</p>
+</section>
+<section aria-labelledby="sources">
+<h2 id="sources"><a href="#sources">What the map reads</a></h2>
+<p>{{NAME}} reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python, Wrangler files and <code>vercel.json</code>, on any host: the catalog has 82 services and database engines and their packages on npm, crates.io, Go modules, RubyGems, Packagist and PyPI, and the hosts of their APIs.</p>
+<p>These sources are not read yet:</p>
+<ul class="g-list">
+<li>An address whose host is made at run time, for example from a variable or a configuration file. The first page of the map names the file.</li>
+<li>A job of another scheduler than Wrangler, <code>vercel.json</code>, Solid Queue, sidekiq-cron, sidekiq-scheduler, whenever, Laravel, Symfony, Celery beat, APScheduler and Airflow, for example a cron of a server or a timer in code.</li>
+<li>The code of another language, for example Java or C#. The map names it with its number of files, for example <code>not read: Java 40 files</code>.</li>
+</ul>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>
