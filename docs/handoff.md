@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-29"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:42:13+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:57:28+09:00" }
 ---
 
 # Handoff — the state of 2026-12-29
@@ -20,16 +20,16 @@ and the newest entries of the [log](/log.md).
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
 - **Prepared, not published:** `0.1.0-alpha.53` on `release/0.1.0-alpha.53` (with `fix/folder-that-is-a-part` and
-  `feat/phone-layout`): the layout for a phone (D1116 to D1120), and the button of a folder (D1115). The owner looks at
-  the pictures of the phone before the release.
+  `feat/phone-layout`): the layout for a phone (D1116 to D1120), and the button of a folder (D1115). The owner accepted
+  the pictures of the phone and confirmed the layout on 2026-12-29.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
   to a file with the button `Share` has 45 free, a shared map 1 941, the page of the local server 7 652. The files
-  of the phone have 1 byte free of 12 000. Make space
+  of the phone have 5 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
-- **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
-  pull request. Then comes the feedback of other engineers.
+- **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
+  in the comment of a pull request (D1121 to D1124, I42), on `feat/comment-link`. Then comes the feedback of other engineers.
 - **The first real comment in a pull request** is in the public example app `ikarita-dev/bike-workshop`
   (pull request 1, open), since 2026-12-28.
 - **Paused:** follow one address for Rails (I29), on `feat/rails-follow`. Its state is in

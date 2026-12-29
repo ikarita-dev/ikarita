@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:12:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:57:28+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -12,8 +12,8 @@ tablet and a narrow window of a computer (I41). Before it, the page had a
 minimum width of 1024 px (D784): a person who opened the link of a shared
 map on a phone saw a small part of a wide page, and a tap opened a card
 outside the screen. The layout of a computer does not change.
-Each rule here was proposed by the lead; the owner has not confirmed it
-(D1116 to D1120).
+The lead proposed each rule here (D1116 to D1120), and the owner confirmed the
+layout on 2026-12-29.
 
 # When a page has this layout
 
@@ -106,9 +106,10 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 - The page takes each move of a finger on the map from the browser
   (`preventDefault` on `touchmove`, after the first 8 px). Without this, Chromium
   on Linux gave no click for the next tap: up to about 50 ms after a slow move,
-  and at least 600 ms after a fast one (300 px in 62 ms). The probable cause is
+  and at least 600 ms after a fast one (300 px in 62 ms). The cause is
   that the browser goes on with a fast move by itself, and the next tap only
-  stops that. No real Android phone was measured. The card, the list and the line
+  stops that: with this rule each tap from 20 ms on gives a click, and with the rule
+  taken away it does not (run 52456585115). No real Android phone was measured. The card, the list and the line
   of facts scroll as before.
 - Two fingers make the picture larger or smaller around the point between
   them. The page itself does not become larger.
