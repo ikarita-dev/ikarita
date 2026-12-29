@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T12:26:11+09:00" }
 ---
 
 # Changelog
@@ -23,7 +23,7 @@ computer, and a tap opened a card outside the screen. In a window under 1024 px 
 - **The map starts at a size that you can read,** with the first box and the box beside it. `Fit` shows the complete map.
 - **A tap on a box opens its card from below,** and the box stays visible. `×` closes the card.
 - **One finger moves the map from each place,** also from a box. Two fingers make it larger or smaller. A tap near a
-  box or near a small row takes it.
+  box or near a small row takes it. On a tablet that turns while a finger is on the map, the next taps work.
 - **`Parts` opens the list over the complete screen,** with rows for a finger. The colours `ink` and `paper` are at its end.
 
 The layout is on the shared maps, on the maps of the page [Examples](https://ikarita.dev/examples) and in the page of

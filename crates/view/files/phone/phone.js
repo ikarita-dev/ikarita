@@ -87,21 +87,21 @@ function nearest(svg, { target, clientX, clientY }) {
 function followFingers({ camera }, narrow) {
   const [stage, svg] = ['#stage', '#map'].map(one);
   const fingers = new Map();
-  let from;
-  let moved;
-  let aim;
+  let [from, moved, aim] = [];
   const listen = (type, act) => stage.addEventListener(type, (event) => {
     if (narrow.matches && svg.contains(event.target)) act(event);
   }, true);
   listen('pointerdown', (event) => {
+    // The first finger on the screen: the end of an older one was not heard, for
+    // example because the window became wide under it.
+    if (event.isPrimary) fingers.clear();
     if (fingers.size === 0) [from, moved, aim] = [event, false, null];
     if (event.pointerType !== 'touch') return;
     fingers.set(event.pointerId, event);
     if (fingers.size > 1) moved = true;
   });
   listen('pointermove', (event) => {
-    const old = fingers.get(event.pointerId);
-    if (!old) return;
+    if (!fingers.has(event.pointerId)) return;
     event.stopPropagation();
     if (!moved && apart(event, from) < TAP) return;
     moved = true;
@@ -131,7 +131,6 @@ function followFingers({ camera }, narrow) {
     if (!event.isTrusted || event.detail === 0 || !(moved || aim)) return;
     event.stopPropagation();
     if (!moved) aim.dispatchEvent(new MouseEvent('click', event));
-    [moved, aim] = [false, null];
   });
 }
 

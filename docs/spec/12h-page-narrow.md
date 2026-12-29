@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:05:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T12:26:11+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -100,6 +100,9 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 
 - One finger moves the picture, also when it starts on a box, a line of a
   folder or the path. A finger that moves less than 8 px is a tap (D1118).
+- The first finger on the screen starts from nothing. So when the page did not
+  hear the end of an older finger, for example on a tablet that turned, no tap
+  is lost.
 - Two fingers make the picture larger or smaller around the point between
   them. The page itself does not become larger.
 - A tap that hits no target takes the nearest one within 22 px: a box, the
