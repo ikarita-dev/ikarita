@@ -135,7 +135,8 @@ function makeList({ state }, narrow) {
     show(!isOpen());
   }, true);
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !isOpen()) return;
+    // The text of a file over the list closes first.
+    if (event.key !== 'Escape' || !isOpen() || event.defaultPrevented || one('.reading')) return;
     event.stopPropagation();
     show(false);
     button.focus();
@@ -143,7 +144,7 @@ function makeList({ state }, narrow) {
   // A name that shows a part or a folder closes the list; a folder that only
   // opens its rows does not.
   aside.addEventListener('click', (event) => {
-    if (!isOpen() || event.target.closest('.chev:not(.none), a')) return;
+    if (!isOpen() || event.target.closest('.chev:not(.none), a, .file:not(.repository)')) return;
     const key = event.target.closest('.row')?.dataset.key;
     const before = `${state.open} ${state.sel}`;
     setTimeout(() => {

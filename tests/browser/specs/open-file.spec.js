@@ -210,9 +210,12 @@ for (const [name, address] of Object.entries(NO_SERVER)) {
       const link = page.locator('.card-buttons').getByRole('link', { name: 'Read the file on GitHub' });
       expect(await tabOf(page, () => link.click())).toBe(`${now}crates/shop-core/src/money.rs`);
       await expect(page.locator('.card-buttons > *').last()).toHaveText('Close');
-      // It has the look of the button beside it.
-      const look = (own) => own.evaluate((node) => { const { height } = node.getBoundingClientRect(); const { fontSize, color, textDecorationLine } = getComputedStyle(node); return { height, fontSize, color, textDecorationLine }; });
-      expect(await look(link)).toEqual(await look(page.locator('.card-buttons > *').last()));
+      // It has the look of the button beside it; on a phone `Close` is the
+      // `×` at the top (12h).
+      const isPhone = name === 'a shared page' && width < 1024;
+      const look = (own) => own.evaluate((node) => { const { height } = node.getBoundingClientRect(); const { fontSize, color, textDecorationLine } = getComputedStyle(node); return { height, color, textDecorationLine, fontSize }; });
+      const { fontSize, ...own } = await look(link);
+      expect(await look(page.locator('.card-buttons > *').last())).toEqual({ ...own, fontSize: isPhone ? '0px' : fontSize });
     });
   }
 }

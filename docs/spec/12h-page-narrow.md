@@ -81,7 +81,8 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 - `Parts` opens the list over the complete map, with rows of 44 px. The
   button then says `Close`; `Escape` closes the list too.
 - A tap on a name shows this part and closes the list. A tap on the arrow of
-  a folder only opens its rows.
+  a folder only opens its rows. A file with no part opens its text over the list,
+  or GitHub in a new tab, and the list stays for the next file.
 - `ink` and `paper` are at the bottom of the list.
 - The list is closed at the start. The choice of a person for the tree on a
   computer does not change.
