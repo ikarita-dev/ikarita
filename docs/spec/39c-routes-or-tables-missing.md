@@ -4,7 +4,7 @@ title: "ikarita spec 39c — my routes or my tables are not there: the true reas
 description: "Each reason for a route or a table that is not on the map, tried by hand in a copy of an example repository, with the place where the tool says the reason today, and the ten cases where it says nothing. The material for the first text of 0.1.0-alpha.57; the text is not written."
 tags: [ikarita, spec, site, docs, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:46:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 ---
 
 The first open question of [39b](/spec/39b-your-stack.md) is `My routes or my tables are not there. What
@@ -80,8 +80,10 @@ In the order of the number of people that I expect, which is not measured:
 9. Next.js: the database in another package, and a library such as TypeORM, have no name on the card.
 10. Laravel with the models directly in `app/`: no box, with no word about it.
 
+**From `0.1.0-alpha.57`, 1, 2, 4 and 5 have a line or a note.** The tables above are from before it.
+
 A text can help for each of them, because the person can check it in a minute. The lead chose a line of the
-map for 1, 2, 4 and 5 in `0.1.0-alpha.57` (the draft [39d](/spec/39d-nothing-silent.md)), and only the text for the others. The owner has not confirmed it.
+map for 1, 2, 4 and 5 ([39d](/spec/39d-nothing-silent.md)), and only the text for the others. The owner has not confirmed it.
 
 # What the text of `0.1.0-alpha.57` can say
 

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: open, skill, share and hook"
 description: "Specifies the steps, the options, the text output and the help text of ikarita open and ikarita skill, and gives the reference of share, unshare and hook."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:17:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 ---
 
 This file is the third of five files on the commands. It gives the steps,
@@ -70,6 +70,9 @@ page is the map of now; the old map is the committed map that agents and
 CI read. `open` never writes the map: the hook of the next commit or
 `ikarita map` updates it, so the owner chooses when the version of the map
 goes up (a raise stops an older tool of a teammate with `tool-older`).
+
+`open` also prints the note `code-ignored` of `10d` for the files with routes or tables that git
+ignores (D1136). With `--out` it asks git while it reads the code, else after the page is there.
 
 `open` uses no network. It never writes in the repository. Its page in
 the mode `local` uses the network only after a click on `Share`, and only

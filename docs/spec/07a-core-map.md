@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: from the facts to the map data"
 description: "Specifies how the core runs the readers and makes the map data from their facts: the run, the check, the join by a shared name, the merge of the relations, the descriptions, the files and their hashes, what the map did not look for, the final sort, and what the core adds around the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T10:14:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 ---
 
 This file specifies how the core makes the map data from the facts of the
@@ -232,8 +232,9 @@ FileHash    { path, sha256 }
    [The content of a part](/spec/02b-part-content.md); they are always
    present, also when a reader did not run;
 2. the entries of each reader that ran;
-3. the entries of the core: in v0, only the entries of the join (`binding
-   names with no data store in a Wrangler file`).
+3. the entries of the core: the ones of the join (`binding
+   names with no data store in a Wrangler file`), the submodules, and the Go and the Rust files with no manifest in a
+   folder above them ([39d](/spec/39d-nothing-silent.md), D1135).
 
 The list is sorted by text in byte order, then by place: a null place
 first, then by path, then by line, with a null line first. Two equal

@@ -4,7 +4,7 @@ title: "ikarita spec 39b — your stack: the truth about tables, a table of the 
 description: "Parts 1 and 2 are built for 0.1.0-alpha.56, not published: the map says for its own app only what it does not look for in tables and requests (I45). The table of the frameworks comes from the code, and an example repository proves each answer (I46). The questions that a person with each stack still has after its page of the Docs, the most important ones first."
 tags: [ikarita, spec, site, docs, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:02:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 ---
 
 The second step of the Docs ([39a](/spec/39a-two-doors.md) was the first), with
@@ -276,5 +276,6 @@ one address in Rails, and the path of a request in Python (I47 and I48, not deci
 
 # The next step
 
-The texts for these five come in `0.1.0-alpha.57`, on a branch of their own. The true reasons for number 1 are in
+The texts for these five are written for `0.1.0-alpha.57`, on `feat/no-silent-gaps`: `/docs/not-on-the-map`, a section of
+`/docs/frameworks`, and the pages of the stacks. The true reasons for number 1 are in
 [39c](/spec/39c-routes-or-tables-missing.md). The other questions stay here.

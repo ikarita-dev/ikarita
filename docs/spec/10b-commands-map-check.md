@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: map and check"
 description: "Specifies the steps, the options, the text output and the help text of ikarita map and ikarita check."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 ---
 
 This file is the second of five files on the commands. It gives the steps,
@@ -166,8 +166,9 @@ Standard error has the warning `foreign-file` of each foreign file of
 (git ignores the map folder, and by which rule) of
 [The commands: JSON and messages](/spec/10d-commands-output.md), which
 `check` gives too, the lines of the setup and of the repair of `11b`, the one line
-`hooks-missing` of the check of the hooks (D121, D188), and the notes of steps
-9 to 12.
+`hooks-missing` of the check of the hooks (D121, D188), the notes of steps
+9 to 12, and as the last one the note `code-ignored` ([39d](/spec/39d-nothing-silent.md), D1136).
+`check` and the hooks do not have this note.
 
 ### The lines for the commit
 

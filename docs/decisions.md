@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -963,6 +963,10 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1132 | 2026-12-29 | **A double click in the list "Parts" is two clicks on the same row** ([12d](/spec/12d-page-tree-path.md)). Before, the second of two fast clicks on two rows was lost when the system counted them as one double click: the file before stayed on the screen, or the second part opened. **Decided by the lead; the owner has not confirmed it.** |
 | D1133 | 2026-12-29 | **The counts of the view Change say that they count boxes** ([12c](/spec/12c-page-views.md), [37a](/spec/37a-pull-request-comment.md)): `Boxes in this picture, compared with …` is after the four counts, in place of a tooltip. The comment of a pull request keeps `2 parts changed.` Reason: a person came from the comment to the map and saw two numbers for the same words. One common number is not possible: a folder with a changed file in it is a box with a mark, one box can stand for more changed parts, and the comment leaves out tests and manifests. **Decided by the lead; the owner has not confirmed it.** |
 | D1134 | 2026-12-29 | **The page names the compared point first, and shows no full commit number** ([13a](/spec/13a-compared-point.md)): `Compared with main (d92992e).` The map of a comment names the branch that gets the change. Reason: a full number in brackets helps nobody. **Decided by the lead; the owner has not confirmed it.** |
+| D1135 | 2026-12-29 | **The first page of the map names what is missing for routes and tables** ([39d](/spec/39d-nothing-silent.md)): a git submodule, Go and Rust code with no manifest, a Rails app with no schema, and a table that no `CREATE TABLE` makes. When the tool is not sure of a table, it says nothing: a false line is worse than no line. **Decided by the lead; the owner has not confirmed it.** |
+| D1136 | 2026-12-29 | **A file that git ignores gets a note in the terminal, and no line on the map** (39d). `map` and `open` print it, only for the files where a framework keeps its routes or its tables, and nothing turns it off. Reason: the committed map must be the same on each computer. **Decided by the lead; the owner has not confirmed it.** |
+| D1137 | 2026-12-29 | **"My routes or my tables are not there" is one page of the Docs** ([39b](/spec/39b-your-stack.md)), `/docs/not-on-the-map`, the first one in "When something is wrong". Each page of a stack and the page of the problems link to it. **Decided by the lead; the owner has not confirmed it.** |
+| D1138 | 2026-12-29 | **In a narrow window the bar of the site has the name, `Menu` and `Install`** ([39a](/spec/39a-two-doors.md)). The owner saw on a real phone that `The map`, `Share` and `GitHub` had no place there. The menu has each link of the wide bar and `Examples`. `Guide` and `Docs` are only in the menu: two links beside two buttons are too much at 320 px. This changes D1127 for a window of 860 px or less. |
 
 # Notes
 

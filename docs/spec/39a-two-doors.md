@@ -4,7 +4,7 @@ title: "ikarita spec 39a — two doors on the site: Guide and Docs, the first st
 description: "Built for 0.1.0-alpha.55, not published: the site gets a second door, Docs, with six groups in place of the nine pages of the reference. The pages and their addresses, where each section of today goes, what is cut, what comes from the code, how each old address leads to its new place, and what the tests check."
 tags: [ikarita, spec, site, docs]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
 ---
 
 The lead accepted this plan on 2026-12-29 (D1127 to D1129). It is built on `docs/two-doors` for `0.1.0-alpha.55`; nothing is published.
@@ -26,8 +26,12 @@ each fact one time.
 
 # The two doors
 
-- The bar has `Guide` and `Docs`, side by side, also at 360 px. `The map`, `Share` and `GitHub` stay as
-  they are.
+- The bar has `Guide` and `Docs`, side by side, in a window of more than 860 px. `The map`, `Share` and
+  `GitHub` stay as they are.
+- **In a narrow window** the bar has the name, `Menu` and `Install` (D1138). The menu has each link of
+  the wide bar and `Examples`, in rows of 48 px, and marks the page of the reader. It opens over the
+  page, so nothing moves. It is a `details` element, so it works with no script. With the script,
+  Escape, a tap outside and a link close it.
 - `/guide/` keeps its addresses and its menu of seven pages. Its second list, Reference, goes away.
   In its place is one line: `Every detail is in Docs`.
 - `/docs/` is a page with the six groups and one line for each page. `/docs` goes there with `301`.
@@ -101,7 +105,7 @@ of a request, the first sentence says it.
 | `/docs/problems` | Problems and repairs | `keep-it-current`: When CI says that the map is old, At a merge conflict, When a hook replaces a commit, and the file that ikarita cannot read. Each heading is the line that the person sees |
 | `/docs/limits` | Limits | `limits`: What is not on the map, The page of the map, The program |
 
-These are 27 pages, the first page of Docs, and the page Privacy. Each of the 27 except `commands` has at
+These are 27 pages (28 from `0.1.0-alpha.57`, with `/docs/not-on-the-map`), the first page of Docs, and the page Privacy. Each of the 27 except `commands` has at
 most 900 words. The plan said at most 12 000 words together, without `commands`, in place of 17 045. **The
 build does not reach this number:** the pages have about 16 200 words. The lead accepted it on 2026-12-29: no fact goes
 away for a number. Rust, Go and Settings are new pages. A person reads one page of 100 to 900 words, not
