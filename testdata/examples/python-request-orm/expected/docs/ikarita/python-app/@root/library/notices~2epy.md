@@ -31,7 +31,9 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [Python file `library/main.py`](main~2epy.md) · exact · import · [`library/main.py:4`](../../../../../library/main.py#L4)
+- [folder `library/api`](api.md) · exact · 1 relation of a part inside · [`library/api/main.py:3`](../../../../../library/api/main.py#L3)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -39,13 +41,13 @@ Indirect: 1 more part, through the parts above.
 flowchart TB
   data_store__database_sqlite[("SQLite database SQLite")]:::outside
   python_app___Aroot__library__db_T2epy["Python file db.py"]
-  python_app___Aroot__library__main_T2epy["Python file main.py"]
   python_app___Aroot__library__models_T2epy["database models models.py"]
   python_app___Aroot__library__notices_T2epy["FastAPI router notices.py"]:::this
-  python_app___Aroot__library__main_T2epy --> python_app___Aroot__library__notices_T2epy
+  python_app___Aroot__library__api["folder api"]
   python_app___Aroot__library__notices_T2epy --> data_store__database_sqlite
   python_app___Aroot__library__notices_T2epy --> python_app___Aroot__library__db_T2epy
   python_app___Aroot__library__notices_T2epy --> python_app___Aroot__library__models_T2epy
+  python_app___Aroot__library__api --> python_app___Aroot__library__notices_T2epy
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

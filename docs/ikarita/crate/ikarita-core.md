@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This part has 40 parts inside, 2 related parts outside and 187 relations.
+This part has 40 parts inside, 2 related parts outside and 188 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -81,7 +81,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 5
 
-- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 27, used by 8
+- [module `ikarita-core::build`](ikarita-core/build.md) · The map data of one tree from the facts of the readers (07a): the check, the join of the hosted Apps (D423), the join (07e), the join of the jobs (21c), the address join (22a), the path join (22c), the catalog join (21a), the folders that the code reads (28a), the merge, the descriptions, the files and their hashes, what the map did not look for, and the final sort. · uses 28, used by 8
 - [module `ikarita-core::flow`](ikarita-core/flow.md) · The picture of a request in an App whose folders have no fixed names (33c, 33d): the folders of `src/` by what a request reaches in them, with one shared line for each relation that several of them have. · uses 8, used by 6
 
 ### Row 6
@@ -123,7 +123,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 3
 - [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow. · uses 3, used by 5
-- [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
+- [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 3
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1
 - [module `ikarita-core::source`](ikarita-core/source.md) · The bytes of the files of a tree. · uses 0, used by 5
 - [module `ikarita-core::unread`](ikarita-core/unread.md) · Names the manifests that ikarita cannot read or that are empty, so that no description goes with a part that is only hidden. · uses 2, used by 1

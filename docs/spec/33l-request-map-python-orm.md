@@ -4,7 +4,7 @@ title: "ikarita spec 33l — the tables of SQLAlchemy and SQLModel"
 description: "The second step for Python: the tables that a class of SQLAlchemy or SQLModel makes, what counts as a read and as a write of a row, each with a line of a public app; what stays a gap and its words; and the plan judged on six public apps and on the statements that SQLAlchemy sent in the tests of two of them."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T05:08:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T05:29:24+09:00" }
 ---
 
 Step 1 ([33k](/spec/33k-request-map-python.md)) gives an app with an ORM the path of each request, and the words
@@ -28,6 +28,8 @@ on it, in an app with FastAPI. Django models are step 3. Peewee, Tortoise ORM an
   names no table for it, and says so.
 - The card of a table has its place, its columns and its foreign keys, from `Column`, `mapped_column`, `Field(foreign_key=…)` and
   `ForeignKey(…)`, also the ones of its bases.
+- The first sentence of the docstring of the class says what the table is for (D1152, 36b). A docstring that only repeats the name,
+  for example `User model.`, and the one of a base say nothing about this table.
 - A text of SQL in the same app (`text("SELECT … FROM users")`) finds these tables too.
 
 # What is a read, and what is a write (D1148)
@@ -144,8 +146,8 @@ is a field of a store (`self.session.query(DocumentChunk)`) gives it.
   The map has 81 uses for the addresses that gave an answer, and the statements showed 60 of them. The other 21 need the market data of a
   service, or an account of one, and the script has no way out of the computer.
 - **The statements of full-stack-fastapi-template:** 41 uses, and the one read after a commit is missing, as in the plan.
-- **What it does not know:** in open-webui, 6 queries have no table: 3 with the name of the table in a text, 2 that count them again
-  at the line of the call, and 1 that selects from a query that the caller gives.
+- **What it does not know:** in open-webui, 4 queries have no table: 3 with the name of the table in a text, and 1 that selects from
+  a query that the caller gives.
 - **About 1 of 100 uses has the line of the function, not its own line:** a column in a comparison with no call around it, for example
   `return {"tags": [tag.name for tag in tool.tags]}`.
 - **The apps with no SQLAlchemy** (msgboard, backlogia, fastapi-realworld-example-app, khoj) have the same path, the same tables and the same words
@@ -174,4 +176,5 @@ is a field of a store (`self.session.query(DocumentChunk)`) gives it.
 | D1148 | What is a read and what is a write; a new value for a field of a row is a write |
 | D1149 | What SQLAlchemy reads and writes by itself counts, when the code says it |
 | D1150 | A method of a base belongs to the class of the call |
+| D1152 | The docstring of the class is the words of the author on the card of its table |
 | D1151 | Objects through a `Protocol` stay a gap in step 2, with their own words |

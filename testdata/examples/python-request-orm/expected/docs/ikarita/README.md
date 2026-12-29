@@ -33,12 +33,13 @@ A page with the section "Addresses to check" names the addresses that can use it
 
 ## Descriptions
 
-12 of 15 parts have no description.
+14 of 17 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 - [FastAPI app `library`](python-app/@root.md) · [`pyproject.toml`](../../pyproject.toml)
 - [FastAPI app `stock`](python-app/stock.md) · [`stock/pyproject.toml`](../../stock/pyproject.toml)
+- [FastAPI router `library/api/main.py`](python-app/@root/library/api/main~2epy.md) · [`library/api/main.py`](../../library/api/main.py)
 - [database models `library/base.py`](python-app/@root/library/base~2epy.md) · [`library/base.py`](../../library/base.py)
 - [Python file `library/db.py`](python-app/@root/library/db~2epy.md) · [`library/db.py`](../../library/db.py)
 - [Python file `library/main.py`](python-app/@root/library/main~2epy.md) · [`library/main.py`](../../library/main.py)
@@ -48,6 +49,7 @@ The description of a part is its entry in `docs/ikarita/descriptions/`, else its
 - [Python file `stock/main.py`](python-app/stock/main~2epy.md) · [`stock/main.py`](../../stock/main.py)
 - [database models `stock/tables.py`](python-app/stock/tables~2epy.md) · [`stock/tables.py`](../../stock/tables.py)
 - [folder `library`](python-app/@root/library.md) · [`library/__init__.py`](../../library/__init__.py)
+- [folder `library/api`](python-app/@root/library/api.md) · [`library/api/__init__.py`](../../library/api/__init__.py)
 - [folder `library/old`](python-app/@root/library/old.md) · [`library/old/__init__.py`](../../library/old/__init__.py)
 
 ## The top of the repository

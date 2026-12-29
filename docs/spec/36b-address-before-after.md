@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, the tables that a foreign key joins with it, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T08:42:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T05:29:24+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -153,6 +153,10 @@ The comparison and the page know no language. They need the way of an address
 | the words of its author | a comment above, `COMMENT ON TABLE` | also `$table->comment(…)` | also the option `comment` | no |
 | the foreign keys of a table | yes, from the SQL | not yet: no such part in the card | not yet: no such part in the card | no |
 | the columns of a table | yes, from the SQL | not yet: no such part in the card | not yet: no such part in the card | no |
+
+For FastAPI, the first sentence of the docstring of a class of SQLAlchemy or SQLModel is the words of its author, when no
+comment in SQL has some (D1152, [33l](/spec/33l-request-map-python-orm.md)): `From the text of its class, app/models.py:7`. The
+places, the columns and the foreign keys come from the class too.
 
 The tables that Diesel, SeaORM or an entity of Doctrine declares with no SQL and
 no migration have no place. In a PHP migration, a name that is not a fixed text

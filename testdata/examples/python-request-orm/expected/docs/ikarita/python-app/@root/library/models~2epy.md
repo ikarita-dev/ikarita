@@ -30,7 +30,7 @@ None.
 - [FastAPI router `library/notices.py`](notices~2epy.md) · exact · import · [`library/notices.py:5`](../../../../../library/notices.py#L5)
 - [FastAPI router `library/routes.py`](routes~2epy.md) · exact · import · [`library/routes.py:10`](../../../../../library/routes.py#L10)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Addresses to check
 

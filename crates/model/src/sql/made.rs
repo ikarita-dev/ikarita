@@ -20,6 +20,8 @@ pub(super) struct Own {
     pub name: String,
     pub makings: Vec<Making>,
     pub comment: Option<(String, Place)>,
+    /// The docstring of the class that makes it.
+    pub in_class: Option<(String, Place)>,
     /// None for a table that no SQL text makes.
     pub columns: Option<TableColumns>,
     pub keys: Keys,
@@ -52,6 +54,16 @@ impl Own {
                     text: text.clone(),
                     place: place.clone(),
                     in_database,
+                    in_class: false,
+                })
+                .or_else(|| {
+                    let (text, place) = self.in_class.clone()?;
+                    Some(TableWords {
+                        text,
+                        place,
+                        in_database: false,
+                        in_class: true,
+                    })
                 }),
         }
     }
@@ -87,6 +99,13 @@ impl Schema {
     pub fn comment(&mut self, name: &str, text: &str, place: Place) {
         if let Some(own) = self.tables.get_mut(&name.to_ascii_lowercase()) {
             own.comment = Some((text.to_owned(), place));
+        }
+    }
+
+    /// The docstring of the class that makes the table: a comment in SQL wins.
+    pub fn class_words(&mut self, name: &str, text: &str, place: Place) {
+        if let Some(own) = self.tables.get_mut(&name.to_ascii_lowercase()) {
+            own.in_class = Some((text.to_owned(), place));
         }
     }
 

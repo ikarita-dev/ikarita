@@ -57,6 +57,13 @@ fn a_text_that_the_map_reads_has_no_word() {
     }
 }
 
+/// The call and its text are on two lines, and the query is one.
+#[test]
+fn a_query_with_an_unknown_table_counts_one_time() {
+    let code = " conn.execute(\n  f'SELECT * FROM {request.table}',\n )\n";
+    assert_eq!(home(code), [7]);
+}
+
 #[test]
 fn the_caller_says_the_text() {
     let code = "\

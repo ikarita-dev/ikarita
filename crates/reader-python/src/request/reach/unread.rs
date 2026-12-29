@@ -4,6 +4,8 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
+use ikarita_model::{OpenQuery, Place};
+
 use super::super::code::{Bound, Id, Value};
 use super::super::outline::{Bind, Call, Ex};
 use super::Reach;
@@ -102,7 +104,7 @@ fn is_in(ex: &Call, all: &Ex) -> bool {
 
 impl<'r> Reach<'_, 'r> {
     /// The queries with no known text in the functions that a request reaches.
-    pub(super) fn unread(&self, seen: &HashSet<Id>) -> Unread {
+    pub(super) fn unread(&self, seen: &HashSet<Id>, open: &BTreeSet<OpenQuery>) -> Unread {
         let mut found = Unread {
             is_built: self.orm.is_empty(),
             ..Unread::default()
@@ -112,6 +114,7 @@ impl<'r> Reach<'_, 'r> {
             return found;
         }
         let fetches = used(&WITH_FETCHES);
+        let places: HashSet<&Place> = open.iter().map(|own| &own.place).collect();
         let mut calls: Vec<(Id, &'r Call)> = Vec::new();
         let mut inside: Vec<(Id, &'r Call)> = Vec::new();
         let mut given: BTreeMap<(Id, usize), BTreeSet<At>> = BTreeMap::new();
@@ -132,6 +135,9 @@ impl<'r> Reach<'_, 'r> {
                         let at = (*id, call.line);
                         given.entry((of, place)).or_default().insert(at);
                     }
+                    // The text itself says that its table is unknown: one
+                    // query, also when the call has more than one line.
+                    Said::Unknown if self.is_open(call, *id, &places) => {}
                     said => found.add(&said, (*id, call.line)),
                 }
             }
@@ -149,6 +155,23 @@ impl<'r> Reach<'_, 'r> {
         found.unknown = unknown;
         found.built.append(&mut { built });
         found
+    }
+
+    /// True when a text inside the call is one of the open queries.
+    fn is_open(&self, call: &'r Call, id: Id, places: &HashSet<&Place>) -> bool {
+        let mut front: Vec<&'r Ex> = call.args.iter().collect();
+        while let Some(ex) = front.pop() {
+            let line = match ex {
+                Ex::Call(own) => own.line,
+                Ex::Text(_, line) | Ex::Sum(_, line) => *line,
+                _ => 0,
+            };
+            if places.contains(&Place::line(self.code.paths[id.file], line)) {
+                return true;
+            }
+            front.extend(ex.inner());
+        }
+        false
     }
 
     /// `count = lambda sql: conn.execute(sql)`: the text of each `count(…)`.

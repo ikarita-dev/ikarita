@@ -33,7 +33,7 @@ No description yet.
 - REST `PATCH /loans/{key}` · [FastAPI router `library/routes.py`](@root/library/routes~2epy.md) · [`library/routes.py:41`](../../../library/routes.py#L41)
 - REST `POST /loans` · [FastAPI router `library/routes.py`](@root/library/routes~2epy.md) · [`library/routes.py:34`](../../../library/routes.py#L34)
 - REST `POST /notices/{member}/clean` · [FastAPI router `library/notices.py`](@root/library/notices~2epy.md) · [`library/notices.py:18`](../../../library/notices.py#L18)
-- CLI `library` · [Python file `library/main.py`](@root/library/main~2epy.md) · [`library/main.py:11`](../../../library/main.py#L11)
+- CLI `library` · [Python file `library/main.py`](@root/library/main~2epy.md) · [`library/main.py:12`](../../../library/main.py#L12)
 
 ## Uses
 

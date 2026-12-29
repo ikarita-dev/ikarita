@@ -131,6 +131,9 @@ pub struct TableWords {
     /// True for `COMMENT ON TABLE`, false for a comment directly above the
     /// statement.
     pub in_database: bool,
+    /// True for the docstring of the class that makes the table: its first
+    /// sentence.
+    pub in_class: bool,
 }
 
 /// SQLite lets a table have these names with no quotes, and gives them

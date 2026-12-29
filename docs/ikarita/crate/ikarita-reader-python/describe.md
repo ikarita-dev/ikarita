@@ -34,8 +34,9 @@ Indirect: 9 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parts.rs:9`](../../../../crates/reader-python/src/parts.rs#L9)
+- [module `ikarita-reader-python::request`](request.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/schema.rs:12`](../../../../crates/reader-python/src/request/schema.rs#L12)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 24 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,11 +48,13 @@ flowchart TB
   crate__ikarita_reader_python__parse["module parse"]
   crate__ikarita_reader_python__parts["module parts"]
   crate__ikarita_reader_python__paths["module paths"]
+  crate__ikarita_reader_python__request["module request"]
   crate__ikarita_reader_python__describe -.-> crate__ikarita_model
   crate__ikarita_reader_python__describe -.-> crate__ikarita_reader_python__manifest
   crate__ikarita_reader_python__describe -.-> crate__ikarita_reader_python__parse
   crate__ikarita_reader_python__describe -.-> crate__ikarita_reader_python__paths
   crate__ikarita_reader_python__parts -.-> crate__ikarita_reader_python__describe
+  crate__ikarita_reader_python__request -.-> crate__ikarita_reader_python__describe
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -24,11 +24,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::request::code`](../code.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:7`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L7)
-- [module `ikarita-reader-python::request::outline`](../outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:8`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L8)
-- [module `ikarita-reader-python::request::reach::said`](said.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:10`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L10)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:7`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L7)
+- [module `ikarita-reader-python::request::code`](../code.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:9`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L9)
+- [module `ikarita-reader-python::request::outline`](../outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:10`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L10)
+- [module `ikarita-reader-python::request::reach::said`](said.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/unread.rs:12`](../../../../../../crates/reader-python/src/request/reach/unread.rs#L12)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 1 more part, through the parts above.
 
 ## Used by
 
@@ -38,12 +39,14 @@ Indirect: 2 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__request__code["module code"]:::outside
   crate__ikarita_reader_python__request__outline["module outline"]:::outside
   crate__ikarita_reader_python__request__reach__orm["module orm"]
   crate__ikarita_reader_python__request__reach__said["module said"]
   crate__ikarita_reader_python__request__reach__unread["module unread"]:::this
   crate__ikarita_reader_python__request__reach__orm -.-> crate__ikarita_reader_python__request__reach__unread
+  crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__outline
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__reach__said

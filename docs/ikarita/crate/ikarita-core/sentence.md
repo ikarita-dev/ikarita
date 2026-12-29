@@ -27,18 +27,21 @@ None.
 
 ## Used by
 
+- [module `ikarita-core::build`](build.md) · approximate · `use` line · [`crates/core/src/build.rs:28`](../../../../crates/core/src/build.rs#L28)
 - [module `ikarita-core::describe`](describe.md) · approximate · `use` line · [`crates/core/src/describe.rs:7`](../../../../crates/core/src/describe.rs#L7)
 - [module `ikarita-core::entries`](entries.md) · approximate · `use` line · [`crates/core/src/entries.rs:17`](../../../../crates/core/src/entries.rs#L17)
 
-Indirect: 29 more parts, through the parts above.
+Indirect: 28 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_core__build["module build"]
   crate__ikarita_core__describe["module describe"]
   crate__ikarita_core__entries["module entries"]
   crate__ikarita_core__sentence["module sentence"]:::this
+  crate__ikarita_core__build -.-> crate__ikarita_core__sentence
   crate__ikarita_core__describe -.-> crate__ikarita_core__sentence
   crate__ikarita_core__entries -.-> crate__ikarita_core__sentence
   classDef this stroke-width:3px

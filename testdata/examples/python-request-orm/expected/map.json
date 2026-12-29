@@ -138,6 +138,29 @@
       ]
     },
     {
+      "name": "python-file:library/api/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "main.py",
+      "parent": "python-folder:library/api",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/api/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/api/main.py"
+      ]
+    },
+    {
       "name": "python-file:library/base.py",
       "kind": "python-file",
       "role": "inside",
@@ -202,7 +225,7 @@
           "pattern": "python-script",
           "place": {
             "path": "library/main.py",
-            "line": 11
+            "line": 12
           }
         }
       ],
@@ -572,6 +595,29 @@
       ]
     },
     {
+      "name": "python-folder:library/api",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "api",
+      "parent": "python-folder:library",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "library/api/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "library/api/__init__.py"
+      ]
+    },
+    {
       "name": "python-folder:library/old",
       "kind": "python-folder",
       "role": "inside",
@@ -635,6 +681,21 @@
       ]
     },
     {
+      "from": "python-file:library/api/main.py",
+      "to": "python-file:library/notices.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "library/api/main.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
       "from": "python-file:library/base.py",
       "to": "database:sqlite",
       "exact": true,
@@ -666,14 +727,14 @@
     },
     {
       "from": "python-file:library/main.py",
-      "to": "python-file:library/notices.py",
+      "to": "python-file:library/api/main.py",
       "exact": true,
       "found": [
         {
           "fact": "import",
           "place": {
             "path": "library/main.py",
-            "line": 4
+            "line": 5
           },
           "name": null
         }

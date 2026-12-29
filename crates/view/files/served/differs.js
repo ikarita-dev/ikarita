@@ -95,7 +95,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     return element('div', 'table-card', [
       element('b', 'table-name', breakable(name, /(?<=_)/)),
       // First what the table is for, in the words of its author.
-      words ? element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase ? ['From the comment in the database, ', link(words.place)] : 'From the comment above it')])
+      words ? element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase || words.inClass ? [`From the ${words.inClass ? 'text of its class' : 'comment in the database'}, `, link(words.place)] : 'From the comment above it')])
         : places.length > 0 && noneHere('The map found no comment about this table.'),
       foreignKeys && keyLines(name, foreignKeys),
       places.length === 0 ? noneHere('The map does not know where this table is made.')

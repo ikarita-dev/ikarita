@@ -18,14 +18,14 @@ No description yet.
 
 ## Entry points and pages
 
-- CLI `library` · [`library/main.py:11`](../../../../../library/main.py#L11)
+- CLI `library` · [`library/main.py:12`](../../../../../library/main.py#L12)
 
 ## Uses
 
-- [FastAPI router `library/notices.py`](notices~2epy.md) · exact · import · [`library/main.py:4`](../../../../../library/main.py#L4)
 - [FastAPI router `library/routes.py`](routes~2epy.md) · exact · import · [`library/main.py:4`](../../../../../library/main.py#L4)
+- [folder `library/api`](api.md) · exact · 1 relation of a part inside · [`library/main.py:5`](../../../../../library/main.py#L5)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
@@ -40,9 +40,9 @@ None.
 ```mermaid
 flowchart TB
   python_app___Aroot__library__main_T2epy["Python file main.py"]:::this
-  python_app___Aroot__library__notices_T2epy["FastAPI router notices.py"]
   python_app___Aroot__library__routes_T2epy["FastAPI router routes.py"]
-  python_app___Aroot__library__main_T2epy --> python_app___Aroot__library__notices_T2epy
+  python_app___Aroot__library__api["folder api"]
   python_app___Aroot__library__main_T2epy --> python_app___Aroot__library__routes_T2epy
+  python_app___Aroot__library__main_T2epy --> python_app___Aroot__library__api
   classDef this stroke-width:3px
 ```

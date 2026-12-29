@@ -165,6 +165,38 @@ def home(store: Store = Depends(store)):
     assert_eq!(limits.builders, [""]);
 }
 
+/// The first page of a table is the docstring of its own class, and never a
+/// text that only repeats the name.
+#[test]
+fn a_docstring_of_the_class_says_what_the_table_is_for() {
+    let words = |doc: &str| {
+        let models = MODELS.replace(
+            "    __tablename__ = 'cats'\n",
+            &format!("    {doc}\n    __tablename__ = 'cats'\n"),
+        );
+        let code = format!("{APP} db.execute(select(Cat))\n");
+        let facts = facts_of(&[("models.py", &models), ("main.py", &code)]);
+        let own = facts.tables_made.iter().find(|own| own.table == "cats");
+        let words = own.expect("the table").words.clone()?;
+        assert!(words.in_class && !words.in_database);
+        assert_eq!(words.place.line, Some(4));
+        Some(words.text)
+    };
+    let own = words("'''The cats of the shop.\n\n    Each one has a name.\n    '''");
+    assert_eq!(
+        own.as_deref(),
+        Some("The cats of the shop.\n\nEach one has a name.")
+    );
+    for none in [
+        "'''Cat'''",
+        "'''Cat model.'''",
+        "id2 = 1",
+        "note = '''The cats.'''",
+    ] {
+        assert_eq!(words(none), None, "{none}");
+    }
+}
+
 /// A name that a function makes is no name of the map.
 #[test]
 fn a_table_whose_name_the_code_makes_has_a_word() {

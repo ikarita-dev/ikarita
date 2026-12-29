@@ -1,7 +1,7 @@
 use ikarita_model::{Place, Text};
 
 use crate::manifest::Manifest;
-use crate::parse::{Doc, PyFile};
+use crate::parse::{Class, Doc, PyFile};
 use crate::paths::{INIT, file_name, folder_of};
 
 /// The descriptions that a tool writes into a new project.
@@ -96,6 +96,21 @@ fn text(path: &str, name: &str, doc: &Doc) -> Option<Text> {
         place: Place::line(path, doc.first_line),
         last_line: doc.last_line,
     })
+}
+
+/// The docstring of a class that makes a table, when it says more than the
+/// name of the class.
+pub(crate) fn of_table(path: &str, class: &Class) -> Option<Text> {
+    let own = text(path, &class.name, class.doc.as_ref()?)?;
+    let first = own.text.split("\n\n").next().unwrap_or_default();
+    // `User model.`, `The users table`.
+    let is_word = |word: &&str| {
+        let word = word.to_ascii_lowercase();
+        let word = word.trim_matches('.');
+        !EMPTY.contains(&word) && !["model", "table"].contains(&word)
+    };
+    let words: Vec<&str> = first.split_whitespace().filter(is_word).collect();
+    (bare(&words.concat()) != bare(&class.name) && !words.is_empty()).then_some(own)
 }
 
 /// The docstring of the module.

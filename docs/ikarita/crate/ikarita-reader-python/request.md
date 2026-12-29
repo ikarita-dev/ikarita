@@ -23,10 +23,11 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`crates/reader-python/src/request.rs:8`](../../../../crates/reader-python/src/request.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`crates/reader-python/src/request.rs:8`](../../../../crates/reader-python/src/request.rs#L8)
+- [module `ikarita-reader-python::describe`](describe.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/schema.rs:12`](../../../../crates/reader-python/src/request/schema.rs#L12)
 - [module `ikarita-reader-python::entries`](entries.md) · approximate · `use` line · [`crates/reader-python/src/request.rs:25`](../../../../crates/reader-python/src/request.rs#L25)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-python/src/request.rs:26`](../../../../crates/reader-python/src/request.rs#L26)
-- [module `ikarita-reader-python::parse`](parse.md) · approximate · 3 relations of parts inside · [`crates/reader-python/src/request/outline/body.rs:6`](../../../../crates/reader-python/src/request/outline/body.rs#L6)
+- [module `ikarita-reader-python::parse`](parse.md) · approximate · 4 relations of parts inside · [`crates/reader-python/src/request/outline/body.rs:6`](../../../../crates/reader-python/src/request/outline/body.rs#L6)
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/programs.rs:8`](../../../../crates/reader-python/src/request/programs.rs#L8)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/code.rs:10`](../../../../crates/reader-python/src/request/code.rs#L10)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-python/src/request.rs:28`](../../../../crates/reader-python/src/request.rs#L28)
@@ -47,7 +48,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 10 parts inside, 6 related parts outside and 34 relations.
+This part has 10 parts inside, 7 related parts outside and 36 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -58,7 +59,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-python::request::limits`](request/limits.md) · What the path of a request in a Python app leaves out (33k): the words for each App, so that a table that the map cannot name is never silent. · uses 4, used by 0
 - [module `ikarita-reader-python::request::programs`](request/programs.md) · The programs of the repository that start an app of FastAPI (33k, D1140): a call of uvicorn or of hypercorn, and a command in a Dockerfile, a Compose file, a `Procfile` or a script. · uses 4, used by 0
 - [module `ikarita-reader-python::request::reach`](request/reach.md) · What a request can reach from the function that answers it (33k): the functions, and the tables of the SQL text of each one. · uses 5, used by 0
-- [module `ikarita-reader-python::request::schema`](request/schema.md) · The tables that the repository makes, with the place of each one (33d, 36b). · uses 4, used by 0
+- [module `ikarita-reader-python::request::schema`](request/schema.md) · The tables that the repository makes, with the place of each one (33d, 36b). · uses 6, used by 0
 - [module `ikarita-reader-python::request::texts`](request/texts.md) · The fixed texts of the code (33k): each text that an expression can give, with a hole for each part that only the running program knows. · uses 3, used by 0
 
 ### Row 2

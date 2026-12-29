@@ -31,7 +31,7 @@ No description yet.
 - REST `PATCH /loans/{key}` · [FastAPI router `library/routes.py`](library/routes~2epy.md) · [`library/routes.py:41`](../../../../library/routes.py#L41)
 - REST `POST /loans` · [FastAPI router `library/routes.py`](library/routes~2epy.md) · [`library/routes.py:34`](../../../../library/routes.py#L34)
 - REST `POST /notices/{member}/clean` · [FastAPI router `library/notices.py`](library/notices~2epy.md) · [`library/notices.py:18`](../../../../library/notices.py#L18)
-- CLI `library` · [Python file `library/main.py`](library/main~2epy.md) · [`library/main.py:11`](../../../../library/main.py#L11)
+- CLI `library` · [Python file `library/main.py`](library/main~2epy.md) · [`library/main.py:12`](../../../../library/main.py#L12)
 
 ## Uses
 
@@ -64,42 +64,9 @@ flowchart TB
 
 ## Inside
 
-This part has 9 parts inside, 1 related part outside and 18 relations.
+This part has 10 parts inside, 1 related part outside and 19 relations.
 
-```mermaid
-flowchart TB
-  data_store__database_sqlite[("SQLite database SQLite")]:::outside
-  subgraph python_app___Aroot__library ["folder library"]
-    python_app___Aroot__library__answers_T2epy["Python file answers.py"]
-    python_app___Aroot__library__base_T2epy["database models base.py"]
-    python_app___Aroot__library__db_T2epy["Python file db.py"]
-    python_app___Aroot__library__main_T2epy["Python file main.py"]
-    python_app___Aroot__library__models_T2epy["database models models.py"]
-    python_app___Aroot__library__notices_T2epy["FastAPI router notices.py"]
-    python_app___Aroot__library__routes_T2epy["FastAPI router routes.py"]
-    python_app___Aroot__library__store_T2epy["Python file store.py"]
-    python_app___Aroot__library__old["folder old"]
-  end
-  python_app___Aroot__library__base_T2epy --> data_store__database_sqlite
-  python_app___Aroot__library__db_T2epy --> data_store__database_sqlite
-  python_app___Aroot__library__main_T2epy --> python_app___Aroot__library__notices_T2epy
-  python_app___Aroot__library__main_T2epy --> python_app___Aroot__library__routes_T2epy
-  python_app___Aroot__library__models_T2epy --> data_store__database_sqlite
-  python_app___Aroot__library__models_T2epy --> python_app___Aroot__library__base_T2epy
-  python_app___Aroot__library__notices_T2epy --> data_store__database_sqlite
-  python_app___Aroot__library__notices_T2epy --> python_app___Aroot__library__db_T2epy
-  python_app___Aroot__library__notices_T2epy --> python_app___Aroot__library__models_T2epy
-  python_app___Aroot__library__routes_T2epy --> data_store__database_sqlite
-  python_app___Aroot__library__routes_T2epy --> python_app___Aroot__library__answers_T2epy
-  python_app___Aroot__library__routes_T2epy --> python_app___Aroot__library__db_T2epy
-  python_app___Aroot__library__routes_T2epy --> python_app___Aroot__library__models_T2epy
-  python_app___Aroot__library__routes_T2epy --> python_app___Aroot__library__store_T2epy
-  python_app___Aroot__library__routes_T2epy --> python_app___Aroot__library__old
-  python_app___Aroot__library__store_T2epy --> data_store__database_sqlite
-  python_app___Aroot__library__old --> data_store__database_sqlite
-  python_app___Aroot__library__old --> python_app___Aroot__library__base_T2epy
-  classDef outside stroke-dasharray:4 3
-```
+The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
 The rows are the rows of the interactive page. A part is above the parts that it uses, or in the same row, except in a cycle.
 
@@ -111,6 +78,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [FastAPI router `library/notices.py`](library/notices~2epy.md) · No description yet. · uses 3, used by 1
 - [FastAPI router `library/routes.py`](library/routes~2epy.md) · No description yet. · uses 6, used by 1
+- [folder `library/api`](library/api.md) · No description yet. · uses 1, used by 1
 
 ### Row 3
 

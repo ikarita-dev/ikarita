@@ -25,6 +25,7 @@ use crate::reach::{self, Reach};
 use crate::request::{Declared, add_urls, nest, shown};
 use crate::run::ReaderFacts;
 use crate::runs::runs_uses;
+use crate::sentence::first_sentence;
 use crate::served::served_uses;
 use crate::services::catalog_join;
 use crate::shown_at::add_shown_at;
@@ -234,7 +235,16 @@ fn tables_made(all: &[ReaderFacts]) -> Vec<TableMade> {
             made.words.clone_from(&own.words);
         }
     }
-    found.into_values().collect()
+    let mut found: Vec<TableMade> = found.into_values().collect();
+    for own in &mut found {
+        own.words = own.words.take().and_then(|mut words| {
+            if words.in_class {
+                words.text = first_sentence(&words.text)?;
+            }
+            Some(words)
+        });
+    }
+    found
 }
 
 /// The `Part` of a `PartFact`: its fields, without `ownFiles`, `folder`

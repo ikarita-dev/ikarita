@@ -9,6 +9,8 @@ use ikarita_model::{TableFact, TableMade};
 use super::code::{Code, Id};
 use super::orm::{self, Tables};
 use super::outline::{Bind, Ex};
+use crate::describe;
+use crate::parse::Class;
 
 /// First the `.sql` files in the order in which they run, then the texts of
 /// the code, in the order of each file.
@@ -80,6 +82,16 @@ pub(super) fn schema<'r>(
             schema.make(&own.name, place, None);
         } else {
             schema.read_at(&orm::sql(code, own), &|_, _| Some(place.clone()));
+        }
+        let class = own.class.map(|id| code.class(id));
+        let words = class.and_then(|class| {
+            let file = code.look.file(code.paths[own.file])?;
+            let mut all = file.classes.iter();
+            let of = |own: &&Class| own.name == class.name && own.line == class.line;
+            describe::of_table(code.paths[own.file], all.find(of)?)
+        });
+        if let Some(words) = words {
+            schema.class_words(&own.name, &words.text, words.place);
         }
     }
     schema

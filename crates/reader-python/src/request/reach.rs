@@ -106,7 +106,7 @@ impl<'r> Reach<'_, 'r> {
             }
         }
         let relations = self.relations(relations, &mut steps, &mut tables);
-        let unread = self.unread(&seen);
+        let unread = self.unread(&seen, &open);
         let query = |(id, line): (Id, u32)| OpenQuery {
             from: self.stop(id),
             place: Place::line(self.code.paths[id.file], line),

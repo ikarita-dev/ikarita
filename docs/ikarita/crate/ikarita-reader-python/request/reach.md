@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-python/src/request/reach.rs:8`](../../../../../crates/reader-python/src/request/reach.rs#L8)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 7 relations of parts inside · [`crates/reader-python/src/request/reach.rs:8`](../../../../../crates/reader-python/src/request/reach.rs#L8)
 - [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-python/src/request/reach.rs:10`](../../../../../crates/reader-python/src/request/reach.rs#L10)
 - [module `ikarita-reader-python::request::depends`](depends.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/reach/values.rs:7`](../../../../../crates/reader-python/src/request/reach/values.rs#L7)
 - [module `ikarita-reader-python::request::orm`](orm.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/request/reach.rs:11`](../../../../../crates/reader-python/src/request/reach.rs#L11)
@@ -56,7 +56,7 @@ flowchart TB
 
 ## Inside
 
-This part has 5 parts inside, 5 related parts outside and 18 relations.
+This part has 5 parts inside, 5 related parts outside and 19 relations.
 
 ```mermaid
 flowchart TB
@@ -84,6 +84,7 @@ flowchart TB
   crate__ikarita_reader_python__request__reach__tables -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__reach__tables -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__reach__tables -.-> crate__ikarita_reader_python__request__outline
+  crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__outline
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__reach__said
@@ -102,7 +103,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-python::request::reach::unread`](reach/unread.md) · The queries whose text the code does not say (33k): `conn.execute(text)` with a text that only the running program knows. · uses 3, used by 1
+- [module `ikarita-reader-python::request::reach::unread`](reach/unread.md) · The queries whose text the code does not say (33k): `conn.execute(text)` with a text that only the running program knows. · uses 4, used by 1
 
 ### Row 3
 

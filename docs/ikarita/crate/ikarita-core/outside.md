@@ -38,7 +38,7 @@ None.
 
 ## Used by
 
-- [module `ikarita-core::build`](build.md) · approximate · path in the code · [`crates/core/src/build.rs:136`](../../../../crates/core/src/build.rs#L136)
+- [module `ikarita-core::build`](build.md) · approximate · path in the code · [`crates/core/src/build.rs:137`](../../../../crates/core/src/build.rs#L137)
 - [module `ikarita-core::not_looked_for`](not_looked_for.md) · approximate · path in the code · [`crates/core/src/not_looked_for.rs:117`](../../../../crates/core/src/not_looked_for.rs#L117)
 
 Indirect: 28 more parts, through the parts above.

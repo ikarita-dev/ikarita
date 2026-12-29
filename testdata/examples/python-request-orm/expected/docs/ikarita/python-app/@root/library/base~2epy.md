@@ -29,7 +29,7 @@ None.
 - [database models `library/models.py`](models~2epy.md) · exact · import · [`library/models.py:6`](../../../../../library/models.py#L6)
 - [folder `library/old`](old.md) · exact · 1 relation of a part inside · [`library/old/models.py:3`](../../../../../library/old/models.py#L3)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Addresses to check
 
