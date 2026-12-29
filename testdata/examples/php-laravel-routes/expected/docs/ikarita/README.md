@@ -27,7 +27,6 @@ A page with the section "Addresses to check" names the addresses that use its fi
 ## What the map did not look for
 
 - PHP code in configuration files
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -47,12 +46,12 @@ A page with the section "Addresses to check" names the addresses that use its fi
   - [`routes/web.php:34`](../../routes/web.php#L34)
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
+- tables with no model that only a job or a command uses
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`.env.example:1`](../../.env.example#L1)
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request, and the tables of a database, outside the Laravel app
 - views with a name that is not a fixed text
   - [`app/Http/Controllers/CakeController.php:42`](../../app/Http/Controllers/CakeController.php#L42)
 

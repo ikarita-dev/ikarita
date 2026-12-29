@@ -24,7 +24,6 @@ A page with the section "Addresses to check" names the addresses that can use it
 
 ## What the map did not look for
 
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -35,8 +34,7 @@ A page with the section "Addresses to check" names the addresses that can use it
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- which code of a Rails app reads a table, and which code writes it
 
 ## Descriptions
 

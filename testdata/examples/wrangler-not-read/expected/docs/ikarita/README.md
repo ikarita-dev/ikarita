@@ -21,7 +21,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Hyperdrive configurations
   - [`wrangler.toml:8`](../../wrangler.toml#L8)
   - [`wrangler.toml:42`](../../wrangler.toml#L42)
-- SQL tables
 - UTCP entry points
 - Vectorize indexes
   - [`wrangler.toml:9`](../../wrangler.toml#L9)
@@ -77,8 +76,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request through the code
+- the tables of a database, and the code that reads or writes them
 - variables and secrets of a Worker
   - [`wrangler.toml:13`](../../wrangler.toml#L13)
   - [`wrangler.toml:14`](../../wrangler.toml#L14)

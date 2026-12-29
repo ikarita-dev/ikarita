@@ -430,10 +430,6 @@
   "relations": [],
   "notLookedFor": [
     {
-      "text": "SQL tables",
-      "place": null
-    },
-    {
       "text": "UTCP entry points",
       "place": null
     },
@@ -474,11 +470,11 @@
       "place": null
     },
     {
-      "text": "the difference between a read and a write",
+      "text": "the path of a request through the code",
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "text": "the tables of a database, and the code that reads or writes them",
       "place": null
     }
   ],

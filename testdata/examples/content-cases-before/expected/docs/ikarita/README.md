@@ -66,7 +66,6 @@ A page with the section "Addresses to check" names the addresses that use its fi
 
 ## What the map did not look for
 
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -80,9 +79,9 @@ A page with the section "Addresses to check" names the addresses that use its fi
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
+- tables of a Next.js app that do not come from Prisma or Drizzle
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request, and the tables of a database, outside the Next.js apps
 
 ## Descriptions
 

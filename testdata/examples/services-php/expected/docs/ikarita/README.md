@@ -23,7 +23,6 @@ In [Laravel app `fixed`](php-app/fixed.md):
 ## What the map did not look for
 
 - PHP code in configuration files
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -42,8 +41,8 @@ In [Laravel app `fixed`](php-app/fixed.md):
 - the content of Blade, Twig and PHP templates
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`chosen/.env.example:2`](../../chosen/.env.example#L2)
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request through the code
+- the tables of a database, and the code that reads or writes them
 - the way in of this app: no pattern of this tool knows its routes
   - [`chosen/composer.json`](../../chosen/composer.json)
   - [`fixed/composer.json`](../../fixed/composer.json)

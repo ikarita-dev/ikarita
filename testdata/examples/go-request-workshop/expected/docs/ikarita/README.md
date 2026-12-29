@@ -23,7 +23,6 @@ A page with the section "Addresses to check" names the addresses that can use it
 - Go middleware that a router runs for a group of routes
 - JavaScript and TypeScript files outside a package and a website
   - [`web/static/workshop.js`](../../web/static/workshop.js)
-- SQL tables
 - SQL with a table name that is not a fixed text
   - [`internal/store/db.go:21`](../../internal/store/db.go#L21)
 - UTCP entry points
@@ -35,9 +34,8 @@ A page with the section "Addresses to check" names the addresses that can use it
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
+- tables that only a job or a command uses
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 
 ## Descriptions
 

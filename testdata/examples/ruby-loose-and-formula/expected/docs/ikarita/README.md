@@ -17,7 +17,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - Ruby files outside a Gemfile, a gemspec and a Rack app
   - [`scripts/release.rb`](../../scripts/release.rb)
   - [`tools/backup.rb`](../../tools/backup.rb)
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -28,8 +27,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request through the code
+- the tables of a database, and the code that reads or writes them
 
 ## Descriptions
 

@@ -21,7 +21,6 @@ A page with the section "Addresses to check" names the addresses that can use it
   - [`static/app.js`](../../static/app.js)
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
-- SQL tables
 - SQL with a table name that is not a fixed text
   - [`src/admin.rs:45`](../../src/admin.rs#L45)
 - UTCP entry points
@@ -35,9 +34,8 @@ A page with the section "Addresses to check" names the addresses that can use it
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
+- tables that only a job or a command uses
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
 - which Rust code a cfg condition or a feature turns off
 
 ## Descriptions

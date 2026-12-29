@@ -12,7 +12,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## What the map did not look for
 
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -31,8 +30,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - the database engine that the environment chooses: the map shows the default of the configuration
   - [`by-example/.env.example:2`](../../by-example/.env.example#L2)
   - [`django-choice/site/settings.py:3`](../../django-choice/site/settings.py#L3)
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request through the code
+- the tables of a database, and the code that reads or writes them
 
 ## Descriptions
 

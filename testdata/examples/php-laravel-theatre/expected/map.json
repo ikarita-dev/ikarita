@@ -1468,10 +1468,6 @@
       "place": null
     },
     {
-      "text": "SQL tables",
-      "place": null
-    },
-    {
       "text": "UTCP entry points",
       "place": null
     },
@@ -1526,6 +1522,10 @@
       "place": null
     },
     {
+      "text": "tables with no model that only a job or a command uses",
+      "place": null
+    },
+    {
       "text": "tests, examples, benchmarks and build scripts",
       "place": null
     },
@@ -1539,14 +1539,6 @@
         "path": "config/database.php",
         "line": 4
       }
-    },
-    {
-      "text": "the difference between a read and a write",
-      "place": null
-    },
-    {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
-      "place": null
     }
   ],
   "leftOut": [

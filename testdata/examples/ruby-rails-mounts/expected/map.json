@@ -1185,10 +1185,6 @@
       "place": null
     },
     {
-      "text": "SQL tables",
-      "place": null
-    },
-    {
       "text": "UTCP entry points",
       "place": null
     },
@@ -1233,11 +1229,11 @@
       "place": null
     },
     {
-      "text": "the difference between a read and a write",
+      "text": "the path of a request, and the tables of a database, outside the Rails apps",
       "place": null
     },
     {
-      "text": "the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux",
+      "text": "which code of a Rails app reads a table, and which code writes it",
       "place": null
     }
   ],

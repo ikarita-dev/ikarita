@@ -13,7 +13,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 ## What the map did not look for
 
 - PHP code in configuration files
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
@@ -28,8 +27,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the content of Blade, Twig and PHP templates
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request through the code
+- the tables of a database, and the code that reads or writes them
 - the way in of this app: no pattern of this tool knows its routes
   - [`travel/composer.json`](../../travel/composer.json)
 
