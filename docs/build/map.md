@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:34:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T10:47:23+09:00" }
 ---
 
 ## Destination
@@ -215,7 +215,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   D1110), and shows the description in the card again (`12e`, D1112): it is released, with no new crate.
   `0.1.0-alpha.51` opens a file with a click on a place of a card, and on a shared map on GitHub (`34a`, `12e`,
   D1111): it is released, with no new crate.
-  `0.1.0-alpha.52` opens each name of a file or a folder in a card (`12e`, `34a`, D1113, D1114): it is prepared,
+  `0.1.0-alpha.52` opens each name of a file or a folder in a card (`12e`, `34a`, D1113, D1114): it is released,
   with no new crate.
 
 ## Decisions so far
