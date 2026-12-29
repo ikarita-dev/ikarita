@@ -8,6 +8,7 @@ use ikarita_model::{FORMAT, Map, NAME, RouteGap, StableName, Unread};
 use super::{Facts, Form, markdown};
 
 /// The text of a stranger in a comment.
+mod link;
 mod safe;
 
 fn name(text: &str) -> StableName {
@@ -37,6 +38,8 @@ fn part(path: &str, used: &[Url]) -> TouchedPart {
 }
 
 /// A change of these parts, with these URLs.
+const COMMAND: &str = "ikarita open --since main";
+
 fn change(parts: Vec<TouchedPart>, urls: Vec<Url>) -> Touched {
     Touched {
         parts,
@@ -72,6 +75,8 @@ fn text_of(touched: &Touched, describes: bool, form: Form) -> String {
         commit: "0123456789abcdef",
         uncommitted: false,
         describes,
+        link: None,
+        command: COMMAND,
     };
     markdown(&facts, form).expect("a text")
 }
@@ -103,6 +108,8 @@ fn a_small_change_is_complete_and_has_no_closed_list() {
 
 - `/a/0000`
 - `/a/0001`
+
+To see this change on the map, run `{COMMAND}` in this branch.
 
 <sub>[{NAME}](https://{NAME}.dev) read the code of 0123456, with no LLM. A list can miss a URL.</sub>
 "
@@ -200,6 +207,8 @@ fn a_change_of_no_part_has_no_comment() {
         commit: "0123456",
         uncommitted: false,
         describes: false,
+        link: None,
+        command: COMMAND,
     };
     assert_eq!(markdown(&facts, Form::default()), None);
 }

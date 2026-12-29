@@ -59,7 +59,7 @@ Indirect: 35 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 15 relations of parts inside · [`src/commands/comment.rs:14`](../../../../src/commands/comment.rs#L14)
+- [module `ikarita::commands`](commands.md) · approximate · 15 relations of parts inside · [`src/commands/comment.rs:17`](../../../../src/commands/comment.rs#L17)
 - [module `ikarita::description_file`](description_file.md) · approximate · 2 relations of parts inside · [`src/description_file/edit.rs:16`](../../../../src/description_file/edit.rs#L16)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · 1 relation of a part inside · [`src/descriptions.rs:22`](../../../../src/descriptions.rs#L22)
 - [module `ikarita::leaving`](leaving.md) · approximate · 1 relation of a part inside · [`src/leaving.rs:14`](../../../../src/leaving.rs#L14)

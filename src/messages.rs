@@ -326,7 +326,7 @@ mod unread;
 pub use freshness::*;
 pub use history::{
     comment_job_exists, comment_job_not_release, compared_map_failed, look_not_recorded,
-    no_comment, nothing_to_compare, since_not_commit,
+    no_comment, no_link, nothing_to_compare, since_not_commit,
 };
 pub use hook_line::*;
 pub use unread::{foreign_file, manifests_unread, unread_place};

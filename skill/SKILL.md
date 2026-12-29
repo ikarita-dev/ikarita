@@ -24,6 +24,9 @@ needed):
   cloud: also run `{{NAME}} share --days 7 --json`, and write its `link` in
   your reply. Give the link only to the person who asked: each person
   with the complete link can open the map until the link stops.
+- The person wants the map in each pull request comment on GitHub: run
+  `{{NAME}} comment --on --link` only after a yes. Say first who can open it:
+  each reader of the pull request, so in a public repository everybody.
 - Never run `{{NAME}} map` only to show the map: it writes `docs/{{NAME}}/`,
   git hooks, a CI file and `AGENTS.md`. `open` and `share` need no map
   and change no file of the repository.

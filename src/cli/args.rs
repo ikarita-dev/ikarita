@@ -41,10 +41,12 @@ pub enum Command {
         service: Option<String>,
         json: bool,
     },
-    /// `comment [--since <revision>] [--short] [--json]` and
-    /// `comment --on [--json]` (37b).
+    /// `comment [--since <revision>] [--short] [--link] [--json]` and
+    /// `comment --on [--link] [--json]` (37b).
     Comment {
         on: bool,
+        link: bool,
+        service: Option<String>,
         since: Option<String>,
         short: bool,
         json: bool,
@@ -306,8 +308,11 @@ fn command(topic: Topic, name: &str, rest: &[String]) -> Result<Parsed, ErrorMes
         }
         Topic::Comment => {
             words::only_on(has("--on"), value("--since").is_some(), has("--short"))?;
+            words::only_with_link(has("--link"), value("--service").is_some())?;
             Command::Comment {
                 on: has("--on"),
+                link: has("--link"),
+                service: value("--service"),
                 since: value("--since"),
                 short: has("--short"),
                 json: has("--json"),

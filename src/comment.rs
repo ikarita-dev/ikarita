@@ -14,7 +14,7 @@ use ikarita_core::{Touched, Url};
 use ikarita_model::Map;
 
 pub use json::comment_json;
-pub use text::{mark, markdown};
+pub use text::{has_text, mark, markdown};
 
 /// What the comment says.
 pub struct Facts<'a> {
@@ -28,6 +28,19 @@ pub struct Facts<'a> {
     /// True for a repository that describes its parts in the committed map:
     /// only then a person can do something about a part with no description.
     pub describes: bool,
+    /// The shared map of the change, if there is one.
+    pub link: Option<&'a Link>,
+    /// The command that opens the map of the change.
+    pub command: &'a str,
+}
+
+/// The link to a shared map (D1121).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Link {
+    /// The complete link, with its key.
+    pub url: String,
+    /// The time when the map stops, as `YYYY-MM-DDTHH:MM:SSZ`.
+    pub expires: String,
 }
 
 /// The form of the text.

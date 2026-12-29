@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the commands"
 description: "Specifies ikarita share as far as sharing goes, its request, output and errors, the local record of shares, ikarita unshare and share --list."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T11:22:14+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:52:34+09:00" }
 ---
 
 This file is the third of six files on sharing. It specifies the steps
@@ -30,7 +30,8 @@ ikarita share [position] [--days <n>] [--service <address>] [--since <revision>]
 ikarita share --list [--json]
 ```
 
-`share` and `unshare` are the only commands that use the network (D84).
+`share`, `unshare` and `comment --link` (D1122, [37b](/spec/37b-comment-command.md)) are the only
+commands that use the network (D84). `comment --link` does steps 3 to 9 for the view Change and 7 days.
 `share --list` uses no network. The page of `open` uses the network only
 after a click on its button `Share` ("Share from the page", D192).
 

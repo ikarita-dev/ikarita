@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T23:15:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:52:54+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -107,7 +107,7 @@ one of them.
 - **No language model in the tool.** The tool does all exact work. No
   text from a language model goes directly into the map (D54, D55).
 - **No build and no network.** The tool never builds the code. Only
-  `share` and `unshare` use the network (D59, D84).
+  `share`, `unshare` and `comment --link` use the network (D59, D84, D1122).
 - **No partial map.** When the tool cannot make the whole map, it writes
   no map and says why (D59).
 - **The same code gives the same map, byte for byte**, on each computer

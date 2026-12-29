@@ -36,7 +36,7 @@ Indirect: 31 more parts, through the parts above.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/commands/comment.rs:5`](../../../../src/commands/comment.rs#L5)
+- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/commands/comment.rs:8`](../../../../src/commands/comment.rs#L8)
 
 ## Neighbours
 

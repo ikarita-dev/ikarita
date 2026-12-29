@@ -3,10 +3,11 @@
 folder="$RUNNER_TEMP/comment"
 notes="$RUNNER_TEMP/notes.txt"
 mkdir -p "$folder"
-if {NAME} comment > "$folder/text.md" 2> "$notes"; then
+if {NAME} comment{LINK} > "$folder/text.md" 2> "$notes"; then
   if [ -s "$folder/text.md" ]; then
     echo text > "$folder/state"
     cat "$folder/text.md" >> "$GITHUB_STEP_SUMMARY"
+    {REASON}
   else
     echo nothing > "$folder/state"
     echo "No part of the app changed." >> "$GITHUB_STEP_SUMMARY"

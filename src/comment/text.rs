@@ -21,11 +21,16 @@ pub fn mark() -> String {
     format!("<!-- {NAME}: this comment is updated at each push -->")
 }
 
+/// True when the change touches a part of the map: else there is no comment.
+#[must_use]
+pub fn has_text(touched: &Touched) -> bool {
+    !(touched.parts.is_empty() && touched.new.is_empty() && touched.lost.is_empty())
+}
+
 /// The text of the comment; none when the change touches no part of the map.
 #[must_use]
 pub fn markdown(facts: &Facts, form: Form) -> Option<String> {
-    let touched = facts.touched;
-    if touched.parts.is_empty() && touched.new.is_empty() && touched.lost.is_empty() {
+    if !has_text(facts.touched) {
         return None;
     }
     let text = whole(facts, form);
@@ -37,16 +42,58 @@ pub fn markdown(facts: &Facts, form: Form) -> Option<String> {
 
 fn whole(facts: &Facts, form: Form) -> String {
     let mut lines = vec![mark(), format!("**{}**", first_sentence(facts.touched))];
+    if let Some(link) = facts.link {
+        let day = day(&link.expires);
+        let line = format!(
+            "[See this change on the map]({}). The link works until {day}.",
+            link.url
+        );
+        lines.extend([String::new(), line]);
+    }
     for note in notes(facts.touched) {
         lines.extend([String::new(), note]);
     }
     lines.extend(table(facts, form));
     lines.extend(differences(facts, form));
     lines.extend(to_check(facts, form));
+    if facts.link.is_none() {
+        let line = format!(
+            "To see this change on the map, run `{}` in this branch.",
+            facts.command
+        );
+        lines.extend([String::new(), line]);
+    }
     lines.extend([String::new(), last_line(facts)]);
     let mut text = lines.join("\n");
     text.push('\n');
     text
+}
+
+/// `5 January 2027` for the time `2027-01-05T08:15:42Z`, in UTC.
+fn day(time: &str) -> String {
+    const MONTHS: [&str; 12] = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ];
+    let date = time.get(..10).unwrap_or(time);
+    let mut words = date.split('-');
+    let (year, month, day) = (words.next(), words.next(), words.next());
+    let number = |text: Option<&str>| text.and_then(|text| text.parse::<usize>().ok());
+    let name = number(month).and_then(|month| MONTHS.get(month.checked_sub(1)?));
+    match (year, name, number(day)) {
+        (Some(year), Some(name), Some(day)) => format!("{day} {name} {year}"),
+        _ => date.to_owned(),
+    }
 }
 
 /// `4 parts changed. 50 of 158 URLs use them.`: a fact, and no alarm.

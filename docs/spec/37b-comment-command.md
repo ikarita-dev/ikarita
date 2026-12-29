@@ -1,28 +1,28 @@
 ---
 type: Spec
 title: "ikarita spec 37b — the command `ikarita comment`"
-description: "ikarita comment prints the text of a pull request comment and sends nothing; ikarita comment --on writes the CI job file that posts it on GitHub. The options and the help, the commit that it compares with, how each number is made, what the text can miss, the JSON, the job, what a hostile pull request can still do, and the tests."
+description: "ikarita comment prints the text of a pull request comment, and with --link it makes the shared map that the text links to; ikarita comment --on writes the CI job file that posts it on GitHub. The options and the help, the commit that it compares with, how each number is made, what the text can miss, the JSON, the job, what a hostile pull request can still do, and the tests."
 tags: [ikarita, spec, change, pull-request, commands]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T06:27:38+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:57:28+09:00" }
 ---
 
 [37a](/spec/37a-pull-request-comment.md) says what the person reads. This file has the command
-that makes the text. It reads the working folder, prints Markdown on the standard output, uses no
-network and writes no file (D1048). With `--on` it writes only the CI job file of GitHub.
+that makes the text. It reads the working folder, prints Markdown on the standard output, and writes
+no file. It uses the network only with `--link` (D1048, D1122). With `--on` it writes only the CI job file of GitHub.
 
 # The help
 
 ```text
 Print the comment of a pull request: what changed, and the URLs to check.
 
-Usage: ikarita comment [--since <revision>] [--short] [--json]
-       ikarita comment --on [--json]
+Usage: ikarita comment [--since <revision>] [--short] [--link] [--json]
+       ikarita comment --on [--link] [--json]
 
 Reads the working folder of this git repository, also the changes that
 are not committed, and compares it with the commit before the change.
-Prints Markdown on standard output. It sends nothing and writes no file:
-a CI job posts the text. ikarita uses no LLM for it: each word comes
+Prints Markdown on standard output. It writes no file, and it sends
+nothing without --link: a CI job posts the text. ikarita uses no LLM for it: each word comes
 from the code or from the descriptions that you or your agent wrote.
 When the change touches no part of the app (only tests or documents), it
 prints nothing.
@@ -33,10 +33,21 @@ Options:
                       the base in the CI job of a pull request)
   --short             Leave out the closed lists, for a host that does not
                       show <details>; their numbers stay
+  --link              Put a link to the map in the text. This sends a locked
+                      map to ikarita.dev, which cannot read it: the key is
+                      only in the link. Each person who can read the pull
+                      request can open the map. In a public repository, this
+                      is everybody. The link works for 7 days. When no link
+                      can be made, the text has the command that opens the
+                      map, as without --link
+  --service <address> With --link: send to your own share service (default:
+                      https://ikarita.dev, or IKARITA_SHARE_SERVICE)
   --on                Write .github/workflows/ikarita-comment.yml: from the
                       next commit, GitHub Actions keeps one comment in each
                       pull request, updated at each push. Another host has
-                      no such file: its job can post what this prints
+                      no such file: its job can post what this prints. With
+                      --link, each push also makes a link to the map; run it
+                      again without --link to turn only the link off
   --json              Print the same facts as one JSON document
   -h, --help          Show this help
 
@@ -46,6 +57,7 @@ Examples:
   ikarita comment --since origin/main
   ikarita comment > comment.md
   ikarita comment --on
+  ikarita comment --on --link
 ```
 
 # The commit to compare with
@@ -96,6 +108,7 @@ the note `no-comment` on standard error, and exits 0.
 | `urls.check`, `otherUsers`, `perhaps` | lists of `app` and `path`, in the order of the text, complete |
 | `urls.total`, `new`, `noLongerFound` | the number of all URLs, and the lists with `methods` |
 | `different` | `urls`, `new`, `noLonger`: the tables, services and pages of 36b |
+| `map` | `link` and `expires` of the shared map, or null; `command`, the command that opens the map. All is null with no comment |
 | `notRead`, `unread` | the routes and the files that the map could not read |
 
 # The CI job file
@@ -104,7 +117,9 @@ the note `no-comment` on standard error, and exits 0.
 commits it, and deletes it to turn the comment off. The exact text is in
 `src/setup/comment_job.rs` and its two scripts.
 
-- A file with another text stays: the error `comment-job-exists`. A build from source writes none
+- **(D1121)** `--on` writes the form with no link, and `--on --link` the form with the link. A file
+  that is the other form, for any service, gets the new form. A file with another text stays: the error
+  `comment-job-exists`. A build from source writes none
   (`comment-job-not-release`), because crates.io can lack its version.
 - A raise of the version of the map changes the line `IKARITA_VERSION`, as in the file of the check
   ([11c](/spec/11c-freshness-ci.md)).
@@ -119,6 +134,29 @@ commits it, and deletes it to turn the comment off. The exact text is in
 The two jobs are on two computers. The token that writes is only in the last step of `post`. That step
 gives it to `curl` on standard input. Each value of the pull request goes in by the environment, and
 no `${{ }}` is in a script. The only actions are the ones of GitHub, pinned by their commit.
+
+## The link
+
+The form with the link has three more things in the job `read`, and nothing else is different:
+
+- `LINK` is `yes` only when the branch of the pull request is in the same repository. The step then
+  runs `ikarita comment --link`.
+- `IKARITA_SHARE_SERVICE`, only for a service that is not ikarita.dev (`--service`, or this
+  variable when `--on --link` runs). The address is checked as in [14a](/spec/14a-sharing.md), so it has
+  only letters, digits, `.`, `-`, `:` and `[]`.
+- When there is a warning, for example `no-link`, it goes into the summary of the job, below the text.
+
+What must stay true:
+
+| | |
+| --- | --- |
+| **The log** | The link with its key is never in the log of a job: a log can be sent to other systems. The text goes to a file, the summary and the artifact of one day. Each of these three is open to the same persons as the pull request |
+| **A fork** | No link: the job of a stranger sends nothing to the service. The text in the summary has the command |
+| **A hostile branch name** | Only the name of the base branch is used, from `GITHUB_BASE_REF`, and only with letters, digits, `.`, `_`, `-` and `/`, and no `-` at the start |
+| **Hostile code** | The names of the code are in the locked map as in each shared map; the page shows them as text ([14e](/spec/14e-shared-page.md)). An author who can push can also change the job file and send the code to any address: this is true for each repository with Actions |
+| **Many pushes** | A newer push stops the run of the older one. ikarita.dev takes 5 new maps in one minute from one address, and the computers of GitHub share addresses. Then it answers `429`, and the comment has the command. The next push tries again. There is no second try in one run |
+| **The key that deletes** | It is only on the computer of the job, which GitHub deletes. So a map stops after 7 days and not before (D1123) |
+| **Your own service** | It needs the view of this version of ikarita, and the readers of the pull request must reach it |
 
 ## Which comment is ours
 
@@ -171,7 +209,7 @@ From a fork, 1 to 5 stay in a job that can only read, and the text is only in th
   person posts it.
 - After a change of the base branch, the numbers are new only at the next push. With a merge conflict
   GitHub starts no run; the comment names the commit that it has.
-- No comment was written on GitHub yet: the tests use a stand-in on `localhost`.
+- The link was not tried on GitHub yet: the tests use a stand-in on `127.0.0.1`.
 
 # What the text can miss
 
@@ -193,6 +231,9 @@ From a fork, 1 to 5 stay in a job that can only read, and the text is only in th
   stand-in for the API (`github.rs`): each row of the table above, 230 comments of others, and a
   text of 65 536 characters of two bytes each. And the file: its rights, its pins, the one step with a
   token, and no `${{ }}` in a script.
+- `tests/commands/comment_link.rs`: the two forms and the change between them, the link and its last day,
+  no link for a fork, for no change, and when the stand-in of the service on `127.0.0.1` refuses, gives a
+  wrong answer or is not there; the link is not in the output of the job. No test uses ikarita.dev.
 - By hand, for each change of the file: `actionlint` with `shellcheck`.
 
 # Related

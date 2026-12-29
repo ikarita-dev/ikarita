@@ -47,11 +47,12 @@ Each person who has the complete link can open the map and read the names of the
 <div class="command"><code>{{NAME}} share <span class="nw">--days</span> 7</code><button type="button" class="copy" data-copy="{{NAME}} share --days 7" hidden>Copy</button></div>
 <p>See the links that the command made on this computer:</p>
 <div class="command"><code>{{NAME}} share <span class="nw">--list</span></code><button type="button" class="copy" data-copy="{{NAME}} share --list" hidden>Copy</button></div>
-<p>Delete one now with <code>{{NAME}} unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early. A link of the button <code>Share</code> is not in this list: delete it with <code>Delete link</code> in its message.</p>
+<p>Delete one now with <code>{{NAME}} unshare &lt;id&gt;</code>, or with its complete link in quotes. Only the computer that made a link can delete it early, so nobody can delete a link of a pull request comment early. A link of the button <code>Share</code> is not in this list: delete it with <code>Delete link</code> in its message.</p>
 </section>
 <section aria-labelledby="private">
 <h2 id="private"><a href="#private">Who can read it</a></h2>
 <p>{{NAME}} locks the map on your computer, in the command or in your browser. The key is only in the link, and a browser never sends that part to a server. So the share service cannot read the map. Each person who has the complete link can. A shared map also hides the name of a person who wrote a description: it says "a person". <a href="/privacy">Read more on the privacy page</a>.</p>
+<p>A link in the comment of a pull request is open to each person who can read the pull request: in a public repository, this is everybody. It is off at the start, and it works for 7 days. <a href="/guide/keep-it-current#pull-request-link">A link to the map in the comment</a>.</p>
 <p>A company can host its own service: see <a href="#host">Host your own service</a>.</p>
 </section>
 <section aria-labelledby="file">

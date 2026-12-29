@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: JSON and messages"
 description: "Specifies the JSON result of ikarita map, check, open, hooks, skill and describe field by field, and the table of each error, warning and note of each command and of the hook, with its code, exact text and exit code."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T15:58:59+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:58:41+09:00" }
 ---
 
 This file is the fourth of five files on the commands. It gives the JSON
@@ -244,6 +244,7 @@ repair (audit of M2, finding 22).
 | `usage` | `unshare` with no argument | `"ikarita unshare" needs a link or an identifier` | `For example: ikarita unshare 3q2-7wAAAAC-ASNFZ4mrzQ.` |
 | `usage` | `unshare` with a second argument | `"ikarita unshare" takes one link or identifier and got '<word>'` | `Put a link in single quotes. Run "ikarita unshare --help".` |
 | `usage` | one argument too many | `"ikarita <command>" takes <no argument / one position> and got '<word>'` | for a command with a position (`open`, `share`): `Put a position in single quotes. Run "ikarita <command> --help".`; for a command with no argument (`map`, `check`): `Run "ikarita <command> --help".` |
+| `usage` | `comment --service` with no `--link` | `--service needs --link` | `Run "ikarita comment --help".` |
 | `usage` | two options that cannot go together | `<option> cannot go with <option>`; for `share --list` with a position: `--list cannot go with a position` | `Run "ikarita <command> --help".` |
 | `not-a-repository` | no working folder of git | `the current folder is not inside the working folder of a git repository` | `Run the command inside the repository to map.` |
 | `git-missing` | no `git` on the `PATH` | `the command "git" was not found`; when it is only in a folder of the repository (D1082), `the command "git" is only in a folder of this repository: ikarita runs no program from there` | `Install git 2.31 or later, then run the command again.`, in the second case `Install git 2.31 or later outside of this repository, …` |
@@ -340,6 +341,7 @@ always exits 0 (D73; [Freshness: the hooks](/spec/11a-freshness-hooks.md)).
 | `comment-job-exists` | error (`comment --on`) | another file has the path | `ikarita: .github/workflows/ikarita-comment.yml exists with another text, and ikarita does not write over it. To get the text of this version, delete the file and run "ikarita comment --on" again.` |
 | `comment-job-not-release` | error (`comment --on`) | a build from source | `ikarita: did not write .github/workflows/ikarita-comment.yml: this build of ikarita is not a release, and the job installs its version from crates.io. Run the command with a release.` |
 | `no-comment` | note (`comment`) | the change touches no part of the app | `ikarita: no part of the app changed, so there is no comment.` |
+| `no-link` | warning (`comment --link`) | no shared map was made (D1124) | `ikarita: the comment has no link to the map, it has the command that opens it: <reason>.` |
 | `no-cache-folder` | error | `HOME` is not set | `ikarita: the cache folder of the user cannot be found, because HOME is not set. Set HOME, or write the page with --out <file>.` |
 | `out-is-folder` | error | `--out` names a folder | `ikarita: --out names a folder: <path>. Give the path of a file, for example --out map.html.` |
 | `out-in-map-folder` | error | `--out` is inside `docs/ikarita/` | `ikarita: --out cannot write in docs/ikarita/: ikarita owns this folder. Choose a file outside it.` |

@@ -28,8 +28,8 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 1 relation of a part inside · [`src/commands/comment.rs:11`](../../../../src/commands/comment.rs#L11)
-- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:10`](../../../../src/setup/comment_job.rs#L10)
+- [module `ikarita::commands`](commands.md) · approximate · 2 relations of parts inside · [`src/commands/comment.rs:14`](../../../../src/commands/comment.rs#L14)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:13`](../../../../src/setup/comment_job.rs#L13)
 
 Indirect: 28 more parts, through the parts above.
 

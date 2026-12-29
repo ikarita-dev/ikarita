@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the commands: the common rules"
 description: "Specifies the rules that apply to each command of ikarita: the repository, git, input, network, standard output and standard error, colour, exit codes, the form of the JSON output, options and usage errors, help and version, time limits, and the position text that open and share take."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T04:23:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:58:41+09:00" }
 ---
 
 This file is the first of five files on the commands of the tool. It
@@ -26,7 +26,7 @@ is made from that one value (D30, D62).
 | `ikarita map` | Writes the committed map in `docs/ikarita/` (D57) | yes | no |
 | `ikarita check` | Exits 1 when `docs/ikarita/` is not the map of the code (D57, D68) | yes | no |
 | `ikarita open [position]` | Writes the interactive page and opens it in the browser (D57, D61) | yes | no |
-| `ikarita comment` | Prints the text of a pull request comment; `--on` writes the CI job file that posts it on GitHub (D1048, [37b](/spec/37b-comment-command.md)) | yes | no |
+| `ikarita comment` | Prints the text of a pull request comment; `--on` writes the CI job file that posts it on GitHub, and `--link` adds a link to a shared map (D1048, D1121, [37b](/spec/37b-comment-command.md)) | yes | no |
 | `ikarita skill` | Installs the skill for the developer (D60) | no | no |
 | `ikarita share [position]` | Sends a locked snapshot and prints a link (D82) | yes (not with `--list`) | yes (not with `--list`) |
 | `ikarita unshare <link or identifier>` | Deletes a share now (D85) | no | yes |
@@ -48,8 +48,8 @@ scripts use it as a silent probe: an older tool with no `hook`
 its own binary instead (`11b`, "The hook scripts"). Each version with
 `hook` keeps this exit 0.
 
-`share` and `unshare` are the only commands that use the network (D59,
-D84). The page of `open` (the mode `local`) uses it only after a click on
+`share`, `unshare` and `comment --link` (D1122) are the only commands that
+use the network (D59, D84). The page of `open` (the mode `local`) uses it only after a click on
 its button `Share`, and only to send the locked map to its share service
 (D192). There is no MCP server in v0 (D57).
 
@@ -293,7 +293,7 @@ Commands:
   check              Fail when docs/ikarita/ is not the map of the code
   open [position]    Open the interactive map in the browser
   describe <part>    Write the description of a part in the description file
-  comment            Print the text of a pull request comment; send nothing
+  comment            Print the text of a pull request comment
   share [position]   Send a locked snapshot to a share service; print a link
   unshare <link>     Delete a shared link now
   skill              Install the skill that tells an agent how to use ikarita

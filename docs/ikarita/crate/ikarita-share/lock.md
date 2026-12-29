@@ -29,7 +29,7 @@ None.
 
 ## Used by
 
-- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/commands/share.rs:10`](../../../../src/commands/share.rs#L10)
+- [crate `ikarita`](../ikarita.md) · approximate · 1 relation of a part inside · [`src/commands/share/send.rs:7`](../../../../src/commands/share/send.rs#L7)
 
 ## Neighbours
 

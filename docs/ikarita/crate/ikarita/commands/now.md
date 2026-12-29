@@ -43,9 +43,9 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands::comment`](comment.md) · approximate · `use` line · [`src/commands/comment.rs:8`](../../../../../src/commands/comment.rs#L8)
+- [module `ikarita::commands::comment`](comment.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/comment.rs:11`](../../../../../src/commands/comment.rs#L11)
 - [module `ikarita::commands::open`](open.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`src/commands/open.rs:19`](../../../../../src/commands/open.rs#L19)
-- [module `ikarita::commands::share`](share.md) · approximate · `use` line, path in the code · [`src/commands/share.rs:13`](../../../../../src/commands/share.rs#L13)
+- [module `ikarita::commands::share`](share.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/share.rs:13`](../../../../../src/commands/share.rs#L13)
 
 Indirect: 4 more parts, through the parts above.
 

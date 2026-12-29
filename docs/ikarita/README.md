@@ -83,11 +83,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Languages that the map cannot read
 
-- Shell: 4 files
+- Shell: 5 files
 
 ## Descriptions
 
-0 of 993 parts have no description.
+0 of 996 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

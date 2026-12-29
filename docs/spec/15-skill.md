@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the skill"
 description: "Specifies the skill of ikarita: what it is, its complete text and header, where the command ikarita skill installs it, how the first ikarita map installs it and a later map updates it, and how a new version of the tool updates it."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:58:29+09:00" }
 ---
 
 This file specifies the skill, the text that tells an agent how to use
@@ -122,6 +122,9 @@ needed):
   cloud: also run `ikarita share --days 7 --json`, and write its `link` in
   your reply. Give the link only to the person who asked: each person
   with the complete link can open the map until the link stops.
+- The person wants the map in each pull request comment on GitHub: run
+  `ikarita comment --on --link` only after a yes. Say first who can open it:
+  each reader of the pull request, so in a public repository everybody.
 - Never run `ikarita map` only to show the map: it writes `docs/ikarita/`,
   git hooks, a CI file and `AGENTS.md`. `open` and `share` need no map
   and change no file of the repository.
@@ -213,7 +216,7 @@ style of the repository for the subject.
   person asks: it sets up the map, the hooks, a CI job and this skill.
 ````
 
-The text has 115 lines, the header included (at most 115: the skill stays
+The text has 118 lines, the header included (at most 118: the skill stays
 short; the limit was 100 before the section "Show the map to the person",
 D537). From `0.1.0-alpha.19`, "Write a missing description" has one way,
 `ikarita describe`, so it needs no rule for each language (D590, D591).

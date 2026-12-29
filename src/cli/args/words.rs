@@ -12,7 +12,7 @@ pub(super) fn options(topic: Topic) -> &'static [&'static str] {
     match topic {
         Topic::Map => &["--dry-run", "--no-skill", "--no-agents", "--json"],
         Topic::Check | Topic::Open | Topic::Unshare | Topic::Hooks => &["--json"],
-        Topic::Comment => &["--on", "--short", "--json"],
+        Topic::Comment => &["--on", "--link", "--short", "--json"],
         Topic::Describe => &[
             "--remove",
             "--stale",
@@ -43,7 +43,10 @@ pub(super) fn valued(topic: Topic) -> &'static [(&'static str, &'static str)] {
             ("--service", "https://{name}.dev"),
             ("--since", "HEAD~1"),
         ],
-        Topic::Comment => &[("--since", "origin/main")],
+        Topic::Comment => &[
+            ("--since", "origin/main"),
+            ("--service", "https://{name}.dev"),
+        ],
         Topic::Check => &[("--base", "HEAD~1"), ("--descriptions", "warn")],
         Topic::Describe => &[("--by", "claude-code/claude-opus-5-5")],
         Topic::Map | Topic::Tool | Topic::Hook | Topic::Hooks | Topic::Unshare => &[],
@@ -68,4 +71,18 @@ pub(super) fn only_on(on: bool, since: bool, short: bool) -> Result<(), ErrorMes
         Some((other, _)) => Err(cannot_go_with("comment", "--on", other)),
         None => Ok(()),
     }
+}
+
+/// `usage`: `comment --service` says where the link goes, so it needs one
+/// (37b).
+pub(super) fn only_with_link(link: bool, service: bool) -> Result<(), ErrorMessage> {
+    if link || !service {
+        return Ok(());
+    }
+    Err(ErrorMessage::new(
+        "usage",
+        "--service needs --link",
+        &format!("Run \"{NAME} comment --help\"."),
+        Vec::new(),
+    ))
 }

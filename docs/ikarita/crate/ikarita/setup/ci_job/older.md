@@ -32,7 +32,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita::setup::comment_job`](../comment_job.md) · approximate · `use` line · [`src/setup/comment_job.rs:10`](../../../../../../src/setup/comment_job.rs#L10)
 
 ## Neighbours
 
@@ -40,7 +40,9 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita__setup__ci_Ujob__older["module older"]:::this
+  crate__ikarita__setup__comment_Ujob["module comment_job"]:::outside
   crate__ikarita__setup__ci_Ujob__older -.-> crate__ikarita_model
+  crate__ikarita__setup__comment_Ujob -.-> crate__ikarita__setup__ci_Ujob__older
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

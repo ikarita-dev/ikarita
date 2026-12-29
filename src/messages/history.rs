@@ -78,3 +78,15 @@ pub fn comment_job_not_release(path: &str) -> ErrorMessage {
         ),
     )
 }
+
+/// The warning `no-link`: `comment --link` made no shared map, so the text
+/// has the command that opens the map (D1124).
+#[must_use]
+pub fn no_link(reason: &str) -> Notice {
+    Notice {
+        code: "no-link",
+        message: format!(
+            "the comment has no link to the map, it has the command that opens it: {reason}."
+        ),
+    }
+}

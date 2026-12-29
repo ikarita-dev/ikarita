@@ -30,7 +30,9 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 4 relations of parts inside · [`src/commands/open.rs:27`](../../../../../src/commands/open.rs#L27)
+- [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/cli/help/comment.rs:5`](../../../../../src/cli/help/comment.rs#L5)
+- [module `ikarita::commands`](../commands.md) · approximate · 7 relations of parts inside · [`src/commands/comment/link.rs:17`](../../../../../src/commands/comment/link.rs#L17)
+- [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:15`](../../../../../src/setup/comment_job.rs#L15)
 - [module `ikarita::sharing::answer`](answer.md) · approximate · `use` line · [`src/sharing/answer.rs:6`](../../../../../src/sharing/answer.rs#L6)
 - [module `ikarita::sharing::client`](client.md) · approximate · `use` line · [`src/sharing/client.rs:17`](../../../../../src/sharing/client.rs#L17)
 - [module `ikarita::sharing::record`](record.md) · approximate · `use` line, path in the code · [`src/sharing/record.rs:17`](../../../../../src/sharing/record.rs#L17)
@@ -39,21 +41,4 @@ Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_share("crate ikarita-share · library"):::outside
-  crate__ikarita__commands["module commands"]:::outside
-  crate__ikarita__sharing__address["module address"]:::this
-  crate__ikarita__sharing__answer["module answer"]
-  crate__ikarita__sharing__client["module client"]
-  crate__ikarita__sharing__record["module record"]
-  crate__ikarita__commands -.-> crate__ikarita__sharing__address
-  crate__ikarita__sharing__address -.-> crate__ikarita_model
-  crate__ikarita__sharing__address -.-> crate__ikarita_share
-  crate__ikarita__sharing__answer -.-> crate__ikarita__sharing__address
-  crate__ikarita__sharing__client -.-> crate__ikarita__sharing__address
-  crate__ikarita__sharing__record -.-> crate__ikarita__sharing__address
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

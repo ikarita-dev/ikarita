@@ -46,6 +46,11 @@ pub fn comment_json(facts: &Facts, base: &str, text: Option<&str>) -> Value {
             "noLongerFound": with_methods(&touched.lost),
         },
         "different": touched.differences.iter().map(difference).collect::<Vec<_>>(),
+        "map": {
+            "link": facts.link.map(|link| &link.url),
+            "expires": facts.link.map(|link| &link.expires),
+            "command": text.map(|_| facts.command),
+        },
         "notRead": gaps,
         "unread": {
             "before": unread_words(&touched.unread_before),

@@ -24,33 +24,22 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/comment_job.rs:7`](../../../../../src/setup/comment_job.rs#L7)
-- [module `ikarita::comment`](../comment.md) · approximate · `use` line · [`src/setup/comment_job.rs:10`](../../../../../src/setup/comment_job.rs#L10)
-- [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line · [`src/setup/comment_job.rs:9`](../../../../../src/setup/comment_job.rs#L9)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`src/setup/comment_job.rs:8`](../../../../../src/setup/comment_job.rs#L8)
+- [module `ikarita::comment`](../comment.md) · approximate · `use` line · [`src/setup/comment_job.rs:13`](../../../../../src/setup/comment_job.rs#L13)
+- [module `ikarita::guarded`](../guarded.md) · approximate · `use` line · [`src/setup/comment_job.rs:14`](../../../../../src/setup/comment_job.rs#L14)
+- [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/setup/comment_job.rs:11`](../../../../../src/setup/comment_job.rs#L11)
+- [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/comment_job.rs:12`](../../../../../src/setup/comment_job.rs#L12)
+- [module `ikarita::sharing`](../sharing.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:15`](../../../../../src/setup/comment_job.rs#L15)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/comment.rs:22`](../../../../../src/commands/comment.rs#L22)
+- [module `ikarita::commands`](../commands.md) · approximate · 2 relations of parts inside · [`src/commands/comment/turn_on.rs:13`](../../../../../src/commands/comment/turn_on.rs#L13)
 - [module `ikarita::setup::ci_job`](ci_job.md) · approximate · `use` line, path in the code · [`src/setup/ci_job.rs:16`](../../../../../src/setup/ci_job.rs#L16)
 
 Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita__commands["module commands"]:::outside
-  crate__ikarita__comment["module comment"]:::outside
-  crate__ikarita__setup__ci_Ujob["module ci_job"]
-  crate__ikarita__setup__comment_Ujob["module comment_job"]:::this
-  crate__ikarita__commands -.-> crate__ikarita__setup__comment_Ujob
-  crate__ikarita__setup__ci_Ujob -.-> crate__ikarita__setup__comment_Ujob
-  crate__ikarita__setup__comment_Ujob -.-> crate__ikarita_model
-  crate__ikarita__setup__comment_Ujob -.-> crate__ikarita__comment
-  crate__ikarita__setup__comment_Ujob -.-> crate__ikarita__setup__ci_Ujob
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

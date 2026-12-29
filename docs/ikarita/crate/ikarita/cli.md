@@ -26,15 +26,16 @@ None.
 - [crate `ikarita-exec`](../ikarita-exec.md) · approximate · `use` line · [`src/cli.rs:12`](../../../../src/cli.rs#L12)
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 7 relations of parts inside · [`src/cli.rs:13`](../../../../src/cli.rs#L13)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/cli/args.rs:14`](../../../../src/cli/args.rs#L14)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 11 relations of parts inside · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 12 relations of parts inside · [`src/cli.rs:19`](../../../../src/cli.rs#L19)
 - [module `ikarita::defects`](defects.md) · approximate · `use` line · [`src/cli.rs:20`](../../../../src/cli.rs#L20)
 - [module `ikarita::errors`](errors.md) · approximate · `use` line, and 3 relations of parts inside · [`src/cli.rs:21`](../../../../src/cli.rs#L21)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line · [`src/cli.rs:22`](../../../../src/cli.rs#L22)
 - [module `ikarita::merge_driver`](merge_driver.md) · approximate · `use` line · [`src/cli.rs:23`](../../../../src/cli.rs#L23)
 - [module `ikarita::messages`](messages.md) · approximate · 3 relations of parts inside · [`src/cli/args.rs:9`](../../../../src/cli/args.rs#L9)
 - [module `ikarita::output`](output.md) · approximate · `use` line, path in the code · [`src/cli.rs:24`](../../../../src/cli.rs#L24)
+- [module `ikarita::sharing`](sharing.md) · approximate · 1 relation of a part inside · [`src/cli/help/comment.rs:5`](../../../../src/cli/help/comment.rs#L5)
 
-Indirect: 42 more parts, through the parts above.
+Indirect: 41 more parts, through the parts above.
 
 ## Used by
 
@@ -49,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 3 parts inside, 5 related parts outside and 12 relations.
+This part has 3 parts inside, 6 related parts outside and 13 relations.
 
 ```mermaid
 flowchart TB
@@ -58,6 +59,7 @@ flowchart TB
   crate__ikarita__commands["module commands"]:::outside
   crate__ikarita__errors["module errors"]:::outside
   crate__ikarita__messages["module messages"]:::outside
+  crate__ikarita__sharing["module sharing"]:::outside
   subgraph crate__ikarita__cli ["module cli"]
     crate__ikarita__cli__args["module args"]
     crate__ikarita__cli__help["module help"]
@@ -71,6 +73,7 @@ flowchart TB
   crate__ikarita__cli__help -.-> crate__ikarita_model
   crate__ikarita__cli__help -.-> crate__ikarita__cli__args
   crate__ikarita__cli__help -.-> crate__ikarita__cli__listing
+  crate__ikarita__cli__help -.-> crate__ikarita__sharing
   crate__ikarita__cli__listing -.-> crate__ikarita_model
   crate__ikarita__cli__listing -.-> crate__ikarita__cli__args
   crate__ikarita__commands -.-> crate__ikarita__cli__args
@@ -82,7 +85,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::cli::help`](cli/help.md) · The help texts (10a, 10b), exactly, with the name of the tool from its one definition and the version of the tool. · uses 3, used by 0
+- [module `ikarita::cli::help`](cli/help.md) · The help texts (10a, 10b), exactly, with the name of the tool from its one definition and the version of the tool. · uses 4, used by 0
 
 ### Row 2
 

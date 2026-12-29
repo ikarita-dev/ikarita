@@ -39,7 +39,7 @@ None.
 - [module `ikarita::setup::plan`](plan.md) · approximate · `use` line · [`src/setup/shared.rs:18`](../../../../../src/setup/shared.rs#L18)
 - [module `ikarita::setup::script`](script.md) · approximate · `use` line · [`src/setup/shared.rs:19`](../../../../../src/setup/shared.rs#L19)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

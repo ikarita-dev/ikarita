@@ -1,4 +1,7 @@
-//! `<name> comment` (37a): prints the comment of a pull request, in Markdown. It only prints: it uses no network and writes no file, so a CI job can run it with no token (D1048).
+//! `<name> comment` (37a): prints the comment of a pull request, in Markdown. It writes no file, and it uses the network only with `--link` (D1048, D1122).
+
+mod link;
+mod turn_on;
 
 use std::collections::BTreeSet;
 
@@ -8,23 +11,23 @@ use ikarita_model::Map;
 use super::now::repository_name;
 use super::{Run, code_map_of_tree, readme_path};
 use crate::code_tree::CodeTree;
-use crate::comment::{Facts, Form, comment_json, markdown};
+use crate::comment::{Facts, Form, comment_json, has_text, markdown};
 use crate::description_file::EntryFiles;
 use crate::errors::ErrorMessage;
 use crate::history::{History, addresses_of_map};
-use crate::messages::{
-    comment_job_exists, comment_job_not_release, manifests_unread, no_comment, nothing_to_compare,
-    of_git, write_failed,
-};
+use crate::messages::{manifests_unread, no_comment, nothing_to_compare, of_git};
 use crate::output::json_document;
 use crate::repository::Repository;
-use crate::setup::ci_job::{JobFile, write_job};
-use crate::setup::comment_job::{comment_job_of, comment_job_path};
 use crate::snapshot::name_root_apps;
+pub use turn_on::turn_on;
 
 /// The options of `comment`.
 pub struct Options<'a> {
     pub since: Option<&'a str>,
+    /// Makes the shared map that the text links to.
+    pub link: bool,
+    /// The service of the link, as given.
+    pub service: Option<&'a str>,
     pub short: bool,
     pub json: bool,
 }
@@ -65,10 +68,6 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     let mut now = now?;
     let (before, ways_before) =
         before.unwrap_or_else(|_| Err(crate::messages::internal("the map of a commit failed")))?;
-    for warning in manifests_unread(&now.unread) {
-        run.output.warning(warning);
-    }
-    run.warn_from_files(&now.from_files);
     let (texts, _) = EntryFiles::load(root, &repository.paths)?;
     texts.put_into(&mut now, &code)?;
     let ways_now = addresses_of_map(&now, (root, &code.replies()), &paths)?;
@@ -80,14 +79,31 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
         ways_before: &ways_before,
     });
 
+    // The map of the link gives the same warnings.
+    let has_link = options.link && has_text(&found);
+    if !has_link {
+        for warning in manifests_unread(&now.unread) {
+            run.output.warning(warning);
+        }
+        run.warn_from_files(&now.from_files);
+    }
     let describes = describes(&repository, &now.map);
     name_root_apps(&mut now.map, &repository_name(history.common()));
+    let uncommitted = !history.uncommitted()?.is_empty();
+    let link = if has_link {
+        link::link(run, &repository, options.service, (&base, &commit))
+    } else {
+        None
+    };
+    let command = link::command(run.env, options.since, &base);
     let facts = Facts {
         touched: &found,
         map: &now.map,
         commit: &commit,
-        uncommitted: !history.uncommitted()?.is_empty(),
+        uncommitted,
         describes,
+        link: link.as_ref(),
+        command: &command,
     };
     let text = markdown(
         &facts,
@@ -104,50 +120,6 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     if text.is_none() {
         run.output.note(no_comment());
     }
-    Ok(0)
-}
-
-/// Runs `comment --on`: writes the CI job file that posts the comment on
-/// GitHub (D1047). It never writes over a file.
-///
-/// # Errors
-///
-/// `comment-job-not-release`, `comment-job-exists`, `write-failed`, and the
-/// error of a reader.
-pub fn turn_on(run: &mut Run, json: bool) -> Result<i32, ErrorMessage> {
-    let path = comment_job_path();
-    if !run.release {
-        return Err(comment_job_not_release(&path));
-    }
-    let repository = Repository::open(run.folder, run.env)?;
-    let code = CodeTree::working(&repository);
-    let map = code_map_of_tree(&code, run.search_path())?.map;
-    let root = &repository.root;
-    let text = comment_job_of(root, run.version, &map);
-    let done = write_job(root, &path, &text, false);
-    let is_new = match done.map_err(|error| write_failed(&path, &error))? {
-        JobFile::Written => true,
-        JobFile::Same => false,
-        JobFile::NotWritten => return Err(comment_job_exists(&path)),
-    };
-    let what = if is_new {
-        format!("Wrote {path}. Commit it to turn the comment on.")
-    } else {
-        format!("The comment is on already: {path} has this text.")
-    };
-    run.output.result(&if json {
-        let value = serde_json::json!({ "path": path, "written": is_new });
-        json_document("commentJob", &value)
-    } else {
-        format!(
-            "{what}
-On GitHub, each pull request gets one comment: what changed, and the URLs to check.
-The comment is updated at each push. For a fork, the text is in the summary of the job.
-The job that can write sees no code; the job that reads the code cannot write.
-To turn the comment off, delete the file.
-"
-        )
-    });
     Ok(0)
 }
 

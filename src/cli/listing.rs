@@ -62,7 +62,7 @@ pub const COMMANDS: &[Listed] = &[
         name: "comment",
         topic: Topic::Comment,
         usage: "",
-        summary: "Print the text of a pull request comment; send nothing",
+        summary: "Print the text of a pull request comment",
         examples: &[(
             "comment --since main",
             "what a branch changes, and what uses it",
@@ -176,7 +176,7 @@ mod tests {
         assert_eq!(
             command_lines(),
             format!(
-                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  open [position]    Open the interactive map in the browser\n  describe <part>    Write the description of a part in the description file\n  comment            Print the text of a pull request comment; send nothing\n  share [position]   Send a locked snapshot to a share service; print a link\n  unshare <link>     Delete a shared link now\n  skill              Install the skill that tells an agent how to use {NAME}\n  hooks              Add the git hooks of {NAME} where git looks for hooks\n  hook <event>       Only for the git hooks that {NAME} installs\n"
+                "  map                Write the map of the code to docs/{NAME}/\n  check              Fail when docs/{NAME}/ is not the map of the code\n  open [position]    Open the interactive map in the browser\n  describe <part>    Write the description of a part in the description file\n  comment            Print the text of a pull request comment\n  share [position]   Send a locked snapshot to a share service; print a link\n  unshare <link>     Delete a shared link now\n  skill              Install the skill that tells an agent how to use {NAME}\n  hooks              Add the git hooks of {NAME} where git looks for hooks\n  hook <event>       Only for the git hooks that {NAME} installs\n"
             )
         );
         assert!(example_lines().starts_with(&format!(

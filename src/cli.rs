@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use ikarita_exec::Waiting;
 use ikarita_model::NAME;
 
-use crate::commands::comment::{self, comment};
+use crate::commands::comment::{self, comment, turn_on};
 use crate::commands::describe::describe;
 use crate::commands::open::{Options, Way, background::start, open};
 use crate::commands::share::{self, list, share};
@@ -137,13 +137,27 @@ pub fn run(context: Context) -> i32 {
                     };
                     (open(&mut run, options), json)
                 }
-                Command::Comment { on: true, json, .. } => (comment::turn_on(&mut run, json), json),
                 Command::Comment {
-                    since, short, json, ..
+                    on,
+                    link,
+                    service,
+                    since,
+                    short,
+                    json,
                 } => {
-                    let since = since.as_deref();
-                    let options = comment::Options { since, short, json };
-                    (comment(&mut run, &options), json)
+                    let options = comment::Options {
+                        since: since.as_deref(),
+                        link,
+                        service: service.as_deref(),
+                        short,
+                        json,
+                    };
+                    let done = if on {
+                        turn_on(&mut run, &options)
+                    } else {
+                        comment(&mut run, &options)
+                    };
+                    (done, json)
                 }
                 Command::Describe(options) => {
                     (describe(&mut run, &options, terminal), options.json)

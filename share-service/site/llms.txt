@@ -90,6 +90,12 @@ Run each command in a folder of the git repository.
 - `{{NAME}} share --days 7 --json`: sends a locked map to
   https://{{NAME}}.dev and prints one JSON document. Its key `link` opens
   the map for 7 days.
+- `{{NAME}} comment --on`: writes a GitHub job that keeps one comment in each
+  pull request: what changed, and the URLs to check. With `--link`, each push
+  also sends a locked map to https://{{NAME}}.dev, and the comment has its link
+  for 7 days. Each person who can read the pull request can open it: in a
+  public repository, this is everybody. Use `--link` only when the person
+  knows this and says yes.
 - `{{NAME}} map`: writes the map to docs/{{NAME}}/, installs git hooks, and
   writes a CI job and a block of rules in AGENTS.md. Run it only when the
   person asks to set up the map in the repository.

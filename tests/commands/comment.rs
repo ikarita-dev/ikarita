@@ -59,8 +59,12 @@ fn a_ci_job_and_the_branch_of_a_person_give_the_same_change() {
     // The checkout of a CI job is the merge of the pull request.
     repo.git(&["checkout", "-q", "main"]);
     repo.git(&["merge", "-q", "--no-ff", "--no-verify", "-m", "m", "work"]);
-    let merge = repo.run(&["comment"]);
+    // GitHub gives the name of the branch that gets the change.
+    let merge = repo.run_with(&["comment"], &[("GITHUB_BASE_REF", &"main".into())]);
     assert_eq!(text(&merge), said);
+    assert!(said.contains(
+        "\nTo see this change on the map, run `ikarita open --since main` in this branch.\n"
+    ));
 }
 
 #[test]

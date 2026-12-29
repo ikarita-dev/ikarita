@@ -19,7 +19,7 @@ use crate::guarded::{has_bytes, read_inside};
 use crate::ignored::leave_out_ignore_file;
 use crate::repository::Repository;
 use crate::setup::ci_job::{go_mod_of, job_paths, job_text, raised_text};
-use crate::setup::comment_job::{comment_job_of, comment_job_path};
+use crate::setup::comment_job::{comment_job_path, links_of};
 
 /// What this run of `map` made.
 pub(super) struct Made<'a> {
@@ -192,10 +192,16 @@ fn is_of_tool(run: &Run, repository: &Repository, made: &Made, path: &str) -> bo
         .flatten()
         .and_then(|hash| git.blob(root, &hash).ok())
         .and_then(|bytes| String::from_utf8(bytes).ok());
+    // Each form of the comment, with or without the link (D1121).
+    let is_own = |text: &String| links_of(text).is_some();
+    if path == comment_job_path() && head.as_ref().is_none_or(is_own) {
+        let disk = read_inside(root, path).ok();
+        let disk = disk.and_then(|bytes| String::from_utf8(bytes).ok());
+        return disk.is_some_and(|text| is_own(&text));
+    }
     let written = if is_job {
         match &head {
             Some(text) => raised_text(text, run.version),
-            None if path == comment_job_path() => Some(comment_job_of(root, run.version, made.map)),
             None => Some(job_text(run.version, go_mod_of(root, made.map).as_deref())),
         }
     } else {

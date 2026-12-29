@@ -16,7 +16,7 @@ use super::safe_write::{writable_place, write_file};
 use super::comment_job;
 use crate::guarded::{has_bytes, read_inside};
 
-mod older;
+pub(super) mod older;
 
 /// The path of the CI job file, from the root.
 #[must_use]

@@ -10,6 +10,7 @@ mod commands {
     pub mod check;
     pub mod comment;
     pub mod comment_job;
+    pub mod comment_link;
     pub mod comment_post;
     pub mod executable;
     pub mod fleet;

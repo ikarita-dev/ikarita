@@ -37,10 +37,12 @@ Indirect: 45 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](commands.md) · approximate · 14 relations of parts inside · [`src/commands/open.rs:27`](../../../../src/commands/open.rs#L27)
+- [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/help/comment.rs:5`](../../../../src/cli/help/comment.rs#L5)
+- [module `ikarita::commands`](commands.md) · approximate · 19 relations of parts inside · [`src/commands/comment/link.rs:17`](../../../../src/commands/comment/link.rs#L17)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:15`](../../../../src/serve/routes.rs#L15)
+- [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:15`](../../../../src/setup/comment_job.rs#L15)
 
-Indirect: 27 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 
@@ -48,7 +50,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 4 parts inside, 9 related parts outside and 24 relations.
+This part has 4 parts inside, 11 related parts outside and 26 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -61,5 +63,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::sharing::address`](sharing/address.md) · The address of a share service (14a, "The address of the service"): the default, the option and the variable, the check and the normalised form; and the argument of `unshare`: a shared link or an identifier (14c, "unshare"). · uses 2, used by 4
+- [module `ikarita::sharing::address`](sharing/address.md) · The address of a share service (14a, "The address of the service"): the default, the option and the variable, the check and the normalised form; and the argument of `unshare`: a shared link or an identifier (14c, "unshare"). · uses 2, used by 6
 - [module `ikarita::sharing::client`](sharing/client.md) · The requests of `share` and `unshare` to the share service (14c, "The request"): `ureq` with rustls, its `ring` provider and the root certificates of the system (16d). · uses 4, used by 3

@@ -36,7 +36,7 @@ Indirect: 48 more parts, through the parts above.
 
 - [module `ikarita::agents`](agents.md) · approximate · `use` line · [`src/agents.rs:25`](../../../../src/agents.rs#L25)
 - [module `ikarita::cli`](cli.md) · approximate · `use` line, path in the code · [`src/cli.rs:24`](../../../../src/cli.rs#L24)
-- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 12 relations of parts inside · [`src/commands.rs:37`](../../../../src/commands.rs#L37)
+- [module `ikarita::commands`](commands.md) · approximate · `use` line, and 13 relations of parts inside · [`src/commands.rs:37`](../../../../src/commands.rs#L37)
 - [module `ikarita::description_file`](description_file.md) · approximate · 1 relation of a part inside · [`src/description_file/keep.rs:22`](../../../../src/description_file/keep.rs#L22)
 - [module `ikarita::descriptions`](descriptions.md) · approximate · `use` line · [`src/descriptions.rs:24`](../../../../src/descriptions.rs#L24)
 - [module `ikarita::hook`](hook.md) · approximate · `use` line, and 1 relation of a part inside · [`src/hook.rs:19`](../../../../src/hook.rs#L19)

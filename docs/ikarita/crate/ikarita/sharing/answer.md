@@ -34,7 +34,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/share.rs:24`](../../../../../src/commands/share.rs#L24)
+- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/share/result.rs:9`](../../../../../src/commands/share/result.rs#L9)
 
 ## Neighbours
 

@@ -97,9 +97,8 @@ fn unquoted(text: &str) -> Option<String> {
     None
 }
 
-/// The text of the tool for the version, when `text` is exactly the
-/// older text for its own version and its own `go.mod`.
-pub(super) fn upgraded(text: &str, version: &str) -> Option<String> {
+/// The version and the `go.mod` that a text of the tool has.
+pub(in crate::setup) fn values(text: &str) -> Option<(&str, Option<String>)> {
     let key = version_key();
     let old_version = text
         .lines()
@@ -109,6 +108,13 @@ pub(super) fn upgraded(text: &str, version: &str) -> Option<String> {
         Some(rest) => Some(unquoted(rest)?),
         None => None,
     };
+    Some((old_version, go_mod))
+}
+
+/// The text of the tool for the version, when `text` is exactly the
+/// older text for its own version and its own `go.mod`.
+pub(super) fn upgraded(text: &str, version: &str) -> Option<String> {
+    let (old_version, go_mod) = values(text)?;
     let go_mod = go_mod.as_deref();
     (older_text(old_version, go_mod) == text
         || [alpha_9_first_line(), alpha_10_first_line()]

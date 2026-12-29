@@ -31,13 +31,13 @@ None.
 - [module `ikarita::setup::comment_job`](comment_job.md) · approximate · `use` line, path in the code · [`src/setup/ci_job.rs:16`](../../../../../src/setup/ci_job.rs#L16)
 - [module `ikarita::setup::safe_write`](safe_write.md) · approximate · `use` line · [`src/setup/ci_job.rs:14`](../../../../../src/setup/ci_job.rs#L14)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/comment.rs:21`](../../../../../src/commands/comment.rs#L21)
+- [module `ikarita::commands`](../commands.md) · approximate · 3 relations of parts inside · [`src/commands/comment/turn_on.rs:12`](../../../../../src/commands/comment/turn_on.rs#L12)
 - [module `ikarita::hook`](../hook.md) · approximate · 2 relations of parts inside · [`src/hook/job.rs:17`](../../../../../src/hook/job.rs#L17)
-- [module `ikarita::setup::comment_job`](comment_job.md) · approximate · `use` line · [`src/setup/comment_job.rs:9`](../../../../../src/setup/comment_job.rs#L9)
+- [module `ikarita::setup::comment_job`](comment_job.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/setup/comment_job.rs:11`](../../../../../src/setup/comment_job.rs#L11)
 
 Indirect: 8 more parts, through the parts above.
 
@@ -67,15 +67,17 @@ flowchart TB
 
 ## Inside
 
-This part has 1 part inside, 1 related part outside and 1 relation.
+This part has 1 part inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita__setup__comment_Ujob["module comment_job"]:::outside
   subgraph crate__ikarita__setup__ci_Ujob ["module ci_job"]
     crate__ikarita__setup__ci_Ujob__older["module older"]
   end
   crate__ikarita__setup__ci_Ujob__older -.-> crate__ikarita_model
+  crate__ikarita__setup__comment_Ujob -.-> crate__ikarita__setup__ci_Ujob__older
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -83,4 +85,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita::setup::ci_job::older`](ci_job/older.md) · The older texts of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of 0.1.0-alpha.9 to 0.1.0-alpha.18, which is the text of now with another first line (D590). · uses 1, used by 0
+- [module `ikarita::setup::ci_job::older`](ci_job/older.md) · The older texts of the CI job file (D343): the text that each version of the tool from 0.1.0-alpha.2 to 0.1.0-alpha.8 wrote, and the text of 0.1.0-alpha.9 to 0.1.0-alpha.18, which is the text of now with another first line (D590). · uses 1, used by 1

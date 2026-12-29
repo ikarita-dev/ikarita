@@ -1,10 +1,10 @@
 ---
 type: Spec
 title: "ikarita spec 37a — a comment in the pull request"
-description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map with its own yes, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
+description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map, which is off at the start, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T22:26:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:57:28+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -15,7 +15,8 @@ gives this answer only to a person who runs ikarita.
 
 The owner said yes to the feature on 2026-12-26. The lead decided the form below
 on 2026-12-27; the owner has not confirmed the decisions D1040 to D1057. The command and the
-CI job of GitHub are built ([37b](/spec/37b-comment-command.md)). No comment was written on GitHub yet.
+CI job of GitHub are built ([37b](/spec/37b-comment-command.md)). The first real comment is in the public example app, since
+2026-12-28. No link was made on GitHub yet.
 
 The comment says **URL**, and not "address" as the page does: the reader has never seen
 ikarita (D1053).
@@ -149,8 +150,7 @@ It writes `.github/workflows/ikarita-comment.yml`, says what the file does, and 
 no question. The person commits the file. To turn it off, delete the file.
 ikarita never overwrites a file that a person changed.
 
-- **(D1048)** `ikarita comment` only prints, so D84 stays: only `share` and `unshare` use the
-  network.
+- **(D1048)** `ikarita comment` only prints. It uses the network only with `--link` (D1122).
 - **(D1056)** One job reads the code and can only read. Another job writes the comment and
   has no code. No key and no secret is necessary.
 - **(D1049)** One comment, updated at each push. The job finds it by its hidden first
@@ -163,18 +163,40 @@ still do.
 
 ## The link to the map
 
-**(D1050)** The link is **not in the first release**. A shared map sends a
-locked copy to ikarita.dev, and the key is in the link. Each person who can read the pull
-request can then open the map: in a public repository this is everyone. It
-needs its own yes, `ikarita comment --on --link`, which prints this fact and writes
-one more line in the file.
+**(D1050, D1121)** The comment can have a link that opens the change on the map. A reader who never
+installed ikarita then sees the picture, also on a phone. The owner accepted this text on 2026-12-29,
+and the docs for users say it with these words:
 
-Two problems must have an answer first:
+> GitHub sends a locked map to ikarita.dev at each push. ikarita.dev cannot read it, because the
+> key is only in the link. Each person who can read the pull request can open the map. In a public
+> repository, this is everybody. In a private one, it is only your team. So the link is off at the
+> start. The owner of a repository turns it on one time. When the link is off, the comment shows
+> the command `ikarita open --since main`.
 
-- Each push makes a new shared map, and the runner forgets the key that deletes it.
-  The map then stays until its last day. The proposal is `--days 7`.
-- An old comment has a link that no longer opens. The line must say the last
-  day of the map.
+```text
+ikarita comment --on --link
+```
+
+It prints this fact, then writes the job with the link. `ikarita comment --on` alone writes the job
+with no link. Each of the two changes the file of the other one, when no person changed it.
+
+| The link | What the comment has |
+| --- | --- |
+| On | Below the first sentence: `[See this change on the map](…). The link works until 5 January 2027.` It opens the view Change, compared with the base of the pull request |
+| Off, or no link could be made | Above the small last line: ``To see this change on the map, run `ikarita open --since main` in this branch.`` |
+
+- **(D1122) `ikarita comment --link` makes the shared map.** Without `--link`, `comment` uses no
+  network, as before (D1048). A change of no part makes no comment and no shared map.
+- **(D1123) A map of a comment stops after 7 days**, and the comment says the last day (UTC). A map of
+  an older push stays until its own last day. To stop it before, a later run needs the key that
+  deletes it. There is no safe place for this key: a comment, a log, a summary and an artifact are
+  open to each person who can read the pull request, and GitHub says to keep no secret in the cache of
+  Actions. A secret of the repository would be one more thing to set up, and a job cannot write one.
+- **(D1124) The comment never fails because of the link.** When the service does not answer, refuses,
+  or needs more than 60 seconds, the comment has the command, and the summary of the job has the
+  reason.
+- The name of the base branch comes from GitHub. A name with a sign that a shell could read is not
+  in the command: then the command has the commit of the base.
 
 # A pull request from a fork
 
@@ -251,7 +273,7 @@ Each step can be released alone.
 | 4, waits for the owner | The first real comment. Try it on ikarita itself and on one public Rails, Go and Rust repository. Then promote it | small |
 | 5, after feedback | The changed functions for Go, then Rails, then Next.js: the first sentence says `run the changed code` | large, one release for each |
 | 6, after feedback | `routes!(…)` of utoipa-axum | medium |
-| 7, when the owner says yes | The link to the map, when the two problems have an answer | medium |
+| 7, built | The link to the map (D1121 to D1124) | medium |
 
 Steps 1 to 4 are enough to promote ikarita. Step 5 gives the most to the reader after that.
 
