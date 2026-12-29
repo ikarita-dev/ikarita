@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:29:32+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T12:37:14+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -448,7 +448,9 @@ commit hash. The workflow can only read the repository
 normal speed, and the machine can be 1.5 times slower. The jobs `browser`
 have 45 minutes: WebKit needs 23. The step that installs the browser stops each
 try after 5 minutes and tries two times: a download hung for 30 minutes on
-2026-12-29. The jobs:
+2026-12-29. The second try waits, at most 5 minutes, until the `apt-get` of the
+first one ended: the limit does not stop it, and it holds the lock of the
+packages. The jobs:
 
 | Job | Runner | Steps |
 | --- | --- | --- |

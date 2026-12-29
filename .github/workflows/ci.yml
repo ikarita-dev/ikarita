@@ -226,12 +226,16 @@ jobs:
       - run: npm ci
         working-directory: tests/browser
       # The download hung one time for the 30 minutes of the job: each try
-      # stops after 5 minutes, and there are two.
+      # stops after 5 minutes, and there are two. The limit ends npx, but not
+      # the apt-get that runs as root: with a slow mirror it goes on and holds
+      # the lock of the packages. So the second try waits for its end, at
+      # most 5 minutes. The brackets keep pgrep from finding this wait itself.
       - name: Install the browser of Playwright
-        timeout-minutes: 12
+        timeout-minutes: 17
         run: |
           install() { timeout -k 10 300 npx playwright install --with-deps ${{ matrix.browser }}; }
-          install || install
+          wait_for_packages() { timeout 300 bash -c 'while pgrep -f "apt-ge[t]" > /dev/null; do sleep 2; done'; }
+          install || { wait_for_packages || true; install; }
         working-directory: tests/browser
       - run: npm test -- ${{ matrix.projects }}
         working-directory: tests/browser
