@@ -15,6 +15,7 @@
 use ikarita_model::NAME;
 
 mod comments;
+mod later;
 mod modes;
 pub mod phone;
 mod policy;
@@ -63,6 +64,7 @@ macro_rules! listed {
 const SCRIPT: &[(&str, &str)] = listed!(
     "js/dom.js",
     "js/words.js",
+    "js/known.js",
     "js/marks.js",
     "js/data.js",
     "js/lock.js",
@@ -93,6 +95,7 @@ const SCRIPT: &[(&str, &str)] = listed!(
     "js/usedfor.js",
     "js/limits.js",
     "js/card.js",
+    "js/cardframe.js",
     "js/copy.js",
     "js/shared.js",
     "js/sendshare.js",
@@ -145,20 +148,17 @@ pub fn style(version: &str) -> String {
 /// list (16a, D335), with no comment line (D785).
 #[must_use]
 pub fn script(version: &str, mode: Mode) -> String {
-    script_without(version, |path| mode.left_out().contains(&path))
-}
-
-/// The joined script without the files that `is_left_out` names.
-fn script_without(version: &str, is_left_out: impl Fn(&str) -> bool) -> String {
-    let joined: String = SCRIPT
-        .iter()
-        .filter(|(path, _)| !is_left_out(path))
-        .map(|(_, text)| *text)
-        .collect();
     format!(
         "\"use strict\";\n(function () {{\n{}}})();\n",
-        named(&comments::script(&joined), version)
+        joined_script(version, |path| !mode.left_out().contains(&path))
     )
+}
+
+/// The joined text of the script files that `is_held` names.
+fn joined_script(version: &str, is_held: impl Fn(&str) -> bool) -> String {
+    let files = SCRIPT.iter().filter(|(path, _)| is_held(path));
+    let joined: String = files.map(|(_, text)| *text).collect();
+    named(&comments::script(&joined), version)
 }
 
 /// The snapshot in the data block of a local page (12a): each `<` of the
@@ -241,19 +241,20 @@ fn page(
     } else {
         Mode::File
     };
-    let script = script_without(version, |path| {
+    let is_held = |path: &str| {
         if key.is_some() && path == served::ONLY_SERVED {
-            return false;
+            return true;
         }
-        mode.left_out().contains(&path) || (key.is_some() && served::NEXT_TO_PAGE.contains(&path))
-    });
-    let script = policy::inline_text(&format!("\n{script}"));
+        !mode.left_out().contains(&path) && !(key.is_some() && served::NEXT_TO_PAGE.contains(&path))
+    };
+    let (first, later) = later::scripts(version, is_held);
+    let (script, later) = (policy::inline_text(&first), policy::inline_text(&later));
     let connect = if key.is_some() {
         Some("'self'")
     } else {
         service
     };
-    let mut content = policy::policy(&[&ground, &script], &[&style], connect);
+    let mut content = policy::policy(&[&ground, &script, &later], &[&style], connect);
     if key.is_some() {
         // The edit of a description comes from the server itself (D526).
         // An empty icon: a browser asks no icon of the server (Firefox
@@ -295,7 +296,13 @@ fn page(
         .replace("{{POLICY}}", &head)
         .replace("{{GROUND}}", &format!("<script>{ground}</script>"))
         .replace("{{STYLE}}", &format!("<style>{style}</style>{link}"))
-        .replace("{{SCRIPT}}", &format!("{tag}<script>{script}</script>"));
+        .replace(
+            "{{SCRIPT}}",
+            &format!(
+                "{}{later}</script>\n{tag}<script>{script}</script>",
+                later::BLOCK
+            ),
+        );
     // The data goes in last, so that no text of the data is read as a
     // token. The data block is not a script that runs, so the policy
     // needs no hash for it.

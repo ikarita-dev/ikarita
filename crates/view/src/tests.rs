@@ -7,6 +7,8 @@ use std::path::Path;
 
 use ikarita_model::{FORMAT, NAME};
 
+use super::later::{ALL_AT_START, BLOCK};
+
 use super::{Mode, all_scripts, local_page, script, script_files, style, style_files};
 
 fn files_in(folder: &str) -> Vec<String> {
@@ -186,8 +188,11 @@ fn the_order_of_the_file_follows_12a() {
         "<script type=\"application/json\" id=\"{NAME}-data\">"
     ));
     assert!(at("<header class=\"bar\">") < data);
-    assert!(data < at("<script>\n\"use strict\";\n(function () {"));
-    assert_eq!(page.matches("<script").count(), 3);
+    // The later code is there before the script that starts it.
+    let later = at(&format!("{BLOCK}\n\"use strict\";\n"));
+    assert!(data < later);
+    assert!(later < at(&format!("<script>\n{ALL_AT_START}\n\"use strict\";\n")));
+    assert_eq!(page.matches("<script").count(), 4);
     assert_eq!(page.matches("<style").count(), 1);
     let without_data = page.replace("{{NAME}}\",", "");
     assert!(!without_data.contains("{{"), "a token stays");
@@ -197,7 +202,7 @@ fn the_order_of_the_file_follows_12a() {
 fn no_text_of_the_data_ends_its_block_or_becomes_a_token() {
     let page = page();
     assert!(page.contains("\\u003c/script>\\u003cscript>alert(1)\\u003c/script> {{NAME}}"));
-    assert_eq!(page.matches("</script>").count(), 3);
+    assert_eq!(page.matches("</script>").count(), 4);
     assert!(!style("0.1.0").contains("</style"));
     assert!(!all_scripts("0.1.0").contains("</script"));
     assert!(!all_scripts("0.1.0").contains("<!--"));

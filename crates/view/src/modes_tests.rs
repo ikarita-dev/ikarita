@@ -68,6 +68,15 @@ fn each_left_out_file_is_a_script_file() {
 }
 
 #[test]
+fn the_later_code_is_a_list_of_script_files_and_no_part_that_only_one_page_has() {
+    let all = script_files();
+    for path in crate::later::FILES {
+        assert!(all.contains(path), "{path}");
+        assert!(!Mode::ALL.iter().any(|mode| mode.left_out().contains(path)));
+    }
+}
+
+#[test]
 fn no_mode_names_a_function_or_a_constant_that_it_does_not_hold() {
     for mode in Mode::ALL {
         let held: Vec<&str> = script_files()
@@ -113,10 +122,15 @@ fn each_page_holds_the_code_of_its_button_share() {
 }
 
 /// The bytes of the inline script and style blocks of a local page,
-/// without the data block, as the browser test counts them.
+/// without the data block, as the browser test counts them, also the later
+/// code.
 fn inline_code(page: &str) -> usize {
     let mut bytes = 0;
-    for (open, close) in [("<script>", "</script>"), ("<style>", "</style>")] {
+    for (open, close) in [
+        ("<script>", "</script>"),
+        (crate::later::BLOCK, "</script>"),
+        ("<style>", "</style>"),
+    ] {
         for (at, _) in page.match_indices(open) {
             let start = at + open.len();
             bytes += page[start..].find(close).expect("the end of a block");

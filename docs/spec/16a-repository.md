@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:40:19+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:54:09+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -193,8 +193,11 @@ files of one view (D84, D335).
 - The script and the style are in several files of at most 350 lines
   each (D119). `crates/view/src/lib.rs` lists them in one fixed order, and
   joins them at build time with `concat!` and `include_str!`. The joined
-  script is `"use strict";` and one function that runs at once, with the
-  files inside it in the order of the list. A test checks that each file
+  script of the view of the service is `"use strict";` and one function that
+  runs at once, with the files inside it in the order of the list. A page of
+  the tool has two joined scripts, each with `"use strict";`: the later code
+  (`FILES` in `later.rs`), and then the other files with the start (D1142,
+  [12g](/spec/12g-page-grounds-tests.md)). A test checks that each file
   of `files/js/` and `files/css/` is in the list exactly one time.
 - The source keeps its comments. Each delivery, and the files that only the
   local server sends, leave out the complete comment lines (D785). A
@@ -232,7 +235,7 @@ files of one view (D84, D335).
 | `{{GROUND}}` | `<script>` with the text of `ground.js` | `<script src="/v/<v>/ground.js"></script>` |
 | `{{STYLE}}` | `<style>` with the joined style | `<link rel="stylesheet" href="/v/<v>/view.css">` |
 | `{{DATA}}` | the data block of `12a`, with the snapshot | nothing |
-| `{{SCRIPT}}` | `<script>` with the joined script of the mode `local` or `file` | `<script src="/v/<v>/view.js"></script>`, the joined script of the mode `shared` |
+| `{{SCRIPT}}` | the block of the later code, then `<script>` with the other files of the mode `local` or `file` | `<script src="/v/<v>/view.js"></script>`, the joined script of the mode `shared` |
 
 - So the view of the service is six files: `view.html`, `ground.js`,
   `view.css`, `view.js`, `phone.css` and `phone.js`. `ground.js` also has
@@ -412,7 +415,7 @@ The libraries of the tool and of the service, the allowed licences and
 | D63, D65 | The workspace; The crates (licence files) |
 | D74, D76 | The crates (one crate for each reader, its boundary) |
 | D77 | The tree of folders (`testdata/examples/`) |
-| D84 | The view |
+| D84, D1142 | The view |
 | D86, D87 | The share service |
 | D91 | The view |
 | D105 | The introduction (the place of this file) |

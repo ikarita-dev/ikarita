@@ -38,12 +38,11 @@
 .row .why { flex: 1 1 0; min-width: 0; font-size: 11px; color: var(--quiet); }
 .row.bare:not(:hover, .lit, .selected) .name { color: var(--quiet); }
 .row.file:not(:hover, :focus) .why { display: none; }
-.row.outside { margin-top: 8px; border-top: 1px solid var(--line); }
+.row.outside { margin-top: 8px; border-top: var(--rule); }
 .row.repository .name { font-weight: 600; }
 .repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev { width: 12px; font-size: 14px; line-height: 16px; text-align: center; transition: transform 0.12s; }
 .chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
-.chev.turned { transform: rotate(90deg); }
 .icon { overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }
@@ -62,7 +61,7 @@
 .row:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
 
 /* Where the text of a file shows (34a). */
-.tree-say:not(:empty) { position: sticky; bottom: -20px; margin: 10px 0 -16px; padding: 9px 14px 14px; border-top: 1px solid var(--line); background: var(--chrome); font-size: 12px; color: var(--quiet); }
+.tree-say:not(:empty) { position: sticky; bottom: -20px; margin: 10px 0 -16px; padding: 9px 14px 14px; border-top: var(--rule); background: var(--chrome); font-size: 12px; color: var(--quiet); }
 
 /* A mark in a row (12c, "The marks in the tree"). */
 .tmark {

@@ -89,7 +89,6 @@ const boxShape = ({ width, height }, r = 2.5) => pathNode('shape', rounded(width
 // The arrow head: a triangle with its tip at the arrow point (12b).
 function arrowHead(arrow) {
   const { x, y, direction } = arrow;
-  if (direction === 'down') return `M${x} ${y}l-4.2 -7.5h8.4Z`;
-  if (direction === 'up') return `M${x} ${y}l-4.2 7.5h8.4Z`;
-  return `M${x} ${y}l${direction === 'left' ? '' : '-'}7.5 -4.2v8.4Z`;
+  const back = `${/down|right/.test(direction) ? '-' : ''}7.5`;
+  return `M${x} ${y}l${/down|up/.test(direction) ? `-4.2 ${back}h` : `${back} -4.2v`}8.4Z`;
 }

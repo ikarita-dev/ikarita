@@ -2,7 +2,7 @@
    three areas", "The line of facts", "The size of the picture"). */
 .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 256px minmax(0, 1fr); }
 .main.no-aside { grid-template-columns: minmax(0, 1fr); }
-.aside { min-height: 0; overflow-y: auto; padding: 10px 0 16px; background: var(--chrome); border-right: 1px solid var(--line); }
+.aside { min-height: 0; overflow-y: auto; padding: 10px 0 16px; background: var(--chrome); border-right: var(--rule); }
 .aside-label { margin: 2px 14px 6px; }
 
 /* The dot grid moves with the picture: camera.js sets the step and the
@@ -14,8 +14,7 @@
   overflow: hidden;
   background-color: var(--bg);
   background-image: radial-gradient(circle at center, var(--dot) 1.1px, transparent 1.5px);
-  background-size: var(--dot-step, 20px) var(--dot-step, 20px);
-  background-position: var(--dot-x, 0) var(--dot-y, 0);
+  background-size: 20px 20px;
 }
 .map { inset: 0; display: block; width: 100%; height: 100%; cursor: grab; user-select: none; -webkit-user-select: none; }
 .map.moving { cursor: grabbing; }
@@ -23,7 +22,7 @@
    D170): a border inside the stage that takes no pointer. */
 .stage.active::after { content: ""; position: absolute; inset: 0; z-index: 6; border: 2px solid var(--accent); pointer-events: none; }
 
-.facts { left: 0; right: 0; bottom: 0; gap: 12px; height: 32px; padding: 0 200px 0 14px; background: var(--chrome); border-top: 1px solid var(--line); font-size: 12px; }
+.facts { left: 0; right: 0; bottom: 0; gap: 12px; height: 32px; padding: 0 200px 0 14px; background: var(--chrome); border-top: var(--rule); font-size: 12px; }
 .facts .facts-text { min-width: 0; white-space: nowrap; }
 
 .size { right: 8px; bottom: 4px; gap: 6px; }

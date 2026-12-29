@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T23:33:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -970,6 +970,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1139 | 2026-12-29 | **The path of a request in Python comes in four small releases** ([33k](/spec/33k-request-map-python.md), I48): FastAPI with SQL text, then the tables of SQLAlchemy and SQLModel, then Django, then Flask. Five of nine public FastAPI apps have SQLAlchemy or SQLModel. Step 1 may be released alone when an app with an ORM says that its tables are not read yet, and never `0 tables`. The owner said yes to the plan; the lead decided the order. |
 | D1140 | 2026-12-29 | **A way in is a file that puts addresses into an app that a program of the repository starts, and the picture shows each one** ([33k](/spec/33k-request-map-python.md)). `huggingface/msgboard` has two: `server.py`, which `msgboard serve` starts, and `space/`, which starts the same app and adds twelve addresses. One way in alone gave a false first picture. Each URL counts at one way in only. When no program is found, each app that no other app holds is a way in, and the map says that it found no program. Decided by the lead; the owner has not confirmed it. |
 | D1141 | 2026-12-29 | **A function given as a value is a step only as an argument of a call in a followed function** ([33k](/spec/33k-request-map-python.md)): `db.write(store.mark_all_read, …)`. A function that is only in a list or a set is no step, else each write would reach each function of the list. The card says `can`. Decided by the lead; the owner has not confirmed it. |
+| D1142 | 2026-12-30 | **The page reads the code that the first picture does not need after the first picture** ([12g](/spec/12g-page-grounds-tests.md)). The time of the first picture of `example-fleet` grew a little in many releases: 280 ms on the normal machine, and one CI was at 304 ms, over the limit of 300 ms of D339. The largest step was `0.1.0-alpha.49`, where the first picture became the app itself (D1085). The code of the cards, the ways, the marks and the legend is now in a block that the page starts after the first frame or before the first action. When that block does not start, the page says so and shows no map. The dots of the stage no longer change a CSS variable that every element inherits. The page takes 249 ms, 0.96 of the reference page (before: 1.08). The limit, the reference page and the test stay. The view of the share service stays one script. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

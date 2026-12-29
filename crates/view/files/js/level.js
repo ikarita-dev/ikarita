@@ -119,7 +119,7 @@ function drawLevel(svg, view, entering) {
   // A line to a box that `+N more` hides has no route (33c).
   const routed = places.lines.filter((place) => place.path);
   const draw = (quiet) => {
-    for (const place of routed) if (Boolean(place.quiet) === quiet) lines.appendChild(lineGroup(place, parts, relations));
+    for (const place of routed) if (Boolean(place.quiet) === quiet) lines.append(lineGroup(place, parts, relations));
   };
   draw(false);
   // A hidden line gets its drawing when something can show it: the first
@@ -144,7 +144,7 @@ function drawLevel(svg, view, entering) {
       routes: place.kind === 'routes' && view.routes,
     };
     if (place.look && place.look !== 'large') {
-      (place.look === 'frame' ? frames : boxes).appendChild(itemGroup(place, part, look));
+      (place.look === 'frame' ? frames : boxes).append(itemGroup(place, part, look));
       continue;
     }
     const group = place.kind ? flowBox(place, part, look) : part.folder ? folderGroup(place, part, {
@@ -152,11 +152,11 @@ function drawLevel(svg, view, entering) {
       items: part.folder.items.map((name) => parts.get(name).label).join(', '),
       counts: all && view.counts.get(part.name),
     }) : boxGroup(place, { ...part, label: place.name || part.label, line: place.text }, look);
-    boxes.appendChild(group);
+    boxes.append(group);
   }
   // The quiet frames around the libraries and the services (33j).
   for (const { text, ...own } of places.groups || []) frames.append(svgNode('rect', { class: 'frame', rx: 8, ...own }), wordNode({ text, x: own.x + 12, y: own.y + 23 }));
-  for (const place of quietPlaces(places, view.model)) boxes.appendChild(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
+  for (const place of quietPlaces(places, view.model)) boxes.append(quietGroup(place, parts.get(place.part), view.model.nodes.get(place.part)));
   const words = svgNode('g', { class: 'words' }, [
     requestLines(places).map(requestNode),
     places.flow && [places.flow.shared.map(requestNode), places.flow.captions.map(wordNode)],
@@ -169,8 +169,8 @@ function drawLevel(svg, view, entering) {
   ]);
   const path = pathGroup(places, places.open, view.go, view.texts);
   if (entering) {
-    lines.classList.add('entering');
-    boxes.classList.add('entering');
+    flag(lines, 'entering');
+    flag(boxes, 'entering');
   }
   const full = routed.length > FULL_LINES;
   const isRequest = places.request || places.flow;
@@ -189,28 +189,28 @@ function linesOf(svg, name) {
 // Last in their group, the lines are above the other lines and under the
 // boxes.
 function raiseLines(lines) {
-  for (const line of lines) line.parentNode.appendChild(line);
+  for (const line of lines) line.parentNode.append(line);
 }
 
 // With a line under the pointer or of the selected part, a picture with
 // many lines shows only these lines (12b).
 function markOnePart(svg) {
-  svg.classList.toggle('one-part', pick(svg, '.line.lit, .line.chosen') !== null);
+  flag(svg, 'one-part', pick(svg, '.line.lit, .line.chosen') !== null);
 }
 
 // The look "under the pointer" of a part and of its lines (12b, D94); of a
 // marked box in the impact view, its ways to the selected part (12c). The
 // box with the focus of the keyboard has it when the pointer leaves.
 function lightPart(svg, name, on, impact) {
-  for (const node of nodes(svg, '.box.lit, .line.lit')) node.classList.remove('lit');
+  for (const node of nodes(svg, '.box.lit, .line.lit')) flag(node, 'lit', false);
   const kept = on ? null : pick(svg, '.box:focus-visible');
   const part = kept ? kept.dataset.part : on && name;
   const way = part && impact?.boxes.has(part) ? wayTo(impact, part) : null;
-  svg.classList.toggle('shows-way', way !== null);
+  flag(svg, 'shows-way', way !== null);
   if (part) {
-    for (const box of nodes(svg, '.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) box.classList.add('lit');
+    for (const box of nodes(svg, '.box')) if (way ? way.boxes.has(box.dataset.part) : box.dataset.part === part) flag(box, 'lit');
     const lines = way ? nodes(svg, '.line').filter((line) => way.lines.has(keyOf(line))) : linesOf(svg, part);
-    for (const line of lines) line.classList.add('lit');
+    for (const line of lines) flag(line, 'lit');
     raiseLines(lines);
   }
   markOnePart(svg);
@@ -221,11 +221,11 @@ function lightPart(svg, name, on, impact) {
 function showSelection(svg, name, lines) {
   for (const box of nodes(svg, '.box')) {
     const chosen = box.dataset.part === name;
-    box.classList.toggle('selected', chosen);
+    flag(box, 'selected', chosen);
     put(box, 'aria-pressed', chosen);
   }
   const chosen = name === null || !lines ? [] : linesOf(svg, name);
-  for (const line of nodes(svg, '.line')) line.classList.toggle('chosen', chosen.includes(line));
+  for (const line of nodes(svg, '.line')) flag(line, 'chosen', chosen.includes(line));
   raiseLines(chosen);
   markOnePart(svg);
 }

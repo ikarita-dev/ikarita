@@ -21,9 +21,9 @@
 .card-button.primary { border-color: var(--accent-fill); background: var(--accent-fill); color: var(--bg); }
 .card-button.primary:hover { opacity: 0.88; }
 
-.card-section { margin-top: 14px; padding: 14px 0 2px; border-top: 1px solid var(--line); }
+.card-section { margin-top: 14px; padding: 14px 0 2px; border-top: var(--rule); }
 .card-heading { gap: 7px; margin: 0 0 8px; }
-.count-chip { padding: 0 5px; border: 1px solid var(--line); background: var(--panel-3); font-weight: 600; letter-spacing: 0; }
+.count-chip { padding: 0 5px; border: var(--rule); background: var(--panel-3); font-weight: 600; letter-spacing: 0; }
 .card-section p { margin: 0 0 8px; }
 .block { margin: 0 0 8px; padding: 6px 8px; overflow-x: auto; background: var(--code-bg); font: 0.92em/1.4 var(--mono); }
 .text-block + .text-block, .used-group + .used-group { margin-top: 10px; }
@@ -39,7 +39,7 @@
 .fact { padding: 2px 0; }
 .fact code { color: var(--soft); }
 .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { padding: 0 7px; border: 1px solid var(--line); background: var(--panel-3); font-size: 11px; font-weight: 600; }
+.tag { padding: 0 7px; border: var(--rule); background: var(--panel-3); font-size: 11px; font-weight: 600; }
 
 /* Entry points and pages. */
 .entry { padding: 4px 0; }
@@ -59,7 +59,7 @@
 
 /* Uses, Used by. */
 .neighbour { padding: 5px 0 6px; }
-.neighbour + .neighbour { border-top: 1px dashed var(--line); }
+.neighbour + .neighbour { border-top: var(--rule-dashed); }
 .neighbour-head { gap: 8px; }
 .line-sample { width: 26px; border-top: 2px solid var(--accent); opacity: var(--rest); }
 .line-sample.approximate { border-top-style: dashed; }

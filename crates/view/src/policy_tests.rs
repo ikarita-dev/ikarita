@@ -110,11 +110,17 @@ fn the_policy_allows_no_outside_source_and_no_other_inline_code() {
 fn each_inline_script_and_style_block_matches_a_hash_of_the_policy() {
     let page = page();
     let all = directives(&page);
-    let scripts = blocks(&page, "script");
+    let mut scripts = blocks(&page, "script");
     let styles = blocks(&page, "style");
-    // The script of the ground and the main script; the data block has a
-    // type, does not run, and needs no hash.
+    // The script of the ground and the main script, and the code that starts
+    // after the first picture; the data block has a type, does not run, and
+    // needs no hash.
     assert_eq!(scripts.len(), 2);
+    let (_, later) = page
+        .split_once(crate::later::BLOCK)
+        .expect("the later code");
+    let (later, _) = later.split_once("</script>").expect("its end");
+    scripts.insert(later.to_owned());
     assert_eq!(styles.len(), 1);
     let hashes = |texts: &BTreeSet<String>| -> BTreeSet<String> {
         texts.iter().map(|text| hash_source(text)).collect()

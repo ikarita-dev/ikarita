@@ -25,7 +25,7 @@ function codeBytes(text) {
     bytes += Buffer.byteLength(m[3], 'utf8');
     found += 1;
   }
-  expect(found).toBe(3);
+  expect(found).toBe(4);
   return bytes;
 }
 

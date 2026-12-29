@@ -62,7 +62,7 @@ flowchart TB
 
 ## Inside
 
-This part has 7 parts inside, 2 related parts outside and 9 relations.
+This part has 8 parts inside, 2 related parts outside and 9 relations.
 
 ```mermaid
 flowchart TB
@@ -70,6 +70,7 @@ flowchart TB
   crate__xtask("crate xtask · binary"):::outside
   subgraph crate__ikarita_view ["crate ikarita-view · library"]
     crate__ikarita_view__comments["module comments"]
+    crate__ikarita_view__later["module later"]
     crate__ikarita_view__modes["module modes"]
     crate__ikarita_view__phone["module phone"]
     crate__ikarita_view__policy["module policy"]
@@ -93,6 +94,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-view::later`](ikarita-view/later.md) · The two scripts of a page of the tool: the code of the first picture, and the code that can wait until after it (12g, D1142). · uses 0, used by 0
 - [module `ikarita-view::modes`](ikarita-view/modes.md) · The three deliveries of the page, and the script files that each one leaves out (12a, 16a, D335). · uses 1, used by 0
 - [module `ikarita-view::policy`](ikarita-view/policy.md) · The content policy of the local page (12g, "The content policy"): a `<meta http-equiv="Content-Security-Policy">` that allows no outside source, and only the inline script and style blocks of the page, each by the SHA-256 hash of its exact text. · uses 0, used by 0
 - [module `ikarita-view::service`](ikarita-view/service.md) · The view of the share service (16a, "The view"; 14b, "The views"): six files at `/v/<version>/`, with no inline script and no inline style, so that the content policy of the service needs no hash (14e). · uses 1, used by 1
@@ -105,4 +107,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-view::comments`](ikarita-view/comments.md) · Leaves out the comment lines of the script and the style in each delivery of the page, so a person downloads less and the source keeps its explanations. · uses 0, used by 2
 - [module `ikarita-view::phone`](ikarita-view/phone.md) · The layout for a narrow screen (12h): `phone.css` and `phone.js`, which a page loads by their address only in a window under 1024 px, and the loader of them, `narrow.js`. · uses 2, used by 2
-- [static folder `crates/view/files`](ikarita-view/static-folder-files.md) · Static folder: files `49 .js, 17 .css, 1 .html`. · uses 0, used by 2
+- [static folder `crates/view/files`](ikarita-view/static-folder-files.md) · Static folder: files `51 .js, 17 .css, 1 .html`. · uses 0, used by 2

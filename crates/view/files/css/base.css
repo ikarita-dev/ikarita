@@ -26,7 +26,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 
 /* A segment: one border around its buttons. */
 .segment { display: inline-flex; background: var(--panel); }
-.segment button { border: 0; border-left: 1px solid var(--line-bright); background: none; padding: 5px 11px; font-weight: 600; color: var(--quiet); cursor: pointer; }
+.segment button { border: 0; border-left: var(--rule-bright); background: none; padding: 5px 11px; font-weight: 600; color: var(--quiet); cursor: pointer; }
 .segment button:first-child { border-left: 0; }
 .segment button:hover { background: var(--panel-3); color: var(--text); }
 .segment button[aria-pressed="true"] { background: var(--accent-fill); color: var(--bg); }
@@ -41,7 +41,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .bar, .name, .facts, .size, .l1, .l4, .item-head, .frame-row, .more-row, .legend-head, .path, .row, .card-size, .card-kind, .card-heading, .neighbour-head { display: flex; align-items: center; }
 .summary, .owner-path, .route, .way-words, .way-place, .tip-command, .card-label, .doc, .fact, .entry-label, .used-path, .part-link, .place, .stable-name { overflow-wrap: anywhere; }
 .tool, .segment, .bar, .name, .note, .l1, .role-sign, .chip, .label, .l4, .badge, .inside, .item-text, .route-count, .aside-word, .row-sign, .way-number, .way-lines, .share-icon, .crumb-sign, .repo-icon, .chev, .icon, .tmark, .line-sample { flex-shrink: 0; }
-.tool, .segment, .chip, .badge, .inside, .route-field, .crumb, .tip-field, .card-size, .card-button { border: 1px solid var(--line-bright); }
+.tool, .segment, .chip, .badge, .inside, .route-field, .crumb, .tip-field, .card-size, .card-button { border: var(--rule-bright); }
 .l1, .label, .inside, .fact-line, .crumb, .row, .live { white-space: nowrap; }
 .map, .facts, .size, .legend, .sign-sample, .tip, .live, .card, .card-size { position: absolute; }
 .tool, .box, .inside, .more-row, .route, .crumb, .row, .card-size, .card-button, .part-link { cursor: pointer; }

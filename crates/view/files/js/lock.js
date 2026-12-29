@@ -5,10 +5,8 @@
 // The magic and version of the layout: `IKS1`, also the additional
 // authenticated data.
 const LOCK_MAGIC = [0x49, 0x4b, 0x53, 0x31];
-// The magic and the nonce; the largest plain text, 32 MiB.
-const LOCK_HEADER = 16;
+// The largest plain text, 32 MiB.
 const LOCK_LARGEST_PLAIN = 33554432;
-const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 // The route of the locked bytes of a share (14b).
 const SHARES_ROUTE = '/api/v1/shares/';

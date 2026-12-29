@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T14:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -114,7 +114,7 @@ and a host may send no policy. It is one element in `<head>`, right after
 file"):
 
 ```text
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-<ground>' 'sha256-<script>'; style-src 'sha256-<style>'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-<ground>' 'sha256-<script>' 'sha256-<later>'; style-src 'sha256-<style>'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 ```
 
 A page of the mode `local` (of `open` without `--out`) also allows its
@@ -127,12 +127,15 @@ the page names the same address in
 the policy, for the script. The address is never in the snapshot. The
 page of `open --out` has neither: it sends nothing.
 
-- `<ground>`, `<script>` and `<style>` are the SHA-256 of the exact text
+- `<ground>`, `<script>`, `<later>` and `<style>` are the SHA-256 of the exact text
   of the inline block (the bytes between `<script>` and `</script>`, or
   `<style>` and `</style>`), in standard base64 with `=` padding. The view
   crate calculates them from the same text that it puts into the page,
   when it makes the page; so a new version of a view file never needs a
   hash written by hand.
+- `<later>` is the block of the later code. The page moves this block to the
+  end of `<body>` with the type of a script, and the browser then compares it
+  with its hash. No text becomes a script, so `trusted-types 'none'` holds.
 - The text of each inline block has LF line ends only, because the HTML
   parser turns CR LF into LF before it reads a block, and the hash must
   be of the same bytes.
@@ -187,8 +190,8 @@ page of `open --out` has neither: it sends nothing.
   `local`), the page of `open --out` (mode `file`) and the view of the
   share service (mode `shared`). Each delivery holds only the script files
   that it can run (D335), so the three have different sizes. A local page
-  counts its inline blocks (the script of the ground, the style and the
-  script). The page of the local server is a local page without the button
+  counts its inline blocks (the script of the ground, the style, the later
+  code and the script). The page of the local server is a local page without the button
   `Share`, which the server sends in its own file (D997). The view of the
   service counts its files `ground.js`,
   `view.css` and `view.js`.
@@ -245,7 +248,16 @@ page of `open --out` has neither: it sends nothing.
   open a repository, measured in the same run, or less than 20 ms.
 - The first picture does not wait for work that it does not show: the rows
   of the change view and the lists of the addresses to check are made when
-  the first view or card asks for them. The script asks for no size before
+  the first view or card asks for them. In a page of the tool, the code of
+  the cards, the ways, the marks and the legend is a block of its own, with
+  a type that is no script (D1142): the browser does not read it for the
+  first picture. The page starts it in the task after the first frame, or
+  before the first action or the first address with a position. A test draws
+  each page of the tests without it. Other tests start it with a tap, a key
+  and an address, in a tab in the background, and from the local server.
+  When the browser refuses that block, or it stops at an error, the page
+  shows the page of an error ([The interactive page](/spec/12a-interactive-page.md))
+  and does nothing else. The script asks for no size before
   the boxes of the first picture are there: each such question makes the
   browser lay out the complete page one more time. A test checks this.
 - At the start the page reads only the level of the first picture (D1099).
@@ -477,6 +489,7 @@ the test waits 110 ms after each change.
 | D339 | The size and the speed (each run is a new page load; the CPU 4 times slower) |
 | D712 | The size and the speed (the reference page) |
 | D1099 | The size and the speed (the first picture reads its own level) |
+| D1142 | The content policy; The size and the speed (the later code) |
 | D499 | The colour tokens (`--dot`, `--frame-fill`) |
 
 # Related

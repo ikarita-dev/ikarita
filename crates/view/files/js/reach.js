@@ -37,11 +37,6 @@ function readReach(data, parts, { paths, nodes }) {
   };
 }
 
-// Each number of a list of runs: the first and the last one of each run.
-function eachNumber(runs, act) {
-  for (let at = 0; at < runs.length; at += 2) for (let number = runs[at]; number <= runs[at + 1]; number += 1) act(number);
-}
-
 const pathOfRoute = ({ item }) => item.label.replace(/^\S+ /, '');
 const pathsOf = (routes) => new Set(routes.map(pathOfRoute));
 
@@ -90,12 +85,15 @@ function routeNumbers(part, world, changed, holds = part && holdsPath(part, worl
   return found;
 }
 
+// The items that pass a test, and the other ones.
+const halves = (all, test) => [true, false].map((is) => all.filter((item) => test(item) === is));
+
 // The exact routes, the paths of only the other ones, and the words of the
 // number: it counts the exact paths, and the other ones when there is no
 // exact one (D956).
 function checkList(numbers, mine, { routes, totals }) {
-  const [sure, others] = [true, false].map((own) => [...numbers.keys()].filter((number) => mine[number] && numbers.get(number) === own)
-    .sort((a, b) => a - b).map((number) => routes[number]));
+  const all = [...numbers.keys()].filter((number) => mine[number]).sort((a, b) => a - b);
+  const [sure, others] = halves(all, (number) => numbers.get(number)).map((own) => own.map((number) => routes[number]));
   // One time for each app: each box asks for it.
   if (!totals.has(mine)) totals.set(mine, pathsOf(routes.filter((route, number) => mine[number])).size);
   const paths = pathsOf(sure);
@@ -108,10 +106,11 @@ const approximate = (size) => size > 0 && `${size} approximate`;
 // Null for an app whose requests the map does not follow.
 const isFollowed = (mine, { files }) => files.some(([, runs]) => runs.some((list) => mine[list[0]]));
 
-const NO_ADDRESSES = 'The map does not know the addresses for this framework yet.';
-
 // True when a route of the list "can" reach the file.
 const isCan = (mine, { can, routes }, { parts }) => can.size > 0 && routes.some(({ owner }, number) => mine[number] && can.has(nearestApp(owner, parts).name));
+
+// The end of the path of one changed file, or how many they are.
+const changedWords = (files, names) => (files.length === 1 ? files[0].split('/').slice(-names).join('/') : `one of the ${files.length} changed files`);
 
 // What each address uses, in the words of the card.
 function usedWords(part, world, changed, can) {
@@ -120,9 +119,8 @@ function usedWords(part, world, changed, can) {
     return part.quiet || codeOf(part, world).size > 1 || hasFiles(part) ? `a file of this ${part.word}` : 'this file';
   }
   const files = [...world.reach.changed].filter(holdsPath(part, world));
-  if (files.length !== 1) return `one of the ${files.length} changed files`;
   // Many files of an app with no fixed names are `mod.rs`.
-  return files[0].split('/').slice(can ? -2 : -1).join('/');
+  return changedWords(files, can ? 2 : 1);
 }
 
 // How many routes reach a file or a folder of the list with no part, for
@@ -224,7 +222,7 @@ function checkRows(numbers, mine, used, can, world, most = REACH_ROWS) {
   // The first rows, then the other ones behind a row.
   const paged = (all) => {
     const shown = new Set([...new Set(all.map((row) => row.path))].slice(0, most));
-    const [first, rest] = [true, false].map((is) => all.filter((row) => shown.has(row.path) === is));
+    const [first, rest] = halves(all, (row) => shown.has(row.path));
     return [list(first, world), rest.length > 0 && moreRows(`+${pathsIn(rest)} more`, list(rest, world))];
   };
   const more = others.length > 0 && moreRows(`${rows.length > 0 ? '+' : ''}${approximate(pathsIn(others))}: the code does not say it for sure`, paged(others));
@@ -247,8 +245,7 @@ function checkSection(world, most) {
   const appOf = ({ owner }) => nearestApp(owner, world.parts);
   const apps = new Set([...numbers.keys()].map((number) => appOf(routes[number])));
   const mine = routes.map((route) => !route.left && apps.has(appOf(route)));
-  const used = files.filter(([path]) => changed.has(path));
-  const words = used.length === 1 ? used[0][0].split('/').slice(-2).join('/') : `one of the ${used.length} changed files`;
+  const words = changedWords(files.map(([path]) => path).filter((path) => changed.has(path)), 2);
   return section('to-check', 'Addresses to check', ...checkRows(numbers, mine, words, isCan(mine, world.reach, world), world, most));
 }
 

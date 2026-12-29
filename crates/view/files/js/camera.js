@@ -16,13 +16,15 @@ function placeDots(stage, x, y, k) {
   let step = 20 * k;
   while (step < 12) step *= 2;
   while (step > 48) step /= 2;
-  for (const [name, size] of Object.entries({ step, x: (-x * k) % step, y: (-y * k) % step })) stage.style.setProperty(`--dot-${name}`, `${size}px`);
+  // Not with a variable: each node in the stage would get its style again.
+  stage.style.backgroundSize = `${step}px ${step}px`;
+  stage.style.backgroundPosition = `${(-x * k) % step}px ${(-y * k) % step}px`;
 }
 
 const factsHeight = (stage) => pick(stage, '.facts')?.offsetHeight ?? 0;
 
 // `room()`: the room of the small card at the right of the stage, or 0.
-const makeCamera = (function (stage, svg, percent, room) {
+function makeCamera(stage, svg, percent, room) {
   const camera = { k: 1, x: 0, y: 0, width: 0, height: 0, start: 0 };
   // The top of the stage at the last view, and whether a fit was ever
   // applied. Before the first fit nothing asks for a size: the browser then
@@ -152,7 +154,7 @@ const makeCamera = (function (stage, svg, percent, room) {
   const activate = (on) => {
     if (!framed) return;
     active = on;
-    stage.classList.toggle('active', on);
+    flag(stage, 'active', on);
   };
   // A touch in the stage does not make it active: touch has no wheel.
   on(document, 'pointerdown', (event) => {
@@ -201,7 +203,7 @@ const makeCamera = (function (stage, svg, percent, room) {
       if (fitted) apply();
     },
   };
-});
+}
 
 // The smallest move that shows a box with 16 px of space in the free area:
 // the stage less the card and the line of facts (12b).
@@ -221,7 +223,7 @@ function revealBox(stage, box, camera, card) {
 // The size and the start of the picture: a bare map has no box of home (12b).
 function bareHome(svg, { path, frame, width, height }) {
   const alone = pick(document, '.bare-map') && path.length === 1 && frame;
-  svg.classList.toggle('no-path', !!alone);
+  flag(svg, 'no-path', !!alone);
   return alone ? [width, height - 10, frame.y - 14] : [width, height, 0];
 }
 
@@ -249,7 +251,7 @@ function followDrag(svg, camera, onClick) {
     if (!press || press.still) return;
     if (!press.moved && Math.hypot(event.clientX - press.x, event.clientY - press.y) >= 3) {
       press.moved = true;
-      svg.classList.add('moving');
+      flag(svg, 'moving');
     }
     if (press.moved) camera.moveBy(event.clientX - press.lastX, event.clientY - press.lastY);
     press.lastX = event.clientX;
@@ -259,7 +261,7 @@ function followDrag(svg, camera, onClick) {
     if (!press) return;
     if (click && !press.moved) onClick();
     press = null;
-    svg.classList.remove('moving');
+    flag(svg, 'moving', false);
     if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
   };
   on(svg, 'pointerup', (event) => end(event, true));

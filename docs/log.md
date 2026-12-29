@@ -1,8 +1,15 @@
 # Log
 
+## 2026-12-30
+
+- The release `0.1.0-alpha.57` is prepared on `release/0.1.0-alpha.57`: a word for routes and tables that are missing, the menu of the site on a phone, the clearer map of a comment, and the faster first picture ([39d](/spec/39d-nothing-silent.md), D1133 to D1138, D1142). Nothing is published.
+- The first picture of the interactive page is faster (D1142), for `0.1.0-alpha.57`: 0.96 of the reference page, before 1.08; on the normal machine 249 ms, before 280 ms. The page draws the same pixels: a script compared the old and the new code with the data of all examples. The style and the script have 1 502 free bytes under the limit of 224 000. Nothing is published.
+- The measurement of the red test of WebKit was green in the CI of `0.1.0-alpha.56` (run 52543106252), but its third part had no try. For `0.1.0-alpha.57`, each part has its own share of the time, and a part with no try says so. The cause is still open ([21](/build/tickets/21-release.md)).
+
 ## 2026-12-29
 
 - The path of a request in a FastAPI app ([33k](/spec/33k-request-map-python.md), I48, D1139 to D1141): the plan is accepted, and the build started on `feat/python-request`. The first stage is in the core: a picture can have more than one way in. Nothing is published.
+- The release `0.1.0-alpha.55` is published at 23:36 (run 52537857890, the tag on 4af0423c2): the site has its Docs. The CI of `main` (run 52530310484) was green at the first try, and the one of `development` (run 52517054580) at the third try, because `test (macos-15)` got no machine before.
 - The site has a menu in a narrow window ([39a](/spec/39a-two-doors.md), D1138), for `0.1.0-alpha.57`. The owner asked for it after a look on a real phone: three links of the bar had no place there.
 - The release `0.1.0-alpha.54` is published at 20:40 (run 52508709919, the tag on b1593583e): the comment of a pull request can open the change on the map. The first try of the CI of `main` (run 52493693836) was red in `browser (webkit)`, `read-hostile.spec.js:74`; the second try of the same commit was green there. The cause is not known. The same test failed on 2026-12-28 (run 52294976821), and `0.1.0-alpha.55` measures it.
 - The first real link of a comment had two faults, repaired on `feat/no-silent-gaps`, for `0.1.0-alpha.57`: the map says that it counts boxes, and it names the branch that gets the change, not a full commit number (D1133, D1134). Nothing is published.

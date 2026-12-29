@@ -13,6 +13,9 @@
   --faint: #565f89;
   --line: #292e42;
   --line-bright: #3b4261;
+  --rule: 1px solid var(--line);
+  --rule-bright: 1px solid var(--line-bright);
+  --rule-dashed: 1px dashed var(--line);
   --accent: #22c55e;
   --accent-strong: #4ade80;
   --accent-wash: rgba(34, 197, 94, 0.14);

@@ -74,14 +74,31 @@ const pick = (root, selector) => root.querySelector(selector);
 const put = (node, name, value) => node.setAttribute(name, value);
 const rectOf = (node) => node.getBoundingClientRect();
 
+// Gives a node a class, or takes it away.
+const flag = (node, name, is = true) => node.classList.toggle(name, is);
+
 const nodes = (root, selector) => [...root.querySelectorAll(selector)];
 
 // The work that the first picture leaves for after it (12g), done one time:
-// `finish` does it before each action that can need it.
+// `finish` does it before each action that can need it. First it starts the
+// code that no first picture needs, which waits as text in a page of the tool:
+// the policy allows no script from a text, but it allows this block to move.
 let later = null;
+// The later code sets it with its last line.
+let isWhole = false;
 function finish() {
   const work = later;
   later = null;
+  const code = byId('later');
+  if (code) {
+    code.id = code.type = '';
+    document.body.append(code);
+    // Nothing may be half dead with no word: the act of the person stops here.
+    if (!isWhole) {
+      showError('Part of this page did not start. Load it again.');
+      throw new Error('later');
+    }
+  }
   work?.();
 }
 

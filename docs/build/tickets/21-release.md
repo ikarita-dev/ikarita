@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:43:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:00:00+09:00" }
 ---
 
 ## Question
@@ -872,13 +872,24 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
+The release `0.1.0-alpha.57` is prepared on `release/0.1.0-alpha.57`, on 2026-12-30; nothing is published. A route or a
+table that is missing has a word on the first page of the map ([39d](/spec/39d-nothing-silent.md), D1135, D1136), the
+Docs have a page for it (D1137), and the site has a menu in a narrow window (D1138). The map of the link of a comment
+says what it counts and names the branch (D1133, D1134). The page reads the code of the cards after the first picture
+(D1142). The owner asked for the menu; the lead decided the others, and the owner has not confirmed them. The release adds
+no crate. The map data keeps format 10 and the snapshot version 21. The style and the script of a local page have
+222 471 of 224 000 bytes.
+
 The release `0.1.0-alpha.56` is prepared on `release/0.1.0-alpha.56`, on 2026-12-29; nothing is published. The first page
 of a map has the limits of its own apps (D1130), a test proves the table of the frameworks (D1131), and a double click
 is two clicks on one row (D1132): [39b](/spec/39b-your-stack.md). The lead decided the three; the owner has not
 confirmed them. The release adds no crate. The map data keeps format 10 and the snapshot version 21. The page that `open`
 writes to a file with the button `Share` has 223 990 of 224 000 bytes of style and script.
 
-The release `0.1.0-alpha.55` is prepared on `release/0.1.0-alpha.55`, on 2026-12-29; nothing is published. The site has the
+The release `0.1.0-alpha.55` is published on 2026-12-29 at 23:36 (run 52537857890, the tag on 4af0423c2). The run passed
+at the first try. The CI of `development` (run 52517054580) was green at the third try: in the two before,
+`test (macos-15)` got no machine, and nothing else was red. The CI of `main` (run 52530310484) was green at the first
+try. The fifteen crates are on crates.io, and the GitHub Release has its six files. The site has the
 Docs, 27 pages in six groups, in place of the nine pages of the reference ([39a](/spec/39a-two-doors.md), D1127 to D1129),
 and each old address leads to its new place. All pictures of the map on the site were made again with
 `tests/browser/pictures/make.js`, except the five of the page Examples, which show the page of today. The release adds no
@@ -898,6 +909,13 @@ limit of the test is 5 s. So a slow machine alone does not explain the fault. Wi
 tries still happen in about 3 of 10 cases, so this is no proof that it is gone. In the two red runs, the steps before were
 slow too (4.1 and 4.9 s). So the measurement stays in `0.1.0-alpha.56`, and 6 of its 12 new pages now have a second page
 beside them that draws the large document again and again. It ends in less than 60 s.
+
+The measurement of `0.1.0-alpha.56` in CI (run 52543106252) was green too, but one of its three parts had no try. A new page:
+6 of 6 texts came, the slowest after 143 ms. A new page beside a busy one: 5 of 5, the slowest after 223 ms. The same
+page: **0 tries**, because the first two parts used the 60 s. The test that was red before needed 4.3 s in this run. So the
+two versions have 35 tries together, with no failure, and **the cause is still open**. From `0.1.0-alpha.57`, each part
+has its own share of the time. The same page is the first part, with the three files in the order of the test that was
+red. A part with no try says `NOT MEASURED`.
 
 The comment of a pull request can have a link to the map, off at the start ([37a](/spec/37a-pull-request-comment.md),
 [37b](/spec/37b-comment-command.md), D1121 to D1124), and in the view Change everything that did not change is pale

@@ -1,12 +1,12 @@
 ---
 type: Handoff
-title: "Handoff — the state of 2026-12-29"
+title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:43:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
 ---
 
-# Handoff — the state of 2026-12-29
+# Handoff — the state of 2026-12-30
 
 Read this first when the work resumes. Then read the
 [brief](/brief.md) (the four questions), the [build map](/build/map.md)
@@ -14,8 +14,8 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.54` (2026-12-29 20:40, run 52508709919), tag
-  `v0.1.0-alpha.54` on `b1593583e`. Fifteen crates on crates.io, the GitHub Release with
+- **Published:** `0.1.0-alpha.55` (2026-12-29 23:36, run 52537857890), tag
+  `v0.1.0-alpha.55` on `4af0423c2`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
@@ -24,14 +24,15 @@ and the newest entries of the [log](/log.md).
 - **Open, the cause is not known:** in WebKit on Linux, the text of a file sometimes does not come
   (`read-hostile.spec.js:74`, runs 52294976821 and 52493693836). The measurement
   of `0.1.0-alpha.55` was green; it stays in `0.1.0-alpha.56`, now also on a busy machine.
-- **Prepared, not published:** `0.1.0-alpha.55` on `release/0.1.0-alpha.55` (with `docs/two-doors`): the Docs of the site
-  ([39a](/spec/39a-two-doors.md), D1127 to D1129).
 - **Prepared, not published:** `0.1.0-alpha.56` on `release/0.1.0-alpha.56` (with `docs/your-stack`): the limits of the
   own app, the table of the frameworks from the code, and the double click ([39b](/spec/39b-your-stack.md), D1130 to D1132).
+- **Prepared, not published:** `0.1.0-alpha.57` on `release/0.1.0-alpha.57` (with `feat/no-silent-gaps`): a word for routes
+  and tables that are missing, the menu of the site on a phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md),
+  D1133 to D1138, D1142).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 10 free, a shared map 1 906, the page of the local server 7 617. The files
+  to a file with the button `Share` has 1 502 free, a shared map 3 302, the page of the local server 8 560. The files
   of the phone have 5 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
@@ -51,11 +52,11 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.56` (with `docs/your-stack`),
-  `release/0.1.0-alpha.55` (with `docs/two-doors`),
+- **Branches with work on them:** `feat/python-request` (the path of a request in Python, `33k` on that branch),
+  `release/0.1.0-alpha.57` (with `feat/no-silent-gaps`), `release/0.1.0-alpha.56` (with `docs/your-stack`),
   `proto/own-tap` (a click of the page itself, not used), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.54`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.55`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -73,9 +74,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.57`** (prepared, not published): a word for routes and tables that are missing, the menu of the site on a
+  phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.56`** (prepared, not published): the first page of a map has the limits of its own apps, and a test
   proves the table of the frameworks ([39b](/spec/39b-your-stack.md)). Snapshot 21, map data format 10.
-- **`0.1.0-alpha.55`** (prepared, not published): the site has its Docs, and its pictures show the page of today
+- **`0.1.0-alpha.55`** (run 52537857890): the site has its Docs, and its pictures show the page of today
   ([39a](/spec/39a-two-doors.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.54`** (run 52508709919): a link to the map in the comment of a pull request
   ([37a](/spec/37a-pull-request-comment.md)), and the change stands out ([38a](/spec/38a-only-the-change.md)). Snapshot

@@ -98,6 +98,6 @@ async function startPage() {
     showError(SHARE_MESSAGES[name].replace('<date>', error.date || ''));
     return;
   }
-  keepAddressKey(loaded.keyText);
+  addressKey = `k=${loaded.keyText}`;
   startMap(loaded.data);
 }

@@ -168,11 +168,3 @@ function readRest(data, model, all) {
     showUnread();
   }
 }
-
-// The change mark of a quiet box: its own sign, or one below it (12c).
-function quietMark(node, nodes) {
-  const own = SIGN_MARKS[node.sign];
-  if (own) return { ...CHANGE_MARKS[own], stale: false };
-  const below = (at) => at.children.map((key) => nodes.get(key)).some((child) => child.sign || below(child));
-  return below(node) ? { cls: 'm-changed', word: CHANGED_INSIDE, stale: false } : null;
-}

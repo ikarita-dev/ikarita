@@ -88,7 +88,7 @@ function refusal(status, body) {
   if (status === 429) return sendFailure('too-many');
   const text = body?.error?.message;
   const message = typeof text === 'string' ? text.slice(0, 300) : '';
-  return message ? sendFailure('refused', message) : sendFailure('answer');
+  return sendFailure(message ? 'refused' : 'answer', message);
 }
 
 // Lock, send, keep the token (14c, steps 3 to 9). Gives the link with the
@@ -227,7 +227,7 @@ function startShare(button, tip, position) {
   button.addEventListener('click', () => {
     if (busy) return;
     busy = true;
-    button.setAttribute('aria-busy', 'true');
+    put(button, 'aria-busy', 'true');
     const text = position();
     const locking = () => show([`Locking the map and sending it to ${service}…`]);
     locking();

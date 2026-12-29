@@ -1,5 +1,6 @@
 // The note under the bar (12a): the snapshot line, the summary of the
-// change view, and the impact help. Hidden with no item.
+// change view, and the impact help. Hidden with no item. The lines of the
+// two views are in `paint.js`.
 
 const utcMinute = (text) => `${text.slice(0, 10)} ${text.slice(11, 16)} UTC`;
 
@@ -15,34 +16,6 @@ function snapshotLine(data) {
   return span('snapshot', [
     strong(shared ? 'Shared snapshot' : 'Snapshot'),
     ` · ${commit} · made ${utcMinute(data.made)}${stops}`,
-  ]);
-}
-
-// Four counts, then the compared point (12c, D99).
-function changeSummary(data, levelChange) {
-  const text = comparedWords(data.compared, data.uncommitted);
-  const words = span('compared', levelChange ? text.replace(/^C/, 'Boxes in this picture, c') : text);
-  // The full commit and the time.
-  words.title = dotted([data.compared.commit, data.compared.time]);
-  if (!levelChange) return span('summary-line', words);
-  const counts = span('tallies', SUMMARY.map((key) => countNode(levelChange.counts, key, levelChange.counts[key] ? 'tally ' : 'tally zero ')));
-  return span('summary-line', [counts, words]);
-}
-
-// The sentence of the impact view (12c, D187).
-function impactLine(label, { usedBy, uses, inside }, routes) {
-  const sign = (cls, text) => span(`impact-sign ${cls}`, text, UNSAID);
-  const name = strong(label);
-  const [users, needs] = [usedBy, uses].map((walk) => {
-    const depths = [...walk].filter(([name]) => !inside(name)).map(([, depth]) => depth);
-    const direct = depths.filter((depth) => depth === 1).length;
-    return { direct, more: depths.length - direct };
-  });
-  return span('impact-line', [
-    users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
-      // The routes reach a file of templates or SQL, and no part does.
-      : routes ? [sign('i-usedby', '▲'), ` ${routes.replace(/approximate$/, '$& routes')} can use a file of `, name, '.'] : ['Nothing in this picture uses ', name, '.'],
-    needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part')}.`] : ' It uses no other part in this picture.',
   ]);
 }
 
