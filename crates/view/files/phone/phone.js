@@ -171,8 +171,7 @@ export function start(page, narrow) {
     camera.view.place = on ? place : null;
     share.data = on ? 'Share' : words;
     showList(false);
-    const fold = one('.folded .card-fold');
-    if (on && fold) fold.click();
+    if (on) one('.folded .card-fold')?.click();
     if (on && state.sel === null && state.follow === null) {
       one('#note').append(hint);
       one('#note').hidden = false;
@@ -180,6 +179,10 @@ export function start(page, narrow) {
     fit();
     document.documentElement.classList.add('phone-ready');
   };
+  // A tap on a box opens its card, also when the changes are one line.
+  one('#map').addEventListener('click', ({ target }) => {
+    if (narrow.matches && target.closest('.box')) one('.folded .card-fold')?.click();
+  }, true);
   narrow.addEventListener('change', change);
   change();
 }

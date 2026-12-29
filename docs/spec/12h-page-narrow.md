@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:30:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:57:00+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -68,6 +68,10 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   moves when it is not.
 - The head of the card has two buttons of 44 px: one shows the card on the
   full map, and `×` closes it. The card has no button that folds it.
+- On the page of the local server, the view Change opens the list of the
+  changes there ([36a](/spec/36a-where-and-why.md)). This list has no `×`: its
+  second button folds it to one line, at the bottom of the map and beside the
+  buttons of the size. A tap on a box then opens the card of this box.
 - Each link and each button of the card is 44 px high.
 - The legend and the message of `Share` also have the width of the screen.
 

@@ -271,3 +271,37 @@ test('a commit in a plugin: the bright line of the request goes to the plugins',
     fs.rmSync(scratch, { recursive: true, force: true });
   }
 });
+
+test('on a phone the list of the changes folds to one line, and a box opens its card over it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await shelf(page, async ({ server }) => {
+    await page.goto(`${server.url}#view=change`);
+    await page.locator('.phone-ready').waitFor();
+    await expect(rows(page)).toHaveCount(5);
+    const at = () => card(page).boundingBox();
+    const open = await at();
+    expect([open.x, open.width, Math.round(open.y + open.height)]).toEqual([0, 390, 844]);
+    // The buttons of the card are beside its words and inside the screen.
+    const words = await card(page).locator('.why-hint').boundingBox();
+    for (const button of await card(page).locator('.card-size').all()) {
+      const own = await button.boundingBox();
+      expect([own.width, own.height]).toEqual([44, 44]);
+      expect(own.x + own.width).toBeLessThanOrEqual(390);
+      expect(own.y + own.height).toBeLessThanOrEqual(words.y);
+    }
+    await page.locator('.card-fold').click();
+    const line = await at();
+    const size = await page.locator('#size').boundingBox();
+    expect(line.height).toBeLessThan(60);
+    expect(line.x + line.width).toBeLessThanOrEqual(size.x);
+    // The box can be outside the screen: no finger is needed here.
+    await page.locator('#map .box.m-changed:not(.open-folder)').first().dispatchEvent('click');
+    await expect(card(page).locator('.card-kind')).toBeVisible();
+    expect((await at()).height).toBe(open.height);
+    await page.locator('.card-buttons > :last-child').click();
+    // One change: its last button says what it does, and it is no `×`.
+    await rows(page).last().click();
+    await expect(card(page).getByRole('button', { name: 'Newer' })).toBeVisible();
+    expect((await card(page).getByRole('button', { name: 'Newer' }).boundingBox()).width).toBeGreaterThan(50);
+  });
+});
