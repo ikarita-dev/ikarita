@@ -2,11 +2,14 @@
 // loads this file by its address only in a window under 1024 px (`narrow.js`).
 
 const one = (selector) => document.querySelector(selector);
+const rectOf = (node) => node.getBoundingClientRect();
 
 // The scale of the start, and the width that shows the first box and the
 // start of the next one at this scale.
 const START = 0.85;
 const START_WIDTH = 460;
+// A finger that moves less is a tap.
+const TAP = 8;
 
 // The start of a picture that is too large to read on this screen: at the
 // word `request`, else at its first box, with the top of its frame. `Fit`
@@ -39,6 +42,56 @@ function makeStart({ camera: { view }, state }) {
     if ((at - view.y) * k > height * 0.7) view.y = at - height * 0.4 / k;
     return true;
   };
+}
+
+// The fingers on the map: one moves it, also from a box, and two make it
+// larger or smaller around the point between them. The page itself handles
+// each other pointer.
+function followFingers({ camera }, narrow) {
+  const [stage, svg] = ['#stage', '#map'].map(one);
+  const fingers = new Map();
+  let [from, moved] = [null, false];
+  const listen = (type, act) => stage.addEventListener(type, (event) => {
+    if (narrow.matches && svg.contains(event.target)) act(event);
+  }, true);
+  listen('pointerdown', (event) => {
+    if (fingers.size === 0) [from, moved] = [event, false];
+    if (event.pointerType !== 'touch') return;
+    fingers.set(event.pointerId, event);
+    if (fingers.size > 1) moved = true;
+  });
+  listen('pointermove', (event) => {
+    const old = fingers.get(event.pointerId);
+    if (!old) return;
+    event.stopPropagation();
+    if (!moved && Math.hypot(event.clientX - from.clientX, event.clientY - from.clientY) < TAP) return;
+    moved = true;
+    // The point between the first two fingers and their distance.
+    const pair = () => {
+      const [a, b = a] = fingers.values();
+      return [(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)];
+    };
+    const [oldX, oldY, before] = pair();
+    fingers.set(event.pointerId, event);
+    const [x, y, after] = pair();
+    camera.moveBy(x - oldX, y - oldY);
+    const { left, top } = rectOf(stage);
+    if (before > 0 && after > 0) camera.scaleAt(after / before, x - left, y - top);
+  });
+  for (const type of ['pointerup', 'pointercancel']) {
+    listen(type, (event) => {
+      if (!fingers.delete(event.pointerId)) return;
+      if (!moved) return;
+      // Not a tap on the empty map: the page ends its press with no click.
+      event.stopPropagation();
+      svg.dispatchEvent(new PointerEvent('pointercancel', { pointerId: event.pointerId }));
+    });
+  }
+  listen('click', (event) => {
+    if (!moved || event.detail === 0) return;
+    event.stopPropagation();
+    moved = false;
+  });
 }
 
 // The list "Parts" over the screen. The page keeps its own choice for a wide
@@ -94,6 +147,7 @@ export function start(page, narrow) {
   const hint = document.createElement('span');
   hint.className = 'help';
   hint.textContent = 'Tap a box to see what it does. Drag to see more.';
+  followFingers(page, narrow);
   const showList = makeList(page, narrow);
   // The page writes the note again at the first tap: the hint goes with it.
   const change = () => {

@@ -1,7 +1,7 @@
 ---
 type: Spec
 title: "ikarita spec — the interactive page on a phone and in a narrow window"
-description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, and its limits of size and its tests."
+description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:30:00+09:00" }
@@ -13,7 +13,7 @@ minimum width of 1024 px (D784): a person who opened the link of a shared
 map on a phone saw a small part of a wide page, and a tap opened a card
 outside the screen. The layout of a computer does not change.
 Each rule here was proposed by the lead; the owner has not confirmed it
-(D1116 and D1117).
+(D1116 to D1118).
 
 # When a page has this layout
 
@@ -81,6 +81,13 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 - The list is closed at the start. The choice of a person for the tree on a
   computer does not change.
 
+# The fingers on the map
+
+- One finger moves the picture, also when it starts on a box, a line of a
+  folder or the path. A finger that moves less than 8 px is a tap (D1118).
+- Two fingers make the picture larger or smaller around the point between
+  them. The page itself does not become larger.
+
 # The limits and the tests
 
 - `phone.css` and `phone.js` have at most 12 000 bytes together, without
@@ -107,6 +114,7 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 | --- | --- |
 | D1116 | When a page has this layout |
 | D1117 | The start of the picture |
+| D1118 | The fingers on the map |
 
 # Related
 
