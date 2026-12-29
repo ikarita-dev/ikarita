@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T07:46:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -135,7 +135,8 @@ ikarita/
       examples/lock.rs  the lock of the tool for the browser test (14d)
     view/
       src/lib.rs        the list of the view files, and their assembly
-      src/service.rs    the four files of the view of the service
+      src/service.rs    the six files of the view of the service
+      src/phone.rs      the layout of a narrow screen, and its loader (12h)
       files/view.html   the HTML of the page, with tokens
       files/ground.js   the script that sets the ground before the first paint
       files/css/        the style, in files of at most 350 lines
@@ -229,15 +230,16 @@ files of one view (D84, D335).
 | `{{DATA}}` | the data block of `12a`, with the snapshot | nothing |
 | `{{SCRIPT}}` | `<script>` with the joined script of the mode `local` or `file` | `<script src="/v/<v>/view.js"></script>`, the joined script of the mode `shared` |
 
-- So the view of the service is four files: `view.html`, `ground.js`,
-  `view.css` and `view.js`. It has no inline script and no inline style,
+- So the view of the service is six files: `view.html`, `ground.js`,
+  `view.css`, `view.js`, `phone.css` and `phone.js`. `ground.js` also has
+  the loader of the last two ([12h](/spec/12h-page-narrow.md)). It has no inline script and no inline style,
   as the policy of [Sharing: the shared page](/spec/14e-shared-page.md)
   needs.
 - The tokens `{{NAME}}` and `{{VERSION}}` can be in each view file. The
   view crate replaces them in both forms ("The name").
 
 The service gets the view of a version from the task `cargo xtask view`,
-which writes the four files to `share-service/assets/v/<version>/`, as
+which writes the six files to `share-service/assets/v/<version>/`, as
 [The share service](/spec/14b-share-service.md) says. The release commits that folder
 ([The tests and the release](/spec/16b-tests-release.md)).
 
@@ -264,7 +266,7 @@ which writes the four files to `share-service/assets/v/<version>/`, as
   ([Sharing: the shared page](/spec/14e-shared-page.md), "The pages of the
   service").
 - The task `view`: `cargo xtask view <version> [--out <folder>]` writes
-  `v/<version>/` (the four files of the view) and `site/` under
+  `v/<version>/` (the six files of the view) and `site/` under
   `share-service/assets/`, or under `<folder>`; the tests write their
   assets to a temporary folder with `--out`, so that no test writes into
   the repository. It refuses each version that is not the version of the

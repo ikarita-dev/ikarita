@@ -13,7 +13,14 @@ use crate::share::{Share, key};
 const PAGE_ROUTE: &str = "GET /s/<id>";
 
 /// The files of a view (14b, "The views").
-pub const VIEW_FILES: [&str; 4] = ["view.html", "ground.js", "view.css", "view.js"];
+pub const VIEW_FILES: [&str; 6] = [
+    "view.html",
+    "ground.js",
+    "view.css",
+    "view.js",
+    "phone.css",
+    "phone.js",
+];
 
 /// The token of the date in `stopped.html` (14b).
 const DATE_TOKEN: &str = "{{DATE}}";
@@ -132,7 +139,8 @@ async fn file(platform: &impl Platform, path: &str, name: &str, cache: &str) -> 
     }
 }
 
-/// `GET /v/<version>/<file>`: one of the four files of a view.
+/// `GET /v/<version>/<file>`: one of the files of a view. A view
+/// from before D1116 has no `phone.css` and no `phone.js`: they are `404`.
 pub async fn view_file(platform: &impl Platform, version: &str, name: &str) -> Answer {
     if !api::is_version(version) || !VIEW_FILES.contains(&name) {
         return error_page(platform, "no-page", 404, None).await;

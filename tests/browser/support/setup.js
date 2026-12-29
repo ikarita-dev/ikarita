@@ -232,7 +232,7 @@ module.exports = async function setup() {
     const json = JSON.parse(fleet.run(['share', position, '--since', 'HEAD~1', '--service', origin, '--json']).stdout).share;
     return { text, json, position };
   });
-  process.env.PAGE_TESTS_SERVICE = JSON.stringify({ origin: service.origin, shares: service.shares, tool: service.tool });
+  process.env.PAGE_TESTS_SERVICE = JSON.stringify({ origin: service.origin, shares: service.shares, tool: service.tool, assets: service.assets });
 
   // The pages of the mode `local` whose button `Share` sends to the local
   // service, and to a port where nothing listens (D192).

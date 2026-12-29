@@ -4,7 +4,7 @@ title: "ikarita v0 spec — coverage of the decisions"
 description: "Gives, for each decision D1 to D160, the spec file and the section that state it as a rule, or the file that names it as after v0, or the note that the decision is about the design effort and not about the product."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-18T02:40:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
 ---
 
 This file is the last file of the spec of v0 (D105); the files `19a` to
@@ -135,7 +135,7 @@ reviewer see that no decision is missing.
 | D104 | A click on "ikarita" goes home | Sharpened by D109. [12f](/spec/12f-page-position-keys.md): Home and the start; [12a](/spec/12a-interactive-page.md): The bar |
 | D105 | The files of the spec and the build order | [01a](/spec/01a-overview.md): The files in reading order; [16c](/spec/16c-build-order.md): the whole file; this file |
 | D106 | The entry-point patterns of v0 | [03c](/spec/03c-patterns.md): Patterns; [04d](/spec/04d-rust-patterns.md): Entry points and pages; [05c](/spec/05c-go-patterns.md): the patterns |
-| D107 | Named as after v0 | After v0: [17](/spec/17-after-v0.md): Freshness, The interactive page; [12a](/spec/12a-interactive-page.md): A narrow window; [03f](/spec/03f-example-shop.md): Purpose (the accepted page) |
+| D107 | Named as after v0 | After v0: [17](/spec/17-after-v0.md): Freshness, The interactive page; [12a](/spec/12a-interactive-page.md): A narrow window; [12h](/spec/12h-page-narrow.md): the layout for it; [03f](/spec/03f-example-shop.md): Purpose (the accepted page) |
 | D108 | macOS and Linux; `cargo install`, Releases | [16a](/spec/16a-repository.md): The rules of the code; [16b](/spec/16b-tests-release.md): The release; after v0: [17](/spec/17-after-v0.md): Platforms and scale |
 | D109 | The automatic open only at the start and home | [07b](/spec/07b-core-levels.md): Where the page starts; [12f](/spec/12f-page-position-keys.md): Home and the start; [12d](/spec/12d-page-tree-path.md): The tree, The path |
 | D110 | One page for each part | [09a](/spec/09a-committed-map.md): The folder, The file of each part; [09c](/spec/09c-committed-map-pages.md): The page of a part |

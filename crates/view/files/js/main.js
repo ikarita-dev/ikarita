@@ -186,7 +186,7 @@ const startMap = (function (data) {
   // The selected box shows left of the small card (12b).
   function showSelectedBox() {
     const box = state.sel === null || card.isLarge() ? null : boxesOf(svg, state.sel)[0];
-    if (box) revealBox(stage, box, camera, card.room());
+    if (box) revealBox(stage, box, camera, card);
   }
   // The fit waits while the card is large (12b, 12e).
   function fit() {
@@ -311,7 +311,7 @@ const startMap = (function (data) {
       lightPart(svg, box.dataset.part, on, impact);
       tree.markFromMap(box.dataset.part, on);
       hovered = on ? box.dataset.part : null;
-      if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera, card.room());
+      if (on && event.type === 'focusin' && box.matches(':focus-visible')) revealBox(stage, box, camera, card);
     }
   };
   onHover(svg, light);
@@ -338,9 +338,9 @@ const startMap = (function (data) {
   list = startPartsButton(byId('parts'), byId('main'), byId('aside'), fit);
   // sendshare.js, server.js or copy.js (D335).
   startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
-  svg.hidden = false;
-  byId('size').hidden = false;
+  svg.hidden = byId('size').hidden = false;
   readAddress(true);
+  globalThis.{{NAME}}Narrow?.({ camera, state, fit });
   requestAnimationFrame(() => setTimeout(finish));
 });
 

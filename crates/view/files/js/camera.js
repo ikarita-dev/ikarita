@@ -39,9 +39,7 @@ const makeCamera = (function (stage, svg, percent, room) {
   // While a list stands beside the picture: the picture is left of it.
   let beside = false;
 
-  function size() {
-    return { cw: stage.clientWidth, ch: stage.clientHeight };
-  }
+  const size = () => ({ cw: stage.clientWidth, ch: stage.clientHeight });
 
   function apply() {
     const { cw, ch } = size();
@@ -72,7 +70,7 @@ const makeCamera = (function (stage, svg, percent, room) {
     fitRoom = room();
     const scale = (width, height) => Math.max(Math.min((width - 16) / W, height / H, LARGEST_FIT), 0.01);
     if (way) fitWay(Math.min(cw - fitRoom, window.innerWidth), Math.min(ah, way.height()), scale);
-    else {
+    else if (!camera.place?.(cw, ah)) {
       const k = scale(beside ? cw - fitRoom : cw, ah);
       camera.k = k;
       camera.x = (W - Math.max(cw - fitRoom, W * k + 16) / k) / 2;
@@ -115,10 +113,7 @@ const makeCamera = (function (stage, svg, percent, room) {
   // A new size of the stage, not of the window (the note, 12b): the first
   // layout fits; later the scale and the place stay.
   function follow() {
-    if (!fitted) {
-      fit();
-      return;
-    }
+    if (!fitted) return fit();
     const now = rectOf(stage).top;
     camera.y += (now - top) / camera.k;
     apply();
@@ -147,10 +142,7 @@ const makeCamera = (function (stage, svg, percent, room) {
     shift(dx, dy);
   }
 
-  function scaleAtCentre(factor) {
-    const { cw, ch } = size();
-    scaleAt(factor, cw / 2, ch / 2);
-  }
+  const scaleAtCentre = (factor) => scaleAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
 
   // In a frame the wheel first belongs to the page around it. A press in
   // the stage makes the map active; a press outside, the loss of the focus
@@ -190,20 +182,16 @@ const makeCamera = (function (stage, svg, percent, room) {
     // The card changed the free width since the automatic fit (12b, D326).
     roomChanged: () => automatic && fitRoom !== room(),
     // The card is folded or shown: the picture stays (12e).
-    keepRoom() {
-      fitRoom = room();
-    },
+    keepRoom: () => { fitRoom = room(); },
     // The map in a frame takes the wheel; `release` ends it (Escape).
     isActive: () => framed && active,
     release: () => activate(false),
+    scaleAt,
     scaleAtCentre,
+    view: camera,
     // { boxes, lines, height }, or null for no address.
-    setWay(next) {
-      way = next;
-    },
-    setBeside(on) {
-      beside = on;
-    },
+    setWay: (next) => { way = next; },
+    setBeside: (on) => { beside = on; },
     moveBy,
     shift,
     setPicture(width, height, start) {
@@ -216,16 +204,16 @@ const makeCamera = (function (stage, svg, percent, room) {
 });
 
 // The smallest move that shows a box with 16 px of space in the free area:
-// the stage less `room` and the line of facts (12b).
-function revealBox(stage, box, camera, room) {
+// the stage less the card and the line of facts (12b).
+function revealBox(stage, box, camera, card) {
   const s = rectOf(stage);
   const r = rectOf(pick(box, '.shape'));
-  const bottom = s.bottom - factsHeight(stage);
+  const bottom = Math.min(s.bottom - factsHeight(stage), s.top + card.height());
   const by = (low, high, start, end) => {
     if (low >= start && high <= end) return 0;
     return low < start || high - low > end - start - 32 ? start + 16 - low : end - 16 - high;
   };
-  const dx = by(r.left, r.right, s.left, s.right - room);
+  const dx = by(r.left, r.right, s.left, s.right - card.room());
   const dy = by(r.top, r.bottom, s.top, bottom);
   if (dx !== 0 || dy !== 0) camera.shift(dx, dy);
 }
@@ -248,7 +236,8 @@ function followDrag(svg, camera, onClick) {
   on(svg, 'pointerdown', (event) => {
     if (event.button !== 0 || event.target.closest(PRESSED)) return;
     const still = framed && event.pointerType === 'touch';
-    press = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, still };
+    const { clientX: x, clientY: y } = event;
+    press = { x, y, lastX: x, lastY: y, moved: false, still };
     if (still) return;
     try {
       svg.setPointerCapture(event.pointerId);

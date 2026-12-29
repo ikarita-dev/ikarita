@@ -185,13 +185,14 @@ function isSureLine(from, to, says, world) {
 // the camera.
 function paintWay(svg, way, title, places, world) {
   svg.drawHidden?.();
+  const holds = (name) => holdsPath(world.parts.get(name), world);
   const { on, hidden } = wayBoxes(svg, way, places, world);
   svg.classList.add('follows');
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
   const says = waySays(way);
   paintFlow(svg, places, says, world);
-  for (const box of nodes(svg, '.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holdsPath(world.parts.get(box.dataset.part), world)(path)))) box.classList.add('on-way');
+  for (const box of nodes(svg, '.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holds(box.dataset.part)(path)))) box.classList.add('on-way');
   const frames = new Set(nodes(svg, '.open-folder').map((box) => box.dataset.part));
   const names = new Set(nodes(svg, '.box.on-way').map((box) => box.dataset.part));
   // A box that has only the routes sends the address to its code, or with no
@@ -200,13 +201,13 @@ function paintWay(svg, way, title, places, world) {
   const target = way.items.find(({ kind, uses }) => (kind === 'code' || kind === 'page') && uses.length > 0);
   // An open folder asks a store only with a query of its own files. Its line
   // stays when no other box shows its own one: the way must be connected.
-  const asksFrom = (from, to) => world.parts.get(to).role !== 'data' || says.some(({ kind, path }) => ASKS.includes(kind) && holdsPath(world.parts.get(from), world)(path));
+  const asksFrom = (from, to) => world.parts.get(to).role !== 'data' || says.some(({ kind, path }) => ASKS.includes(kind) && holds(from)(path));
   const lines = nodes(svg, '.line:not(.quiet-line)');
   for (const node of nodes(svg, '.line, .line-word[data-to]')) {
     const { from, to } = node.dataset;
     // A quiet line shows which box calls a service.
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
-    if (!names.has(from) || !names.has(to) || (from === sends && !(target && holdsPath(world.parts.get(to), world)(target.uses[0].path)))) continue;
+    if (!names.has(from) || !names.has(to) || (from === sends && !(target && holds(to)(target.uses[0].path)))) continue;
     if (frames.has(from) && asksFrom(from, to) === false && lines.some(({ dataset: other }) => other.to === to && names.has(other.from) && asksFrom(other.from, to))) continue;
     node.classList.add('on-way');
     const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
@@ -227,9 +228,10 @@ function paintWay(svg, way, title, places, world) {
   }
   // The request goes to a box that is not on the way: the proxy (33g), or the
   // main file when the address is in a plugin, which has a line of its own.
-  const first = places.request && nodes(svg, '.box:not(.path-box, .on-way)').some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === places.request.arrow.x && places.request.arrow.y >= y && places.request.arrow.y <= y + height));
+  const at = places.request?.arrow;
+  const first = at && nodes(svg, '.box:not(.path-box, .on-way)').some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === at.x && at.y >= y && at.y <= y + height));
   if (first) pick(svg, '.request:not(.shared)').classList.add('off-way');
   const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
-  for (const line of nodes(svg, '.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holdsPath(world.parts.get(line.dataset.part), world)));
+  for (const line of nodes(svg, '.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holds(line.dataset.part)));
   return { boxes: nodes(svg, '.box.on-way:not(.open-folder), .more-row.on-way'), lines: nodes(svg, '.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }

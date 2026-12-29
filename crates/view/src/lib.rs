@@ -6,7 +6,7 @@
 //! 350 lines, joined here in one fixed order at build time. This crate
 //! gives the local page of `open`: one file with everything inline (12a),
 //! with a content policy that allows only its own inline blocks (12g),
-//! and the four files of the view of the share service (`service`). Each
+//! and the six files of the view of the share service (`service`). Each
 //! of the three deliveries (`Mode`) holds the same source files, without
 //! the script files that it can never run (D335).
 
@@ -16,6 +16,7 @@ use ikarita_model::NAME;
 
 mod comments;
 mod modes;
+pub mod phone;
 mod policy;
 pub mod served;
 pub mod service;
@@ -227,7 +228,13 @@ fn page(
         text.bytes()
             .all(|b| b.is_ascii_alphanumeric() || b".:/-[]".contains(&b))
     }));
-    let ground = policy::inline_text(named(GROUND, version).trim_end());
+    let ground = named(GROUND, version);
+    // Only a page with an address can load the layout of a narrow screen (12h).
+    let ground = match key {
+        Some(_) => ground + &phone::loader(version, "/"),
+        None => ground,
+    };
+    let ground = policy::inline_text(ground.trim_end());
     let style = policy::inline_text(&format!("\n{}", style(version)));
     let mode = if service.is_some() {
         Mode::Local

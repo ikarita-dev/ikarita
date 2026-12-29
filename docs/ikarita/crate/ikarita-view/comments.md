@@ -18,7 +18,7 @@ The description file:
 
 > Leaves out the comment lines of the script and the style in each delivery of the page, so a person downloads less and the source keeps its explanations.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit ab16840.
+Written by claude-code/claude-opus-5-6 on 2026-12-25, for commit ab16840. The code changed after this text.
 
 The doc comment:
 
@@ -41,16 +41,19 @@ None.
 
 ## Used by
 
-- [module `ikarita-view::served`](served.md) · approximate · path in the code · [`crates/view/src/served.rs:79`](../../../../crates/view/src/served.rs#L79)
+- [module `ikarita-view::phone`](phone.md) · approximate · `use` line, path in the code · [`crates/view/src/phone.rs:7`](../../../../crates/view/src/phone.rs#L7)
+- [module `ikarita-view::served`](served.md) · approximate · path in the code · [`crates/view/src/served.rs:82`](../../../../crates/view/src/served.rs#L82)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   crate__ikarita_view__comments["module comments"]:::this
+  crate__ikarita_view__phone["module phone"]
   crate__ikarita_view__served["module served"]
+  crate__ikarita_view__phone -.-> crate__ikarita_view__comments
   crate__ikarita_view__served -.-> crate__ikarita_view__comments
   classDef this stroke-width:3px
 ```

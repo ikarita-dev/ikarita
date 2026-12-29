@@ -1,12 +1,20 @@
 //! The view of the share service (16a, "The view"; 14b, "The views"):
-//! four files at `/v/<version>/`, with no inline script and no inline
+//! six files at `/v/<version>/`, with no inline script and no inline
 //! style, so that the content policy of the service needs no hash (14e).
 //! The script is the one of the mode `shared` (D335).
 
-use crate::{GROUND, HTML, Mode, licence_line, named, script, style};
+use crate::{GROUND, HTML, Mode, licence_line, named, phone, script, style};
 
-/// The names of the four files of the view, in the order of `files`.
-pub const VIEW_FILES: [&str; 4] = ["view.html", "ground.js", "view.css", "view.js"];
+/// The names of the six files of the view, in the order of `files`. A page
+/// loads the last two only on a narrow screen (12h).
+pub const VIEW_FILES: [&str; 6] = [
+    "view.html",
+    "ground.js",
+    "view.css",
+    "view.js",
+    "phone.css",
+    "phone.js",
+];
 
 /// The licence line as a script comment (12g): `/* ` + the text between
 /// `<!-- ` and ` -->` + ` */`.
@@ -27,9 +35,9 @@ pub fn ground(version: &str) -> String {
     named(GROUND, version).trim_end().to_owned()
 }
 
-/// The four files of the view of `version`: their names and their texts.
+/// The six files of the view of `version`: their names and their texts.
 #[must_use]
-pub fn files(version: &str) -> [(&'static str, String); 4] {
+pub fn files(version: &str) -> [(&'static str, String); 6] {
     let base = format!("/v/{version}");
     let html = named(HTML, version)
         .replace("{{LICENCE}}", &licence_line(version))
@@ -48,13 +56,19 @@ pub fn files(version: &str) -> [(&'static str, String); 4] {
             &format!("<script src=\"{base}/view.js\"></script>"),
         );
     let comment = licence_comment(version);
-    let ground = format!("{comment}\n{}\n", ground(version));
+    let ground = format!(
+        "{comment}\n{}\n{}",
+        ground(version),
+        phone::loader(version, &format!("{base}/"))
+    );
     let script = format!("{comment}\n{}", script(version, Mode::Shared));
     [
         (VIEW_FILES[0], html),
         (VIEW_FILES[1], ground),
         (VIEW_FILES[2], style(version)),
         (VIEW_FILES[3], script),
+        (VIEW_FILES[4], phone::style(version)),
+        (VIEW_FILES[5], phone::script(version)),
     ]
 }
 
@@ -65,7 +79,7 @@ mod tests {
 
     #[test]
     fn the_view_of_the_service_has_no_inline_script_and_no_inline_style() {
-        let [(_, html), (_, ground), (_, _), (_, script)] = files("0.1.0");
+        let [(_, html), (_, ground), _, (_, script), ..] = files("0.1.0");
         assert!(html.starts_with(&format!("<!doctype html>\n<!-- {NAME} 0.1.0 ")));
         assert!(!html.contains("{{"), "no token is left");
         assert!(!html.contains("<style"));
@@ -85,13 +99,12 @@ mod tests {
             "the ground loads first"
         );
         assert!(!head.contains("defer") && !head.contains("async"));
-        assert_eq!(
-            ground,
+        assert!(ground.starts_with(&
             format!(
                 "{}\ntry {{ if (localStorage.getItem('{NAME}.ground') === 'paper') document.documentElement.dataset.ground = 'paper'; }} catch (e) {{}}\n\n// A frame of this name has its own bar around it (12b).\nif (window.self !== window.top && window.name === 'bare-map') document.documentElement.classList.add('bare-map');\n",
                 licence_comment("0.1.0")
             )
-        );
+        ));
         assert!(script.starts_with(&format!("{}\n\"use strict\";", licence_comment("0.1.0"))));
     }
 

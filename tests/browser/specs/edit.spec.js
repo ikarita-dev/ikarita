@@ -236,7 +236,11 @@ for (const [width, height] of [[390, 844], [1440, 900], [1920, 1080], [2560, 144
       await served(async (repo, server) => {
         await page.setViewportSize({ width, height });
         await open(page, server, 'cart.ts');
+        // On a phone the colours are under the list of the parts (12h).
+        const list = async () => { if (width < 1024) await page.locator('#parts').click(); };
+        await list();
         await page.locator(`#ground [data-ground="${ground}"]`).click();
+        await list();
         await card(page).locator('.edit-open').click();
         const field = card(page).locator('.edit-field');
         await field.fill('A line of the text.\n'.repeat(30));

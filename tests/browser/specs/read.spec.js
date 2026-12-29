@@ -217,6 +217,10 @@ for (const [width, ground] of [[1440, 'ink'], [1440, 'paper'], [1024, 'ink'], [1
       await page.locator(`#ground [data-ground="${ground}"]`).click();
       await row(page, 'dir:docs').click();
       await page.setViewportSize({ width, height: 800 });
+      if (width < 1024) {
+        await page.locator('.phone-ready').waitFor();
+        await page.locator('#parts').click();
+      }
       await row(page, '/docs/wide.md').click();
       await expect(page.locator('.read-document h1')).toHaveText('Wide');
       const wide = await page.evaluate(() => {
@@ -233,6 +237,8 @@ for (const [width, ground] of [[1440, 'ink'], [1440, 'paper'], [1024, 'ink'], [1
       await expect(page.locator('.read-table')).toBeFocused();
       await page.keyboard.press('Escape');
       await expect(reader(page)).toBeHidden();
+      // On a phone the list is still there, for the next file.
+      await expect(row(page, '/docs/wide.md')).toBeVisible();
     });
   });
 }

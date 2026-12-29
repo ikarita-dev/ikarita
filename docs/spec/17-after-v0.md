@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T06:59:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
@@ -120,7 +120,7 @@ A new kind does not change the format (D214), and is added by a reader
 | --- | --- | --- | --- |
 | A search in the tree | Find a part by its name in the tree | D107 | The tree lists all parts ([The tree and the path](/spec/12d-page-tree-path.md)). |
 | "May be affected" in the tree | The mark in the rows of the tree | D107 | The tree of v0 shows new, changed and removed. The change data already has the mark for each part. |
-| A narrow window | A layout for a window under 1280 × 800 | D107 | The page of v0 has a minimum width ([The interactive page](/spec/12a-interactive-page.md)). |
+| A narrow window | A layout for a window under 1280 × 800 | D107 | Built: [The page on a phone](/spec/12h-page-narrow.md) (D1116). A page in a file keeps its minimum width ([The interactive page](/spec/12a-interactive-page.md)). |
 | The font file inside the page | Inconsolata inside the page | D98, D107 | The page names the font and uses the monospace font of the computer when it is not installed (D98). |
 | Clearer words for "used by" and "uses" | Words that a reader understands faster | named as later during the design | The words are in the view only; the map data has no word. |
 

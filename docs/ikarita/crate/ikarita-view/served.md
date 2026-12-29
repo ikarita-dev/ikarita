@@ -26,8 +26,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:79`](../../../../crates/view/src/served.rs#L79)
-- [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:47`](../../../../crates/view/src/served.rs#L47)
+- [module `ikarita-view::comments`](comments.md) · approximate · path in the code · [`crates/view/src/served.rs:82`](../../../../crates/view/src/served.rs#L82)
+- [module `ikarita-view::phone`](phone.md) · approximate · `use` line, path in the code · [`crates/view/src/served.rs:20`](../../../../crates/view/src/served.rs#L20)
+- [static folder `crates/view/files`](static-folder-files.md) · exact · serves `crates/view/files`, reads `files` · [`crates/view/src/served.rs:49`](../../../../crates/view/src/served.rs#L49)
 
 ## Used by
 
@@ -41,11 +42,13 @@ flowchart TB
   crate__ikarita("crate ikarita · library, binary"):::outside
   crate__ikarita_view__comments["module comments"]
   crate__ikarita_view__modes["module modes"]
+  crate__ikarita_view__phone["module phone"]
   crate__ikarita_view__served["module served"]:::this
   crate__ikarita_view__static_folder_files["static folder files"]
   crate__ikarita -.-> crate__ikarita_view__served
   crate__ikarita_view__modes -.-> crate__ikarita_view__served
   crate__ikarita_view__served -.-> crate__ikarita_view__comments
+  crate__ikarita_view__served -.-> crate__ikarita_view__phone
   crate__ikarita_view__served --> crate__ikarita_view__static_folder_files
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
