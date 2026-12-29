@@ -243,7 +243,7 @@ The change view starts with the number of boxes for each mark (D99, D1133),
 for the level that is shown:
 
 ```text
-+1 new · ~4 changed · −1 removed · !3 may be affected Boxes in this picture.
++1 new · ~4 changed · −1 removed · !3 may be affected Boxes in this picture, compared with main (d92992e).
 ```
 
 This is level 1 of the pair `example-shop-before` and `example-shop`

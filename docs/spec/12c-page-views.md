@@ -141,8 +141,8 @@ only.
   data ([The core: the change](/spec/07c-core-change.md)). The box of the
   open part has the mark of its box on the level above.
 - The note under the bar starts with the summary (D99): four counts, 6 px
-  apart, then 10 px of space, then the words `Boxes in this picture.`
-  (D1133) and the words of the compared point of
+  apart, then 10 px of space, then `Boxes in this picture, `
+  (D1133) and the words of the compared point, which go on with `compared with`, of
   [The compared point](/spec/13a-compared-point.md). Each count is
   `<sign><n> <word>`: `+<n> new`, `~<n> changed`, `−<n> removed`,
   `!<n> may be affected`. n is the count of `counts` of the level in the

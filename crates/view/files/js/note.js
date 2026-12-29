@@ -18,14 +18,15 @@ function snapshotLine(data) {
   ]);
 }
 
-// Four counts, then the words of the compared point (12c, D99).
+// Four counts, then the compared point (12c, D99).
 function changeSummary(data, levelChange) {
-  const words = span('compared', comparedWords(data.compared, data.uncommitted));
+  const text = comparedWords(data.compared, data.uncommitted);
+  const words = span('compared', levelChange ? text.replace(/^C/, 'Boxes in this picture, c') : text);
   // The full commit and the time.
   words.title = dotted([data.compared.commit, data.compared.time]);
   if (!levelChange) return span('summary-line', words);
   const counts = span('tallies', SUMMARY.map((key) => countNode(levelChange.counts, key, levelChange.counts[key] ? 'tally ' : 'tally zero ')));
-  return span('summary-line', [counts, 'Boxes in this picture. ', words]);
+  return span('summary-line', [counts, words]);
 }
 
 // The sentence of the impact view (12c, D187).

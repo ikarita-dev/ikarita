@@ -196,10 +196,10 @@ with no link. Each of the two changes the file of the other one, when no person 
   or needs more than 60 seconds, the comment has the command, and the summary of the job has the
   reason.
 - **(D1133) The comment counts changed parts, and the map counts boxes.** Each one
-  says what it counts: `2 parts changed.` and `~3 changed … Boxes in this picture.`. A folder that
+  says what it counts: `2 parts changed.` and `~3 changed … Boxes in this picture, compared with …`. A folder that
   only holds a changed file is a marked box and no changed part, one box can
   stand for more changed parts, and the comment leaves out tests and manifests.
-- **(D1134)** The map says `Compared with main (d92992e).`: the name that a person
+- **(D1134)** The map says `… compared with main (d92992e).`: the name that a person
   gave to `--since`, else the base branch, else only the short commit.
 - The name of the base branch comes from GitHub. A name with a sign that a shell could read is not
   in the command: then the command has the commit of the base.

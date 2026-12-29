@@ -32,7 +32,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'▲ used by'",
         "'▼ uses'",
         // 12c, "The change view" and "The impact view".
-        "'Boxes in this picture. '",
+        "'Boxes in this picture, c'",
         "'Select a part to see what can break if you change it.'",
         // 12c, "The sentence of the impact view".
         "' If you change '",
