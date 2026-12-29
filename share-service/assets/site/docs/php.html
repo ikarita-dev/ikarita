@@ -140,20 +140,34 @@
 <p class="g-lede">What the map shows for a PHP app, a package and a plain PHP website.</p>
 <section aria-labelledby="php">
 <h2 id="php"><a href="#php">What the map shows</a></h2>
+<h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
+<li>The first picture of a Laravel or a CakePHP app <a href="/docs/frameworks#request">follows a request</a>: the routes, the code that answers, the pages, and below them the data and the files for the browser. Select the routes and paste a URL to <a href="/guide/marks-and-words#follow">follow it</a>. A large folder of plugins with their own routes has an arrow <code>request</code> of its own. Symfony does not have this picture yet: it has a box for each top folder.</li>
 <li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. ikarita runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
 <li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
-<li>The first picture of a Laravel or a CakePHP app <a href="/docs/frameworks#request">follows a request</a>: the routes, the code that answers, the pages, and below them the data and the files for the browser. Select the routes and paste a URL to <a href="/guide/marks-and-words#follow">follow it</a>. A large folder of plugins with their own routes has an arrow <code>request</code> of its own. Symfony does not have this picture yet: it has a box for each top folder.</li>
-<li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. The migrations, the tests and <code>vendor/</code> are no parts: a quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
-<li>A class name gives a line to the file of the class. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
-<li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app.</li>
-<li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name, for example <code>orders:close</code>.</li>
-<li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>. The database engine comes from the configuration. When only a default names it, the card says so. ikarita reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
-<li>A request to a fixed address, for example with <code>Http::get</code>, Guzzle or curl, gives a line to the service of its host.</li>
-<li>Each schedule of Laravel (<code>Schedule::command(…)-&gt;daily()</code>) and of the Scheduler of Symfony (<code>#[AsCronTask]</code>) is a job box, with a line to the code that it runs.</li>
-<li>A <code>fetch('/api/orders')</code> in browser code gives a dashed line to the controller of that route.</li>
+<li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. Migrations, tests and <code>vendor/</code> are no parts: a quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
 </ul>
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/request.webp" width="1170" height="780" loading="lazy" alt="The first picture of a small CakePHP app: a request goes to routes.php in config/, which runs the controllers in src/. They ask the models, which read and write MySQL, and show the templates. The static folder webroot/ and two quiet boxes, bin/ and plugins/Fines/, are at the right."></figure>
+<h3 id="routes"><a href="#routes">Routes and pages</a></h3>
+<ul class="g-list">
+<li>Each route is an entry point of the file of its controller, for example <code>GET /orders/{order}</code> on <code>OrderController.php</code>. It comes from the route files of Laravel, the <code>Route</code> attributes and the route files of Symfony, and <code>config/routes.php</code> of CakePHP with its fallbacks. A route with its code in the route file is on the card of the app.</li>
+<li>Each view that a file shows, for example <code>orders/show.blade.php</code>, is on its card under <strong>Entry points and pages</strong>; so is a page of Inertia. A command shows its name.</li>
+</ul>
+<h3 id="lines"><a href="#lines">Lines between files</a></h3>
+<ul class="g-list">
+<li>A class name gives a line to the file of the class. In CakePHP, a name that the framework finds by its convention, for example <code>belongsTo('Members')</code>, gives a dashed line. A base class of the app gives no line.</li>
+<li>A <code>fetch('/api/orders')</code> in browser code gives a dashed line to the controller of that route.</li>
+</ul>
+<h3 id="data"><a href="#data">Data</a></h3>
+<ul class="g-list">
+<li>The database engine comes from the configuration. When only a default names it, the card says so. ikarita reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
+</ul>
+<h3 id="services"><a href="#services">Services and jobs</a></h3>
+<ul class="g-list">
+<li>A Composer package of the catalog gives the box of its service, for example <code>stripe/stripe-php</code>.</li>
+<li>A request to a fixed address, for example with <code>Http::get</code>, Guzzle or curl, gives a line to the service of its host.</li>
+<li>Each schedule of Laravel (<code>Schedule::command(…)-&gt;daily()</code>) and of the Scheduler of Symfony (<code>#[AsCronTask]</code>) is a job box, with a line to the code that it runs.</li>
+</ul>
 </section>
 <section aria-labelledby="livewire">
 <h2 id="livewire"><a href="#livewire">Livewire in Laravel</a></h2>
@@ -173,14 +187,14 @@
 <p>These limits stay too:</p>
 <ul class="g-list">
 <li>In a Laravel app with its models directly in <code>app/</code>, the picture shows no box for the data.</li>
-<li>A folder of plugins can be a small box at the side: it has no arrow <code>request</code>.</li>
-<li>In Symfony, a Doctrine entity is a file of the map. The map does not name its table.</li>
+<li>A small folder of plugins can be a box at the side, with no arrow <code>request</code>.</li>
+<li>In Symfony, the map does not name the table of a Doctrine entity.</li>
 <li id="to-check">In CakePHP and Laravel, the list <a href="/guide/marks-and-words#to-check">Addresses to check</a> does not have an address that uses the file only through an association or a relation of another table or model, a facade, an event, a queue, or a name that the code makes when it runs.</li>
 </ul>
 </section>
 <section aria-labelledby="example">
 <h2 id="example"><a href="#example">An example</a></h2>
-<p>Laravel.io is the forum of the Laravel community, with Livewire.</p>
+<p>Laravel.io is the forum of the Laravel community.</p>
 <p><a href="/examples/laravel-io">Open the map of Laravel.io</a>, or read <a href="/examples#laravel-io">what it does not show</a>.</p>
 </section>
 </main>

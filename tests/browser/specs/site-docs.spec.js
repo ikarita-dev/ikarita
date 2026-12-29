@@ -21,6 +21,19 @@ test('the menu of the Docs shows its page, also when the window is lower than th
   }
 });
 
+// The fade covers the last page only while more of the menu is below.
+test('the lower edge of the menu fades while more is below, and covers no page at the end', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(at('/docs/ruby'));
+  const menu = page.locator('nav.g-menu');
+  const room = () => menu.evaluate((nav) => nav.getBoundingClientRect().bottom - nav.querySelector('ul:last-of-type li:last-child').getBoundingClientRect().bottom);
+  expect(await menu.evaluate((nav) => nav.scrollHeight > nav.clientHeight)).toBe(true);
+  expect(await menu.evaluate((nav) => getComputedStyle(nav, '::after').backgroundImage)).toContain('linear-gradient');
+  expect(await room()).toBeLessThan(0);
+  await menu.evaluate((nav) => { nav.scrollTop = nav.scrollHeight; });
+  expect(await room()).toBeGreaterThanOrEqual(55);
+});
+
 test('the closed menu of a phone says where the reader is, and opens each group', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(at('/docs/problems'));

@@ -140,17 +140,33 @@
 <p class="g-lede">What the map shows for your apps and websites, and for Next.js. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
 <section aria-labelledby="typescript">
 <h2 id="typescript"><a href="#typescript">What the map shows</a></h2>
+<h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
+<li id="next">In Next.js, the first picture <a href="/docs/frameworks#request">follows a request</a>. The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. A folder such as <code>lib/</code> is open when it hides a way: you see the file that <code>signs in</code>, the file that <code>sends e-mails</code> and the file that <code>takes payments</code>. The map finds the sign-in of Better Auth, NextAuth, Clerk, AuthKit, Auth0 and Lucia, not one that you wrote by hand. An open folder also tells the flow.</li>
 <li>Each package that runs or is built, and each website, is an app with its own box. A <code>package.json</code> that only holds tools, such as a linter, gives no box.</li>
-<li>Open an app to see a box for each folder and each code file. A line between two files is an import.</li>
-<li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
+<li>Open an app to see a box for each folder and each code file.</li>
 <li>Tests, scripts, configuration files and one-time helpers that only a script uses are no parts. The card of the app gives their numbers, for example <code class="g-long">Not on the map: 50 tests, 4 helpers.</code></li>
+</ul>
+<h3 id="routes"><a href="#routes">Routes and pages</a></h3>
+<ul class="g-list">
+<li>For Next.js, Astro, SvelteKit and Nuxt, the card of a website lists its pages and its routes, with the route path, for example <code>/blog/[slug]</code> or <code>POST /api/orders</code>. A long list shows the first 30 items, and <code>and N more</code> opens the rest.</li>
+</ul>
+<h3 id="lines"><a href="#lines">Lines between files</a></h3>
+<ul class="g-list">
+<li>A line between two files is an import.</li>
+<li>Each <code>.vue</code>, <code>.svelte</code> and <code>.astro</code> file is a box too, for example <code>Vue component</code>. The map reads its script blocks, not its template. So a component that a template uses with no import line has no line to it.</li>
+<li>When a file of a website calls a path of its own site, for example <code>fetch('/api/orders')</code>, a dashed line goes to the part that serves that path.</li>
 <li>When a Cloudflare Worker serves a website, a line goes from the Worker to the website. It comes from the Wrangler file. The line is dashed when another website could have made the served folder.</li>
 </ul>
-</section>
-<section aria-labelledby="next">
-<h2 id="next"><a href="#next">Next.js</a></h2>
-<p>The first picture <a href="/docs/frameworks#request">follows a request</a>. The folder <code>app/</code> or <code>pages/</code> is one frame, and each row has its address. A folder such as <code>lib/</code> is open when it hides a way: you see the file that <code>signs in</code>, the file that <code>sends e-mails</code> and the file that <code>takes payments</code>. The map finds the sign-in of Better Auth, NextAuth, Clerk, AuthKit, Auth0 and Lucia, not one that you wrote by hand. An open folder also tells the flow.</p>
+<h3 id="data"><a href="#data">Data</a></h3>
+<ul class="g-list">
+<li>In Next.js, the map names the tables of Prisma and Drizzle.</li>
+</ul>
+<h3 id="services"><a href="#services">Services and jobs</a></h3>
+<ul class="g-list">
+<li>A package of the catalog gives the box of its service or database.</li>
+<li>The crons of <code>vercel.json</code>, and the crons and the queue consumers of a Wrangler file, are jobs.</li>
+</ul>
 </section>
 <section aria-labelledby="next-way">
 <h2 id="next-way"><a href="#next-way">The way of one address in Next.js</a></h2>

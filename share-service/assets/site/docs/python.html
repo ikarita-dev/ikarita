@@ -140,17 +140,31 @@
 <p class="g-lede">For Python, the map has the apps, their files, routes and services. It does not have the <a href="/docs/frameworks#request">path of a request</a> yet, so the first picture has a box for each top folder.</p>
 <section aria-labelledby="python">
 <h2 id="python"><a href="#python">What the map shows</a></h2>
+<h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
 <li>A Django project, a FastAPI or Flask app, a Streamlit app, an MCP server, a package and a folder of scripts are apps with their own box. ikarita finds them from <code>pyproject.toml</code>, <code>setup.py</code>, <code>requirements.txt</code> or <code>manage.py</code>. It runs no Python code and needs no <code>python</code>.</li>
 <li>The known files of Django have their own words, for example <code>Django models</code> and <code>Django views</code>, and so have a <code>FastAPI router</code>, a <code>Flask blueprint</code> and the files with <code>database models</code>. The tests, the migrations and a virtual environment are no parts.</li>
-<li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
-<li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
+<li>Each notebook is a box with its title and its imports. ikarita never reads an output of a notebook.</li>
+</ul>
+<h3 id="routes"><a href="#routes">Routes and pages</a></h3>
+<ul class="g-list">
 <li>Each route is an entry point of the file that answers, for example <code>GET /api/v1/items/{id}</code>, at the line of its function. ikarita follows the prefix of each router of FastAPI, each blueprint of Flask, and each <code>include</code> and router of Django and Django REST framework. <code>ANY</code> says that the code names no method, <code>ANY /accounts/*</code> that a package answers there, and <code>…</code> that the code gives a part only when it runs.</li>
 <li>The templates that a view shows and the pages of Streamlit are on the card of the file, and so are the commands, as a person types them (<code>manage.py close_orders</code>, <code>parcel send</code>, from the manifest, Django, Click, Typer or Flask), and the tools of an MCP server (<code>tool find</code>).</li>
-<li>Each schedule of Celery beat, APScheduler or Airflow is a job box, with a line to its code. A request to a fixed address, for example <code class="g-long">httpx.get("https://api.acme.dev")</code>, gives a line to the service of its host.</li>
-<li>Each notebook is a box with its title and its imports. ikarita never reads an output of a notebook.</li>
+</ul>
+<h3 id="lines"><a href="#lines">Lines between files</a></h3>
+<ul class="g-list">
+<li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
+<li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
 <li>When a website and its API are two apps of one repository, a call such as <code>fetch("/api/v1/items")</code> gives a dashed line to the file that answers, in each language of the API. When two apps can answer, there is no line.</li>
-<li>A package of the catalog gives the box of its service, for example <code>anthropic</code>, <code>stripe</code> or <code>qdrant-client</code>. The database engine comes from the settings. When only a default names it, the card says so. ikarita never opens <code>.env</code>.</li>
+</ul>
+<h3 id="data"><a href="#data">Data</a></h3>
+<ul class="g-list">
+<li>The database engine comes from the settings. When only a default names it, the card says so. ikarita never opens <code>.env</code>.</li>
+</ul>
+<h3 id="services"><a href="#services">Services and jobs</a></h3>
+<ul class="g-list">
+<li>A package of the catalog gives the box of its service, for example <code>anthropic</code>, <code>stripe</code> or <code>qdrant-client</code>.</li>
+<li>Each schedule of Celery beat, APScheduler or Airflow is a job box, with a line to its code. A request to a fixed address, for example <code class="g-long">httpx.get("https://api.acme.dev")</code>, gives a line to the service of its host.</li>
 </ul>
 </section>
 <section aria-labelledby="limits">

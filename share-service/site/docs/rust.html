@@ -15,22 +15,32 @@
 <p class="g-lede">What the map shows for a Cargo workspace and for a web app with Axum. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
 <section aria-labelledby="shows">
 <h2 id="shows"><a href="#shows">What the map shows</a></h2>
+<h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
+<li>In an app with Axum, the first picture <a href="/docs/frameworks#request">follows a request</a>.</li>
 <li>The parts are the crates and the modules of a Cargo workspace. {{NAME}} reads the files. It never builds or runs your code, and it needs no <code>cargo</code> and no toolchain.</li>
 <li>In a repository with several programs, each library says how many use it, for example <code>7 use it</code>. <a href="/guide/marks-and-words#boxes">All the words of the boxes</a></li>
-<li>A line between two crates comes from a Cargo dependency.</li>
-<li>A crate of the catalog gives the box of its service or database.</li>
-<li>The content folders that the code reads, for example with <code class="g-long">include_str!("../data/terms.json")</code>, and the static folders that it serves or embeds, for example with <code>ServeDir::new("assets")</code> or rust-embed. <a href="/guide/marks-and-words#folders">All about folders</a></li>
 </ul>
-</section>
-<section aria-labelledby="axum">
-<h2 id="axum"><a href="#axum">A web app with Axum</a></h2>
+<h3 id="routes"><a href="#routes">Routes and pages</a></h3>
 <ul class="g-list">
-<li>The first picture <a href="/docs/frameworks#request">follows a request</a>. The tables come from the SQL in your code, the pages from Askama.</li>
-<li>Click an address to see <a href="/guide/marks-and-words#follow">its way</a>: the code that answers, the tables that it can read and write, and the page. {{NAME}} reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres).</li>
-<li>A click on the name of a table shows <a href="/guide/marks-and-words#tables">its columns, a query to copy, and the tables that point to it</a>.</li>
+<li>The pages come from Askama.</li>
+<li>Click an address to see <a href="/guide/marks-and-words#follow">its way</a>: the code that answers, the tables that it can read and write, and the page.</li>
 <li>After a change, the card says <a href="/guide/marks-and-words#different">what each address does now</a> that it did not do before.</li>
 <li><code>more are not read</code> beside a number of URLs means that the app also uses a router that {{NAME}} does not read, for example <code>utoipa-axum</code>.</li>
+</ul>
+<h3 id="lines"><a href="#lines">Lines between files</a></h3>
+<ul class="g-list">
+<li>A line between two crates comes from a Cargo dependency.</li>
+</ul>
+<h3 id="data"><a href="#data">Data</a></h3>
+<ul class="g-list">
+<li>The tables come from the SQL in your code: the text of sqlx, rusqlite and tokio-postgres.</li>
+<li>A click on the name of a table shows <a href="/guide/marks-and-words#tables">its columns, a query to copy, and the tables that point to it</a>.</li>
+<li>The content folders that the code reads, for example with <code class="g-long">include_str!("../data/terms.json")</code>, and the static folders that it serves or embeds, for example with <code>ServeDir::new("assets")</code> or rust-embed. <a href="/guide/marks-and-words#folders">All about folders</a></li>
+</ul>
+<h3 id="services"><a href="#services">Services and jobs</a></h3>
+<ul class="g-list">
+<li>A crate of the catalog gives the box of its service or database.</li>
 </ul>
 </section>
 <section aria-labelledby="limits">

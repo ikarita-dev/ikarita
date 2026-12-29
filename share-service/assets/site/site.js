@@ -172,7 +172,7 @@ function showPlace() {
   const menu = here.closest('.g-menu-docs');
   const [own, frame] = [here.getBoundingClientRect(), menu.getBoundingClientRect()];
   const seen = Math.min(frame.bottom, window.innerHeight);
-  if (own.bottom > seen - 40) menu.scrollTop = own.top - (frame.top + seen) / 2;
+  if (own.bottom > seen - 64) menu.scrollTop = own.top - (frame.top + seen) / 2;
 }
 
 document.addEventListener('DOMContentLoaded', () => {

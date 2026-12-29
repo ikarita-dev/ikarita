@@ -1,10 +1,24 @@
 /* The Docs: the menu of the guide with its six groups, and the first page,
    which has each page with one line. */
 
-.g-menu-docs { max-height: calc(100vh - 200px); padding: 0 8px 8px 0; overflow-y: auto; }
+.g-menu-docs { max-height: calc(100vh - 200px); padding: 0 8px 0 0; overflow-y: auto; }
+/* While more of the menu is below, its lower edge fades. At the end, the
+   cover has its own place after the last page, so it hides nothing. */
+.g-menu-docs::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: 0;
+  height: 56px;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
 .g-pages + .g-menu-title { margin-top: 24px; }
 .g-menu-docs .g-pages a { padding-block: 5px; }
 .g-menu-small > .g-menu-title { margin: 14px 16px 6px; }
+
+/* The small headings are the same on the page of each language. */
+.g-text h3 > a { color: var(--strong); text-decoration: none; }
 
 .d-group h2 { font-size: 1.25rem; }
 .g-text .d-group { margin-top: 44px; }

@@ -140,20 +140,30 @@
 <p class="g-lede">What the map shows for your Go modules and for a web app. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
 <section aria-labelledby="shows">
 <h2 id="shows"><a href="#shows">What the map shows</a></h2>
-<ul class="g-list">
-<li>The parts are the Go modules and their packages. A module is a box with cut corners. A line between two packages is an import.</li>
-<li>ikarita runs <code>go list</code> when the computer has <code>go</code>. With no <code>go</code>, or an old one, it reads the files alone and says so. It never builds or runs your code.</li>
-<li>Each run reads the Go packages again. For the other languages, ikarita reads only the files that changed.</li>
-<li>A Go module of the catalog gives the box of its service or database.</li>
-<li>The content folders that the code reads, for example with <code>os.ReadFile("content/faq.md")</code>, and the static folders that it serves or embeds, for example with <code>http.Dir("static")</code> or <code>//go:embed</code>. <a href="/guide/marks-and-words#folders">All about folders</a></li>
-</ul>
-</section>
-<section aria-labelledby="web">
-<h2 id="web"><a href="#web">A web app</a></h2>
+<h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
 <li>With net/http, chi, Gin, Echo or gorilla/mux, the first picture <a href="/docs/frameworks#request">follows a request</a>.</li>
-<li>The tables come from the SQL in your code and from GORM, the pages from <code>html/template</code> and templ.</li>
+<li>The parts are the Go modules and their packages. A module is a box with cut corners.</li>
+<li>ikarita runs <code>go list</code> when the computer has <code>go</code>. With no <code>go</code>, or an old one, it reads the files alone and says so. It never builds or runs your code.</li>
+<li>Each run reads the Go packages again. For the other languages, ikarita reads only the files that changed.</li>
+</ul>
+<h3 id="routes"><a href="#routes">Routes and pages</a></h3>
+<ul class="g-list">
+<li>The pages come from <code>html/template</code> and templ.</li>
 <li>A changed file has the list of the <a href="/guide/marks-and-words#to-check">addresses to check</a>. A click on an address selects its code.</li>
+</ul>
+<h3 id="lines"><a href="#lines">Lines between files</a></h3>
+<ul class="g-list">
+<li>A line between two packages is an import.</li>
+</ul>
+<h3 id="data"><a href="#data">Data</a></h3>
+<ul class="g-list">
+<li>The tables come from the SQL in your code and from GORM.</li>
+<li>The content folders that the code reads, for example with <code>os.ReadFile("content/faq.md")</code>, and the static folders that it serves or embeds, for example with <code>http.Dir("static")</code> or <code>//go:embed</code>. <a href="/guide/marks-and-words#folders">All about folders</a></li>
+</ul>
+<h3 id="services"><a href="#services">Services and jobs</a></h3>
+<ul class="g-list">
+<li>A Go module of the catalog gives the box of its service or database.</li>
 </ul>
 </section>
 <section aria-labelledby="limits">

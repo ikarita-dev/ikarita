@@ -140,20 +140,34 @@
 <p class="g-lede">What the map shows for a Rails app, a gem and a Ruby program. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
 <section aria-labelledby="ruby">
 <h2 id="ruby"><a href="#ruby">What the map shows</a></h2>
+<h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
+<li>The first picture of a Rails app <a href="/docs/frameworks#request">follows a request</a>: <code>config/routes.rb</code>, the controllers, the views, and below them the models, the database and the files for the browser. Click the green mark on the box of the routes to see all routes, each with the page that it shows.</li>
 <li>A gem, a Rails app or engine, a Sinatra, Hanami or Rack app and a Ruby program are apps with their own box. ikarita runs no Ruby code and needs no <code>ruby</code>.</li>
 <li>A Rails app is one box: its browser code in <code>app/javascript</code> and a <code>package.json</code> that only builds it are inside. A program with its own <code>package.json</code> in the folder of the Rails app is a part inside it. A website in its own subfolder, outside the folders of Rails, is its own box.</li>
-<li>The first picture of a Rails app <a href="/docs/frameworks#request">follows a request</a>: <code>config/routes.rb</code>, the controllers, the views, and below them the models, the database and the files for the browser. Click the green mark on the box of the routes to see all routes, each with the page that it shows.</li>
 <li>The folders of Rails have their own words, for example <code>Rails models</code>, <code>Rails controllers</code> and <code>browser code</code>.</li>
-<li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
-<li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. Active Record gives the database of <code>config/database.yml</code>. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
-<li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
+</ul>
+<h3 id="routes"><a href="#routes">Routes and pages</a></h3>
+<ul class="g-list">
 <li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it.</li>
 <li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
+</ul>
+<h3 id="lines"><a href="#lines">Lines between files</a></h3>
+<ul class="g-list">
+<li><code>require</code> and <code>require_relative</code> give a line. A constant name, for example <code>Order</code>, gives a dashed line to the file that owns it by the naming rule of Zeitwerk, for example <code>app/models/order.rb</code>. A base class of the app, such as <code>ApplicationRecord</code>, gives no line.</li>
 <li>An association of a model, such as <code>has_many :line_items</code>, gives a dashed line to the model of that name. The line says its call. The names follow the inflection rules of Rails and of <code class="g-long">config/initializers/inflections.rb</code>.</li>
+<li>The pins of <code>config/importmap.rb</code> are imports between the browser files, for example from <code>application.js</code> to each Stimulus controller. A <code>fetch("/orders")</code> in the browser code gives a dashed line to the controller file of that route.</li>
+<li>A local address such as <code>http://127.0.0.1:4100</code> in Ruby code gives a dashed line to the program of the repository that listens on that port.</li>
+</ul>
+<h3 id="data"><a href="#data">Data</a></h3>
+<ul class="g-list">
+<li>Active Record gives the database of <code>config/database.yml</code>.</li>
+</ul>
+<h3 id="services"><a href="#services">Services and jobs</a></h3>
+<ul class="g-list">
+<li>A gem of the catalog gives the box of its service or database, for example <code>stripe</code> or <code>sidekiq</code> to Redis. The card shows the names of the variables of <code>ENV</code>, never their values.</li>
 <li>Each task of <code>config/recurring.yml</code> (Solid Queue), each job of sidekiq-cron or sidekiq-scheduler, and each time of the <code>every</code> blocks of whenever is a job box, with a line to the file of its class. Its card shows the schedule as written, the environments and the class or the command. The schedule has no <code>(UTC)</code>: it runs in the time zone of the app.</li>
 <li>A call of <code>Net::HTTP</code>, <code>URI.open</code>, Faraday or HTTParty to a fixed address gives a line to the service of its host.</li>
-<li>The pins of <code>config/importmap.rb</code> are imports between the browser files, for example from <code>application.js</code> to each Stimulus controller. A <code>fetch("/orders")</code> in the browser code gives a dashed line to the controller file of that route.</li>
 </ul>
 </section>
 <section aria-labelledby="rails-checks">

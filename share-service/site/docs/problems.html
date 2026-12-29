@@ -20,6 +20,10 @@
 <div class="command"><code>git add docs/{{NAME}} &amp;&amp; git commit -m "Update the map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} &amp;&amp; git commit -m &quot;Update the map&quot;" hidden>Copy</button></div>
 <p>After an update of {{NAME}}, the check fails one time too: see <a href="/guide/install-and-set-up#update">Update</a>.</p>
 </section>
+<section aria-labelledby="conflict">
+<h2 id="conflict"><a href="#conflict">A merge conflict</a></h2>
+<p>Resolve the conflicts in the code. Then run <code>{{NAME}} map</code>, which resolves <code>docs/{{NAME}}/</code>, and finish with <code>git commit</code>.</p>
+</section>
 <section aria-labelledby="hooks">
 <h2 id="hooks"><a href="#hooks">“the map does not update at each commit”</a></h2>
 <p>Your git uses its own folder of hooks, or a hook manager writes them. Run this one time, and do what it says:</p>
@@ -36,10 +40,6 @@
 <pre class="g-out"><code>{{NAME}}: cannot read web/package.json:4 (a conflict of git), so {{NAME}} keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.</code></pre>
 <p>Versions before 0.1.0-alpha.38 removed the descriptions. <code class="g-long">git log --stat -- docs/{{NAME}}/descriptions</code> finds the commit. <code class="g-long">git restore --source=&lt;commit&gt;^ -- &lt;file&gt;</code> takes the file from the commit before it. Then run <code>{{NAME}} map</code>.</p>
 </section>
-<section aria-labelledby="conflict">
-<h2 id="conflict"><a href="#conflict">A merge conflict</a></h2>
-<p>Resolve the conflicts in the code. Then run <code>{{NAME}} map</code>, which resolves <code>docs/{{NAME}}/</code>, and finish with <code>git commit</code>.</p>
-</section>
 <section aria-labelledby="replaced">
 <h2 id="replaced"><a href="#replaced">“the map was added to the commit … it is now …”</a></h2>
 <p>At a merge, a cherry-pick or a revert, git makes the commit before the hook can add the map. So the hook replaces that new commit with the same commit plus the map: the same parents, message, author, committer and signing key. The line names both commits. The commit exists only in your clone at that time, so no shared history changes.</p>
@@ -47,7 +47,7 @@
 <p>To undo a merge or a pick that {{NAME}} replaced, reset to <code>ORIG_HEAD</code> (after a merge) or, right after it, to <code>HEAD@{2}</code>. <code>HEAD@{1}</code> is the replaced commit, not the commit before. The entry of <code>git reflog</code> names the commit to reset to.</p>
 </section>
 <section aria-labelledby="base">
-<h2 id="base"><a href="#base">CI names no part with no description</a></h2>
+<h2 id="base"><a href="#base">CI does not say which parts have no description</a></h2>
 <p>At a new version of {{NAME}}, a CI job file that you did not change is written again. In a file that you changed, only the line <code>{{NAME_UPPER}}_VERSION</code> changes. So a changed file of <code>0.1.0-alpha.8</code> or older gives no base commit, and the check of the descriptions does not run.</p>
 <p>Give the step that runs <code>{{NAME}} check</code> the variable <code>{{NAME_UPPER}}_BASE</code> with this value, and give the checkout <code>fetch-depth: 0</code>:</p>
 <pre class="g-out"><code>$&#123;&#123; github.event_name == 'pull_request' &amp;&amp; 'HEAD^1' || github.event.before }}</code></pre>
