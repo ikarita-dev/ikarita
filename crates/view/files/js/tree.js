@@ -203,15 +203,18 @@ const makeTree = (function (aside, world) {
     item.focus();
   };
 
-  // No `dblclick`: the first click drew the rows again. A double click
-  // opens a part with parts inside.
+  // No `dblclick`: the first click drew the rows again. A double click opens a
+  // part with parts inside. Its clicks are on one row: near a border, `detail`
+  // also counts a fast click on another row.
+  let last, count;
   on(tree, 'click', (event) => {
-    const item = event.target.closest('.row');
-    if (!item) return;
-    const key = item.dataset.key;
+    const key = event.target.closest('.row')?.dataset.key;
+    if (key === undefined) return;
     const chevron = event.target.closest('.chev:not(.none)');
-    if (event.detail === 2 && !chevron && canOpen(key)) world.open(target(nodeOf(key), event), false);
-    if (event.detail > 1 && !chevron && (canOpen(key) || !nodeOf(key).part)) return;
+    count = event.detail > 1 && key === last ? count + 1 : 1;
+    last = !chevron && key;
+    if (count === 2 && canOpen(key)) world.open(target(nodeOf(key), event), false);
+    if (count > 1 && (canOpen(key) || !nodeOf(key).part)) return;
     if (chevron) toggle(key);
     else act(key, event);
   });

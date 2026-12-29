@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the tree and the path"
 description: "Specifies the tree of parts in the aside and the path in the bar: the rows of the file list of GitHub, the row of a part, the reason of a folder with no box, the order, the indent, the chevron, the looks, the click, the double click, the keys, the mark between the tree and the map, the button Parts, and each item of the path."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:33:00+09:00" }
 ---
 
 This file specifies the two controls that show the reader where they are
@@ -241,7 +241,9 @@ OUTSIDE THE FOLDER
   Home and End work on a folder row as on the row of a part.
 - The first click of a double click draws the rows again, so the browser
   sends no `dblclick`: the page takes the second click (`detail` 2) as
-  the double click.
+  the double click. Both clicks must be on the same row (D1132): the system
+  can count two fast clicks near the border of two rows as one double click,
+  and then each row gets its own click.
 
 ## The mark between the tree and the map
 
@@ -334,7 +336,7 @@ There is no "Back" button: the Escape key goes up one level (D94; see
 | D870 | The reasons (a root package) |
 | D874 | The words of a quiet box in the picture |
 | D755 | The reasons; A click, a double click and the keys |
-| D1111 | A click, a double click and the keys |
+| D1111, D1132 | A click, a double click and the keys |
 | D756 | Expanded rows |
 | D429 | The row of a part (the root folder); The path |
 | D169 | Expanded rows (only the aside scrolls) |
