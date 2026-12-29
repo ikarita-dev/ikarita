@@ -140,7 +140,7 @@
 <p class="g-lede">What each shape, line and number means. <code>Legend</code>, at the bottom of the map, says the same for the view that is open.</p>
 <section aria-labelledby="boxes">
 <h2 id="boxes"><a href="#boxes">The first picture</a></h2>
-<p>The first picture shows the top of the repository. When the repository has only one app, the page opens this app. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript, Ruby, PHP and Python apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
+<p>The first picture shows the top of the repository. When the repository has only one app, the page opens this app. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the apps, the crates and the Go modules, the databases, buckets and queues, the outside services and jobs, and the folders of content that the code reads.</p>
 <p>When the repository has several apps, the first picture shows the programs at the left, the libraries that they use beside them, and the data and the services below:</p>
 <ul class="g-list">
 <li>A folder with two or more apps is a frame around them, for example <code>crates/</code>.</li>
@@ -151,25 +151,31 @@
 <li>When no app uses another app, a database or a service, a folder with two or more apps is one closed box with the names of its parts.</li>
 </ul>
 <h3 id="shapes"><a href="#shapes">Shapes and lines</a></h3>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/shapes.webp" width="791" height="423" loading="lazy" alt="The map of a small notice board in Rust. The folder src/ shows a page of templates/, which loads the scripts of the folder assets/. src/ reads a cylinder, SQLite, and sends e-mails through a slanted box, SMTP. At the bottom right, a round box is a second app, in Node.js."></figure>
 <ul class="g-list">
-<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby, PHP or Python, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
+<li>A <strong>cylinder</strong> holds data: a database, a bucket, a queue or a content folder.</li>
+<li>A <strong>slanted box</strong> with the word <code>outside</code> is a service outside your app. A box with a <strong>point at its right side</strong> is a job.</li>
+<li>Each <strong>other box</strong> is your code or a folder. The small word at its top says what it is, for example <code>ROUTES</code> or <code>STATIC FOLDER</code>. A box with <strong>round corners</strong> is an app or a crate, and one with <strong>cut corners</strong> is a Go module. In the picture of a repository with several apps, their corners are square.</li>
+<li>A <strong>frame</strong> is an app or a folder with its parts, here <code>src/</code>.</li>
+<li>The <strong>word on a line</strong> says what one part does with the other, for example <code>reads</code>.</li>
 <li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. ikarita never writes a description itself: with none, the box says so. A <a href="/docs/services-and-folders#folders">content folder or a static folder</a> shows its files in place of a description.</li>
 <li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Three pictures go from the left to the right: the one of a repository with several apps, the first one of an app that <a href="/docs/frameworks#request">follows a request</a>, and an open folder of a Next.js or Rails app.</li>
 </ul>
-<p>The button <code>Close</code> of the <code>Legend</code>, or a click on the map, closes it.</p>
 </section>
 <section aria-labelledby="deeper">
 <h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
 <ul class="g-list">
-<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
+<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it.</li>
 <li>In a Next.js or a Rails app, the open folder has its files as rows, with their URLs and what each one does. At the left is who asks them, at the right what they use, and below the tables and the services. A row <code>+8 more</code> opens the complete list, in columns. The card names each relation, also the ones with no line in the picture.</li>
 <li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
-<li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>db/ · 6 inside</code>.</li>
-<li>Press Escape to go back to the box that you opened.</li>
+<li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture.</li>
+<li>On a computer, press Escape to go back to the box that you opened.</li>
 <li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
-<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list. In a window of 760 px or less, the list is closed at the start.</li>
+<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> shows and hides the list. In a window under 1024 px it is closed at the start, and it opens over the complete map.</li>
 <li>Click a file of the list to <a href="/docs/cards-and-files#file">read it</a>.</li>
-<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
+<li><strong>On a computer,</strong> move the map with the wheel, or drag the empty ground. With Ctrl or Cmd, the wheel changes the size.</li>
+<li><strong>On a phone,</strong> move the map with one finger, also from a box. Two fingers change the size. A tap does what a click does.</li>
+<li><code>−</code> and <code>+</code> change the size too, and <code>Fit</code> shows the complete picture again.</li>
 </ul>
 </section>
 <section aria-labelledby="pages">

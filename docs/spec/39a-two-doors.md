@@ -54,7 +54,7 @@ each fact one time.
 | Address | Title | From |
 | --- | --- | --- |
 | `/docs/boxes-and-lines` | Boxes and lines | `marks-and-words`: Boxes and lines, Go deeper, Read it without the browser |
-| `/docs/cards-and-files` | Cards and files | `marks-and-words`: Read what a part does, Read a file in the map |
+| `/docs/cards-and-files` | Cards and files | `marks-and-words`: Read what a part does, Read a file in the map, What a table is |
 | `/docs/descriptions` | Descriptions | `agents-and-json`: Ask for the missing descriptions, Descriptions are part of the work |
 | `/docs/changes` | What changed | `marks-and-words`: Since your last look, Since a commit, Read the marks, Where and why |
 | `/docs/impact` | Impact and addresses | `marks-and-words`: See what uses what, Addresses to check, Follow one address |
@@ -103,8 +103,8 @@ of a request, the first sentence says it.
 
 These are 27 pages, the first page of Docs, and the page Privacy. Each of the 27 except `commands` has at
 most 900 words. The plan said at most 12 000 words together, without `commands`, in place of 17 045. **The
-build does not reach this number:** the pages have 16 084 words. The cuts are real, but Rust, Go and Settings are new
-pages, and no limit and no fact was cut to reach a number. A person reads one page of 100 to 900 words, not
+build does not reach this number:** the pages have about 16 100 words. The lead accepted it on 2026-12-29: no fact goes
+away for a number. Rust, Go and Settings are new pages. A person reads one page of 100 to 900 words, not
 one of up to 3 800.
 
 # What is cut
@@ -185,6 +185,7 @@ Each step is one commit, and all are in one release: half of the Docs would be w
 
 # Not in this step
 
-- New texts, new pictures and a search. The six older pictures of the view Change come with their script.
+- A search. The pictures of the site were made again with `tests/browser/pictures/make.js`, and Boxes and lines has a
+  new one, `shapes.webp`, from the same script.
 - A repair of the text of `GENERAL` about tables, because it changes each committed map.
 - A translation.

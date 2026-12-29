@@ -28,7 +28,7 @@
 // 5. The card of the service Stripe of `services-catalog`, with `Used
 //    for` (22d, D322), from a page of `open --out`: the view of this
 //    build, so a branch can make it before a release.
-// 6. Four pictures of the guide, with the local server: see guide.js.
+// 6. Five pictures of the guide and the Docs, with the local server: see guide.js.
 // 7. The pictures of one public app on the pages of the guide: see app.js.
 //    This step reads the app from GitHub.
 // 8. The maps and the pictures of the page Examples: see projects.js. Only
@@ -206,7 +206,7 @@ async function pictures(browser, origin, link) {
   const x = Math.round(lib.x + lib.width + 17 - CLOSE);
   if (x > app.x - 8) throw new Error('lib/ does not fit in the picture of the change view');
   await save(browser, 'change.webp', await change.screenshot({ clip: {
-    x, y: Math.round(app.y - 18), width: CLOSE, height: Math.round(app.height + 36),
+    x, y: Math.round(app.y - 12), width: CLOSE, height: Math.round(app.height + 30),
   } }));
   await change.context().close();
 

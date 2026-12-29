@@ -170,6 +170,7 @@ function showPlace() {
   const here = document.querySelector('.g-menu-docs [aria-current="page"]');
   if (!here) return;
   const menu = here.closest('.g-menu-docs');
+  menu.addEventListener('scroll', () => menu.classList.toggle('is-moved', menu.scrollTop > 0));
   const [own, frame] = [here.getBoundingClientRect(), menu.getBoundingClientRect()];
   const seen = Math.min(frame.bottom, window.innerHeight);
   if (own.bottom > seen - 64) menu.scrollTop = own.top - (frame.top + seen) / 2;

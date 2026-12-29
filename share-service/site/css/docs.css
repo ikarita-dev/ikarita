@@ -13,6 +13,21 @@
   background: linear-gradient(to bottom, transparent, var(--bg));
   pointer-events: none;
 }
+/* The same at the upper edge, only when a part of the menu is above
+   (site.js). */
+.g-menu-docs::before {
+  content: "";
+  display: block;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 56px;
+  margin-bottom: -56px;
+  background: linear-gradient(to top, transparent, var(--bg));
+  opacity: 0;
+  pointer-events: none;
+}
+.g-menu-docs.is-moved::before { opacity: 1; }
 .g-pages + .g-menu-title { margin-top: 24px; }
 .g-menu-docs .g-pages a { padding-block: 5px; }
 .g-menu-small > .g-menu-title { margin: 14px 16px 6px; }

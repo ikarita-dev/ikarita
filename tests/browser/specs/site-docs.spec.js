@@ -61,3 +61,15 @@ test('the bar has the two doors side by side at each width', async ({ page }) =>
     }
   }
 });
+
+// The menu is longer than a window: each edge fades only while more is there.
+test('the upper edge of the menu fades only when a part of the menu is above', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const shade = () => page.locator('.g-menu-docs').evaluate((menu) => getComputedStyle(menu, '::before').opacity);
+  await page.goto(at('/docs/install'));
+  expect(await shade()).toBe('0');
+  await page.goto(at('/docs/limits'));
+  await expect.poll(shade).toBe('1');
+  await page.locator('.g-menu-docs').evaluate((menu) => { menu.scrollTop = 0; });
+  await expect.poll(shade).toBe('0');
+});

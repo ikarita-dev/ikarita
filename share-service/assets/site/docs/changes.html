@@ -152,8 +152,8 @@
 </section>
 <section aria-labelledby="marks">
 <h2 id="marks"><a href="#marks">Read the marks</a></h2>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="537" loading="lazy" alt="A part of the change view of a bike workshop, after a commit that adds the payments: the folders app/ and lib/ changed inside, and the pages that use lib/ may be affected."></figure>
-<p>The line at the top of the page counts the marks and names the commit that the map is compared with. A box with no mark did not change, and it is pale. Point at it or select it to read it.</p>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/change.webp" width="768" height="531" loading="lazy" alt="A part of the change view of a bike workshop, after a commit that adds the payments: the folders app/ and lib/ changed inside, and the pages that use lib/ may be affected."></figure>
+<p>The line at the top of the page counts the marks and names the commit that the map is compared with. A box with no mark did not change, and it is pale. Point at it, or click or tap it, to read it.</p>
 <ul class="g-list">
 <li><span class="g-key g-key-new"></span><strong>new</strong>: the part was not there.</li>
 <li><span class="g-key g-key-changed"></span><strong>changed</strong>: its code changed. <strong>changed inside</strong>: a part inside it changed. A folder box, for example <code>crates/</code>, gets this mark when a part in the folder has a mark.</li>
@@ -182,17 +182,7 @@
 <p>For a CakePHP, a Laravel or an Axum app, the card also says what each address does now that it did not do before, for example <strong>+ It can now write loans.</strong> The sign <strong>+</strong> is new, and <strong>−</strong> is no longer there. <strong>Changed, same way</strong> lists the addresses whose code changed, but that use the same tables, services and pages: a rule in this code can be different.</p>
 
 <p>It compares the tables, the services and the pages that an address uses, so it does not see a new condition or a new text. An address that the map finds no more can still be there: the card says <code>The map no longer finds</code>.</p>
-</section>
-<section aria-labelledby="tables">
-<h2 id="tables"><a href="#tables">What a table is</a></h2>
-<p>Click the name of a table. For a CakePHP, a Laravel or an Axum app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
-<p>For an Axum app whose code has SQL, the card also has:</p>
-<ul class="g-list">
-<li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table.</li>
-<li>its columns with their types, as the migrations make them.</li>
-<li>the button <code>Copy query</code>. It copies a <code>SELECT</code> with these columns, for your own database program. ikarita never connects to a database.</li>
-</ul>
-<p>When the map cannot read a migration for sure, the card says that the list can be incomplete. All of this stays on your computer too.</p>
+<p id="tables">Click the name of a table to see <a href="/docs/cards-and-files#tables">what the table is</a>.</p>
 </section>
 </main>
 </div>

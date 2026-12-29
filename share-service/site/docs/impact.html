@@ -15,7 +15,7 @@
 <p class="g-lede">What can break when you change a part, and the way of one address through your code.</p>
 <section aria-labelledby="impact">
 <h2 id="impact"><a href="#impact">See what uses what</a></h2>
-<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. In a folder with many parts, only the lines of the selected part show. A strong mark is a direct relation, a light mark an indirect one. Point at a part with a light mark to see its way to the part that you selected.</p>
+<p>Choose <code>Impact</code>, then select a part. Look here before you change a part. The line under the bar says what can break: ▲ the parts that use it may break. ▼ The parts that it uses are the parts that it needs. In a folder with many parts, only the lines of the selected part show. A strong mark is a direct relation, a light mark an indirect one. On a computer, point at a part with a light mark to see its way to the part that you selected.</p>
 </section>
 <section aria-labelledby="to-check">
 <h2 id="to-check"><a href="#to-check">Addresses to check</a></h2>
@@ -41,7 +41,7 @@
 <li><code>can read</code> and <code>can write</code>: the code of this address can reach the table. A request does not always do it. <code>Perhaps</code> says that the code does not prove it.</li>
 <li>When a query has a table that {{NAME}} cannot name, a step says it with the number of these queries.</li>
 <li><code>What the map does not follow</code> is always there: the code before the address (sign-in, permissions, middleware), events and jobs, and code that the app chooses only when it runs.</li>
-<li>Press Escape or click <code>Close</code> to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
+<li>Click <code>Close</code>, or press Escape, to go back to the complete picture. <code>Share position</code> gives a link that opens at the address.</li>
 <li>In a Rust app, {{NAME}} reads the tables in the text of SQL (sqlx, rusqlite, tokio-postgres). When the app uses Diesel, SeaORM or a similar library, the card names the library and says that tables can be missing.</li>
 <li>In a Next.js app, click the box of the folder with the pages, for example <code>app/</code>: its card lists the addresses. The card of one page folder has its own button, for example <code>Follow /repairs/new</code>. Each server action and each API route that the page asks is a step of its own. With NextAuth or Better Auth, a step says <code>Perhaps</code> for what the library runs: the e-mail that it sends and its tables. {{NAME}} names the tables of Prisma and Drizzle.</li>
 <li>A line in the picture is dashed when each step that uses it says <code>Perhaps</code>.</li>

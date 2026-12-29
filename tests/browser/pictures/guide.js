@@ -1,15 +1,19 @@
-// Four pictures of the guide. Three are for "Read the map", from the example
+// Five pictures of the site. Three are for "Read the map", from the example
 // `php-cakephp-pages`, for make.js: the section `Addresses to check` of a
 // card (33a), and a Markdown file that is open over the map (34a). The text
 // of a file comes only from the local server, so the second one needs it.
 // The third one is the way of one address (35a) in `php-cakephp-workshop`.
 // The fourth one is for "See a change": the list of the changes with their
 // reasons (36a) in the bike workshop in Next.js, also from the local server.
+// The fifth one is for "Boxes and lines": one map with each shape, from the
+// example `rust-request-embedded`.
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { ScratchRepo } = require('../support/repo');
 const { serve, stop } = require('../support/serve');
+const { drawn } = require('./home');
 const { workshop } = require('./workshops');
 
 const README = `# The library
@@ -83,8 +87,28 @@ async function whyPicture(browser, scratch, { mapPage, openMap, save }) {
   }
 }
 
-async function guidePictures(browser, scratch, { mapPage, openMap, save }) {
+// A round box, a cylinder, a service, folders, and lines with their words: the
+// complete map without the box of the repository above it.
+async function shapesPicture(browser, scratch, { mapPage, openMap, scaleTo, save }) {
+  const repo = ScratchRepo.ofExample(scratch, 'shapes', 'rust-request-embedded', 'notice-board');
+  repo.run(['describe', 'js-app:.', 'Builds the script of the board.', '--by', 'claude-code/claude-opus-5-6']);
+  const file = path.join(scratch, 'shapes.html');
+  repo.run(['open', '--out', file]);
+  const page = await mapPage(browser, null, { width: 1440, height: 900 }, false);
+  await openMap(page, pathToFileURL(file).href);
+  await scaleTo(page, 88);
+  await page.mouse.move(2, 2);
+  await page.evaluate(() => { for (const e of document.querySelectorAll('.path-box, .contains')) e.style.visibility = 'hidden'; });
+  const at = await page.evaluate(drawn);
+  const [x, y] = [Math.floor(at.left - 14), Math.floor(at.top - 14)];
+  const clip = { x, y, width: Math.ceil(at.right + 14) - x, height: Math.ceil(at.bottom + 14) - y };
+  await save(browser, 'shapes.webp', await page.screenshot({ clip }));
+  await page.context().close();
+}
+
+async function guidePictures(browser, scratch, { mapPage, openMap, scaleTo, save }) {
   await followPicture(browser, scratch, { mapPage, openMap, save });
+  await shapesPicture(browser, scratch, { mapPage, openMap, scaleTo, save });
   await whyPicture(browser, scratch, { mapPage, openMap, save });
   const repo = ScratchRepo.ofExample(scratch, 'guide', 'php-cakephp-pages', 'library');
   fs.writeFileSync(path.join(repo.root, 'README.md'), README);
