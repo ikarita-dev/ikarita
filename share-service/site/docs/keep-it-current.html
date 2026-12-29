@@ -1,0 +1,63 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Keep it current: the docs of {{NAME}}</title>
+<meta name="description" content="The git hooks write the map at each commit, a command checks it, and a CI job fails when the map is old.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Keep it current</h1>
+<p class="g-lede">The git hooks write the map again at each commit and merge. CI checks it. Most days you do nothing.</p>
+<section aria-labelledby="commit">
+<h2 id="commit"><a href="#commit">At a commit</a></h2>
+<p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
+<p>When the commit changes a part that has no description, the hook names it, with the command that describes it. The commit passes:</p>
+<pre class="g-out"><code>{{NAME}}: no description: src/pay.ts. Run: {{NAME}} describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
+<p>When you remove a part, the hook removes its description too. When {{NAME}} cannot read a file, it <a href="/docs/problems#cannot-read">keeps the descriptions</a> and says so.</p>
+</section>
+<section aria-labelledby="check">
+<h2 id="check"><a href="#check">Check it</a></h2>
+<p>This compares the map in the repository with the map of the code, and writes nothing:</p>
+<div class="command"><code>{{NAME}} check</code><button type="button" class="copy" data-copy="{{NAME}} check" hidden>Copy</button></div>
+<p class="g-see">You see, when the map is current:</p>
+<pre class="g-out"><code>The map in docs/{{NAME}}/ is current: 56 files.</code></pre>
+<p class="g-see">And when the code changed and the map did not:</p>
+<pre class="g-out"><code>different docs/{{NAME}}/js-app/@root/lib.md
+different docs/{{NAME}}/js-app/@root/lib/payments~2ets.md
+different docs/{{NAME}}/js-app/@root/lib/session~2ets.md
+The map in docs/{{NAME}}/ is not the map of the code: 3 different, 0 missing, 0 extra, 0 foreign.
+Run "{{NAME}} map" and commit the result.</code></pre>
+<p>The <a href="/guide/install-and-set-up#install">exit code</a> says the same to a script. When the map is old, see <a href="/docs/problems#repair">what to do</a>.</p>
+</section>
+<section aria-labelledby="ci">
+<h2 id="ci"><a href="#ci">In CI</a></h2>
+<p>The first map writes <code>.github/workflows/{{NAME}}.yml</code>. This job runs <code>{{NAME}} check</code> at each push and pull request. For another CI, install {{NAME}} in the job and run the same command.</p>
+<p>The job gives the check the commit before the change, so it also names each changed part with no description. That is a warning:</p>
+<pre class="g-out"><code>warning: no description: src/pay.ts. Run: {{NAME}} describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
+<p>A team that wants the check to fail on such a part writes this in <code>{{NAME}}.toml</code> at the root:</p>
+<pre class="g-out"><code>[descriptions]
+required = true</code></pre>
+<p>Only the parts that the change touches count, so an old part with no description never fails. A description whose code changed never fails: the map only says that the code changed after the text. The variable <code>{{NAME_UPPER}}_DESCRIPTIONS</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), set to <code>warn</code> or <code>fail</code>, wins over the file. To run it yourself, use <code>{{NAME}} check --base HEAD~1</code>.</p>
+<p>At a new version of {{NAME}}, a job file that you did not change gets the new text. In a file that you changed, only the version changes. <a href="/docs/problems#base">When CI does not say which parts have no description</a></p>
+<p id="pull-request">CI can also write <a href="/guide/keep-it-current#pull-request">a comment in each pull request</a>: what changed, and which URLs to check.</p>
+</section>
+<section aria-labelledby="hooks">
+<h2 id="hooks"><a href="#hooks">With your own folder of hooks</a></h2>
+<p>When the git setting <code>core.hooksPath</code> names a folder of hooks, or a hook manager writes the hooks, {{NAME}} writes no hook by itself. Then the map does not update at each commit, and <code>{{NAME}} map</code> and <code>{{NAME}} check</code> print one line:</p>
+<pre class="g-out"><code>{{NAME}}: the map does not update at each commit: the git hooks in ~/.githooks do not run {{NAME}}. Run "{{NAME}} hooks" to add them.</code></pre>
+<p>Run the command that it names one time:</p>
+<div class="command"><code>{{NAME}} hooks</code><button type="button" class="copy" data-copy="{{NAME}} hooks" hidden>Copy</button></div>
+<p>In a folder outside the repository, such as <code>~/.githooks</code> for all your repositories, it adds the four hooks of {{NAME}}. A hook that was there moves to <code>before-{{NAME}}/</code> in that folder and still runs. In a repository with no map, the hooks do nothing. A second run changes nothing.</p>
+<p>With husky, lefthook, the pre-commit framework, or a folder of hooks inside the repository, it writes nothing. It prints the line to add to each hook. Add it in a commit that a person reviews.</p>
+<p>To remove the hooks, follow the steps in <a href="/docs/update-and-remove#remove">Remove</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

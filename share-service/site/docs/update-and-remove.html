@@ -1,0 +1,45 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Update and remove: the docs of {{NAME}}</title>
+<meta name="description" content="Install a new version of {{NAME}} for you and your team, or remove it from a repository and from your computer.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Update and remove</h1>
+<p class="g-lede">A new version changes the map one time. To remove {{NAME}}, delete the files of this list.</p>
+<section aria-labelledby="update">
+<h2 id="update"><a href="#update">Update</a></h2>
+<p>Install the new version in the same way. The committed map changes one time:</p>
+<ul class="g-list">
+<li>CI installs the version that the CI job file names. So CI stays on the old version until you commit the new map.</li>
+<li>With the new version, <code>{{NAME}} check</code> fails until you run <code>{{NAME}} map</code>, or commit, one time. Commit <code>docs/{{NAME}}/</code>, <code>AGENTS.md</code> and the CI job file together.</li>
+<li>Your descriptions stay as they are.</li>
+<li>Then each person of the team needs the new version: an older {{NAME}} never writes over the map of a newer one, and its <code>{{NAME}} check</code> says which version to install.</li>
+<li>A link that an older {{NAME}} shared still opens, with the view of its own version.</li>
+</ul>
+<p>What each version changed is in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+</section>
+<section aria-labelledby="remove">
+<h2 id="remove"><a href="#remove">Remove</a></h2>
+<p>{{NAME}} has no command that removes the hooks. In each clone:</p>
+<ol class="g-list">
+<li>Delete the four scripts that {{NAME}} wrote: <code>.git/hooks/pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>, each only when its second line starts with <code># Written by {{NAME}}</code>.</li>
+<li>Move each <code class="g-long">.git/hooks/before-{{NAME}}/&lt;event&gt;</code> back to <code>.git/hooks/&lt;event&gt;</code>.</li>
+<li>Delete the folder <code>.git/{{NAME}}</code>.</li>
+<li>After the last repository, delete the folder of {{NAME}} in the cache folder of your user: <code class="g-long">~/Library/Caches/{{NAME}}</code> on macOS, <code class="g-long">~/.cache/{{NAME}}</code> on Linux. <a href="/guide/install-and-set-up#install">What each one has</a></li>
+<li>Remove the merge driver: <code class="g-long">git config --local --remove-section merge.{{NAME}}</code>.</li>
+</ol>
+<p>The next <code>{{NAME}} map</code>, <code>check</code>, <code>open</code> or <code>share</code> installs the hooks and the merge driver again while the repository has <code>docs/{{NAME}}/</code>. No option of {{NAME}} stops this.</p>
+<p>The hooks that <code>{{NAME}} hooks</code> added to a shared folder, such as <code>~/.githooks</code>, go in the same way: in that folder, delete each of the four files whose second line starts with <code># Written by {{NAME}}</code>, and move each <code>before-{{NAME}}/&lt;event&gt;</code> back. Only <code>{{NAME}} hooks</code> writes there, so they do not come back. To stop using {{NAME}} in a repository, also remove <code>docs/{{NAME}}/</code>, <code>.github/workflows/{{NAME}}.yml</code> and the block of {{NAME}} in <code>AGENTS.md</code> in a commit.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

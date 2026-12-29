@@ -18,7 +18,7 @@ The description file:
 
 > Keeps the six groups of the Docs with the address, the title and one line of each page, and makes their menu and the list on the first page.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit 0a66e3b.
+Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit 0a66e3b. The code changed after this text.
 
 The doc comment:
 

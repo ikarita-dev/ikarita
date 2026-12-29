@@ -1,0 +1,46 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Install: the docs of {{NAME}}</title>
+<meta name="description" content="How to install {{NAME}} on macOS and Linux: the install script, with Rust, a binary of a release, or a build from source.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Install</h1>
+<p class="g-lede">{{NAME}} runs on macOS and Linux, on arm64 and x86-64. Windows is not supported yet.</p>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">With the script</a></h2>
+<p>{{NAME}} needs git 2.31 or later. To read Go code it uses <code>go</code> when the computer has it: with no <code>go</code>, or an old one, it reads the files alone and says so. Rust, TypeScript, JavaScript, Ruby, PHP and Python need nothing more: no <code>cargo</code>, no toolchain and no Node.js.</p>
+<div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
+<p>The <a href="/install.sh">install script</a> downloads <span class="nw">{{NAME}} {{VERSION}}</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the <a href="/docs/first-map#skill">skill</a> for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
+<p class="g-see">You see: <code>Installed {{NAME}} {{VERSION}}</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
+<p>To install another version, in another folder or with no skill, <a href="/guide/install-and-set-up#install">set a variable</a>.</p>
+<h3 id="rust"><a href="#rust">With Rust</a></h3>
+<p><code>cargo install</code> builds {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
+<div class="command"><code><span class="nw">cargo install {{NAME}}</span> <span class="nw">--locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>
+<p>With <a href="https://github.com/cargo-bins/cargo-binstall#installation">cargo-binstall</a>, an extra tool of cargo, there is no build:</p>
+<div class="command"><code><span class="nw">cargo binstall</span> <span class="nw">{{NAME}}@{{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo binstall {{NAME}}@{{VERSION}}" hidden>Copy</button></div>
+<p>Each version is a pre-release for now, so both cargo commands name it.</p>
+</section>
+<section aria-labelledby="binaries">
+<h2 id="binaries"><a href="#binaries">Binaries</a></h2>
+<p>Each release on <a href="https://github.com/{{NAME}}-dev/{{NAME}}/releases">GitHub Releases</a> also has a binary for macOS and Linux, on arm64 and on x86-64: <code class="g-long">{{NAME}}-&lt;version&gt;-&lt;target&gt;.tar.gz</code> for the targets <code>aarch64-apple-darwin</code>, <code>x86_64-apple-darwin</code>, <code>aarch64-unknown-linux-musl</code> and <code>x86_64-unknown-linux-musl</code>. The Linux binaries are static, so they run on each distribution. Each archive holds the binary <code>{{NAME}}</code>, the two licences and the README. Check an archive before you use it, then put <code>{{NAME}}</code> in a folder on your <code>PATH</code>:</p>
+<pre class="g-out"><code>sha256sum -c SHA256SUMS --ignore-missing
+gh attestation verify {{NAME}}-&lt;version&gt;-&lt;target&gt;.tar.gz --repo {{NAME}}-dev/{{NAME}}
+tar -xzf {{NAME}}-&lt;version&gt;-&lt;target&gt;.tar.gz {{NAME}}</code></pre>
+<p>On macOS, use <code class="g-long">shasum -a 256 -c SHA256SUMS --ignore-missing</code>. A binary of a release and a <code>cargo install</code> from crates.io are release builds; a build from a clone is not (see <a href="#source">Build from source</a>).</p>
+</section>
+<section aria-labelledby="source">
+<h2 id="source"><a href="#source">Build from source</a></h2>
+<p>A build from source (a clone, <code>cargo install --path</code> or <code>--git</code>) is not a release: crates.io can lack its version. So it writes no CI job file and never raises the version of a map, and a new map gets its version with <code>+source</code> (for example <code>{{VERSION}}+source</code>). The first release build (from crates.io, or a binary of a release) that runs on that map gives it its own version and writes the CI job file. A map that a build from source made with a newer version than this alpha still needs that build until the version is published, because this alpha does not write over it.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

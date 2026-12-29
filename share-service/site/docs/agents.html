@@ -1,0 +1,92 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Your agent: the docs of {{NAME}}</title>
+<meta name="description" content="What your coding agent does when it installs {{NAME}}, what you can ask it before and after a change, and what the map does not tell it.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Your agent</h1>
+<p class="g-lede">What your agent does when it installs {{NAME}}, and what you can ask it.</p>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">When your agent installs {{NAME}}</a></h2>
+<p>Here is what happens next:</p>
+<ol class="g-steps">
+<li><strong>It looks first.</strong> It checks your system, git, your <code>PATH</code>, and if {{NAME}} and its skill are there already. It looks at the languages of the repository.</li>
+<li><strong>It shows a list and stops.</strong> Nothing is installed or changed until you say yes. You can also tell it what to leave out.</li>
+<li><strong>It installs after your yes.</strong> It uses the official install script, checks the version, and adds the <code>PATH</code> line when it was in the list.</li>
+<li><strong>It opens the map.</strong> It says in a few sentences which apps, services and databases are on it.</li>
+<li><strong>It offers two things.</strong> A link for a colleague, which stops after 7 days, and the map in your repository. It does each one only after a yes.</li>
+<li><strong>It reports.</strong> What it installed and changed, and what it did not do.</li>
+</ol>
+<h3 id="list"><a href="#list">The list looks like this</a></h3>
+<pre class="g-out"><code>ALREADY HERE
+  git 2.50.1
+
+I INSTALL WHEN YOU SAY YES
+  {{NAME}} {{VERSION}}, in ~/.local/bin
+  its skill for agents, in ~/.claude/skills
+  and ~/.agents/skills
+
+I CHANGE
+  ~/.zshrc: one line, to add it to your PATH
+
+THEN I OPEN THE MAP
+  of bike-workshop (TypeScript),
+  in your browser
+
+I DO NOT
+  use sudo or ask for a password
+  change a file or make a commit
+  send the map, unless you ask for a link
+
+Say yes to start, or say what to leave out.</code></pre>
+<h3>You can read what you are pasting</h3>
+<p>The line points to a text file, <a href="/setup.md">setup.md</a>. It has all the instructions for your agent, and it uses one script, <a href="/install.sh">install.sh</a>. The rules that matter most:</p>
+<ul class="g-list">
+<li>No <code>sudo</code>, and no question about a password.</li>
+<li>Only the official script. It checks the <span class="nw">SHA-256</span> of the download.</li>
+<li>The <code>PATH</code> line is the only setting that it changes, and only when you approved it.</li>
+<li>No change and no commit in your repository, unless you ask for it.</li>
+<li>No link unless you say yes, because a link sends a locked map to {{NAME}}.dev.</li>
+<li>It reports a step that fails, and does not go around it.</li>
+</ul>
+</section>
+<section aria-labelledby="runs">
+<h2 id="runs"><a href="#runs">What the agent runs</a></h2>
+<p>Start a new session of your agent in the repository, so that it finds the skill. Then ask in your own words, for example:</p>
+<div class="command ask"><code>Open the {{NAME}} map of this repository.</code><button type="button" class="copy" data-copy="Open the {{NAME}} map of this repository." hidden>Copy</button></div>
+<p class="g-does">The agent runs <code>{{NAME}} open</code>, and the map opens in your browser. It is the map of the code as it is now, also with no map in the repository. No file of your working folder changes.</p>
+<div class="command ask"><code>Give me a link to the map that I can send to a colleague.</code><button type="button" class="copy" data-copy="Give me a link to the map that I can send to a colleague." hidden>Copy</button></div>
+<p class="g-does">The agent runs <code>{{NAME}} share <span class="nw">--days 7</span> <span class="nw">--json</span></code> and gives you the link. It stops after 7 days, and each person with the complete link can open the map. This also works when your agent runs in the cloud.</p>
+<div class="command ask"><code>I want to change lib/payments.ts. Which parts use it, and what can my change break?</code><button type="button" class="copy" data-copy="I want to change lib/payments.ts. Which parts use it, and what can my change break?" hidden>Copy</button></div>
+<p class="g-does">The agent reads the page of the part, with “Used by” and “Uses”, then checks the code. Use the names of your own parts.</p>
+<div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
+<p class="g-does">The agent runs <code>{{NAME}} map</code>. This one writes files into the repository, and git hooks then keep the map current at each commit. <a href="/docs/first-map#writes">What it writes</a></p>
+</section>
+<section aria-labelledby="before">
+<h2 id="before"><a href="#before">Ask before a change</a></h2>
+<p>These use the map in the repository, <code>docs/{{NAME}}/</code>.</p>
+<div class="command ask"><code>Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines.</code><button type="button" class="copy" data-copy="Read the map in docs/{{NAME}}/ and explain the architecture of this repository in ten lines." hidden>Copy</button></div>
+<div class="command ask"><code>I want to add a discount code to an order. Which parts must change? Use the map, then check the code.</code><button type="button" class="copy" data-copy="I want to add a discount code to an order. Which parts must change? Use the map, then check the code." hidden>Copy</button></div>
+<div class="command ask"><code>Which parts use the table invoices, and where in the code?</code><button type="button" class="copy" data-copy="Which parts use the table invoices, and where in the code?" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="after">
+<h2 id="after"><a href="#after">Ask after a change</a></h2>
+<div class="command ask"><code>Check each part that uses the parts you changed. Tell me which ones you read and what you found.</code><button type="button" class="copy" data-copy="Check each part that uses the parts you changed. Tell me which ones you read and what you found." hidden>Copy</button></div>
+<div class="command ask"><code>Look at the diff of docs/{{NAME}}/. Which relations between parts are new, and do we want them?</code><button type="button" class="copy" data-copy="Look at the diff of docs/{{NAME}}/. Which relations between parts are new, and do we want them?" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What to tell your agent</a></h2>
+<p>The map shows only the relations that it looks for. A call over the network, for example, is not on it. So the map says where to look first, and the code has the last word.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

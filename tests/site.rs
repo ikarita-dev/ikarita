@@ -129,7 +129,7 @@ fn the_ways_to_install_come_in_their_order() {
     let readme = source("README.md");
     let (_, install) = readme.split_once("## Install").expect("Install");
     let (install, _) = install.split_once("\n## ").expect("its end");
-    let page = source("share-service/site/guide/install-and-set-up.html").replace("{{NAME}}", NAME);
+    let page = source("share-service/site/docs/install.html").replace("{{NAME}}", NAME);
     let (_, page) = page.split_once("id=\"install\"").expect("Install");
     let (page, _) = page.split_once("</section>").expect("its end");
     for (place, text) in [("README.md", words(install)), ("reference", words(page))] {
@@ -162,7 +162,7 @@ fn each_place_with_cargo_binstall_says_that_it_is_an_extra_tool() {
     let home = source("share-service/site/home.html");
     assert!(!home.contains("binstall"), "home.html");
     for file in [
-        "share-service/site/guide/install-and-set-up.html",
+        "share-service/site/docs/install.html",
         "share-service/site/llms.txt",
         "README.md",
     ] {

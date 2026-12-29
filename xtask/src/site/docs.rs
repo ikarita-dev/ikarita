@@ -28,27 +28,27 @@ pub const GROUPS: [Group; 6] = [
         "Set up",
         &[
             page(
-                "/guide/install-and-set-up",
+                "/docs/install",
                 "Install",
                 "macOS and Linux, with a script, with cargo or from a binary",
             ),
             page(
-                "/guide/install-and-set-up#map",
+                "/docs/first-map",
                 "Your first map",
                 "What it writes into your repository, and what to commit",
             ),
             page(
-                "/guide/keep-it-current",
+                "/docs/keep-it-current",
                 "Keep it current",
                 "The git hooks, the check and the CI job",
             ),
             page(
-                "/guide/agents-and-json",
+                "/docs/agents",
                 "Your agent",
                 "What it installs, what to ask it, and the rules that it reads",
             ),
             page(
-                "/guide/install-and-set-up#update",
+                "/docs/update-and-remove",
                 "Update and remove",
                 "A new version for your team, and how to take it all away",
             ),

@@ -1,0 +1,81 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Your first map: the docs of {{NAME}}</title>
+<meta name="description" content="Make the map of your repository, see each file that it writes, commit it, and open it in the browser.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Your first map</h1>
+<p class="g-lede">One command writes the map into your repository, for your team and your agents. To look at the map only, run <a href="#open"><code>{{NAME}} open</code></a>: it changes no file of your folder.</p>
+<section aria-labelledby="map">
+<h2 id="map"><a href="#map">Make it</a></h2>
+<p>Go to the folder of a git repository, and run:</p>
+<div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
+<p class="g-see">You see, for the example app, a bike workshop (the list of new pages is shortened):</p>
+<pre class="g-out"><code>{{NAME}}: installed the git hooks pre-commit, pre-merge-commit, post-commit and post-merge; they keep the map current at each commit and merge.
+{{NAME}}: set the merge driver "{{NAME}}" in the git setting of this clone.
+{{NAME}}: wrote .github/workflows/{{NAME}}.yml; CI checks the map at each push and pull request.
+{{NAME}}: wrote the block of {{NAME}} in AGENTS.md: the rules for agents.
+new       docs/{{NAME}}/.gitattributes
+new       docs/{{NAME}}/.gitignore
+new       docs/{{NAME}}/README.md
+new       docs/{{NAME}}/data-store/database-postgresql.md
+…
+Wrote the map in docs/{{NAME}}/: 56 new, 0 changed, 0 deleted, 0 unchanged.
+To commit the map, you can run:
+  git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md
+  git commit -m "Add the {{NAME}} map"</code></pre>
+<p>When parts have no description, one more line says how many, and how to write one.</p>
+</section>
+<section aria-labelledby="writes">
+<h2 id="writes"><a href="#writes">What it writes</a></h2>
+<p>The map is the folder <code>docs/{{NAME}}/</code>, with one page for each part of the code. The first map also does these steps:</p>
+<ul class="g-list">
+<li><strong>The git hooks.</strong> It installs four hooks in <code>.git/hooks</code>: <code>pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>. A hook that was there moves to <code>.git/hooks/before-{{NAME}}/</code> and still runs. Each other clone gets the hooks at its first <code>map</code>, <code>check</code>, <code>open</code> or <code>share</code>. <a href="/docs/keep-it-current#hooks">With your own folder of hooks</a>, it writes none.</li>
+<li><strong>The merge driver.</strong> It sets the driver <code>{{NAME}}</code> in the git setting of the clone. At a merge, a map page keeps the version of the current branch, and the hook makes the map of the merge.</li>
+<li><strong>The CI job.</strong> It writes <code>.github/workflows/{{NAME}}.yml</code>. The job <a href="/docs/keep-it-current#ci">checks the map</a> at each push and pull request.</li>
+<li><strong>The skill and the rules for agents.</strong> See <a href="#skill">below</a>.</li>
+<li><strong>Your <code>.gitignore</code>.</strong> One file of the folder, <code>docs/{{NAME}}/.gitignore</code>, lets git take each page, also when your own <code>.gitignore</code> has a rule such as <code>lib/</code>. When you ignore the whole folder <code>docs/{{NAME}}/</code>, that stays, and <code>{{NAME}} map</code> names the rule.</li>
+<li><strong>Kept results.</strong> It keeps what it read in <code>.git/{{NAME}}</code>, never in a commit, so the next run is faster. <a href="/guide/install-and-set-up#install">Each file that {{NAME}} writes</a></li>
+</ul>
+</section>
+<section aria-labelledby="commit">
+<h2 id="commit"><a href="#commit">Commit it</a></h2>
+<p>Commit the map, the CI job and <code>AGENTS.md</code> with the code. Do not edit <code>docs/{{NAME}}/</code> by hand.</p>
+<div class="command"><code>git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md &amp;&amp; git commit -m "Add the {{NAME}} map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} .github/workflows/{{NAME}}.yml AGENTS.md &amp;&amp; git commit -m &quot;Add the {{NAME}} map&quot;" hidden>Copy</button></div>
+<p class="g-see">From now on, the hooks keep the map current. You do not run <code>{{NAME}} map</code> before a commit.</p>
+</section>
+<section aria-labelledby="skill">
+<h2 id="skill"><a href="#skill">The skill for agents</a></h2>
+<p>The skill tells an agent how to show you the map, how to read it, how to keep it, and how to write a missing description. The <a href="/docs/install">install script</a> installs it, and so does the first <code>{{NAME}} map</code>. It writes <code class="g-long">~/.claude/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.claude</code>, and <code class="g-long">~/.agents/skills/{{NAME}}/SKILL.md</code> when you have <code>~/.agents</code>, which other agent tools read. It prints where it wrote, and never writes over a skill that {{NAME}} did not write. After an update of {{NAME}}, the next <code>{{NAME}} map</code> updates the skill.</p>
+<p>To install it again, or in the folder of another agent tool, run <code>{{NAME}} skill</code> or <code class="g-long">{{NAME}} skill --dir &lt;folder&gt;</code>. An agent with no skill can still read the map: tell it to start at <code>docs/{{NAME}}/README.md</code>.</p>
+</section>
+<section aria-labelledby="rules">
+<h2 id="rules"><a href="#rules">The rules in AGENTS.md</a></h2>
+<p>Each <code>{{NAME}} map</code> writes a short block of rules into <code>AGENTS.md</code> at the root, which most agent tools read, and keeps it current. The rules are:</p>
+<ul class="g-list">
+<li>Read the map before a change.</li>
+<li>Write the description of each changed part that has none, and add no description comment to a code file.</li>
+<li>Say in the body of each commit what was wrong or missing for the user. The page shows this reason in <a href="/guide/marks-and-words#why">What changed</a>.</li>
+</ul>
+<p>It makes <code>AGENTS.md</code> when there is none, and never changes a line outside the block, which is between <code>&lt;!-- {{NAME}}:start … --&gt;</code> and <code>&lt;!-- {{NAME}}:end --&gt;</code>. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. The hook puts the block into the commit only when the file has no other change that is not staged.</p>
+<p>In CI, {{NAME}} writes no skill and no block. To turn them off on your computer, see <a href="/guide/install-and-set-up#install">the variables</a>.</p>
+</section>
+<section aria-labelledby="open">
+<h2 id="open"><a href="#open">Open it</a></h2>
+<p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>. The date of a description can come a moment after the rest of its card.</p>
+<div class="command"><code>{{NAME}} open</code><button type="button" class="copy" data-copy="{{NAME}} open" hidden>Copy</button></div>
+<p class="g-see">You see “Opened the map of bike-workshop in the browser.” and the map. This is the left part of the page:</p>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of a bike workshop in Next.js: the bar, the list with the folders and files of the repository, and the start of the picture: proxy.ts, which runs before the routes, and the folder app/ with a row for each page."></figure>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

@@ -110,7 +110,7 @@ fn the_guide_shows_the_list_of_the_runbook() {
     let setup = setup();
     let (_, list) = setup.split_once("```text\n").expect("the list");
     let (list, _) = list.split_once("\n```").expect("its end");
-    let page = source("share-service/site/guide/agents-and-json.html");
+    let page = source("share-service/site/docs/agents.html");
     assert!(page.contains(&format!("<pre class=\"g-out\"><code>{list}</code></pre>")));
 }
 
