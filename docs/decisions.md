@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T05:29:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T06:03:05+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -982,6 +982,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1151 | 2026-12-30 | **An app whose tables the map cannot reach says what the map cannot do** (33l): `430 URLs in 53 files · the map cannot follow them to the 45 tables`, and one place of the reason, a `Protocol` class. It never says `0 of 45 tables`: a person can read that as "nobody uses them". The words come from the lead; the owner has not confirmed them. |
 | D1152 | 2026-12-30 | **The card of a table shows the first sentence of the docstring of its class** ([33l](/spec/33l-request-map-python-orm.md), 36b), with its place. Before, the card said that the map found no comment, also when the class had one. Only the docstring of this class counts, and not one that repeats its name. A comment in SQL comes first. Decided by the lead; the owner has not confirmed it. |
 | D1153 | 2026-12-30 | **Two files with one name in one sentence of the card get their folders** ([35a](/spec/35a-follow-one-address.md)), for each language: `app/main.py and api/main.py join it`. `main.py and main.py` read as a mistake. The name has as many folders as it needs to be different. Decided by the lead; the owner has not confirmed it. |
+| D1158 | 2026-12-30 | **`urlpatterns` has the value that it has at the end of its file** ([32f](/spec/32f-python-routes-commands.md)): the last value and what the code adds to it. Its own name inside a new value means the list before this line. The reader went round until its limit, and a public app with 71 addresses had 568. Decided by the lead; the owner has not confirmed it. |
 
 # Notes
 

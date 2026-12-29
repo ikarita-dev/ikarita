@@ -36,7 +36,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-reader-python::routes::views`](views.md) · approximate · `use` line · [`crates/reader-python/src/routes/views.rs:3`](../../../../../crates/reader-python/src/routes/views.rs#L3)
 - [module `ikarita-reader-python::routes::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/routes/web.rs:5`](../../../../../crates/reader-python/src/routes/web.rs#L5)
 
-Indirect: 6 more parts, through the parts above.
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 

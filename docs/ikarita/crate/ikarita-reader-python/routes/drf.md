@@ -32,12 +32,14 @@ None.
 - [module `ikarita-reader-python::routes::rules`](rules.md) · approximate · `use` line · [`crates/reader-python/src/routes/drf.rs:7`](../../../../../crates/reader-python/src/routes/drf.rs#L7)
 - [module `ikarita-reader-python::routes::views`](views.md) · approximate · `use` line · [`crates/reader-python/src/routes/drf.rs:8`](../../../../../crates/reader-python/src/routes/drf.rs#L8)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:10`](../../../../../crates/reader-python/src/entry_points.rs#L10)
 - [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:6`](../../../../../crates/reader-python/src/routes/django.rs#L6)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 

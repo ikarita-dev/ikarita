@@ -47,7 +47,13 @@ uses, while the tests of the app or a script asked 79 addresses. Of 106 uses, th
 **Clearer, for each framework:** two files with one name in the way of an address get their folders:
 `app/main.py and api/main.py join it`. Before, the card said `main.py and main.py`.
 
-**Repaired:** a query on more than one line, with the name of its table in a value, counted two times on the card.
+**Repaired:**
+
+- **A Django app could have far too many addresses.** This happened when `urlpatterns` goes into a new list with the same name, for
+  example `urlpatterns = [path("", include((urlpatterns, "shop")))]`. A public app with 71 addresses had 568 on its map.
+- A list of routes that the code replaces is no longer on the map, and `urlpatterns += […]` keeps the list that an import gives.
+- When a list of routes is too deep for the reader, "What the map did not look for" says so.
+- A query on more than one line, with the name of its table in a value, counted two times on the card.
 
 **The time:** a FastAPI app with 564 addresses takes 0.31 seconds more than in `0.1.0-alpha.55`, where Python had no path of a request:
 0.75 seconds and not 0.44. One with 855 addresses takes 0.66 and not 0.37. Most of it came with `0.1.0-alpha.58`. The map of a
@@ -56,7 +62,8 @@ small app takes at most 0.03 seconds more.
 The commands do not change.
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a FastAPI app with SQLAlchemy
-or SQLModel can get more "Addresses to check". For the other apps, no page of the map changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job
+or SQLModel can get more "Addresses to check". For the other
+apps, no page of the map changes, except for a Django app with such a list of routes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job
 file too. Then each person of the team needs `0.1.0-alpha.59`. Your descriptions stay.
 
 ## `0.1.0-alpha.58`

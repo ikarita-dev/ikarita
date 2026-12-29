@@ -31,9 +31,9 @@ None.
 
 ## Used by
 
-- [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:8`](../../../../../crates/reader-python/src/routes/django.rs#L8)
+- [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:9`](../../../../../crates/reader-python/src/routes/django.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

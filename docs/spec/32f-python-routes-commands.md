@@ -4,7 +4,7 @@ title: "ikarita spec 32f — the Python reader, release B: routes, templates, co
 description: "How release B of the Python reader reads the routes of FastAPI (decorators, APIRouter, include_router), Flask (route, blueprints, add_url_rule, MethodView), Django (urls.py with include, class-based views) and the routers of Django REST framework into REST entry points on the function that answers, lists the templates that a view renders and the pages of Streamlit, the commands (project.scripts, manage.py, Click, Typer, Flask) and the tools of an MCP server; with the forms that give nothing. The sixth of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T09:56:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T06:03:05+09:00" }
 ---
 
 This file is the sixth of eight files on the Python reader (release B). It
@@ -120,6 +120,11 @@ OrderViewSet)`, and `include(router.urls)` for the prefix:
 - A router class of the app itself with the base `DefaultRouter` or
   `SimpleRouter` counts as that router; with methods of its own, the entry
   `routes that a package adds` names it (D672).
+- **The value of `urlpatterns`** (D1158) is the one that Django gets at the end of the file: the last value, and what the code adds after it. The
+  name inside its own new list (`urlpatterns = [path("", include((urlpatterns, "shop")))]`) means the list before this line. A list
+  in an `if` that only puts the same routes below another start adds no address; the entry `routes whose path is not a fixed text` has
+  its place. The list of an import with the same name counts when the file only adds to it. Two lists that include each other stop at
+  the second visit. A list deeper than the limit gives `entries of django-route over the limit of the map`.
 
 # Templates (D632)
 

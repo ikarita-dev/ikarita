@@ -4,6 +4,7 @@ use ikarita_model::Place;
 
 use super::Drawn;
 use super::drf::{Routers, draw_router, is_router};
+use super::lists::Open;
 use super::rules::clean;
 use super::starts::{included, starts};
 use super::views::{View, view};
@@ -28,6 +29,8 @@ pub(super) struct Walk<'l, 'r, 'd> {
     /// The files that the walk is in.
     pub stack: Vec<String>,
     pub drawn_routers: BTreeSet<Object>,
+    /// The lists that the walk is in: a list in itself has no new route.
+    pub open: Vec<Open>,
 }
 
 /// One place of the walk: a file, a line in it, and the start of the path.
@@ -36,7 +39,7 @@ pub(super) struct At<'a> {
     pub path: &'a str,
     pub line: u32,
     pub prefix: &'a str,
-    left: usize,
+    pub left: usize,
 }
 
 impl At<'_> {
@@ -59,23 +62,18 @@ impl Walk<'_, '_, '_> {
     }
 
     fn sets(&mut self, path: &str, prefix: &str, left: usize) {
-        let Some(file) = self.look.file(path) else {
-            return;
+        let at = At {
+            path,
+            line: 0,
+            prefix,
+            left,
         };
-        let own = file.web.sets.iter().filter(|set| set.name == "urlpatterns");
-        for set in own {
-            let at = At {
-                path,
-                line: set.line,
-                prefix,
-                left,
-            };
-            self.list(at, &set.value);
-        }
+        self.values(at, path, "urlpatterns", u32::MAX);
     }
 
-    fn list(&mut self, at: At<'_>, expr: &Expr) {
+    pub(super) fn list(&mut self, at: At<'_>, expr: &Expr) {
         let Some(left) = at.left.checked_sub(1) else {
+            self.drawn.budget(self.app, DJANGO).stop();
             return;
         };
         if !self.drawn.budget(self.app, DJANGO).steps(1) {
@@ -115,22 +113,6 @@ impl Walk<'_, '_, '_> {
             },
             _ => {}
         }
-    }
-
-    /// The lists with a name; false when no kept file has one.
-    fn named(&mut self, at: At<'_>, name: &str) -> bool {
-        let Some((to, _, sets)) = self.look.sets(at.path, name) else {
-            return false;
-        };
-        for set in sets {
-            let next = At {
-                path: &to,
-                line: set.line,
-                ..at
-            };
-            self.list(next, &set.value);
-        }
-        true
     }
 
     /// `router.urls`; false for each other name.
@@ -232,9 +214,7 @@ impl Walk<'_, '_, '_> {
         };
         match found {
             Some(Spot { path, name: None }) => {
-                if let Some(left) = at.left.checked_sub(1) {
-                    self.file(&path, at.prefix, left);
-                }
+                self.file(&path, at.prefix, at.left);
             }
             _ if matches!(target, Expr::Name(_)) && self.named(at, name) => {}
             _ => self.package(at),
@@ -277,6 +257,7 @@ pub(crate) fn draw(
         seen: BTreeSet::new(),
         stack: Vec::new(),
         drawn_routers: BTreeSet::new(),
+        open: Vec::new(),
     };
     for start in starts(look, kept) {
         walk.file(&start, "", DEPTH);

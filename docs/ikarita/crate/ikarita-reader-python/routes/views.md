@@ -33,10 +33,10 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:9`](../../../../../crates/reader-python/src/routes/django.rs#L9)
+- [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:10`](../../../../../crates/reader-python/src/routes/django.rs#L10)
 - [module `ikarita-reader-python::routes::drf`](drf.md) · approximate · `use` line · [`crates/reader-python/src/routes/drf.rs:8`](../../../../../crates/reader-python/src/routes/drf.rs#L8)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

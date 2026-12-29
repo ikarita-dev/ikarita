@@ -9,6 +9,7 @@ use crate::parse::{Class, Expr, HOLE};
 mod answers;
 pub(crate) mod django;
 pub(crate) mod drf;
+mod lists;
 mod rules;
 mod starts;
 mod views;
@@ -135,5 +136,7 @@ pub(crate) fn own_methods(class: &Class) -> Vec<(String, u32)> {
 
 #[cfg(test)]
 mod django_tests;
+#[cfg(test)]
+mod list_tests;
 #[cfg(test)]
 pub(crate) mod tests;

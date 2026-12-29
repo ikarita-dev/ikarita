@@ -455,6 +455,13 @@ at = 2026-12-24T09:18:32+09:00
 commit = "d2137dfe828dbedbc1bbc65e32c98c04a3db1bec"
 code = "sha256:19143adc227eb75a"
 
+["module:ikarita-reader-python::routes::lists"]
+text = "Says which routes a list of Django has at the end of its file, so that no address is on the map two times or below a false start."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:02:55+09:00
+commit = "9b2963919fcc6b57e01514530c20d691b65add7c"
+code = "sha256:a26d19b5604d2e52"
+
 ["module:ikarita-reader-python::routes::rules"]
 text = "Turns the regular expression of an address into a path that a person can read."
 by = "claude-code/claude-opus-5-6"

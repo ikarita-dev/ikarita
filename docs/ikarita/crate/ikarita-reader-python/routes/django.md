@@ -25,14 +25,15 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:3`](../../../../../crates/reader-python/src/routes/django.rs#L3)
-- [module `ikarita-reader-python::entries`](../entries.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:10`](../../../../../crates/reader-python/src/routes/django.rs#L10)
-- [module `ikarita-reader-python::look`](../look.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:11`](../../../../../crates/reader-python/src/routes/django.rs#L11)
-- [module `ikarita-reader-python::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:12`](../../../../../crates/reader-python/src/routes/django.rs#L12)
-- [module `ikarita-reader-python::resolve`](../resolve.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:13`](../../../../../crates/reader-python/src/routes/django.rs#L13)
+- [module `ikarita-reader-python::entries`](../entries.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:11`](../../../../../crates/reader-python/src/routes/django.rs#L11)
+- [module `ikarita-reader-python::look`](../look.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:12`](../../../../../crates/reader-python/src/routes/django.rs#L12)
+- [module `ikarita-reader-python::parse`](../parse.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:13`](../../../../../crates/reader-python/src/routes/django.rs#L13)
+- [module `ikarita-reader-python::resolve`](../resolve.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:14`](../../../../../crates/reader-python/src/routes/django.rs#L14)
 - [module `ikarita-reader-python::routes::drf`](drf.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:6`](../../../../../crates/reader-python/src/routes/django.rs#L6)
-- [module `ikarita-reader-python::routes::rules`](rules.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:7`](../../../../../crates/reader-python/src/routes/django.rs#L7)
-- [module `ikarita-reader-python::routes::starts`](starts.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:8`](../../../../../crates/reader-python/src/routes/django.rs#L8)
-- [module `ikarita-reader-python::routes::views`](views.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:9`](../../../../../crates/reader-python/src/routes/django.rs#L9)
+- [module `ikarita-reader-python::routes::lists`](lists.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:7`](../../../../../crates/reader-python/src/routes/django.rs#L7)
+- [module `ikarita-reader-python::routes::rules`](rules.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:8`](../../../../../crates/reader-python/src/routes/django.rs#L8)
+- [module `ikarita-reader-python::routes::starts`](starts.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:9`](../../../../../crates/reader-python/src/routes/django.rs#L9)
+- [module `ikarita-reader-python::routes::views`](views.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/django.rs:10`](../../../../../crates/reader-python/src/routes/django.rs#L10)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -40,6 +41,7 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:11`](../../../../../crates/reader-python/src/entry_points.rs#L11)
 - [module `ikarita-reader-python::routes::drf`](drf.md) · approximate · `use` line · [`crates/reader-python/src/routes/drf.rs:5`](../../../../../crates/reader-python/src/routes/drf.rs#L5)
+- [module `ikarita-reader-python::routes::lists`](lists.md) · approximate · `use` line · [`crates/reader-python/src/routes/lists.rs:1`](../../../../../crates/reader-python/src/routes/lists.rs#L1)
 
 ## Neighbours
 
