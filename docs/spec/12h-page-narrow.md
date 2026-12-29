@@ -46,7 +46,8 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   see what it does. Drag to see more.`
 - `−`, `+` and `Fit` are over the map, at the bottom right. The percentage
   does not show. They go away while a panel is open.
-- The foot has `Legend` and the line of facts, in three lines at most.
+- The foot has `Legend` and the line of facts, in three lines. A finger moves a
+  longer text, and half of the fourth line says that there is more.
 
 # The start of the picture
 

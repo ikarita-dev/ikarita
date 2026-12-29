@@ -271,6 +271,20 @@ test.describe('the panel, the list and the position', () => {
     await expect(page.locator('#size')).toBeHidden();
   });
 
+  test('a finger can read all of a long line of facts', async ({ page }) => {
+    await openPhone(page, 'docs-rs');
+    await ready(page);
+    const at = await page.locator('.facts-text').evaluate((node) => {
+      node.scrollTop = 10_000;
+      const last = document.createRange();
+      last.selectNodeContents(node);
+      return { more: node.scrollHeight - node.clientHeight, end: last.getBoundingClientRect().bottom - node.getBoundingClientRect().bottom, flow: getComputedStyle(node).overflowY };
+    });
+    expect(at.more).toBeGreaterThan(0);
+    expect(at.end).toBeLessThan(1);
+    expect(at.flow).toBe('auto');
+  });
+
   test('a followed address shows its way over the panel', async ({ page }) => {
     await openPhone(page, 'workshop', { data: snapshot(pages().workshop), hash: `follow=${encodeURIComponent('ANY /repairs/{id}/close')}` });
     await ready(page);

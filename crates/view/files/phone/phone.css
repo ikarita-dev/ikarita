@@ -30,7 +30,8 @@ html:not(.phone-ready) .map { visibility: hidden; }
 
 /* The foot, and the size of the picture over the map. */
 .facts { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; height: 52px; padding: 0 8px; font-size: 11px; line-height: 15px; }
-.facts .facts-text { white-space: normal; max-height: 45px; }
+/* A longer text moves with the finger: half of its fourth line says so. */
+.facts .facts-text { white-space: normal; max-height: 52px; overflow-y: auto; }
 .facts .legend-button, .facts .legend-button:hover { flex-shrink: 0; height: 44px; padding: 0 12px; font-size: 14px; }
 .size { right: 8px; bottom: 60px; flex-direction: column; gap: 0; }
 .size .percent, .stage:has(.card:not([hidden], .folded), .legend:not([hidden])) .size { display: none; }
