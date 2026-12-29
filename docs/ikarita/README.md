@@ -17,7 +17,6 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`share-service/assets/site/site.js`](../../share-service/assets/site/site.js)
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - addresses whose host is not a fixed text
@@ -74,8 +73,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request through the code
+- the tables of a database, and the code that reads or writes them
 - variables and secrets of a Worker
   - [`share-service/wrangler.toml:60`](../../share-service/wrangler.toml#L60)
   - [`share-service/wrangler.toml:69`](../../share-service/wrangler.toml#L69)
@@ -88,7 +87,7 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 998 parts have no description.
+0 of 999 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 

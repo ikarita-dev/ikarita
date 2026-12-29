@@ -32,7 +32,7 @@ None.
 - [module `ikarita-core::reach`](reach.md) · approximate · 2 relations of parts inside · [`crates/core/src/touched/parts.rs:12`](../../../../crates/core/src/touched/parts.rs#L12)
 - [module `ikarita-core::request`](request.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/touched.rs:12`](../../../../crates/core/src/touched.rs#L12)
 
-Indirect: 31 more parts, through the parts above.
+Indirect: 32 more parts, through the parts above.
 
 ## Used by
 

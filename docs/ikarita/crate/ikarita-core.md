@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 140 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, and 141 relations of parts inside · [`crates/core/Cargo.toml:11`](../../../crates/core/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
@@ -52,7 +52,7 @@ flowchart TB
 
 ## Inside
 
-This part has 38 parts inside, 2 related parts outside and 180 relations.
+This part has 39 parts inside, 2 related parts outside and 183 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -77,7 +77,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::levels`](ikarita-core/levels.md) · The levels of the map (07b, D31, D41, D50): the parts of each level, its boxes and lines, the picture that the places need (08a), its counts, and where the page starts. · uses 6, used by 8
 - [module `ikarita-core::neighbours`](ikarita-core/neighbours.md) · The neighbours of each part, for the card and the committed map (07b, "The neighbours of a part", D40, D43, D48, D49): the direct parts that it uses and that use it, on the level that it is on, and the number of indirect parts. · uses 2, used by 2
-- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 17
+- [module `ikarita-core::run`](ikarita-core/run.md) · The run of the readers (07a, "The run"): which readers recognise the files, their run at the same time, and their errors. · uses 6, used by 18
 
 ### Row 5
 
@@ -88,7 +88,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::check`](ikarita-core/check.md) · The check of the facts of each reader (03a, "The core checks the facts"; 07a). · uses 4, used by 1
 - [module `ikarita-core::files`](ikarita-core/files.md) · The files of each part (07a, "The files"; 02b, "The files of a part"; D126): the files that are never owned, the own files, the other files by the deepest folder, and the order. · uses 2, used by 1
-- [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 6, used by 1
+- [module `ikarita-core::not_looked_for`](ikarita-core/not_looked_for.md) · What the map did not look for (07a; 02b, D46): the general entries, the entries of each reader that ran and the entries of the core. · uses 7, used by 1
 - [module `ikarita-core::places`](ikarita-core/places.md) · The places of one level (08a, 08b, D91, D92): the rows of the boxes and the order in each row, the place of each box, the frame of the open part, and the route of each line, with the text form of each number. · uses 5, used by 3
 - [module `ikarita-core::request`](ikarita-core/request.md) · The picture of a request (33a, 33b): the stations of an App, the frames and the boxes of its picture, the numbers on its boxes, the words on its lines, and the places of all of them. · uses 12, used by 11
 
@@ -112,14 +112,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 9
 
 - [module `ikarita-core::code_text`](ikarita-core/code_text.md) · The text of the code of a file for its hash (29a, "The hash of the code"; D595): the text without its comments, without the empty lines and without the spaces at the end of a line. · uses 1, used by 2
+- [module `ikarita-core::frameworks`](ikarita-core/frameworks.md) · Says which frameworks the map follows from a request to the tables, and what stays out for each one. · uses 2, used by 1
 - [module `ikarita-core::hash`](ikarita-core/hash.md) · The hashes of the content of a part (07a, D34, D44): the lines of a file, the hash of a file, the oid of a Git LFS pointer and the hash of a span. · uses 0, used by 3
 - [module `ikarita-core::hosted`](ikarita-core/hosted.md) · The join of the Apps that only build the code of an App of another reader (27a, "One box for a Rails app"; D423): the JavaScript of a Rails app sits inside the Rails app. · uses 2, used by 2
 - [module `ikarita-core::local`](ikarita-core/local.md) · The line from a local address to a program of the repository (27c, "Local addresses", D441): a string `http://127.0.0.1:<port>` or `http://localhost:<port>` of the code reaches the one program whose start script listens on that port. · uses 2, used by 1
 - [module `ikarita-core::merge`](ikarita-core/merge.md) · The merge of the relations (07a, "The merge of the relations"; 02b, D48): drop, group, `found`, `exact` and the order. · uses 1, used by 9
-- [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 2
 
 ### Row 10
 
+- [module `ikarita-core::not_read`](ikarita-core/not_read.md) · The languages that no reader reads (D209, D230): the core counts the files of the tree by their extension, with a fixed table, and leaves out the files in a skipped path (03a). · uses 1, used by 2
 - [module `ikarita-core::reach`](ikarita-core/reach.md) · Finds the routes that reach each file of an app, thus the pages that a person must check after a change, and gives the way of each address the files that send it and join it, with what its reader does not follow. · uses 3, used by 5
 - [module `ikarita-core::sentence`](ikarita-core/sentence.md) · The first sentence of the text of a doc comment (02b, "The first sentence"). · uses 0, used by 2
 - [module `ikarita-core::shown_at`](ikarita-core/shown_at.md) · Where the website shows a content folder (28a, "Where the content is shown"; D508): the pages and the REST routes that the relations of the map reach from the parts that read the folder. · uses 1, used by 1

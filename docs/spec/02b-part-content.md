@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T04:29:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:51:00+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -268,15 +268,17 @@ The general entries of v0 are always present. No reader gives them:
 | Text | Reason |
 | --- | --- |
 | `calls over the network` | D45; from `0.1.0-alpha.8` `calls over the network with no fixed address or path in the code` ([22a](/spec/22a-addresses.md)) |
-| `SQL tables` | D45 |
-| `the difference between a read and a write` | D45 |
 | `UTCP entry points` | D106 |
 | `entry points of frameworks with no pattern` | D106 |
 | `external services and databases outside Cloudflare` | D33; from `0.1.0-alpha.7` replaced by `outside services and databases that no package of the catalog names` and `services that the code reaches by an address` ([21a](/spec/21a-services-databases.md)); from `0.1.0-alpha.8` the last one is `services that the code reaches by an address from configuration or a variable` ([22a](/spec/22a-addresses.md)) |
 | `tests, examples, benchmarks and build scripts` | D35 |
 | `a static folder that a configuration of the framework moves` | D509 |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
-| `the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux` | D782, D889, D920 |
+
+From `0.1.0-alpha.56`, `SQL tables`, `the difference between a read and a write` and `the path of a
+request in an app of a framework other than …` (D45, D782, D889, D920) are no general entries any
+more. The core adds only what is true for the apps of the repository, from
+`crates/core/src/frameworks.rs` ([39b](/spec/39b-your-stack.md), D1130).
 
 Each reader adds its own entries (see the reader files). The core adds
 the entry `binding names with no data store in a Wrangler file`, with the

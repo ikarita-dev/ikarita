@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the committed map: examples"
 description: "Gives two files of the committed map of example-shop byte for byte, the README and the page of the crate shop-api, written exactly by the rules of the committed map; the tests are in 09e."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:45:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:51:00+09:00" }
 ---
 
 This file is the fourth of five files on the committed map. It gives two
@@ -53,7 +53,6 @@ A page with the section "Addresses to check" names the addresses that can use it
 - Go imports that a replace directive sends to a different module
 - Rust code inside macro calls
 - Rust relations through a re-export, a glob import or a method call
-- SQL tables
 - UTCP entry points
 - a static folder that a configuration of the framework moves
 - calls over the network with no fixed address or path in the code
@@ -68,9 +67,9 @@ A page with the section "Addresses to check" names the addresses that can use it
 - services that the code reaches by an address from configuration or a variable
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
 - static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir
+- tables that only a job or a command uses
 - tests, examples, benchmarks and build scripts
-- the difference between a read and a write
-- the path of a request in an app of a framework other than CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo and gorilla/mux
+- the path of a request, and the tables of a database, outside the Axum app
 - whether a Tauri command is registered
 - which Rust code a cfg condition or a feature turns off
 - worker::Router routes that are not in one chain from Router::new

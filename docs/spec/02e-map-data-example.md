@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the map data: an example"
 description: "Gives one complete example of valid map data, an excerpt of example-shop, in the exact byte form of the map data."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T02:45:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:51:00+09:00" }
 ---
 
 This file is the fifth of five files on the model of ikarita v0. It gives
@@ -253,10 +253,6 @@ the same texts.
       "place": null
     },
     {
-      "text": "SQL tables",
-      "place": null
-    },
-    {
       "text": "UTCP entry points",
       "place": null
     },
@@ -289,7 +285,11 @@ the same texts.
       "place": null
     },
     {
-      "text": "the difference between a read and a write",
+      "text": "the path of a request through the code",
+      "place": null
+    },
+    {
+      "text": "the tables of a database, and the code that reads or writes them",
       "place": null
     },
     {

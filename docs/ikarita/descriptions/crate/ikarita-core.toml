@@ -14,6 +14,13 @@ at = 2026-12-25T10:38:00+09:00
 commit = "998f1a4732c8f3161d74b0bbddc9154dbb81d07a"
 code = "sha256:da8e240e8df52491"
 
+["module:ikarita-core::frameworks"]
+text = "Says which frameworks the map follows from a request to the tables, and what stays out for each one. The first page of a map takes its lines about requests and tables from it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T18:52:37+09:00
+commit = "647f6985382ed082a8cd60acc8effdbf86e6a24d"
+code = "sha256:6eb3df3efbcaa4d1"
+
 ["module:ikarita-core::levels::beside"]
 text = "Puts the other Apps, data, services and jobs of the repository into the picture of the App in the root folder, so that the repository has one first picture."
 by = "claude-code/claude-opus-5-6"

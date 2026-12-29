@@ -180,7 +180,6 @@ fn relation(
 const NOT_LOOKED_FOR: [&str; 14] = [
     "Rust code inside macro calls",
     "Rust relations through a re-export, a glob import or a method call",
-    "SQL tables",
     "UTCP entry points",
     "calls over the network with no fixed address or path in the code",
     "calls through a trait",
@@ -189,7 +188,8 @@ const NOT_LOOKED_FOR: [&str; 14] = [
     "services at an address that the code gives to a function of its own, which sends the request",
     "services that the code reaches by an address from configuration or a variable",
     "tests, examples, benchmarks and build scripts",
-    "the difference between a read and a write",
+    "the path of a request through the code",
+    "the tables of a database, and the code that reads or writes them",
     "which Rust code a cfg condition or a feature turns off",
     "worker::Router routes that are not in one chain from Router::new",
 ];

@@ -16,6 +16,7 @@ mod error;
 mod files;
 mod flow;
 mod folder_parts;
+mod frameworks;
 mod hash;
 mod hosted;
 #[cfg(any(test, feature = "reference"))]
@@ -65,7 +66,7 @@ pub use levels::{
     page_home, page_levels, part_folder,
 };
 pub use neighbours::{Neighbour, Neighbours, neighbours};
-pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, not_looked_for_texts};
+pub use not_looked_for::{GENERAL as GENERAL_NOT_LOOKED_FOR, NO_REQUESTS, not_looked_for_texts};
 pub use pages::{MapFile, PAGE_FORMAT, map_files, map_folder, page_paths, part_summary};
 /// The rules of the places that the tests check (08b): only the tests use
 /// them.

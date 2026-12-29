@@ -13,6 +13,7 @@ mod examples {
     pub mod folders;
     pub mod harness;
     pub mod level_lines;
+    pub mod limits;
     #[path = "../commands/long_form.rs"]
     pub mod long_form;
     pub mod order_of_requests;

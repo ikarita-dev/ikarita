@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:08:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:51:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -958,6 +958,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1127 | 2026-12-29 | **The site has two doors: Guide and Docs** ([39a](/spec/39a-two-doors.md)). The guide keeps its seven short pages. Docs has six groups and one page for each question, in place of the nine pages of the reference. Reason: the answer to one question was on several pages, and one fact had several places. |
 | D1128 | 2026-12-29 | **The address of a page of Docs has no group in it, and each old address leads to its new place, also with its section** (39a). Reason: a page can change its group, and a link that a person saved must not break. |
 | D1129 | 2026-12-29 | **From the code come the help, the list of general limits and the number of services; the table of the frameworks comes later** (39a, I46). Reason: the table needs a test over the example repositories, together with the texts of each framework. |
+| D1130 | 2026-12-29 | **A map says only what it did not look for in its own apps** ([39b](/spec/39b-your-stack.md), I45). `SQL tables`, `the difference between a read and a write` and the list of the frameworks leave the general entries. One line for the repository is enough: the card of an app that the map does not follow gets none. **Decided by the lead; the owner has not confirmed it.** |
+| D1131 | 2026-12-29 | **Each "yes" of the table of the frameworks needs an example repository that proves it** (39b, I46), and a "not yet" that the map has fails too. **Decided by the lead; the owner has not confirmed it.** |
 
 # Notes
 
