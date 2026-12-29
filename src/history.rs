@@ -45,7 +45,7 @@ pub use ages::{AgeState, Ages, DescriptionAge};
 pub use kept::KeptFiles;
 pub use looks::Look;
 pub use old_map::OldMap;
-pub use point::{Case, Compared, ComparedPoint};
+pub use point::{Case, Compared, ComparedPoint, is_commit, point_words};
 
 /// The time limit of each git call of the ages (13b).
 pub const AGE_LIMIT: Duration = Duration::from_secs(10);

@@ -25,8 +25,7 @@ function changeSummary(data, levelChange) {
   words.title = dotted([data.compared.commit, data.compared.time]);
   if (!levelChange) return span('summary-line', words);
   const counts = span('tallies', SUMMARY.map((key) => countNode(levelChange.counts, key, levelChange.counts[key] ? 'tally ' : 'tally zero ')));
-  counts.title = 'The parts in this picture, by mark';
-  return span('summary-line', [counts, words]);
+  return span('summary-line', [counts, 'Boxes in this picture. ', words]);
 }
 
 // The sentence of the impact view (12c, D187).

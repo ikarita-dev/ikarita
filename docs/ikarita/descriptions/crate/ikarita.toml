@@ -77,6 +77,13 @@ at = 2026-12-24T21:30:39+09:00
 commit = "4871be2e24b268a52c545d6c819c68047e6afa1b"
 code = "sha256:00015ca31ea0d8fa"
 
+["module:ikarita::messages::ignored"]
+text = "Says which files git ignores and what that takes off the map: a map file that cannot be committed, or code with routes or tables. The person reads it in the terminal."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T21:23:22+09:00
+commit = "010617b8c227a3a7d6df5f2f9fa01e07afbf5247"
+code = "sha256:e2395a0ac0bd4eab"
+
 ["module:ikarita::messages::unread"]
 text = "Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back."
 by = "claude-code/claude-opus-5-6"

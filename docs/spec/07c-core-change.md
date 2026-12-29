@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the change"
 description: "Specifies what the core calculates for the change view: the change of each part, of each relation and of each line, the mark \"may be affected\", the mark \"description not updated\", the counts of a level, the data that the page gets, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T18:27:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
 ---
 
 This file specifies what the core calculates for the change view: the
@@ -239,11 +239,11 @@ view that shows the part with its change mark also shows it.
 
 # The counts of a level
 
-The change view starts with the number of parts for each mark (D99), for
-the level that is shown:
+The change view starts with the number of boxes for each mark (D99, D1133),
+for the level that is shown:
 
 ```text
-+1 new · ~4 changed · −1 removed · !3 may be affected
++1 new · ~4 changed · −1 removed · !3 may be affected Boxes in this picture.
 ```
 
 This is level 1 of the pair `example-shop-before` and `example-shop`

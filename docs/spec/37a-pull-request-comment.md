@@ -4,7 +4,7 @@ title: "ikarita spec 37a — a comment in the pull request"
 description: "One comment in a pull request says what changed and which URLs use it, for a person who never installed ikarita. The content and its order, the limits, why there is no picture, how to turn it on, the link to the shared map, which is off at the start, a pull request from a fork, the escaping of the text, other hosts, what the tool cannot give today, the tests and the steps of the work."
 tags: [ikarita, spec, change, pull-request, ci]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:05:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
 ---
 
 An engineer who never installed ikarita opens a pull request that an agent
@@ -195,6 +195,12 @@ with no link. Each of the two changes the file of the other one, when no person 
 - **(D1124) The comment never fails because of the link.** When the service does not answer, refuses,
   or needs more than 60 seconds, the comment has the command, and the summary of the job has the
   reason.
+- **(D1133) The comment counts changed parts, and the map counts boxes.** Each one
+  says what it counts: `2 parts changed.` and `~3 changed … Boxes in this picture.`. A folder that
+  only holds a changed file is a marked box and no changed part, one box can
+  stand for more changed parts, and the comment leaves out tests and manifests.
+- **(D1134)** The map says `Compared with main (d92992e).`: the name that a person
+  gave to `--since`, else the base branch, else only the short commit.
 - The name of the base branch comes from GitHub. A name with a sign that a shell could read is not
   in the command: then the command has the commit of the base.
 

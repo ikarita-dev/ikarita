@@ -147,6 +147,9 @@ fn the_link_opens_the_change_of_the_pull_request_for_7_days() {
     let of = |name: &str| repo.git(&["rev-parse", name]).trim().to_owned();
     assert_eq!(map["commit"]["id"], of("work"));
     assert_eq!(map["compared"]["commit"], of("HEAD^1"));
+    // And the branch that gets the change, not only the number of its commit.
+    let main = format!("main ({})", &of("main^1")[..7]);
+    assert_eq!(map["compared"]["since"], main);
     assert_eq!(map["start"], "view=change");
 }
 

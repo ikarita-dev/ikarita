@@ -31,7 +31,7 @@ None.
 ## Used by
 
 - [module `ikarita::cli`](../cli.md) · approximate · 1 relation of a part inside · [`src/cli/help/comment.rs:5`](../../../../../src/cli/help/comment.rs#L5)
-- [module `ikarita::commands`](../commands.md) · approximate · 7 relations of parts inside · [`src/commands/comment/link.rs:17`](../../../../../src/commands/comment/link.rs#L17)
+- [module `ikarita::commands`](../commands.md) · approximate · 7 relations of parts inside · [`src/commands/comment/link.rs:18`](../../../../../src/commands/comment/link.rs#L18)
 - [module `ikarita::setup`](../setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:15`](../../../../../src/setup/comment_job.rs#L15)
 - [module `ikarita::sharing::answer`](answer.md) · approximate · `use` line · [`src/sharing/answer.rs:6`](../../../../../src/sharing/answer.rs#L6)
 - [module `ikarita::sharing::client`](client.md) · approximate · `use` line · [`src/sharing/client.rs:17`](../../../../../src/sharing/client.rs#L17)

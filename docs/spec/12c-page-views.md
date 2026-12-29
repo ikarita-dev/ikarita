@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -141,7 +141,8 @@ only.
   data ([The core: the change](/spec/07c-core-change.md)). The box of the
   open part has the mark of its box on the level above.
 - The note under the bar starts with the summary (D99): four counts, 6 px
-  apart, then 10 px of space, then the words of the compared point of
+  apart, then 10 px of space, then the words `Boxes in this picture.`
+  (D1133) and the words of the compared point of
   [The compared point](/spec/13a-compared-point.md). Each count is
   `<sign><n> <word>`: `+<n> new`, `~<n> changed`, `−<n> removed`,
   `!<n> may be affected`. n is the count of `counts` of the level in the
@@ -150,8 +151,9 @@ only.
   the open part not; "changed" counts "changed" and "changed inside". A
   count: 700, padding 0 6 px, a 1 px border and the text in the colour of
   the mark, the wash as fill, one line. A count with n = 0: weight 500, text `--quiet`, border
-  `--line-bright`, no fill. The summary has the tooltip
-  `The parts in this picture, by mark`.
+  `--line-bright`, no fill. A comment of a pull request counts the changed
+  parts and not the boxes ([37a](/spec/37a-pull-request-comment.md)), so the
+  page says what it counts.
 - With no compared point, or when the map of the compared point cannot be
   made, the change view shows the boxes and lines of now with no mark, and
   the note shows, in place of the summary, the words of

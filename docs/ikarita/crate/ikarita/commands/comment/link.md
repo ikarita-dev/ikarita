@@ -29,10 +29,11 @@ None.
 - [module `ikarita::commands::share`](../share.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/comment/link.rs:11`](../../../../../../src/commands/comment/link.rs#L11)
 - [module `ikarita::comment`](../../comment.md) · approximate · `use` line · [`src/commands/comment/link.rs:12`](../../../../../../src/commands/comment/link.rs#L12)
 - [module `ikarita::errors`](../../errors.md) · approximate · `use` line · [`src/commands/comment/link.rs:13`](../../../../../../src/commands/comment/link.rs#L13)
-- [module `ikarita::messages`](../../messages.md) · approximate · `use` line · [`src/commands/comment/link.rs:14`](../../../../../../src/commands/comment/link.rs#L14)
-- [module `ikarita::position`](../../position.md) · approximate · `use` line, path in the code · [`src/commands/comment/link.rs:15`](../../../../../../src/commands/comment/link.rs#L15)
-- [module `ikarita::repository`](../../repository.md) · approximate · `use` line · [`src/commands/comment/link.rs:16`](../../../../../../src/commands/comment/link.rs#L16)
-- [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/comment/link.rs:17`](../../../../../../src/commands/comment/link.rs#L17)
+- [module `ikarita::history`](../../history.md) · approximate · `use` line · [`src/commands/comment/link.rs:14`](../../../../../../src/commands/comment/link.rs#L14)
+- [module `ikarita::messages`](../../messages.md) · approximate · `use` line · [`src/commands/comment/link.rs:15`](../../../../../../src/commands/comment/link.rs#L15)
+- [module `ikarita::position`](../../position.md) · approximate · `use` line, path in the code · [`src/commands/comment/link.rs:16`](../../../../../../src/commands/comment/link.rs#L16)
+- [module `ikarita::repository`](../../repository.md) · approximate · `use` line · [`src/commands/comment/link.rs:17`](../../../../../../src/commands/comment/link.rs#L17)
+- [module `ikarita::sharing`](../../sharing.md) · approximate · 2 relations of parts inside · [`src/commands/comment/link.rs:18`](../../../../../../src/commands/comment/link.rs#L18)
 
 ## Used by
 

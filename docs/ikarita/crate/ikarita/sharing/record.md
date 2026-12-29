@@ -37,7 +37,7 @@ None.
 
 ## Used by
 
-- [module `ikarita::commands`](../commands.md) · approximate · 5 relations of parts inside · [`src/commands/comment/link.rs:18`](../../../../../src/commands/comment/link.rs#L18)
+- [module `ikarita::commands`](../commands.md) · approximate · 5 relations of parts inside · [`src/commands/comment/link.rs:19`](../../../../../src/commands/comment/link.rs#L19)
 
 ## Neighbours
 

@@ -53,6 +53,12 @@ test('a quiet box is complete under the pointer, with the focus and when it is s
   expect(await strengthOf(page, part)).toBe(1);
 });
 
+test('the note says that it counts boxes, and names the compared point', async ({ page }) => {
+  await open(page, pages().fleet, 'view=change');
+  const line = page.locator('#note .summary-line');
+  await expect(line).toHaveText(/may be affectedBoxes in this picture\. Compared with HEAD~1 \([0-9a-f]{7}\)\.$/);
+});
+
 test('with nothing to compare, no box is quiet', async ({ page }) => {
   await open(page, pages().garden, 'view=change');
   await expect(page.locator('#note')).toContainText('Nothing to compare');

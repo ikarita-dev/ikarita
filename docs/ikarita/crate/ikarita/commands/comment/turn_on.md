@@ -33,7 +33,7 @@ None.
 - [module `ikarita::setup`](../../setup.md) · approximate · 2 relations of parts inside · [`src/commands/comment/turn_on.rs:12`](../../../../../../src/commands/comment/turn_on.rs#L12)
 - [module `ikarita::sharing`](../../sharing.md) · approximate · 1 relation of a part inside · [`src/commands/comment/turn_on.rs:14`](../../../../../../src/commands/comment/turn_on.rs#L14)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Used by
 

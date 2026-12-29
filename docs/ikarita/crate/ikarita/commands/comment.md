@@ -31,13 +31,13 @@ None.
 - [module `ikarita::comment`](../comment.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/comment.rs:14`](../../../../../src/commands/comment.rs#L14)
 - [module `ikarita::description_file`](../description_file.md) · approximate · `use` line, path in the code · [`src/commands/comment.rs:15`](../../../../../src/commands/comment.rs#L15)
 - [module `ikarita::errors`](../errors.md) · approximate · `use` line, and 2 relations of parts inside · [`src/commands/comment.rs:16`](../../../../../src/commands/comment.rs#L16)
-- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code · [`src/commands/comment.rs:17`](../../../../../src/commands/comment.rs#L17)
+- [module `ikarita::history`](../history.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/commands/comment.rs:17`](../../../../../src/commands/comment.rs#L17)
 - [module `ikarita::messages`](../messages.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/comment.rs:18`](../../../../../src/commands/comment.rs#L18)
 - [module `ikarita::output`](../output.md) · approximate · `use` line, and 1 relation of a part inside · [`src/commands/comment.rs:19`](../../../../../src/commands/comment.rs#L19)
-- [module `ikarita::position`](../position.md) · approximate · 1 relation of a part inside · [`src/commands/comment/link.rs:15`](../../../../../src/commands/comment/link.rs#L15)
+- [module `ikarita::position`](../position.md) · approximate · 1 relation of a part inside · [`src/commands/comment/link.rs:16`](../../../../../src/commands/comment/link.rs#L16)
 - [module `ikarita::repository`](../repository.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`src/commands/comment.rs:20`](../../../../../src/commands/comment.rs#L20)
 - [module `ikarita::setup`](../setup.md) · approximate · 2 relations of parts inside · [`src/commands/comment/turn_on.rs:12`](../../../../../src/commands/comment/turn_on.rs#L12)
-- [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/comment/link.rs:17`](../../../../../src/commands/comment/link.rs#L17)
+- [module `ikarita::sharing`](../sharing.md) · approximate · 3 relations of parts inside · [`src/commands/comment/link.rs:18`](../../../../../src/commands/comment/link.rs#L18)
 - [module `ikarita::snapshot`](../snapshot.md) · approximate · `use` line · [`src/commands/comment.rs:21`](../../../../../src/commands/comment.rs#L21)
 
 Indirect: 5 more parts, through the parts above.
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 2 parts inside, 13 related parts outside and 19 relations.
+This part has 2 parts inside, 14 related parts outside and 20 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -66,4 +66,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita::commands::comment::link`](comment/link.md) · The link of `comment --link` to the map (37a, D1121 to D1124): the shared map of the change for 7 days, or none; and the command that opens the map on the computer of the reader. · uses 9, used by 1
+- [module `ikarita::commands::comment::link`](comment/link.md) · The link of `comment --link` to the map (37a, D1121 to D1124): the shared map of the change for 7 days, or none; and the command that opens the map on the computer of the reader. · uses 10, used by 1

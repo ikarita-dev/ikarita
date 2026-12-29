@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the change view: now, the looks and the compared poi
 description: "Specifies the map of now, the record of the looks, how the tool chooses the compared point, the words that the page shows for it, how the tool makes the map of a commit, and the cache of these maps."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T08:11:03+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
 ---
 
 This file specifies the two points in time that the change view compares:
@@ -245,7 +245,7 @@ full commit on the pointer.
 | --- | --- |
 | look | `Compared with <short>, your last look on <date>.` |
 | parent | `Compared with <short>, the parent of HEAD. No earlier look at an older commit of this branch.` |
-| since | `Compared with <short> (--since <revision>).` |
+| since | `Compared with <revision> (<short>).` |
 | first commit | `Nothing to compare: HEAD is the first commit.` |
 | shallow | `Nothing to compare: the parent of HEAD is not in this clone (a shallow clone).` |
 | no commit | `Nothing to compare: the repository has no commit yet.` |
@@ -256,6 +256,11 @@ full commit on the pointer.
   `The map of now includes changes that are not committed.`
 - `<revision>` is the text that the developer gave. The page shows it as
   text.
+- **(D1134)** When this text is the number of the compared commit, also a
+  short one, the words are only `Compared with <short>.` A full commit number
+  in a longer text, for example before `~2`, has its first 7 digits.
+- The map of a comment ([37a](/spec/37a-pull-request-comment.md)) names the
+  branch that gets the change: `Compared with main (d92992e).`
 - `<message>` is the one-line message of the error (see "When the old tree
   cannot be read").
 

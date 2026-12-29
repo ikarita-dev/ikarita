@@ -91,7 +91,13 @@ pub fn comment(run: &mut Run, options: &Options) -> Result<i32, ErrorMessage> {
     name_root_apps(&mut now.map, &repository_name(history.common()));
     let uncommitted = !history.uncommitted()?.is_empty();
     let link = if has_link {
-        link::link(run, &repository, options.service, (&base, &commit))
+        link::link(
+            run,
+            &repository,
+            options.service,
+            (&base, &commit),
+            options.since,
+        )
     } else {
         None
     };

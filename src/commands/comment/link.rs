@@ -11,6 +11,7 @@ use crate::commands::now::Now;
 use crate::commands::share::{check_record, send};
 use crate::comment::Link;
 use crate::errors::ErrorMessage;
+use crate::history::{is_commit, point_words};
 use crate::messages::{bad_service, no_link};
 use crate::position::Position;
 use crate::repository::Repository;
@@ -31,8 +32,9 @@ pub fn link(
     repository: &Repository,
     service: Option<&str>,
     points: (&str, &str),
+    since: Option<&str>,
 ) -> Option<Link> {
-    match made(run, repository, service, points) {
+    match made(run, repository, service, points, since) {
         Ok(link) => Some(link),
         Err(error) => {
             run.output.warning(no_link(&error.reason));
@@ -46,6 +48,7 @@ fn made(
     repository: &Repository,
     service: Option<&str>,
     (base, commit): (&str, &str),
+    since: Option<&str>,
 ) -> Result<Link, ErrorMessage> {
     let given = given_service(service, run.env);
     let address = Address::parse(&given).ok_or_else(|| bad_service(&given))?;
@@ -60,6 +63,10 @@ fn made(
     if let Some(own) = &mut now.commit {
         commit.clone_into(&mut own.id);
     }
+    // The page names the branch that gets the change, not only its commit.
+    if let Some(name) = name_of_base(run.env, since, base) {
+        now.compared.since = Some(point_words(name, base));
+    }
     let sent = send(run, &now, &address, DAYS, record)?;
     Ok(Link {
         url: sent.link,
@@ -67,13 +74,28 @@ fn made(
     })
 }
 
+/// The name of the point that the change is compared with: the one that a
+/// person gave, else the branch that gets the pull request. None when only
+/// the number of the commit is known.
+fn name_of_base<'a>(
+    env: &'a [(OsString, OsString)],
+    since: Option<&'a str>,
+    base: &str,
+) -> Option<&'a str> {
+    let given = since.filter(|name| !is_commit(name, base));
+    given.or_else(|| base_branch(env))
+}
+
+fn base_branch(env: &[(OsString, OsString)]) -> Option<&str> {
+    let (_, branch) = env.iter().rev().find(|(name, _)| name == BASE_BRANCH)?;
+    branch.to_str().filter(|name| !name.is_empty())
+}
+
 /// The command that opens the map of the change: with the revision that the
 /// person gave, or the branch that gets the pull request. A name that a shell
 /// could read as something else is not in it: then it has the commit.
 pub fn command(env: &[(OsString, OsString)], since: Option<&str>, base: &str) -> String {
-    let branch = env.iter().rev().find(|(name, _)| name == BASE_BRANCH);
-    let branch = branch.and_then(|(_, value)| value.to_str());
-    let name = since.or(branch).filter(|name| is_plain(name));
+    let name = since.or(base_branch(env)).filter(|name| is_plain(name));
     let name = name.unwrap_or(base.get(..7).unwrap_or(base));
     format!("{NAME} open --since {name}")
 }
@@ -85,7 +107,7 @@ fn is_plain(name: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::command;
+    use super::{command, name_of_base};
 
     #[test]
     fn the_command_has_only_a_name_that_no_shell_reads() {
@@ -103,5 +125,19 @@ mod tests {
         ] {
             assert_eq!(of(odd, None), open("0123456"), "{odd}");
         }
+    }
+
+    #[test]
+    fn the_map_names_the_branch_and_not_only_its_commit() {
+        const BASE: &str = "0123456789abcdef";
+        let env = [("GITHUB_BASE_REF".into(), "main".into())];
+        assert_eq!(name_of_base(&env, None, BASE), Some("main"));
+        // A job that gives the commit of the base knows the branch too.
+        assert_eq!(name_of_base(&env, Some(BASE), BASE), Some("main"));
+        assert_eq!(name_of_base(&env, Some("dev"), BASE), Some("dev"));
+        assert_eq!(name_of_base(&[], Some(BASE), BASE), None);
+        assert_eq!(name_of_base(&[], None, BASE), None);
+        let empty = [("GITHUB_BASE_REF".into(), "".into())];
+        assert_eq!(name_of_base(&empty, None, BASE), None);
     }
 }

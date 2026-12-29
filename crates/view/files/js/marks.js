@@ -204,7 +204,7 @@ function comparedWords(compared, uncommitted) {
   const words = {
     look: `Compared with ${short}, your last look on ${(compared.time || '').slice(0, 10)}.`,
     parent: `Compared with ${short}, the parent of HEAD. No earlier look at an older commit of this branch.`,
-    since: `Compared with ${short} (--since ${compared.since}).`,
+    since: `Compared with ${compared.since}.`,
   }[compared.case];
   if (!words) return `No change to show: the map of ${short} could not be made. ${compared.message || ''}`.trim();
   return uncommitted ? words + ' The map of now includes changes that are not committed.' : words;

@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:33:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -961,6 +961,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1130 | 2026-12-29 | **A map says only what it did not look for in its own apps** ([39b](/spec/39b-your-stack.md), I45). `SQL tables`, `the difference between a read and a write` and the list of the frameworks leave the general entries. One line for the repository is enough: the card of an app that the map does not follow gets none. **Decided by the lead; the owner has not confirmed it.** |
 | D1131 | 2026-12-29 | **Each "yes" of the table of the frameworks needs an example repository that proves it** (39b, I46), and a "not yet" that the map has fails too. **Decided by the lead; the owner has not confirmed it.** |
 | D1132 | 2026-12-29 | **A double click in the list "Parts" is two clicks on the same row** ([12d](/spec/12d-page-tree-path.md)). Before, the second of two fast clicks on two rows was lost when the system counted them as one double click: the file before stayed on the screen, or the second part opened. **Decided by the lead; the owner has not confirmed it.** |
+| D1133 | 2026-12-29 | **The counts of the view Change say that they count boxes** ([12c](/spec/12c-page-views.md), [37a](/spec/37a-pull-request-comment.md)): `Boxes in this picture.` is after the four counts, in place of a tooltip. The comment of a pull request keeps `2 parts changed.` Reason: a person came from the comment to the map and saw two numbers for the same words. One common number is not possible: a folder with a changed file in it is a box with a mark, one box can stand for more changed parts, and the comment leaves out tests and manifests. **The owner has not confirmed it.** |
+| D1134 | 2026-12-29 | **The page names the compared point first, and shows no full commit number** ([13a](/spec/13a-compared-point.md)): `Compared with main (d92992e).` The map of a comment names the branch that gets the change. Reason: a full number in brackets helps nobody. **Decided by the lead; the owner has not confirmed it.** |
 
 # Notes
 

@@ -189,7 +189,7 @@ fn since_chooses_any_commit_and_reads_no_look() {
     assert_eq!(head.time, Some(1_793_577_600));
     assert_eq!(
         head.words(false),
-        format!("Compared with {} (--since HEAD).", &second[..7])
+        format!("Compared with HEAD ({}).", &second[..7])
     );
     let short = point(&hist, Some(&first[..9]));
     assert_eq!(short.commit.as_deref(), Some(first.as_str()));

@@ -83,10 +83,7 @@ impl ComparedPoint {
             Case::Parent => format!(
                 "Compared with {commit}, the parent of HEAD. No earlier look at an older commit of this branch."
             ),
-            Case::Since => format!(
-                "Compared with {commit} (--since {}).",
-                self.since.as_deref().unwrap_or_default()
-            ),
+            Case::Since => format!("Compared with {}.", self.since_words().unwrap_or_default()),
             Case::FirstCommit => return "Nothing to compare: HEAD is the first commit.".to_owned(),
             Case::Shallow => {
                 return "Nothing to compare: the parent of HEAD is not in this clone (a shallow clone)."
@@ -122,10 +119,44 @@ impl ComparedPoint {
             case,
             commit: self.commit.clone(),
             time: time.map(utc_time),
-            since: self.since.clone().filter(|_| self.case == Case::Since),
+            since: self.since_words().filter(|_| self.case == Case::Since),
             message: failure.map(str::to_owned),
         }
     }
+
+    fn since_words(&self) -> Option<String> {
+        Some(point_words(self.since.as_deref()?, self.commit.as_deref()?))
+    }
+}
+
+/// `main (d92992e)`: the name that a person gave and its short commit. A
+/// name that is this commit itself says nothing more, and no person reads a
+/// full commit number (D1134).
+#[must_use]
+pub fn point_words(name: &str, commit: &str) -> String {
+    let own = short(commit);
+    if is_commit(name, commit) {
+        return own.to_owned();
+    }
+    let is_full = |step: &str| {
+        matches!(step.len(), 40 | 64) && step.bytes().all(|sign| sign.is_ascii_hexdigit())
+    };
+    let steps = name.split_inclusive(|sign: char| !sign.is_ascii_alphanumeric());
+    let steps = steps.map(|step| {
+        let word = step.trim_end_matches(|sign: char| !sign.is_ascii_alphanumeric());
+        if is_full(word) {
+            format!("{}{}", short(word), &step[word.len()..])
+        } else {
+            step.to_owned()
+        }
+    });
+    format!("{} ({own})", steps.collect::<String>())
+}
+
+/// True when the text is the number of this commit, also a short one.
+#[must_use]
+pub fn is_commit(name: &str, commit: &str) -> bool {
+    name.len() >= 4 && commit.starts_with(&name.to_ascii_lowercase())
 }
 
 /// A point with nothing to compare.
@@ -215,4 +246,25 @@ pub fn compared_point(
         Case::FirstCommit
     };
     Ok(nothing(head, case))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::point_words;
+
+    #[test]
+    fn no_person_reads_a_full_commit_number() {
+        const FULL: &str = "0123456789abcdef0123456789abcdef01234567";
+        let words = |name: &str| point_words(name, FULL);
+        assert_eq!(words("main"), "main (0123456)");
+        assert_eq!(words("HEAD~3"), "HEAD~3 (0123456)");
+        assert_eq!(words("main@{yesterday}"), "main@{yesterday} (0123456)");
+        for same in [FULL, &FULL.to_uppercase(), "0123456", "01234567"] {
+            assert_eq!(words(same), "0123456", "{same}");
+        }
+        let other = "f".repeat(40);
+        assert_eq!(words(&format!("{other}~2")), "fffffff~2 (0123456)");
+        // A tag of a commit has another number than the commit.
+        assert_eq!(words(&other), "fffffff (0123456)");
+    }
 }

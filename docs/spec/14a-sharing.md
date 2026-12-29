@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the snapshot and the link"
 description: "Specifies the two ways to share a map, the snapshot document that the local page and a shared link both hold, what a snapshot must never hold, and the form of a shared link and of the address of a share service."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T14:50:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
 ---
 
 This file is the first of six files on sharing. It specifies the two ways
@@ -182,8 +182,9 @@ Unread        { structure: [string], change: [string], impact: [string] }
   [The compared point](/spec/13a-compared-point.md) defines it for each
   case (the time of the look, or the author date of the compared commit),
   in the form of `made`; for `failed`, the author date of the compared
-  commit; null for `first-commit`, `shallow` and `no-commit`. `since` is the text of
-  `--since` for `since`, else null; `message` is the one-line message for
+  commit; null for `first-commit`, `shallow` and `no-commit`. `since` is, for
+  `since`, the words of `13a` that name the point, for example `main (d92992e)`
+  (D1134), else null; `message` is the one-line message for
   `failed`, else null. The page makes the words of `13a` from these
   values, and shows `time` as "the full time" of `13a`.
 - With `--since <revision>`, the case is `since` (D80). Else it is the

@@ -38,7 +38,7 @@ Indirect: 45 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita::cli`](cli.md) · approximate · 1 relation of a part inside · [`src/cli/help/comment.rs:5`](../../../../src/cli/help/comment.rs#L5)
-- [module `ikarita::commands`](commands.md) · approximate · 19 relations of parts inside · [`src/commands/comment/link.rs:17`](../../../../src/commands/comment/link.rs#L17)
+- [module `ikarita::commands`](commands.md) · approximate · 19 relations of parts inside · [`src/commands/comment/link.rs:18`](../../../../src/commands/comment/link.rs#L18)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/serve/routes.rs:15`](../../../../src/serve/routes.rs#L15)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/setup/comment_job.rs:15`](../../../../src/setup/comment_job.rs#L15)
 

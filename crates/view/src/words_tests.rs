@@ -32,7 +32,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'▲ used by'",
         "'▼ uses'",
         // 12c, "The change view" and "The impact view".
-        "'The parts in this picture, by mark'",
+        "'Boxes in this picture. '",
         "'Select a part to see what can break if you change it.'",
         // 12c, "The sentence of the impact view".
         "' If you change '",
@@ -46,7 +46,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         // 13a, "The words".
         "your last look on ",
         "the parent of HEAD. No earlier look at an older commit of this branch.",
-        " (--since ",
+        "since: `Compared with ${compared.since}.`",
         "'HEAD is the first commit.'",
         "'the parent of HEAD is not in this clone (a shallow clone).'",
         "'the repository has no commit yet.'",

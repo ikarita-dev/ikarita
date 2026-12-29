@@ -26,10 +26,10 @@ None.
 ## Uses
 
 - [crate `ikarita-core`](../ikarita-core.md) · approximate · path in the code, and 1 relation of a part inside · [`src/messages.rs:154`](../../../../src/messages.rs#L154)
-- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 13 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
+- [crate `ikarita-git`](../ikarita-git.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`src/messages.rs:8`](../../../../src/messages.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 14 relations of parts inside · [`src/messages.rs:9`](../../../../src/messages.rs#L9)
 - [crate `ikarita-share`](../ikarita-share.md) · approximate · 1 relation of a part inside · [`src/messages/share.rs:5`](../../../../src/messages/share.rs#L5)
-- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 10 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
+- [module `ikarita::errors`](errors.md) · approximate · `use` line, path in the code, and 11 relations of parts inside · [`src/messages.rs:11`](../../../../src/messages.rs#L11)
 - [module `ikarita::serve`](serve.md) · approximate · 1 relation of a part inside · [`src/messages/settings.rs:8`](../../../../src/messages/settings.rs#L8)
 - [module `ikarita::setup`](setup.md) · approximate · 1 relation of a part inside · [`src/messages/hook_line.rs:10`](../../../../src/messages/hook_line.rs#L10)
 - [module `ikarita::shown`](shown.md) · approximate · 1 relation of a part inside · [`src/messages/describe_words.rs:5`](../../../../src/messages/describe_words.rs#L5)
@@ -67,7 +67,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 13 parts inside, 8 related parts outside and 29 relations.
+This part has 14 parts inside, 9 related parts outside and 32 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -84,13 +84,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
+- [module `ikarita::messages::ignored`](messages/ignored.md) · Says which files git ignores and what that takes off the map: a map file that cannot be committed, or code with routes or tables. · uses 3, used by 0
 - [module `ikarita::messages::open`](messages/open.md) · The messages of `open` (10d, "The messages of open"): `bad-position`, `no-cache-folder`, `out-is-folder` and `out-in-map-folder`. · uses 3, used by 0
 - [module `ikarita::messages::programs`](messages/programs.md) · The words for a program of the computer that the tool needs and does not find (10d): `git` and `go`. · uses 2, used by 0
 - [module `ikarita::messages::settings`](messages/settings.md) · The messages of the settings file `<name>.toml` (D346, D590, D594) and of the local server. · uses 3, used by 0
 - [module `ikarita::messages::share`](messages/share.md) · The messages of `share` and `unshare` (10d, "The messages of share and unshare"; 14c owns when each one happens). · uses 3, used by 0
 - [module `ikarita::messages::skill`](messages/skill.md) · The messages of `skill` (10d, "The messages of skill"), and the note `skill-outdated` of `map` and `open`. · uses 2, used by 0
-- [module `ikarita::messages::unread`](messages/unread.md) · Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back. · uses 1, used by 0
 
 ### Row 3
 
+- [module `ikarita::messages::unread`](messages/unread.md) · Tells the person in the terminal which file to repair, what is missing on the map because of it, and that it comes back. · uses 1, used by 0
 - [module `ikarita::messages::usage`](messages/usage.md) · The usage errors of the arguments (10a, "Options and usage errors"; 10d, "The common errors"): code `usage`, exit 2. · uses 2, used by 0

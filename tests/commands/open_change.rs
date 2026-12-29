@@ -198,7 +198,8 @@ fn the_page_of_example_fleet_holds_the_change_since_example_fleet_before() {
     let before = repo.git(&["rev-parse", "HEAD~1"]);
     assert_eq!(snapshot["compared"]["case"], "since");
     assert_eq!(snapshot["compared"]["commit"], before.trim());
-    assert_eq!(snapshot["compared"]["since"], "HEAD~1");
+    let words = format!("HEAD~1 ({})", &before[..7]);
+    assert_eq!(snapshot["compared"]["since"], words);
     assert_eq!(snapshot["compared"]["message"], Value::Null);
     assert_eq!(snapshot["uncommitted"], false);
     assert_eq!(snapshot["change"], expected_change("example-fleet"));
@@ -233,7 +234,8 @@ fn the_page_of_example_shop_holds_the_change_and_says_it_is_not_committed() {
     let repo = before_and_after("example-shop", false);
     let snapshot = page_of(&repo, "HEAD");
     assert_eq!(snapshot["compared"]["case"], "since");
-    assert_eq!(snapshot["compared"]["since"], "HEAD");
+    let words = format!("HEAD ({})", &repo.git(&["rev-parse", "HEAD"])[..7]);
+    assert_eq!(snapshot["compared"]["since"], words);
     assert_eq!(snapshot["uncommitted"], true);
     assert!(!texts(&snapshot["codeLinks"]["notCommitted"]).is_empty());
     assert_eq!(snapshot["change"], expected_change("example-shop"));
