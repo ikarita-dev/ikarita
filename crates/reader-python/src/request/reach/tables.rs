@@ -9,7 +9,8 @@ use super::{Own, Reach};
 
 impl<'r> Reach<'_, 'r> {
     /// The text of a constant of a module or of a class: `db.execute(QUERY)`.
-    pub(super) fn constant(&self, ex: &'r Ex, scope: Id, own: &mut Own) {
+    /// Its place is the line that names it, in the function.
+    pub(super) fn constant(&self, ex: &'r Ex, scope: Id, line: u32, own: &mut Own) {
         let Some(Value::Bound(Bound {
             value: Some(value),
             scope: at,
@@ -26,7 +27,7 @@ impl<'r> Reach<'_, 'r> {
         let mut front = vec![value];
         while let Some(ex) = front.pop() {
             match ex {
-                Ex::Text(_, line) | Ex::Sum(_, line) => self.sql(ex, at, *line, own),
+                Ex::Text(..) | Ex::Sum(..) => self.sql_at(ex, at, (scope.file, line), own),
                 Ex::List(all) | Ex::Either(all) => front.extend(all),
                 _ => {}
             }
@@ -35,6 +36,10 @@ impl<'r> Reach<'_, 'r> {
 
     /// The tables of a text, with the place of its code.
     pub(super) fn sql(&self, ex: &'r Ex, scope: Id, line: u32, own: &mut Own) {
+        self.sql_at(ex, scope, (scope.file, line), own);
+    }
+
+    fn sql_at(&self, ex: &'r Ex, scope: Id, (file, line): (usize, u32), own: &mut Own) {
         if let Ex::Text(text, _) = ex
             && !is_sql(text)
         {
@@ -46,7 +51,7 @@ impl<'r> Reach<'_, 'r> {
             }
             let schema = self.schema();
             let tables = sql::tables(&schema.with_ends(&text));
-            let place = Place::line(self.code.paths[scope.file], line);
+            let place = Place::line(self.code.paths[file], line);
             if !schema.is_empty() {
                 let missing = sql::sure_tables(&text).into_iter();
                 let missing = missing.filter(|table| schema.table(table).is_none());

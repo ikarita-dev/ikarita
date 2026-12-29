@@ -159,6 +159,38 @@ fn an_address_has_its_line_its_function_and_the_uses_of_the_code_that_it_runs() 
     assert_eq!(rows, expected);
 }
 
+/// A query in a constant is on a line outside all functions. It was lost with
+/// no word: the card of the address had neither its table nor a gap.
+#[test]
+fn a_query_outside_all_functions_belongs_to_the_function_that_names_it() {
+    let (_, reach) = example_with(|facts| {
+        for table in &mut facts.tables {
+            table.place.line = Some(90);
+        }
+        for open in &mut facts.open_queries {
+            open.place.line = Some(90);
+        }
+    });
+    let mut rows = Vec::new();
+    for file in reach.ways.values() {
+        for ((first, name), own) in &file.functions {
+            for ((line, what), _) in &own.uses {
+                assert_eq!(line, first, "{name}");
+                rows.push(format!("{name} {what:?}"));
+            }
+        }
+    }
+    assert!(
+        rows.contains(&"A::one Writes(\"loans\")".to_owned()),
+        "{rows:?}"
+    );
+    assert!(rows.contains(&"A::two Open".to_owned()), "{rows:?}");
+    assert!(
+        rows.contains(&"B::help Reads(\"books\")".to_owned()),
+        "{rows:?}"
+    );
+}
+
 #[test]
 fn the_map_follows_only_an_address_that_a_reader_followed() {
     let (map, reach) = example();

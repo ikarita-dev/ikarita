@@ -168,18 +168,27 @@ impl<'r> Reach<'_, 'r> {
                     .extend(WITH.iter().filter_map(|name| self.method(class, name)));
             }
         }
-        let mut front: Vec<&'r Ex> = function.runs.iter().collect();
-        while let Some(ex) = front.pop() {
+        // Each expression with the line of the call or the text around it.
+        let mut front: Vec<(&'r Ex, u32)> =
+            function.runs.iter().map(|ex| (ex, function.line)).collect();
+        while let Some((ex, line)) = front.pop() {
+            let line = match ex {
+                Ex::Text(_, own) | Ex::Sum(_, own) => *own,
+                Ex::Call(call) => call.line,
+                _ => line,
+            };
+            let deeper = |all: Vec<&'r Ex>| all.into_iter().map(move |ex| (ex, line));
             match ex {
-                Ex::Text(_, line) => self.sql(ex, id, *line, &mut own),
-                Ex::Sum(parts, line) => {
-                    self.sql(ex, id, *line, &mut own);
+                Ex::Text(..) => self.sql(ex, id, line, &mut own),
+                Ex::Sum(parts, _) => {
+                    self.sql(ex, id, line, &mut own);
                     let parts = parts.iter();
-                    front.extend(parts.filter(|own| !matches!(own, Ex::Text(..) | Ex::Name(_))));
+                    let parts = parts.filter(|own| !matches!(own, Ex::Text(..) | Ex::Name(_)));
+                    front.extend(deeper(parts.collect()));
                 }
-                Ex::Name(_) => self.constant(ex, id, &mut own),
+                Ex::Name(_) => self.constant(ex, id, line, &mut own),
                 Ex::Field(on, name) => {
-                    self.constant(ex, id, &mut own);
+                    self.constant(ex, id, line, &mut own);
                     if let Some(on) = code.value(on, id, 0)
                         && let Some(class) = code.object(&on, 0)
                         && let Some(Value::Function(to)) = code.of_class(class, name, 0)
@@ -187,7 +196,7 @@ impl<'r> Reach<'_, 'r> {
                     {
                         own.functions.insert(to);
                     }
-                    front.push(on);
+                    front.push((on, line));
                 }
                 Ex::Call(call) => {
                     self.runs(&call.callee, id, true, 0, &mut own.functions);
@@ -200,13 +209,13 @@ impl<'r> Reach<'_, 'r> {
                         && name == "format"
                         && matches!(**on, Ex::Text(..) | Ex::Sum(..))
                     {
-                        self.sql(ex, id, call.line, &mut own);
-                        front.extend(call.args.iter().chain(named));
+                        self.sql(ex, id, line, &mut own);
+                        front.extend(deeper(call.args.iter().chain(named).collect()));
                     } else {
-                        front.extend(ex.inner());
+                        front.extend(deeper(ex.inner()));
                     }
                 }
-                ex => front.extend(ex.inner()),
+                ex => front.extend(deeper(ex.inner())),
             }
         }
         own

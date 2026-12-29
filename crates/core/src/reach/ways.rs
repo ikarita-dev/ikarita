@@ -112,8 +112,13 @@ impl<'f> Uses<'f> {
         let mut at: HashMap<&Stop, Vec<Use>> = HashMap::new();
         let mut add = |from: Option<&'f Stop>, place: (&str, Option<u32>), what, sure| {
             let (path, Some(line)) = place else { return };
-            let Some(function) = around(path, line) else {
-                return;
+            // A query in a constant is outside all functions: the function
+            // that names it has it, so that it is never lost.
+            let own = || functions.get(from?).copied();
+            let (function, line) = match (around(path, line), own()) {
+                (Some(function), _) => (function, line),
+                (None, Some(own)) => (own, own.first),
+                (None, None) => return,
             };
             at.entry(from.unwrap_or(&function.at))
                 .or_default()

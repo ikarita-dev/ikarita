@@ -252,3 +252,24 @@ fn a_router_of_a_list_comes_in_at_the_one_app() {
     assert_eq!(starts(&facts), ["GET /…/x in web/main.py to web/a.py:x"]);
     assert_eq!(ways(&facts), ["web/main.py runs -"]);
 }
+
+/// The place is where a function names the text: the line of the constant is
+/// in no function, and a person looks for the call.
+#[test]
+fn a_query_in_a_constant_has_the_line_that_names_it() {
+    let facts = facts_of(&[
+        (
+            "schema.sql",
+            "CREATE TABLE a (id INT);\nCREATE TABLE b (id INT);\n",
+        ),
+        ("texts.py", "ALL = \"\"\"\n  SELECT * FROM a\"\"\"\n"),
+        (
+            "main.py",
+            "from fastapi import FastAPI\nimport texts\napp = FastAPI()\nTWO = 'DELETE FROM b'\n@app.get('/')\ndef home(c):\n    c.run(\n        1,\n        TWO)\n    return [own for own in c.run(texts.ALL, {'x': 1})]\n",
+        ),
+    ]);
+    assert_eq!(
+        tables(&facts),
+        ["main.py:home reads a :10", "main.py:home writes b :7"]
+    );
+}
