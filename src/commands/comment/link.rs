@@ -91,15 +91,17 @@ mod tests {
     fn the_command_has_only_a_name_that_no_shell_reads() {
         let of = |branch: &str, since| {
             let env = [("GITHUB_BASE_REF".into(), branch.into())];
-            command(&env, since, "0123456789abcdef")
+            let text = command(&env, since, "0123456789abcdef");
+            text.strip_prefix(super::NAME).map(str::to_owned)
         };
-        assert_eq!(of("main", None), "ikarita open --since main");
-        assert_eq!(of("rel/1.x", None), "ikarita open --since rel/1.x");
-        assert_eq!(of("main", Some("dev")), "ikarita open --since dev");
+        let open = |name: &str| Some(format!(" open --since {name}"));
+        assert_eq!(of("main", None), open("main"));
+        assert_eq!(of("rel/1.x", None), open("rel/1.x"));
+        assert_eq!(of("main", Some("dev")), open("dev"));
         for odd in [
             "", "-x", "a;b", "$(id)", "a`b`", "a b", "a|b", "a\nb", "\u{e9}",
         ] {
-            assert_eq!(of(odd, None), "ikarita open --since 0123456", "{odd}");
+            assert_eq!(of(odd, None), open("0123456"), "{odd}");
         }
     }
 }
