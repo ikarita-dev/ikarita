@@ -29,7 +29,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::request::code`](code.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/code/types.rs:105`](../../../../../crates/reader-python/src/request/code/types.rs#L105)
-- [module `ikarita-reader-python::request::reach`](reach.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach.rs:11`](../../../../../crates/reader-python/src/request/reach.rs#L11)
+- [module `ikarita-reader-python::request::reach`](reach.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/reach/values.rs:7`](../../../../../crates/reader-python/src/request/reach/values.rs#L7)
 
 Indirect: 4 more parts, through the parts above.
 

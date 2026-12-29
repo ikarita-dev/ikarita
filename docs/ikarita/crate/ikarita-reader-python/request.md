@@ -23,7 +23,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-python/src/request.rs:8`](../../../../crates/reader-python/src/request.rs#L8)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 8 relations of parts inside · [`crates/reader-python/src/request.rs:8`](../../../../crates/reader-python/src/request.rs#L8)
 - [module `ikarita-reader-python::entries`](entries.md) · approximate · `use` line · [`crates/reader-python/src/request.rs:23`](../../../../crates/reader-python/src/request.rs#L23)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-python/src/request.rs:24`](../../../../crates/reader-python/src/request.rs#L24)
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · 3 relations of parts inside · [`crates/reader-python/src/request/outline/body.rs:6`](../../../../crates/reader-python/src/request/outline/body.rs#L6)
