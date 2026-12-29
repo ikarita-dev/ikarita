@@ -225,6 +225,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.56` says what is missing for the own app and proves the table of the frameworks (`39b`, D1130 to D1132): it was never published, because its first picture was too slow in CI (D1143). All of it is in `0.1.0-alpha.57`.
   `0.1.0-alpha.57` gives a word to routes and tables that are missing, a menu to the site on a phone, and a faster first picture (`39d`, `39a`, `12g`, D1133 to D1138, D1142), and has all of `0.1.0-alpha.56`: it is released, with no new crate.
   `0.1.0-alpha.58` follows a request in a FastAPI app with SQL text (`33k`, D1139, D1144 to D1146): it is prepared, with no new crate.
+  `0.1.0-alpha.59` reads the tables of SQLAlchemy and SQLModel (`33l`, D1147 to D1153): it is prepared, with no new crate.
 
 ## Decisions so far
 

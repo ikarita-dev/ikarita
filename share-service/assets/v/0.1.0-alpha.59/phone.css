@@ -1,0 +1,81 @@
+body { min-width: 0; font-size: 14px; -webkit-text-size-adjust: 100%; overflow: hidden; }
+button, a, .row { touch-action: manipulation; }
+
+html:not(.phone-ready) .map { visibility: hidden; }
+.map { touch-action: none; }
+
+.bar { flex-wrap: wrap; gap: 0 6px; height: auto; padding: 0 8px; }
+.bar > * { height: 44px; margin: 3px 0; }
+.bar .name { justify-content: center; width: 40px; }
+.bar .word, .ground { display: none; }
+.bar .mark { width: 20px; height: 20px; }
+.bar .mark::after { left: 5px; top: 5px; width: 10px; height: 10px; }
+.path { flex: 1 1 55%; }
+.crumb { padding: 0 10px; font-size: 14px; line-height: 42px; }
+.bar > .views { flex: 1; order: 1; height: 46px; margin: 2px 0; }
+.views button { flex: 1; padding: 0 4px; font-size: 14px; }
+.share { order: 2; }
+
+.note { gap: 3px 0; padding: 4px 8px; font-size: 11px; }
+.note > * { width: 100%; }
+.note .snapshot { padding: 0; border: 0; }
+.note .summary-line { order: -1; }
+.note .tallies { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 4px; }
+.note .tally { padding: 2px 4px; }
+
+.facts { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; height: 52px; padding: 0 8px; font-size: 11px; line-height: 15px; }
+.facts .facts-text { white-space: normal; max-height: 52px; overflow-y: auto; }
+.facts .legend-button, .facts .legend-button:hover { flex-shrink: 0; height: 44px; padding: 0 12px; font-size: 14px; }
+.size { right: 8px; bottom: 60px; flex-direction: column; gap: 0; }
+.size .percent, .stage:has(.card:not([hidden], .folded), .legend:not([hidden])) .size { display: none; }
+.size .tool { width: 48px; height: 44px; margin-top: -1px; padding: 0; background: var(--raise); font-size: 14px; }
+
+.card.card:not(.large, .folded) { top: 42%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; border-width: 2px 0 0; }
+.card.large { border-top: 2px solid var(--text); }
+.card.card .card-body { padding: 14px 16px 28px; container: none; }
+.card-content { font-size: 14px; }
+.card .card-content::before, [aria-label^="Card of"]:not(.folded) .card-fold { display: none; }
+.card.card .card-size { top: 8px; right: 60px; width: 44px; height: 44px; }
+.card.card .card-fold { right: 8px; }
+.card.folded.folded { top: auto; left: 8px; right: 64px; bottom: 60px; max-width: none; }
+.card.folded .card-fold { top: 0; right: 0; }
+.card.folded .card-body { padding: 10px 50px 10px 16px; }
+.folded .card-head { min-height: 0; }
+.card-head { position: static; min-height: 44px; padding-right: 100px; }
+.card-label { font-size: 20px; }
+.card-buttons { margin-right: -100px; }
+.card-buttons > .card-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 14px; }
+[aria-label^="Card of"] .card-buttons > :last-child { position: absolute; top: 8px; right: 8px; justify-content: center; width: 44px; padding: 0; font-size: 0; }
+[aria-label^="Card of"] .card-buttons > :last-child::before { content: "×"; font-size: 24px; font-weight: 400; }
+.card-section :is(button, a, summary) { min-height: 44px; }
+.card-section :is(.part-link, .place, .card-button, summary) { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+
+.legend { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; max-height: 70%; border-width: 2px 0 0; }
+.tip { left: 8px; right: 8px; top: 102px; }
+.tip-field { min-width: 0; }
+.legend .tool, .tip .tool { min-width: 44px; min-height: 44px; }
+
+.main, .main.no-aside { grid-template-columns: minmax(0, 1fr); }
+.aside { display: none; }
+.list-open .aside { display: block !important; position: fixed; z-index: 9; inset: 50px 0 54px; padding: 0; border: 0; border-top: 1px solid var(--line); }
+.aside-label { display: none; }
+.row { height: 44px; contain-intrinsic-height: 44px; gap: 8px; padding-right: 12px; border-bottom: 1px solid var(--panel-3); font-size: 15px; }
+.row .name { line-height: 44px; }
+.row .why { font-size: 12px; }
+.row .chev { width: 24px; line-height: 44px; font-size: 20px; text-align: center; }
+.list-open .bar > .ground { position: fixed; z-index: 10; inset: auto 0 0; display: flex; height: 54px; margin: 0; padding: 4px 8px; border-width: 1px 0 0; background: var(--chrome); }
+.ground button { flex: 1; border: 1px solid var(--line-bright); font-size: 14px; }
+
+@media (max-width: 379px) {
+  .note, .facts { font-size: 10px; line-height: 14px; }
+  .views button { font-size: 13px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .bar { flex-wrap: nowrap; }
+  .path { flex: 1; }
+  .bar > .views { flex: 0 0 270px; }
+  .card.card:not(.large, .folded) { top: 0; left: 50%; border-width: 0 0 0 2px; }
+  .legend { width: 50%; max-height: 100%; border-width: 0 2px 0 0; }
+  .tip { top: 54px; }
+}

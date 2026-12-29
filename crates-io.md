@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.58
+cargo install ikarita --locked --version 0.1.0-alpha.59
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.58
+cargo binstall ikarita@0.1.0-alpha.59
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -148,21 +148,21 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.57`
+## New since `0.1.0-alpha.58`
 
-**The map follows a request in a FastAPI app:** the way in, the code that answers, and the tables that it can read and
-write. You can follow one URL, and see which URLs to check before you change a file.
+**The map reads the tables of SQLAlchemy and SQLModel.** In a FastAPI app you see which tables each URL can read and
+write, also when a `relationship` brings the rows by itself. The card of a table has its columns, and the first sentence of
+the docstring of its class.
 
-**Not yet:** the tables of SQLAlchemy, SQLModel and Django models. The map of such an app has the way of each request, and
-it says which tables are missing. [What the map shows for Python](https://ikarita.dev/docs/python).
+**Not yet:** the tables of Django models. [What the map shows for Python](https://ikarita.dev/docs/python).
 
-**The box of a database says `36 of 37 tables`** when a request reaches only some of them, also for Rust and Go.
+**Two files with one name get their folders** in the way of a URL: `app/main.py and api/main.py`.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.58`. Your descriptions stay.
+of the team needs `0.1.0-alpha.59`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in

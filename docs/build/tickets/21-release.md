@@ -872,6 +872,12 @@ keeps format 9 and the snapshot has version 14 (D850):
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
 
+The release `0.1.0-alpha.59` is prepared on `release/0.1.0-alpha.59`, on 2026-12-30; nothing is published. The map reads the
+tables of SQLAlchemy and SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1150), and an app whose tables it cannot
+reach says so (D1151). The card of a table has the docstring of its class (D1152), and two files with one name get their folders
+(D1153). The lead decided the details, and the owner has not confirmed them. The release adds no crate. The map data keeps
+format 10 and the snapshot version 21. The style and the script of a local page have 223 286 of 224 000 bytes.
+
 The release `0.1.0-alpha.58` is prepared on `release/0.1.0-alpha.58`, on 2026-12-30; nothing is published. The map follows a
 request in a FastAPI app whose tables are in the text of SQL ([33k](/spec/33k-request-map-python.md), D1139). A query with an
 unknown text has a word (D1144), the box of a database says `36 of 37 tables` (D1145), and a box that an address passes is

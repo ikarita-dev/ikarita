@@ -29,12 +29,13 @@ and the newest entries of the [log](/log.md).
   test is not run again to get a green one (D1143). `0.1.0-alpha.57` has all of it.
 - **Prepared, not published:** `0.1.0-alpha.58` on `release/0.1.0-alpha.58` (with `feat/python-request`): the path of a request
   in a FastAPI app with SQL text ([33k](/spec/33k-request-map-python.md), D1139, D1144 to D1146).
-- **Built, not published:** step 2 of Python, the tables of SQLAlchemy and SQLModel, on `feat/python-orm`
-  ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1151). Step 3 is Django.
+- **Prepared, not published:** `0.1.0-alpha.59` on `release/0.1.0-alpha.59` (with `feat/python-orm`): the tables of SQLAlchemy and
+  SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153).
+- **In work:** step 3 of Python, Django, on `feat/python-django`.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 1 011 free, a shared map 2 811, the page of the local server 8 069. The files
+  to a file with the button `Share` has 714 free, a shared map 2 514, the page of the local server 7 772. The files
   of the phone have 5 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
@@ -54,7 +55,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `feat/python-orm` (step 2 of Python), `release/0.1.0-alpha.58` (with `feat/python-request`),
+- **Branches with work on them:** `feat/python-django` (step 3 of Python), `release/0.1.0-alpha.59` (with `feat/python-orm`),
+  `release/0.1.0-alpha.58` (with `feat/python-request`),
   `proto/own-tap` (a click of the page itself, not used), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.57`, for example
@@ -75,6 +77,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.59`** (prepared, not published): the tables of SQLAlchemy and SQLModel
+  ([33l](/spec/33l-request-map-python-orm.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.58`** (prepared, not published): the path of a request in a FastAPI app with SQL text
   ([33k](/spec/33k-request-map-python.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.57`** (run 52617961072): a word for routes and tables that are missing, the menu of the site on a

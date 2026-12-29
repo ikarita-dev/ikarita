@@ -2857,13 +2857,6 @@ function paintReach(svg, world, chosen) {
 }
 
 const fileName = (path) => path.split('/').pop();
-const fileNames = (paths) => paths.map((path) => {
-  const all = path.split('/');
-  let at = all.length - 1;
-  const isTwice = (end) => paths.some((own) => own !== path && `/${own}`.endsWith(`/${end}`));
-  while (at > 0 && isTwice(all.slice(at).join('/'))) at -= 1;
-  return all.slice(at).join('/');
-});
 const holdsNumber = (runs, number) => runs.some((first, at) => at % 2 === 0 && first <= number && number <= runs[at + 1]);
 const sureOf = ([sure, unsure], number) => holdsNumber(sure, number) || (holdsNumber(unsure, number) ? false : null);
 
@@ -3007,13 +3000,13 @@ function stepWords(step, { answer: first, builders, items }, world) {
     return firstRows(lines(names), 3, 'more gap');
   }
   if (kind === 'routes') {
-    const files = fileNames(uses.map(({ path }) => path));
+    const files = uses.map(({ path }) => fileName(path));
     const joins = files.length > 4 ? [strongNames(files.slice(0, 1)), ` and ${plural(files.length - 2, 'more file')} join it, `]
       : files.length > 1 && [strongNames(files.slice(0, -1)), files.length > 2 ? ' join it, ' : ' joins it, '];
     return [joins, strongNames(files.slice(-1)), ' sends it to the code.'];
   }
   if (kind === 'code') return answer.name ? [strongNames([answer.name]), ' answers it.'] : 'The map cannot name the code that answers it.';
-  const library = builders[0] && ` This app asks its database with ${builders.join(' and ')}: the map reads only the text of SQL.`;
+  const library = builders.length > 0 && ` This app asks its database with ${builders.join(' and ')}: the map reads only the text of SQL.`;
   const hasTables = items.some((own) => own.kind === 'reads' || own.kind === 'writes');
   if (kind === 'none') return ['The map finds no table. Perhaps it uses some.', library];
   if (kind === 'open') return [`The map cannot name the table of ${plural(uses.length, 'query', 'queries')}. Perhaps it uses ${hasTables ? 'more tables' : 'some'}.`, library];

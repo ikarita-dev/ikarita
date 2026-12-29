@@ -13,6 +13,52 @@ that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
 
+## `0.1.0-alpha.59`
+
+New since `0.1.0-alpha.58`: **the map reads the tables of SQLAlchemy and SQLModel in a FastAPI app.** Before, the map of such
+an app had the way of each request, and said that its tables are not read yet.
+
+**What it shows now:**
+
+- **Follow one address**: the tables that it can read and write, each one with its line. The first picture and the "Addresses to
+  check" have them too.
+- **A read** is a class or a column in a query, for example `select(User)`, `session.get(User, id)` or `user.items`.
+- **A write** is `insert`, `update`, `delete`, `session.add(…)`, and also a new value for a field of a row:
+  `user.name = "Ada"`. SQLAlchemy sends that one when the session commits.
+- **The tables that no line of the function names.** A `relationship` with `lazy="selectin"` reads a second table by itself, and the
+  delete of a row can delete others. The card has the line of the `relationship`, so you see why the table is there.
+- **The card of a table**: the class that makes it, its columns, its foreign keys, and the first sentence of the docstring of
+  the class.
+
+**What it does not show yet:**
+
+- **Objects that come through a `Protocol` class.** The code chooses them when it starts. When an app reaches all of its tables
+  in this way, the line under the picture says so, for example `the map cannot follow them to the 45 tables`.
+- **A table whose name the code makes when it runs**, for example `__tablename__ = snake_case(…)`. "What the map did not look for"
+  has the place.
+- **The tables of Django models**, and the path of a request in Django and Flask.
+- A row that is read again after a commit, only for the answer. The card has the table as a write.
+
+[What the map shows for Python](https://ikarita.dev/docs/python).
+
+We tried it on six public apps with one of the two libraries. For two of them, SQLAlchemy itself said which tables each address
+uses, while the tests of the app or a script asked 79 addresses. Of 106 uses, the map had 105. The missing one is such a read after a commit.
+
+**Clearer, for each framework:** two files with one name in the way of an address get their folders:
+`app/main.py and api/main.py join it`. Before, the card said `main.py and main.py`.
+
+**Repaired:** a query on more than one line, with the name of its table in a value, counted two times on the card.
+
+**The time:** a FastAPI app with 564 addresses takes 0.31 seconds more than in `0.1.0-alpha.55`, where Python had no path of a request:
+0.75 seconds and not 0.44. One with 855 addresses takes 0.66 and not 0.37. Most of it came with `0.1.0-alpha.58`. The map of a
+small app takes at most 0.03 seconds more.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a FastAPI app with SQLAlchemy
+or SQLModel can get more "Addresses to check". For the other apps, no page of the map changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job
+file too. Then each person of the team needs `0.1.0-alpha.59`. Your descriptions stay.
+
 ## `0.1.0-alpha.58`
 
 New since `0.1.0-alpha.57`: **the map follows a request in a FastAPI app.** Before, the map of such an app had its routes,

@@ -30,6 +30,8 @@
 <tr><td>the tables of a Rails app with no db/schema.rb and no db/structure.sql</td><td>Commit the schema. The names of the tables come from it</td></tr>
 <tr><td>the table visits, which no CREATE TABLE of the repository makes</td><td>Is the name right? If another repository makes the table, nothing is wrong</td></tr>
 <tr><td>SQL with a table name that is not a fixed text</td><td>The code puts the name into the query while it runs, so the map cannot know it</td></tr>
+<tr><td>the objects that an app gets through a Protocol class</td><td>Nothing. The code chooses the object when it starts, so the tables behind it are on no address</td></tr>
+<tr><td>tables whose name the code makes when it runs</td><td>Write <code>__tablename__</code> as a text, if you want the table on the map</td></tr>
 </tbody>
 </table>
 </section>
