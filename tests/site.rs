@@ -1,4 +1,4 @@
-//! The page "Commands" of the guide of the site (D183): it shows the help
+//! The page "Commands" of the Docs of the site (D183): it shows the help
 //! of each command exactly as the program prints it, so this test fails
 //! when the help changes and the page does not.
 
@@ -18,9 +18,9 @@ fn escaped(text: &str) -> String {
 }
 
 #[test]
-fn the_page_commands_of_the_guide_is_the_help_of_the_program() {
+fn the_page_commands_of_the_docs_is_the_help_of_the_program() {
     let source =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/commands.html");
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/docs/commands.html");
     let page = std::fs::read_to_string(source)
         .expect("the page")
         .replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase())
@@ -58,7 +58,7 @@ fn assert_shown(page: &str, help: &str, command: &str) {
     let block = format!("<code>{}</code></pre>", escaped(help.trim_end()));
     assert!(
         page.contains(&block),
-        "share-service/site/guide/commands.html does not show the help of `{command}` as the program prints it; copy this text into its block:\n{}",
+        "share-service/site/docs/commands.html does not show the help of `{command}` as the program prints it; copy this text into its block:\n{}",
         escaped(help.trim_end())
     );
 }
@@ -175,4 +175,52 @@ fn each_place_with_cargo_binstall_says_that_it_is_an_extra_tool() {
             "{file}"
         );
     }
+}
+
+/// The page Settings and files names each variable that a command reads
+/// (the list of the spec 10a), the proxy variables of `share` and the
+/// variables of the install script, and no other one (39a).
+#[test]
+fn the_page_settings_names_each_variable() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let source = |file: &str| std::fs::read_to_string(root.join(file)).expect(file);
+    let upper = NAME.to_ascii_uppercase();
+    let is_variable = |text: &&str| {
+        text.len() > 1
+            && text.starts_with(|c: char| c.is_ascii_uppercase())
+            && text.bytes().all(|b| b.is_ascii_uppercase() || b == b'_')
+    };
+    let spec = source("docs/spec/10a-commands.md");
+    let (_, list) = spec
+        .split_once("- Only these environment variables")
+        .expect("the list");
+    let (list, _) = list.split_once("\n- ").expect("its end");
+    let mut expected: Vec<String> = list
+        .split('`')
+        .filter(is_variable)
+        .map(str::to_owned)
+        .collect();
+    expected.extend(["HTTPS_PROXY", "ALL_PROXY", "NO_PROXY"].map(str::to_owned));
+    let script = source("share-service/site/install.sh");
+    expected.extend(
+        script
+            .lines()
+            .filter_map(|line| line.strip_prefix("# {{NAME_UPPER}}_"))
+            .filter_map(|line| line.split([' ', '=']).next())
+            .map(|name| format!("{upper}_{name}")),
+    );
+    let page = source("share-service/site/docs/settings.html").replace("{{NAME_UPPER}}", &upper);
+    let mut shown: Vec<String> = page
+        .split("<th scope=\"row\">")
+        .skip(1)
+        .filter_map(|row| row.split_once("</th>"))
+        .flat_map(|(cell, _)| cell.split(['<', '>', '=']).filter(is_variable))
+        .map(str::to_owned)
+        .collect();
+    for names in [&mut expected, &mut shown] {
+        names.sort();
+        names.dedup();
+    }
+    assert!(expected.len() > 15, "{expected:?}");
+    assert_eq!(shown, expected);
 }

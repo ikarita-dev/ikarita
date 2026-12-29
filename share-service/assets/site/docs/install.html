@@ -70,9 +70,9 @@
 </ul>
 <p class="g-menu-title">Commands and settings</p>
 <ul class="g-pages">
-<li><a href="/guide/commands">Commands</a></li>
-<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
-<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
 </ul>
 <p class="g-menu-title">Sharing and privacy</p>
 <ul class="g-pages">
@@ -118,9 +118,9 @@
 </ul>
 <p class="g-menu-title">Commands and settings</p>
 <ul class="g-pages">
-<li><a href="/guide/commands">Commands</a></li>
-<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
-<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
 </ul>
 <p class="g-menu-title">Sharing and privacy</p>
 <ul class="g-pages">
@@ -144,7 +144,7 @@
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://ikarita.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://ikarita.dev/install.sh | sh" hidden>Copy</button></div>
 <p>The <a href="/install.sh">install script</a> downloads <span class="nw">ikarita 0.1.0-alpha.54</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the <a href="/docs/first-map#skill">skill</a> for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 <p class="g-see">You see: <code>Installed ikarita 0.1.0-alpha.54</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>ikarita --version</code> prints <code>ikarita 0.1.0-alpha.54</code>.</p>
-<p>To install another version, in another folder or with no skill, <a href="/guide/install-and-set-up#install">set a variable</a>.</p>
+<p>To install another version, in another folder or with no skill, <a href="/docs/settings#install">set a variable</a>.</p>
 <h3 id="rust"><a href="#rust">With Rust</a></h3>
 <p><code>cargo install</code> builds ikarita in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
 <div class="command"><code><span class="nw">cargo install ikarita</span> <span class="nw">--locked</span> <span class="nw">--version 0.1.0-alpha.54</span></code><button type="button" class="copy" data-copy="cargo install ikarita --locked --version 0.1.0-alpha.54" hidden>Copy</button></div>

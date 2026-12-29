@@ -1,0 +1,107 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Settings and files: the docs of {{NAME}}</title>
+<meta name="description" content="Each variable that {{NAME}} reads, the file {{NAME}}.toml, the exit codes, and each file that it writes in your repository and on your computer.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Settings and files</h1>
+<p class="g-lede">{{NAME}} works with no setting. Here is what you can change, and what it writes.</p>
+<section aria-labelledby="variables">
+<h2 id="variables"><a href="#variables">Variables of {{NAME}}</a></h2>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>{{NAME_UPPER}}_NO_SKILL=1</code></th><td><code>{{NAME}} map</code> and the install script do not install or update the <a href="/docs/first-map#skill">skill</a>.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_NO_AGENTS=1</code></th><td><code>{{NAME}} map</code> does not write the <a href="/docs/first-map#rules">block in <code>AGENTS.md</code></a>.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_BASE</code></th><td>The commit before the change, for the check of the descriptions, as <code>{{NAME}} check --base</code>. The CI job sets it.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_DESCRIPTIONS</code></th><td><code>warn</code> or <code>fail</code>: what the check does with a changed part that has no description. It wins over the file below.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_SHARE_SERVICE</code></th><td>The address of <a href="/guide/shared-links#host">your own share service</a>.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">Variables of the install script</a></h2>
+<p>Put the variable before <code>sh</code>, for example <code>| {{NAME_UPPER}}_NO_SKILL=1 sh</code>.</p>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>{{NAME_UPPER}}_VERSION</code></th><td>The version to install.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_INSTALL_DIR</code></th><td>The folder of the program, in place of <code>~/.local/bin</code>.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_NO_SKILL=1</code></th><td>No skill.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="system">
+<h2 id="system"><a href="#system">Variables of your system</a></h2>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>PATH</code>, <code>HOME</code>, <code>TMPDIR</code></th><td>Where {{NAME}} finds <code>git</code> and <code>go</code>, your folder, and the folder for temporary files.</td></tr>
+<tr><th scope="row"><code>XDG_CACHE_HOME</code>, <code>XDG_DATA_HOME</code></th><td>On Linux, the folders for the cache and the data below.</td></tr>
+<tr><th scope="row"><code>NO_COLOR</code>, <code>TERM</code></th><td>The colours in the terminal.</td></tr>
+<tr><th scope="row"><code>CI</code>, <code>GITHUB_ACTIONS</code></th><td>When one is <code>true</code>, {{NAME}} installs no hook, no skill and no block.</td></tr>
+<tr><th scope="row"><code>GITHUB_BASE_REF</code></th><td>The branch that a pull request changes, for the command in its comment.</td></tr>
+<tr><th scope="row"><code>HTTPS_PROXY</code>, <code>ALL_PROXY</code>, <code>NO_PROXY</code></th><td>The proxy of the commands that use the network, also in lowercase.</td></tr>
+</tbody>
+</table>
+<p>The variables of git work too, because git reads them.</p>
+</section>
+<section aria-labelledby="toml">
+<h2 id="toml"><a href="#toml">The file {{NAME}}.toml</a></h2>
+<p>This file at the root of the repository is optional. It has one setting: CI <a href="/docs/keep-it-current#ci">fails on a changed part with no description</a>, and does not only warn.</p>
+<pre class="g-out"><code>[descriptions]
+required = true</code></pre>
+</section>
+<section aria-labelledby="exit">
+<h2 id="exit"><a href="#exit">Exit codes</a></h2>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Code</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>The command did its work. <code>check</code>: the map is current.</td></tr>
+<tr><th scope="row">1</th><td><code>check</code>: the map is old, or a changed part needs a description. <code>hooks</code>: you must add the lines that it printed.</td></tr>
+<tr><th scope="row">2</th><td>The command could not do its work, for example with a wrong argument, no git repository or no network for <code>share</code>.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="files">
+<h2 id="files"><a href="#files">Each file that {{NAME}} writes</a></h2>
+<h3 id="repository"><a href="#repository">In your repository, to commit</a></h3>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>docs/{{NAME}}/</code></th><td>The map, with your descriptions in <code>descriptions/</code>.</td></tr>
+<tr><th scope="row"><code>AGENTS.md</code>, <code>CLAUDE.md</code></th><td><a href="/docs/first-map#rules">The block of rules</a>, and nothing outside it.</td></tr>
+<tr><th scope="row"><code>.github/workflows/{{NAME}}.yml</code></th><td><a href="/docs/keep-it-current#ci">The CI job</a>.</td></tr>
+<tr><th scope="row"><code>.github/workflows/{{NAME}}-comment.yml</code></th><td><a href="/guide/keep-it-current#pull-request">The comment of a pull request</a>, only when you turn it on.</td></tr>
+</tbody>
+</table>
+<h3 id="git"><a href="#git">In .git, never in a commit</a></h3>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>.git/hooks/</code></th><td><a href="/docs/first-map#writes">The four hooks</a>.</td></tr>
+<tr><th scope="row"><code>.git/{{NAME}}/</code></th><td>What it read from your code, and the time of your last look. The results of the code files have at most 128 MB for each repository; above it, {{NAME}} deletes the oldest ones. You can delete the folder at any time.</td></tr>
+</tbody>
+</table>
+<h3 id="computer"><a href="#computer">On your computer</a></h3>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Folder</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">The cache: <code>~/Library/Caches/{{NAME}}/</code> on macOS, <code>~/.cache/{{NAME}}/</code> on Linux</th><td>The pages of <code>{{NAME}} open</code>, for 30 days, and one random number. With it, {{NAME}} knows the files that it kept itself. It is no password, and it never leaves your computer. You can delete the folder at any time.</td></tr>
+<tr><th scope="row">The data: <code>~/Library/Application Support/{{NAME}}/</code> on macOS, <code>~/.local/share/{{NAME}}/</code> on Linux</th><td>The list of the links that <code>{{NAME}} share</code> made, with the key that deletes each one, never the key that opens the map.</td></tr>
+<tr><th scope="row">The skill: <code>~/.claude/skills/{{NAME}}/</code>, <code>~/.agents/skills/{{NAME}}/</code></th><td><a href="/docs/first-map#skill">The skill for agents</a>.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

@@ -19,7 +19,7 @@
 <div class="command"><code><span class="nw">curl -fsSL</span> <span class="nw">https://{{NAME}}.dev/install.sh</span> <span class="nw">| sh</span></code><button type="button" class="copy" data-copy="curl -fsSL https://{{NAME}}.dev/install.sh | sh" hidden>Copy</button></div>
 <p>The <a href="/install.sh">install script</a> downloads <span class="nw">{{NAME}} {{VERSION}}</span> from GitHub, checks its SHA-256 against <code>SHA256SUMS</code>, and puts it in <code>~/.local/bin</code>. Then it installs the <a href="/docs/first-map#skill">skill</a> for your coding agents. A wrong checksum stops it, and it installs nothing. It needs no Rust and no <code>sudo</code>, and it changes no shell profile: when the folder is not in your <code>PATH</code>, it prints the line to add.</p>
 <p class="g-see">You see: <code>Installed {{NAME}} {{VERSION}}</code> with its folder, the folders of the skill, and a first question for your agent. In a new terminal, <code>{{NAME}} --version</code> prints <code>{{NAME}} {{VERSION}}</code>.</p>
-<p>To install another version, in another folder or with no skill, <a href="/guide/install-and-set-up#install">set a variable</a>.</p>
+<p>To install another version, in another folder or with no skill, <a href="/docs/settings#install">set a variable</a>.</p>
 <h3 id="rust"><a href="#rust">With Rust</a></h3>
 <p><code>cargo install</code> builds {{NAME}} in one to two minutes. It needs Rust 1.89 or later and a C compiler:</p>
 <div class="command"><code><span class="nw">cargo install {{NAME}}</span> <span class="nw">--locked</span> <span class="nw">--version {{VERSION}}</span></code><button type="button" class="copy" data-copy="cargo install {{NAME}} --locked --version {{VERSION}}" hidden>Copy</button></div>

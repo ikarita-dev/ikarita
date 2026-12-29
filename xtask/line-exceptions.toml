@@ -1,4 +1,5 @@
 # The files of the code that can have 351 to 600 lines (16a, D119).
 # Only when that is clearly the best for the code. One line for each file:
 # "<path from the root>" = "<one sentence of reason>"
-"share-service/site/guide/commands.html" = "The one page with the help of each command, word for word: a reader looks for a command on one page."
+"share-service/site/docs/commands.html" = "The one page with the help of each command, word for word: a reader looks for a command on one page."
+"share-service/site/guide/commands.html" = "The address before the Docs: the step of the old addresses makes it a list of links."

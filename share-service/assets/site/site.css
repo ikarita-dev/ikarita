@@ -966,6 +966,16 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
 @media (max-width: 640px) {
   .d-group li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* A table of names and what they do: a long name breaks, and on a phone
+   the text comes below it. */
+.g-settings th { width: 44%; }
+.g-settings code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .g-settings, .g-settings :is(tbody, tr, th, td) { display: block; width: auto; }
+  .g-settings thead { display: none; }
+  .g-settings tbody th { padding-bottom: 0; border: 0; }
+}
 /* The page Examples: for each public project a column of text and the
    picture of its map. On a narrow window the picture is below the text. */
 

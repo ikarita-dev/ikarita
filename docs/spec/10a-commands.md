@@ -133,7 +133,9 @@ Before its first other git call, a command that needs a repository runs
   `IKARITA_NO_AGENTS` (D340), `IKARITA_BASE` and `IKARITA_DESCRIPTIONS`
   of `check` (D342, D343), the proxy variables of `share`
   and `unshare` ([Sharing: the commands](/spec/14c-share-commands.md)),
-  and the variables of git, which git reads (item 2 above).
+  `GITHUB_BASE_REF` of `comment` (the branch in its command),
+  and the variables of git, which git reads (item 2 above). The page
+  Settings and files of the Docs lists each one (39a).
 - A command never asks a question and never reads standard input. It
   never waits for a person. So a command that is given all its arguments
   always runs to its end, in a terminal, in a hook, in CI and for an agent.

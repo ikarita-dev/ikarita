@@ -134,17 +134,17 @@ pub const GROUPS: [Group; 6] = [
         "Commands and settings",
         &[
             page(
-                "/guide/commands",
+                "/docs/commands",
                 "Commands",
                 "The help of each command, word for word",
             ),
             page(
-                "/guide/install-and-set-up#install",
+                "/docs/settings",
                 "Settings and files",
                 "The variables, the exit codes, and each file that {{NAME}} writes",
             ),
             page(
-                "/guide/agents-and-json#json",
+                "/docs/json",
                 "The map as JSON",
                 "The parts and the relations as data",
             ),

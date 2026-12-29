@@ -70,9 +70,9 @@
 </ul>
 <p class="g-menu-title">Commands and settings</p>
 <ul class="g-pages">
-<li><a href="/guide/commands">Commands</a></li>
-<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
-<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
 </ul>
 <p class="g-menu-title">Sharing and privacy</p>
 <ul class="g-pages">
@@ -118,9 +118,9 @@
 </ul>
 <p class="g-menu-title">Commands and settings</p>
 <ul class="g-pages">
-<li><a href="/guide/commands">Commands</a></li>
-<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
-<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
 </ul>
 <p class="g-menu-title">Sharing and privacy</p>
 <ul class="g-pages">
@@ -167,7 +167,7 @@ To commit the map, you can run:
 <li><strong>The CI job.</strong> It writes <code>.github/workflows/ikarita.yml</code>. The job <a href="/docs/keep-it-current#ci">checks the map</a> at each push and pull request.</li>
 <li><strong>The skill and the rules for agents.</strong> See <a href="#skill">below</a>.</li>
 <li><strong>Your <code>.gitignore</code>.</strong> One file of the folder, <code>docs/ikarita/.gitignore</code>, lets git take each page, also when your own <code>.gitignore</code> has a rule such as <code>lib/</code>. When you ignore the whole folder <code>docs/ikarita/</code>, that stays, and <code>ikarita map</code> names the rule.</li>
-<li><strong>Kept results.</strong> It keeps what it read in <code>.git/ikarita</code>, never in a commit, so the next run is faster. <a href="/guide/install-and-set-up#install">Each file that ikarita writes</a></li>
+<li><strong>Kept results.</strong> It keeps what it read in <code>.git/ikarita</code>, never in a commit, so the next run is faster. <a href="/docs/settings#files">Each file that ikarita writes</a></li>
 </ul>
 </section>
 <section aria-labelledby="commit">
@@ -175,6 +175,13 @@ To commit the map, you can run:
 <p>Commit the map, the CI job and <code>AGENTS.md</code> with the code. Do not edit <code>docs/ikarita/</code> by hand.</p>
 <div class="command"><code>git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md &amp;&amp; git commit -m "Add the ikarita map"</code><button type="button" class="copy" data-copy="git add docs/ikarita .github/workflows/ikarita.yml AGENTS.md &amp;&amp; git commit -m &quot;Add the ikarita map&quot;" hidden>Copy</button></div>
 <p class="g-see">From now on, the hooks keep the map current. You do not run <code>ikarita map</code> before a commit.</p>
+</section>
+<section aria-labelledby="open">
+<h2 id="open"><a href="#open">Open it</a></h2>
+<p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>. The date of a description can come a moment after the rest of its card.</p>
+<div class="command"><code>ikarita open</code><button type="button" class="copy" data-copy="ikarita open" hidden>Copy</button></div>
+<p class="g-see">You see “Opened the map of bike-workshop in the browser.” and the map. This is the left part of the page:</p>
+<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of a bike workshop in Next.js: the bar, the list with the folders and files of the repository, and the start of the picture: proxy.ts, which runs before the routes, and the folder app/ with a row for each page."></figure>
 </section>
 <section aria-labelledby="skill">
 <h2 id="skill"><a href="#skill">The skill for agents</a></h2>
@@ -190,14 +197,7 @@ To commit the map, you can run:
 <li>Say in the body of each commit what was wrong or missing for the user. The page shows this reason in <a href="/docs/changes#why">What changed</a>.</li>
 </ul>
 <p>It makes <code>AGENTS.md</code> when there is none, and never changes a line outside the block, which is between <code>&lt;!-- ikarita:start … --&gt;</code> and <code>&lt;!-- ikarita:end --&gt;</code>. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. The hook puts the block into the commit only when the file has no other change that is not staged.</p>
-<p>In CI, ikarita writes no skill and no block. To turn them off on your computer, see <a href="/guide/install-and-set-up#install">the variables</a>.</p>
-</section>
-<section aria-labelledby="open">
-<h2 id="open"><a href="#open">Open it</a></h2>
-<p>Open the interactive map in the browser. It is one page on your computer. It uses no network until you click <code>Share</code>. The date of a description can come a moment after the rest of its card.</p>
-<div class="command"><code>ikarita open</code><button type="button" class="copy" data-copy="ikarita open" hidden>Copy</button></div>
-<p class="g-see">You see “Opened the map of bike-workshop in the browser.” and the map. This is the left part of the page:</p>
-<figure class="shot pan g-shot close" data-pan-start="0"><img src="/site/img/start.webp" width="768" height="505" loading="lazy" alt="The left part of the map of a bike workshop in Next.js: the bar, the list with the folders and files of the repository, and the start of the picture: proxy.ts, which runs before the routes, and the folder app/ with a row for each page."></figure>
+<p>In CI, ikarita writes no skill and no block. To turn them off on your computer, see <a href="/docs/settings#variables">the variables</a>.</p>
 </section>
 </main>
 </div>

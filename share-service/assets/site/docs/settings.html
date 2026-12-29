@@ -1,0 +1,245 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Settings and files: the docs of ikarita</title>
+<meta name="description" content="Each variable that ikarita reads, the file ikarita.toml, the exit codes, and each file that it writes in your repository and on your computer.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Settings and files: the docs of ikarita">
+<meta property="og:description" content="Each variable that ikarita reads, the file ikarita.toml, the exit codes, and each file that it writes in your repository and on your computer.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>Settings and files</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings" aria-current="page">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings" aria-current="page">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Settings and files</h1>
+<p class="g-lede">ikarita works with no setting. Here is what you can change, and what it writes.</p>
+<section aria-labelledby="variables">
+<h2 id="variables"><a href="#variables">Variables of ikarita</a></h2>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>IKARITA_NO_SKILL=1</code></th><td><code>ikarita map</code> and the install script do not install or update the <a href="/docs/first-map#skill">skill</a>.</td></tr>
+<tr><th scope="row"><code>IKARITA_NO_AGENTS=1</code></th><td><code>ikarita map</code> does not write the <a href="/docs/first-map#rules">block in <code>AGENTS.md</code></a>.</td></tr>
+<tr><th scope="row"><code>IKARITA_BASE</code></th><td>The commit before the change, for the check of the descriptions, as <code>ikarita check --base</code>. The CI job sets it.</td></tr>
+<tr><th scope="row"><code>IKARITA_DESCRIPTIONS</code></th><td><code>warn</code> or <code>fail</code>: what the check does with a changed part that has no description. It wins over the file below.</td></tr>
+<tr><th scope="row"><code>IKARITA_SHARE_SERVICE</code></th><td>The address of <a href="/guide/shared-links#host">your own share service</a>.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="install">
+<h2 id="install"><a href="#install">Variables of the install script</a></h2>
+<p>Put the variable before <code>sh</code>, for example <code>| IKARITA_NO_SKILL=1 sh</code>.</p>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>IKARITA_VERSION</code></th><td>The version to install.</td></tr>
+<tr><th scope="row"><code>IKARITA_INSTALL_DIR</code></th><td>The folder of the program, in place of <code>~/.local/bin</code>.</td></tr>
+<tr><th scope="row"><code>IKARITA_NO_SKILL=1</code></th><td>No skill.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="system">
+<h2 id="system"><a href="#system">Variables of your system</a></h2>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>PATH</code>, <code>HOME</code>, <code>TMPDIR</code></th><td>Where ikarita finds <code>git</code> and <code>go</code>, your folder, and the folder for temporary files.</td></tr>
+<tr><th scope="row"><code>XDG_CACHE_HOME</code>, <code>XDG_DATA_HOME</code></th><td>On Linux, the folders for the cache and the data below.</td></tr>
+<tr><th scope="row"><code>NO_COLOR</code>, <code>TERM</code></th><td>The colours in the terminal.</td></tr>
+<tr><th scope="row"><code>CI</code>, <code>GITHUB_ACTIONS</code></th><td>When one is <code>true</code>, ikarita installs no hook, no skill and no block.</td></tr>
+<tr><th scope="row"><code>GITHUB_BASE_REF</code></th><td>The branch that a pull request changes, for the command in its comment.</td></tr>
+<tr><th scope="row"><code>HTTPS_PROXY</code>, <code>ALL_PROXY</code>, <code>NO_PROXY</code></th><td>The proxy of the commands that use the network, also in lowercase.</td></tr>
+</tbody>
+</table>
+<p>The variables of git work too, because git reads them.</p>
+</section>
+<section aria-labelledby="toml">
+<h2 id="toml"><a href="#toml">The file ikarita.toml</a></h2>
+<p>This file at the root of the repository is optional. It has one setting: CI <a href="/docs/keep-it-current#ci">fails on a changed part with no description</a>, and does not only warn.</p>
+<pre class="g-out"><code>[descriptions]
+required = true</code></pre>
+</section>
+<section aria-labelledby="exit">
+<h2 id="exit"><a href="#exit">Exit codes</a></h2>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Code</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>The command did its work. <code>check</code>: the map is current.</td></tr>
+<tr><th scope="row">1</th><td><code>check</code>: the map is old, or a changed part needs a description. <code>hooks</code>: you must add the lines that it printed.</td></tr>
+<tr><th scope="row">2</th><td>The command could not do its work, for example with a wrong argument, no git repository or no network for <code>share</code>.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="files">
+<h2 id="files"><a href="#files">Each file that ikarita writes</a></h2>
+<h3 id="repository"><a href="#repository">In your repository, to commit</a></h3>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>docs/ikarita/</code></th><td>The map, with your descriptions in <code>descriptions/</code>.</td></tr>
+<tr><th scope="row"><code>AGENTS.md</code>, <code>CLAUDE.md</code></th><td><a href="/docs/first-map#rules">The block of rules</a>, and nothing outside it.</td></tr>
+<tr><th scope="row"><code>.github/workflows/ikarita.yml</code></th><td><a href="/docs/keep-it-current#ci">The CI job</a>.</td></tr>
+<tr><th scope="row"><code>.github/workflows/ikarita-comment.yml</code></th><td><a href="/guide/keep-it-current#pull-request">The comment of a pull request</a>, only when you turn it on.</td></tr>
+</tbody>
+</table>
+<h3 id="git"><a href="#git">In .git, never in a commit</a></h3>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>.git/hooks/</code></th><td><a href="/docs/first-map#writes">The four hooks</a>.</td></tr>
+<tr><th scope="row"><code>.git/ikarita/</code></th><td>What it read from your code, and the time of your last look. The results of the code files have at most 128 MB for each repository; above it, ikarita deletes the oldest ones. You can delete the folder at any time.</td></tr>
+</tbody>
+</table>
+<h3 id="computer"><a href="#computer">On your computer</a></h3>
+<table class="g-table g-settings">
+<thead><tr><th scope="col">Folder</th><th scope="col">What it is</th></tr></thead>
+<tbody>
+<tr><th scope="row">The cache: <code>~/Library/Caches/ikarita/</code> on macOS, <code>~/.cache/ikarita/</code> on Linux</th><td>The pages of <code>ikarita open</code>, for 30 days, and one random number. With it, ikarita knows the files that it kept itself. It is no password, and it never leaves your computer. You can delete the folder at any time.</td></tr>
+<tr><th scope="row">The data: <code>~/Library/Application Support/ikarita/</code> on macOS, <code>~/.local/share/ikarita/</code> on Linux</th><td>The list of the links that <code>ikarita share</code> made, with the key that deletes each one, never the key that opens the map.</td></tr>
+<tr><th scope="row">The skill: <code>~/.claude/skills/ikarita/</code>, <code>~/.agents/skills/ikarita/</code></th><td><a href="/docs/first-map#skill">The skill for agents</a>.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

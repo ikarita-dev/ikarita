@@ -1,0 +1,30 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>The map as JSON: the docs of {{NAME}}</title>
+<meta name="description" content="How to print the parts and the relations of the map as JSON, for a script or an agent, and where the reference for an agent is.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>The map as JSON</h1>
+<p class="g-lede">For a script or an agent: the same facts as the map, as data.</p>
+<section aria-labelledby="json">
+<h2 id="json"><a href="#json">Print the map data</a></h2>
+<p>This prints the parts and the relations as JSON, also for changes that are not committed. It writes no file:</p>
+<div class="command"><code>{{NAME}} map <span class="nw">--json</span> <span class="nw">--dry-run</span></code><button type="button" class="copy" data-copy="{{NAME}} map --json --dry-run" hidden>Copy</button></div>
+<p>The map data has format 10. A new version of {{NAME}} can change it before 0.1.0.</p>
+</section>
+<section aria-labelledby="commands">
+<h2 id="commands"><a href="#commands">Each command</a></h2>
+<p>Each command takes <code>--json</code> and then prints one JSON document, also for an error. The messages for a person stay on standard error. The reference of the commands for an agent is <a href="/llms.txt">llms.txt</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

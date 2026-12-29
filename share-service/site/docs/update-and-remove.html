@@ -32,7 +32,7 @@
 <li>Delete the four scripts that {{NAME}} wrote: <code>.git/hooks/pre-commit</code>, <code>pre-merge-commit</code>, <code>post-commit</code> and <code>post-merge</code>, each only when its second line starts with <code># Written by {{NAME}}</code>.</li>
 <li>Move each <code class="g-long">.git/hooks/before-{{NAME}}/&lt;event&gt;</code> back to <code>.git/hooks/&lt;event&gt;</code>.</li>
 <li>Delete the folder <code>.git/{{NAME}}</code>.</li>
-<li>After the last repository, delete the folder of {{NAME}} in the cache folder of your user: <code class="g-long">~/Library/Caches/{{NAME}}</code> on macOS, <code class="g-long">~/.cache/{{NAME}}</code> on Linux. <a href="/guide/install-and-set-up#install">What each one has</a></li>
+<li>After the last repository, delete the folder of {{NAME}} in the cache folder of your user: <code class="g-long">~/Library/Caches/{{NAME}}</code> on macOS, <code class="g-long">~/.cache/{{NAME}}</code> on Linux. <a href="/docs/settings#files">What each one has</a></li>
 <li>Remove the merge driver: <code class="g-long">git config --local --remove-section merge.{{NAME}}</code>.</li>
 </ol>
 <p>The next <code>{{NAME}} map</code>, <code>check</code>, <code>open</code> or <code>share</code> installs the hooks and the merge driver again while the repository has <code>docs/{{NAME}}/</code>. No option of {{NAME}} stops this.</p>
