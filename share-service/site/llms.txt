@@ -71,8 +71,8 @@ to wait for a yes. This page is the reference of the commands.
   with their imports, services, database engine and static folders, their
   routes, templates and commands, the tools of an MCP server, the schedules
   of Celery beat, APScheduler and Airflow, the services by address, the
-  content folders and the notebooks (never an output). Not yet: the tables of
-  SQLAlchemy, SQLModel and Django.
+  content folders and the notebooks (never an output). For FastAPI, the tables
+  of SQL text, SQLAlchemy and SQLModel. Not yet: the tables of Django.
 - For a website and an API in one repository: a dashed line from a call by
   path to the file that answers.
 - Not covered yet: a static folder of a Go library other than net/http, Gin,

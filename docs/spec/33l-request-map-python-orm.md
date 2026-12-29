@@ -4,7 +4,7 @@ title: "ikarita spec 33l — the tables of SQLAlchemy and SQLModel"
 description: "The second step for Python: the tables that a class of SQLAlchemy or SQLModel makes, what counts as a read and as a write of a row, each with a line of a public app; what stays a gap and its words; and the plan judged on six public apps and on the statements that SQLAlchemy sent in the tests of two of them."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:53:35+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T05:08:55+09:00" }
 ---
 
 Step 1 ([33k](/spec/33k-request-map-python.md)) gives an app with an ORM the path of each request, and the words
@@ -101,7 +101,7 @@ one of step 1. It reads the text only, and is no part of the product.
 
 | App | Addresses | They reach a table | Tables of the code | Reached |
 | --- | --- | --- | --- | --- |
-| open-webui | 855 | 844 | 62 | 61 |
+| open-webui | 855 | 844 | 62 | 61 (the program: 62) |
 | QuantGPT | 60 | 33 | 10 | 9 |
 | full-stack-fastapi-template | 23 | 22 | 2 | 2 |
 | python-microservice-fastapi | 7 | 7 | 2 | 2 |
@@ -133,6 +133,25 @@ address of its request.
 - A first version of the study had no rule for `refresh`, and 2 uses were missing in QuantGPT. The reads of `lazy="selectin"` are in
   the statements of each address that lists sessions, and no line of these functions names `tasks`.
 - 39 addresses of QuantGPT have no test. For the real program, a script asks each of them, as for backlogia in step 1.
+
+# The program against the plan
+
+The real program gives each use that the study found, on all six apps. In open-webui it finds one table more: 62 of 62. A class that
+is a field of a store (`self.session.query(DocumentChunk)`) gives it.
+
+- **The statements of QuantGPT, asked by a script.** With rows in each table, the script asked 59 of its 60 addresses; the last one gives
+  the files of the website. Together with the tests of the app, the statements have 65 uses of a table. **None of them is missing on the map.**
+  The map has 81 uses for the addresses that gave an answer, and the statements showed 60 of them. The other 21 need the market data of a
+  service, or an account of one, and the script has no way out of the computer.
+- **The statements of full-stack-fastapi-template:** 41 uses, and the one read after a commit is missing, as in the plan.
+- **What it does not know:** in open-webui, 6 queries have no table: 3 with the name of the table in a text, 2 that count them again
+  at the line of the call, and 1 that selects from a query that the caller gives.
+- **About 1 of 100 uses has the line of the function, not its own line:** a column in a comparison with no call around it, for example
+  `return {"tags": [tag.name for tag in tool.tags]}`.
+- **The apps with no SQLAlchemy** (msgboard, backlogia, fastapi-realworld-example-app, khoj) have the same path, the same tables and the same words
+  as before.
+- **The time of `map`,** against `0.1.0-alpha.55`, where Python had no path: 0.29 s more for open-webui (855 addresses) and 0.31 s more for
+  MoviePilot (564). Step 1 had 0.22 s and 0.27 s. The small apps have 0 to 0.03 s.
 
 # The order of work
 

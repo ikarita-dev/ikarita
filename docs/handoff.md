@@ -29,7 +29,8 @@ and the newest entries of the [log](/log.md).
   test is not run again to get a green one (D1143). `0.1.0-alpha.57` has all of it.
 - **Prepared, not published:** `0.1.0-alpha.58` on `release/0.1.0-alpha.58` (with `feat/python-request`): the path of a request
   in a FastAPI app with SQL text ([33k](/spec/33k-request-map-python.md), D1139, D1144 to D1146).
-- **In work:** step 2 of Python, the tables of SQLAlchemy and SQLModel, on `feat/python-orm`.
+- **Built, not published:** step 2 of Python, the tables of SQLAlchemy and SQLModel, on `feat/python-orm`
+  ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1151). Step 3 is Django.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes

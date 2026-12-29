@@ -12,7 +12,7 @@
 {{DOCS_MENU}}
 <main id="main" class="g-text">
 <h1>Python</h1>
-<p class="g-lede">For Python, the map has the apps, their files, routes and services. For a FastAPI app, it also has the <a href="/docs/frameworks#request">path of a request</a> and the tables that the text of SQL names.</p>
+<p class="g-lede">For Python, the map has the apps, their files, routes and services. For a FastAPI app, it also has the <a href="/docs/frameworks#request">path of a request</a> and the tables of SQL text, SQLAlchemy and SQLModel.</p>
 <p>For Django, Flask and others, the first picture has a box for each top folder, and no tables. <a href="/docs/frameworks#another">What is left</a>. <a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
 <section aria-labelledby="python">
 <h2 id="python"><a href="#python">What the map shows</a></h2>
@@ -27,6 +27,7 @@
 <li>A request comes in at the file whose app a program starts, for example <code>uvicorn.run(…)</code> or a command in a Dockerfile. With two such programs, the picture shows both.</li>
 <li>The map follows the code through each router, <code>Depends(…)</code>, a method, and a function that the code gives to another one: <code>write(add_note)</code>.</li>
 <li>It reads SQL in the code, also a text in a constant or from parts. When it cannot read the text of a query, the card of the address says it.</li>
+<li>A class of SQLAlchemy or SQLModel is a table, with its columns. A query, <code>session.add(…)</code> and a new value for a field of a row are uses of it. When a <code>relationship</code> brings more rows by itself, the card has its line too.</li>
 </ul>
 <h3 id="routes"><a href="#routes">Routes and pages</a></h3>
 <ul class="g-list">
@@ -58,7 +59,8 @@
 <li>The commands of <code>argparse</code>, the resources and prompts of an MCP server, and the tools of the older class <code>Server</code>.</li>
 <li>A function that a signal, a plugin or a name in another string gives.</li>
 <li>Other web frameworks, for example Tornado, Sanic, Litestar and Django Ninja: their apps have a box, files and lines, with no word of their own.</li>
-<li>The tables of SQLAlchemy, SQLModel, Django and other libraries. For a FastAPI app, the line under the picture says it: <code class="g-long">the tables of SQLModel are not read yet</code>.</li>
+<li>The tables of Django and other libraries. For a FastAPI app, the line under the picture says it: <code class="g-long">the tables of Django models are not read yet</code>.</li>
+<li>An object that comes through a <code>Protocol</code> class. When all the tables are behind such objects, the line says <code class="g-long">the map cannot follow them to the 45 tables</code>.</li>
 </ul>
 </section>
 </main>

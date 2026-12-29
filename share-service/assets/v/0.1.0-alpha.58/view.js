@@ -3006,7 +3006,7 @@ function stepWords(step, { answer: first, builders, items }, world) {
     return [joins, strongNames(files.slice(-1)), ' sends it to the code.'];
   }
   if (kind === 'code') return answer.name ? [strongNames([answer.name]), ' answers it.'] : 'The map cannot name the code that answers it.';
-  const library = builders.length > 0 && ` This app asks its database with ${builders.join(' and ')}: the map reads only the text of SQL.`;
+  const library = builders[0] && ` This app asks its database with ${builders.join(' and ')}: the map reads only the text of SQL.`;
   const hasTables = items.some((own) => own.kind === 'reads' || own.kind === 'writes');
   if (kind === 'none') return ['The map finds no table. Perhaps it uses some.', library];
   if (kind === 'open') return [`The map cannot name the table of ${plural(uses.length, 'query', 'queries')}. Perhaps it uses ${hasTables ? 'more tables' : 'some'}.`, library];

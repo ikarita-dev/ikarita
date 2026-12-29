@@ -18,7 +18,7 @@ The description file:
 
 > Reads the calls of a function for its uses of the tables: a query, a method of a session, and a method of a class or of a row.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bae3522.
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bae3522. The code changed after this text.
 
 The doc comment:
 

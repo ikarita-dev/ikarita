@@ -149,11 +149,11 @@ impl<'r> Reader<'_, 'r> {
     /// The method of a class that is no table, or of a row whose class only
     /// a query says.
     fn receives(&mut self, call: &'r Call, line: u32) {
-        let known = self.code.value(&call.callee, self.scope, 0);
         let receiver = self.tables.receiver(self.code, &call.callee, self.scope);
         let (Some(receiver), Ex::Field(_, name)) = (receiver, &call.callee) else {
             return;
         };
+        let known = self.code.value(&call.callee, self.scope, 0);
         let to = match (known, receiver) {
             (Some(Value::Function(id)), _) => Some(id),
             (None, Named::Table(at)) => {

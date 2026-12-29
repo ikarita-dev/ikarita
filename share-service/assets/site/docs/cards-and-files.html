@@ -178,10 +178,10 @@
 <section aria-labelledby="tables">
 <h2 id="tables"><a href="#tables">What a table is</a></h2>
 <p>Click the name of a table. For a CakePHP, a Laravel, an Axum or a FastAPI app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
-<p>For an Axum or a FastAPI app whose code has SQL, the card also has:</p>
+<p>For an Axum or a FastAPI app whose code has SQL, and for the classes of SQLAlchemy and SQLModel, the card also has:</p>
 <ul class="g-list">
 <li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table.</li>
-<li>its columns with their types, as the migrations make them.</li>
+<li>its columns with their types, as the migrations or the class make them.</li>
 <li>the button <code>Copy query</code>. It copies a <code>SELECT</code> with these columns, for your own database program. ikarita never connects to a database.</li>
 </ul>
 <p>When the map cannot read a migration for sure, the card says that the list can be incomplete. The comment, the places and the columns are only in the map of <code>ikarita open</code>, never in a shared map.</p>
