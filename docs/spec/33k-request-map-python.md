@@ -4,7 +4,7 @@ title: "ikarita spec 33k — the path of a request in a FastAPI app"
 description: "The first step for Python: the picture of 33c for a FastAPI app with its tables from SQL text; what the reader must follow, each with a line of a public app; what stays a gap and how the card says it; the plan judged on nine public apps; and what the code for Rust gives again."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T23:33:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:06:07+09:00" }
 ---
 
 The owner said yes to initiative I48 on 2026-12-29. This file is the plan of step 1. The lead accepted it
@@ -128,6 +128,10 @@ An app with a gap for all of its tables gets the path, and no number of tables. 
 `0 tables`.** The line at the bottom is then `23 URLs in 5 files · the tables of SQLModel are not read
 yet`.
 
+**A router in a list of objects comes in at the app only when the App has one FastAPI app.** With two in one
+App, the code does not say which one gets it. The address then stays at its own file, and "What the map did
+not look for" has the place.
+
 # The plan on nine public apps
 
 A study program in Python has the rules above and reads the text only. It is not a part of the
@@ -202,3 +206,6 @@ rule for Rust and Go: a person who opens the database sees it. The number 37 has
 | Stage | State |
 | --- | --- |
 | 0. More than one way in | Built in the core. A reader gives each way in with its app and the one that it starts too. Without such a fact, the way in is the file of the most routes, as before: no picture of the other languages changes. |
+| 1. The way of a request | Built: the outline, the names, the steps, the ways in and the tables of SQL text. |
+| 2. The gaps | Built. The line under the picture and the text of "Addresses to check" name the library for each App. The card of an address names it only when each App with an address has it, because its words are one list for the repository. An import of `text` or of a session says nothing about tables, so it gives no words. |
+| 3. The example | `testdata/examples/python-request-board`, with the answers written by hand before the program ran. All steps and tables were right at the first run. The router in a list was not: this gave the rule above. |

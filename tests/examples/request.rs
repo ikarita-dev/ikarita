@@ -11,6 +11,7 @@ use std::path::Path;
 use ikarita_exec::LanguageRunner;
 use ikarita_model::{Facts, Reader, Stop, TableAccess, Tree};
 use ikarita_reader_go::GoReader;
+use ikarita_reader_python::PythonReader;
 use ikarita_reader_rust::RustReader;
 
 use super::harness::{RepoCopy, difference, snapshot};
@@ -194,6 +195,20 @@ fn each_request_of_the_go_example_reaches_what_a_person_found_in_the_code() {
             "cmd/desk/main.go",
             "cmd/kiosk/main.go",
             "cmd/status/main.go",
+        ],
+    );
+}
+
+/// Two programs start the board, and the reports are an app of their own.
+#[test]
+fn each_request_of_the_python_example_reaches_what_a_person_found_in_the_code() {
+    check(
+        &PythonReader,
+        "python-request-board",
+        &[
+            "board/src/board/server.py",
+            "board/src/board/space/app.py",
+            "reports/main.py",
         ],
     );
 }
