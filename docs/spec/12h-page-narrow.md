@@ -13,7 +13,7 @@ minimum width of 1024 px (D784): a person who opened the link of a shared
 map on a phone saw a small part of a wide page, and a tap opened a card
 outside the screen. The layout of a computer does not change.
 Each rule here was proposed by the lead; the owner has not confirmed it
-(D1116 to D1118).
+(D1116 to D1119).
 
 # When a page has this layout
 
@@ -87,6 +87,9 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   folder or the path. A finger that moves less than 8 px is a tap (D1118).
 - Two fingers make the picture larger or smaller around the point between
   them. The page itself does not become larger.
+- A tap that hits no target takes the nearest one within 22 px: a box, the
+  row for more boxes, or a name of the path. With none there, the tap closes
+  the panel, as a click on the empty map does (D1119).
 
 # The limits and the tests
 
@@ -114,7 +117,7 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 | --- | --- |
 | D1116 | When a page has this layout |
 | D1117 | The start of the picture |
-| D1118 | The fingers on the map |
+| D1118, D1119 | The fingers on the map |
 
 # Related
 

@@ -1,8 +1,9 @@
 // The fingers on the map of a narrow screen (12h, "The fingers on the map"):
-// one finger moves the picture from each place, and two fingers zoom.
+// one finger moves the picture from each place, two fingers zoom, and a tap
+// takes the nearest target.
 
 const { test, expect } = require('../support/test');
-const { openPhone, ready, rect, boxOf } = require('../support/phone');
+const { openPhone, ready, rect, bring, boxOf } = require('../support/phone');
 
 test.use({ offline: false, viewport: { width: 390, height: 844 }, hasTouch: true });
 
@@ -106,4 +107,18 @@ test('a mouse in a narrow window works as on a computer', async ({ page }) => {
   await expect(card(page)).toBeVisible();
   await page.mouse.click(20, 330);
   await expect(card(page)).toBeHidden();
+});
+
+test('a tap takes the nearest target within 22 px, and farther away it closes the panel', async ({ page }) => {
+  await bring(page, shape(ROUTES), 195, 330);
+  const at = await rect(page, shape(ROUTES));
+  await page.touchscreen.tap(at.left + 60, at.top - 20);
+  await expect(page.locator('.card-label')).toHaveText('routes.rb');
+  await page.touchscreen.tap(at.left - 50, at.top + 20);
+  await expect(card(page)).toBeHidden();
+  // A row of 14 px: 12 px under it.
+  const rows = await page.locator('#map .frame-row').count();
+  const more = await rect(page, '#map .more-row');
+  await page.touchscreen.tap(more.left + 20, more.bottom + 12);
+  await expect.poll(async () => await page.locator('#map .frame-row').count() !== rows || await card(page).isVisible() || page.url().includes('open=')).toBe(true);
 });

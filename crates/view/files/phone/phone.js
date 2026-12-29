@@ -8,8 +8,10 @@ const rectOf = (node) => node.getBoundingClientRect();
 // start of the next one at this scale.
 const START = 0.85;
 const START_WIDTH = 460;
-// A finger that moves less is a tap.
+// A finger that moves less is a tap; a tap takes a target this near to it.
 const TAP = 8;
+const NEAR = 22;
+const TARGETS = '.box:not(.open-folder), .more-row, .crumb';
 
 // The start of a picture that is too large to read on this screen: at the
 // word `request`, else at its first box, with the top of its frame. `Fit`
@@ -44,18 +46,29 @@ function makeStart({ camera: { view }, state }) {
   };
 }
 
+// The target nearest to a tap that hits none (44 px for each finger).
+function nearest(svg, { target, clientX, clientY }) {
+  if (target.closest(`${TARGETS}, .inside`)) return null;
+  const far = (node) => {
+    const { left, right, top, bottom } = rectOf(node);
+    return Math.hypot(Math.max(left - clientX, 0, clientX - right), Math.max(top - clientY, 0, clientY - bottom));
+  };
+  const [found] = [...svg.querySelectorAll(TARGETS)].map((node) => [far(node), node]).filter(([length]) => length <= NEAR).sort(([a], [b]) => a - b);
+  return found?.[1] ?? null;
+}
+
 // The fingers on the map: one moves it, also from a box, and two make it
 // larger or smaller around the point between them. The page itself handles
 // each other pointer.
 function followFingers({ camera }, narrow) {
   const [stage, svg] = ['#stage', '#map'].map(one);
   const fingers = new Map();
-  let [from, moved] = [null, false];
+  let [from, moved, aim] = [null, false, null];
   const listen = (type, act) => stage.addEventListener(type, (event) => {
     if (narrow.matches && svg.contains(event.target)) act(event);
   }, true);
   listen('pointerdown', (event) => {
-    if (fingers.size === 0) [from, moved] = [event, false];
+    if (fingers.size === 0) [from, moved, aim] = [event, false, null];
     if (event.pointerType !== 'touch') return;
     fingers.set(event.pointerId, event);
     if (fingers.size > 1) moved = true;
@@ -81,16 +94,19 @@ function followFingers({ camera }, narrow) {
   for (const type of ['pointerup', 'pointercancel']) {
     listen(type, (event) => {
       if (!fingers.delete(event.pointerId)) return;
-      if (!moved) return;
+      if (type === 'pointerup' && !moved) aim = nearest(svg, event);
+      if (!moved && !aim) return;
       // Not a tap on the empty map: the page ends its press with no click.
       event.stopPropagation();
       svg.dispatchEvent(new PointerEvent('pointercancel', { pointerId: event.pointerId }));
     });
   }
   listen('click', (event) => {
-    if (!moved || event.detail === 0) return;
+    if (!event.isTrusted || event.detail === 0 || !(moved || aim)) return;
     event.stopPropagation();
-    moved = false;
+    const { clientX, clientY, detail } = event;
+    if (!moved) aim.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX, clientY, detail }));
+    [moved, aim] = [false, null];
   });
 }
 
