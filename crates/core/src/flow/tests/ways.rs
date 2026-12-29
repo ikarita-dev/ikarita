@@ -89,3 +89,47 @@ fn the_file_of_the_most_routes_is_the_way_in() {
     assert_eq!(own(flow, "routes.rs").column, Column::WayIn);
     assert_eq!(own(flow, "desk.rs").column, Column::Answers);
 }
+
+/// The boxes of the two count it one time each, so the sum has it two times.
+#[test]
+fn the_same_url_in_two_programs_is_two_urls() {
+    let mut facts = facts();
+    let mut same = facts.starts[0].clone();
+    same.way_in = "src/desk.rs".to_owned();
+    same.place = Place::file("src/desk.rs");
+    facts.starts.push(same);
+    facts.ways_in = known();
+    let flow = one_flow(facts);
+    assert!(
+        flow.summary.starts_with("3 URLs in 2 files"),
+        "{}",
+        flow.summary
+    );
+}
+
+/// The flow of the shop with these facts.
+fn one_flow(facts: Facts) -> Flow {
+    let mut modules = FOLDERS.to_vec();
+    modules.push("desk");
+    let core = core(&modules);
+    let reader = ReaderFacts {
+        reader: ReaderId::Rust,
+        facts,
+    };
+    flows(&core.map, &[reader], &core.tree).remove(0)
+}
+
+/// A person who opens the database finds each table (D1145).
+#[test]
+fn the_flow_counts_the_tables_that_no_request_reaches() {
+    let mut own = facts();
+    own.all_tables = ["items", "jobs", "logs"].map(str::to_owned).to_vec();
+    let flow = one_flow(own.clone());
+    assert_eq!((flow.tables, flow.all_tables), (1, 3));
+    // An address of another App: the SQL does not say whose tables these are.
+    let mut other = own.starts[0].clone();
+    other.owner = name("crate:other");
+    own.starts.push(other);
+    let flow = one_flow(own);
+    assert_eq!((flow.tables, flow.all_tables), (1, 1));
+}
