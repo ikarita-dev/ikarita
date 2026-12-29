@@ -38,24 +38,19 @@ async function fingers(page, browserName, moves, steps = 8) {
   }, Array.from({ length: steps + 1 }, (_, step) => at(step)));
 }
 
-// A tap as a finger gives it: down, up, and the click of the browser. It waits
-// for each event and not for a time. A tap that opens nothing says whether the
-// browser gave no click or the page lost it, with the last events.
+// A tap as a finger gives it. A tap that opens nothing prints the last events:
+// they say whether the browser gave no click or the page lost it.
 async function tap(page, browserName, x, y) {
-  const count = (type) => page.evaluate((name) => window.heard.filter((line) => line.startsWith(`${name} `)).length, type);
-  const wait = async (type, act) => {
-    const before = await count(type);
-    await act();
-    await expect.poll(() => count(type), `the browser gives ${type}`).toBeGreaterThan(before);
-  };
-  await wait('click', async () => {
-    if (browserName !== 'chromium') return page.touchscreen.tap(x, y);
-    const session = await page.context().newCDPSession(page);
-    const send = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
-    await wait('pointerdown', () => send('touchStart', [{ x, y }]));
-    return wait('pointerup', () => send('touchEnd', []));
-  });
+  if (browserName !== 'chromium') return page.touchscreen.tap(x, y);
+  const session = await page.context().newCDPSession(page);
+  const send = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await send('touchStart', [{ x, y }]);
+  return send('touchEnd', []);
 }
+
+// Chromium on Linux gives no click for a tap about 30 ms after a move (the
+// measure below). A person needs more time than that between the two.
+const AFTER_A_MOVE = 250;
 
 test.afterEach(async ({ page }, info) => {
   if (info.status !== info.expectedStatus) console.log(`The last events of "${info.title}":\n${(await page.evaluate(() => window.heard)).slice(-40).join('\n')}`);
@@ -98,14 +93,14 @@ test('one finger moves the picture from a box, a row and the empty map, and it s
     await expect(card(page), name).toBeHidden();
   }
   // A tap after a move is a tap.
+  await page.waitForTimeout(AFTER_A_MOVE);
   const at = await rect(page, shape(ROUTES));
   await tap(page, browserName, at.left + 40, at.top + 20);
   await expect(page.locator('.card-label')).toHaveText('routes.rb');
 });
 
-// A real finger taps directly after it moved the map, when the browser can
-// still hold its own gesture. A gesture of the browser gives `pointercancel`.
-test('each tap directly after a move of the map opens a card, 20 times', async ({ page, browserName }) => {
+// A gesture of the browser itself would give `pointercancel`.
+test('each tap soon after a move of the map opens a card, 20 times', async ({ page, browserName }) => {
   const starts = [shape(ROUTES), '#map .more-row', null];
   for (let round = 1; round <= 20; round += 1) {
     await bring(page, shape(ROUTES), 195, 330);
@@ -115,6 +110,7 @@ test('each tap directly after a move of the map opens a card, 20 times', async (
     const before = await rect(page, shape(ROUTES));
     await fingers(page, browserName, [[x, y, x + 20, y - 30]]);
     await expect.poll(async () => Math.round((await rect(page, shape(ROUTES))).left - before.left), `move ${round}`).toBe(20);
+    await page.waitForTimeout(AFTER_A_MOVE);
     await tap(page, browserName, before.left + 60, before.top - 10);
     await expect(page.locator('.card-label'), `tap ${round}`).toHaveText('routes.rb');
     const close = await rect(page, '.card-buttons > :last-child');
@@ -122,6 +118,61 @@ test('each tap directly after a move of the map opens a card, 20 times', async (
     await expect(card(page), `close ${round}`).toBeHidden();
   }
   expect(await page.evaluate(() => window.heard.filter((line) => /^(pointercancel|contextmenu) /.test(line) && !line.includes('by a script')))).toEqual([]);
+});
+
+// A measure: after which gap does Chromium give a click for a tap that follows a
+// move? It prints one line on each machine. A real finger can tap 200 ms after a
+// move, and a second time after a lost tap: these two must give a click.
+test('Chromium gives a click for a tap 200 ms after a move', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium has a real finger that moves');
+  const session = await page.context().newCDPSession(page);
+  const sent = [];
+  const send = (type, x, y) => sent.push(session.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }));
+  const wait = (time) => new Promise((done) => { setTimeout(done, time); });
+  const moves = {
+    slow: { x: 20, y: -30, steps: 8, pause: 30 },
+    fast: { x: 0, y: -300, steps: 6, pause: 10 },
+  };
+  const [lines, lost] = [[], []];
+  for (const [name, move] of Object.entries(moves)) {
+    const results = [];
+    for (const gap of [20, 50, 100, 150, 200, 300, 600]) {
+      await bring(page, shape(ROUTES), 195, 600);
+      const at = await rect(page, shape(ROUTES));
+      const [x, y] = [at.left + 40 + move.x, at.top + 20 + move.y];
+      await page.evaluate(() => { window.heard = []; });
+      // Nothing waits for an answer of the browser: the finger keeps its speed.
+      send('touchStart', 320, 700);
+      for (let step = 1; step <= move.steps; step += 1) {
+        await wait(move.pause);
+        send('touchMove', 320 + (move.x * step) / move.steps, 700 + (move.y * step) / move.steps);
+      }
+      send('touchEnd');
+      await wait(gap);
+      for (const pause of [300, 500]) {
+        send('touchStart', x, y);
+        send('touchEnd');
+        await wait(pause);
+      }
+      await Promise.all(sent.splice(0));
+      const heard = (await page.evaluate(() => window.heard)).filter((line) => !line.includes('by a script')).map((line) => line.split(' '));
+      const [start, first, second] = heard.filter(([type]) => type === 'pointerdown').map(([, time]) => Number(time));
+      const end = Number(heard.find(([type]) => type === 'pointerup')[1]);
+      const clicks = heard.filter(([type]) => type === 'click').map(([, time]) => Number(time));
+      const [one, two] = [clicks.some((time) => time >= first && time < second), clicks.some((time) => time >= second)];
+      const result = `${first - end} ms ${one ? 'yes' : `NO, then ${two ? 'yes' : 'NO'} after ${second - first} ms`}`;
+      results.push(`${gap}: ${result}`);
+      if (!one && (first - end >= 200 || !two)) lost.push(`${name}, ${result}`);
+      move.time = end - start;
+      // The next measure starts with no card.
+      await wait(300);
+      await tap(page, browserName, 20, 200);
+      await expect(card(page)).toBeHidden();
+    }
+    lines.push(`${name} move of ${Math.round(Math.hypot(move.x, move.y))} px in ${move.time} ms [${results.join('; ')}]`);
+  }
+  console.log(`A click for a tap after a move, ${browserName} on ${process.platform}: ${lines.join(' ')}`);
+  expect(lost).toEqual([]);
 });
 
 // A tablet that turns under a finger: the page of a computer hears the end of

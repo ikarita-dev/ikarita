@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T12:26:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T13:43:29+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -122,6 +122,11 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   is inside the screen, and the box is visible.
 - A test checks the start of the five maps of the page Examples at 360 and 390 px:
   the first box and the box beside it show, or the first box and the boxes below it.
+- Chromium on Linux gives no click for a tap about 30 ms after a move of the
+  map, so this tap opens no card. It is not known how long this lasts, and not
+  if a phone does it too. A test prints on each machine for which gaps the
+  browser gives a click. It fails when a tap 200 ms or more after a move gives
+  none, or when the next tap gives none.
 - A test checks that a computer asks for none of the two files.
 
 # Not in this layout
