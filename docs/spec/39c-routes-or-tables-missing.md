@@ -4,7 +4,7 @@ title: "ikarita spec 39c — my routes or my tables are not there: the true reas
 description: "Each reason for a route or a table that is not on the map, tried by hand in a copy of an example repository, with the place where the tool says the reason today, and the ten cases where it says nothing. The material for the first text of 0.1.0-alpha.57; the text is not written."
 tags: [ikarita, spec, site, docs, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 The first open question of [39b](/spec/39b-your-stack.md) is `My routes or my tables are not there. What
@@ -57,7 +57,7 @@ file that is not committed yet, and `src/app/` of Next.js. All of them are on th
 | The name is not a fixed text | `format!("SELECT * FROM {t}")` | First page and card of the file, with the line. The card of the address: `The map cannot name the table of 1 query.`, with the line |
 | **No `CREATE TABLE` for this table** (Axum, Go), and the repository has some for other tables | a table of another team | Axum: only one line of the list "What the map does not follow", on each card. **It does not name the table or the query.** Go drops the name in the same way in its code; I did not try it |
 | No `CREATE TABLE` at all (Axum, Go) | the migrations are in another repository | This is not a reason: the map shows the tables, as approximate |
-| Only a job or a command uses it | a job each night | First page, from `0.1.0-alpha.56`. It does not name the table |
+| Only a job or a command uses it | a job each night | First page, from `0.1.0-alpha.57`. It does not name the table |
 | **Rails: no `db/schema.rb`, and no name in the model** | the schema is not committed | **Nothing**: the box of the models has no number of tables |
 | Next.js: the database is in another package | a monorepo | The card: `The map finds no table. Perhaps it uses some.`, and the file of the package. It does not say that this package has the tables |
 | Laravel: the models are directly in `app/` | an old app | The way of the address has its tables. Only the box of the models is not there, and no line says why |

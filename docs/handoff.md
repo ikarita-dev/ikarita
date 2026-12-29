@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -23,12 +23,14 @@ and the newest entries of the [log](/log.md).
 - **Open:** one try of the link in the comment of a pull request (D1121 to D1124) in `ikarita-dev/bike-workshop`.
 - **Open, the cause is not known:** in WebKit on Linux, the text of a file sometimes does not come
   (`read-hostile.spec.js:74`, runs 52294976821 and 52493693836). The measurement
-  of `0.1.0-alpha.55` was green; it stays in `0.1.0-alpha.56`, now also on a busy machine.
-- **Prepared, not published:** `0.1.0-alpha.56` on `release/0.1.0-alpha.56` (with `docs/your-stack`): the limits of the
-  own app, the table of the frameworks from the code, and the double click ([39b](/spec/39b-your-stack.md), D1130 to D1132).
+  of `0.1.0-alpha.55` was green; it stays since then, now also on a busy machine.
+- **Not published, and it never will be:** `0.1.0-alpha.56` (bcb9d29c9). Its first picture was too slow in CI: 304 ms on
+  `development` (run 52543106252, attempt 1) and 328 ms on `main` (run 52567803288), and the limit is 300 ms. A red speed
+  test is not run again to get a green one (D1143). `0.1.0-alpha.57` has all of it.
 - **Prepared, not published:** `0.1.0-alpha.57` on `release/0.1.0-alpha.57` (with `feat/no-silent-gaps`): a word for routes
   and tables that are missing, the menu of the site on a phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md),
-  D1133 to D1138, D1142).
+  D1133 to D1138, D1142), and all of `0.1.0-alpha.56`: the limits of the own app, the table of the frameworks from the
+  code, and the double click ([39b](/spec/39b-your-stack.md), D1130 to D1132).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
@@ -76,7 +78,7 @@ and the newest entries of the [log](/log.md).
 
 - **`0.1.0-alpha.57`** (prepared, not published): a word for routes and tables that are missing, the menu of the site on a
   phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md)). Snapshot 21, map data format 10.
-- **`0.1.0-alpha.56`** (prepared, not published): the first page of a map has the limits of its own apps, and a test
+- **`0.1.0-alpha.56`** (never published, D1143; all of it is in `0.1.0-alpha.57`): the first page of a map has the limits of its own apps, and a test
   proves the table of the frameworks ([39b](/spec/39b-your-stack.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.55`** (run 52537857890): the site has its Docs, and its pictures show the page of today
   ([39a](/spec/39a-two-doors.md)). Snapshot 21, map data format 10.

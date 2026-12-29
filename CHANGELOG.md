@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 # Changelog
@@ -15,16 +15,9 @@ that it names can be gone since then. The limits of today are in the
 
 ## `0.1.0-alpha.57`
 
-New since `0.1.0-alpha.56`: **when your routes or your tables are not on the map, you can find out why.** And the site
-has a menu on a phone.
-
-**New: the menu of [the site](https://ikarita.dev/) on a phone.** In a narrow window, the bar had only `Guide`, `Docs`
-and `Install`. The map, `Share` and GitHub had no place. A button `Menu` now opens a list with each of them, and with the
-examples. It also works with no script.
-
-**New: the page [My routes or my tables are not there](https://ikarita.dev/docs/not-on-the-map).** It has six steps, in
-the order in which you can try them. The page of each stack now says at its top what the map shows for it, and what is
-left when the map does not follow your framework.
+New since `0.1.0-alpha.55`: **when your routes or your tables are not on the map, you can find out why.** The first page
+of a map says what is missing for your own app, the site has a menu on a phone, and the first picture comes sooner.
+`0.1.0-alpha.56` was not published, and all of it is here.
 
 **New: the map itself says more.** The list "What the map did not look for" on the first page has a line for:
 
@@ -39,26 +32,9 @@ line was compared with the code, and none was wrong.
 `ikarita map` and `ikarita open` also say in the terminal when git ignores a file with routes or tables, for example
 `ikarita: git ignores routes/api.php, so it is not on the map.` That name goes into no file and no shared map.
 
-**Clearer: the map of the link in a pull request comment.** The comment said "2 parts changed", and the map said
-"~3 changed". Both were true: the comment counts parts, and the map counts boxes. The map now says it, and it names the
-branch that gets the change: `Boxes in this picture, compared with main (d92992e).` Before, it had a full commit number.
-
-**Faster: the first picture.** The page read all its code before it drew the first box. Now the code of the cards, the
-ways, the marks and the legend comes after the first picture, or before your first action. The picture of our test map
-takes 249 ms in place of 280 ms, measured for a slow computer. It is the same picture.
-
-**Repaired:** the card of an app says `1 packaging file`, not `1 packaging`.
-
-The commands do not change.
-
-**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. In the map, only its first
-page changes, and only when it has one of the new lines. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file
-together. When you use the comment, commit its job file too. Then each person of the team needs `0.1.0-alpha.57`. Your
-descriptions stay.
-
-## `0.1.0-alpha.56`
-
-New since `0.1.0-alpha.55`: **the first page of a map says what is missing for your own app.**
+**New: the page [My routes or my tables are not there](https://ikarita.dev/docs/not-on-the-map).** It has six steps, in
+the order in which you can try them. The page of each stack now says at its top what the map shows for it, and what is
+left when the map does not follow your framework.
 
 **New: the limits of your own frameworks.** The first page, `docs/ikarita/README.md`, has the list "What the map did not
 look for". Each map had the same lines: that it did not look for `SQL tables`, and not for `the difference between a read
@@ -76,14 +52,35 @@ the list comes from the apps of your repository:
 for each framework. It was written by hand. Now it comes from the code, and a test makes the map of an example app for
 each answer. The table has one more row: which code can read or write a table. No other answer changed.
 
-**Repaired:** two fast clicks on two rows of the list "Parts" are two clicks. Near the border of two rows, the
-computer can count them as one double click. Then the second file did not show, or the second part opened.
+**New: the menu of [the site](https://ikarita.dev/) on a phone.** In a narrow window, the bar had only `Guide`, `Docs`
+and `Install`. The map, `Share` and GitHub had no place. A button `Menu` now opens a list with each of them, and with the
+examples. It also works with no script.
+
+**Faster: the first picture.** The page read all its code before it drew the first box. Now the code of the cards, the
+ways, the marks and the legend comes after the first picture, or before your first action. The picture of our test map
+takes 250 ms in place of 280 ms, measured for a slow computer. It is the same picture.
+
+**Clearer: the map of the link in a pull request comment.** The comment said "2 parts changed", and the map said
+"~3 changed". Both were true: the comment counts parts, and the map counts boxes. The map now says it, and it names the
+branch that gets the change: `Boxes in this picture, compared with main (d92992e).` Before, it had a full commit number.
+
+**Repaired:**
+
+- Two fast clicks on two rows of the list "Parts" are two clicks. Near the border of two rows, the
+  computer can count them as one double click. Then the second file did not show, or the second part opened.
+- The card of an app says `1 packaging file`, not `1 packaging`.
+- When a part of the page does not start, the page says it. Before, a click did nothing, with no word.
 
 The commands do not change.
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. In the map, only its first
 page changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job
-file too. Then each person of the team needs `0.1.0-alpha.56`. Your descriptions stay.
+file too. Then each person of the team needs `0.1.0-alpha.57`. Your descriptions stay.
+
+## `0.1.0-alpha.56` (not published)
+
+This version was not published, because its first picture was too slow in the check before the release. All of it is in
+`0.1.0-alpha.57`: the limits of your own frameworks, the test of the table of the frameworks, and the double click.
 
 ## `0.1.0-alpha.55` (2026-12-29)
 

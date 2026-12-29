@@ -4,7 +4,7 @@ title: "ikarita v0 spec — after v0, and the doors that stay open"
 description: "Names each thing that comes after v0, so that a builder does not build it, and the door that the design of v0 keeps open for each; lists what is out of scope of ikarita and the rules that protect the doors."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:51:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 This file names each thing that is after v0. A builder of v0 must not
@@ -75,8 +75,8 @@ A new kind does not change the format (D214), and is added by a reader
 | Thing | What it is | Named by | The door that v0 keeps open |
 | --- | --- | --- | --- |
 | Calls over the network | For example a command-line tool that calls a server | D45 | The general entry `calls over the network` (D46). A relation holds a list of facts (`found`); a new fact is a new value of `fact`, format + 1. |
-| SQL tables | The tables that a part reads or writes | D45 | From `0.1.0-alpha.56` the entries of [39b](/spec/39b-your-stack.md). A relation needs tables as parts. |
-| A read and a write | Which parts read and which write a data store | D45 | From `0.1.0-alpha.56` the entries of [39b](/spec/39b-your-stack.md). |
+| SQL tables | The tables that a part reads or writes | D45 | From `0.1.0-alpha.57` the entries of [39b](/spec/39b-your-stack.md). A relation needs tables as parts. |
+| A read and a write | Which parts read and which write a data store | D45 | From `0.1.0-alpha.57` the entries of [39b](/spec/39b-your-stack.md). |
 | Calls through a trait | The targets of a call through a trait | D45 | The entry `calls through a trait` of the Rust reader. It needs the costly layer. |
 | A data store through an internal module | The path from a module to a data store through an internal module | D45 | The relation of v0 starts at the code that names the binding (D45, [The core: the join](/spec/07e-core-join.md)). A later fact adds relations; it never changes the stable names. |
 | A second type of relation | A relation that is not "uses" | D45 | In v0 each relation is "uses", so `Relation` has no type field. A new type is a new field, format + 1. Each relation still says exact or approximate, and how it was found (D48). |
