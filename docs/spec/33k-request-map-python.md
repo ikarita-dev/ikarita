@@ -4,7 +4,7 @@ title: "ikarita spec 33k — the path of a request in a FastAPI app"
 description: "The first step for Python: the picture of 33c for a FastAPI app with its tables from SQL text; what the reader must follow, each with a line of a public app; what stays a gap and how the card says it; the plan judged on nine public apps; and what the code for Rust gives again."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T03:14:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T03:27:58+09:00" }
 ---
 
 The owner said yes to initiative I48 on 2026-12-29. This file is the plan of step 1. The lead accepted it
@@ -234,6 +234,30 @@ joined each one to the address of its request, and compared them with the cards.
 - The names that SQLite did not see are not proved and not wrong: no test goes there. 13 addresses of msgboard have no
   test.
 
+# The apps with the real program
+
+On 2026-12-30, on one Mac, the median of five runs. "Before" is `0.1.0-alpha.55`, which has no path for Python. The time
+is for `map --dry-run` and for `open --out`.
+
+| App | Addresses | With a step after the function that answers | `map`, ms | `open`, ms |
+| --- | --- | --- | --- | --- |
+| msgboard | 135 | 129 | 98, now 127 | 193, now 223 |
+| backlogia | 60 | 58 | 145, now 155 | 156, now 167 |
+| full-stack-fastapi-template | 23 | 22 | 149, now 150 | 159, now 162 |
+| QuantGPT | 60 | 55 | 151, now 164 | 159, now 173 |
+| open-webui | 855 | 847 | 368, now 592 | 455, now 692 |
+| fastapi-realworld-example-app | 19 | 19 | 127, now 131 | 114, now 120 |
+| python-microservice-fastapi | 7 | 7 | 113, now 114 | 99, now 100 |
+| khoj | 106 | 86 | 173, now 199 | 252, now 244 |
+| MoviePilot | 564 | 564 | 439, now 710 | 597, now 874 |
+| cloud-risk-assessment-agent (Chainlit) | 1 | 0 | 137, now 136 | 139, now 144 |
+
+- open-webui has 855 addresses here and 843 in the study above, which read the text only.
+- **A large app needs more time:** MoviePilot has 564 addresses and 0.27 s more. The program reads the body of each function,
+  and before it read only the routes.
+- The first run of open-webui needed 5.4 s. A line such as `rows = rows[1:]` gives a name a part of itself, and the search
+  went through all these lines again at each depth. Now it does not go into a value that it is in. The facts are the same.
+
 # What is built
 
 | Stage | State |
@@ -242,4 +266,5 @@ joined each one to the address of its request, and compared them with the cards.
 | 1. The way of a request | Built: the outline, the names, the steps, the ways in and the tables of SQL text. |
 | 2. The gaps | Built. The line under the picture and the text of "Addresses to check" name the library for each App. The card of an address names it only when each App with an address has it, because its words are one list for the repository. An import of `text` or of a session says nothing about tables, so it gives no words. |
 | 2b. The proof with SQLite, and a query with an unknown text | Built, see above. |
+| 2c. The apps with the real program | Built, see above. |
 | 3. The example | `testdata/examples/python-request-board`, with the answers written by hand before the program ran. All steps and tables were right at the first run. The router in a list was not: this gave the rule above. |

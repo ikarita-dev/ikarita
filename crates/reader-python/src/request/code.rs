@@ -2,6 +2,7 @@
 //! of a class, or something of a library. It is the text that says it: the
 //! names of a function, an import, a written type and `__init__`.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 
 use super::outline::{Bind, Call, Class, Ex, Function, Outline};
@@ -57,6 +58,8 @@ pub(super) struct Code<'r> {
     pub paths: Vec<&'r str>,
     pub outlines: Vec<&'r Outline>,
     by_path: HashMap<&'r str, usize>,
+    /// The place of each import of a file: the code names one many times.
+    imports: RefCell<HashMap<(usize, &'r str), Option<Spot>>>,
 }
 
 impl<'r> Code<'r> {
@@ -75,6 +78,7 @@ impl<'r> Code<'r> {
                 .collect(),
             paths,
             outlines,
+            imports: RefCell::default(),
         }
     }
 
@@ -151,10 +155,14 @@ impl<'r> Code<'r> {
     }
 
     /// What an import gives: an item of the repository, else of a library.
-    fn import(&self, full: &str, scope: Id, depth: usize) -> Option<Value<'r>> {
+    fn import(&self, full: &'r str, scope: Id, depth: usize) -> Option<Value<'r>> {
         let path = self.paths[scope.file];
         let lib = || (!full.starts_with('.')).then(|| Value::Lib(full.to_owned()));
-        let Some(Spot { path: to, name }) = self.look.find(path, full) else {
+        let mut imports = self.imports.borrow_mut();
+        let spot = imports.entry((scope.file, full));
+        let spot = spot.or_insert_with(|| self.look.find(path, full)).clone();
+        drop(imports);
+        let Some(Spot { path: to, name }) = spot else {
             return lib();
         };
         let Some(file) = self.file(&to) else {

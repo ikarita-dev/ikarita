@@ -187,6 +187,17 @@ fn a_function_in_a_list_is_a_step_only_when_the_code_calls_the_item() {
     }
 }
 
+/// Each line gives `rows` a part of itself. The search went through each of
+/// them again at each depth: 14 lines needed hours, and now less than a second.
+#[test]
+fn a_name_that_takes_a_part_of_itself_many_times_ends() {
+    let home =
+        "@app.get('/')\ndef home(kind, c):\n    rows = ['SELECT * FROM a', 'SELECT * FROM b']\n";
+    let lines = "    rows = rows[1:]\n".repeat(14);
+    let code = format!("{home}{lines}    c.run(rows[kind])\n");
+    assert_eq!(tables_of(&code), ["a", "b"]);
+}
+
 #[test]
 fn the_text_of_a_query_in_each_form() {
     let home = "@app.get('/')\ndef home(kind, c):\n";

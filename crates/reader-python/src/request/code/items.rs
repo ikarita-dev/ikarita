@@ -18,17 +18,38 @@ impl<'r> Code<'r> {
     /// item of a list gives each one of the list.
     pub(in crate::request) fn items(&self, ex: &'r Ex, scope: Id) -> Vec<(&'r Ex, Id)> {
         let mut found = Vec::new();
-        self.items_in(ex, scope, 0, &mut found);
+        self.items_in(ex, scope, &mut Vec::new(), &mut found);
         found
     }
 
-    fn items_in(&self, ex: &'r Ex, scope: Id, depth: usize, found: &mut Vec<(&'r Ex, Id)>) {
-        if depth > DEEPEST {
+    /// `way` is the values that the search is in: `rows = rows[1:]` gives no
+    /// item that the other values of `rows` do not give. Without it, a name with
+    /// many such lines needs seconds.
+    fn items_in(
+        &self,
+        ex: &'r Ex,
+        scope: Id,
+        way: &mut Vec<(&'r Ex, Id)>,
+        found: &mut Vec<(&'r Ex, Id)>,
+    ) {
+        if way.len() > DEEPEST || way.contains(&(ex, scope)) {
             return;
         }
-        let deep = |ex: &'r Ex, scope: Id| {
+        way.push((ex, scope));
+        self.items_of(ex, scope, way, found);
+        way.pop();
+    }
+
+    fn items_of(
+        &self,
+        ex: &'r Ex,
+        scope: Id,
+        way: &mut Vec<(&'r Ex, Id)>,
+        found: &mut Vec<(&'r Ex, Id)>,
+    ) {
+        let mut deep = |ex: &'r Ex, scope: Id| {
             let mut all = Vec::new();
-            self.items_in(ex, scope, depth + 1, &mut all);
+            self.items_in(ex, scope, way, &mut all);
             all
         };
         match ex {
