@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -135,6 +135,8 @@ only.
 
 # The change view
 
+- A box with no mark is quiet, at its place, when the picture has a mark
+  ([38a](/spec/38a-only-the-change.md), D1125).
 - The marks of each box and of each line of the level come from the change
   data ([The core: the change](/spec/07c-core-change.md)). The box of the
   open part has the mark of its box on the level above.
@@ -366,7 +368,7 @@ the legend never relies on a colour only (D99).
 | change | the word `description not updated` | `The part changed, and its description did not.` |
 | change | a new line with `+` | `a new relation: a "+" sign on the line` |
 | change | a removed line with `−` | `a removed relation: a "−" sign, and the line is dashed` |
-| change | a quiet line | `a relation that did not change: quieter, or hidden in a picture with many lines` |
+| change | a quiet line | `a part or a relation that did not change: quieter, or hidden in a picture with many lines` |
 | impact | a box, used by, direct | `▲ used by, direct: it uses the selected part` |
 | impact | a box, used by, indirect | `▲ used by, indirect: through other parts. Point at it to see the way.` |
 | impact | a box, uses, direct | `▼ uses, direct: the selected part uses it` |
@@ -467,6 +469,7 @@ These rules complete the sections above (slice 17b):
 | D840, D841 | The impact view; The sentence of the impact view |
 | D842 | A mark on a line in the change view |
 | D843 | A mark on a box (the light look) |
+| D1125 | The change view (the quiet boxes) |
 
 # Related
 

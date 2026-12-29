@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:52:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -953,6 +953,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1122 | 2026-12-29 | **`ikarita comment` uses the network only with `--link`** (37b; it changes D84 and D1048). The command itself makes the shared map. Reason: a script that calls `share` and puts the parts together would need more code in the job file of each person, and it could make a map for a change that has no comment. The owner has not confirmed the details of D1122 to D1124. |
 | D1123 | 2026-12-29 | **A map of a comment stops after 7 days, and nothing stops it before** (37a). Reason: a later run would need the key that deletes the map, and a person who can read the repository can also read the places where a run can keep something. |
 | D1124 | 2026-12-29 | **The comment never fails because of the link, and a fork gets none** (37b). With no link, the comment has the command and the summary has the reason. Reason: the text is the answer, and the picture is more. A stranger must not send maps in the name of the repository. |
+| D1125 | 2026-12-29 | **In the view Change, each box with no mark is quiet, at its place, always and with no button** ([38a](/spec/38a-only-the-change.md); it completes D145). Reason: a person had to look for the changed boxes between boxes that were as strong. No box moves or goes away, because the map follows the folder tree. A button would ask the person to choose. Proposed by the lead; the owner has not confirmed it. |
+| D1126 | 2026-12-29 | **A quiet box of the view Change has the strength 0.6, and the view Impact keeps 0.4** (38a). Reason: at 0.4 the small words were too weak on a phone and in a large picture, and in the view Change a person still looks for the way to the change. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

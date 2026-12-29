@@ -91,6 +91,11 @@ test('one commit: only its places have a mark, the way to them is bright, and th
     expect(own.length).toBeLessThan(all.length);
     expect(own).toEqual(['module:library-desk::loans']);
     await expect(page.locator('#map .request.why-way')).toHaveCount(1);
+    // The strengths of a selected commit stay (36a), not those of the complete change (38a).
+    const near = await page.locator('#map .box.why-near:not(.marked)').evaluateAll((boxes) => boxes.map((box) => getComputedStyle(box).opacity));
+    const far = await page.locator('#map .box:not(.marked, .why-near, .path-box, .open-folder)').evaluateAll((boxes) => boxes.map((box) => getComputedStyle(box).opacity));
+    expect(new Set(near)).toEqual(new Set(near.length ? ['1'] : []));
+    expect(new Set(far)).toEqual(new Set(['0.42']));
     await expect(card(page).locator('.why-source')).toHaveText(`From the commit message · ${AUTHOR.name}`);
     await expect(card(page).locator('.why')).toContainText(REASON);
     await expect(card(page).locator('.why')).not.toContainText('Signed-off-by');

@@ -39,7 +39,7 @@ function readChange(data) {
 function changeMark(change, levelChange, name) {
   const box = levelChange ? levelChange.boxes.find((item) => item.part === name) : null;
   if (!box || !CHANGE_MARKS[box.mark]) return null;
-  const mark = { ...CHANGE_MARKS[box.mark], stale: false };
+  const mark = { ...CHANGE_MARKS[box.mark] };
   const part = change.part(name);
   // A folder changes only inside (20a).
   if (box.mark === 'changed' && (part ? part.change !== 'changed' : name.startsWith('dir:'))) mark.word = CHANGED_INSIDE;

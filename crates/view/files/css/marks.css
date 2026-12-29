@@ -45,6 +45,11 @@
 .sign rect { fill: var(--box); stroke: var(--lc); stroke-width: 1; }
 .sign text { font: 700 12px var(--mono); fill: var(--lc); text-anchor: middle; }
 
+/* The view Change with a mark in the picture (38a): the boxes with no mark
+   are quiet, at their place. The commit and the address that a person chose
+   have rules of their own, which are stronger than this one. */
+:where(.view-change:has(.box.marked)) .box:not(.marked, .lit, .selected, .on-way, .open-folder, .path-box) { opacity: 0.6; }
+
 /* The impact view with a selected part (12c, "The impact view"): what can
    break is strong, what the part needs is quieter. */
 .dim, .box.i-uses.indirect { opacity: 0.4; }

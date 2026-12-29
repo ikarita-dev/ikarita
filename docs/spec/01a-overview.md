@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:52:54+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -284,6 +284,7 @@ one of them.
 | [36b](/spec/36b-address-before-after.md) | What an address does now that it did not do before | the lines `+` and `−` in the card of a change, the signs on the picture of an address, the card of a table with the place that makes it, what each language gives, the time |
 | [37a](/spec/37a-pull-request-comment.md) | A comment in the pull request | the content and its limits, how to turn it on, forks, the escaping, other hosts, what the tool cannot give today, the steps |
 | [37b](/spec/37b-comment-command.md) | `ikarita comment` | the options and the help, how each number is made, the JSON, the CI job, what a hostile pull request can do |
+| [38a](/spec/38a-only-the-change.md) | The change stands out | what is quiet in the view Change, how strong a quiet box is, the bytes, what it does not solve |
 
 # Decisions covered
 

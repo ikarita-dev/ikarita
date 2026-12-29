@@ -140,6 +140,9 @@ test('an address in a change: the signs are on the picture, and the position kee
     const signs = page.locator('#map .differs-row');
     await expect(signs.first()).toBeVisible();
     expect([...new Set(await signs.allTextContents())]).toEqual(expect.arrayContaining(['− writes notices']));
+    // The way of the address stays complete: the rule of 38a is weaker.
+    const way = await page.locator('#map .box.on-way').evaluateAll((boxes) => boxes.map((box) => getComputedStyle(box).opacity));
+    expect(new Set(way)).toEqual(new Set(['1']));
     await page.reload();
     await expect(card(page).locator('.differs-line')).toHaveText('−It no longer writes notices.');
     await expect(signs.first()).toBeVisible();

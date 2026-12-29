@@ -74,11 +74,8 @@ function signPoint(path, frame) {
   const near = (point) => frame !== null
     && point.x > frame.x - 12 && point.x < frame.x + frame.width + 12
     && (Math.abs(point.y - frame.y) < 12 || Math.abs(point.y - frame.y - frame.height) < 12);
-  for (const part of [0.5, 0.4, 0.6, 0.3, 0.7]) {
-    const point = path.getPointAtLength(length * part);
-    if (!near(point)) return point;
-  }
-  return path.getPointAtLength(length / 2);
+  const at = (part) => path.getPointAtLength(length * part);
+  return at([0.5, 0.4, 0.6, 0.3, 0.7].find((part) => !near(at(part))) ?? 0.5);
 }
 
 // A square of 14 × 14 points with the sign in its middle.
@@ -107,7 +104,7 @@ function paintChange(svg, marks, frame, parts, relations) {
   for (const line of nodes(svg, '.line')) {
     const change = marks.lines.get(keyOf(line));
     if (change !== 'new' && change !== 'removed') continue;
-    line.classList.add('marked', change === 'new' ? 'm-new' : 'm-removed');
+    line.classList.add('marked', `m-${change}`);
     addSign(line, change === 'new' ? '+' : '−', frame);
     marked.push(line);
   }
@@ -124,18 +121,17 @@ function paintImpact(svg, impact) {
   svg.classList.add('has-focus');
   const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
   const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (pick(box, '.label') || box).textContent]));
-  for (const box of nodes(svg, '.box')) {
+  for (const box of nodes(svg, '.box:not(.open-part)')) {
     const name = box.dataset.part;
-    const mark = box.matches('.open-part') ? null : impact.boxes.get(name);
+    const mark = impact.boxes.get(name);
     if (mark) {
       markBox(box, {
         classes: classes(mark),
         word: impactWord(mark),
         quiet: !mark.direct,
         way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
-        stale: false,
       });
-    } else if (!impact.inside(name) && !box.matches('.open-part')) {
+    } else if (!impact.inside(name)) {
       box.classList.add('dim');
     }
   }
