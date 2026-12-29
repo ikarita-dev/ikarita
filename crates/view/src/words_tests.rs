@@ -70,7 +70,7 @@ fn the_script_has_the_words_of_the_marks_the_summary_and_the_compared_point() {
         "'The part changed, and its description did not.'",
         "'a new relation: a \"+\" sign on the line'",
         "'a removed relation: a \"−\" sign, and the line is dashed'",
-        "'a relation that did not change: quieter, or hidden in a picture with many lines'",
+        "'a part or a relation that did not change: quieter, or hidden in a picture with many lines'",
         "'▲ used by, direct: it uses the selected part'",
         "'▲ used by, indirect: through other parts. Point at it to see the way.'",
         "'▼ uses, direct: the selected part uses it'",
