@@ -32,28 +32,10 @@ None.
 - [module `ikarita-core::flow::layout`](layout.md) · approximate · `use` line · [`crates/core/src/flow/layout.rs:5`](../../../../../crates/core/src/flow/layout.rs#L5)
 - [module `ikarita-core::flow::outside`](outside.md) · approximate · `use` line · [`crates/core/src/flow/outside.rs:9`](../../../../../crates/core/src/flow/outside.rs#L9)
 - [module `ikarita-core::flow::pages`](pages.md) · approximate · `use` line · [`crates/core/src/flow/pages.rs:7`](../../../../../crates/core/src/flow/pages.rs#L7)
+- [module `ikarita-core::flow::ways`](ways.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:10`](../../../../../crates/core/src/flow/ways.rs#L10)
 
 Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__flow__boxes["module boxes"]
-  crate__ikarita_core__flow__facts["module facts"]
-  crate__ikarita_core__flow__layout["module layout"]
-  crate__ikarita_core__flow__outside["module outside"]
-  crate__ikarita_core__flow__pages["module pages"]
-  crate__ikarita_core__flow__source["module source"]
-  crate__ikarita_core__flow__texts["module texts"]:::this
-  crate__ikarita_core__flow__boxes -.-> crate__ikarita_core__flow__texts
-  crate__ikarita_core__flow__facts -.-> crate__ikarita_core__flow__texts
-  crate__ikarita_core__flow__layout -.-> crate__ikarita_core__flow__texts
-  crate__ikarita_core__flow__outside -.-> crate__ikarita_core__flow__texts
-  crate__ikarita_core__flow__pages -.-> crate__ikarita_core__flow__texts
-  crate__ikarita_core__flow__texts -.-> crate__ikarita_model
-  crate__ikarita_core__flow__texts -.-> crate__ikarita_core__flow__source
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

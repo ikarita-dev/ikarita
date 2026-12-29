@@ -22,6 +22,7 @@ mod source;
 #[cfg(test)]
 mod tests;
 mod texts;
+mod ways;
 
 use std::collections::{BTreeMap, BTreeSet};
 

@@ -8,6 +8,7 @@ use ikarita_model::{Interface, Map, Output, Part, StableName};
 
 use super::source::{OTHERS, inside, joined};
 use super::texts::{ROOM, aside, count, main_tables, url_starts};
+use super::ways::Way;
 use super::{Column, FlowBox, folder_box};
 
 /// The part with this name.
@@ -76,12 +77,16 @@ fn is_root(children: &BTreeMap<String, Child>, name: &str) -> bool {
     root_word(name, children.get(name)).is_some()
 }
 
+fn is_way(ways: &[Way], name: &str) -> bool {
+    ways.iter().any(|way| way.name == name)
+}
+
 /// The ones that a request passes, or that such a one uses.
-fn touched<'c>(children: &'c BTreeMap<String, Child>, way_in: &str) -> BTreeSet<&'c str> {
+fn touched<'c>(children: &'c BTreeMap<String, Child>, ways: &[Way]) -> BTreeSet<&'c str> {
     let mut found: BTreeSet<&str> = BTreeSet::new();
     let own = children
         .iter()
-        .filter(|(name, child)| child.reached || !child.urls.is_empty() || *name == way_in);
+        .filter(|(name, child)| child.reached || !child.urls.is_empty() || is_way(ways, name));
     found.extend(own.map(|(name, _)| name.as_str()));
     loop {
         let more: Vec<&str> = children
@@ -113,7 +118,7 @@ pub(super) fn first_file(children: &BTreeMap<String, Child>, way_in: &str) -> Op
 pub(super) fn boxes(
     children: &BTreeMap<String, Child>,
     source: &str,
-    way_in: &str,
+    ways: &[Way],
 ) -> BTreeMap<String, FlowBox> {
     // The most that one folder asks each table.
     let mut most: BTreeMap<&str, usize> = BTreeMap::new();
@@ -121,11 +126,11 @@ pub(super) fn boxes(
         let own = most.entry(table).or_default();
         *own = (*own).max(*count);
     }
-    let touched = touched(children, way_in);
+    let touched = touched(children, ways);
     let made = children.iter().map(|(name, child)| {
         let asks =
             !child.tables.is_empty() || !child.pages.is_empty() || !child.services.is_empty();
-        let column = if name == way_in {
+        let column = if is_way(ways, name) {
             Column::WayIn
         } else if !child.urls.is_empty() {
             Column::Answers

@@ -258,6 +258,12 @@ impl<'a> Layout<'a> {
             (
                 item.column != Column::WayIn,
                 item.removed,
+                // The way in with the most URLs is first (33k).
+                std::cmp::Reverse(if item.column == Column::WayIn {
+                    item.urls
+                } else {
+                    0
+                }),
                 std::cmp::Reverse(item.users()),
                 item.name.as_str(),
             )
@@ -284,7 +290,7 @@ impl<'a> Layout<'a> {
             let mut y = top;
             let count = items.len();
             for (number, (item, size)) in items.iter().zip(sizes(items)).enumerate() {
-                if at == 0 && number > 0 && self.caption.is_none() {
+                if item.column == Column::Helper && number > 0 && self.caption.is_none() {
                     self.caption = Some((x, y + CAPTION - 14));
                     y += CAPTION - GAP + 6;
                 }

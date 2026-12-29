@@ -32,9 +32,10 @@ None.
 - [module `ikarita-core::flow::pages`](pages.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:17`](../../../../../crates/core/src/flow/facts.rs#L17)
 - [module `ikarita-core::flow::source`](source.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:18`](../../../../../crates/core/src/flow/facts.rs#L18)
 - [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:19`](../../../../../crates/core/src/flow/facts.rs#L19)
-- [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:20`](../../../../../crates/core/src/flow/facts.rs#L20)
-- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:21`](../../../../../crates/core/src/flow/facts.rs#L21)
-- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:22`](../../../../../crates/core/src/flow/facts.rs#L22)
+- [module `ikarita-core::flow::ways`](ways.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:20`](../../../../../crates/core/src/flow/facts.rs#L20)
+- [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:21`](../../../../../crates/core/src/flow/facts.rs#L21)
+- [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:22`](../../../../../crates/core/src/flow/facts.rs#L22)
+- [module `ikarita-core::tree`](../tree.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:23`](../../../../../crates/core/src/flow/facts.rs#L23)
 
 Indirect: 6 more parts, through the parts above.
 

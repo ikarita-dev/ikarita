@@ -1,5 +1,12 @@
 # The descriptions of the parts of ikarita-model. Write them with: ikarita describe
 
+["module:ikarita-model::boundary::from_files"]
+text = "Names a manifest that a reader read without the command of its language, so that the command map can say it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T23:35:18+09:00
+commit = "d5e4f05d5cc59a85ea0349238f15a07eca849d64"
+code = "sha256:00e7ea48830df44d"
+
 ["module:ikarita-model::code_files"]
 text = "Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. The readers of PHP and Python share it."
 by = "claude-code/claude-opus-5-6"

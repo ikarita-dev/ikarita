@@ -22,7 +22,7 @@ use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
 use crate::request_path::{
-    AskFact, GapFact, ImportUse, NotFollowed, RouteStart, StepFact, WayLimits,
+    AskFact, GapFact, ImportUse, NotFollowed, RouteStart, StepFact, WayInFact, WayLimits,
 };
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
@@ -160,6 +160,9 @@ pub struct Facts {
     pub shown: Vec<ShownFact>,
     /// The path of each request, for the addresses to check (33b).
     pub starts: Vec<RouteStart>,
+    /// The ways in that the reader is sure of (33k); with none, the way in is
+    /// the file of the most routes.
+    pub ways_in: Vec<WayInFact>,
     pub steps: Vec<StepFact>,
     /// The code with its own way that the way of an address asks (35c).
     pub asks: Vec<AskFact>,
@@ -179,18 +182,6 @@ pub struct Facts {
     /// The files that say which parts there are, and that the reader could
     /// not read: parts can be missing (29a, D985); never in the map data.
     pub unread: Vec<crate::Unread>,
-}
-
-/// A manifest whose parts come from the files alone: the command is
-/// missing, or too old for the manifest (05a). The command `map` says it.
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct FromFiles {
-    pub manifest: String,
-    pub command: crate::values::Program,
-    /// True when the command is not on the `PATH`.
-    pub missing: bool,
-    /// The version of the language that the manifest asks for.
-    pub version: Option<String>,
 }
 
 /// The word of a known folder of an App of `hosts` (27b, D431), for
@@ -344,7 +335,10 @@ impl Facts {
     }
 }
 
+mod from_files;
 mod order;
+
+pub use from_files::FromFiles;
 
 #[cfg(test)]
 mod tests;

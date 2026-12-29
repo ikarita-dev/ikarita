@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the overview"
 description: "Says what ikarita is, what v0 contains and what it does not contain, the rules that apply to each part of the spec, and how to read the spec: the files in reading order and the words must and can."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T23:33:33+09:00" }
 ---
 
 This is the first file of the spec of ikarita v0. A builder reads it
@@ -277,6 +277,7 @@ one of them.
 | [33g](/spec/33g-request-map-nextjs.md) | The path of a request in Next.js | the folder that is its own addresses, the way back from the browser, the facts of the JavaScript reader, the addresses to check, the example, the comparison with public apps |
 | [33h](/spec/33h-request-map-rails-addresses.md) | The addresses to check in Rails | what a route can use, the events of a record, what is approximate, what gives no address, what the list can miss, the comparison with public apps |
 | [33i](/spec/33i-inside-a-folder.md) | The inside of a folder | who asks an open folder, its files as rows, only the files outside that it uses, the tables and the services, the words on the lines, the limits |
+| [33k](/spec/33k-request-map-python.md) | The path of a request in a FastAPI app | the steps for Python and their order, the ways in, the forms that the reader follows, the gaps and their words, the plan on nine public apps |
 | [34a](/spec/34a-read-files.md) | Read a file | the text of a file over the map of a served page: Markdown as a document, other text with line numbers; the safety, the limits, the history, the tests |
 | [35a](/spec/35a-follow-one-address.md) | Follow one address | how a person chooses an address, its way in the first picture, the card in words, the tables of CakePHP and Laravel, the data |
 | [35b](/spec/35b-follow-one-address-rust.md) | Follow one address in a Rust app | the facts of the Rust reader, the words of the card, the picture, the limits, the check with public apps |

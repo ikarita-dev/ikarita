@@ -66,25 +66,29 @@ pub(super) fn shared_lines(
     let starts = |own: &Placed| (own.rect.x, into(own));
     let mut lines = Vec::new();
     let answers: Vec<&Placed> = of(Column::Answers).collect();
-    if let (Some(way_in), false) = (of(Column::WayIn).next(), answers.is_empty()) {
+    let asked: Vec<&Placed> = of(Column::Asked).collect();
+    let passes = |own: &Placed, all: &[&Placed]| {
+        let mut lines = picture.lines.iter().zip(&flow.lines);
+        lines.any(|(line, _)| {
+            line.from == own.item.part
+                && !line.removed
+                && all.iter().any(|to| to.item.part == line.to)
+        })
+    };
+    let runs: Vec<_> = of(Column::WayIn)
+        .filter(|own| passes(own, &answers))
+        .map(|own| (own.rect.right(), into(own)))
+        .collect();
+    if let Some(from) = runs.first() {
         let to: Vec<_> = answers.iter().map(|own| starts(own)).collect();
-        let from = (way_in.rect.right(), into(way_in));
         lines.extend(shared(
-            &[from],
+            &runs,
             &to,
             layout.columns[0].lane,
             word("runs", from.0 + 4, from.1 - 9),
         ));
     }
-    let asked: Vec<&Placed> = of(Column::Asked).collect();
-    let asks = |own: &&Placed| {
-        let mut lines = picture.lines.iter().zip(&flow.lines);
-        lines.any(|(line, _)| {
-            line.from == own.item.part
-                && !line.removed
-                && asked.iter().any(|to| to.item.part == line.to)
-        })
-    };
+    let asks = |own: &&Placed| passes(own, &asked);
     let from: Vec<&Placed> = if answers.is_empty() {
         of(Column::WayIn).collect()
     } else {

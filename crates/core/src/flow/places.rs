@@ -1,7 +1,7 @@
 //! The places of a flow in the form of each level (33d, "The core"): the
 //! page only draws them.
 
-use super::layout::{LEFT, Layout, TOP};
+use super::layout::{LEFT, Layout, Placed, TOP};
 use super::lines::shared_lines;
 use super::roads::Roads;
 use super::{Column, FlowPicture, folder_box};
@@ -215,6 +215,19 @@ fn lines(picture: &LevelPicture, flow: &FlowPicture, layout: &Layout, all: bool)
         .collect()
 }
 
+/// The line of a request into a way in.
+fn request(own: &Placed) -> RequestPlace {
+    let y = super::roads::into(own);
+    let (path, arrow) = drawn(&[(12, y), (own.rect.x, y)]);
+    RequestPlace {
+        part: Some(own.item.part.clone()),
+        path,
+        arrow,
+        word: word_place("request", 12, y - 9),
+        others: Vec::new(),
+    }
+}
+
 fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces {
     let layout = Layout::new(picture, flow, all);
     let (width, height) = layout.size();
@@ -225,10 +238,11 @@ fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces
         let x = Decimal::of(last.x.value() + last.width.value() / 2.0);
         format!("M{x} {}V{}", last.y.value() + last.height.value(), frame.y)
     });
-    let way_in = layout
+    let mut ways = layout
         .boxes
         .iter()
-        .find(|own| own.item.column == Column::WayIn);
+        .filter(|own| own.item.column == Column::WayIn && !own.item.removed)
+        .map(request);
     LevelPlaces {
         open: picture.open.clone(),
         width: u64::try_from(width).unwrap_or(0),
@@ -265,16 +279,10 @@ fn drawing(picture: &LevelPicture, flow: &FlowPicture, all: bool) -> LevelPlaces
         boxes: boxes(flow, &layout),
         lines: lines(picture, flow, &layout, all),
         rows: rows(flow, &layout),
-        request: way_in.map(|own| {
-            let y = super::roads::into(own);
-            let (path, arrow) = drawn(&[(12, y), (own.rect.x, y)]);
-            RequestPlace {
-                part: None,
-                path,
-                arrow,
-                word: word_place("request", 12, y - 9),
-                others: Vec::new(),
-            }
+        request: ways.next().map(|first| RequestPlace {
+            part: None,
+            others: ways.collect(),
+            ..first
         }),
         groups: Vec::new(),
         flow: Some(FlowPlaces {

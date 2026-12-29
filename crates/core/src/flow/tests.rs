@@ -13,6 +13,7 @@ mod helpers;
 mod module;
 mod one_file;
 mod services;
+mod ways;
 
 use super::layout::{HIGHEST, height, sizes};
 use super::texts::for_whom;

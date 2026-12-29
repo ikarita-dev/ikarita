@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The path of a request in a FastAPI app ([33k](/spec/33k-request-map-python.md), I48, D1139 to D1141): the plan is accepted, and the build started on `feat/python-request`. The first stage is in the core: a picture can have more than one way in. Nothing is published.
 - The site has a menu in a narrow window ([39a](/spec/39a-two-doors.md), D1138), for `0.1.0-alpha.57`. The owner asked for it after a look on a real phone: three links of the bar had no place there.
 - The release `0.1.0-alpha.54` is published at 20:40 (run 52508709919, the tag on b1593583e): the comment of a pull request can open the change on the map. The first try of the CI of `main` (run 52493693836) was red in `browser (webkit)`, `read-hostile.spec.js:74`; the second try of the same commit was green there. The cause is not known. The same test failed on 2026-12-28 (run 52294976821), and `0.1.0-alpha.55` measures it.
 - The first real link of a comment had two faults, repaired on `feat/no-silent-gaps`, for `0.1.0-alpha.57`: the map says that it counts boxes, and it names the branch that gets the change, not a full commit number (D1133, D1134). Nothing is published.

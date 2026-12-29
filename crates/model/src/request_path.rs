@@ -156,6 +156,16 @@ pub struct RouteStart {
     pub to: Option<Stop>,
 }
 
+/// A file that puts addresses into an app, when a program of the repository
+/// starts this app (33k): the picture shows each one as a way in.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct WayInFact {
+    pub app: StableName,
+    pub path: String,
+    /// The way in whose app it starts too.
+    pub runs: Option<String>,
+}
+
 /// What the way of an address leaves out (35a).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct WayLimits {

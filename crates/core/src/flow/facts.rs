@@ -16,7 +16,8 @@ use super::module::{add_users, ending_of, frame_name, held, other_apps, pages_of
 use super::outside::sends_mail;
 use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
-use super::texts::{path_of, store_word, summary, tops, way_line};
+use super::texts::{path_of, store_word, summary, tops};
+use super::ways::{answered, name_ways, ways};
 use crate::request::app_of;
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
@@ -105,7 +106,6 @@ pub(super) fn flow(
         child.see(part, folder, &name);
         homes.insert(part.name.clone(), name);
     }
-    let mut ways: BTreeMap<String, usize> = BTreeMap::new();
     for start in starts {
         let answer = start.to.as_ref().map_or(&start.place.path, |to| &to.path);
         if let Some(child) = source
@@ -114,20 +114,15 @@ pub(super) fn flow(
         {
             child.urls.insert(path_of(&start.label));
         }
-        if let Some(name) = source.child(&start.way_in) {
-            *ways.entry(name).or_default() += 1;
-        }
     }
-    let most = ways
-        .iter()
-        .max_by_key(|(name, count)| (**count, std::cmp::Reverse(*name)));
-    let way_in = most.map(|(name, _)| name.clone())?;
+    let ways = ways(&app.name, &reader.facts.ways_in, starts, &source);
+    let way_in = &ways.first()?.name;
     let is_alone = !map
         .parts
         .iter()
         .any(|part| part.parent.as_ref() == Some(&app.name));
     let own_box = match split {
-        Some(part) => first_file(&children, &way_in).map(|name| (part, name)),
+        Some(part) => first_file(&children, way_in).map(|name| (part, name)),
         None if is_alone => source.child(path).map(|name| (app, name)),
         None => None,
     };
@@ -247,17 +242,14 @@ pub(super) fn flow(
     if is_module {
         add_users(&mut children, graph, &reached, &source);
     }
-    let mut made = boxes(&children, folder, &way_in);
+    let mut made = boxes(&children, folder, &ways);
     let columns: HashMap<&str, _> = made
         .iter()
         .map(|(name, item)| (name.as_str(), item.column))
         .collect();
     let found = asked_for(graph, &reached, &uses, &source, &columns);
     let mut asks: BTreeSet<(String, String)> = found.pairs;
-    let answers = made
-        .iter()
-        .filter(|(_, item)| item.urls > 0 && item.column == super::Column::Answers);
-    asks.extend(answers.map(|(name, _)| (way_in.clone(), name.clone())));
+    asks.extend(answered(&made, &ways, starts, &source));
     super::boxes::name_askers(&mut made, &asks);
 
     // 5. The words of the folders at the top.
@@ -266,10 +258,7 @@ pub(super) fn flow(
     let mut limits = reader.facts.not_followed.iter();
     let has_gap = limits.any(|own| own.app == app.name && !own.gaps.is_empty());
     let summary = summary(starts, has_gap, all_tables.len(), direct.len());
-    let mut of_way = starts.to_vec();
-    of_way.retain(|start| source.child(&start.way_in).as_ref() == Some(&way_in));
-    let way = made.get_mut(&way_in)?;
-    way.lines.insert(0, way_line(&of_way, has_gap));
+    name_ways(&mut made, &ways, starts, &source, has_gap);
     let part_of = |name: &String| made.get(name).map(|item| item.part.clone());
     let mut homes: BTreeMap<StableName, StableName> = homes
         .iter()
