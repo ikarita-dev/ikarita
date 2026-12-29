@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T16:35:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:12:40+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,39 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.55`
+
+New since `0.1.0-alpha.54`: **the site has Docs, with one page for each thing that you look for.**
+
+**New: [Docs](https://ikarita.dev/docs/), beside the guide.** The guide has seven short pages, with one example for each
+question. All other details were on nine long pages. You read three of them to learn what the map shows for your
+framework. Now there are 27 pages in six groups:
+
+- **Set up:** install, the first map, how it stays current, your agent, update and remove.
+- **The map:** the boxes and the lines, the cards, the descriptions, what changed, the impact, and the services.
+- **Your stack:** one page for TypeScript and JavaScript, Ruby, PHP, Python, Rust and Go. Each one says what the map shows
+  and what it does not show yet.
+- **Commands and settings:** each command, each variable, each exit code, and each file that ikarita writes.
+- **Sharing and privacy:** a shared link, the comment in a pull request, your own share service.
+- **When something is wrong:** the problems with the words that you see on the screen, and the limits.
+
+**Old links still work.** A link to one of the older pages opens the same section at its new place.
+
+**Repaired on the site:**
+
+- Six pictures of the view `Change` showed all boxes strong. Everything that did not change is pale since
+  `0.1.0-alpha.54`, and the pictures show it now.
+- The texts knew only a mouse and a wheel. They now also say what a finger does on a phone.
+- The page on the shapes of the boxes has a picture. It named a shape that does not exist.
+- The limits said that the map shows no tables for PHP. It shows them for Laravel and CakePHP.
+- The catalog of known services and databases has 85 entries. The site said 82.
+
+The map and the commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit `docs/ikarita/`,
+`AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the team
+needs `0.1.0-alpha.55`. Your descriptions stay.
 
 ## `0.1.0-alpha.54`
 

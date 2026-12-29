@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The release `0.1.0-alpha.55` is prepared on `release/0.1.0-alpha.55`: the Docs of the site ([39a](/spec/39a-two-doors.md)) and new pictures. Nothing is published.
 - The site has a second door, Docs ([39a](/spec/39a-two-doors.md), D1127 to D1129), on `docs/two-doors`, for `0.1.0-alpha.55`: 27 pages in six groups in place of the nine pages of the reference. Each old address with each of its sections leads to its new place. The help, the general limits and the number of services come from the code. Nothing is published.
 - The release `0.1.0-alpha.53` is published at 16:17 (run 52467153911, the tag on 62527221d): a shared map works on a phone. A test on a real phone is still open.
 - The owner said "Go ahead" to the link to the map in the comment of a pull request, off at the start (D1121).

@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T16:35:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:12:40+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,12 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.55` is prepared on `release/0.1.0-alpha.55`, on 2026-12-29; nothing is published. The site has the
+Docs, 27 pages in six groups, in place of the nine pages of the reference ([39a](/spec/39a-two-doors.md), D1127 to D1129),
+and each old address leads to its new place. All pictures of the map on the site were made again with
+`tests/browser/pictures/make.js`, except the five of the page Examples, which show the page of today. The release adds no
+crate. The map data keeps format 10 and the snapshot version 21, and the page code does not change.
 
 The release `0.1.0-alpha.54` is prepared on `release/0.1.0-alpha.54`, on 2026-12-29; nothing is published. The comment
 of a pull request can have a link to the map, off at the start ([37a](/spec/37a-pull-request-comment.md),

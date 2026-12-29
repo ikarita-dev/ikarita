@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.54
+cargo install ikarita --locked --version 0.1.0-alpha.55
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.54
+cargo binstall ikarita@0.1.0-alpha.55
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -154,27 +154,25 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.53`
+## New since `0.1.0-alpha.54`
 
-**The comment in a pull request can open the change on the map.** The reader installs nothing, and it works on a
-phone. The link is off at the start. The owner of a repository turns it on one time, and commits the file:
+**The site has [Docs](https://ikarita.dev/docs/).** The guide stays short: one example for each question. Docs has one
+page for each thing that you look for:
 
-```sh
-ikarita comment --on --link
-```
+- your stack: TypeScript and JavaScript, Ruby, PHP, Python, Rust and Go;
+- each command, each setting, and each file that ikarita writes;
+- the comment in a pull request, and your own share service;
+- the problems and their repairs, and the limits.
 
-GitHub then sends a locked map to ikarita.dev at each push. ikarita.dev cannot read it, because the key is only in
-the link. Each person who can read the pull request can open the map: in a public repository, this is everybody. The
-link works for 7 days.
+The links to the pages before still work.
 
-**In the view `Change`, everything that did not change is pale.** You see the change and what uses it at once. No box
-moves.
+**The pictures of the site show the map of today,** and the texts also say what a finger does on a phone.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.54`. Your descriptions stay.
+of the team needs `0.1.0-alpha.55`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in
