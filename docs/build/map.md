@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:18:30+09:00" }
 ---
 
 ## Destination
@@ -224,6 +224,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.55` gives the site its Docs (`39a`, D1127 to D1129): it is released, with no new crate.
   `0.1.0-alpha.56` says what is missing for the own app and proves the table of the frameworks (`39b`, D1130 to D1132): it was never published, because its first picture was too slow in CI (D1143). All of it is in `0.1.0-alpha.57`.
   `0.1.0-alpha.57` gives a word to routes and tables that are missing, a menu to the site on a phone, and a faster first picture (`39d`, `39a`, `12g`, D1133 to D1138, D1142), and has all of `0.1.0-alpha.56`: it is prepared, with no new crate.
+  `0.1.0-alpha.58` follows a request in a FastAPI app with SQL text (`33k`, D1139, D1144 to D1146): it is prepared, with no new crate.
 
 ## Decisions so far
 

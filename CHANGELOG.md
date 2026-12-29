@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:18:30+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,55 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.58`
+
+New since `0.1.0-alpha.57`: **the map follows a request in a FastAPI app.** Before, the map of such an app had its routes,
+its files and its services, and a box for each folder at the top. It did not say how a request goes through the code.
+
+**What it shows now:**
+
+- **The first picture** goes from the left to the right, as a request does: the way in, the code that answers, the code that
+  asks the database, and the database.
+- **The ways in** are the files whose app a program starts, for example `uvicorn.run(…)`, `fastapi run`, a script of
+  `pyproject.toml` or a `CMD` of a Dockerfile. With two such programs, the picture shows both. When no file of the
+  repository names the program, the first page of the map says so.
+- **Follow one address**: the route, the function that answers, the tables that it can read and write, and each file that
+  it passes. The map follows routers, `Depends(…)`, methods, and a function that the code gives to another one, for example
+  `write(add_note)`.
+- **Addresses to check** before you change a file, on its page in `docs/ikarita/` and in Impact.
+- **The card of a table**: the place that makes it, its columns, its foreign keys, and the addresses that use it.
+
+**What it does not show yet:** the tables of SQLAlchemy, SQLModel and Django models. The map reads the tables only from the
+text of SQL, in the code and in SQL files. An app with such a library gets the way of each request, and the line under its
+picture says for example `the tables of SQLModel are not read yet`. When the map cannot read the text of a query, the card
+of the address says it too: `The map cannot name the table of 1 query.` Django and Flask do not have the path of a request
+yet. [What the map shows for Python](https://ikarita.dev/docs/python).
+
+We tried it on ten public apps. For two of them, SQLite itself said which tables each address uses, while the tests of the
+app or a script asked 182 addresses. The map had each table that a query named.
+
+**New for Rust and Go too: the box of a database says `36 of 37 tables`** when a request reaches only some of them. Before,
+it had only the first number, and a person who opened the database found more.
+
+**Clearer: the way of an address, for each framework.** The files that the address passes keep their normal light. Before,
+their boxes were pale, as if the address did not use them.
+
+**Repaired:**
+
+- In a Python app, a click on a file could open the card of the folder around it, when this file is the first one of the folder.
+- Two programs that both have the address `/` have two URLs in the line under the picture, as on their boxes.
+
+**The time:** the map of a large FastAPI app takes longer, because ikarita now reads the body of each function. An app with
+564 addresses takes 0.7 seconds and not 0.4, and one with 855 addresses 0.6 and not 0.4. The map of a small app takes at most
+0.03 seconds more.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a FastAPI app get
+the section "Addresses to check". For the other apps, no page of the map changes. Commit `docs/ikarita/`, `AGENTS.md` and
+the CI job file together. When you use the comment, commit its job file too. Then each person of the team needs
+`0.1.0-alpha.58`. Your descriptions stay.
 
 ## `0.1.0-alpha.57`
 

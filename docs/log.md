@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The release `0.1.0-alpha.58` is prepared on `release/0.1.0-alpha.58`: the path of a request in a FastAPI app with SQL text ([33k](/spec/33k-request-map-python.md)). The lead accepted step 1 of Python, with its time: 0.2 to 0.3 seconds more for an app with 500 to 850 addresses. Nothing is published.
 - The path of a request in FastAPI ([33k](/spec/33k-request-map-python.md)): SQLite itself says which tables each address of msgboard and backlogia uses, and no table of a query is missing on the map. A query with an unknown text has a word on the card (D1144), the box of a database says `36 of 37 tables` (D1145), and on the way of an address, a box that it passes is not pale (D1146).
 - The view of `0.1.0-alpha.56` is removed: this version was never published. The job `view` was red for it. D84 now says which views stay: each one with a tag. `cargo xtask ci` runs the same check ([16b](/spec/16b-tests-release.md)).
 - `0.1.0-alpha.56` is not published (D1143): the test of the first picture was red in two of three rounds, 304 ms on `development` (run 52543106252) and 328 ms on `main` (run 52567803288), and the limit is 300 ms. `0.1.0-alpha.57` has all of it, with the faster page. See [21](/build/tickets/21-release.md).

@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.57
+cargo install ikarita --locked --version 0.1.0-alpha.58
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.57
+cargo binstall ikarita@0.1.0-alpha.58
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -155,26 +155,21 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.55`
+## New since `0.1.0-alpha.57`
 
-**Your routes or tables are not on the map?** [One page](https://ikarita.dev/docs/not-on-the-map) has six steps to find
-out why. The first page of the map also says it for more cases, for example a table that no `CREATE TABLE` makes.
+**The map follows a request in a FastAPI app:** the way in, the code that answers, and the tables that it can read and
+write. You can follow one URL, and see which URLs to check before you change a file.
 
-**The list of what is missing is about your own app.** Before, each map had the same lines, also when they were wrong for
-it.
+**Not yet:** the tables of SQLAlchemy, SQLModel and Django models. The map of such an app has the way of each request, and
+it says which tables are missing. [What the map shows for Python](https://ikarita.dev/docs/python).
 
-**The site works on a phone.** The bar has a button `Menu` with each link: the map, share, the examples and GitHub too.
-
-**The picture shows faster:** 250 ms and not 280 ms, on a slow computer.
-
-**The map of a pull request comment is clearer.** It says that it counts boxes, and it names the branch:
-`Boxes in this picture, compared with main (d92992e).`
+**The box of a database says `36 of 37 tables`** when a request reaches only some of them, also for Rust and Go.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.57`. Your descriptions stay.
+of the team needs `0.1.0-alpha.58`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in
