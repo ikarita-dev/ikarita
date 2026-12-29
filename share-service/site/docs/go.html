@@ -13,6 +13,7 @@
 <main id="main" class="g-text">
 <h1>Go</h1>
 <p class="g-lede">What the map shows for your Go modules and for a web app. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<p><a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
 <section aria-labelledby="shows">
 <h2 id="shows"><a href="#shows">What the map shows</a></h2>
 <h3 id="picture"><a href="#picture">The first picture</a></h3>
@@ -27,13 +28,16 @@
 <li>The pages come from <code>html/template</code> and templ.</li>
 <li>A changed file has the list of the <a href="/docs/impact#to-check">addresses to check</a>. A click on an address selects its code.</li>
 </ul>
+<h3 id="commands"><a href="#commands">Commands</a></h3>
+<p>The commands of cobra, for example <code>shop orders export</code>, are on the card of their package, under <code>Entry points and pages</code>.</p>
 <h3 id="lines"><a href="#lines">Lines between files</a></h3>
 <ul class="g-list">
 <li>A line between two packages is an import.</li>
 </ul>
 <h3 id="data"><a href="#data">Data</a></h3>
 <ul class="g-list">
-<li>The tables come from the SQL in your code and from GORM.</li>
+<li>The tables come from the SQL in your code and from GORM. The code that sqlc writes has its SQL in it, so its tables are there too.</li>
+<li>A box says which tables its code <code>can read</code> and <code>can write</code>. The code can reach the table; a request does not always do it.</li>
 <li>The content folders that the code reads, for example with <code>os.ReadFile("content/faq.md")</code>, and the static folders that it serves or embeds, for example with <code>http.Dir("static")</code> or <code>//go:embed</code>. <a href="/docs/services-and-folders#folders">All about folders</a></li>
 </ul>
 <h3 id="services"><a href="#services">Services and jobs</a></h3>

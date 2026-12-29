@@ -13,6 +13,7 @@
 <main id="main" class="g-text">
 <h1>Ruby and Rails</h1>
 <p class="g-lede">What the map shows for a Rails app, a gem and a Ruby program. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<p><strong>Which action writes a table?</strong> The map does not know it yet for Rails: it has the tables, but not the code that reads or writes them. The card of a changed file lists the <a href="/docs/impact#to-check">addresses to check</a>. <a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
 <section aria-labelledby="ruby">
 <h2 id="ruby"><a href="#ruby">What the map shows</a></h2>
 <h3 id="picture"><a href="#picture">The first picture</a></h3>
@@ -24,7 +25,7 @@
 </ul>
 <h3 id="routes"><a href="#routes">Routes and pages</a></h3>
 <ul class="g-list">
-<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read: the first page of the map names it.</li>
+<li>Each route of <code>config/routes.rb</code> is an entry point of its controller file, for example <code>GET /orders/:id</code> on <code>orders_controller.rb</code>, at the line of <code>def show</code>. The card of the controller lists its routes under <strong>Entry points and pages</strong>. A route that a gem adds with a method, such as <code>devise_for</code>, is not read.</li>
 <li>Each view in <code>app/views/orders/</code>, for example <code>orders/show.html.erb</code>, is a page of <code>orders_controller.rb</code>. A partial and a layout are no page.</li>
 </ul>
 <h3 id="lines"><a href="#lines">Lines between files</a></h3>
@@ -55,7 +56,6 @@
 <ul class="g-list">
 <li>The routes that a gem adds with a method (<code>devise_for</code>), and an inflection rule with a complex regular expression. The first page of the map names each one at its line.</li>
 <li>A <code>render</code> whose name is not a fixed text, and the links of a view (<code>link_to</code>).</li>
-<li>The queries of Active Record: the map names the table of a model, not which action reads or writes it.</li>
 <li>A constant that Ruby finds through an ancestor of a class, or by a name in a string (<code>constantize</code>, <code>const_get</code>). The lines of constant names are approximate, and the first page of the map says so.</li>
 <li>Rake tasks, Action Cable channels and mailer previews.</li>
 <li>The content of a template, and a schedule in code.</li>

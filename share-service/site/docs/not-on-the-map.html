@@ -1,0 +1,66 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Missing routes or tables: the docs of {{NAME}}</title>
+<meta name="description" content="Why a route or a table is not on the map, and what to do: your framework, the lines of the first page of the map, git, and the cases with no line.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>My routes or my tables are not there</h1>
+<p class="g-lede">Go through these steps in this order. Each one takes about a minute, and most of the time the first two give the answer.</p>
+<section aria-labelledby="followed">
+<h2 id="followed"><a href="#followed">1. Does the map follow your framework?</a></h2>
+<p>The map follows a request in Laravel, CakePHP, Rails, Next.js, Axum and Go. <a href="/docs/frameworks">The table of the frameworks</a> says what each one has. With another framework, for example Express, Symfony or Django, the map has your code and your services, but not the way of a request and not its tables.</p>
+</section>
+<section aria-labelledby="line">
+<h2 id="line"><a href="#line">2. Read what the map did not look for</a></h2>
+<p>Open <code>docs/{{NAME}}/README.md</code> and find "What the map did not look for". A line with a file is often your answer. If the file is not there, <code>{{NAME}} map</code> writes it. These lines are about routes and tables:</p>
+<table class="g-table">
+<thead><tr><th scope="col">The line</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td>routes that a package adds</td><td>Nothing. The routes are in the package, for example those of <code>Auth::routes()</code></td></tr>
+<tr><td>routes whose path is not a fixed text</td><td>Write the path as a text in the code, if you want it on the map</td></tr>
+<tr><td>the code of a git submodule, which is another repository</td><td>Make a map in that repository</td></tr>
+<tr><td>Go files outside a module, Rust files outside a Cargo package</td><td>Look for the <code>go.mod</code> or the <code>Cargo.toml</code>. It must be in the folder of the file or in a folder above it</td></tr>
+<tr><td>the tables of a Rails app with no db/schema.rb and no db/structure.sql</td><td>Commit the schema. The names of the tables come from it</td></tr>
+<tr><td>the table visits, which no CREATE TABLE of the repository makes</td><td>Is the name right? If another repository makes the table, nothing is wrong</td></tr>
+<tr><td>SQL with a table name that is not a fixed text</td><td>The code puts the name into the query while it runs, so the map cannot know it</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="git">
+<h2 id="git"><a href="#git">3. Does git have the file?</a></h2>
+<p>The map has only what git has or can take. If git ignores a file, it is not on the map. <code>{{NAME}} map</code> and <code>{{NAME}} open</code> say so for the files where a framework keeps its routes and its tables:</p>
+<pre class="g-out"><code>{{NAME}}: git ignores routes/api.php, so it is not on the map.</code></pre>
+<p>For each other file, ask git. It prints the rule that ignores the file, or nothing:</p>
+<div class="command"><code>git check-ignore -v routes/api.php</code><button type="button" class="copy" data-copy="git check-ignore -v routes/api.php" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="silent">
+<h2 id="silent"><a href="#silent">4. The cases with no line of their own</a></h2>
+<p>For these, the map does not name the file or the package:</p>
+<ul class="g-list">
+<li><strong>Laravel:</strong> the routes that Filament adds. When your models are directly in <code>app/</code>, the ways of the addresses have their tables, but there is no box for the models.</li>
+<li><strong>Next.js:</strong> <code>rewrites</code> and <code>redirects</code> of <code>next.config</code>, and the addresses of your own server. The tables come from Prisma or Drizzle, and not from TypeORM or Supabase.</li>
+<li><strong>Axum:</strong> a route that a macro makes.</li>
+<li><strong>Go:</strong> a file with a build constraint for another system, for example <code>extra_windows.go</code>.</li>
+<li><strong>Each language:</strong> tests, examples and scripts. Code in <code>examples/</code> or <code>tools/</code> can be one of them.</li>
+</ul>
+</section>
+<section aria-labelledby="table">
+<h2 id="table"><a href="#table">5. Only a table is missing</a></h2>
+<p>Run <code>{{NAME}} open</code>, and open the card of an address that uses the table. The last lines of "The way of this address" say what the map does not follow, and which query has no name. A table that only a job or a command uses is on no address.</p>
+</section>
+<section aria-labelledby="fault">
+<h2 id="fault"><a href="#fault">6. Else it is a fault of {{NAME}}</a></h2>
+<p>Please <a href="https://github.com/{{NAME}}-dev/{{NAME}}/issues/new">open an issue</a>. Write the framework and its version, the output of <code>{{NAME}} --version</code>, and a few lines of code with one route or one table that is missing. Issues are public: change the names that must stay private.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

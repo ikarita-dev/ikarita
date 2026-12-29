@@ -179,6 +179,11 @@ pub const GROUPS: [Group; 6] = [
         "When something is wrong",
         &[
             page(
+                "/docs/not-on-the-map",
+                "Missing routes or tables",
+                "Why a route or a table is not on the map, and what to do",
+            ),
+            page(
                 "/docs/problems",
                 "Problems and repairs",
                 "Find the line that you see, and what to do",

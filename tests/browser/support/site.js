@@ -5,7 +5,7 @@ const service = () => JSON.parse(process.env.PAGE_TESTS_SERVICE);
 
 const GUIDE = ['/guide/', ...['the-architecture-now', 'what-each-part-does', 'see-a-change', 'what-a-change-impacts',
   'share-with-your-team', 'use-it-with-your-agent'].map((name) => `/guide/${name}`)];
-const DOCS = ['/docs/', ...['install', 'first-map', 'keep-it-current', 'agents', 'update-and-remove', 'boxes-and-lines', 'cards-and-files', 'descriptions', 'changes', 'impact', 'services-and-folders', 'how-it-works', 'frameworks', 'javascript', 'ruby', 'php', 'python', 'rust', 'go', 'commands', 'settings', 'json', 'shared-links', 'pull-request-comment', 'your-own-service', 'problems', 'limits'].map((name) => `/docs/${name}`)];
+const DOCS = ['/docs/', ...['install', 'first-map', 'keep-it-current', 'agents', 'update-and-remove', 'boxes-and-lines', 'cards-and-files', 'descriptions', 'changes', 'impact', 'services-and-folders', 'how-it-works', 'frameworks', 'javascript', 'ruby', 'php', 'python', 'rust', 'go', 'commands', 'settings', 'json', 'shared-links', 'pull-request-comment', 'your-own-service', 'not-on-the-map', 'problems', 'limits'].map((name) => `/docs/${name}`)];
 // The pages of the older reference that stay as a list of links.
 const MOVED = ['install-and-set-up', 'marks-and-words', 'languages-and-frameworks', 'keep-it-current', 'agents-and-json', 'limits', 'read-the-map'].map((name) => `/guide/${name}`);
 const PAGES = ['/', '/privacy', '/examples', ...GUIDE, ...DOCS, ...MOVED];
