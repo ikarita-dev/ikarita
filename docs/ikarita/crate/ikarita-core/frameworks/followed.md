@@ -18,7 +18,7 @@ The description file:
 
 > Finds the frameworks that the map follows from a request to the tables in one repository, and what stays out for each one. The first page of a map takes its lines about requests and tables from it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit 31c7852.
+Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit 31c7852. The code changed after this text.
 
 The doc comment:
 

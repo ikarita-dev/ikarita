@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{PartFact, ReaderId, Role, StableName};
+use ikarita_model::{PartFact, Role, StableName};
 
 use crate::run::ReaderFacts;
 
@@ -55,16 +55,28 @@ impl Stack {
         }
     }
 
-    /// The framework of an App whose requests a reader follows.
-    fn of(reader: ReaderId, app: &PartFact) -> Option<Self> {
-        match reader {
-            ReaderId::Rust => Some(Stack::Axum),
-            ReaderId::Go => Some(Stack::Go),
-            _ => {
-                let first = app.word.split(' ').next()?;
-                Stack::ALL.into_iter().find(|own| own.word() == first)
+    /// The framework of an address or a page, from the pattern that found it.
+    fn of(pattern: &str) -> Option<Self> {
+        Some(match pattern {
+            "cakephp-route" => Stack::CakePhp,
+            "laravel-route" => Stack::Laravel,
+            "rails-route" => Stack::Rails,
+            "next-app-route" | "next-app-page" | "next-pages-api" | "next-pages-page" => {
+                Stack::Next
             }
-        }
+            "axum-route" => Stack::Axum,
+            "net-http-route" | "chi-route" | "gin-route" | "echo-route" | "gorilla-mux-route" => {
+                Stack::Go
+            }
+            _ => return None,
+        })
+    }
+
+    /// The framework of the addresses and the pages of a part.
+    fn of_part(part: &PartFact) -> Option<Self> {
+        let routes = part.entry_points.iter().map(|own| &own.pattern);
+        let mut patterns = routes.chain(part.pages.iter().map(|own| &own.pattern));
+        patterns.find_map(|own| Stack::of(own))
     }
 }
 
@@ -96,7 +108,8 @@ pub(crate) fn followed(all: &[ReaderFacts]) -> Followed {
     for own in all {
         for start in &own.facts.starts {
             let app = app_of(&start.owner);
-            let found = app.and_then(|app| Some((Stack::of(own.reader, app)?, app)));
+            let stack = parts.get(&start.owner).copied().and_then(Stack::of_part);
+            let found = stack.zip(app);
             if let Some((stack, app)) = found {
                 stacks.entry(stack).or_default().insert(&app.name);
                 passed.insert(&app.name);
