@@ -31,6 +31,9 @@ None.
 - [module `ikarita-core::flow::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/apps.rs:8`](../../../../../crates/core/src/flow/apps.rs#L8)
 - [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line · [`crates/core/src/flow/facts.rs:12`](../../../../../crates/core/src/flow/facts.rs#L12)
 - [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/module.rs:9`](../../../../../crates/core/src/flow/module.rs#L9)
+- [module `ikarita-core::flow::ways`](ways.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:9`](../../../../../crates/core/src/flow/ways.rs#L9)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -42,11 +45,13 @@ flowchart TB
   crate__ikarita_core__flow__facts["module facts"]
   crate__ikarita_core__flow__module["module module"]
   crate__ikarita_core__flow__source["module source"]
+  crate__ikarita_core__flow__ways["module ways"]
   crate__ikarita_core__flow__apps -.-> crate__ikarita_core__flow__asks
   crate__ikarita_core__flow__asks -.-> crate__ikarita_model
   crate__ikarita_core__flow__asks -.-> crate__ikarita_core__flow__source
   crate__ikarita_core__flow__facts -.-> crate__ikarita_core__flow__asks
   crate__ikarita_core__flow__module -.-> crate__ikarita_core__flow__asks
+  crate__ikarita_core__flow__ways -.-> crate__ikarita_core__flow__asks
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```

@@ -6,8 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{RouteStart, StableName, WayInFact};
 
-use super::source::Source;
-use super::texts::{path_of, way_line};
+use super::asks::Graph;
+use super::source::{Source, inside};
+use super::texts::{count, path_of, way_line};
 use super::{Column, FlowBox};
 
 /// One box where a request comes in.
@@ -61,6 +62,56 @@ pub(super) fn ways(
         .collect();
     ways.sort_by_key(|way| Reverse(urls.get(&way.name).map_or(0, BTreeSet::len)));
     ways
+}
+
+/// The folder that holds all the code that a request of the main way in
+/// reaches: the deepest one. None when the reader does not know the ways in.
+pub(super) fn main_folder(
+    app: &StableName,
+    known: &[WayInFact],
+    starts: &[&RouteStart],
+    graph: &Graph,
+) -> Option<String> {
+    let known = known.iter().filter(|own| own.app == *app);
+    let known: BTreeSet<&str> = known.map(|own| own.path.as_str()).collect();
+    let mut ways: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    for start in starts.iter().filter(|own| known.contains(&*own.way_in)) {
+        let urls = ways.entry(&start.way_in).or_default();
+        urls.insert(path_of(&start.label));
+    }
+    let main = ways
+        .iter()
+        .max_by_key(|(way, urls)| (urls.len(), Reverse(**way)))?;
+    let own = starts.iter().filter(|start| start.way_in == **main.0);
+    let reached = graph.reached(own.filter_map(|start| start.to.as_ref()));
+    let folder = |path: &str| path.rsplit_once('/').map(|(folder, _)| folder.to_owned());
+    let mut found = folder(main.0)?;
+    for stop in reached {
+        while inside(&found, &stop.path).is_none() {
+            found = folder(&found)?;
+        }
+    }
+    Some(found)
+}
+
+/// The folders at the top that answer addresses outside the frame: `4 URLs`.
+pub(super) fn other_programs(
+    starts: &[&RouteStart],
+    home: &str,
+    frame: &str,
+) -> BTreeMap<String, String> {
+    let mut tops: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    for start in starts {
+        let answer = start.to.as_ref().map_or(&start.place.path, |to| &to.path);
+        if inside(frame, answer).is_none()
+            && let Some((top, _)) = inside(home, answer).and_then(|own| own.split_once('/'))
+        {
+            tops.entry(top).or_default().insert(path_of(&start.label));
+        }
+    }
+    let words =
+        |(top, urls): (&str, BTreeSet<&str>)| (top.to_owned(), count(urls.len(), "URL", "URLs"));
+    tops.into_iter().map(words).collect()
 }
 
 /// Writes on each way in which URLs come in there.

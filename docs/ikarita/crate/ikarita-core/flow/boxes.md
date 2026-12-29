@@ -29,6 +29,8 @@ None.
 - [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/boxes.rs:10`](../../../../../crates/core/src/flow/boxes.rs#L10)
 - [module `ikarita-core::flow::ways`](ways.md) · approximate · `use` line · [`crates/core/src/flow/boxes.rs:11`](../../../../../crates/core/src/flow/boxes.rs#L11)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [module `ikarita-core::flow::facts`](facts.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/facts.rs:13`](../../../../../crates/core/src/flow/facts.rs#L13)

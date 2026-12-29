@@ -52,7 +52,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 19 parts inside, 8 related parts outside and 86 relations.
+This part has 19 parts inside, 8 related parts outside and 87 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -82,11 +82,11 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::flow::layout`](flow/layout.md) · The places of a flow (33c, "The form"): `src/` with its three columns, the pages with the files for the browser at the right, the quiet boxes, and the stores and the services below. · uses 5, used by 4
 - [module `ikarita-core::flow::level`](flow/level.md) · The level of an App with a flow (33c): its boxes, and the lines between them. · uses 7, used by 1
 - [module `ikarita-core::flow::pages`](flow/pages.md) · The folder of the pages with its rows (33c). · uses 2, used by 2
-- [module `ikarita-core::flow::ways`](flow/ways.md) · Finds where a request comes in: the files that put addresses into an app that a program starts, each with its own URLs and the way in that it starts too. · uses 3, used by 2
+- [module `ikarita-core::flow::ways`](flow/ways.md) · Finds where a request comes in: the files that put addresses into an app that a program starts, each with its own URLs and the way in that it starts too. · uses 4, used by 2
 
 ### Row 5
 
-- [module `ikarita-core::flow::asks`](flow/asks.md) · Who asks whom in `src/` (33c, D834): from the steps of the requests, not from the `use` lines. · uses 2, used by 3
+- [module `ikarita-core::flow::asks`](flow/asks.md) · Who asks whom in `src/` (33c, D834): from the steps of the requests, not from the `use` lines. · uses 2, used by 4
 - [module `ikarita-core::flow::browser`](flow/browser.md) · Finds the folders of scripts, styles and pictures that a request picture shows beside the pages. · uses 3, used by 1
 - [module `ikarita-core::flow::more`](flow/more.md) · The helpers that the picture has room for (33c): the ones that the most parts use, then `+N more`. · uses 3, used by 1
 - [module `ikarita-core::flow::source`](flow/source.md) · The folder of the code of an App, and the box that holds each path in it: `src/`, or the folder of a module whose code is in several folders. · uses 1, used by 8

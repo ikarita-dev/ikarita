@@ -34,7 +34,7 @@ None.
 - [module `ikarita-core::flow::module`](module.md) · approximate · `use` line · [`crates/core/src/flow/module.rs:12`](../../../../../crates/core/src/flow/module.rs#L12)
 - [module `ikarita-core::flow::more`](more.md) · approximate · `use` line · [`crates/core/src/flow/more.rs:10`](../../../../../crates/core/src/flow/more.rs#L10)
 - [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/texts.rs:7`](../../../../../crates/core/src/flow/texts.rs#L7)
-- [module `ikarita-core::flow::ways`](ways.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:9`](../../../../../crates/core/src/flow/ways.rs#L9)
+- [module `ikarita-core::flow::ways`](ways.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:10`](../../../../../crates/core/src/flow/ways.rs#L10)
 
 Indirect: 10 more parts, through the parts above.
 

@@ -18,7 +18,7 @@ The description file:
 
 > Finds where a request comes in: the files that put addresses into an app that a program starts, each with its own URLs and the way in that it starts too.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit d25f962.
+Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit d25f962. The code changed after this text.
 
 The doc comment:
 
@@ -32,8 +32,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:7`](../../../../../crates/core/src/flow/ways.rs#L7)
-- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:9`](../../../../../crates/core/src/flow/ways.rs#L9)
-- [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:10`](../../../../../crates/core/src/flow/ways.rs#L10)
+- [module `ikarita-core::flow::asks`](asks.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:9`](../../../../../crates/core/src/flow/ways.rs#L9)
+- [module `ikarita-core::flow::source`](source.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:10`](../../../../../crates/core/src/flow/ways.rs#L10)
+- [module `ikarita-core::flow::texts`](texts.md) · approximate · `use` line · [`crates/core/src/flow/ways.rs:11`](../../../../../crates/core/src/flow/ways.rs#L11)
 
 ## Used by
 
@@ -47,6 +48,7 @@ Indirect: 2 more parts, through the parts above.
 ```mermaid
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
+  crate__ikarita_core__flow__asks["module asks"]
   crate__ikarita_core__flow__boxes["module boxes"]
   crate__ikarita_core__flow__facts["module facts"]
   crate__ikarita_core__flow__source["module source"]
@@ -55,6 +57,7 @@ flowchart TB
   crate__ikarita_core__flow__boxes -.-> crate__ikarita_core__flow__ways
   crate__ikarita_core__flow__facts -.-> crate__ikarita_core__flow__ways
   crate__ikarita_core__flow__ways -.-> crate__ikarita_model
+  crate__ikarita_core__flow__ways -.-> crate__ikarita_core__flow__asks
   crate__ikarita_core__flow__ways -.-> crate__ikarita_core__flow__source
   crate__ikarita_core__flow__ways -.-> crate__ikarita_core__flow__texts
   classDef this stroke-width:3px

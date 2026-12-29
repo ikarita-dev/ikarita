@@ -17,7 +17,7 @@ use super::outside::sends_mail;
 use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
 use super::texts::{path_of, store_word, summary, tops};
-use super::ways::{answered, name_ways, ways};
+use super::ways::{answered, main_folder, name_ways, other_programs, ways};
 use crate::request::app_of;
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
@@ -43,6 +43,12 @@ pub(super) fn flow(
         // No folder for the code.
         return None;
     }
+    // A reader that knows the ways in: the folder with the code of the main
+    // one (33k).
+    let inner = main_folder(&app.name, &reader.facts.ways_in, starts, graph);
+    let inner = inner.filter(|own| is_module && inside(folder, own).is_some());
+    let is_inner = inner.is_some();
+    let folder = inner.as_deref().unwrap_or(folder);
     let is_code = |path: &str| ending_of(path) == ending;
     let below = |path: &str, folder: &str| inside(folder, path).is_some();
     let files: Vec<&str> = listed.reasons.keys().map(String::as_str).collect();
@@ -254,7 +260,10 @@ pub(super) fn flow(
 
     // 5. The words of the folders at the top.
     let outside = found.outside.into_iter().filter(|(path, _)| is_code(path));
-    let tops = tops(outside, home);
+    let mut tops = tops(outside, home);
+    if is_inner {
+        tops.extend(other_programs(starts, home, folder));
+    }
     let mut limits = reader.facts.not_followed.iter();
     let has_gap = limits.any(|own| own.app == app.name && !own.gaps.is_empty());
     let summary = summary(starts, has_gap, all_tables.len(), direct.len());
@@ -283,7 +292,11 @@ pub(super) fn flow(
         let held = statics.iter().filter(held);
         homes.extend(held.map(|part| (part.name.clone(), browser.part.clone())));
     }
-    let (name, held) = if is_module {
+    let (name, held) = if is_inner {
+        let seen = files.iter().copied().filter(|path| !is_left(path));
+        let held = held(seen, home, [].iter(), |path| below(path, folder));
+        (format!("{}/", inside(home, folder).unwrap_or(folder)), held)
+    } else if is_module {
         taken.extend(browsers.iter().map(|own| own.path.clone()));
         let is_drawn = |path: &str| {
             taken.iter().any(|own| below(path, own)) || code.binary_search(&path).is_ok()
