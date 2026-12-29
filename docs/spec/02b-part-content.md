@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:51:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -275,7 +275,7 @@ The general entries of v0 are always present. No reader gives them:
 | `a static folder that a configuration of the framework moves` | D509 |
 | `pages that show a content folder through more than 6 steps, or with no line of the map` | D509 |
 
-From `0.1.0-alpha.56`, `SQL tables`, `the difference between a read and a write` and `the path of a
+From `0.1.0-alpha.57`, `SQL tables`, `the difference between a read and a write` and `the path of a
 request in an app of a framework other than …` (D45, D782, D889, D920) are no general entries any
 more. The core adds only what is true for the apps of the repository, from
 `crates/core/src/frameworks.rs` ([39b](/spec/39b-your-stack.md), D1130).

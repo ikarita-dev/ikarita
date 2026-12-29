@@ -147,17 +147,20 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.56`
-
-**The site works on a phone.** The bar has a button `Menu` with each link: the map, share, the examples and GitHub too.
+## New since `0.1.0-alpha.55`
 
 **Your routes or tables are not on the map?** [One page](https://ikarita.dev/docs/not-on-the-map) has six steps to find
 out why. The first page of the map also says it for more cases, for example a table that no `CREATE TABLE` makes.
 
+**The list of what is missing is about your own app.** Before, each map had the same lines, also when they were wrong for
+it.
+
+**The site works on a phone.** The bar has a button `Menu` with each link: the map, share, the examples and GitHub too.
+
+**The picture shows faster:** 250 ms and not 280 ms, on a slow computer.
+
 **The map of a pull request comment is clearer.** It says that it counts boxes, and it names the branch:
 `Boxes in this picture, compared with main (d92992e).`
-
-**The picture shows faster:** 249 ms and not 280 ms, on a slow computer.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 

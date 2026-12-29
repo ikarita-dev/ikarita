@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 ## Question
@@ -878,9 +878,22 @@ Docs have a page for it (D1137), and the site has a menu in a narrow window (D11
 says what it counts and names the branch (D1133, D1134). The page reads the code of the cards after the first picture
 (D1142). The owner asked for the menu; the lead decided the others, and the owner has not confirmed them. The release adds
 no crate. The map data keeps format 10 and the snapshot version 21. The style and the script of a local page have
-222 471 of 224 000 bytes.
+222 498 of 224 000 bytes. It has all of `0.1.0-alpha.56`, which was not published.
 
-The release `0.1.0-alpha.56` is prepared on `release/0.1.0-alpha.56`, on 2026-12-29; nothing is published. The first page
+**The release `0.1.0-alpha.56` is not published, and it never will be** (D1143): no tag, no crate, no GitHub Release. All of
+it is in `0.1.0-alpha.57`. The commit is bcb9d29c9, on `release/0.1.0-alpha.56`. The test of the first picture
+(`speed.spec.js:49`, limit 300 ms on the normal machine) was red in two of three rounds:
+
+| Run | Attempt | First picture | Result |
+| --- | --- | --- | --- |
+| `development`, 52543106252 | 1 | 304 ms | red |
+| `development`, 52543106252 | 2 | under 300 ms | green; `test (macos-15)` got no machine |
+| `development`, 52543106252 | 7 | - | all 14 jobs green |
+| `main`, 52567803288 | 1 | 328 ms (page 176.9 ms, reference page 136.3 ms) | red |
+
+The page had come near to the limit in many small steps, the largest one in `0.1.0-alpha.49`. The repair is D1142.
+
+What it had: the first page
 of a map has the limits of its own apps (D1130), a test proves the table of the frameworks (D1131), and a double click
 is two clicks on one row (D1132): [39b](/spec/39b-your-stack.md). The lead decided the three; the owner has not
 confirmed them. The release adds no crate. The map data keeps format 10 and the snapshot version 21. The page that `open`

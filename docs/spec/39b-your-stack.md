@@ -1,15 +1,15 @@
 ---
 type: Spec
 title: "ikarita spec 39b — your stack: the truth about tables, a table of the frameworks that a test proves, and the open questions"
-description: "Parts 1 and 2 are built for 0.1.0-alpha.56, not published: the map says for its own app only what it does not look for in tables and requests (I45). The table of the frameworks comes from the code, and an example repository proves each answer (I46). The questions that a person with each stack still has after its page of the Docs, the most important ones first."
+description: "Parts 1 and 2 are built, in 0.1.0-alpha.57, not published yet: the map says for its own app only what it does not look for in tables and requests (I45). The table of the frameworks comes from the code, and an example repository proves each answer (I46). The questions that a person with each stack still has after its page of the Docs, the most important ones first."
 tags: [ikarita, spec, site, docs, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 ---
 
 The second step of the Docs ([39a](/spec/39a-two-doors.md) was the first), with
 I45 and I46 of the [initiatives](/initiatives.md). Parts 1 and 2 are
-built on `docs/your-stack` for `0.1.0-alpha.56`; part 3 has no text yet. The lead decided D1130 and D1131. The
+built on `docs/your-stack`, in `0.1.0-alpha.57` (`0.1.0-alpha.56` was never published, D1143); part 3 has no text yet. The lead decided D1130 and D1131. The
 owner has not confirmed them.
 
 | Part | What the reader gets | Size | Bytes of page code |

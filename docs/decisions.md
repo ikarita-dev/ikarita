@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -968,6 +968,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1137 | 2026-12-29 | **"My routes or my tables are not there" is one page of the Docs** ([39b](/spec/39b-your-stack.md)), `/docs/not-on-the-map`, the first one in "When something is wrong". Each page of a stack and the page of the problems link to it. **Decided by the lead; the owner has not confirmed it.** |
 | D1138 | 2026-12-29 | **In a narrow window the bar of the site has the name, `Menu` and `Install`** ([39a](/spec/39a-two-doors.md)). The owner saw on a real phone that `The map`, `Share` and `GitHub` had no place there. The menu has each link of the wide bar and `Examples`. `Guide` and `Docs` are only in the menu: two links beside two buttons are too much at 320 px. This changes D1127 for a window of 860 px or less. |
 | D1142 | 2026-12-30 | **The page reads the code that the first picture does not need after the first picture** ([12g](/spec/12g-page-grounds-tests.md)). The time of the first picture of `example-fleet` grew a little in many releases: 280 ms on the normal machine, and one CI was at 304 ms, over the limit of 300 ms of D339. The largest step was `0.1.0-alpha.49`, where the first picture became the app itself (D1085). The code of the cards, the ways, the marks and the legend is now in a block that the page starts after the first frame or before the first action. When that block does not start, the page says so and shows no map. The dots of the stage no longer change a CSS variable that every element inherits. The page takes 249 ms, 0.96 of the reference page (before: 1.08). The limit, the reference page and the test stay. The view of the share service stays one script. Proposed by the lead; the owner has not confirmed it. |
+| D1143 | 2026-12-30 | **A red speed test is not run again to get a green one: the page gets faster** ([21](/build/tickets/21-release.md)). `0.1.0-alpha.56` was red on `development` with 304 ms, then green at the second try, and red on `main` with 328 ms; the limit is 300 ms (D339). A page near the limit is green or red by the machine, so a new try says nothing about the page. The version is not published: no tag, no crate. Its content is in `0.1.0-alpha.57`, whose page takes 250 ms (D1142). A job that got no machine can still run again. Decided by the lead; the owner has not confirmed it. |
 
 # Notes
 
