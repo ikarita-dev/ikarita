@@ -81,7 +81,7 @@ In the order of the number of people that I expect, which is not measured:
 10. Laravel with the models directly in `app/`: no box, with no word about it.
 
 A text can help for each of them, because the person can check it in a minute. The lead chose a line of the
-map for 1, 2, 4 and 5 in `0.1.0-alpha.57` (the draft 39d), and only the text for the others. The owner has not confirmed it.
+map for 1, 2, 4 and 5 in `0.1.0-alpha.57` (the draft [39d](/spec/39d-nothing-silent.md)), and only the text for the others. The owner has not confirmed it.
 
 # What the text of `0.1.0-alpha.57` can say
 
