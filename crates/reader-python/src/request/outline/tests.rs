@@ -142,15 +142,14 @@ fn the_names_of_a_with_a_for_and_a_lambda() {
             ("c", false),
             ("", false),
             ("t", true),
-            ("n", true),
-            ("k", true),
+            ("n", false),
+            ("k", false),
             ("m", false)
         ]
     );
-    assert_eq!(
-        f.binds[3].1,
-        Bind::Each(Ex::List(vec![text("x", 5), text("y", 5)]))
-    );
+    // The item of a row: no code writes such an expression.
+    assert!(matches!(&f.binds[3].1, Bind::Value(Some(Ex::Index(_, at)), None) if at.len() == 1));
+    assert!(matches!(&f.binds[4].1, Bind::Value(Some(Ex::Index(_, at)), None) if at.len() == 2));
     assert_eq!(f.gives, [name("m")]);
     let Ex::Call(read) = &f.runs[4] else {
         panic!("{:?}", f.runs);

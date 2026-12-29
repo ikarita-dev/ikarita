@@ -152,9 +152,9 @@ impl Graph<'_, '_> {
 }
 
 /// For each App and framework, its app when it has only one.
-type OnlyApps = HashMap<(usize, &'static str), Option<Object>>;
+pub(crate) type OnlyApps = HashMap<(usize, &'static str), Option<Object>>;
 
-fn only_apps(look: &Look<'_>, kept: &[&str]) -> OnlyApps {
+pub(crate) fn only_apps(look: &Look<'_>, kept: &[&str]) -> OnlyApps {
     let mut found = OnlyApps::new();
     for path in kept {
         for set in look.file(path).map_or(&[][..], |file| &file.web.sets) {

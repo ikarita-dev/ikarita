@@ -8,10 +8,14 @@ use crate::{facts, run};
 fn facts_of(files: &[(&str, &str)]) -> Facts {
     let mut files = files.to_vec();
     files.push(("requirements.txt", "fastapi\n"));
+    facts_in(&files)
+}
+
+fn facts_in(files: &[(&str, &str)]) -> Facts {
     let mut paths: Vec<String> = files.iter().map(|(path, _)| (*path).to_owned()).collect();
     paths.sort();
     let repo = Repo::new(&paths);
-    let mut code = PyFiles::in_memory(&files);
+    let mut code = PyFiles::in_memory(files);
     let run = run::run(&repo, &mut code).expect("a run");
     facts::facts(&repo, &run, &code).expect("the facts")
 }
@@ -283,4 +287,163 @@ fn an_app_that_no_program_starts_says_it() {
     let mut entries = facts.not_looked_for.iter();
     let own = entries.find(|own| own.text == super::NO_PROGRAM);
     assert_eq!(own.and_then(|own| own.place.as_ref()?.line), Some(2));
+}
+
+/// The tables of `GET /` of one file.
+fn tables_of(code: &str) -> Vec<String> {
+    let start = "from fastapi import FastAPI\napp = FastAPI()\n";
+    let schema = "CREATE TABLE a (id INT);\nCREATE TABLE b (id INT);\nCREATE TABLE c (id INT);\n";
+    let facts = facts_of(&[
+        ("main.py", &format!("{start}{code}")),
+        ("schema.sql", schema),
+    ]);
+    let all = facts.tables.iter();
+    let mut found: Vec<String> = all.map(|own| own.table.clone()).collect();
+    found.extend(facts.open_queries.iter().map(|_| "?".to_owned()));
+    found.sort();
+    found.dedup();
+    found
+}
+
+#[test]
+fn a_function_in_a_list_is_a_step_only_when_the_code_calls_the_item() {
+    let steps = "def one(c): c.run('SELECT * FROM a')\ndef two(c): c.run('SELECT * FROM b')\n";
+    let home = "@app.get('/')\ndef home(kind):\n";
+    let cases = [
+        ("SAFE = {one, two}\n", "    return kind in SAFE\n", &[][..]),
+        (
+            "ALL = [one, two]\n",
+            "    for run in ALL: run(1)\n",
+            &["a", "b"],
+        ),
+        (
+            "",
+            "    all = [('x', one)]\n    for name, run in all:\n        run(1)\n",
+            &["a"],
+        ),
+        (
+            "BY = {'x': ('X', one), 'y': ('Y', two)}\n",
+            "    name, run = BY[kind]\n    run(1)\n",
+            &["a", "b"],
+        ),
+        ("BY = {'y': two}\n", "    BY[kind](1)\n", &["b"]),
+        (
+            "BY = {'x': ('X', one)}\n",
+            "    all = [BY[kind]]\n    for at, (name, run) in enumerate(all, 1): run(1)\n",
+            &["a"],
+        ),
+        (
+            "BY = {'x': one, 'y': two}\n",
+            "    for name, run in BY.items(): run(1)\n",
+            &["a", "b"],
+        ),
+        (
+            "",
+            "    run = one if kind else two\n    run(1)\n",
+            &["a", "b"],
+        ),
+    ];
+    for (top, body, expected) in cases {
+        let code = format!("{steps}{top}{home}{body}");
+        assert_eq!(tables_of(&code), expected, "{code}");
+    }
+}
+
+#[test]
+fn the_text_of_a_query_in_each_form() {
+    let home = "@app.get('/')\ndef home(kind, c):\n";
+    let cases = [
+        (
+            "Q = 'SELECT * FROM a'\n",
+            "    c.run(Q + ' JOIN b')\n",
+            &["a", "b"][..],
+        ),
+        (
+            "",
+            "    for t in ('a', 'b'): c.run(f'DELETE FROM {t}')\n",
+            &["a", "b"],
+        ),
+        (
+            "",
+            "    c.run('SELECT * FROM a' + (' JOIN b' if kind else ''))\n",
+            &["a", "b"],
+        ),
+        ("", "    c.run(f'SELECT * FROM {kind}')\n", &["?"]),
+        ("", "    c.run('SELECT * FROM %s' % 'a')\n", &["a"]),
+        ("", "    c.run('SELECT * FROM {}'.format(kind))\n", &["?"]),
+        (
+            "",
+            "    c.run('WITH b AS (SELECT * FROM a) SELECT * FROM b')\n",
+            &["a"],
+        ),
+        (
+            "",
+            "    part = 'EXISTS (SELECT 1 FROM a)'\n    c.run(part)\n",
+            &["a"],
+        ),
+        ("", "    c.run('SELECT * FROM other_app')\n", &[]),
+        ("", "    'Select a row from a list, from b'\n", &[]),
+        (
+            "def q(): return 'SELECT * FROM a'\n",
+            "    c.run(q())\n",
+            &["a"],
+        ),
+    ];
+    for (top, body, expected) in cases {
+        let code = format!("{top}{home}{body}");
+        assert_eq!(tables_of(&code), expected, "{code}");
+    }
+}
+
+#[test]
+fn a_router_of_a_list_comes_in_at_the_one_app() {
+    let facts = facts_of(&[
+        (
+            "web/main.py",
+            "from fastapi import FastAPI\nfrom .all import ROUTERS\napp = FastAPI()\nfor own in ROUTERS:\n    app.include_router(own.router)\n",
+        ),
+        (
+            "web/all.py",
+            "from . import a\nROUTERS = [Spec(a.router)]\n",
+        ),
+        (
+            "web/a.py",
+            "from fastapi import APIRouter\nrouter = APIRouter()\n@router.get('/x')\ndef x(): pass\n",
+        ),
+        ("run.sh", "uvicorn web.main:app\n"),
+    ]);
+    assert_eq!(starts(&facts), ["GET /…/x in web/main.py to web/a.py:x"]);
+    assert_eq!(ways(&facts), ["web/main.py runs -"]);
+}
+
+/// Prints the path of the requests of a repository on the disk, to read it
+/// against the code: `PATH_OF=<folder> cargo test -p … the_path_of -- --ignored
+/// --nocapture`.
+#[test]
+#[ignore = "a person reads what it prints"]
+fn the_path_of_a_repository() {
+    let root = std::path::PathBuf::from(std::env::var("PATH_OF").expect("PATH_OF"));
+    let list = std::process::Command::new("git")
+        .args(["ls-files"])
+        .current_dir(&root)
+        .output()
+        .expect("git");
+    let list = String::from_utf8(list.stdout).expect("UTF-8");
+    let texts: Vec<(&str, String)> = list
+        .lines()
+        .filter_map(|path| Some((path, std::fs::read_to_string(root.join(path)).ok()?)))
+        .collect();
+    let files: Vec<(&str, &str)> = texts.iter().map(|own| (own.0, own.1.as_str())).collect();
+    let facts = facts_in(&files);
+    let print = |word: &str, all: Vec<String>| all.iter().for_each(|own| println!("{word} {own}"));
+    print("WAY", ways(&facts));
+    print("START", starts(&facts));
+    print("STEP", steps(&facts));
+    print("TABLE", tables(&facts));
+    for own in &facts.open_queries {
+        println!("OPEN {} {:?}", short(&own.from), own.place);
+    }
+    for own in &facts.not_looked_for {
+        println!("ENTRY {} {:?}", own.text, own.place);
+    }
 }

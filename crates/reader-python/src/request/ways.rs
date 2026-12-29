@@ -65,6 +65,8 @@ pub(super) struct Ways<'c, 'r> {
     pub code: &'c Code<'r>,
     pub calls: &'c Calls<'r>,
     pub included: &'c [Included],
+    /// The app of each App that has only one.
+    pub only: HashMap<usize, Option<Object>>,
 }
 
 /// True for the name of what makes an app.
@@ -115,6 +117,12 @@ impl<'r> Ways<'_, 'r> {
             let kind = maker.and_then(|call| kind(look, &added.to.path, call));
             if way.app.is_none() && kind == Some(Kind::FastApi) {
                 way.app = Some(added.to.clone());
+            } else if let Some(Some(app)) = self.only.get(&look.app(&added.to.path))
+                && kind == Some(Kind::Router)
+            {
+                // A list of routers puts it in the one app that there is.
+                way.files = BTreeSet::from([app.path.clone()]);
+                way.app = Some(app.clone());
             }
         }
         seen.pop();

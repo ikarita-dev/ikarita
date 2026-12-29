@@ -22,7 +22,10 @@ pub(crate) use outline::{Outline, outline};
 
 use crate::entries::entry as own_entry;
 use crate::look::Look;
-use crate::routes::{Included, Route, web::FASTAPI};
+use crate::routes::{
+    Included, Route,
+    web::{FASTAPI, only_apps},
+};
 use code::{Code, Id};
 use outline::Ex;
 use reach::Reach;
@@ -90,6 +93,11 @@ pub(crate) fn request_facts<'r>(
         code: &code,
         calls: &calls,
         included,
+        only: only_apps(look, kept)
+            .into_iter()
+            .filter(|((_, pattern), _)| *pattern == FASTAPI)
+            .map(|((app, _), only)| (app, only))
+            .collect(),
     };
     let reach = Reach {
         code: &code,

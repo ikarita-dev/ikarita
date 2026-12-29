@@ -26,7 +26,7 @@ None.
 
 - [module `ikarita-reader-python::look`](../look.md) · approximate · `use` line · [`crates/reader-python/src/request/code.rs:8`](../../../../../crates/reader-python/src/request/code.rs#L8)
 - [module `ikarita-reader-python::request::depends`](depends.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/code/types.rs:105`](../../../../../crates/reader-python/src/request/code/types.rs#L105)
-- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-python/src/request/code.rs:7`](../../../../../crates/reader-python/src/request/code.rs#L7)
+- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/request/code.rs:7`](../../../../../crates/reader-python/src/request/code.rs#L7)
 - [module `ikarita-reader-python::resolve`](../resolve.md) · approximate · `use` line · [`crates/reader-python/src/request/code.rs:9`](../../../../../crates/reader-python/src/request/code.rs#L9)
 
 Indirect: 1 more part, through the parts above.
@@ -68,16 +68,18 @@ flowchart TB
 
 ## Inside
 
-This part has 2 parts inside, 2 related parts outside and 3 relations.
+This part has 3 parts inside, 2 related parts outside and 4 relations.
 
 ```mermaid
 flowchart TB
   crate__ikarita_reader_python__request__depends["module depends"]:::outside
   crate__ikarita_reader_python__request__outline["module outline"]:::outside
   subgraph crate__ikarita_reader_python__request__code ["module code"]
+    crate__ikarita_reader_python__request__code__items["module items"]
     crate__ikarita_reader_python__request__code__member["module member"]
     crate__ikarita_reader_python__request__code__types["module types"]
   end
+  crate__ikarita_reader_python__request__code__items -.-> crate__ikarita_reader_python__request__outline
   crate__ikarita_reader_python__request__code__member -.-> crate__ikarita_reader_python__request__outline
   crate__ikarita_reader_python__request__code__types -.-> crate__ikarita_reader_python__request__depends
   crate__ikarita_reader_python__request__code__types -.-> crate__ikarita_reader_python__request__outline
@@ -88,5 +90,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-reader-python::request::code::items`](code/items.md) · The items of a list, of a dictionary and of their rows: `for name, run in STEPS`, `HANDLERS[kind]`. · uses 1, used by 0
 - [module `ikarita-reader-python::request::code::member`](code/member.md) · The member of a value: `store.save`, `self.db.write`. · uses 1, used by 0
 - [module `ikarita-reader-python::request::code::types`](code/types.md) · The class of an object, from a written type, a call or `__init__`. · uses 2, used by 0

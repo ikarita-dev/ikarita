@@ -8,6 +8,7 @@ use super::outline::{Bind, Call, Class, Ex, Function, Outline};
 use crate::look::Look;
 use crate::resolve::Spot;
 
+mod items;
 mod member;
 mod types;
 

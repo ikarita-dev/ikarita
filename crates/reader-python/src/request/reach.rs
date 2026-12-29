@@ -152,12 +152,10 @@ impl<'r> Reach<'_, 'r> {
         }
         // `return wrapper`: the caller runs the function that is inside.
         for ex in &function.gives {
-            if let Some(Value::Function(to)) = code.value(ex, id, 0)
-                && to.file == id.file
-                && code.function(to).around == id.at
-            {
-                own.functions.insert(to);
-            }
+            let mut given = BTreeSet::new();
+            self.runs(ex, id, false, 0, &mut given);
+            let is_inside = |to: &Id| to.file == id.file && code.function(*to).around == id.at;
+            own.functions.extend(given.into_iter().filter(is_inside));
         }
         for (_, bind) in &function.binds {
             if let Bind::With(ex) = bind
@@ -192,10 +190,19 @@ impl<'r> Reach<'_, 'r> {
                 Ex::Call(call) => {
                     self.runs(&call.callee, id, true, 0, &mut own.functions);
                     let named = call.named.iter().map(|own| &own.1);
-                    for arg in call.args.iter().chain(named) {
+                    for arg in call.args.iter().chain(named.clone()) {
                         self.runs(arg, id, false, 0, &mut own.functions);
                     }
-                    front.extend(ex.inner());
+                    // `"… FROM {}".format(table)` is the text, not its start.
+                    if let Ex::Field(on, name) = &call.callee
+                        && name == "format"
+                        && matches!(**on, Ex::Text(..) | Ex::Sum(..))
+                    {
+                        self.sql(ex, id, call.line, &mut own);
+                        front.extend(call.args.iter().chain(named));
+                    } else {
+                        front.extend(ex.inner());
+                    }
                 }
                 ex => front.extend(ex.inner()),
             }
@@ -217,13 +224,7 @@ impl<'r> Reach<'_, 'r> {
             return;
         }
         let values = match ex {
-            Ex::Name(name) => {
-                let all = self.code.binds(name, scope);
-                match all.is_empty() {
-                    true => self.code.name(name, scope, 0).into_iter().collect(),
-                    false => all,
-                }
-            }
+            Ex::Name(name) => self.code.all_of(name, scope),
             Ex::Field(..) => self.code.value(ex, scope, 0).into_iter().collect(),
             Ex::Either(all) => {
                 for ex in all {
@@ -231,16 +232,25 @@ impl<'r> Reach<'_, 'r> {
                 }
                 return;
             }
+            // `HANDLERS[kind](…)`: each item that the code can call.
+            Ex::Index(..) if is_called => {
+                for (item, at) in self.code.items(ex, scope) {
+                    if !matches!(item, Ex::Index(..)) {
+                        self.runs(item, at, true, depth + 1, own);
+                    }
+                }
+                return;
+            }
             _ => return,
         };
         for value in values {
-            match &value {
+            match value.clone() {
                 Value::Function(id) => {
-                    own.insert(*id);
+                    own.insert(id);
                 }
                 Value::Class(class) if is_called => {
                     let start = ["__init__", "__post_init__"];
-                    own.extend(start.iter().filter_map(|name| self.method(*class, name)));
+                    own.extend(start.iter().filter_map(|name| self.method(class, name)));
                 }
                 Value::Bound(Bound {
                     value: Some(ex),
@@ -248,13 +258,15 @@ impl<'r> Reach<'_, 'r> {
                     each,
                     ..
                 }) => match ex {
-                    Ex::Name(_) | Ex::Field(..) | Ex::Either(_) if !each => {
-                        self.runs(ex, *scope, is_called, depth + 1, own);
+                    Ex::Name(_) | Ex::Field(..) | Ex::Either(_) | Ex::Index(..) if !each => {
+                        self.runs(ex, scope, is_called, depth + 1, own);
                     }
                     // `for step in (load, save): step(conn)`.
-                    Ex::List(all) if *each && is_called => {
-                        for ex in all {
-                            self.runs(ex, *scope, true, depth + 1, own);
+                    ex if each && is_called => {
+                        for (list, at) in self.code.items(ex, scope) {
+                            for item in list.inner() {
+                                self.runs(item, at, true, depth + 1, own);
+                            }
                         }
                     }
                     _ if is_called => own.extend(self.call_of(&value)),
@@ -364,12 +376,12 @@ impl<'r> Reach<'_, 'r> {
     /// The tables of a text, with the place of its code.
     fn sql(&self, ex: &'r Ex, scope: Id, line: u32, own: &mut Own) {
         if let Ex::Text(text, _) = ex
-            && !sql::is_sql(text)
+            && !is_sql(text)
         {
             return;
         }
         for text in self.code.texts(ex, scope) {
-            if !sql::is_sql(&text) {
+            if !is_sql(&text) {
                 continue;
             }
             let schema = self.schema();
@@ -393,4 +405,13 @@ impl<'r> Reach<'_, 'r> {
             }
         }
     }
+}
+
+/// True for a text that can be SQL, also for a part that has a whole query in
+/// it: `EXISTS (SELECT 1 FROM people WHERE …)`.
+fn is_sql(text: &str) -> bool {
+    sql::is_sql(text)
+        || text
+            .split_once("SELECT ")
+            .is_some_and(|(_, rest)| rest.contains("FROM "))
 }

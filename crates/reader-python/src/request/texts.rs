@@ -43,23 +43,14 @@ impl<'r> Code<'r> {
                 let all = all.iter().flat_map(|own| self.texts_in(own, scope, deep));
                 few(all.collect())
             }
-            Ex::Name(name) => {
-                let mut all = self.binds(name, scope);
-                if all.is_empty() {
-                    all.extend(self.of_file(scope.file, name, 0));
-                }
-                self.of_values(&all, deep)
-            }
+            Ex::Name(name) => self.of_values(&self.all_of(name, scope), deep),
             Ex::Field(..) => {
                 let own = self.value(ex, scope, 0);
                 self.of_values(&own.into_iter().collect::<Vec<_>>(), deep)
             }
             Ex::Call(call) => self.of_call(call, scope, deep),
             // `TABLES[kind]`: each text of the dictionary.
-            Ex::Index(on, _) => match self.items(on, scope, deep) {
-                Some(all) => all,
-                None => hole(),
-            },
+            Ex::Index(..) => self.of_items(ex, scope),
             Ex::Hole | Ex::List(_) | Ex::Many(_) => hole(),
         }
     }
@@ -81,38 +72,29 @@ impl<'r> Code<'r> {
                     scope,
                     each: true,
                     ..
-                }) => found.extend(self.items(ex, *scope, depth).unwrap_or_else(hole)),
+                }) => found.extend(self.of_list(ex, *scope)),
                 _ => found.extend(hole()),
             }
         }
         few(found)
     }
 
-    /// The texts of a list, when each item is a text.
-    fn items(&self, ex: &'r Ex, scope: Id, depth: usize) -> Option<Vec<String>> {
-        if depth > DEEPEST {
-            return None;
+    /// The texts of `for x in list`, when each item is a text.
+    fn of_list(&self, ex: &'r Ex, scope: Id) -> Vec<String> {
+        let mut found = Vec::new();
+        for (own, _) in self.items(ex, scope) {
+            match own {
+                Ex::List(all) => found.extend(all.iter()),
+                _ => return hole(),
+            }
         }
-        match ex {
-            Ex::List(all) => all
-                .iter()
-                .map(|own| match own {
-                    Ex::Text(text, _) => Some(text.clone()),
-                    _ => None,
-                })
-                .collect::<Option<Vec<String>>>()
-                .filter(|all| all.len() <= MOST),
-            Ex::Name(_) | Ex::Field(..) => match self.value(ex, scope, 0)? {
-                Value::Bound(Bound {
-                    value: Some(ex),
-                    scope,
-                    each: false,
-                    ..
-                }) => self.items(ex, scope, depth + 1),
-                _ => None,
-            },
-            _ => None,
-        }
+        fixed(&found)
+    }
+
+    /// The texts of an item of a list or of a dictionary.
+    fn of_items(&self, ex: &'r Ex, scope: Id) -> Vec<String> {
+        let all = self.items(ex, scope).into_iter();
+        fixed(&all.map(|own| own.0).collect::<Vec<_>>())
     }
 
     fn of_call(&self, call: &'r Call, scope: Id, depth: usize) -> Vec<String> {
@@ -141,6 +123,15 @@ impl<'r> Code<'r> {
         let all = gives.iter().flat_map(|ex| self.texts_in(ex, id, depth));
         few(all.collect())
     }
+}
+
+/// The texts of these expressions; a hole when one of them is no text.
+fn fixed(all: &[&Ex]) -> Vec<String> {
+    let texts = all.iter().map(|own| match own {
+        Ex::Text(text, _) => Some(text.clone()),
+        _ => None,
+    });
+    texts.collect::<Option<Vec<_>>>().map_or_else(hole, few)
 }
 
 /// Each text of the first list with each one of the second list after it.

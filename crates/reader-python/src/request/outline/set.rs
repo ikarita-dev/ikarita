@@ -73,9 +73,10 @@ impl Maker<'_> {
                             self.set(left, value, None);
                         }
                     }
-                    _ => {
-                        for left in names {
-                            self.set(left, Ex::Hole, None);
+                    // `name, run = STEPS[kind]`: an item of the value.
+                    value => {
+                        for (at, left) in names.into_iter().enumerate() {
+                            self.set(left, item(&value, at), None);
                         }
                     }
                 }
@@ -108,25 +109,62 @@ impl Maker<'_> {
             return;
         };
         let value = self.ex(right, 0);
+        let (value, counts) = rows(&value);
+        if counts {
+            // `for at, row in enumerate(ROWS)`.
+            if let [at, own] = children(left).as_slice() {
+                self.row(*at, &Ex::Hole);
+                self.row(*own, &row(value));
+            }
+        } else if node_kind(left) == "identifier" {
+            let bind = Bind::Each(value.clone());
+            self.bind(text(left, self.source), bind);
+        } else {
+            self.row(left, &row(value));
+        }
+    }
+
+    /// The names of one row: `name, run` or `at, (name, run)`.
+    fn row(&mut self, left: Node<'_>, value: &Ex) {
         if node_kind(left) == "identifier" {
-            self.bind(text(left, self.source), Bind::Each(value));
+            let bind = Bind::Value(Some(value.clone()), None);
+            self.bind(text(left, self.source), bind);
             return;
         }
-        // `for name, kind in (("a", 1), ("b", 2))`.
         for (at, own) in children(left).into_iter().enumerate() {
-            if node_kind(own) == "identifier" {
-                let column = match &value {
-                    Ex::List(rows) => rows
-                        .iter()
-                        .map(|row| match row {
-                            Ex::List(row) => row.get(at).cloned().unwrap_or_default(),
-                            _ => Ex::Hole,
-                        })
-                        .collect(),
-                    _ => vec![Ex::Hole],
-                };
-                self.bind(text(own, self.source), Bind::Each(Ex::List(column)));
-            }
+            self.row(own, &item(value, at));
         }
+    }
+}
+
+/// The list that a `for` goes through, and true when each row has a number or
+/// a key before it.
+fn rows(value: &Ex) -> (&Ex, bool) {
+    let Ex::Call(call) = value else {
+        return (value, false);
+    };
+    match (&call.callee, call.args.first()) {
+        (Ex::Name(name), Some(own)) => match name.as_str() {
+            "enumerate" => (own, true),
+            "list" | "reversed" | "set" | "sorted" | "tuple" => (own, false),
+            _ => (value, false),
+        },
+        (Ex::Field(on, name), None) if name == "items" => (on, true),
+        (Ex::Field(on, name), None) if name == "values" => (on, false),
+        _ => (value, false),
+    }
+}
+
+/// Any row of a list. No code writes it so.
+fn row(list: &Ex) -> Ex {
+    Ex::Index(Box::new(list.clone()), vec![Ex::Name("row".to_owned())])
+}
+
+/// The item of a value at a place: `value[at]`, with one hole more than the
+/// place. No code writes it.
+fn item(value: &Ex, at: usize) -> Ex {
+    match value {
+        Ex::Hole => Ex::Hole,
+        value => Ex::Index(Box::new(value.clone()), vec![Ex::Hole; at + 1]),
     }
 }
