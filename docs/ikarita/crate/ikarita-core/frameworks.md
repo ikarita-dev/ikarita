@@ -18,7 +18,7 @@ The description file:
 
 > Has the table of what the map gives for each framework, with the example repositories that prove it. The site shows it, so a person knows before the install what the map has for their app.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit 31c7852.
+Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit 31c7852. The code changed after this text.
 
 The doc comment:
 

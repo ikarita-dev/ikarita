@@ -147,6 +147,7 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         tables: request.tables,
         open_queries: request.open_queries,
         tables_made: request.tables_made,
+        all_tables: request.all_tables,
         functions: request.functions,
         not_followed: request.not_followed,
         way_limits: request.way_limits,

@@ -2,7 +2,7 @@ import sqlite3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS members (id INTEGER PRIMARY KEY, name TEXT);
-CREATE TABLE notes_v2 (id INTEGER PRIMARY KEY, body TEXT, author INTEGER);
+CREATE TABLE notes_v2 (id INTEGER PRIMARY KEY, body TEXT, author INTEGER REFERENCES members(id));
 CREATE TABLE reactions (note INTEGER, member INTEGER);
 CREATE TABLE marks (note INTEGER, member INTEGER);
 CREATE TABLE old_queue (id INTEGER);

@@ -2945,7 +2945,7 @@ const folderOf = (path) => path.slice(0, path.lastIndexOf('/') + 1) || './';
 
 const MANY = 6;
 
-function tableList(names, { uses }, items, world) {
+function tableList(names, { uses, answer }, items, world) {
   const written = new Set(items.find(({ kind }) => kind === 'writes')?.names.map(({ name }) => name));
   const tables = new Map();
   for (const { path, name } of uses) {
@@ -2962,6 +2962,7 @@ function tableList(names, { uses }, items, world) {
   }
   const last = (folder) => folder.split('/').slice(-2).join('/');
   const isAlone = (folder) => [...folders.keys()].filter((other) => last(other) === last(folder)).length === 1;
+  if (tables.size === 1 && tables.has(folderOf(answer.path || ''))) return div(null, strongNames([...folders.values()][0]));
   return ul('way-tables', [...folders].map(([folder, own]) => li(null, [
     span('way-names', [nameNode(world, folder, breakable(isAlone(folder) ? last(folder) : folder)), ': '], { title: folder }), strongNames(own),
   ])));
@@ -3096,6 +3097,7 @@ function wayBoxes(svg, way, places, world) {
   const isFrame = ({ box }) => box.matches('.open-folder');
   const holders = boxes.filter(({ part }) => part.role !== 'data' && part.role !== 'outside').sort((a, b) => isFrame(a) - isFrame(b) || pathOf(b.part).length - pathOf(a.part).length);
   const hidden = [];
+  const passed = new Set([...way.reached.keys()].map((path) => holders.find(({ part }) => holdsPath(part, world)(path))));
   const hasTables = (part) => part?.role === 'data' && (chooser(part) || places.boxes.some((place) => place.part === part.name && /^\d+( of \d+)? tables?$/m.test(place.text)));
   const asks = places.lines.filter(({ word, quiet, to }) => word && !quiet && hasTables(world.parts.get(to)));
   for (const { kind, uses, number, names = [] } of way.items) {
@@ -3117,11 +3119,11 @@ function wayBoxes(svg, way, places, world) {
     for (const own of boxes) {
       const is = own.part.name;
       const isOwn = isFrame(own) || pathOf(own.part) === own.part.code.path;
-      own.asks ||= asks.some(({ from }) => from === is) && (isOwn ? tables ? uses.map(({ path }) => path) : [] : [...way.reached.keys()]).some(holdsPath(own.part, world));
+      own.asks ||= asks.some(({ from }) => from === is) && (isOwn ? tables && uses.some(({ path }) => holdsPath(own.part, world)(path)) : passed.has(own));
       for (const { name } of names) if (tables ? (own.asks && !isOwn) || asks.some(({ to }) => to === is) : name === is) add(own, name);
     }
   }
-  return { on: boxes.filter(({ steps }) => steps.size > 0), hidden };
+  return { on: boxes.filter(({ steps }) => steps.size > 0), hidden, passed: [...passed].filter((own) => own && !isFrame(own) && !hasFiles(own.part)) };
 }
 
 const wayNumbers = (steps) => span('way-number', [...steps].join(' '));
@@ -3245,7 +3247,7 @@ function isSureLine(from, to, says, world) {
 function paintWay(svg, way, title, places, world) {
   svg.drawHidden?.();
   const holds = (name) => holdsPath(world.parts.get(name), world);
-  const { on, hidden } = wayBoxes(svg, way, places, world);
+  const { on, hidden, passed } = wayBoxes(svg, way, places, world);
   flag(svg, 'follows');
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
@@ -3283,6 +3285,11 @@ function paintWay(svg, way, title, places, world) {
   if (first) flag(pick(svg, '.request:not(.shared)'), 'off-way');
   const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
   for (const line of nodes(svg, '.request[data-part]')) flag(line, 'off-way', !sentBy.some(holds(line.dataset.part)));
+  for (const { box, steps } of passed) {
+    if (steps.size > 0) continue;
+    flag(box, 'passed');
+    sayBox(box, ', which this address passes');
+  }
   return { boxes: nodes(svg, '.box.on-way:not(.open-folder), .more-row.on-way'), lines: nodes(svg, '.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }
 

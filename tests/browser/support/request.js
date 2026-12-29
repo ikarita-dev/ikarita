@@ -19,6 +19,7 @@
 //   themselves, through the file that opens it, and two folders with more
 //   files than rows, 81 and 300 (33i).
 // - `payments`: this workshop when the payments are new, as on the site.
+// - `memos`: a FastAPI app that two programs start, and a second app (33k).
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
@@ -136,7 +137,7 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
-  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes']]) {
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes'], ['memos', 'python-request-board']]) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }

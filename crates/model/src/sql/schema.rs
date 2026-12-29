@@ -260,6 +260,13 @@ impl Schema {
         self.tables.remove(&name?.to_ascii_lowercase())
     }
 
+    /// Each table that there is now.
+    #[must_use]
+    pub fn names(&self) -> Vec<String> {
+        self.tables.values().map(|own| own.name.clone()).collect()
+    }
+
+    #[must_use]
     pub fn is_empty(&self) -> bool {
         self.tables.is_empty()
     }

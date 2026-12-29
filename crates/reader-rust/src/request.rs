@@ -63,6 +63,7 @@ pub(crate) struct RequestFacts {
     /// The tables that no `CREATE TABLE` makes, with their first query (39d).
     pub missing: BTreeMap<String, Place>,
     pub tables_made: Vec<TableMade>,
+    pub all_tables: Vec<String>,
     pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
     pub not_followed: Vec<NotFollowed>,
@@ -171,6 +172,9 @@ pub(crate) fn request_facts(
     }
     let reached = reach(&follower, front, &mut facts);
     facts.tables_made = tables_made(&facts.tables, schema);
+    if !facts.tables.is_empty() {
+        facts.all_tables = schema().names();
+    }
     let missing = std::mem::take(&mut facts.missing);
     facts.entries.extend(not_made(missing, files));
     let mut steps: BTreeSet<StepFact> = facts.steps.drain(..).collect();

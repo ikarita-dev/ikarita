@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T21:41:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:48:15+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -70,6 +70,8 @@ step (33i, D1088).
   `reads books`, `view.php`. With more than 3 tables, or with no room for the
   names, a box says `reads 5 tables`.
 - **The number on a box is the number of its step in the card.**
+- **A box of code that the address passes with no step** has its normal light, and no number and no line (D1146). A
+  folder of static files stays pale. The card has the files under `Other files that it passes`.
 - **A file whose folder has no box** is in the row of the file, or in the row
   `+n more` of the nearest frame: `books/show.blade.php`, or its last name
   when there is no room.

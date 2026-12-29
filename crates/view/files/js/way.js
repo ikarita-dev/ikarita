@@ -16,6 +16,8 @@ function wayBoxes(svg, way, places, world) {
   const isFrame = ({ box }) => box.matches('.open-folder');
   const holders = boxes.filter(({ part }) => part.role !== 'data' && part.role !== 'outside').sort((a, b) => isFrame(a) - isFrame(b) || pathOf(b.part).length - pathOf(a.part).length);
   const hidden = [];
+  // The nearest box of each file that the address passes.
+  const passed = new Set([...way.reached.keys()].map((path) => holders.find(({ part }) => holdsPath(part, world)(path))));
   // The lines that say the use of the store of the tables.
   const hasTables = (part) => part?.role === 'data' && (chooser(part) || places.boxes.some((place) => place.part === part.name && /^\d+( of \d+)? tables?$/m.test(place.text)));
   const asks = places.lines.filter(({ word, quiet, to }) => word && !quiet && hasTables(world.parts.get(to)));
@@ -39,11 +41,11 @@ function wayBoxes(svg, way, places, world) {
       const is = own.part.name;
       // An open folder and a file ask only with a query of their own.
       const isOwn = isFrame(own) || pathOf(own.part) === own.part.code.path;
-      own.asks ||= asks.some(({ from }) => from === is) && (isOwn ? tables ? uses.map(({ path }) => path) : [] : [...way.reached.keys()]).some(holdsPath(own.part, world));
+      own.asks ||= asks.some(({ from }) => from === is) && (isOwn ? tables && uses.some(({ path }) => holdsPath(own.part, world)(path)) : passed.has(own));
       for (const { name } of names) if (tables ? (own.asks && !isOwn) || asks.some(({ to }) => to === is) : name === is) add(own, name);
     }
   }
-  return { on: boxes.filter(({ steps }) => steps.size > 0), hidden };
+  return { on: boxes.filter(({ steps }) => steps.size > 0), hidden, passed: [...passed].filter((own) => own && !isFrame(own) && !hasFiles(own.part)) };
 }
 
 const wayNumbers = (steps) => span('way-number', [...steps].join(' '));
@@ -186,7 +188,7 @@ function isSureLine(from, to, says, world) {
 function paintWay(svg, way, title, places, world) {
   svg.drawHidden?.();
   const holds = (name) => holdsPath(world.parts.get(name), world);
-  const { on, hidden } = wayBoxes(svg, way, places, world);
+  const { on, hidden, passed } = wayBoxes(svg, way, places, world);
   flag(svg, 'follows');
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
@@ -233,5 +235,11 @@ function paintWay(svg, way, title, places, world) {
   if (first) flag(pick(svg, '.request:not(.shared)'), 'off-way');
   const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
   for (const line of nodes(svg, '.request[data-part]')) flag(line, 'off-way', !sentBy.some(holds(line.dataset.part)));
+  // A box that it only passes is not pale, and has no number and no line.
+  for (const { box, steps } of passed) {
+    if (steps.size > 0) continue;
+    flag(box, 'passed');
+    sayBox(box, ', which this address passes');
+  }
   return { boxes: nodes(svg, '.box.on-way:not(.open-folder), .more-row.on-way'), lines: nodes(svg, '.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }

@@ -160,6 +160,13 @@ pub(super) fn flow(
         }
     }
 
+    // The SQL of a reader does not say which App has a table: two Apps with
+    // requests have no number of all tables.
+    let is_only = starts.len() == reader.facts.starts.len();
+    let all = reader.facts.all_tables.iter().filter(|_| is_only);
+    let all = all.chain(all_tables.iter().copied());
+    let all = all.collect::<BTreeSet<_>>().len();
+
     // 3. The pages and the files for the browser.
     let served = |part: &Part| {
         let mut served = reader.facts.served.iter();
@@ -329,6 +336,7 @@ pub(super) fn flow(
         pages,
         browsers,
         tables: all_tables.len(),
+        all_tables: all,
         store_word: store_word(reads, writes).map(str::to_owned),
         tops,
         summary: summary.join(" · "),

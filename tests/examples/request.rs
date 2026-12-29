@@ -202,15 +202,17 @@ fn each_request_of_the_go_example_reaches_what_a_person_found_in_the_code() {
 /// Two programs start the board, and the reports are an app of their own.
 #[test]
 fn each_request_of_the_python_example_reaches_what_a_person_found_in_the_code() {
-    check(
-        &PythonReader,
-        "python-request-board",
-        &[
-            "board/src/board/server.py",
-            "board/src/board/space/app.py",
-            "reports/main.py",
-        ],
-    );
+    for example in ["python-request-board-before", "python-request-board"] {
+        check(
+            &PythonReader,
+            example,
+            &[
+                "board/src/board/server.py",
+                "board/src/board/space/app.py",
+                "reports/main.py",
+            ],
+        );
+    }
 }
 
 pub fn is_comment(line: &str) -> bool {

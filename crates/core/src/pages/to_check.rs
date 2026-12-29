@@ -127,7 +127,16 @@ pub(super) fn about(pages: &Pages, blocks: &mut Blocks) {
         return;
     }
     let limits = pages.reach.not_followed.iter();
-    let limits: BTreeSet<&str> = limits.map(|limit| limit.text.as_str()).collect();
+    let apps = limits.clone().map(|limit| &limit.app);
+    let is_one = apps.collect::<BTreeSet<_>>().len() == 1;
+    let texts: BTreeSet<&str> = limits.clone().map(|own| own.text.as_str()).collect();
+    let mut unread: Vec<String> = Vec::new();
+    for limit in limits {
+        // With two Apps, a person must see which one it is.
+        let label = pages.parts.get(&limit.app).map(|app| code_span(&app.label));
+        let place = label.filter(|_| !is_one);
+        unread.extend(limit.unread_in(place.as_deref().unwrap_or("this app")));
+    }
     let word = if pages.reach.can.is_empty() {
         "use"
     } else {
@@ -137,7 +146,8 @@ pub(super) fn about(pages: &Pages, blocks: &mut Blocks) {
         "A page with the section \"Addresses to check\" names the addresses that {word} its file: check them after a change of it."
     );
     let mut words = vec![first.as_str()];
-    words.extend(limits);
+    words.extend(texts);
+    words.extend(unread.iter().map(String::as_str));
     blocks.push("## Addresses to check");
     blocks.push(words.join(" "));
 }

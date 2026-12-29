@@ -17,16 +17,18 @@ pub(crate) enum Stack {
     Axum,
     /// net/http, chi, Gin, Echo and gorilla/mux.
     Go,
+    FastApi,
 }
 
 impl Stack {
-    pub const ALL: [Stack; 6] = [
+    pub const ALL: [Stack; 7] = [
         Stack::CakePhp,
         Stack::Laravel,
         Stack::Rails,
         Stack::Next,
         Stack::Axum,
         Stack::Go,
+        Stack::FastApi,
     ];
 
     /// The word before `app` in a sentence.
@@ -39,6 +41,7 @@ impl Stack {
             Stack::Next => "Next.js",
             Stack::Axum => "Axum",
             Stack::Go => "Go",
+            Stack::FastApi => "FastAPI",
         }
     }
 
@@ -51,7 +54,7 @@ impl Stack {
             }
             Stack::Rails => "which code of a Rails app reads a table, and which code writes it",
             Stack::Next => "tables of a Next.js app that do not come from Prisma or Drizzle",
-            Stack::Axum | Stack::Go => "tables that only a job or a command uses",
+            Stack::Axum | Stack::Go | Stack::FastApi => "tables that only a job or a command uses",
         }
     }
 
@@ -68,6 +71,7 @@ impl Stack {
             "net-http-route" | "chi-route" | "gin-route" | "echo-route" | "gorilla-mux-route" => {
                 Stack::Go
             }
+            "fastapi-route" => Stack::FastApi,
             _ => return None,
         })
     }

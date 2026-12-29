@@ -51,6 +51,7 @@ pub(crate) struct RequestFacts {
     pub starts: Vec<RouteStart>,
     pub steps: Vec<StepFact>,
     pub tables: Vec<TableFact>,
+    pub all_tables: Vec<String>,
     pub entries: Vec<NotLookedFor>,
     /// What the list of the addresses of a file can miss.
     pub can_miss: Option<String>,

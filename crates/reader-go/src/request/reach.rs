@@ -121,6 +121,9 @@ impl Reach<'_, '_, '_> {
                 place,
             })
             .collect();
+        if !facts.tables.is_empty() {
+            facts.all_tables = self.schema().names();
+        }
         let entries = entries.into_iter();
         let entries: Vec<NotLookedFor> = entries.map(|(text, own)| entry(text, own)).collect();
         facts.entries.extend(entries);

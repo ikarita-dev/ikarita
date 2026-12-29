@@ -12,9 +12,16 @@ fn unread(code: &str) -> (Vec<String>, Vec<String>) {
         panic!("one App: {:?}", facts.not_followed);
     };
     for words in &own.unread {
-        assert!(own.text.contains(words.as_str()), "{}", own.text);
+        let said = own.unread_in("this app").join(" ");
+        assert!(said.contains(&format!("In this app, {words}.")), "{said}");
     }
     let limits = facts.way_limits.expect("the limits of a way");
+    // The card names a library only when the code has one.
+    let said = limits
+        .left_out
+        .iter()
+        .any(|own| own.contains("the queries of"));
+    assert_eq!(said, !limits.builders.is_empty(), "{code}");
     (own.unread.clone(), limits.builders)
 }
 
@@ -70,5 +77,7 @@ fn an_app_says_nothing_about_the_library_of_another_one() {
         .map(|own| (own.app.as_str(), own.unread.len()))
         .collect();
     assert_eq!(all, [("python-app:one", 1), ("python-app:two", 0)]);
-    assert!(facts.way_limits.expect("limits").builders.is_empty());
+    let limits = facts.way_limits.expect("limits");
+    assert!(limits.builders.is_empty());
+    assert!(limits.left_out[0].contains("SQLModel, in the apps that use it"));
 }

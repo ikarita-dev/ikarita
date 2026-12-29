@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T04:24:49+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:48:15+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -79,7 +79,7 @@ the name of a folder, and today it draws no path of a request:
   serves more folders has a box for each one (D844).
 - **Below:** the stores and the outside services, in one row when the row is
   at most a quarter wider than the App (D848). The database says how many
-  tables a request can reach (D845). The server of an SMTP library has the
+  tables a request can reach (D845), and of how many: `36 of 37 tables` (D1145). The server of an SMTP library has the
   words `host in the settings` (D846).
 - Each other top folder is a quiet box with its reason (D759). When the
   repository has other Apps, the box of their top folder says so:

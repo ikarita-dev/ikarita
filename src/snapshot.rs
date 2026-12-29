@@ -200,7 +200,7 @@ struct Snapshot<'a> {
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     way_pieces: &'a [Option<String>],
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    not_followed: Vec<(&'a str, &'a str, &'a str)>,
+    not_followed: Vec<(&'a str, &'a str, String)>,
     /// The Apps whose routes can reach a file, and do not always do it
     /// (33c, D835).
     #[serde(skip_serializing_if = "Vec::is_empty")]

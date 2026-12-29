@@ -7,7 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{FactKind, Map, Relation, Role, StableName};
 
 use super::ends::find;
-use super::outside::{notes, service_word, sql_store};
+use super::outside::{notes, service_word, sql_store, table_words};
 use super::{Flow, FlowBox, FlowPicture, folder_box};
 use crate::build::CoreMap;
 use crate::levels::{Band, Level, LevelLine, PictureBox, RelationKey};
@@ -167,7 +167,7 @@ impl<'a> Maker<'a> {
         let mut facts = level.facts;
         facts.outside = outside.iter().filter(|item| !item.removed).count();
         let names: Vec<StableName> = outside.iter().map(|item| item.part.clone()).collect();
-        let notes = notes(map, &names, flow.tables);
+        let notes = notes(map, &names, table_words(flow.tables, flow.all_tables));
         all.extend(outside);
         all.sort_by(|a, b| a.part.cmp(&b.part));
         let is_quiet = |line: &Line| line.look.as_ref().is_none_or(|look| look.quiet);

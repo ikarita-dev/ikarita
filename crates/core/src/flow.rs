@@ -33,7 +33,7 @@ use crate::tree::TopFolder;
 
 pub(crate) use apps::flows;
 pub(crate) use level::with_flows;
-pub(crate) use outside::{is_sql, mail_notes, notes, service_word};
+pub(crate) use outside::{is_sql, mail_notes, notes, service_word, table_words};
 pub(crate) use places::places;
 pub use places::{FlowPlaces, SharedPlace};
 pub(crate) use texts::{NOT_READ, first_names, main_tables_of as main_tables, path_of, url_starts};
@@ -126,6 +126,8 @@ pub struct Flow {
     pub store_word: Option<String>,
     /// The number of the tables that a request can reach.
     pub tables: usize,
+    /// The number of all its tables.
+    pub all_tables: usize,
     /// The words of a folder at the top that a request reaches.
     pub tops: BTreeMap<String, String>,
     /// The counts of the line at the bottom.

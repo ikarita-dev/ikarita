@@ -14,10 +14,14 @@ pub type ReachData<'a> = Vec<(&'a str, [Vec<u32>; 2])>;
 /// `[app, ending, sentence]`: what the map does not follow in an App, for
 /// the code whose paths have this ending (33a).
 #[must_use]
-pub fn not_followed_data(reach: &Reach) -> Vec<(&str, &str, &str)> {
+pub fn not_followed_data(reach: &Reach) -> Vec<(&str, &str, String)> {
     let all = reach.not_followed.iter();
-    all.map(|item| (item.app.as_str(), &*item.ending, &*item.text))
-        .collect()
+    all.map(|item| {
+        let more = item.unread_in("this app").into_iter();
+        let words: Vec<String> = [item.text.clone()].into_iter().chain(more).collect();
+        (item.app.as_str(), &*item.ending, words.join(" "))
+    })
+    .collect()
 }
 
 /// The files that a route reaches: the numbers of the routes that are sure,

@@ -51,6 +51,7 @@ pub(crate) struct RequestFacts {
     pub tables: Vec<TableFact>,
     pub open_queries: Vec<OpenQuery>,
     pub tables_made: Vec<TableMade>,
+    pub all_tables: Vec<String>,
     pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
     pub not_followed: Vec<NotFollowed>,
@@ -176,6 +177,9 @@ pub(crate) fn request_facts<'r>(
     }
     let (_, missing) = reach.reach(around, &mut facts);
     facts.tables_made = schema::tables_made(&facts.tables, reach.schema());
+    if !facts.tables.is_empty() {
+        facts.all_tables = reach.schema().names();
+    }
     let paths = files.all.iter().map(String::as_str);
     let missing = sql::not_made(missing, "pyproject.toml", paths, files.read);
     facts.entries.extend(missing);

@@ -21,7 +21,11 @@ pub(crate) const NOT_READ: &str = "more are not read";
 
 /// The URLs of some starts, with the number of the files that have them.
 fn urls_of(starts: &[&RouteStart]) -> (String, String) {
-    let paths: BTreeSet<&str> = starts.iter().map(|own| path_of(&own.label)).collect();
+    // `/` of two programs is two URLs, as on their two boxes.
+    let paths = starts
+        .iter()
+        .map(|own| (own.way_in.as_str(), path_of(&own.label)));
+    let paths: BTreeSet<(&str, &str)> = paths.collect();
     let files: BTreeSet<&str> = starts.iter().map(|own| own.place.path.as_str()).collect();
     (
         count(paths.len(), "URL", "URLs"),

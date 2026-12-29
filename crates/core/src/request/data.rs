@@ -9,7 +9,7 @@ use ikarita_model::{CONFIG_FOLDER, Map, Part, Role, StableName, Station};
 
 use super::level::shown_lines;
 use super::{Item, Request, alone, app_of};
-use crate::flow::{main_tables, notes, service_word};
+use crate::flow::{main_tables, notes, service_word, table_words};
 use crate::levels::{Band, Level, PictureBox};
 use crate::run::ReaderFacts;
 use crate::served::at_or_above;
@@ -125,7 +125,7 @@ pub(super) fn notes_of(
         .iter()
         .filter(|item| item.outside || item.band == Band::Store);
     let ends: Vec<StableName> = ends.map(|item| item.part.clone()).collect();
-    notes(map, &ends, tables)
+    notes(map, &ends, table_words(tables, tables))
 }
 
 fn add(level: &mut Level, map: &Map, app: &Part, tables: &[Table]) {

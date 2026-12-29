@@ -154,20 +154,20 @@
 <section aria-labelledby="frameworks">
 <h2 id="frameworks"><a href="#frameworks">The table</a></h2>
 <div class="pan g-grid"><table class="g-table">
-<thead><tr><td></td><th scope="col">CakePHP, Laravel</th><th scope="col">Ruby on Rails</th><th scope="col">Next.js</th><th scope="col">Rust: Axum</th><th scope="col">Go: net/http, chi, Gin, Echo, gorilla/mux</th><th scope="col">Another framework</th></tr></thead>
+<thead><tr><td></td><th scope="col">CakePHP, Laravel</th><th scope="col">Ruby on Rails</th><th scope="col">Next.js</th><th scope="col">Rust: Axum</th><th scope="col">Go: net/http, chi, Gin, Echo, gorilla/mux</th><th scope="col">Python: FastAPI</th><th scope="col">Another framework</th></tr></thead>
 <tbody>
-<tr><th scope="row">The path of a request</th><td>yes</td><td>yes</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes</td><td>yes</td><td>no: a box for each top folder</td></tr>
-<tr><th scope="row">Addresses to check</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
-<tr><th scope="row">Which code can read or write a table</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>yes, with the tables of SQL text and GORM</td><td>no</td></tr>
-<tr><th scope="row">Follow one address</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
-<tr><th scope="row">Where and why the code changed</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes, without the way of a request</td></tr>
-<tr><th scope="row">Different now</th><td>yes</td><td>not yet</td><td>not yet</td><td>yes</td><td>not yet</td><td>no</td></tr>
-<tr><th scope="row">Where a table is made</th><td>yes, from the migrations and SQL files</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
-<tr><th scope="row">The columns of a table, and a query to copy</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
-<tr><th scope="row">The tables that a foreign key joins with a table</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>no</td></tr>
+<tr><th scope="row">The path of a request</th><td>yes</td><td>yes</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes</td><td>yes</td><td>yes</td><td>no: a box for each top folder</td></tr>
+<tr><th scope="row">Addresses to check</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Which code can read or write a table</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>yes, with the tables of SQL text and GORM</td><td>yes, with the tables of SQL text (not of SQLAlchemy, SQLModel or another library)</td><td>no</td></tr>
+<tr><th scope="row">Follow one address</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>not yet</td><td>yes, with the tables of SQL text (not of SQLAlchemy, SQLModel or another library)</td><td>no</td></tr>
+<tr><th scope="row">Where and why the code changed</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes, without the way of a request</td></tr>
+<tr><th scope="row">Different now</th><td>yes</td><td>not yet</td><td>not yet</td><td>yes</td><td>not yet</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Where a table is made</th><td>yes, from the migrations and SQL files</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files and SQL text (not from the models of a library)</td><td>no</td></tr>
+<tr><th scope="row">The columns of a table, and a query to copy</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files and SQL text (not from the models of a library)</td><td>no</td></tr>
+<tr><th scope="row">The tables that a foreign key joins with a table</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files and SQL text (not from the models of a library)</td><td>no</td></tr>
 </tbody>
 </table></div>
-<p><strong>Another framework</strong> is, for example, Symfony, Django, FastAPI, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The first page of the map says that the path of a request is not there.</p>
+<p><strong>Another framework</strong> is, for example, Symfony, Django, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The first page of the map says that the path of a request is not there.</p>
 </section>
 <section aria-labelledby="another">
 <h2 id="another"><a href="#another">What is left for another framework</a></h2>
@@ -177,13 +177,13 @@
 <li>the outside services and the database engine that your packages name, with a line from each file;</li>
 <li><a href="/docs/changes">what changed</a> and the reason in each commit, and <a href="/docs/impact">Impact</a>: which parts use a part.</li>
 </ul>
-<p><strong>Your routes</strong> are on the card of the file that answers in Symfony, Django, FastAPI and Flask. It does not have the routes of Express, Actix and Rocket.</p>
+<p><strong>Your routes</strong> are on the card of the file that answers in Symfony, Django and Flask. It does not have the routes of Express, Actix and Rocket.</p>
 </section>
 <section aria-labelledby="request">
 <h2 id="request"><a href="#request">The path of a request</a></h2>
 <p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages. The boxes are your own folders. The map has this picture for the frameworks with <code>yes</code> in the first row of the table.</p>
 <p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>. The card of the database names the file and the line that choose it.</p>
-<p>In a Rust or a Go app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. A request does not always do it. Click <code>+N more</code> to see each of the smaller boxes.</p>
+<p>In a Rust, a Go or a FastAPI app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. A request does not always do it. Click <code>+N more</code> to see each of the smaller boxes.</p>
 <ul class="g-list">
 <li>A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
 <li>In an app with many packages that answer, the picture is high, so it opens small.</li>

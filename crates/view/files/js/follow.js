@@ -110,7 +110,7 @@ const MANY = 6;
 // The tables of a step by folder: of the folders whose code uses a table,
 // the one with the fewest tables is its home. The tables that the address
 // writes are first.
-function tableList(names, { uses }, items, world) {
+function tableList(names, { uses, answer }, items, world) {
   const written = new Set(items.find(({ kind }) => kind === 'writes')?.names.map(({ name }) => name));
   const tables = new Map();
   for (const { path, name } of uses) {
@@ -128,6 +128,8 @@ function tableList(names, { uses }, items, world) {
   // The last name of a folder, when no other one has it.
   const last = (folder) => folder.split('/').slice(-2).join('/');
   const isAlone = (folder) => [...folders.keys()].filter((other) => last(other) === last(folder)).length === 1;
+  // The only folder is the one of the code that answers: it says nothing.
+  if (tables.size === 1 && tables.has(folderOf(answer.path || ''))) return div(null, strongNames([...folders.values()][0]));
   return ul('way-tables', [...folders].map(([folder, own]) => li(null, [
     span('way-names', [nameNode(world, folder, breakable(isAlone(folder) ? last(folder) : folder)), ': '], { title: folder }), strongNames(own),
   ])));

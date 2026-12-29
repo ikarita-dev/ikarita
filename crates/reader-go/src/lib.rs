@@ -181,6 +181,7 @@ impl Reader for GoReader {
             starts: request.starts,
             steps: request.steps,
             tables: request.tables,
+            all_tables: request.all_tables,
             not_followed,
             can_reach: true,
             unread,

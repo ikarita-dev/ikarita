@@ -1,0 +1,73 @@
+# The app of python-request-board before one change: a new note writes no
+# line in audit. Written by hand from the code in repo/.
+
+DELETE /v1/notes/{note}
+  answer board/src/board/server.py create_app.remove_note
+  code board/src/board/db.py Database._run
+  code board/src/board/db.py Database.read
+  code board/src/board/db.py Database.write
+  code board/src/board/deps.py token
+  code board/src/board/server.py create_app.current
+  code board/src/board/store.py authenticate
+  code board/src/board/store.py remove_note
+  read members
+  write marks
+  write notes
+  write reactions
+
+GET /totals
+  answer reports/main.py totals
+
+GET /v1/health
+  answer board/src/board/server.py create_app.health
+  code board/src/board/db.py Database._run
+  code board/src/board/db.py Database.read
+
+GET /v1/help/words
+  answer board/src/board/routes/help_pages.py words
+  code board/src/board/deps.py page_size
+
+GET /v1/notes
+  answer board/src/board/server.py create_app.list_notes
+  code board/src/board/db.py Database._run
+  code board/src/board/db.py Database.read
+  code board/src/board/store.py notes
+  read marks
+  read members
+  read notes
+
+GET /v1/search
+  answer board/src/board/server.py create_app.search
+  code board/src/board/db.py Database._run
+  code board/src/board/db.py Database.read
+  code board/src/board/store.py search
+  read notes_fts
+
+GET /welcome
+  answer board/src/board/space/accounts.py install.welcome
+  code board/src/board/db.py Database._run
+  code board/src/board/db.py Database.read
+  code board/src/board/store.py authenticate
+  read members
+
+GET /…/sales/{year}
+  answer reports/sales.py sales
+
+POST /v1/notes
+  answer board/src/board/server.py create_app.add_note
+  code board/src/board/db.py Database._run
+  code board/src/board/db.py Database.read
+  code board/src/board/db.py Database.write
+  code board/src/board/deps.py token
+  code board/src/board/server.py create_app.current
+  code board/src/board/store.py add_note
+  code board/src/board/store.py authenticate
+  read members
+  write notes
+
+helpers
+  board/src/board/db.py
+  board/src/board/deps.py
+
+not looked for
+  SQL with a table name that is not a fixed text reports/sales.py:11

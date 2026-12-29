@@ -66,16 +66,29 @@ pub(super) fn sql_store<'n>(
     found.next().is_none().then(|| first.name.clone())
 }
 
+/// The tables that a request can reach, of all the ones that the code makes:
+/// a person who opens the database finds all of them.
+pub(crate) fn table_words(used: usize, all: usize) -> Option<String> {
+    let number = count(all.max(used), "table", "tables");
+    match used {
+        0 => None,
+        _ if used < all => Some(format!("{used} of {number}")),
+        _ => Some(number),
+    }
+}
+
 /// The words on the boxes of these parts, in place of their facts: the
 /// card has the facts.
 pub(crate) fn notes(
     map: &Map,
     names: &[StableName],
-    tables: usize,
+    tables: Option<String>,
 ) -> BTreeMap<StableName, String> {
     let mut notes = BTreeMap::new();
-    if let Some(store) = sql_store(map, names.iter()).filter(|_| tables > 0) {
-        notes.insert(store, count(tables, "table", "tables"));
+    if let Some(words) = tables
+        && let Some(store) = sql_store(map, names.iter())
+    {
+        notes.insert(store, words);
     }
     notes.extend(mail_notes(names.iter().filter_map(|name| find(map, name))));
     notes
@@ -91,7 +104,7 @@ pub(crate) fn mail_notes<'n>(
 
 #[cfg(test)]
 mod tests {
-    use super::{notes, service_word};
+    use super::{notes, service_word, table_words};
     use crate::tests::maps::MapMaker;
     use crate::tests::name;
     use ikarita_model::{Map, Role};
@@ -118,10 +131,14 @@ mod tests {
         let redis = ("kv:redis", "Redis database");
         let words = |stores: &[(&str, &str)], tables| -> Vec<String> {
             let names: Vec<_> = stores.iter().map(|(part, _)| name(part)).collect();
-            notes(&map(stores), &names, tables).into_values().collect()
+            notes(&map(stores), &names, table_words(tables, tables))
+                .into_values()
+                .collect()
         };
         assert_eq!(words(&[postgres, redis], 49), ["49 tables"]);
         assert_eq!(words(&[postgres], 1), ["1 table"]);
+        assert_eq!(table_words(36, 37).as_deref(), Some("36 of 37 tables"));
+        assert_eq!(table_words(0, 37), None);
         assert!(words(&[postgres], 0).is_empty());
         // The text of the SQL does not say which database has the table.
         assert!(words(&[postgres, sqlite], 3).is_empty());

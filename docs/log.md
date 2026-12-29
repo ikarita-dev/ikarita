@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The path of a request in FastAPI ([33k](/spec/33k-request-map-python.md)): SQLite itself says which tables each address of msgboard and backlogia uses, and no table of a query is missing on the map. A query with an unknown text has a word on the card (D1144), the box of a database says `36 of 37 tables` (D1145), and on the way of an address, a box that it passes is not pale (D1146).
 - `0.1.0-alpha.56` is not published (D1143): the test of the first picture was red in two of three rounds, 304 ms on `development` (run 52543106252) and 328 ms on `main` (run 52567803288), and the limit is 300 ms. `0.1.0-alpha.57` has all of it, with the faster page. See [21](/build/tickets/21-release.md).
 - The release `0.1.0-alpha.57` is prepared on `release/0.1.0-alpha.57`: a word for routes and tables that are missing, the menu of the site on a phone, the clearer map of a comment, and the faster first picture ([39d](/spec/39d-nothing-silent.md), D1133 to D1138, D1142). Nothing is published.
 - The first picture of the interactive page is faster (D1142), for `0.1.0-alpha.57`: 0.96 of the reference page, before 1.08; on the normal machine 249 ms, before 280 ms. The page draws the same pixels: a script compared the old and the new code with the data of all examples. The style and the script have 1 502 free bytes under the limit of 224 000. Nothing is published.

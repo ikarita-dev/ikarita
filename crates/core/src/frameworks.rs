@@ -139,6 +139,15 @@ const GO: fn(MapFact) -> Answer = |fact| match fact {
     MapFact::ReadWrite => Answer::For("with the tables of SQL text and GORM"),
     _ => Answer::NotYet,
 };
+const FASTAPI: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::ReadWrite | MapFact::Follow => {
+        Answer::For("with the tables of SQL text (not of SQLAlchemy, SQLModel or another library)")
+    }
+    MapFact::TableMade | MapFact::Columns | MapFact::ForeignKeys => {
+        Answer::For("from SQL files and SQL text (not from the models of a library)")
+    }
+    _ => Answer::Yes,
+};
 const OTHER: fn(MapFact) -> Answer = |fact| match fact {
     MapFact::Path => Answer::No("a box for each top folder"),
     MapFact::WhereWhy => Answer::For("without the way of a request"),
@@ -163,7 +172,7 @@ const fn go(name: &'static str, pattern: &'static str) -> Framework {
 
 /// What the map has for each framework. A test makes the map of each example
 /// and compares: a wrong yes fails, and so does a wrong `not yet`.
-pub const FRAMEWORKS: [Framework; 11] = [
+pub const FRAMEWORKS: [Framework; 12] = [
     Framework {
         name: "CakePHP",
         pattern: "cakephp-route",
@@ -205,13 +214,20 @@ pub const FRAMEWORKS: [Framework; 11] = [
     go("Echo", "echo-route"),
     go("gorilla/mux", "gorilla-mux-route"),
     Framework {
+        name: "FastAPI",
+        pattern: "fastapi-route",
+        column: "Python: FastAPI",
+        proofs: &["python-request-board"],
+        answers: FASTAPI,
+    },
+    Framework {
         name: ANOTHER,
         pattern: "",
         column: ANOTHER,
         proofs: &[
             "python-django-shop",
             "php-symfony-desk",
-            "python-fastapi-desk",
+            "python-flask-routes",
         ],
         answers: OTHER,
     },

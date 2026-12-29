@@ -155,7 +155,7 @@ impl Files<'_> {
         let ends = boxes.iter().filter(|item| !drawn.contains_key(&item.part));
         let ends: Vec<StableName> = ends.map(|item| item.part.clone()).collect();
         let (mut notes, mut lists) = (
-            crate::flow::notes(self.index.map, &ends, 0),
+            crate::flow::notes(self.index.map, &ends, None),
             BTreeMap::new(),
         );
         let all = self.work.counts.get(&self.part(self.app).name);

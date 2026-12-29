@@ -4,7 +4,7 @@ title: "ikarita spec 33k — the path of a request in a FastAPI app"
 description: "The first step for Python: the picture of 33c for a FastAPI app with its tables from SQL text; what the reader must follow, each with a line of a public app; what stays a gap and how the card says it; the plan judged on nine public apps; and what the code for Rust gives again."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:06:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:47:50+09:00" }
 ---
 
 The owner said yes to initiative I48 on 2026-12-29. This file is the plan of step 1. The lead accepted it
@@ -41,7 +41,8 @@ The two rules of 33a stay: no box leaves its folder, and no name is made. For ms
 - **The helpers:** `auth.py`, `db.py`, `blobs.py`, `presence.py` and the others. No request reaches a
   table in their own code. So `auth.py` is a small box, also when its name says more: the check of a
   token is `store.authenticate`.
-- **Below:** SQLite with 37 tables, and Hugging Face.
+- **Below:** SQLite with `36 of 37 tables`, and Hugging Face. A request reaches 36. Only the start and the
+  loop of the server read the last one, `principal_presence`.
 - **Each other top folder** is a quiet box with its reason. `space/` at the top is another program
   with 4 URLs of its own, so its box says `4 URLs`.
 
@@ -120,7 +121,8 @@ A gap is said on the card of the address and in "What the map did not look for".
 | the tables of the Django models of a FastAPI app | khoj | `The map does not read the tables of Django models yet.` |
 | queries in `.sql` files that `aiosql` gives | fastapi-realworld-example-app, `app/db/queries/queries.py:5` | `The map does not read the queries of aiosql.` |
 | a repository class that `Depends` makes from an argument | fastapi-realworld-example-app, `Depends(get_repository(UsersRepository))` | `A dependency of this address is made when the app runs: tables can be missing.` |
-| a table name that only the running code knows | open-webui, `internal/db.py:158` | `A query names its table only when it runs.` (the words of 35a) |
+| a table name that only the running code knows | open-webui, `internal/db.py:158` | `The map cannot name the table of 1 query.` (the words of 35a) |
+| **a query whose text the code does not say** | `conn.execute(text)` with a text from another place | the same words of 35a (D1144) |
 | routers in a list of objects | MoviePilot, `app/api/apiv1.py:11`, `spec.router` | the address starts with `/…`, as in D1019 |
 | a program at another address | python-microservice-fastapi, `movie-service` asks `cast-service` | the line that the map has today; no path from one app into the other one |
 
@@ -201,6 +203,37 @@ types. My estimate is between the one of Next.js and the one of Go.
 The virtual table `messages_fts` of msgboard is a search index of SQLite. It counts as a table, by the
 rule for Rust and Go: a person who opens the database sees it. The number 37 has it.
 
+## A query with an unknown text (D1144)
+
+`conn.execute(x)` is a query also when the map cannot read `x`. Without a word, a person believes that the
+address uses no other table. The rules:
+
+- The object must be a database: its name says it (`conn`, `cursor`, `db`, `session`), and the code imports a
+  library that sends queries. `tool.execute(x)` is no query.
+- When `x` is a parameter of the function, each caller on the way says the text. The place is then the line of the
+  caller that gives an unknown text. The same holds for `count = lambda sql: conn.execute(sql)`.
+- A query that SQLAlchemy or SQLModel builds counts on the card too. The first page of the map has no line for each of
+  them: it names the library one time. open-webui has 713 such queries.
+
+# The proof with SQLite
+
+A map can miss a table that no person thinks of. So the study asked SQLite itself, on 2026-12-30. The tests of
+an app ran in a copy, with `set_authorizer` on each connection. It gives each table that SQLite reads or writes. The study
+joined each one to the address of its request, and compared them with the cards. The program is no part of the product.
+
+| App | Addresses asked | Tables of a query that the card does not have | Table names on the cards that SQLite saw |
+| --- | --- | --- | --- |
+| msgboard, by its own tests | 122 of 135 | 0 | 840 of 1 072 |
+| backlogia, by a script that asks each address | 60 of 60, and 18 of them never with success | 0 | 57 of 83 |
+
+- Before this proof, the lead found one gap by hand: the query of `visible_channel_ids` was missing on
+  `POST /v1/me/read-all`. Its text is a constant at the top of the file, and the core dropped a use whose line is in no
+  function. The place is now the line that names the constant.
+- SQLite also saw tables that no query names: 11 uses by a trigger and 95 by a foreign key, in 5 addresses that delete,
+  edit, post or import. The card says it in its general list: `rows that the database changes: a trigger, a view, ON DELETE`.
+- The names that SQLite did not see are not proved and not wrong: no test goes there. 13 addresses of msgboard have no
+  test.
+
 # What is built
 
 | Stage | State |
@@ -208,4 +241,5 @@ rule for Rust and Go: a person who opens the database sees it. The number 37 has
 | 0. More than one way in | Built in the core. A reader gives each way in with its app and the one that it starts too. Without such a fact, the way in is the file of the most routes, as before: no picture of the other languages changes. |
 | 1. The way of a request | Built: the outline, the names, the steps, the ways in and the tables of SQL text. |
 | 2. The gaps | Built. The line under the picture and the text of "Addresses to check" name the library for each App. The card of an address names it only when each App with an address has it, because its words are one list for the repository. An import of `text` or of a session says nothing about tables, so it gives no words. |
+| 2b. The proof with SQLite, and a query with an unknown text | Built, see above. |
 | 3. The example | `testdata/examples/python-request-board`, with the answers written by hand before the program ran. All steps and tables were right at the first run. The router in a list was not: this gave the rule above. |

@@ -4,7 +4,7 @@ title: "ikarita spec 35b — follow one address in a Rust app"
 description: "What the way of one address shows for a Rust app with Axum: the facts of the reader, the words of the card, the picture, the limits that the card always names, the check with public apps, and the decisions."
 tags: [ikarita, spec, page, request, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-25T23:42:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:52:11+09:00" }
 ---
 
 [35a](/spec/35a-follow-one-address.md) says how a person follows one address,
@@ -35,7 +35,8 @@ What the map does not follow
 - **More than 6 tables stand in a list by folder** (D902), for each language.
   The folder is the one whose code uses the table. When more than one folder
   uses it, it is the one that uses the fewest tables. The tables that the
-  address writes are first.
+  address writes are first. When the only folder is the one of the code that answers, it
+  says nothing, and the list has only the tables.
 - **`Perhaps it can call`** is for a service that a file of the way names
   outside its functions, for example a constant with an address (D903). The
   code of the address passes the file, and the map does not prove the call.

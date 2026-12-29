@@ -115,6 +115,8 @@ pub struct Facts {
     pub open_queries: Vec<OpenQuery>,
     /// Where the code makes the tables of `tables` (36b).
     pub tables_made: Vec<TableMade>,
+    /// Each table that the SQL of the code makes, also with no request.
+    pub all_tables: Vec<String>,
     /// Where the code sets up a sign-in library (33g).
     pub sign_ins: Vec<Place>,
     /// The exported functions of a file that a sign-in uses, by the file that

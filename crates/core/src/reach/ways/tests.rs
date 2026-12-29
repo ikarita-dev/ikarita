@@ -174,7 +174,7 @@ fn a_query_outside_all_functions_belongs_to_the_function_that_names_it() {
     let mut rows = Vec::new();
     for file in reach.ways.values() {
         for ((first, name), own) in &file.functions {
-            for ((line, what), _) in &own.uses {
+            for (line, what) in own.uses.keys() {
                 assert_eq!(line, first, "{name}");
                 rows.push(format!("{name} {what:?}"));
             }

@@ -131,6 +131,16 @@ pub struct NotFollowed {
     pub unread: Vec<String>,
 }
 
+impl NotFollowed {
+    /// One sentence for each thing in `unread`: `In this app, the tables of
+    /// SQLModel are not read yet.`
+    #[must_use]
+    pub fn unread_in(&self, place: &str) -> Vec<String> {
+        let all = self.unread.iter();
+        all.map(|own| format!("In {place}, {own}.")).collect()
+    }
+}
+
 /// Routes that a reader does not read, so that a person never believes a
 /// number of URLs without them.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

@@ -286,7 +286,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .route-group .owner { font-size: 11px; color: var(--quiet); }
 .route-page { flex: 0 1 46%; text-align: right; }
 .inside-list .item-text { flex: 1; font-size: 11.5px; text-align: right; }
-.follows .box:not(.on-way, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
+.follows .box:not(.on-way, .passed, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
 .follows .open-folder:not(.on-way) { opacity: 0.5; }
 .follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way), .follows :is(.off-way, .inside, .l4) { display: none; }
 .follows .line.on-way { --lw: 2.4; display: inline; opacity: 1; }

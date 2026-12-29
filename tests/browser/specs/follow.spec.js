@@ -280,3 +280,19 @@ test.describe('with the local server', () => {
     }
   });
 });
+
+// `Other files that it passes` of the card, on the picture (D1146).
+test('a box that the address only passes is not pale, and has no number', async ({ page }) => {
+  await at(page, 'memos', 'POST /v1/notes');
+  const opacity = (part) => box(page, part).evaluate((node) => getComputedStyle(node).opacity);
+  for (const name of ['db.py', 'deps.py']) {
+    const helper = box(page, `python-file:board/src/board/${name}`);
+    await expect(helper).toHaveClass(/passed/);
+    await expect(helper).not.toHaveClass(/on-way/);
+    await expect(helper.locator('.way-number')).toHaveCount(0);
+    expect(await opacity(`python-file:board/src/board/${name}`)).toBe('1');
+  }
+  // No line and no light of a file that it does not pass.
+  await expect(box(page, 'python-folder:board/src/board/routes')).not.toHaveClass(/passed|on-way/);
+  expect(await opacity('python-folder:board/src/board/routes')).toBe('0.3');
+});

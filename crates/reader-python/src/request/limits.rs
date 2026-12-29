@@ -33,8 +33,7 @@ const TABLES: [(&str, &[&str]); 5] = [
 const AIOSQL: &str = "aiosql";
 
 /// What each App leaves out; the first ones hide the most.
-const LIMITS: [&str; 8] = [
-    "the tables and the queries of a library, as SQLAlchemy: the map reads the text of SQL",
+const LIMITS: [&str; 7] = [
     "the middleware of the app",
     "a method, when the code does not say the type of its object",
     "a dependency that the app makes only when it runs",
@@ -74,15 +73,20 @@ fn libraries(
     found
 }
 
+/// `SQLAlchemy, SQLModel and aiosql`.
+fn names(used: &BTreeSet<&str>) -> Option<String> {
+    let last = used.last()?;
+    let rest: Vec<&str> = used.iter().copied().filter(|own| own != last).collect();
+    Some(match rest.is_empty() {
+        true => (*last).to_owned(),
+        false => format!("{} and {last}", rest.join(", ")),
+    })
+}
+
 /// The words of one App: `the tables of SQLAlchemy and SQLModel are not read yet`.
 fn unread(used: &BTreeSet<&str>) -> Vec<String> {
-    let tables: Vec<&str> = used.iter().copied().filter(|own| *own != AIOSQL).collect();
-    let tables = match tables.split_last() {
-        None => None,
-        Some((last, [])) => Some((*last).to_owned()),
-        Some((last, rest)) => Some(format!("{} and {last}", rest.join(", "))),
-    };
-    let tables = tables.map(|own| format!("the tables of {own} are not read yet"));
+    let tables: BTreeSet<&str> = used.iter().copied().filter(|own| *own != AIOSQL).collect();
+    let tables = names(&tables).map(|own| format!("the tables of {own} are not read yet"));
     let queries = used.contains(AIOSQL);
     let queries = queries.then(|| format!("the queries of {AIOSQL} are not read"));
     tables.into_iter().chain(queries).collect()
@@ -98,11 +102,10 @@ pub(super) fn limits(
     let of = |app: &StableName| used.get(app).cloned().unwrap_or_default();
     let words = apps.iter().map(|app| {
         let unread = unread(&of(app));
-        let more = unread.iter().map(|own| format!(" In this app, {own}."));
         NotFollowed {
             app: app.clone(),
             ending: ".py".to_owned(),
-            text: [NOT_FOLLOWED.to_owned()].into_iter().chain(more).collect(),
+            text: NOT_FOLLOWED.to_owned(),
             gaps: Vec::new(),
             unread,
         }
@@ -110,13 +113,22 @@ pub(super) fn limits(
     // The card of an address names a library only when each App has it: the
     // words are the same for all the Apps of the repository.
     let shared = apps.iter().map(of).reduce(|all, own| &all & &own);
+    let shared = shared.unwrap_or_default();
+    let all: BTreeSet<&str> = apps.iter().flat_map(of).collect();
+    let some = if all == shared {
+        ""
+    } else {
+        ", in the apps that use it"
+    };
+    let queries = names(&all).map(|own| {
+        format!("the tables and the queries of {own}{some}: the map reads only the text of SQL")
+    });
     let limits = WayLimits {
-        left_out: LIMITS.into_iter().map(str::to_owned).collect(),
-        builders: shared
-            .unwrap_or_default()
+        left_out: queries
             .into_iter()
-            .map(str::to_owned)
+            .chain(LIMITS.into_iter().map(str::to_owned))
             .collect(),
+        builders: shared.into_iter().map(str::to_owned).collect(),
         start: None,
         nearest: true,
     };
