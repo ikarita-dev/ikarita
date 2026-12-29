@@ -1,16 +1,18 @@
 //! What a request can reach from the function that answers it (33k): the
 //! functions, and the tables of the SQL text of each one.
 
-use std::cell::OnceCell;
+use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use ikarita_model::sql::Schema;
 use ikarita_model::{FunctionLines, OpenQuery, Place, StepFact, Stop, TableAccess, TableFact};
 
 use super::code::{Code, Id, Value};
+use super::orm::Tables;
 use super::outline::{Bind, Ex};
 use super::{OPEN_TABLE, RequestFacts, entry};
 
+mod orm;
 mod said;
 mod tables;
 mod unread;
@@ -18,6 +20,8 @@ mod values;
 
 pub(super) struct Reach<'c, 'r> {
     pub code: &'c Code<'r>,
+    pub orm: &'c Tables<'r>,
+    pub kept: RefCell<orm::Kept>,
     pub schema: OnceCell<Schema>,
     pub made: &'c dyn Fn() -> Schema,
 }
@@ -29,6 +33,7 @@ struct Own {
     tables: BTreeSet<(String, TableAccess, Place)>,
     open: BTreeSet<Place>,
     missing: BTreeSet<(String, Place)>,
+    relations: BTreeSet<orm::Relation>,
 }
 
 /// The methods that `with` runs.
@@ -54,6 +59,7 @@ impl<'r> Reach<'_, 'r> {
         let mut tables: BTreeSet<TableFact> = BTreeSet::new();
         let mut open: BTreeSet<OpenQuery> = BTreeSet::new();
         let mut missing: BTreeMap<String, Place> = BTreeMap::new();
+        let mut relations: BTreeMap<orm::Relation, BTreeSet<Stop>> = BTreeMap::new();
         let mut seen: HashSet<Id> = HashSet::new();
         let mut front: Vec<(Id, BTreeSet<Id>)> = answers.into_iter().collect();
         while let Some((id, around)) = front.pop() {
@@ -91,11 +97,15 @@ impl<'r> Reach<'_, 'r> {
                 from: from.clone(),
                 place,
             }));
+            for relation in own.relations {
+                relations.entry(relation).or_default().insert(from.clone());
+            }
             for (table, place) in own.missing {
                 let first = missing.entry(table).or_insert_with(|| place.clone());
                 *first = place.min(first.clone());
             }
         }
+        let relations = self.relations(relations, &mut steps, &mut tables);
         let unread = self.unread(&seen);
         let query = |(id, line): (Id, u32)| OpenQuery {
             from: self.stop(id),
@@ -108,6 +118,7 @@ impl<'r> Reach<'_, 'r> {
         let entries = places.into_iter().map(|place| entry(OPEN_TABLE, place));
         facts.entries.extend(entries);
         facts.functions = seen.iter().map(|id| self.lines(*id)).collect();
+        facts.functions.extend(relations);
         facts.functions.sort();
         facts.steps = steps.into_iter().collect();
         facts.tables = tables.into_iter().collect();
@@ -176,6 +187,7 @@ impl<'r> Reach<'_, 'r> {
                     .extend(WITH.iter().filter_map(|name| self.method(class, name)));
             }
         }
+        self.orm(id, &mut own);
         // Each expression with the line of the call or the text around it.
         let mut front: Vec<(&'r Ex, u32)> =
             function.runs.iter().map(|ex| (ex, function.line)).collect();

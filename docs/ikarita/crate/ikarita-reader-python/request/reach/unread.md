@@ -32,7 +32,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-python::request::reach::orm`](orm.md) · approximate · `use` line · [`crates/reader-python/src/request/reach/orm.rs:11`](../../../../../../crates/reader-python/src/request/reach/orm.rs#L11)
 
 ## Neighbours
 
@@ -40,8 +40,10 @@ None.
 flowchart TB
   crate__ikarita_reader_python__request__code["module code"]:::outside
   crate__ikarita_reader_python__request__outline["module outline"]:::outside
+  crate__ikarita_reader_python__request__reach__orm["module orm"]
   crate__ikarita_reader_python__request__reach__said["module said"]
   crate__ikarita_reader_python__request__reach__unread["module unread"]:::this
+  crate__ikarita_reader_python__request__reach__orm -.-> crate__ikarita_reader_python__request__reach__unread
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__outline
   crate__ikarita_reader_python__request__reach__unread -.-> crate__ikarita_reader_python__request__reach__said

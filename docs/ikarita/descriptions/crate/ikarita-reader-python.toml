@@ -364,6 +364,55 @@ at = 2026-12-24T10:35:43+09:00
 commit = "904fc59cf0f76e825b7653ed89144b92d8ac39e7"
 code = "sha256:6b37310528c3d78f"
 
+["module:ikarita-reader-python::request::orm"]
+text = "Finds the classes of SQLAlchemy and SQLModel that make a table, so that the map shows the tables of an app with an ORM. It also names the table that an expression of the code means."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:40+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:8c0e95535f5d898c"
+
+["module:ikarita-reader-python::request::orm::columns"]
+text = "Reads the columns and the foreign keys of a table from its class, so that the card of the table shows them."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:41+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:b087d2e9b0fafbcb"
+
+["module:ikarita-reader-python::request::orm::relations"]
+text = "Reads the relations between two tables, and which ones the library follows by itself when it reads or deletes a row."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:41+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:214b42d1d6a96851"
+
+["module:ikarita-reader-python::request::orm::rows"]
+text = "Says the table of a row: of a new object, of a written type, or of the query that gives it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:41+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:2f5d068ead26fbe0"
+
+["module:ikarita-reader-python::request::orm::uses"]
+text = "Finds the tables that a function reads and writes with SQLAlchemy, each with its line, and the queries whose table the code does not say."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:41+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:9dc7757b0555a9fc"
+
+["module:ikarita-reader-python::request::orm::uses::calls"]
+text = "Reads the calls of a function for its uses of the tables: a query, a method of a session, and a method of a class or of a row."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:42+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:ce94cd591a2fcf07"
+
+["module:ikarita-reader-python::request::reach::orm"]
+text = "Joins the tables of SQLAlchemy to the path of a request: the uses of each function, the ones of a method of a base, and the relations that bring more rows."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T04:57:42+09:00
+commit = "bae352244e20637a0d8a11fca8c9b232389843a1"
+code = "sha256:a5b9cfec610d2281"
+
 ["module:ikarita-reader-python::resolve"]
 text = "Finds the files that an import reaches, and follows a name through the __init__.py files to the file that defines it."
 by = "claude-code/claude-opus-5-6"

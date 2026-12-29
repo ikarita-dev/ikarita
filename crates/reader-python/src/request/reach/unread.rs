@@ -51,7 +51,7 @@ const LIBRARIES: [&str; 17] = [
 ];
 
 /// The libraries that build a query with no text.
-const BUILD: [&str; 2] = ["sqlalchemy", "sqlmodel"];
+pub(super) const BUILD: [&str; 2] = ["sqlalchemy", "sqlmodel"];
 
 /// The words of a name that says a database: other objects have `execute` too.
 const NAMES: [&str; 14] = [
@@ -79,6 +79,8 @@ type At = (Id, u32);
 pub(super) struct Unread {
     pub unknown: BTreeSet<At>,
     pub built: BTreeSet<At>,
+    /// True when the map does not read the queries that a library builds.
+    pub is_built: bool,
 }
 
 impl Unread {
@@ -86,7 +88,7 @@ impl Unread {
     fn add(&mut self, said: &Said, at: At) {
         match said {
             Said::Unknown | Said::Inside => self.unknown.insert(at),
-            Said::Built => self.built.insert(at),
+            Said::Built => self.is_built && self.built.insert(at),
             Said::Known | Said::Given(..) => false,
         };
     }
@@ -101,7 +103,10 @@ fn is_in(ex: &Call, all: &Ex) -> bool {
 impl<'r> Reach<'_, 'r> {
     /// The queries with no known text in the functions that a request reaches.
     pub(super) fn unread(&self, seen: &HashSet<Id>) -> Unread {
-        let mut found = Unread::default();
+        let mut found = Unread {
+            is_built: self.orm.is_empty(),
+            ..Unread::default()
+        };
         let used = |all: &[&str]| self.imports(all);
         if !used(&LIBRARIES) && !used(&BUILD) {
             return found;
@@ -211,7 +216,7 @@ impl<'r> Reach<'_, 'r> {
         (0..self.code.outlines.len()).any(|file| self.file_imports(file, all))
     }
 
-    fn file_imports(&self, file: usize, all: &[&str]) -> bool {
+    pub(super) fn file_imports(&self, file: usize, all: &[&str]) -> bool {
         let functions = self.code.outlines[file].functions.iter();
         let mut binds = functions.flat_map(|own| &own.binds);
         binds.any(|(_, bind)| match bind {
@@ -240,7 +245,7 @@ impl<'r> Reach<'_, 'r> {
         (!is_own && self.is_database(on, scope, 0)).then_some(text)
     }
 
-    fn is_database(&self, on: &'r Ex, scope: Id, depth: usize) -> bool {
+    pub(super) fn is_database(&self, on: &'r Ex, scope: Id, depth: usize) -> bool {
         let is_named = |name: &str| {
             let name = name.to_lowercase();
             name.split('_').any(|own| NAMES.contains(&own))

@@ -184,7 +184,9 @@ pub struct WayInFact {
 pub struct WayLimits {
     /// One short text for each thing, the most important first.
     pub left_out: Vec<String>,
-    /// The libraries of the App that write queries with no text of SQL.
+    /// The libraries of the App that write queries with no text of SQL. One
+    /// empty name: the map cannot follow the requests to the tables, and the
+    /// card of an address with no table says so with no library.
     pub builders: Vec<String>,
     /// The sentence for the file with the address; none for the one of a
     /// file of routes. `{}` is its name.

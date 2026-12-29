@@ -126,6 +126,10 @@ impl Maker<'_> {
             "block" => self.block(node),
             "assignment" => self.assignment(node),
             "augmented_assignment" => {
+                let left = node.child_by_field_name("left");
+                if let Some(left) = left.filter(|own| node_kind(*own) == "attribute") {
+                    self.field(left);
+                }
                 if let Some(right) = node.child_by_field_name("right") {
                     let ex = self.run(right);
                     self.runs(ex);

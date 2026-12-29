@@ -30,7 +30,7 @@ None.
 
 - [module `ikarita-reader-python::request::reach::said`](said.md) · approximate · `use` line · [`crates/reader-python/src/request/reach/said.rs:9`](../../../../../../crates/reader-python/src/request/reach/said.rs#L9)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

@@ -141,10 +141,10 @@ const GO: fn(MapFact) -> Answer = |fact| match fact {
 };
 const FASTAPI: fn(MapFact) -> Answer = |fact| match fact {
     MapFact::ReadWrite | MapFact::Follow => {
-        Answer::For("with the tables of SQL text (not of SQLAlchemy or SQLModel)")
+        Answer::For("with the tables of SQL text, SQLAlchemy and SQLModel")
     }
     MapFact::TableMade | MapFact::Columns | MapFact::ForeignKeys => {
-        Answer::For("from SQL files and SQL text (not from the models of a library)")
+        Answer::For("from SQL files, SQL text, SQLAlchemy and SQLModel")
     }
     _ => Answer::Yes,
 };
@@ -217,7 +217,7 @@ pub const FRAMEWORKS: [Framework; 12] = [
         name: "FastAPI",
         pattern: "fastapi-route",
         column: "Python: FastAPI",
-        proofs: &["python-request-board"],
+        proofs: &["python-request-board", "python-request-orm"],
         answers: FASTAPI,
     },
     Framework {

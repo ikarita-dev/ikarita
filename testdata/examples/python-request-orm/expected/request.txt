@@ -1,0 +1,115 @@
+# The path of each request and its tables, written by hand from the code in
+# repo/, before the reader ran.
+# The traps: two classes have the name Member (members, old_members) and a
+# third one is the form of an answer; Base and Named are no tables; a method
+# of Base has the table of the class of the call; DELETE /notices/{member}
+# has its condition before the query and only writes; the same table is read
+# too in POST /notices/{member}/clean; no request uses drafts; GET /kind asks
+# only for the class. Tool.loans brings the loans with each tool.
+
+DELETE /members/{key}
+  answer library/routes.py leave
+  code library/base.py Base.find
+  code library/db.py get_db
+  code library/models.py Member.loans on delete
+  read loans
+  read members
+  write loans
+  write members
+
+DELETE /notices/{member}
+  answer library/notices.py remove
+  code library/db.py get_db
+  write notices
+
+DELETE /tags/{key}
+  answer library/routes.py remove_tag
+  code library/base.py Base.remove
+  code library/db.py get_db
+  write tags
+
+GET /any/{kind}
+  answer library/routes.py any_of
+  code library/db.py get_db
+  code library/store.py Store.__init__
+  code library/store.py Store.all
+
+GET /boxes/{key}/parts
+  answer stock/main.py parts_of_box
+  code stock/main.py get_session
+  read box
+  read part
+  read partbox
+
+GET /kind
+  answer library/routes.py kind_of
+
+GET /members
+  answer library/routes.py members
+  code library/db.py get_db
+  read members
+
+GET /members/old
+  answer library/routes.py old_members
+  code library/db.py get_db
+  read old_members
+
+GET /tools
+  answer library/routes.py tools
+  code library/db.py get_db
+  code library/models.py Tool.loans
+  read loans
+  read tools
+
+GET /tools/names
+  answer library/routes.py names
+  code library/db.py get_db
+  read tools
+
+GET /tools/{key}
+  answer library/routes.py tool
+  code library/base.py Base.find
+  code library/db.py get_db
+  code library/models.py Tool.loans
+  read loans
+  read tags
+  read tool_tags
+  read tools
+
+PATCH /loans/{key}
+  answer library/routes.py give_back
+  code library/db.py get_db
+  read loans
+  write loans
+
+POST /loans
+  answer library/routes.py lend
+  code library/db.py get_db
+  write loans
+
+POST /notices/{member}/clean
+  answer library/notices.py clean
+  code library/db.py get_db
+  read notices
+  write notices
+
+POST /parts
+  answer stock/main.py add_part
+  code stock/main.py get_session
+  read part
+  write part
+
+PUT /parts/{name}
+  answer stock/main.py take
+  code stock/main.py get_session
+  code stock/main.py part_of
+  read part
+  write part
+
+helpers
+  library/base.py
+  library/db.py
+  library/store.py
+
+not looked for
+  SQL with a table name that is not a fixed text library/store.py:11

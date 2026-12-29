@@ -7,12 +7,14 @@ use ikarita_model::sql::{self, Schema};
 use ikarita_model::{TableFact, TableMade};
 
 use super::code::{Code, Id};
+use super::orm::{self, Tables};
 use super::outline::{Bind, Ex};
 
 /// First the `.sql` files in the order in which they run, then the texts of
 /// the code, in the order of each file.
-pub(super) fn schema(
-    code: &Code<'_>,
+pub(super) fn schema<'r>(
+    code: &Code<'r>,
+    orm: &Tables<'r>,
     files: &[String],
     read: &dyn Fn(&str) -> Option<String>,
 ) -> Schema {
@@ -68,6 +70,16 @@ pub(super) fn schema(
                 Some(Place::line(path, if is_there { own } else { first }))
             };
             schema.read_at(&text, &place);
+        }
+    }
+    // The classes of SQLAlchemy and SQLModel. A table that SQL makes too keeps
+    // the columns of the SQL.
+    for own in &orm.all {
+        let place = Place::line(code.paths[own.file], own.line);
+        if schema.table(&own.name).is_some() {
+            schema.make(&own.name, place, None);
+        } else {
+            schema.read_at(&orm::sql(code, own), &|_, _| Some(place.clone()));
         }
     }
     schema

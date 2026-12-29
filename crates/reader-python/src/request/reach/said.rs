@@ -24,6 +24,13 @@ pub(super) enum Said {
 
 impl<'r> Reach<'_, 'r> {
     pub(super) fn said(&self, ex: &'r Ex, scope: Id, depth: usize) -> Said {
+        match self.text_said(ex, scope, depth) {
+            Said::Unknown if depth == 0 && self.is_query(ex, scope, 0) => Said::Built,
+            own => own,
+        }
+    }
+
+    fn text_said(&self, ex: &'r Ex, scope: Id, depth: usize) -> Said {
         if depth > 6 {
             return Said::Unknown;
         }

@@ -1,0 +1,1943 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:stock",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:stock",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:.",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:stock",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:stock",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-app:stock",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:library",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:stock",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:library",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:library",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:stock",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:stock",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/base.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/db.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/main.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:library",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/models.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/notices.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/routes.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:library",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/store.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library",
+        "boxes": [
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library/old",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:stock",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "file:stock/other files",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:stock/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:stock",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:stock/other files",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:stock/main.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:stock/main.py",
+            "to": "file:stock/other files",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:stock",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:stock",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:stock/other files",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:stock/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:stock/other files",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:stock/main.py",
+            "to": "file:stock/other files",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:stock",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:stock/other files",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:stock/main.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:stock/main.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:stock/other files",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:stock/other files",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:stock/main.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:stock/main.py",
+            "to": "file:stock/other files",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:library",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/answers.py",
+        "boxes": [
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/answers.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/base.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/db.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/main.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/answers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/answers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/models.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/notices.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/notices.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/routes.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/answers.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:library/old",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/answers.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/store.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/notices.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/store.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library/old",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/base.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/main.py",
+            "to": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-folder:library/old",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "python-file:library/base.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:library/old",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:library/old/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/old/models.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/base.py",
+        "boxes": [
+          {
+            "part": "python-file:library/old/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/old/models.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/old/models.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/old/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:library/routes.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:library/old/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/old/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:library/old",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:library/routes.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/old/models.py",
+            "to": "python-file:library/base.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:library/routes.py",
+            "to": "python-file:library/old/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

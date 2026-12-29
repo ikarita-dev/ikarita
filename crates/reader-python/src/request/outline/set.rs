@@ -4,7 +4,7 @@ use tree_sitter::Node;
 
 use super::body::Maker;
 use super::{Bind, Ex};
-use crate::parse::{children, node_kind, text};
+use crate::parse::{children, line_of, node_kind, text};
 
 impl Maker<'_> {
     pub(super) fn assignment(&mut self, node: Node<'_>) {
@@ -51,6 +51,7 @@ impl Maker<'_> {
                 self.bind(name, Bind::Value(Some(value), of));
             }
             "attribute" => {
+                self.field(left);
                 let on = left.child_by_field_name("object");
                 let name = left.child_by_field_name("attribute");
                 let class = self.found.functions[self.at].class;
@@ -82,6 +83,18 @@ impl Maker<'_> {
                 }
             }
             _ => {}
+        }
+    }
+
+    /// `user.name = value`: a new value for a field.
+    pub(super) fn field(&mut self, left: Node<'_>) {
+        let field = |name: &str| left.child_by_field_name(name);
+        if let (Some(on), Some(name)) = (field("object"), field("attribute")) {
+            let on = self.ex(on, 0);
+            if on != Ex::Hole {
+                let own = (on, text(name, self.source).to_owned(), line_of(left));
+                self.found.functions[self.at].sets.push(own);
+            }
         }
     }
 

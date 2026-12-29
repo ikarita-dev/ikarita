@@ -3,7 +3,7 @@
 # SAFE in server.py is the trap: only GET /v1/search reaches store.search,
 # and no request reaches store.forget. notes_v2 has its last name, notes,
 # old_queue goes away, and "found" is a name of WITH, not a table.
-# The tables of reports/ are of SQLModel: no line says one.
+# The class Total of reports/tables.py makes the table total.
 
 DELETE /v1/notes/{note}
   answer board/src/board/server.py create_app.remove_note
@@ -21,6 +21,7 @@ DELETE /v1/notes/{note}
 
 GET /totals
   answer reports/main.py totals
+  read total
 
 GET /v1/health
   answer board/src/board/server.py create_app.health

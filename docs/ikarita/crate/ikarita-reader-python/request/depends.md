@@ -31,7 +31,7 @@ Indirect: 1 more part, through the parts above.
 - [module `ikarita-reader-python::request::code`](code.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/code/types.rs:105`](../../../../../crates/reader-python/src/request/code/types.rs#L105)
 - [module `ikarita-reader-python::request::reach`](reach.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/reach/values.rs:7`](../../../../../crates/reader-python/src/request/reach/values.rs#L7)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

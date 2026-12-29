@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:54:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:53:35+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -975,6 +975,11 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1144 | 2026-12-30 | **A query whose text the map cannot read is never silent** ([33k](/spec/33k-request-map-python.md), [35a](/spec/35a-follow-one-address.md)). `conn.execute(text)` counts on the card of the address: `The map cannot name the table of 1 query.` The text can come through a parameter or a `lambda`: then the map looks at the callers. A query that a library builds counts on the card, and the first page names the library one time. Decided by the lead; the owner has not confirmed it. |
 | D1145 | 2026-12-30 | **The box of a database says `36 of 37 tables` when a request reaches only some of its tables** ([33c](/spec/33c-request-map-rust.md)), for Rust, Go and FastAPI. A person who opens the database finds 37, and must not think that the map is wrong. With two Apps with addresses, the SQL does not say which App has a table: the box has only the first number. Decided by the lead; the owner has not confirmed it. |
 | D1146 | 2026-12-30 | **A box of code that an address passes is not pale** (35a), for each language. The boxes of its steps have a green frame and a number. The others have their normal light, with no frame, no number and no line, and the camera does not make room for them: with a frame on each one, the live map of the home page went from 75 % to 66 %. Before, the card named the other files that the address passes, and their boxes were pale. A folder of static files is not lit. Decided by the lead; the owner has not confirmed it. |
+| D1147 | 2026-12-30 | **Which class is a table of SQLAlchemy or SQLModel** ([33l](/spec/33l-request-map-python-orm.md)): a class whose bases lead to the library, with the name from `__tablename__`, from `table=True`, or from a base that gives the name of the class; and `Table('movies', …)`. The form of an answer and an abstract base are no table. A name that the code makes in another way gives no table, and the map says so. The lead said yes to the plan; the owner has not confirmed it. |
+| D1148 | 2026-12-30 | **A new value for a field of a row is a write of its table** (33l), with `add`, `delete`, `insert` and `update`. A read is a class or a column in a query. A function can read and write one table: only the conditions of the query that writes are no read. Before, no address of an app with an ORM had a table. The lead said yes to the plan; the owner has not confirmed it. |
+| D1149 | 2026-12-30 | **What SQLAlchemy reads and writes by itself counts when the code says it** (33l): `lazy="selectin"`, and the rows that go when a row goes. No line of the function names such a table, so the card shows the line of the relation too. The statements that the tests of two public apps sent showed these reads. The lead said yes to the plan; the owner has not confirmed it. |
+| D1150 | 2026-12-30 | **A method of a base has the table of the class of the call** (33l): `Subscribe.get(db, id)` is `Base.get` with `select(cls)`. Else each class would use the tables of all the others. The lead said yes to the plan; the owner has not confirmed it. |
+| D1151 | 2026-12-30 | **An app whose tables the map cannot reach says what the map cannot do** (33l): `430 URLs in 53 files · the map cannot follow them to the 45 tables`, and one place of the reason, a `Protocol` class. It never says `0 of 45 tables`: a person can read that as "nobody uses them". The words come from the lead; the owner has not confirmed them. |
 
 # Notes
 

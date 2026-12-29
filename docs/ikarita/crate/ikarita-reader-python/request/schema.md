@@ -24,7 +24,8 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/request/schema.rs:5`](../../../../../crates/reader-python/src/request/schema.rs#L5)
 - [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:9`](../../../../../crates/reader-python/src/request/schema.rs#L9)
-- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:10`](../../../../../crates/reader-python/src/request/schema.rs#L10)
+- [module `ikarita-reader-python::request::orm`](orm.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:10`](../../../../../crates/reader-python/src/request/schema.rs#L10)
+- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:11`](../../../../../crates/reader-python/src/request/schema.rs#L11)
 
 Indirect: 4 more parts, through the parts above.
 
@@ -38,10 +39,12 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__request__code["module code"]
+  crate__ikarita_reader_python__request__orm["module orm"]
   crate__ikarita_reader_python__request__outline["module outline"]
   crate__ikarita_reader_python__request__schema["module schema"]:::this
   crate__ikarita_reader_python__request__schema -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__schema -.-> crate__ikarita_reader_python__request__code
+  crate__ikarita_reader_python__request__schema -.-> crate__ikarita_reader_python__request__orm
   crate__ikarita_reader_python__request__schema -.-> crate__ikarita_reader_python__request__outline
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

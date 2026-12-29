@@ -6,6 +6,7 @@ use crate::{facts, run};
 
 mod board;
 mod limits;
+mod orm;
 mod print;
 mod unread;
 

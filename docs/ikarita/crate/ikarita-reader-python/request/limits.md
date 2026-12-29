@@ -23,9 +23,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/request/limits.rs:6`](../../../../../crates/reader-python/src/request/limits.rs#L6)
-- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line · [`crates/reader-python/src/request/limits.rs:8`](../../../../../crates/reader-python/src/request/limits.rs#L8)
-- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/limits.rs:9`](../../../../../crates/reader-python/src/request/limits.rs#L9)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/limits.rs:6`](../../../../../crates/reader-python/src/request/limits.rs#L6)
+- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line · [`crates/reader-python/src/request/limits.rs:9`](../../../../../crates/reader-python/src/request/limits.rs#L9)
+- [module `ikarita-reader-python::request::orm`](orm.md) · approximate · `use` line · [`crates/reader-python/src/request/limits.rs:10`](../../../../../crates/reader-python/src/request/limits.rs#L10)
+- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/limits.rs:11`](../../../../../crates/reader-python/src/request/limits.rs#L11)
 
 Indirect: 4 more parts, through the parts above.
 
@@ -40,9 +41,11 @@ flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__request__code["module code"]
   crate__ikarita_reader_python__request__limits["module limits"]:::this
+  crate__ikarita_reader_python__request__orm["module orm"]
   crate__ikarita_reader_python__request__outline["module outline"]
   crate__ikarita_reader_python__request__limits -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__limits -.-> crate__ikarita_reader_python__request__code
+  crate__ikarita_reader_python__request__limits -.-> crate__ikarita_reader_python__request__orm
   crate__ikarita_reader_python__request__limits -.-> crate__ikarita_reader_python__request__outline
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

@@ -3,7 +3,7 @@
     {
       "open": null,
       "width": 492,
-      "height": 516,
+      "height": 532,
       "rowCount": 2,
       "frame": null,
       "head": {
@@ -55,8 +55,8 @@
           "x": 144,
           "y": 300,
           "width": 228,
-          "height": 192,
-          "text": "6 tables\naudit · written\nmarks · read and written\nmembers · read\nnotes · read and written\nnotes_fts · read\nreactions · written"
+          "height": 208,
+          "text": "7 tables\naudit · written\nmarks · read and written\nmembers · read\nnotes · read and written\nnotes_fts · read\nreactions · written\ntotal · read"
         }
       ],
       "lines": [
@@ -87,7 +87,7 @@
             "direction": "down"
           },
           "word": {
-            "text": "asks",
+            "text": "reads total",
             "x": 272,
             "y": 274
           }
@@ -494,14 +494,14 @@
     {
       "open": "python-app:reports",
       "width": 624,
-      "height": 472,
+      "height": 484,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 60,
         "width": 516,
-        "height": 240,
-        "heightNow": 240
+        "height": 252,
+        "heightNow": 252
       },
       "head": {
         "x": 96,
@@ -539,7 +539,7 @@
           "x": 96,
           "y": 96,
           "width": 492,
-          "height": 192,
+          "height": 204,
           "look": "frame",
           "name": "Python files",
           "text": "3 files"
@@ -553,10 +553,10 @@
           "x": 108,
           "y": 132,
           "width": 192,
-          "height": 73,
+          "height": 88,
           "look": "large",
           "name": "main.py",
-          "text": "2 URLs in 2 files\n/totals",
+          "text": "2 URLs in 2 files\n/totals\n1 table: total",
           "kind": "routes"
         },
         {
@@ -566,7 +566,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 241,
+          "y": 256,
           "width": 192,
           "height": 28,
           "look": "small",
@@ -595,10 +595,10 @@
           "changeOnly": false,
           "row": 1,
           "x": 96,
-          "y": 352,
+          "y": 364,
           "width": 204,
           "height": 96,
-          "text": "chosen in `reports/tables.py`"
+          "text": "1 table"
         }
       ],
       "lines": [
@@ -606,21 +606,26 @@
           "from": "dir:reports",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M198 288L198 345",
+          "path": "M198 300L198 357",
           "arrow": {
             "x": 198,
-            "y": 352,
+            "y": 364,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 206,
+            "y": 346
           }
         },
         {
           "from": "file:reports/other files",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M300 255L316 255Q324 255 324 263L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "path": "M300 270L316 270Q324 270 324 278L324 314Q324 322 316 322L206 322Q198 322 198 330L198 357",
           "arrow": {
             "x": 198,
-            "y": 352,
+            "y": 364,
             "direction": "down"
           },
           "quiet": true
@@ -629,10 +634,10 @@
           "from": "python-file:reports/main.py",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 201L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "path": "M300 208L316 208Q324 208 324 216L324 314Q324 322 316 322L206 322Q198 322 198 330L198 357",
           "arrow": {
             "x": 198,
-            "y": 352,
+            "y": 364,
             "direction": "down"
           },
           "quiet": true
@@ -641,10 +646,10 @@
           "from": "python-file:reports/main.py",
           "to": "file:reports/other files",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 201L324 247Q324 255 316 255L307 255",
+          "path": "M300 208L316 208Q324 208 324 216L324 262Q324 270 316 270L307 270",
           "arrow": {
             "x": 300,
-            "y": 255,
+            "y": 270,
             "direction": "left"
           },
           "quiet": true
@@ -653,7 +658,7 @@
           "from": "python-file:reports/main.py",
           "to": "python-file:reports/sales.py",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "path": "M300 208L316 208Q324 208 324 200L324 162Q324 156 330 156L329 156",
           "arrow": {
             "x": 336,
             "y": 156,
@@ -665,10 +670,10 @@
           "from": "python-file:reports/sales.py",
           "to": "file:reports/other files",
           "removed": false,
-          "path": "M336 179L330 179Q324 179 324 185L324 247Q324 255 316 255L307 255",
+          "path": "M336 179L330 179Q324 179 324 185L324 262Q324 270 316 270L307 270",
           "arrow": {
             "x": 300,
-            "y": 255,
+            "y": 270,
             "direction": "left"
           },
           "quiet": true
@@ -709,10 +714,10 @@
           {
             "text": "helpers · used by",
             "x": 108,
-            "y": 229
+            "y": 244
           }
         ],
-        "summary": "2 URLs in 2 files · the tables of SQLModel are not read yet"
+        "summary": "2 URLs in 2 files · a request can reach 1 table"
       }
     },
     {
@@ -1327,7 +1332,7 @@
     {
       "open": null,
       "width": 492,
-      "height": 516,
+      "height": 532,
       "rowCount": 2,
       "frame": null,
       "head": {
@@ -1379,8 +1384,8 @@
           "x": 144,
           "y": 300,
           "width": 228,
-          "height": 192,
-          "text": "6 tables\naudit · written\nmarks · read and written\nmembers · read\nnotes · read and written\nnotes_fts · read\nreactions · written"
+          "height": 208,
+          "text": "7 tables\naudit · written\nmarks · read and written\nmembers · read\nnotes · read and written\nnotes_fts · read\nreactions · written\ntotal · read"
         }
       ],
       "lines": [
@@ -1411,7 +1416,7 @@
             "direction": "down"
           },
           "word": {
-            "text": "asks",
+            "text": "reads total",
             "x": 272,
             "y": 274
           }
@@ -1818,14 +1823,14 @@
     {
       "open": "python-app:reports",
       "width": 624,
-      "height": 472,
+      "height": 484,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 60,
         "width": 516,
-        "height": 240,
-        "heightNow": 240
+        "height": 252,
+        "heightNow": 252
       },
       "head": {
         "x": 96,
@@ -1863,7 +1868,7 @@
           "x": 96,
           "y": 96,
           "width": 492,
-          "height": 192,
+          "height": 204,
           "look": "frame",
           "name": "Python files",
           "text": "3 files"
@@ -1877,10 +1882,10 @@
           "x": 108,
           "y": 132,
           "width": 192,
-          "height": 73,
+          "height": 88,
           "look": "large",
           "name": "main.py",
-          "text": "2 URLs in 2 files\n/totals",
+          "text": "2 URLs in 2 files\n/totals\n1 table: total",
           "kind": "routes"
         },
         {
@@ -1890,7 +1895,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 241,
+          "y": 256,
           "width": 192,
           "height": 28,
           "look": "small",
@@ -1919,10 +1924,10 @@
           "changeOnly": false,
           "row": 1,
           "x": 96,
-          "y": 352,
+          "y": 364,
           "width": 204,
           "height": 96,
-          "text": "chosen in `reports/tables.py`"
+          "text": "1 table"
         }
       ],
       "lines": [
@@ -1930,21 +1935,26 @@
           "from": "dir:reports",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M198 288L198 345",
+          "path": "M198 300L198 357",
           "arrow": {
             "x": 198,
-            "y": 352,
+            "y": 364,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 206,
+            "y": 346
           }
         },
         {
           "from": "file:reports/other files",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M300 255L316 255Q324 255 324 263L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "path": "M300 270L316 270Q324 270 324 278L324 314Q324 322 316 322L206 322Q198 322 198 330L198 357",
           "arrow": {
             "x": 198,
-            "y": 352,
+            "y": 364,
             "direction": "down"
           },
           "quiet": true
@@ -1953,10 +1963,10 @@
           "from": "python-file:reports/main.py",
           "to": "database:sqlite",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 201L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "path": "M300 208L316 208Q324 208 324 216L324 314Q324 322 316 322L206 322Q198 322 198 330L198 357",
           "arrow": {
             "x": 198,
-            "y": 352,
+            "y": 364,
             "direction": "down"
           },
           "quiet": true
@@ -1965,10 +1975,10 @@
           "from": "python-file:reports/main.py",
           "to": "file:reports/other files",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 201L324 247Q324 255 316 255L307 255",
+          "path": "M300 208L316 208Q324 208 324 216L324 262Q324 270 316 270L307 270",
           "arrow": {
             "x": 300,
-            "y": 255,
+            "y": 270,
             "direction": "left"
           },
           "quiet": true
@@ -1977,7 +1987,7 @@
           "from": "python-file:reports/main.py",
           "to": "python-file:reports/sales.py",
           "removed": false,
-          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "path": "M300 208L316 208Q324 208 324 200L324 162Q324 156 330 156L329 156",
           "arrow": {
             "x": 336,
             "y": 156,
@@ -1989,10 +1999,10 @@
           "from": "python-file:reports/sales.py",
           "to": "file:reports/other files",
           "removed": false,
-          "path": "M336 179L330 179Q324 179 324 185L324 247Q324 255 316 255L307 255",
+          "path": "M336 179L330 179Q324 179 324 185L324 262Q324 270 316 270L307 270",
           "arrow": {
             "x": 300,
-            "y": 255,
+            "y": 270,
             "direction": "left"
           },
           "quiet": true
@@ -2033,10 +2043,10 @@
           {
             "text": "helpers · used by",
             "x": 108,
-            "y": 229
+            "y": 244
           }
         ],
-        "summary": "2 URLs in 2 files · the tables of SQLModel are not read yet"
+        "summary": "2 URLs in 2 files · a request can reach 1 table"
       }
     },
     {

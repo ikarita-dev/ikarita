@@ -1,7 +1,7 @@
 //! The path of a request in a FastAPI app (33k): the steps from each route to
 //! the functions and the tables that it can reach.
 
-use std::cell::OnceCell;
+use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
@@ -12,6 +12,7 @@ use ikarita_model::{
 mod code;
 mod depends;
 mod limits;
+mod orm;
 mod outline;
 mod programs;
 mod reach;
@@ -28,6 +29,7 @@ use crate::routes::{
     web::{FASTAPI, only_apps},
 };
 use code::{Code, Id};
+use orm::Tables;
 use outline::Ex;
 use reach::Reach;
 use ways::{Calls, Ways};
@@ -41,6 +43,13 @@ pub(crate) const OPEN_TABLE: &str = "SQL with a table name that is not a fixed t
 /// The entry of an app that no program of the repository starts.
 pub(crate) const NO_PROGRAM: &str =
     "the program that starts a FastAPI app: no file of the repository names it";
+
+/// The entry of an object whose class the code chooses when it starts.
+pub(crate) const PROTOCOL: &str =
+    "the objects that an app gets through a Protocol class: the map does not follow their methods";
+
+/// The entry of a class whose `__tablename__` is made when the code runs.
+pub(crate) const NO_NAME: &str = "tables whose name the code makes when it runs";
 
 /// What the path of a request gives.
 #[derive(Debug, Default)]
@@ -103,10 +112,13 @@ pub(crate) fn request_facts<'r>(
             .map(|((app, _), only)| (app, only))
             .collect(),
     };
+    let orm = Tables::new(&code);
     let reach = Reach {
         code: &code,
+        orm: &orm,
+        kept: RefCell::default(),
         schema: OnceCell::new(),
-        made: &|| schema::schema(&code, files.all, files.read),
+        made: &|| schema::schema(&code, &orm, files.all, files.read),
     };
     let started: Vec<Vec<&str>> = ways
         .started(files.all, files.read)
@@ -150,9 +162,6 @@ pub(crate) fn request_facts<'r>(
             to: to.map(|to| reach.stop(to)),
         });
     }
-    let (words, limits) = limits::limits(&code, &with_routes, app_of);
-    facts.not_followed = words;
-    facts.way_limits = Some(limits);
     for (app, own) in apps {
         let is_known = own.keys().any(|path| is_started(path));
         for (path, place) in &own {
@@ -175,7 +184,21 @@ pub(crate) fn request_facts<'r>(
             });
         }
     }
-    let (_, missing) = reach.reach(around, &mut facts);
+    let (seen, missing) = reach.reach(around, &mut facts);
+    let unreached = limits::unreached(&code, &orm, &facts, &with_routes, app_of);
+    let (words, limits) = limits::limits(&code, &orm, &unreached, &with_routes, app_of);
+    facts.not_followed = words;
+    facts.way_limits = Some(limits);
+    if !orm.is_empty() {
+        facts
+            .entries
+            .extend(limits::protocol(&code, &seen).map(|own| entry(PROTOCOL, own)));
+    }
+    for class in &orm.unnamed {
+        let line = code.class(*class).line;
+        let place = Place::line(code.paths[class.file], line);
+        facts.entries.push(entry(NO_NAME, place));
+    }
     facts.tables_made = schema::tables_made(&facts.tables, reach.schema());
     if !facts.tables.is_empty() {
         facts.all_tables = reach.schema().names();

@@ -215,6 +215,13 @@ fn each_request_of_the_python_example_reaches_what_a_person_found_in_the_code() 
     }
 }
 
+/// The classes of SQLAlchemy and of SQLModel make the tables (33l).
+#[test]
+fn each_request_of_the_orm_example_reaches_what_a_person_found_in_the_code() {
+    let ways_in = ["library/main.py", "stock/main.py"];
+    check(&PythonReader, "python-request-orm", &ways_in);
+}
+
 pub fn is_comment(line: &str) -> bool {
     line.starts_with('#')
 }

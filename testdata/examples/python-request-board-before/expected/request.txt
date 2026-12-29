@@ -17,6 +17,7 @@ DELETE /v1/notes/{note}
 
 GET /totals
   answer reports/main.py totals
+  read total
 
 GET /v1/health
   answer board/src/board/server.py create_app.health

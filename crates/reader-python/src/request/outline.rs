@@ -59,6 +59,9 @@ pub(crate) struct Function {
     /// inside it.
     #[serde(rename = "r", default, skip_serializing_if = "Vec::is_empty")]
     pub runs: Vec<Ex>,
+    /// `user.name = value`, with its line.
+    #[serde(rename = "s", default, skip_serializing_if = "Vec::is_empty")]
+    pub sets: Vec<(Ex, String, u32)>,
     /// The values that it gives back.
     #[serde(rename = "g", default, skip_serializing_if = "Vec::is_empty")]
     pub gives: Vec<Ex>,

@@ -3,7 +3,7 @@
     {
       "open": null,
       "width": 492,
-      "height": 420,
+      "height": 436,
       "rowCount": 2,
       "frame": null,
       "head": {
@@ -55,8 +55,8 @@
           "x": 156,
           "y": 300,
           "width": 204,
-          "height": 96,
-          "text": "chosen in `backend/app/core/config.py`"
+          "height": 112,
+          "text": "1 table\nticket · read"
         }
       ],
       "lines": [
@@ -87,9 +87,9 @@
             "direction": "left"
           },
           "word": {
-            "text": "asks",
-            "x": 440,
-            "y": 220
+            "text": "reads ticket",
+            "x": 335,
+            "y": 256
           }
         }
       ],
@@ -308,15 +308,15 @@
     },
     {
       "open": "python-app:backend",
-      "width": 756,
-      "height": 532,
+      "width": 1044,
+      "height": 496,
       "rowCount": 2,
       "frame": {
         "x": 84,
         "y": 60,
-        "width": 648,
-        "height": 300,
-        "heightNow": 300
+        "width": 936,
+        "height": 264,
+        "heightNow": 264
       },
       "head": {
         "x": 96,
@@ -329,7 +329,7 @@
         {
           "name": null,
           "text": "python-fastapi-desk",
-          "x": 256.6,
+          "x": 400.6,
           "y": 12,
           "width": 172.2,
           "height": 34
@@ -337,13 +337,13 @@
         {
           "name": "python-app:backend",
           "text": "backend",
-          "x": 462.8,
+          "x": 606.8,
           "y": 12,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M511.1 46V60",
+      "contains": "M655.1 46V60",
       "boxes": [
         {
           "part": "dir:backend/app",
@@ -353,8 +353,8 @@
           "row": 0,
           "x": 96,
           "y": 96,
-          "width": 492,
-          "height": 252,
+          "width": 780,
+          "height": 216,
           "look": "frame",
           "name": "app/",
           "text": "11 files"
@@ -389,27 +389,13 @@
           "text": "1"
         },
         {
-          "part": "python-file:backend/app/crud.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 108,
-          "y": 263,
-          "width": 192,
-          "height": 28,
-          "look": "small",
-          "name": "crud.py",
-          "text": "1"
-        },
-        {
           "part": "python-folder:backend/app",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 299,
+          "y": 263,
           "width": 192,
           "height": 28,
           "look": "small",
@@ -432,16 +418,32 @@
           "kind": "2 URLs"
         },
         {
+          "part": "python-file:backend/app/crud.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "crud.py",
+          "text": "ticket",
+          "kind": "1 table",
+          "aside": "for api/"
+        },
+        {
           "part": "database:postgresql",
           "band": "store",
           "removed": false,
           "changeOnly": false,
           "row": 1,
           "x": 96,
-          "y": 412,
+          "y": 376,
           "width": 204,
           "height": 96,
-          "text": "chosen in `backend/app/core/config.py`"
+          "text": "1 of 2 tables"
         },
         {
           "part": "js-app:frontend",
@@ -450,7 +452,7 @@
           "changeOnly": false,
           "row": 1,
           "x": 324,
-          "y": 412,
+          "y": 376,
           "width": 180,
           "height": 54
         }
@@ -460,21 +462,26 @@
           "from": "dir:backend/app",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M198 348L198 405",
+          "path": "M198 312L198 369",
           "arrow": {
             "x": 198,
-            "y": 412,
+            "y": 376,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 206,
+            "y": 358
           }
         },
         {
           "from": "js-app:frontend",
           "to": "dir:backend/app",
           "removed": false,
-          "path": "M414 412L414 355",
+          "path": "M414 376L414 319",
           "arrow": {
             "x": 414,
-            "y": 348,
+            "y": 312,
             "direction": "up"
           }
         },
@@ -482,7 +489,7 @@
           "from": "js-app:frontend",
           "to": "python-folder:backend/app/api",
           "removed": false,
-          "path": "M414 412L414 382Q414 374 422 374L568 374Q576 374 576 366L576 185Q576 179 570 179L571 179",
+          "path": "M414 376L414 346Q414 338 422 338L598 338Q606 338 606 330L606 187Q606 179 598 179L571 179",
           "arrow": {
             "x": 564,
             "y": 179,
@@ -494,10 +501,10 @@
           "from": "python-file:backend/app/crud.py",
           "to": "python-folder:backend/app",
           "removed": false,
-          "path": "M300 277L316 277Q324 277 324 285L324 305Q324 313 316 313L307 313",
+          "path": "M624 179L614 179Q606 179 606 187L606 298Q606 306 598 306L332 306Q324 306 324 298L324 285Q324 277 316 277L307 277",
           "arrow": {
             "x": 300,
-            "y": 313,
+            "y": 277,
             "direction": "left"
           },
           "quiet": true
@@ -530,10 +537,10 @@
           "from": "python-folder:backend/app",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M300 313L316 313Q324 313 324 321L324 366Q324 374 316 374L206 374Q198 374 198 382L198 405",
+          "path": "M300 277L316 277Q324 277 324 285L324 330Q324 338 316 338L206 338Q198 338 198 346L198 369",
           "arrow": {
             "x": 198,
-            "y": 412,
+            "y": 376,
             "direction": "down"
           },
           "quiet": true
@@ -542,11 +549,11 @@
           "from": "python-folder:backend/app/api",
           "to": "python-file:backend/app/crud.py",
           "removed": false,
-          "path": "M336 179L330 179Q324 179 324 185L324 269Q324 277 316 277L307 277",
+          "path": "M564 179L598 179Q606 179 606 171L606 164Q606 156 614 156L617 156",
           "arrow": {
-            "x": 300,
-            "y": 277,
-            "direction": "left"
+            "x": 624,
+            "y": 156,
+            "direction": "right"
           },
           "quiet": true
         },
@@ -554,10 +561,10 @@
           "from": "python-folder:backend/app/api",
           "to": "python-folder:backend/app",
           "removed": false,
-          "path": "M336 179L330 179Q324 179 324 185L324 305Q324 313 316 313L307 313",
+          "path": "M336 179L330 179Q324 179 324 185L324 269Q324 277 316 277L307 277",
           "arrow": {
             "x": 300,
-            "y": 313,
+            "y": 277,
             "direction": "left"
           },
           "quiet": true
@@ -578,10 +585,10 @@
           "from": "python-folder:backend/app/core",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M300 241L316 241Q324 241 324 249L324 366Q324 374 316 374L206 374Q198 374 198 382L198 405",
+          "path": "M300 241L316 241Q324 241 324 249L324 330Q324 338 316 338L206 338Q198 338 198 346L198 369",
           "arrow": {
             "x": 198,
-            "y": 412,
+            "y": 376,
             "direction": "down"
           },
           "quiet": true
@@ -605,7 +612,7 @@
         "boxes": [
           [
             "backend/tests",
-            600,
+            888,
             96
           ]
         ]
@@ -626,6 +633,21 @@
               "x": 304,
               "y": 147
             }
+          },
+          {
+            "path": "M564 179H606M606 156V179M606 156H617",
+            "arrows": [
+              {
+                "x": 624,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 572,
+              "y": 147
+            }
           }
         ],
         "captions": [
@@ -635,7 +657,7 @@
             "y": 215
           }
         ],
-        "summary": "2 URLs in 2 files · the tables of SQLModel are not read yet"
+        "summary": "2 URLs in 2 files · a request can reach 1 table"
       }
     },
     {

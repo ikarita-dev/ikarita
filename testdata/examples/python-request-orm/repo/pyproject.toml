@@ -1,0 +1,7 @@
+[project]
+name = "library"
+version = "0.1.0"
+dependencies = ["aiosqlite", "fastapi", "sqlalchemy", "uvicorn"]
+
+[project.scripts]
+library = "library.main:start"

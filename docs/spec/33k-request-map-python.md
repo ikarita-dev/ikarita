@@ -4,7 +4,7 @@ title: "ikarita spec 33k — the path of a request in a FastAPI app"
 description: "The first step for Python: the picture of 33c for a FastAPI app with its tables from SQL text; what the reader must follow, each with a line of a public app; what stays a gap and how the card says it; the plan judged on nine public apps; and what the code for Rust gives again."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T03:27:58+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:55:15+09:00" }
 ---
 
 The owner said yes to initiative I48 on 2026-12-29. This file is the plan of step 1. The lead accepted it
@@ -117,7 +117,6 @@ A gap is said on the card of the address and in "What the map did not look for".
 
 | The gap | A real line | The words |
 | --- | --- | --- |
-| the tables of SQLAlchemy and SQLModel | full-stack-fastapi-template, `class User(UserBase, table=True)` | `The map does not read the tables of SQLAlchemy and SQLModel yet.` |
 | the tables of the Django models of a FastAPI app | khoj | `The map does not read the tables of Django models yet.` |
 | queries in `.sql` files that `aiosql` gives | fastapi-realworld-example-app, `app/db/queries/queries.py:5` | `The map does not read the queries of aiosql.` |
 | a repository class that `Depends` makes from an argument | fastapi-realworld-example-app, `Depends(get_repository(UsersRepository))` | `A dependency of this address is made when the app runs: tables can be missing.` |
@@ -127,8 +126,8 @@ A gap is said on the card of the address and in "What the map did not look for".
 | a program at another address | python-microservice-fastapi, `movie-service` asks `cast-service` | the line that the map has today; no path from one app into the other one |
 
 An app with a gap for all of its tables gets the path, and no number of tables. **It never says
-`0 tables`.** The line at the bottom is then `23 URLs in 5 files · the tables of SQLModel are not read
-yet`.
+`0 tables`.** The line at the bottom is then `23 URLs in 5 files · the tables of Django models are not
+read yet`. Step 2 reads the tables of SQLAlchemy and SQLModel ([33l](/spec/33l-request-map-python-orm.md)).
 
 **A router in a list of objects comes in at the app only when the App has one FastAPI app.** With two in one
 App, the code does not say which one gets it. The address then stays at its own file, and "What the map did
