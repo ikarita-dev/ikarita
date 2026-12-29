@@ -43,6 +43,13 @@ No description yet.
 - [FastAPI router `booking/api.py`](api~2epy.md) · exact · 2 relations of parts inside · [`booking/api.py:4`](../../../../../booking/api.py#L4)
 - [Python file `booking/main.py`](main~2epy.md) · exact · 2 relations of parts inside · [`booking/main.py:10`](../../../../../booking/main.py#L10)
 
+## Addresses to check
+
+- `desks.py`: `/desks`, `/desks/{desk_id}`
+- `drafts.py`: `/…/drafts/{draft_id}`
+- `reports.py`: `/api/v1…/{month}`
+- `rooms.py`: `/api/v1/rooms`, `/api/v1/rooms/`, `/api/v1/rooms/{room_id}`, `/old/rooms`, `/old/rooms/`, `/old/rooms/{room_id}`
+
 ## Neighbours
 
 ```mermaid

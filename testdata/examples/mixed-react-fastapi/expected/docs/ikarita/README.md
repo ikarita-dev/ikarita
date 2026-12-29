@@ -10,6 +10,10 @@ x-ikarita-version: "0.0.0"
 
 ikarita writes the files in this folder from the code, at each commit. Do not edit them by hand. To write them again, run `ikarita map`. Each part has a page. This page shows the parts at the top of the repository.
 
+## Addresses to check
+
+A page with the section "Addresses to check" names the addresses that can use its file: check them after a change of it. This list can miss an address. The map does not follow a call through the middleware of an app, a method of an object whose type the code does not say, or a function that a library calls.
+
 ## What the map did not look for
 
 - UTCP entry points
@@ -24,9 +28,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - pages that show a content folder through more than 6 steps, or with no line of the map
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
+- tables that only a job or a command uses
 - tests, examples, benchmarks and build scripts
-- the path of a request through the code
-- the tables of a database, and the code that reads or writes them
+- the path of a request, and the tables of a database, outside the FastAPI app
+- the program that starts a FastAPI app: no file of the repository names it
+  - [`backend/market/main.py:7`](../../backend/market/main.py#L7)
 
 ## Descriptions
 

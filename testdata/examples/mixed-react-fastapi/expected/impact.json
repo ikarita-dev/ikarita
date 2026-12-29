@@ -247,17 +247,38 @@
     "open": "python-app:backend",
     "selected": [
       {
+        "part": "dir:backend/market",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "dir:backend/market",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "js-app:frontend",
         "boxes": [
           {
-            "part": "python-folder:backend/market",
+            "part": "python-folder:backend/market/routers",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/market",
+            "to": "dir:backend/market",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/market/routers",
             "mark": "uses-direct"
           }
         ]
@@ -273,8 +294,33 @@
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/market",
+            "to": "python-folder:backend/market/routers",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/market/main.py",
+        "boxes": [
+          {
+            "part": "python-folder:backend/market",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:backend/market/routers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-folder:backend/market",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-folder:backend/market/routers",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -282,14 +328,39 @@
         "part": "python-folder:backend/market",
         "boxes": [
           {
+            "part": "python-file:backend/market/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-folder:backend/market",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:backend/market/routers",
+        "boxes": [
+          {
             "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/market/main.py",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/market",
+            "to": "python-folder:backend/market/routers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/market/main.py",
+            "to": "python-folder:backend/market/routers",
             "mark": "used-by-direct"
           }
         ]

@@ -29,6 +29,11 @@ No description yet.
 
 - [Vite website `frontend`](../../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../frontend/src/tickets.ts#L2)
 
+## Addresses to check
+
+- `crud.py`: `/api/v1/agents/`, `/api/v1/tickets/{ticket_id}`
+- `main.py`: `/api/v1/agents/`, `/api/v1/tickets/{ticket_id}`
+
 ## Neighbours
 
 ```mermaid

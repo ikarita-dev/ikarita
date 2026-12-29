@@ -128,77 +128,359 @@
     },
     {
       "open": "python-app:.",
-      "width": 741,
-      "height": 328,
-      "rowCount": 3,
+      "width": 780,
+      "height": 664,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 681,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 60,
+        "width": 672,
+        "height": 432,
+        "heightNow": 432
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 236,
+        "x": 96,
+        "y": 64,
+        "width": 313,
         "height": 28,
-        "text": "FastAPI app booking · 2 inside"
+        "text": "FastAPI app booking · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "python-fastapi-routes",
-          "x": 131.8,
-          "y": 30,
-          "width": 187.8,
-          "height": 34
-        },
-        {
-          "name": "python-app:.",
-          "text": "booking",
-          "x": 353.6,
-          "y": 30,
-          "width": 96.6,
+          "x": 317.1,
+          "y": 12,
+          "width": 205.8,
           "height": 34
         }
       ],
-      "contains": "M401.9 64C401.9 95 162 95 162 126L162 142L162 148",
+      "contains": "M420 46V60",
       "boxes": [
+        {
+          "part": "dir:booking",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 384,
+          "look": "frame",
+          "name": "booking/",
+          "text": "14 files"
+        },
+        {
+          "part": "python-file:booking/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "main.py",
+          "text": "15 URLs in 8 files\n/, /echo",
+          "kind": "routes"
+        },
+        {
+          "part": "python-file:booking/cache.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "cache.py",
+          "text": "1"
+        },
         {
           "part": "python-folder:booking",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 277,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "3 files"
         },
         {
-          "part": "python-folder:report",
+          "part": "python-folder:booking/routers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "routers/",
+          "text": "/api, /old, /desks …",
+          "kind": "10 URLs"
+        },
+        {
+          "part": "python-file:booking/admin.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 199,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "admin.py",
+          "text": "/admin",
+          "kind": "1 URL"
+        },
+        {
+          "part": "python-file:booking/health.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 266,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "health.py",
+          "text": "/health",
+          "kind": "1 URL"
+        },
+        {
+          "part": "python-file:booking/live.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 333,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "live.py",
+          "text": "/live",
+          "kind": "1 URL"
+        },
+        {
+          "part": "python-file:booking/pages.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 400,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "pages.py",
+          "text": "/rooms",
+          "kind": "1 URL"
+        },
+        {
+          "part": "js-app:static",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 544,
           "width": 204,
           "height": 96
         }
       ],
-      "lines": [],
+      "lines": [
+        {
+          "from": "python-file:booking/main.py",
+          "to": "python-file:booking/admin.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 217Q324 223 330 223L329 223",
+          "arrow": {
+            "x": 336,
+            "y": 223,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:booking/main.py",
+          "to": "python-file:booking/health.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 284Q324 290 330 290L329 290",
+          "arrow": {
+            "x": 336,
+            "y": 290,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:booking/main.py",
+          "to": "python-file:booking/live.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 351Q324 357 330 357L329 357",
+          "arrow": {
+            "x": 336,
+            "y": 357,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:booking/main.py",
+          "to": "python-file:booking/pages.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 418Q324 424 330 424L329 424",
+          "arrow": {
+            "x": 336,
+            "y": 424,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:booking/main.py",
+          "to": "python-folder:booking",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 283Q324 291 316 291L307 291",
+          "arrow": {
+            "x": 300,
+            "y": 291,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:booking/main.py",
+          "to": "python-folder:booking/routers",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:booking",
+          "to": "python-folder:booking/routers",
+          "removed": false,
+          "path": "M300 291L316 291Q324 291 324 283L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:booking/routers",
+          "to": "python-file:booking/cache.py",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 247Q324 255 316 255L307 255",
+          "arrow": {
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:booking/routers",
+          "to": "python-folder:booking",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 283Q324 291 316 291L307 291",
+          "arrow": {
+            "x": 300,
+            "y": 291,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
       "quiet": {
-        "width": 135,
+        "width": 144,
         "boxes": [
           [
-            "static",
-            552,
-            182,
-            "1 part inside"
+            "report",
+            600,
+            96,
+            "3 parts inside"
           ]
         ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 418Q324 424 330 424L329 424M324 156H329M324 223H329M324 290H329M324 357H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 223,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 290,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 357,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 424,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "16 URLs in 9 files"
       }
     },
     {
@@ -224,29 +506,21 @@
         {
           "name": null,
           "text": "python-fastapi-routes",
-          "x": 313.5,
+          "x": 369.8,
           "y": 30,
           "width": 187.8,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "booking",
-          "x": 535.3,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "python-folder:booking",
           "text": "booking",
-          "x": 647.9,
+          "x": 591.6,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M696.2 64C696.2 95 144 95 144 126L144 142L144 148",
+      "contains": "M639.9 64C639.9 95 144 95 144 126L144 142L144 148",
       "boxes": [
         {
           "part": "python-file:booking/main.py",
@@ -484,23 +758,15 @@
         {
           "name": null,
           "text": "python-fastapi-routes",
-          "x": 257.2,
+          "x": 313.5,
           "y": 30,
           "width": 187.8,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "booking",
-          "x": 479,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "python-folder:booking",
           "text": "booking",
-          "x": 591.6,
+          "x": 535.3,
           "y": 30,
           "width": 78.6,
           "height": 34
@@ -508,13 +774,13 @@
         {
           "name": "python-folder:booking/routers",
           "text": "routers",
-          "x": 704.2,
+          "x": 647.9,
           "y": 30,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M752.5 64C752.5 87 529 87 529 110L529 180C529 207 144 207 144 234L144 250L144 256",
+      "contains": "M696.2 64C696.2 87 529 87 529 110L529 180C529 207 144 207 144 234L144 250L144 256",
       "boxes": [
         {
           "part": "python-file:booking/main.py",
@@ -697,29 +963,21 @@
         {
           "name": null,
           "text": "python-fastapi-routes",
-          "x": 79.4,
+          "x": 135.7,
           "y": 30,
           "width": 187.8,
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "booking",
-          "x": 301.2,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "python-folder:report",
           "text": "report",
-          "x": 413.8,
+          "x": 357.5,
           "y": 30,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M458.2 64C458.2 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M401.9 64C401.9 95 140.4 95 140.4 126L140.4 142L140.4 148",
       "boxes": [
         {
           "part": "python-file:report/app.py",
@@ -748,18 +1006,18 @@
     },
     {
       "open": "python-folder:report/pages",
-      "width": 582,
+      "width": 469,
       "height": 328,
       "rowCount": 3,
       "frame": {
-        "x": 130.9,
+        "x": 74.6,
         "y": 134,
         "width": 319.6,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 144.9,
+        "x": 88.6,
         "y": 148,
         "width": 185.6,
         "height": 28,
@@ -775,17 +1033,9 @@
           "height": 34
         },
         {
-          "name": "python-app:.",
-          "text": "booking",
-          "x": 251.8,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
           "name": "python-folder:report",
           "text": "report",
-          "x": 364.4,
+          "x": 251.8,
           "y": 30,
           "width": 72,
           "height": 34
@@ -793,13 +1043,13 @@
         {
           "name": "python-folder:report/pages",
           "text": "pages",
-          "x": 470.4,
+          "x": 357.8,
           "y": 30,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M510.9 64C510.9 95 237.7 95 237.7 126L237.7 142L237.7 148",
+      "contains": "M398.3 64C398.3 95 181.4 95 181.4 126L181.4 142L181.4 148",
       "boxes": [
         {
           "part": "python-file:report/pages/1_Rooms.py",
@@ -807,7 +1057,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 2,
-          "x": 188.7,
+          "x": 132.4,
           "y": 202,
           "width": 204,
           "height": 96

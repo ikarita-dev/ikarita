@@ -32,6 +32,10 @@ Indirect: 1 more part, through the parts above.
 
 Indirect: 2 more parts, through the parts above.
 
+## Addresses to check
+
+- `/api/v1/agents/`, `/api/v1/tickets/{ticket_id}`
+
 ## Neighbours
 
 ```mermaid

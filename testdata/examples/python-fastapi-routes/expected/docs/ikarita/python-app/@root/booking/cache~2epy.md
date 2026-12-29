@@ -30,6 +30,10 @@ None.
 
 Indirect: 2 more parts, through the parts above.
 
+## Addresses to check
+
+- `/api/v1/rooms`, `/old/rooms`
+
 ## Neighbours
 
 ```mermaid

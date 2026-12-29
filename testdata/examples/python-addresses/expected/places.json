@@ -351,63 +351,160 @@
     },
     {
       "open": "python-app:web",
-      "width": 872,
-      "height": 696,
-      "rowCount": 6,
+      "width": 864,
+      "height": 676,
+      "rowCount": 5,
       "frame": {
-        "x": 243.5,
-        "y": 134,
-        "width": 384.4,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 60,
+        "width": 540,
+        "height": 240,
+        "heightNow": 240
       },
       "head": {
-        "x": 257.5,
-        "y": 148,
-        "width": 250.4,
+        "x": 96,
+        "y": 64,
+        "width": 328,
         "height": 28,
-        "text": "FastAPI app postcards · 1 inside"
+        "text": "FastAPI app postcards · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "python-addresses",
-          "x": 288.2,
-          "y": 30,
+          "x": 206.5,
+          "y": 12,
           "width": 148.8,
           "height": 34
         },
         {
           "name": "python-app:web",
           "text": "postcards",
-          "x": 471,
-          "y": 30,
+          "x": 389.3,
+          "y": 12,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M527.1 64C527.1 95 382.7 95 382.7 126L382.7 142L382.7 148",
+      "contains": "M445.4 46V60",
       "boxes": [
+        {
+          "part": "dir:web/postcards",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 516,
+          "height": 192,
+          "look": "frame",
+          "name": "postcards/",
+          "text": "5 files"
+        },
+        {
+          "part": "python-file:web/postcards/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "main.py",
+          "text": "1 URL in 1 file\n/cards",
+          "kind": "routes"
+        },
         {
           "part": "python-folder:web/postcards",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 333.7,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "2 files"
         },
         {
-          "part": "python-app:cropper",
+          "part": "python-file:web/postcards/pictures.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 360,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "pictures.py",
+          "text": "asks OpenAI",
+          "kind": "3 services",
+          "aside": "for main.py"
+        },
+        {
+          "part": "python-file:web/postcards/printer.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 360,
+          "y": 199,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "printer.py",
+          "text": "asks api.card-printer.dev",
+          "kind": "4 services",
+          "aside": "for main.py"
+        },
+        {
+          "part": "web-address:card-printer.dev",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 143.5,
-          "y": 396,
-          "width": 172,
+          "row": 1,
+          "x": 264,
+          "y": 352,
+          "width": 276,
+          "height": 54
+        },
+        {
+          "part": "web-address:fast-paper.dev",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 564,
+          "y": 352,
+          "width": 276,
+          "height": 54
+        },
+        {
+          "part": "web-address:slow-mail.dev",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 276,
+          "y": 434,
+          "width": 216,
+          "height": 54
+        },
+        {
+          "part": "web-address:stamps-of-the-world.dev",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 516,
+          "y": 434,
+          "width": 324,
           "height": 54
         },
         {
@@ -416,9 +513,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 349.5,
-          "y": 396,
-          "width": 172,
+          "x": 156,
+          "y": 516,
+          "width": 180,
           "height": 54
         },
         {
@@ -427,42 +524,9 @@
           "removed": false,
           "changeOnly": false,
           "row": 3,
-          "x": 555.5,
-          "y": 396,
-          "width": 172.4,
-          "height": 54
-        },
-        {
-          "part": "web-address:card-printer.dev",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 504,
-          "width": 266,
-          "height": 54
-        },
-        {
-          "part": "web-address:fast-paper.dev",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 330,
-          "y": 504,
-          "width": 266,
-          "height": 54
-        },
-        {
-          "part": "web-address:slow-mail.dev",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 630,
-          "y": 504,
-          "width": 211.4,
+          "x": 360,
+          "y": 516,
+          "width": 180,
           "height": 54
         },
         {
@@ -470,114 +534,254 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 125.4,
-          "y": 612,
-          "width": 266,
+          "row": 3,
+          "x": 564,
+          "y": 516,
+          "width": 276,
           "height": 54
         },
         {
-          "part": "web-address:stamps-of-the-world.dev",
+          "part": "python-app:cropper",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 425.4,
-          "y": 612,
-          "width": 320.6,
+          "row": 4,
+          "x": 96,
+          "y": 598,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
-          "from": "python-folder:web/postcards",
+          "from": "dir:web/postcards",
           "to": "python-app:cropper",
           "removed": false,
-          "path": "M367.9 298L367.9 318L367.9 334C367.9 361.5 229.5 361.5 229.5 389",
+          "path": "M186 288L186 298Q186 306 194 306L844 306Q852 306 852 314L852 572Q852 580 844 580L194 580Q186 580 186 588L186 591",
           "arrow": {
-            "x": 229.5,
-            "y": 396,
+            "x": 186,
+            "y": 598,
             "direction": "down"
           }
         },
         {
-          "from": "python-folder:web/postcards",
+          "from": "dir:web/postcards",
           "to": "service:openai",
           "removed": false,
-          "path": "M387.3 298L387.3 318L387.3 334C387.3 361.5 435.5 361.5 435.5 389",
+          "path": "M246 288L246 302Q246 310 254 310L844 310Q852 310 852 318L852 490Q852 498 844 498L254 498Q246 498 246 506L246 509",
           "arrow": {
-            "x": 435.5,
-            "y": 396,
+            "x": 246,
+            "y": 516,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:web/postcards/main.py",
+          "to": "python-file:web/postcards/pictures.py",
+          "removed": false,
+          "path": "M300 193L334 193Q342 193 342 185L342 164Q342 156 350 156L353 156",
+          "arrow": {
+            "x": 360,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:web/postcards/main.py",
+          "to": "python-file:web/postcards/printer.py",
+          "removed": false,
+          "path": "M300 193L334 193Q342 193 342 201L342 215Q342 223 350 223L353 223",
+          "arrow": {
+            "x": 360,
+            "y": 223,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:web/postcards/pictures.py",
+          "to": "python-app:cropper",
+          "removed": false,
+          "path": "M588 179L594 179Q600 179 600 185L600 302Q600 310 608 310L844 310Q852 310 852 318L852 572Q852 580 844 580L194 580Q186 580 186 588L186 591",
+          "arrow": {
+            "x": 186,
+            "y": 598,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:web/postcards/pictures.py",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M588 179L594 179Q600 179 600 185L600 302Q600 310 608 310L844 310Q852 310 852 318L852 490Q852 498 844 498L254 498Q246 498 246 506L246 509",
+          "arrow": {
+            "x": 246,
+            "y": 516,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 254,
+            "y": 510
           }
         },
         {
-          "from": "python-folder:web/postcards",
+          "from": "python-file:web/postcards/pictures.py",
           "to": "service:telegram",
           "removed": false,
-          "path": "M406.6 298L406.6 318L406.6 334C406.6 361.5 641.7 361.5 641.7 389",
+          "path": "M588 179L594 179Q600 179 600 185L600 306Q600 314 608 314L844 314Q852 314 852 322L852 490Q852 498 844 498L458 498Q450 498 450 506L450 509",
           "arrow": {
-            "x": 641.7,
-            "y": 396,
+            "x": 450,
+            "y": 516,
             "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 458,
+            "y": 510
           }
         },
         {
-          "from": "python-folder:web/postcards",
-          "to": "web-address:card-printer.dev",
-          "removed": false,
-          "path": "M426 298L426 318L426 334C426 361 330.9 361 330.9 388L330.9 458C330.9 477.5 163 477.5 163 497",
-          "arrow": {
-            "x": 163,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:web/postcards",
-          "to": "web-address:fast-paper.dev",
-          "removed": false,
-          "path": "M445.4 298L445.4 318L445.4 334C445.4 361 535.3 361 535.3 388L535.3 458C535.3 477.5 463 477.5 463 497",
-          "arrow": {
-            "x": 463,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:web/postcards",
-          "to": "web-address:slow-mail.dev",
-          "removed": false,
-          "path": "M464.8 298L464.8 318L464.8 334C464.8 361 541.7 361 541.7 388L541.7 458C541.7 477.5 735.7 477.5 735.7 497",
-          "arrow": {
-            "x": 735.7,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:web/postcards",
+          "from": "python-file:web/postcards/pictures.py",
           "to": "web-address:small-lab.dev",
           "removed": false,
-          "path": "M484.2 298L484.2 318L484.2 334C484.2 361 334.1 361 334.1 388L334.1 458C334.1 477 313 477 313 496L313 566C313 585.5 258.4 585.5 258.4 605",
+          "path": "M588 179L594 179Q600 179 600 185L600 310Q600 318 608 318L844 318Q852 318 852 326L852 490Q852 498 844 498L710 498Q702 498 702 506L702 509",
           "arrow": {
-            "x": 258.4,
-            "y": 612,
+            "x": 702,
+            "y": 516,
             "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 710,
+            "y": 510
           }
         },
         {
-          "from": "python-folder:web/postcards",
+          "from": "python-file:web/postcards/printer.py",
+          "to": "python-folder:web/postcards",
+          "removed": false,
+          "path": "M360 246L346 246Q342 246 342 250L342 251Q342 255 338 255L307 255",
+          "arrow": {
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:web/postcards/printer.py",
+          "to": "web-address:card-printer.dev",
+          "removed": false,
+          "path": "M402 258L402 345",
+          "arrow": {
+            "x": 402,
+            "y": 352,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 410,
+            "y": 334
+          }
+        },
+        {
+          "from": "python-file:web/postcards/printer.py",
+          "to": "web-address:fast-paper.dev",
+          "removed": false,
+          "path": "M576 258L576 302Q576 310 584 310L694 310Q702 310 702 318L702 345",
+          "arrow": {
+            "x": 702,
+            "y": 352,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 710,
+            "y": 334
+          }
+        },
+        {
+          "from": "python-file:web/postcards/printer.py",
+          "to": "web-address:slow-mail.dev",
+          "removed": false,
+          "path": "M384 258L384 306Q384 314 392 314L544 314Q552 314 552 322L552 408Q552 416 544 416L392 416Q384 416 384 424L384 427",
+          "arrow": {
+            "x": 384,
+            "y": 434,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 392,
+            "y": 428
+          }
+        },
+        {
+          "from": "python-file:web/postcards/printer.py",
           "to": "web-address:stamps-of-the-world.dev",
           "removed": false,
-          "path": "M503.5 298L503.5 318L503.5 334C503.5 361 538.5 361 538.5 388L538.5 458C538.5 477 613 477 613 496L613 566C613 585.5 585.7 585.5 585.7 605",
+          "path": "M576 258L576 310Q576 318 568 318L560 318Q552 318 552 326L552 408Q552 416 560 416L670 416Q678 416 678 424L678 427",
           "arrow": {
-            "x": 585.7,
-            "y": 612,
+            "x": 678,
+            "y": 434,
             "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 686,
+            "y": 428
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 193H342M342 156L342 215Q342 223 350 223L353 223M342 156H353",
+            "arrows": [
+              {
+                "x": 360,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 360,
+                "y": 223,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 308,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "1 URL in 1 file"
+      }
     },
     {
       "open": "python-folder:web/postcards",

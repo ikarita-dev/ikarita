@@ -50,6 +50,16 @@ None.
 
 None.
 
+## Addresses to check
+
+- `admin.py`: `/admin/bookings`
+- `api.py`: `/api/v1/rooms`, `/api/v1/rooms/`, `/api/v1/rooms/{room_id}`, `/api/v1…/{month}`, `/old/rooms`, `/old/rooms/`, `/old/rooms/{room_id}`
+- `cache.py`: `/api/v1/rooms`, `/old/rooms`
+- `health.py`: `/health`
+- `live.py`: `/live/bookings`
+- `main.py`: `/`, `/admin/bookings`, `/api/v1/rooms`, `/api/v1/rooms/`, `/api/v1/rooms/{room_id}`, `/api/v1…/{month}`, `/desks`, `/desks/{desk_id}`, `/echo`, `/health`, `/live/bookings`, `/old/rooms`, `/old/rooms/`, `/old/rooms/{room_id}`, `/rooms/{room_id}/page`
+- `pages.py`: `/rooms/{room_id}/page`
+
 ## Neighbours
 
 None.

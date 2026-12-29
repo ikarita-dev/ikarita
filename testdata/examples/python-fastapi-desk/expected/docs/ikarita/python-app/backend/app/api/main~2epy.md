@@ -30,6 +30,10 @@ Indirect: 3 more parts, through the parts above.
 
 - [Python file `backend/app/main.py`](../main~2epy.md) · exact · import · [`backend/app/main.py:6`](../../../../../../backend/app/main.py#L6)
 
+## Addresses to check
+
+- `/api/v1/agents/`, `/api/v1/tickets/{ticket_id}`
+
 ## Neighbours
 
 ```mermaid

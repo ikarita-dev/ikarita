@@ -32,6 +32,12 @@ No description yet.
 
 None.
 
+## Addresses to check
+
+- `main.py`: `/plants`, `/plants/{name}/story`
+- `names.py`: `/plants`
+- `stories.py`: `/plants/{name}/story`
+
 ## Neighbours
 
 ```mermaid

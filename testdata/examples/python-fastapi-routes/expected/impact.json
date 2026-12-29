@@ -33,19 +33,295 @@
     "open": "python-app:.",
     "selected": [
       {
+        "part": "dir:booking",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-app:static",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "python-app:.",
         "boxes": [],
         "lines": []
       },
       {
-        "part": "python-folder:booking",
-        "boxes": [],
-        "lines": []
+        "part": "python-file:booking/admin.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/admin.py",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
-        "part": "python-folder:report",
-        "boxes": [],
-        "lines": []
+        "part": "python-file:booking/cache.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:booking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:booking/routers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking/routers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:booking",
+            "to": "python-folder:booking/routers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-file:booking/cache.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-folder:booking",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:booking/health.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/health.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:booking/live.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/live.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:booking/main.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/admin.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:booking/cache.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:booking/health.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:booking/live.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:booking/pages.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:booking",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:booking/routers",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/admin.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/health.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/live.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/pages.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking/routers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:booking",
+            "to": "python-folder:booking/routers",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-file:booking/cache.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-folder:booking",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:booking/pages.py",
+        "boxes": [
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-file:booking/pages.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:booking",
+        "boxes": [
+          {
+            "part": "python-file:booking/cache.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:booking/routers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking/routers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:booking",
+            "to": "python-folder:booking/routers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-file:booking/cache.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-folder:booking",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:booking/routers",
+        "boxes": [
+          {
+            "part": "python-file:booking/cache.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:booking/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:booking",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:booking/main.py",
+            "to": "python-folder:booking/routers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:booking",
+            "to": "python-folder:booking/routers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-file:booking/cache.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:booking/routers",
+            "to": "python-folder:booking",
+            "mark": "uses-direct"
+          }
+        ]
       }
     ]
   },

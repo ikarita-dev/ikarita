@@ -34,6 +34,10 @@ Indirect: 1 more part, through the parts above.
 - [Vite website `frontend`](../../../js-app/frontend.md) · approximate · 1 relation of a part inside · [`frontend/src/tickets.ts:2`](../../../../../frontend/src/tickets.ts#L2)
 - [Python file `backend/app/main.py`](main~2epy.md) · exact · 1 relation of a part inside · [`backend/app/main.py:6`](../../../../../backend/app/main.py#L6)
 
+## Addresses to check
+
+- `main.py`: `/api/v1/agents/`, `/api/v1/tickets/{ticket_id}`
+
 ## Neighbours
 
 ```mermaid

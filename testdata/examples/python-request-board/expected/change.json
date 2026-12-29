@@ -1,0 +1,182 @@
+{
+  "parts": [
+    {
+      "part": "python-app:board",
+      "change": null,
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "python-file:board/src/board/store.py",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "python-folder:board/src",
+      "change": null,
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "python-folder:board/src/board",
+      "change": null,
+      "changedInside": true,
+      "descriptionNotUpdated": false,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "database:sqlite",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "python-app:board",
+          "mark": "changed"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "python-app:board",
+      "boxes": [
+        {
+          "part": "database:sqlite",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "mark": "changed"
+        },
+        {
+          "part": "python-folder:board/src",
+          "mark": "changed"
+        },
+        {
+          "part": "python-folder:board/src/board",
+          "mark": "changed"
+        },
+        {
+          "part": "python-folder:board/src/board/space",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 3,
+        "removed": 0,
+        "mayBeAffected": 3
+      }
+    },
+    {
+      "open": "python-app:reports",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "python-folder:board/src",
+      "boxes": [
+        {
+          "part": "database:sqlite",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "python-folder:board/src/board",
+          "mark": "changed"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "python-folder:board/src/board",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/server.py",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "mark": "changed"
+        },
+        {
+          "part": "python-folder:board/src/board/space",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 2
+      }
+    },
+    {
+      "open": "python-folder:board/src/board/routes",
+      "boxes": [],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 0,
+        "removed": 0,
+        "mayBeAffected": 0
+      }
+    },
+    {
+      "open": "python-folder:board/src/board/space",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/space/accounts.py",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "mark": "changed"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    }
+  ],
+  "folders": []
+}

@@ -29,6 +29,10 @@ None.
 
 - [folder `backend/app/api`](../api.md) · exact · 1 relation of a part inside · [`backend/app/api/routes/tickets.py:6`](../../../../../../backend/app/api/routes/tickets.py#L6)
 
+## Addresses to check
+
+- `/api/v1/tickets/{ticket_id}`
+
 ## Neighbours
 
 ```mermaid

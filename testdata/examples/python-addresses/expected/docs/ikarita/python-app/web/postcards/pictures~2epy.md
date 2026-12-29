@@ -31,6 +31,10 @@ None.
 
 - [Python file `web/postcards/main.py`](main~2epy.md) · exact · import · [`web/postcards/main.py:8`](../../../../../web/postcards/main.py#L8)
 
+## Addresses to check
+
+- `/cards`
+
 ## Neighbours
 
 ```mermaid

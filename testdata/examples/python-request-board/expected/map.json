@@ -1,0 +1,865 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlite3 in board/src/board/db.py"
+        },
+        {
+          "name": "package",
+          "value": "sqlmodel in reports/requirements.txt"
+        },
+        {
+          "name": "schema",
+          "value": "reports/tables.py:3"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "reports/requirements.txt",
+        "line": 2
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:board",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "board",
+      "parent": null,
+      "outputs": [
+        "binary",
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "fastapi"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-app:reports",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "FastAPI app",
+      "label": "reports",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "fastapi",
+        "sqlmodel"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "reports/requirements.txt",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "reports/Dockerfile",
+        "reports/requirements.txt"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/db.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "db.py",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/db.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/db.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/deps.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "deps.py",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/deps.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/deps.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "cli",
+          "label": "board",
+          "pattern": "python-script",
+          "place": {
+            "path": "board/src/board/main.py",
+            "line": 6
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/main.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/routes/help_pages.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "help_pages.py",
+      "parent": "python-folder:board/src/board/routes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /v1/help/words",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/routes/help_pages.py",
+            "line": 9
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/routes/help_pages.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/routes/help_pages.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/server.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "server.py",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /v1/notes/{note}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 39
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /v1/health",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 25
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /v1/notes",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 30
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /v1/search",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 44
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /v1/notes",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 34
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/server.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/server.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/space/accounts.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "accounts.py",
+      "parent": "python-folder:board/src/board/space",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /welcome",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "board/src/board/space/accounts.py",
+            "line": 9
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/space/accounts.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/space/accounts.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/space/app.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "app.py",
+      "parent": "python-folder:board/src/board/space",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/space/app.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/space/app.py"
+      ]
+    },
+    {
+      "name": "python-file:board/src/board/store.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "store.py",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/store.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/store.py"
+      ]
+    },
+    {
+      "name": "python-file:reports/main.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "main.py",
+      "parent": "python-app:reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /totals",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "reports/main.py",
+            "line": 23
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "reports/main.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "reports/main.py"
+      ]
+    },
+    {
+      "name": "python-file:reports/sales.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "FastAPI router",
+      "label": "sales.py",
+      "parent": "python-app:reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /…/sales/{year}",
+          "pattern": "fastapi-route",
+          "place": {
+            "path": "reports/sales.py",
+            "line": 9
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "reports/sales.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "reports/sales.py"
+      ]
+    },
+    {
+      "name": "python-file:reports/tables.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "database models",
+      "label": "tables.py",
+      "parent": "python-app:reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "reports/tables.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "reports/tables.py"
+      ]
+    },
+    {
+      "name": "python-folder:board/src",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "src",
+      "parent": "python-app:board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/db.py",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-folder:board/src/board",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "board",
+      "parent": "python-folder:board/src",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:board/src/board/routes",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "routes",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/routes/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/routes/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:board/src/board/space",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "space",
+      "parent": "python-folder:board/src/board",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "board/src/board/space/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "board/src/board/space/__init__.py"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "python-app:reports",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "reports/requirements.txt",
+            "line": 2
+          },
+          "name": "sqlmodel"
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/db.py",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "board/src/board/db.py",
+            "line": 1
+          },
+          "name": "sqlite3"
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/main.py",
+      "to": "python-file:board/src/board/server.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/main.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/routes/help_pages.py",
+      "to": "python-file:board/src/board/deps.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/routes/help_pages.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/server.py",
+      "to": "python-file:board/src/board/db.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/server.py",
+      "to": "python-file:board/src/board/deps.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/server.py",
+      "to": "python-file:board/src/board/routes/help_pages.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/server.py",
+      "to": "python-file:board/src/board/store.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/server.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/space/accounts.py",
+      "to": "python-file:board/src/board/server.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/space/accounts.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/space/accounts.py",
+      "to": "python-file:board/src/board/store.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/space/accounts.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/space/app.py",
+      "to": "python-file:board/src/board/server.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/space/app.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:board/src/board/space/app.py",
+      "to": "python-file:board/src/board/space/accounts.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "board/src/board/space/app.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:reports/main.py",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "reports/main.py",
+            "line": 4
+          },
+          "name": "sqlmodel"
+        }
+      ]
+    },
+    {
+      "from": "python-file:reports/main.py",
+      "to": "python-file:reports/sales.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "reports/main.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:reports/main.py",
+      "to": "python-file:reports/tables.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "reports/main.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:reports/sales.py",
+      "to": "python-file:reports/tables.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "reports/sales.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:reports/tables.py",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "reports/tables.py",
+            "line": 1
+          },
+          "name": "sqlmodel"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "SQL with a table name that is not a fixed text",
+      "place": {
+        "path": "reports/sales.py",
+        "line": 11
+      }
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "routes that a package adds",
+      "place": {
+        "path": "reports/main.py",
+        "line": 19
+      }
+    },
+    {
+      "text": "routes whose path is not a fixed text",
+      "place": {
+        "path": "reports/sales.py",
+        "line": 5
+      }
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

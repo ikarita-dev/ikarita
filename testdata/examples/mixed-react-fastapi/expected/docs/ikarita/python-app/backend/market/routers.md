@@ -31,6 +31,11 @@ None.
 - [website `frontend`](../../../js-app/frontend.md) · approximate · 2 relations of parts inside · [`frontend/src/cart.ts:3`](../../../../../frontend/src/cart.ts#L3)
 - [Python file `backend/market/main.py`](main~2epy.md) · exact · 2 relations of parts inside · [`backend/market/main.py:5`](../../../../../backend/market/main.py#L5)
 
+## Addresses to check
+
+- `carts.py`: `/api/v1/carts/{cart_id}/items`
+- `stalls.py`: `/api/v1/stalls/`, `/api/v1/stalls/{stall_id}`
+
 ## Neighbours
 
 ```mermaid

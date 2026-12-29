@@ -699,15 +699,15 @@
       "place": null
     },
     {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
       "text": "tests, examples, benchmarks and build scripts",
       "place": null
     },
     {
-      "text": "the path of a request through the code",
-      "place": null
-    },
-    {
-      "text": "the tables of a database, and the code that reads or writes them",
+      "text": "the path of a request, and the tables of a database, outside the FastAPI app",
       "place": null
     }
   ],

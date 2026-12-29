@@ -1,0 +1,1512 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-app:board",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-app:reports",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:board",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:reports",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:board",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:reports",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-app:reports",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:board",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:board/src/board",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:board/src/board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:board/src/board",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:board/src",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/deps.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/server.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/store.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:board/src",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board/routes",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board/space",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:reports",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "file:reports/other files",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:reports/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:reports/sales.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:reports",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:reports/other files",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "file:reports/other files",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "python-file:reports/sales.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:reports/sales.py",
+            "to": "file:reports/other files",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "dir:reports",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:reports",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:reports/other files",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:reports/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:reports/sales.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:reports/other files",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "file:reports/other files",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "python-file:reports/sales.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:reports/sales.py",
+            "to": "file:reports/other files",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:reports",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:reports/other files",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:reports/main.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:reports/other files",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:reports/sales.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:reports/other files",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "file:reports/other files",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "python-file:reports/sales.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:reports/sales.py",
+            "to": "file:reports/other files",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:reports/sales.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:reports/other files",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:reports/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:reports/other files",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:reports/main.py",
+            "to": "python-file:reports/sales.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:reports/sales.py",
+            "to": "file:reports/other files",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:board/src",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-folder:board/src/board",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:board/src/board",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:board/src/board",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-folder:board/src/board",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:board/src/board",
+    "selected": [
+      {
+        "part": "database:sqlite",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:board/src/board/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/db.py",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/db.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/db.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/deps.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/main.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/server.py",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/store.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board/routes",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/space",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/main.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board/space",
+        "boxes": [
+          {
+            "part": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/db.py",
+            "to": "database:sqlite",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-folder:board/src/board/routes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/routes",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:board/src/board/space",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:board/src/board/routes",
+    "selected": [
+      {
+        "part": "python-file:board/src/board/deps.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/routes/help_pages.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/routes/help_pages.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/routes/help_pages.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/routes/help_pages.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/routes/help_pages.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/routes/help_pages.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/server.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:board/src/board/routes/help_pages.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/routes/help_pages.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/routes/help_pages.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board/routes",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/routes/help_pages.py",
+            "to": "python-file:board/src/board/deps.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/server.py",
+            "to": "python-file:board/src/board/routes/help_pages.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:board/src/board/space",
+    "selected": [
+      {
+        "part": "python-file:board/src/board/server.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/space/accounts.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:board/src/board/space/app.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/space/accounts.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/space/accounts.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/space/app.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/space/accounts.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/space/app.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/space/accounts.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/space/accounts.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:board/src/board/store.py",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/space/accounts.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:board/src/board/space/app.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/space/accounts.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:board/src/board/space",
+        "boxes": [
+          {
+            "part": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/accounts.py",
+            "to": "python-file:board/src/board/store.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:board/src/board/space/app.py",
+            "to": "python-file:board/src/board/server.py",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

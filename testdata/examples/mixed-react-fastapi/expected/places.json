@@ -313,79 +313,202 @@
     },
     {
       "open": "python-app:backend",
-      "width": 452,
-      "height": 436,
-      "rowCount": 4,
+      "width": 624,
+      "height": 430,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 391.6,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 60,
+        "width": 516,
+        "height": 240,
+        "heightNow": 240
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 257.6,
+        "x": 96,
+        "y": 64,
+        "width": 335,
         "height": 28,
-        "text": "FastAPI app market-api · 1 inside"
+        "text": "FastAPI app market-api · 1 file at the top"
       },
       "path": [
         {
           "name": null,
           "text": "mixed-react-fastapi",
-          "x": 62.7,
-          "y": 30,
+          "x": 178.9,
+          "y": 12,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "python-app:backend",
           "text": "market-api",
-          "x": 268.9,
-          "y": 30,
+          "x": 385.1,
+          "y": 12,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M328.9 64L328.8 110L328.8 180C328.8 207 172.8 207 172.8 234L172.8 250L172.8 256",
+      "contains": "M445.1 46V60",
       "boxes": [
         {
-          "part": "js-app:frontend",
-          "band": "uses-level",
+          "part": "dir:backend/market",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 139.8,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 192,
+          "look": "frame",
+          "name": "market/",
+          "text": "6 files"
+        },
+        {
+          "part": "python-file:backend/market/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "main.py",
+          "text": "4 URLs in 3 files\n/{rest:path}",
+          "kind": "routes"
         },
         {
           "part": "python-folder:backend/market",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 123.8,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "2 files"
+        },
+        {
+          "part": "python-folder:backend/market/routers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "routers/",
+          "text": "/api",
+          "kind": "3 URLs"
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 352,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
         {
           "from": "js-app:frontend",
+          "to": "dir:backend/market",
+          "removed": false,
+          "path": "M186 352L186 295",
+          "arrow": {
+            "x": 186,
+            "y": 288,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-app:frontend",
+          "to": "python-folder:backend/market/routers",
+          "removed": false,
+          "path": "M186 352L186 318Q186 310 194 310L568 310Q576 310 576 302L576 185Q576 179 570 179L571 179",
+          "arrow": {
+            "x": 564,
+            "y": 179,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/market/main.py",
           "to": "python-folder:backend/market",
           "removed": false,
-          "path": "M225.8 172C225.8 203 318.6 203 318.6 234L318.6 250L318.6 248L318.6 292C318.6 297.5 225.8 297.5 225.8 303",
+          "path": "M300 193L316 193Q324 193 324 201L324 247Q324 255 316 255L307 255",
           "arrow": {
-            "x": 225.8,
-            "y": 310,
-            "direction": "down"
-          }
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/market/main.py",
+          "to": "python-folder:backend/market/routers",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "4 URLs in 3 files"
+      }
     },
     {
       "open": "python-folder:backend/market",

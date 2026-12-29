@@ -35,6 +35,12 @@ No description yet.
 
 None.
 
+## Addresses to check
+
+- `main.py`: `/cards`
+- `pictures.py`: `/cards`
+- `printer.py`: `/cards`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

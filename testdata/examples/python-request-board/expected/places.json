@@ -1,0 +1,2650 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 492,
+      "height": 516,
+      "rowCount": 2,
+      "frame": null,
+      "head": {
+        "x": 108,
+        "y": 12,
+        "width": 246,
+        "height": 28,
+        "text": "python-request-board · 3 parts"
+      },
+      "path": [],
+      "contains": null,
+      "boxes": [
+        {
+          "part": "python-app:board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "board",
+          "text": "6 URLs · /v1, /welcome\n1 command · board",
+          "kind": "FastAPI app"
+        },
+        {
+          "part": "python-app:reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 168,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "reports",
+          "text": "2 URLs · /totals, /…",
+          "kind": "FastAPI app"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 144,
+          "y": 300,
+          "width": 228,
+          "height": 192,
+          "text": "6 tables\naudit · written\nmarks · read and written\nmembers · read\nnotes · read and written\nnotes_fts · read\nreactions · written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M420 132L426 132Q432 132 432 138L432 304Q432 312 424 312L379 312",
+          "arrow": {
+            "x": 372,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 305,
+            "y": 256
+          }
+        },
+        {
+          "from": "python-app:reports",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M264 240L264 293",
+          "arrow": {
+            "x": 264,
+            "y": 300,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 274
+          }
+        }
+      ],
+      "request": {
+        "part": "python-app:board",
+        "path": "M12 108L101 108",
+        "arrow": {
+          "x": 108,
+          "y": 108,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 93
+        },
+        "others": [
+          {
+            "part": "python-app:reports",
+            "path": "M12 204L101 204",
+            "arrow": {
+              "x": 108,
+              "y": 204,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 195
+            }
+          }
+        ]
+      }
+    },
+    {
+      "open": "python-app:board",
+      "width": 912,
+      "height": 640,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 804,
+        "height": 408,
+        "heightNow": 408
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 298,
+        "height": 28,
+        "text": "FastAPI app board · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 338.5,
+          "y": 12,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 552.5,
+          "y": 12,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M593 46V60",
+      "boxes": [
+        {
+          "part": "dir:board/src/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 780,
+          "height": 360,
+          "look": "frame",
+          "name": "src/board/",
+          "text": "11 files"
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "server.py",
+          "text": "5 URLs in 2 files\n/v1",
+          "kind": "routes"
+        },
+        {
+          "part": "python-folder:board/src/board/space",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 213,
+          "width": 192,
+          "height": 88,
+          "look": "large",
+          "name": "space/",
+          "text": "1 URL in 1 file\nruns server.py too\n/welcome",
+          "kind": "routes"
+        },
+        {
+          "part": "python-folder:board/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 337,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "db.py",
+          "text": "2"
+        },
+        {
+          "part": "python-file:board/src/board/deps.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 373,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "deps.py",
+          "text": "2"
+        },
+        {
+          "part": "python-folder:board/src/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 409,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "2 files"
+        },
+        {
+          "part": "python-folder:board/src/board/routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "routes/",
+          "text": "/v1",
+          "kind": "1 URL"
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "store.py",
+          "text": "notes, marks, members +3",
+          "kind": "6 tables",
+          "aside": "for server.py, space/"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 520,
+          "width": 204,
+          "height": 96,
+          "text": "6 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:board/src/board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M198 456L198 513",
+          "arrow": {
+            "x": 198,
+            "y": 520,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 502
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 379Q324 387 316 387L307 387",
+          "arrow": {
+            "x": 300,
+            "y": 387,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 442Q324 450 332 450L598 450Q606 450 606 442L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-folder:board/src",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 343Q324 351 316 351L307 351",
+          "arrow": {
+            "x": 300,
+            "y": 351,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-folder:board/src/board/routes",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 351L316 351Q324 351 324 359L324 470Q324 478 316 478L206 478Q198 478 198 486L198 513",
+          "arrow": {
+            "x": 198,
+            "y": 520,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M300 423L316 423Q324 423 324 415L324 164Q324 156 316 156L307 156",
+          "arrow": {
+            "x": 300,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board/routes",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 379Q324 387 316 387L307 387",
+          "arrow": {
+            "x": 300,
+            "y": 387,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M300 289L316 289Q324 289 324 281L324 164Q324 156 316 156L307 156",
+          "arrow": {
+            "x": 300,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M300 289L316 289Q324 289 324 297L324 442Q324 450 332 450L598 450Q606 450 606 442L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        },
+        "others": [
+          {
+            "part": "python-folder:board/src/board/space",
+            "path": "M12 237L101 237",
+            "arrow": {
+              "x": 108,
+              "y": 237,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 228
+            }
+          }
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          },
+          {
+            "path": "M300 193L316 193Q324 193 324 201L324 442Q324 450 332 450L606 450M606 450H606M606 156V450M606 156H617",
+            "arrows": [
+              {
+                "x": 624,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 572,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 325
+          }
+        ],
+        "summary": "6 URLs in 3 files · a request can reach 6 tables"
+      }
+    },
+    {
+      "open": "python-app:reports",
+      "width": 624,
+      "height": 472,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 516,
+        "height": 240,
+        "heightNow": 240
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 320,
+        "height": 28,
+        "text": "FastAPI app reports · 5 files at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 186.7,
+          "y": 12,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:reports",
+          "text": "reports",
+          "x": 400.7,
+          "y": 12,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M449 46V60",
+      "boxes": [
+        {
+          "part": "dir:reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 192,
+          "look": "frame",
+          "name": "Python files",
+          "text": "3 files"
+        },
+        {
+          "part": "python-file:reports/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "main.py",
+          "text": "2 URLs in 2 files\n/totals",
+          "kind": "routes"
+        },
+        {
+          "part": "file:reports/other files",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "1 file"
+        },
+        {
+          "part": "python-file:reports/sales.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "sales.py",
+          "text": "/…",
+          "kind": "1 URL"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 352,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `reports/tables.py`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:reports",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M198 288L198 345",
+          "arrow": {
+            "x": 198,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:reports/other files",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 255L316 255Q324 255 324 263L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "arrow": {
+            "x": 198,
+            "y": 352,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/main.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "arrow": {
+            "x": 198,
+            "y": 352,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/main.py",
+          "to": "file:reports/other files",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 247Q324 255 316 255L307 255",
+          "arrow": {
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/main.py",
+          "to": "python-file:reports/sales.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/sales.py",
+          "to": "file:reports/other files",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 247Q324 255 316 255L307 255",
+          "arrow": {
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "2 URLs in 2 files · the tables of SQLModel are not read yet"
+      }
+    },
+    {
+      "open": "python-folder:board/src",
+      "width": 452,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 73.4,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 87.4,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M386 64C386 95 173 95 173 126L173 142L173 148",
+      "boxes": [
+        {
+          "part": "python-folder:board/src/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 124,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 140,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-folder:board/src/board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M226 298L226 318L226 334L226 389",
+          "arrow": {
+            "x": 226,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:board/src/board",
+      "width": 1058,
+      "height": 780,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder board · 7 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 275.5,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 489.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 595.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board",
+          "text": "board",
+          "x": 701.5,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M742 64C742 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:board/src/board/space",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:board/src/board/routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/deps.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 443,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:board/src/board/db.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M410 598L410 618L410 634C410 661.5 529 661.5 529 689",
+          "arrow": {
+            "x": 529,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/main.py",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M410 298C410 321.5 490.2 321.5 490.2 345",
+          "arrow": {
+            "x": 490.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/db.py",
+          "removed": false,
+          "path": "M509.6 448C509.6 471.5 410 471.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M548.4 448C548.4 471.5 686.8 471.5 686.8 495",
+          "arrow": {
+            "x": 686.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M587.1 448C587.1 471.5 847.2 471.5 847.2 495",
+          "arrow": {
+            "x": 847.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-folder:board/src/board/routes",
+          "removed": false,
+          "path": "M470.9 448C470.9 471.5 133.2 471.5 133.2 495",
+          "arrow": {
+            "x": 133.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:board/src/board/routes",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M210.8 502C210.8 476 609.2 469 609.2 495",
+          "arrow": {
+            "x": 609.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M609.2 298C609.2 321.5 567.8 321.5 567.8 345",
+          "arrow": {
+            "x": 567.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M686.8 298C686.8 321 767 321 767 344L767 456C767 475.5 924.8 475.5 924.8 495",
+          "arrow": {
+            "x": 924.8,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:board/src/board/routes",
+      "width": 681,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 177,
+        "y": 242,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 191,
+        "y": 256,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder routes · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board",
+          "text": "board",
+          "x": 456,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board/routes",
+          "text": "routes",
+          "x": 562,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M606.4 64C606.4 87 471.8 87 471.8 110L471.8 180C471.8 207 287.4 207 287.4 234L287.4 250L287.4 256",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 250.3,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:board/src/board/routes/help_pages.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 238.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/deps.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 254.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:board/src/board/routes/help_pages.py",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M340.4 406L340.4 426L340.4 442L340.4 497",
+          "arrow": {
+            "x": 340.4,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/routes/help_pages.py",
+          "removed": false,
+          "path": "M340.4 172C340.4 203 400.8 203 400.8 234L400.8 250L400.8 248L400.8 292C400.8 297.5 340.4 297.5 340.4 303",
+          "arrow": {
+            "x": 340.4,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:board/src/board/space",
+      "width": 673,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 176.7,
+        "y": 134,
+        "width": 319.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 190.7,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder space · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board",
+          "text": "board",
+          "x": 456,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board/space",
+          "text": "space",
+          "x": 562,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M602.5 64C602.5 95 283.5 95 283.5 126L283.5 142L283.5 148",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/space/app.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 234.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/space/accounts.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 234.5,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 143.2,
+          "y": 546,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 357.4,
+          "y": 546,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:board/src/board/space/accounts.py",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M297.7 448L297.7 468L297.7 484C297.7 511.5 267.5 511.5 267.5 539",
+          "arrow": {
+            "x": 267.5,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/space/accounts.py",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M375.3 448L375.3 468L375.3 484C375.3 511.5 443.6 511.5 443.6 539",
+          "arrow": {
+            "x": 443.6,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/space/app.py",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M297.7 298C297.7 321 217.5 321 217.5 344L217.5 456L217.5 468L217.5 484C217.5 511.5 199.1 511.5 199.1 539",
+          "arrow": {
+            "x": 199.1,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/space/app.py",
+          "to": "python-file:board/src/board/space/accounts.py",
+          "removed": false,
+          "path": "M375.3 298C375.3 321.5 336.5 321.5 336.5 345",
+          "arrow": {
+            "x": 336.5,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": [
+    {
+      "open": null,
+      "width": 492,
+      "height": 516,
+      "rowCount": 2,
+      "frame": null,
+      "head": {
+        "x": 108,
+        "y": 12,
+        "width": 246,
+        "height": 28,
+        "text": "python-request-board · 3 parts"
+      },
+      "path": [],
+      "contains": null,
+      "boxes": [
+        {
+          "part": "python-app:board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 60,
+          "width": 312,
+          "height": 84,
+          "look": "large",
+          "name": "board",
+          "text": "6 URLs · /v1, /welcome\n1 command · board",
+          "kind": "FastAPI app"
+        },
+        {
+          "part": "python-app:reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 168,
+          "width": 312,
+          "height": 72,
+          "look": "large",
+          "name": "reports",
+          "text": "2 URLs · /totals, /…",
+          "kind": "FastAPI app"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 144,
+          "y": 300,
+          "width": 228,
+          "height": 192,
+          "text": "6 tables\naudit · written\nmarks · read and written\nmembers · read\nnotes · read and written\nnotes_fts · read\nreactions · written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-app:board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M420 132L426 132Q432 132 432 138L432 304Q432 312 424 312L379 312",
+          "arrow": {
+            "x": 372,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 305,
+            "y": 256
+          }
+        },
+        {
+          "from": "python-app:reports",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M264 240L264 293",
+          "arrow": {
+            "x": 264,
+            "y": 300,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 272,
+            "y": 274
+          }
+        }
+      ],
+      "request": {
+        "part": "python-app:board",
+        "path": "M12 108L101 108",
+        "arrow": {
+          "x": 108,
+          "y": 108,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 93
+        },
+        "others": [
+          {
+            "part": "python-app:reports",
+            "path": "M12 204L101 204",
+            "arrow": {
+              "x": 108,
+              "y": 204,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 195
+            }
+          }
+        ]
+      }
+    },
+    {
+      "open": "python-app:board",
+      "width": 912,
+      "height": 640,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 804,
+        "height": 408,
+        "heightNow": 408
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 298,
+        "height": 28,
+        "text": "FastAPI app board · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 338.5,
+          "y": 12,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 552.5,
+          "y": 12,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M593 46V60",
+      "boxes": [
+        {
+          "part": "dir:board/src/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 780,
+          "height": 360,
+          "look": "frame",
+          "name": "src/board/",
+          "text": "11 files"
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "server.py",
+          "text": "5 URLs in 2 files\n/v1",
+          "kind": "routes"
+        },
+        {
+          "part": "python-folder:board/src/board/space",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 213,
+          "width": 192,
+          "height": 88,
+          "look": "large",
+          "name": "space/",
+          "text": "1 URL in 1 file\nruns server.py too\n/welcome",
+          "kind": "routes"
+        },
+        {
+          "part": "python-folder:board/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 337,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "db.py",
+          "text": "2"
+        },
+        {
+          "part": "python-file:board/src/board/deps.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 373,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "deps.py",
+          "text": "2"
+        },
+        {
+          "part": "python-folder:board/src/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 409,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "2 files"
+        },
+        {
+          "part": "python-folder:board/src/board/routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "routes/",
+          "text": "/v1",
+          "kind": "1 URL"
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "store.py",
+          "text": "notes, marks, members +3",
+          "kind": "6 tables",
+          "aside": "for server.py, space/"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 520,
+          "width": 204,
+          "height": 96,
+          "text": "6 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:board/src/board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M198 456L198 513",
+          "arrow": {
+            "x": 198,
+            "y": 520,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 502
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 379Q324 387 316 387L307 387",
+          "arrow": {
+            "x": 300,
+            "y": 387,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 442Q324 450 332 450L598 450Q606 450 606 442L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-folder:board/src",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 343Q324 351 316 351L307 351",
+          "arrow": {
+            "x": 300,
+            "y": 351,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-folder:board/src/board/routes",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 351L316 351Q324 351 324 359L324 470Q324 478 316 478L206 478Q198 478 198 486L198 513",
+          "arrow": {
+            "x": 198,
+            "y": 520,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M300 423L316 423Q324 423 324 415L324 164Q324 156 316 156L307 156",
+          "arrow": {
+            "x": 300,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board/routes",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 379Q324 387 316 387L307 387",
+          "arrow": {
+            "x": 300,
+            "y": 387,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M300 289L316 289Q324 289 324 281L324 164Q324 156 316 156L307 156",
+          "arrow": {
+            "x": 300,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M300 289L316 289Q324 289 324 297L324 442Q324 450 332 450L598 450Q606 450 606 442L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        },
+        "others": [
+          {
+            "part": "python-folder:board/src/board/space",
+            "path": "M12 237L101 237",
+            "arrow": {
+              "x": 108,
+              "y": 237,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 228
+            }
+          }
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          },
+          {
+            "path": "M300 193L316 193Q324 193 324 201L324 442Q324 450 332 450L606 450M606 450H606M606 156V450M606 156H617",
+            "arrows": [
+              {
+                "x": 624,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 572,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 325
+          }
+        ],
+        "summary": "6 URLs in 3 files · a request can reach 6 tables"
+      }
+    },
+    {
+      "open": "python-app:reports",
+      "width": 624,
+      "height": 472,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 516,
+        "height": 240,
+        "heightNow": 240
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 320,
+        "height": 28,
+        "text": "FastAPI app reports · 5 files at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 186.7,
+          "y": 12,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:reports",
+          "text": "reports",
+          "x": 400.7,
+          "y": 12,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M449 46V60",
+      "boxes": [
+        {
+          "part": "dir:reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 192,
+          "look": "frame",
+          "name": "Python files",
+          "text": "3 files"
+        },
+        {
+          "part": "python-file:reports/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "main.py",
+          "text": "2 URLs in 2 files\n/totals",
+          "kind": "routes"
+        },
+        {
+          "part": "file:reports/other files",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "1 file"
+        },
+        {
+          "part": "python-file:reports/sales.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "sales.py",
+          "text": "/…",
+          "kind": "1 URL"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 352,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `reports/tables.py`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:reports",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M198 288L198 345",
+          "arrow": {
+            "x": 198,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:reports/other files",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 255L316 255Q324 255 324 263L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "arrow": {
+            "x": 198,
+            "y": 352,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/main.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 302Q324 310 316 310L206 310Q198 310 198 318L198 345",
+          "arrow": {
+            "x": 198,
+            "y": 352,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/main.py",
+          "to": "file:reports/other files",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 247Q324 255 316 255L307 255",
+          "arrow": {
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/main.py",
+          "to": "python-file:reports/sales.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:reports/sales.py",
+          "to": "file:reports/other files",
+          "removed": false,
+          "path": "M336 179L330 179Q324 179 324 185L324 247Q324 255 316 255L307 255",
+          "arrow": {
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "2 URLs in 2 files · the tables of SQLModel are not read yet"
+      }
+    },
+    {
+      "open": "python-folder:board/src",
+      "width": 452,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 73.4,
+        "y": 134,
+        "width": 305.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 87.4,
+        "y": 148,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M386 64C386 95 173 95 173 126L173 142L173 148",
+      "boxes": [
+        {
+          "part": "python-folder:board/src/board",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 124,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 140,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-folder:board/src/board",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M226 298L226 318L226 334L226 389",
+          "arrow": {
+            "x": 226,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:board/src/board",
+      "width": 1058,
+      "height": 780,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 998,
+        "height": 492,
+        "heightNow": 492
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder board · 7 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 275.5,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 489.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 595.5,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board",
+          "text": "board",
+          "x": 701.5,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M742 64C742 95 136.8 95 136.8 126L136.8 142L136.8 148",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/main.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:board/src/board/space",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-folder:board/src/board/routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/deps.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 443,
+          "y": 696,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:board/src/board/db.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M410 598L410 618L410 634C410 661.5 529 661.5 529 689",
+          "arrow": {
+            "x": 529,
+            "y": 696,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/main.py",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M410 298C410 321.5 490.2 321.5 490.2 345",
+          "arrow": {
+            "x": 490.2,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/db.py",
+          "removed": false,
+          "path": "M509.6 448C509.6 471.5 410 471.5 410 495",
+          "arrow": {
+            "x": 410,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M548.4 448C548.4 471.5 686.8 471.5 686.8 495",
+          "arrow": {
+            "x": 686.8,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M587.1 448C587.1 471.5 847.2 471.5 847.2 495",
+          "arrow": {
+            "x": 847.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-folder:board/src/board/routes",
+          "removed": false,
+          "path": "M470.9 448C470.9 471.5 133.2 471.5 133.2 495",
+          "arrow": {
+            "x": 133.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:board/src/board/routes",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M210.8 502C210.8 476 609.2 469 609.2 495",
+          "arrow": {
+            "x": 609.2,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M609.2 298C609.2 321.5 567.8 321.5 567.8 345",
+          "arrow": {
+            "x": 567.8,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:board/src/board/space",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M686.8 298C686.8 321 767 321 767 344L767 456C767 475.5 924.8 475.5 924.8 495",
+          "arrow": {
+            "x": 924.8,
+            "y": 502,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:board/src/board/routes",
+      "width": 681,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 177,
+        "y": 242,
+        "width": 326.8,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 191,
+        "y": 256,
+        "width": 192.8,
+        "height": 28,
+        "text": "folder routes · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board",
+          "text": "board",
+          "x": 456,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board/routes",
+          "text": "routes",
+          "x": 562,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M606.4 64C606.4 87 471.8 87 471.8 110L471.8 180C471.8 207 287.4 207 287.4 234L287.4 250L287.4 256",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 250.3,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:board/src/board/routes/help_pages.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 238.4,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/deps.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 254.4,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:board/src/board/routes/help_pages.py",
+          "to": "python-file:board/src/board/deps.py",
+          "removed": false,
+          "path": "M340.4 406L340.4 426L340.4 442L340.4 497",
+          "arrow": {
+            "x": 340.4,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/routes/help_pages.py",
+          "removed": false,
+          "path": "M340.4 172C340.4 203 400.8 203 400.8 234L400.8 250L400.8 248L400.8 292C400.8 297.5 340.4 297.5 340.4 303",
+          "arrow": {
+            "x": 340.4,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-folder:board/src/board/space",
+      "width": 673,
+      "height": 630,
+      "rowCount": 5,
+      "frame": {
+        "x": 176.7,
+        "y": 134,
+        "width": 319.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 190.7,
+        "y": 148,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder space · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-board",
+          "x": 30,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "python-app:board",
+          "text": "board",
+          "x": 244,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src",
+          "text": "src",
+          "x": 350,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board",
+          "text": "board",
+          "x": 456,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:board/src/board/space",
+          "text": "space",
+          "x": 562,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M602.5 64C602.5 95 283.5 95 283.5 126L283.5 142L283.5 148",
+      "boxes": [
+        {
+          "part": "python-file:board/src/board/space/app.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 234.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/space/accounts.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 234.5,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-file:board/src/board/server.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 143.2,
+          "y": 546,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "python-file:board/src/board/store.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 357.4,
+          "y": 546,
+          "width": 172.4,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:board/src/board/space/accounts.py",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M297.7 448L297.7 468L297.7 484C297.7 511.5 267.5 511.5 267.5 539",
+          "arrow": {
+            "x": 267.5,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/space/accounts.py",
+          "to": "python-file:board/src/board/store.py",
+          "removed": false,
+          "path": "M375.3 448L375.3 468L375.3 484C375.3 511.5 443.6 511.5 443.6 539",
+          "arrow": {
+            "x": 443.6,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/space/app.py",
+          "to": "python-file:board/src/board/server.py",
+          "removed": false,
+          "path": "M297.7 298C297.7 321 217.5 321 217.5 344L217.5 456L217.5 468L217.5 484C217.5 511.5 199.1 511.5 199.1 539",
+          "arrow": {
+            "x": 199.1,
+            "y": 546,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:board/src/board/space/app.py",
+          "to": "python-file:board/src/board/space/accounts.py",
+          "removed": false,
+          "path": "M375.3 298C375.3 321.5 336.5 321.5 336.5 345",
+          "arrow": {
+            "x": 336.5,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ]
+}

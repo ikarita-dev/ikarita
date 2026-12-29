@@ -30,6 +30,10 @@ Indirect: 2 more parts, through the parts above.
 
 - [Python file `booking/main.py`](main~2epy.md) · exact · import · [`booking/main.py:7`](../../../../../booking/main.py#L7)
 
+## Addresses to check
+
+- `/api/v1/rooms`, `/api/v1/rooms/`, `/api/v1/rooms/{room_id}`, `/api/v1…/{month}`, `/old/rooms`, `/old/rooms/`, `/old/rooms/{room_id}`
+
 ## Neighbours
 
 ```mermaid

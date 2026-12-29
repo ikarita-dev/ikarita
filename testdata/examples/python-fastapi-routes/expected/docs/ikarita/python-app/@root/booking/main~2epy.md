@@ -38,6 +38,10 @@ Indirect: 1 more part, through the parts above.
 
 None.
 
+## Addresses to check
+
+- `/`, `/admin/bookings`, `/api/v1/rooms`, `/api/v1/rooms/`, `/api/v1/rooms/{room_id}`, `/api/v1…/{month}`, `/desks`, `/desks/{desk_id}`, `/echo`, `/health`, `/live/bookings`, `/old/rooms`, `/old/rooms/`, `/old/rooms/{room_id}`, `/rooms/{room_id}/page`
+
 ## Neighbours
 
 This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

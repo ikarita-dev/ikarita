@@ -30,6 +30,10 @@ None.
 
 - [Python file `herbarium/main.py`](main~2epy.md) · exact · import · [`herbarium/main.py:4`](../../../../../herbarium/main.py#L4)
 
+## Addresses to check
+
+- `/plants`
+
 ## Neighbours
 
 ```mermaid

@@ -29,6 +29,10 @@ x-ikarita-format: "1"
 
 None.
 
+## Addresses to check
+
+- `/api/v1/carts/{cart_id}/items`, `/api/v1/stalls/`, `/api/v1/stalls/{stall_id}`, `/{rest:path}`
+
 ## Neighbours
 
 ```mermaid
