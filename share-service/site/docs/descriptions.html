@@ -1,0 +1,61 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Descriptions: the docs of {{NAME}}</title>
+<meta name="description" content="A description says what a part does. Who writes it, where it is, what a doc comment does, and how CI finds a missing one.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Descriptions</h1>
+<p class="g-lede">A description says what a part does, in the words of a person or an agent. {{NAME}} never writes one by itself.</p>
+<section aria-labelledby="describe">
+<h2 id="describe"><a href="#describe">An agent writes them</a></h2>
+<p>An agent describes each part that it changes, and you review the text as a normal change. The <a href="/docs/first-map#rules">rules in <code>AGENTS.md</code></a> ask it to. The agent runs:</p>
+<div class="command"><code>{{NAME}} describe src/pay.ts 'Pays an order.' <span class="nw">--by claude-code/claude-opus-5-5</span></code><button type="button" class="copy" data-copy="{{NAME}} describe src/pay.ts 'Pays an order.' --by claude-code/claude-opus-5-5" hidden>Copy</button></div>
+<p>The first sentence is the text of the box. The text goes into a description file in <code>docs/{{NAME}}/descriptions/</code>, one file for each app, for each language. No code file changes, and there is nothing to set up.</p>
+<p>To write the missing ones now, ask:</p>
+<div class="command ask"><code>Find the parts with no description in docs/{{NAME}}/README.md. Read their code, and describe each one with {{NAME}} describe.</code><button type="button" class="copy" data-copy="Find the parts with no description in docs/{{NAME}}/README.md. Read their code, and describe each one with {{NAME}} describe." hidden>Copy</button></div>
+</section>
+<section aria-labelledby="yourself">
+<h2 id="yourself"><a href="#yourself">Write one yourself</a></h2>
+<p>Run <code>{{NAME}} open</code>, select a part, and click <code>Edit</code> or <code>Add a description</code> on its card. <code>Save</code> writes the description file, and <code>Commit</code> commits only that file and the pages of the map.</p>
+</section>
+<section aria-labelledby="who">
+<h2 id="who"><a href="#who">Who wrote it, and is it still true?</a></h2>
+<p>Each text keeps who wrote it, when, for which commit, and a hash of the code. The card shows it, and one quiet line says when the code changed after the text. A change of only comments or empty lines does not count. No check fails on it, and nobody must confirm a text. A text follows its part when git renames the file.</p>
+<p>A map that you share says "a person", never the name of the person who wrote a text.</p>
+</section>
+<section aria-labelledby="comments">
+<h2 id="comments"><a href="#comments">Doc comments</a></h2>
+<p>A doc comment at the top of a part is also its description. When a part has both, the box shows the text of the description file, and the card shows both.</p>
+<ul class="g-list">
+<li>Rust: <code>//!</code>. Go: <code>// Package …</code>.</li>
+<li>TypeScript and JavaScript: the comment at the start of the file, for example <code>/** @file … */</code>. In a component file, it is the comment at the start of its first script block (Astro: the <code>---</code> block). An app uses its <code>package.json</code>, or the comment at the start of its first file.</li>
+<li>Ruby: the block of <code>#</code> lines directly above the class or the module. A gem uses the <code>summary</code> of its gemspec.</li>
+<li>PHP: the <code>/** … */</code> block of the class.</li>
+<li>Python: the docstring of the file, or of its one class.</li>
+<li>In PHP and Python, a text that only repeats the name, such as <code>Class Order</code>, counts as no description.</li>
+</ul>
+<p>To copy the comments that you have into the description files, run this. It changes no code file, and you can delete the old comments after it:</p>
+<div class="command"><code>{{NAME}} describe --import</code><button type="button" class="copy" data-copy="{{NAME}} describe --import" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="ci">
+<h2 id="ci"><a href="#ci">When one is missing</a></h2>
+<p>Each commit prints one line for each part that it changes and that has no description. The commit passes:</p>
+<pre class="g-out"><code>{{NAME}}: no description: src/pay.ts. Run: {{NAME}} describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
+<p>CI names these parts as warnings. A team can <a href="/docs/keep-it-current#ci">make the check fail</a> on them.</p>
+</section>
+<section aria-labelledby="private">
+<h2 id="private"><a href="#private">Keep them on your computer</a></h2>
+<p>To keep the texts only on your computer, add <code>docs/{{NAME}}/descriptions/</code> to <code>.gitignore</code>. Then <code>{{NAME}} open</code> and <code>{{NAME}} share</code> show them, the committed map does not hold them, and no check asks for one.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

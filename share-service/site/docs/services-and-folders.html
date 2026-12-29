@@ -1,0 +1,67 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Services, jobs and folders: the docs of {{NAME}}</title>
+<meta name="description" content="The outside services, databases, jobs, web addresses, content folders and static folders on the map, and which ones it does not show.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Services, jobs and folders</h1>
+<p class="g-lede">The map shows what your code proves: a service, a database, a job, and the folders that are not code.</p>
+<section aria-labelledby="services">
+<h2 id="services"><a href="#services">Outside services, databases and jobs</a></h2>
+<p>They are on the first picture, in the frame.</p>
+<ul class="g-list">
+<li>An outside service, for example <code>Stripe</code>, has its own box when a package of the catalog of {{NAME}} names it: a dependency, an import, a crate or a gem. A package that is not in the catalog never makes a service.</li>
+<li>A database, for example <code>PostgreSQL</code>, has one box for each engine that a package of the catalog names. The data and the outside services are in the last rows of the frame.</li>
+<li>A job runs on a schedule or on a message: a cron of a Wrangler file or of <code>vercel.json</code>, a schedule of Solid Queue, sidekiq-cron, sidekiq-scheduler, whenever, Laravel, Symfony, Celery beat, APScheduler or Airflow, or a consumer of a queue. Its box is in the first row of the frame, above the code that it runs, with a line to that code.</li>
+<li>The card of each of these parts gives its facts, for example the package, the names of the variables that the code reads, or the schedule. The map reads the names of variables, never their values.</li>
+<li>The card also has the section <strong>Not known from the code</strong>. It lists what the code cannot prove, for example whether a key is set in production, or what the app does when the service fails.</li>
+<li>The card of a service, a web address and a database starts with <strong>Used for</strong>: each part of your code that uses it, with the description of that part and how it reaches it. The parts are grouped by their folder. The parts with no description show as one line.</li>
+</ul>
+<figure class="shot g-shot g-card"><img src="/site/img/service.webp" width="380" height="399" loading="lazy" alt="The card of the service Stripe: Used for lists the module billing and the files main.ts and pay.ts, each with its description and the package that it uses."></figure>
+</section>
+<section aria-labelledby="addresses">
+<h2 id="addresses"><a href="#addresses">Web addresses</a></h2>
+<ul class="g-list">
+<li>An address in the code, for example <code class="g-long">"https://api.stripe.com/v1/charges"</code>, gives a line to its service when its host is in the catalog of {{NAME}}. Then a package and an address of one service give one box.</li>
+<li>Another host gives a <strong>web address</strong> box, for example <code>nasa.gov</code>, only when the same file sends a request to the address. A link that a person opens gives no box. The card of a web address shows its hosts, never a variable.</li>
+<li>The map reads the host, never the path or the query. A host that is made at run time, for example from a variable, is not on the map. The first page of the map names the file.</li>
+</ul>
+</section>
+<section aria-labelledby="folders">
+<h2 id="folders"><a href="#folders">Content and static folders</a></h2>
+<p>An app is more than its code. The map also shows two kinds of folder: content folders and static folders, for TypeScript, JavaScript, Ruby, PHP, Python, Go and Rust. Each folder is one box, never one box for each file.</p>
+<ul class="g-list">
+<li>A <strong>content folder</strong> holds files that the code reads while the app runs, for example the lessons in <code>content/</code>. Its box is on the first picture, with a dashed line from the app that reads it. The path must be a fixed text in the code, for example <code class="g-long">path.join(process.cwd(), "content")</code>, <code>Rails.root.join("content")</code>, <code>base_path('content')</code>, <code class="g-long">Path(__file__).parent / "prompts"</code>, <code>os.ReadFile("content/faq.md")</code> or <code class="g-long">include_str!("../data/terms.json")</code>.</li>
+<li>A <strong>static folder</strong> holds files that a website sends to the browser as they are, for example fonts and pictures. Its box is inside the app. It is <code>public/</code> of Next.js, Astro, Nuxt, React Router, Vite, Vue, Svelte, Rails, Laravel and Symfony, <code>static/</code> of SvelteKit, <code>webroot/</code> of CakePHP, <code>STATICFILES_DIRS</code> and the <code>static/</code> folders of Django, the folder that Flask or FastAPI serves, and the assets folder of a Cloudflare Worker. For Go and Rust it is the folder that the code serves or embeds, for example <code>http.Dir("static")</code>, <code>//go:embed</code>, <code>ServeDir::new("assets")</code> or rust-embed.</li>
+<li>The box counts the files, for example <code>files 92 .mdx, 15 .md</code>. The card also gives the folders inside, and <strong>served at</strong> for a static folder.</li>
+<li><strong>shown at</strong>, on the card of a content folder, lists the pages and the routes that show the content, for example <code>/learn/[slug]</code> or <code>GET /api/search</code>. It is approximate: it follows the lines of the map from the file that reads the folder. It lists at most 5.</li>
+<li>These folders need no description, and the map never asks for one.</li>
+</ul>
+<p>A folder that only a test or a script reads is no content folder.</p>
+</section>
+<section aria-labelledby="limits">
+<h2 id="limits"><a href="#limits">What it does not show</a></h2>
+<p>A cron of a server, a timer in code, another scheduler package and the jobs of other hosts are not on the map. A schedule of GitHub Actions is CI, not a job.</p>
+<p>The map does not show yet:</p>
+<ul class="g-list">
+<li>An outside service or a database that no package or host of the catalog names, when the code reaches it with no request call.</li>
+<li>The engine of a database that only a configuration file names, for example <code>drizzle.config.ts</code>, <code>sqlc.yaml</code> or a Compose file.</li>
+<li>A folder of Go or Rust code whose path fits two places of the repository. The first page of the map names the call.</li>
+<li>A content folder whose path is not a fixed text in the code. The first page of the map names the call.</li>
+<li>A static folder that a configuration moves, for example <code>publicDir</code> of Vite.</li>
+<li>In <code>shown at</code>, a page that is more than 6 steps from the file that reads the folder.</li>
+</ul>
+<p>For the static folders of a library, see <a href="/docs/rust#limits">Rust</a> and <a href="/docs/go#limits">Go</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

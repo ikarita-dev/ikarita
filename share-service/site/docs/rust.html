@@ -19,13 +19,13 @@
 <ul class="g-list">
 <li>In an app with Axum, the first picture <a href="/docs/frameworks#request">follows a request</a>.</li>
 <li>The parts are the crates and the modules of a Cargo workspace. {{NAME}} reads the files. It never builds or runs your code, and it needs no <code>cargo</code> and no toolchain.</li>
-<li>In a repository with several programs, each library says how many use it, for example <code>7 use it</code>. <a href="/guide/marks-and-words#boxes">All the words of the boxes</a></li>
+<li>In a repository with several programs, each library says how many use it, for example <code>7 use it</code>. <a href="/docs/boxes-and-lines">All the words of the boxes</a></li>
 </ul>
 <h3 id="routes"><a href="#routes">Routes and pages</a></h3>
 <ul class="g-list">
 <li>The pages come from Askama.</li>
-<li>Click an address to see <a href="/guide/marks-and-words#follow">its way</a>: the code that answers, the tables that it can read and write, and the page.</li>
-<li>After a change, the card says <a href="/guide/marks-and-words#different">what each address does now</a> that it did not do before.</li>
+<li>Click an address to see <a href="/docs/impact#follow">its way</a>: the code that answers, the tables that it can read and write, and the page.</li>
+<li>After a change, the card says <a href="/docs/changes#different">what each address does now</a> that it did not do before.</li>
 <li><code>more are not read</code> beside a number of URLs means that the app also uses a router that {{NAME}} does not read, for example <code>utoipa-axum</code>.</li>
 </ul>
 <h3 id="lines"><a href="#lines">Lines between files</a></h3>
@@ -35,8 +35,8 @@
 <h3 id="data"><a href="#data">Data</a></h3>
 <ul class="g-list">
 <li>The tables come from the SQL in your code: the text of sqlx, rusqlite and tokio-postgres.</li>
-<li>A click on the name of a table shows <a href="/guide/marks-and-words#tables">its columns, a query to copy, and the tables that point to it</a>.</li>
-<li>The content folders that the code reads, for example with <code class="g-long">include_str!("../data/terms.json")</code>, and the static folders that it serves or embeds, for example with <code>ServeDir::new("assets")</code> or rust-embed. <a href="/guide/marks-and-words#folders">All about folders</a></li>
+<li>A click on the name of a table shows <a href="/docs/changes#tables">its columns, a query to copy, and the tables that point to it</a>.</li>
+<li>The content folders that the code reads, for example with <code class="g-long">include_str!("../data/terms.json")</code>, and the static folders that it serves or embeds, for example with <code>ServeDir::new("assets")</code> or rust-embed. <a href="/docs/services-and-folders#folders">All about folders</a></li>
 </ul>
 <h3 id="services"><a href="#services">Services and jobs</a></h3>
 <ul class="g-list">
@@ -57,7 +57,7 @@
 <li>The tables do not come from Diesel and SeaORM. When the app uses one of them or a similar library, the card names it and says that tables can be missing.</li>
 <li>The pages come only from Askama.</li>
 <li>A table counts only when a <code>CREATE TABLE</code> of the repository names it. Else the map says <code>approximate</code>, or shows no table.</li>
-<li id="to-check">The list <a href="/guide/marks-and-words#to-check">Addresses to check</a> does not have an address that uses the file only through a layer, a job, a function that a template calls or a trait of a library.</li>
+<li id="to-check">The list <a href="/docs/impact#to-check">Addresses to check</a> does not have an address that uses the file only through a layer, a job, a function that a template calls or a trait of a library.</li>
 <li>A static folder shows for tower-http, Actix, Rocket, Warp, rust-embed and include_dir, not for another library. For the routes of Actix, Rocket and Warp, the card of a folder has no <code>shown at</code>.</li>
 <li>A folder that the code names inside another macro, for example <code>lazy_static!</code>, is not on the map.</li>
 </ul>

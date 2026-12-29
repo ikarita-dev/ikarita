@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Boxes and lines: the docs of ikarita</title>
+<meta name="description" content="What each box, line, number and word in the picture of the map means, how to go deeper, and how to read the map without the browser.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Boxes and lines: the docs of ikarita">
+<meta property="og:description" content="What each box, line, number and word in the picture of the map means, how to go deeper, and how to read the map without the browser.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>Boxes and lines</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines" aria-current="page">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines" aria-current="page">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Boxes and lines</h1>
+<p class="g-lede">What each shape, line and number means. <code>Legend</code>, at the bottom of the map, says the same for the view that is open.</p>
+<section aria-labelledby="boxes">
+<h2 id="boxes"><a href="#boxes">The first picture</a></h2>
+<p>The first picture shows the top of the repository. When the repository has only one app, the page opens this app. A frame holds its parts, and the head of the frame gives the name and the number of parts, for example <code>shop · 4 parts</code>. The parts are the crates, the Go modules, the TypeScript, JavaScript, Ruby, PHP and Python apps, the databases, buckets and queues of Cloudflare that the code uses, the outside services, databases and jobs, and the folders of content that the code reads.</p>
+<p>When the repository has several apps, the first picture shows the programs at the left, the libraries that they use beside them, and the data and the services below:</p>
+<ul class="g-list">
+<li>A folder with two or more apps is a frame around them, for example <code>crates/</code>.</li>
+<li><code>7 use it</code>: this number of apps uses the library.</li>
+<li><code>asks 12 of 28</code>: the program uses 12 of the 28 libraries of the folder. The line is one line for all of them. Select the program to see each one.</li>
+<li><code>calls 8 of 13</code>: the same for the outside services, when many lines go to them.</li>
+<li>The lines between two libraries are only on the cards. The head of the picture says how many there are.</li>
+<li>When no app uses another app, a database or a service, a folder with two or more apps is one closed box with the names of its parts.</li>
+</ul>
+<h3 id="shapes"><a href="#shapes">Shapes and lines</a></h3>
+<ul class="g-list">
+<li>The shape says the kind: a round box is a crate or an app in TypeScript, JavaScript, Ruby, PHP or Python, a box with cut corners is a Go module, a cylinder holds data (a database, a bucket, a queue or a content folder), and a box with a tab is a folder of the repository.</li>
+<li>The text on a box is the first sentence of its description: from the description file, or from its doc comment. ikarita never writes a description itself: with none, the box says so. A <a href="/docs/services-and-folders#folders">content folder or a static folder</a> shows its files in place of a description.</li>
+<li>A line goes from a part to a part that it uses. So a part is above the parts that it uses, except in a cycle. Three pictures go from the left to the right: the one of a repository with several apps, the first one of an app that <a href="/docs/frameworks#request">follows a request</a>, and an open folder of a Next.js or Rails app.</li>
+</ul>
+<p>The button <code>Close</code> of the <code>Legend</code>, or a click on the map, closes it.</p>
+</section>
+<section aria-labelledby="deeper">
+<h2 id="deeper"><a href="#deeper">Go deeper, and back</a></h2>
+<ul class="g-list">
+<li>Click <code>5 inside ›</code> on a box, or double-click the box, to see the parts inside it. These words are green on the dark ground.</li>
+<li>In a Next.js or a Rails app, the open folder has its files as rows, with their URLs and what each one does. At the left is who asks them, at the right what they use, and below the tables and the services. A row <code>+8 more</code> opens the complete list, in columns. The card names each relation, also the ones with no line in the picture.</li>
+<li>When a part has only one folder inside, the click goes through it, to the first folder with more to see.</li>
+<li>The boxes at the top of each picture show where you are, for example <code>bike-workshop</code>, <code>app/</code> and <code>repairs/</code>, and the path in the bar shows the same. Click one of them to go back to that picture. Click the name of the repository to go back to the top. The head of the frame names the picture and counts its parts, for example <code>db/ · 6 inside</code>.</li>
+<li>Press Escape to go back to the box that you opened.</li>
+<li>Each folder at the top of an app has a box in its first picture. A small quiet box is a folder with no part on the map, for example <code>tests/</code>, or a folder that has its parts deeper. It says why, or how much is inside. Click it to see its files.</li>
+<li>The list at the left has the folders and files of your repository, in the order of GitHub. A folder in grey is no part of the map, and the words after its name say why. <code>Parts</code> hides the list. In a window of 760 px or less, the list is closed at the start.</li>
+<li>Click a file of the list to <a href="/docs/cards-and-files#file">read it</a>.</li>
+<li>Move the map with the wheel. With Ctrl or Cmd, the wheel changes the size. <code>Fit</code> shows the complete picture again.</li>
+</ul>
+</section>
+<section aria-labelledby="pages">
+<h2 id="pages"><a href="#pages">Read it without the browser</a></h2>
+<p><code>docs/ikarita/README.md</code> is the same map as pages with pictures, in the repository. GitHub shows them. Each part has a page with its description, its files, what it uses and what uses it.</p>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

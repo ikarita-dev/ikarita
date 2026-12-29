@@ -50,13 +50,13 @@
 </ul>
 <p class="g-menu-title">The map</p>
 <ul class="g-pages">
-<li><a href="/guide/marks-and-words">Boxes and lines</a></li>
-<li><a href="/guide/marks-and-words#card">Cards and files</a></li>
-<li><a href="/guide/agents-and-json#describe">Descriptions</a></li>
-<li><a href="/guide/marks-and-words#last-look">What changed</a></li>
-<li><a href="/guide/marks-and-words#impact">Impact and addresses</a></li>
-<li><a href="/guide/marks-and-words#services">Services, jobs and folders</a></li>
-<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
 </ul>
 <p class="g-menu-title">Your stack</p>
 <ul class="g-pages">
@@ -98,13 +98,13 @@
 </ul>
 <p class="g-menu-title">The map</p>
 <ul class="g-pages">
-<li><a href="/guide/marks-and-words">Boxes and lines</a></li>
-<li><a href="/guide/marks-and-words#card">Cards and files</a></li>
-<li><a href="/guide/agents-and-json#describe">Descriptions</a></li>
-<li><a href="/guide/marks-and-words#last-look">What changed</a></li>
-<li><a href="/guide/marks-and-words#impact">Impact and addresses</a></li>
-<li><a href="/guide/marks-and-words#services">Services, jobs and folders</a></li>
-<li><a href="/guide/how-it-works">How it works</a></li>
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
 </ul>
 <p class="g-menu-title">Your stack</p>
 <ul class="g-pages">
@@ -187,7 +187,7 @@ To commit the map, you can run:
 <ul class="g-list">
 <li>Read the map before a change.</li>
 <li>Write the description of each changed part that has none, and add no description comment to a code file.</li>
-<li>Say in the body of each commit what was wrong or missing for the user. The page shows this reason in <a href="/guide/marks-and-words#why">What changed</a>.</li>
+<li>Say in the body of each commit what was wrong or missing for the user. The page shows this reason in <a href="/docs/changes#why">What changed</a>.</li>
 </ul>
 <p>It makes <code>AGENTS.md</code> when there is none, and never changes a line outside the block, which is between <code>&lt;!-- ikarita:start … --&gt;</code> and <code>&lt;!-- ikarita:end --&gt;</code>. It writes the block into <code>CLAUDE.md</code> too, only when that file exists and does not import <code>AGENTS.md</code>. The hook puts the block into the commit only when the file has no other change that is not staged.</p>
 <p>In CI, ikarita writes no skill and no block. To turn them off on your computer, see <a href="/guide/install-and-set-up#install">the variables</a>.</p>

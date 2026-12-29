@@ -58,37 +58,37 @@ pub const GROUPS: [Group; 6] = [
         "The map",
         &[
             page(
-                "/guide/marks-and-words",
+                "/docs/boxes-and-lines",
                 "Boxes and lines",
                 "What each shape, line and number means",
             ),
             page(
-                "/guide/marks-and-words#card",
+                "/docs/cards-and-files",
                 "Cards and files",
                 "What a part does, and its code in the map",
             ),
             page(
-                "/guide/agents-and-json#describe",
+                "/docs/descriptions",
                 "Descriptions",
                 "Who writes them, where they are, and how to add one",
             ),
             page(
-                "/guide/marks-and-words#last-look",
+                "/docs/changes",
                 "What changed",
                 "The marks, the reason of each commit, and what is different now",
             ),
             page(
-                "/guide/marks-and-words#impact",
+                "/docs/impact",
                 "Impact and addresses",
                 "What can break, which URLs to check, and the way of one URL",
             ),
             page(
-                "/guide/marks-and-words#services",
+                "/docs/services-and-folders",
                 "Services, jobs and folders",
                 "Stripe, PostgreSQL, a cron, your content and your static files",
             ),
             page(
-                "/guide/how-it-works",
+                "/docs/how-it-works",
                 "How it works",
                 "From the code to the map, with no build and no LLM",
             ),

@@ -1,0 +1,52 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>How it works: the docs of {{NAME}}</title>
+<meta name="description" content="How {{NAME}} makes the map: it reads files, makes one set of data, and draws the map. No build, no LLM, and what uses the network.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>How it works</h1>
+<p class="g-lede">{{NAME}} reads files, makes one set of data from them, and draws the map from this data. It uses no LLM.</p>
+<section aria-labelledby="readers">
+<h2 id="readers"><a href="#readers">From the code to the map</a></h2>
+<p>One reader for each language, and one for the Wrangler files, reads the code: the page of <a href="/docs/frameworks">your stack</a> says what it finds. A reader only reads files; the Go reader also runs <code>go list</code>. No reader builds or runs your code.</p>
+<p>The core finds in these facts the packages and the hosts of the <a href="#catalog">catalog</a> of outside services and databases, and the content folders. It turns the facts into the map data: the parts, their relations, the parts inside each part and the place of each box.</p>
+<p>The same map data gives the committed map in <code>docs/{{NAME}}/</code> (markdown pages with Mermaid pictures) and the interactive page of <code>{{NAME}} open</code>. So the two can never disagree.</p>
+</section>
+<section aria-labelledby="same">
+<h2 id="same"><a href="#same">The same code, the same map</a></h2>
+<p>The map has no date and nothing of your computer: the same code gives the same bytes on each computer. That is why <code>{{NAME}} check</code> can compare the committed map with the map of the code.</p>
+</section>
+<section aria-labelledby="fast">
+<h2 id="fast"><a href="#fast">A large repository</a></h2>
+<p>In a large repository, up to eight processes read the code at the same time. {{NAME}} keeps the result of each file in <code>.git/{{NAME}}</code>, so the next run reads again only the files that changed. Go is the exception: each run reads the Go packages again. The map is the same with and without the kept results. A small repository needs neither: one process for each language reads it.</p>
+</section>
+<section aria-labelledby="network">
+<h2 id="network"><a href="#network">What uses the network</a></h2>
+<p><code>{{NAME}} map</code>, <code>check</code>, <code>open</code> and <code>skill</code> never use the network. Only <code>share</code>, <code>unshare</code> and <code>comment --link</code> do, and the page of <code>open</code> after a click on <code>Share</code>, only to its share service: the content policy of the page allows no other address.</p>
+</section>
+<section aria-labelledby="server">
+<h2 id="server"><a href="#server">The server of the map</a></h2>
+<p>In a terminal, <code>{{NAME}} open</code> starts a small server on <code>127.0.0.1</code>. It sends the page and waits, so the page can save the descriptions that you edit, commit them, and show the text of your files and the messages of your commits. Only this server gives them, and only to its own page. Stop it with Ctrl+C.</p>
+</section>
+<section aria-labelledby="catalog">
+<h2 id="catalog"><a href="#catalog">Add a service to the catalog</a></h2>
+<p>To add a package to the catalog, change the two text files in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/tree/main/crates/model/catalog"><code>crates/model/catalog/</code></a>:</p>
+<ol class="g-list">
+<li>Find the exact name of the package on its registry.</li>
+<li>Add one line to <code>packages.txt</code>, in its place in the order. When the service is new, add one line to <code>targets.txt</code>.</li>
+<li>Run <code>cargo xtask ci</code>. The test of the catalog says what is wrong.</li>
+<li>In the pull request, give the address of the package and one sentence: what the package talks to.</li>
+</ol>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

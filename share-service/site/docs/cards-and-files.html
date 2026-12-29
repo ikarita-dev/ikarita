@@ -1,0 +1,44 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Cards and files: the docs of {{NAME}}</title>
+<meta name="description" content="What the card of a part says, and how to read a file of your code in the map.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Cards and files</h1>
+<p class="g-lede">Click a box to see its card. Click a file to read it.</p>
+<section aria-labelledby="card">
+<h2 id="card"><a href="#card">Read what a part does</a></h2>
+<p>Click a box. Its card shows the name of the part, its kind under the name, what the part does, and where its code is.</p>
+<figure class="shot g-shot g-card"><img src="/site/img/next-card.webp" width="380" height="624" loading="lazy" alt="The card of the folder lib/ of a bike workshop: what it does, who wrote it, and the parts that it uses and that use it."></figure>
+<ul class="g-list">
+<li><strong>What it does</strong>: the description from the description file, with who wrote it, when and for which commit, and the doc comment in the code when there is one. In the map of <code>{{NAME}} open</code>, the card also has <code>Edit</code> or <code>Add a description</code>: see <a href="/docs/descriptions">how to write a description</a>.</li>
+<li><strong>Uses</strong> and <strong>Used by</strong>: the relations, each with its place in the code.</li>
+<li><code>exact</code>: the relation comes from a Cargo dependency, an import in Go, TypeScript, JavaScript or Python, a <code>require</code> in Ruby, a class name in PHP, or a binding name. <code>approximate</code>: it comes from the text of the code, with no type-check, for example a constant name in Ruby, or a model that Django names in a string.</li>
+<li>To see what is behind the card, click <code>Fold the card</code>, the line at its top right. The card becomes one line, and the green lines of the part stay. <code>Show the card</code> brings it back.</li>
+</ul>
+</section>
+<section aria-labelledby="file">
+<h2 id="file"><a href="#file">Read a file in the map</a></h2>
+<p>Run <code>{{NAME}} open</code>, then click a file in the list. Its text opens over the picture. The list stays, so you can click the next file.</p>
+<figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/read.webp" width="1100" height="640" loading="lazy" alt="The file README.md of a CakePHP app, open as a formatted document beside the list Parts."></figure>
+<ul class="g-list">
+<li>A Markdown file shows as a document. Each other text file shows with line numbers. A link to another file of the repository opens that file.</li>
+<li>A file that is a part of the map shows its card first. Click <code>Read the file</code> on the card. Or click a place, for example <code>store.js:5</code>: the file opens at this line. A click with Cmd, Ctrl or the middle button opens the place on GitHub.</li>
+<li>Press Escape or click <code>Close</code> to go back to the map. The Back button of the browser goes to the file before.</li>
+<li>A shared map and the page of <code>{{NAME}} open --out</code> never hold the text of a file. There a click on a file opens it on GitHub in a new tab, when the commit of the map is there: the list shows ↗ after the name, and the card has <code>Read the file on GitHub</code>. For a project on another host, the page only says how to read the file.</li>
+<li>A file that usually holds a password or a key does not show, for example <code>.env</code> or <code>*.pem</code>. {{NAME}} knows it only by its name.</li>
+<li>Not yet: images, a file of more than 1 MB, and the colours of the code.</li>
+</ul>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

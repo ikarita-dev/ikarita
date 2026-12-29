@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>How it works: the docs of ikarita</title>
+<meta name="description" content="How ikarita makes the map: it reads files, makes one set of data, and draws the map. No build, no LLM, and what uses the network.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="How it works: the docs of ikarita">
+<meta property="og:description" content="How ikarita makes the map: it reads files, makes one set of data, and draws the map. No build, no LLM, and what uses the network.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>How it works</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works" aria-current="page">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works" aria-current="page">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/guide/commands">Commands</a></li>
+<li><a href="/guide/install-and-set-up#install">Settings and files</a></li>
+<li><a href="/guide/agents-and-json#json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/guide/shared-links">Shared links</a></li>
+<li><a href="/guide/keep-it-current#pull-request">A comment in each pull request</a></li>
+<li><a href="/guide/shared-links#host">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>How it works</h1>
+<p class="g-lede">ikarita reads files, makes one set of data from them, and draws the map from this data. It uses no LLM.</p>
+<section aria-labelledby="readers">
+<h2 id="readers"><a href="#readers">From the code to the map</a></h2>
+<p>One reader for each language, and one for the Wrangler files, reads the code: the page of <a href="/docs/frameworks">your stack</a> says what it finds. A reader only reads files; the Go reader also runs <code>go list</code>. No reader builds or runs your code.</p>
+<p>The core finds in these facts the packages and the hosts of the <a href="#catalog">catalog</a> of outside services and databases, and the content folders. It turns the facts into the map data: the parts, their relations, the parts inside each part and the place of each box.</p>
+<p>The same map data gives the committed map in <code>docs/ikarita/</code> (markdown pages with Mermaid pictures) and the interactive page of <code>ikarita open</code>. So the two can never disagree.</p>
+</section>
+<section aria-labelledby="same">
+<h2 id="same"><a href="#same">The same code, the same map</a></h2>
+<p>The map has no date and nothing of your computer: the same code gives the same bytes on each computer. That is why <code>ikarita check</code> can compare the committed map with the map of the code.</p>
+</section>
+<section aria-labelledby="fast">
+<h2 id="fast"><a href="#fast">A large repository</a></h2>
+<p>In a large repository, up to eight processes read the code at the same time. ikarita keeps the result of each file in <code>.git/ikarita</code>, so the next run reads again only the files that changed. Go is the exception: each run reads the Go packages again. The map is the same with and without the kept results. A small repository needs neither: one process for each language reads it.</p>
+</section>
+<section aria-labelledby="network">
+<h2 id="network"><a href="#network">What uses the network</a></h2>
+<p><code>ikarita map</code>, <code>check</code>, <code>open</code> and <code>skill</code> never use the network. Only <code>share</code>, <code>unshare</code> and <code>comment --link</code> do, and the page of <code>open</code> after a click on <code>Share</code>, only to its share service: the content policy of the page allows no other address.</p>
+</section>
+<section aria-labelledby="server">
+<h2 id="server"><a href="#server">The server of the map</a></h2>
+<p>In a terminal, <code>ikarita open</code> starts a small server on <code>127.0.0.1</code>. It sends the page and waits, so the page can save the descriptions that you edit, commit them, and show the text of your files and the messages of your commits. Only this server gives them, and only to its own page. Stop it with Ctrl+C.</p>
+</section>
+<section aria-labelledby="catalog">
+<h2 id="catalog"><a href="#catalog">Add a service to the catalog</a></h2>
+<p>To add a package to the catalog, change the two text files in <a href="https://github.com/ikarita-dev/ikarita/tree/main/crates/model/catalog"><code>crates/model/catalog/</code></a>:</p>
+<ol class="g-list">
+<li>Find the exact name of the package on its registry.</li>
+<li>Add one line to <code>packages.txt</code>, in its place in the order. When the service is new, add one line to <code>targets.txt</code>.</li>
+<li>Run <code>cargo xtask ci</code>. The test of the catalog says what is wrong.</li>
+<li>In the pull request, give the address of the package and one sentence: what the package talks to.</li>
+</ol>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>
