@@ -28,6 +28,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - static folders of Go code in a library other than net/http, Gin, Echo and Fiber
 - tests, examples, benchmarks and build scripts
 - the path of a request through the code
+- the tables of a Rails app with no db/schema.rb and no db/structure.sql
+  - [`config/application.rb`](../../config/application.rb)
 - the tables of a database, and the code that reads or writes them
 
 ## Descriptions

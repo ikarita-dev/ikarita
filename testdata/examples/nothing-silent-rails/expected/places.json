@@ -1,0 +1,930 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 430,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 370,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "nothing-silent-rails · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-rails",
+          "x": 125,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "ruby-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 113,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-app:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M215 298L215 345",
+          "arrow": {
+            "x": 215,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "config-folder:config",
+      "width": 984,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 217,
+        "height": 28,
+        "text": "settings config · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-rails",
+          "x": 94.6,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "config-folder:config",
+          "text": "config",
+          "x": 308.6,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M353 58V84",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "routes.rb",
+          "text": "1 URL"
+        },
+        {
+          "part": "ruby-folder:app",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 84,
+          "width": 444,
+          "height": 96,
+          "look": "frame",
+          "name": "app/",
+          "text": "1 of 4 used here"
+        },
+        {
+          "part": "ruby-file:app/controllers/beds_controller.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 129,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "controllers/beds_controller.rb",
+          "text": "GET /beds"
+        }
+      ],
+      "lines": [
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/beds_controller.rb",
+          "removed": false,
+          "path": "M372 144L545 144",
+          "arrow": {
+            "x": 552,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 447,
+            "y": 135
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "ruby-app:.",
+      "width": 804,
+      "height": 672,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 696,
+        "height": 408,
+        "heightNow": 408
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "Rails app . · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-rails",
+          "x": 333,
+          "y": 24,
+          "width": 198,
+          "height": 34
+        }
+      ],
+      "contains": "M432 58V84",
+      "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 300,
+          "height": 216,
+          "look": "frame",
+          "name": "config/"
+        },
+        {
+          "part": "route-file:config/routes.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 180,
+          "width": 252,
+          "height": 96,
+          "look": "large",
+          "name": "routes.rb",
+          "text": "1 URL"
+        },
+        {
+          "part": "ruby-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 468,
+          "y": 132,
+          "width": 276,
+          "height": 312,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "ruby-folder:app/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 492,
+          "y": 180,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "controllers/",
+          "text": "1 file for 1 URL"
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 492,
+          "y": 324,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "models/",
+          "text": "2 models"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 504,
+          "y": 552,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `config/database.yml`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M384 228L485 228",
+          "arrow": {
+            "x": 492,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 423,
+            "y": 219
+          }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M600 276L600 317",
+          "arrow": {
+            "x": 600,
+            "y": 324,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 608,
+            "y": 304
+          }
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M600 420L600 545",
+          "arrow": {
+            "x": 600,
+            "y": 552,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 608,
+            "y": 484
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "config-folder:config",
+          "text": "application.rb",
+          "x": 132,
+          "y": 288,
+          "width": 252
+        },
+        {
+          "part": "config-folder:config",
+          "text": "database.yml",
+          "note": "chooses PostgreSQL",
+          "x": 132,
+          "y": 312,
+          "width": 252
+        }
+      ],
+      "request": {
+        "path": "M12 228L125 228",
+        "arrow": {
+          "x": 132,
+          "y": 228,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 219
+        }
+      }
+    },
+    {
+      "open": "ruby-folder:app",
+      "width": 960,
+      "height": 624,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 492,
+        "height": 360,
+        "heightNow": 360
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 239,
+        "height": 28,
+        "text": "folder app · 1 URL · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-rails",
+          "x": 547,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 761,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M797 58V84",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.rb",
+          "text": "1 URL"
+        },
+        {
+          "part": "ruby-folder:app/controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 132,
+          "width": 420,
+          "height": 132,
+          "look": "frame",
+          "name": "controllers/"
+        },
+        {
+          "part": "ruby-file:app/controllers/beds_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 177,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "beds_controller.rb",
+          "text": "GET /beds"
+        },
+        {
+          "part": "ruby-file:app/controllers/application_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 213,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "application_controller.rb"
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 288,
+          "width": 420,
+          "height": 132,
+          "look": "frame",
+          "name": "models/"
+        },
+        {
+          "part": "ruby-file:app/models/application_record.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 333,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb",
+          "text": "asks the database"
+        },
+        {
+          "part": "ruby-file:app/models/bed.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 369,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "bed.rb"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 588,
+          "y": 504,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `config/database.yml`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/beds_controller.rb",
+          "removed": false,
+          "path": "M324 159L324 184Q324 192 332 192L509 192",
+          "arrow": {
+            "x": 516,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 405,
+            "y": 183
+          }
+        },
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-folder:app/controllers",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-file:app/controllers/beds_controller.rb",
+          "to": "ruby-file:app/models/bed.rb",
+          "removed": false,
+          "path": "M864 192L880 192Q888 192 888 200L888 376Q888 384 880 384L871 384",
+          "arrow": {
+            "x": 864,
+            "y": 384,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/application_record.rb",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M516 348L510 348Q504 348 504 354L504 508Q504 516 512 516L581 516",
+          "arrow": {
+            "x": 588,
+            "y": 516,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "ruby-folder:app/controllers",
+          "to": "ruby-folder:app/models",
+          "removed": false,
+          "path": "M684 264L684 281",
+          "arrow": {
+            "x": 684,
+            "y": 288,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "ruby-folder:app/models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M684 420L684 497",
+          "arrow": {
+            "x": 684,
+            "y": 504,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "route-file:config/routes.rb",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "ruby-folder:app/controllers",
+      "width": 1260,
+      "height": 252,
+      "rowCount": 1,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 348,
+        "height": 144,
+        "heightNow": 144
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Rails controllers · 1 URL · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-rails",
+          "x": 394.1,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 608.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/controllers",
+          "text": "controllers",
+          "x": 714.1,
+          "y": 24,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M778 58V70H768V84",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.rb",
+          "text": "1 URL"
+        },
+        {
+          "part": "ruby-file:app/controllers/beds_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "beds_controller.rb",
+          "text": "GET /beds"
+        },
+        {
+          "part": "ruby-file:app/controllers/application_controller.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "application_controller.rb"
+        },
+        {
+          "part": "ruby-folder:app/models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 84,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "app/models/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "ruby-file:app/models/bed.rb",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "bed.rb"
+        }
+      ],
+      "lines": [
+        {
+          "from": "route-file:config/routes.rb",
+          "to": "ruby-file:app/controllers/beds_controller.rb",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "ruby-file:app/controllers/beds_controller.rb",
+          "to": "ruby-file:app/models/bed.rb",
+          "removed": false,
+          "path": "M756 144L929 144",
+          "arrow": {
+            "x": 936,
+            "y": 144,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "route-file:config/routes.rb",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "ruby-folder:app/models",
+      "width": 996,
+      "height": 408,
+      "rowCount": 2,
+      "frame": {
+        "x": 552,
+        "y": 84,
+        "width": 420,
+        "height": 144,
+        "heightNow": 144
+      },
+      "head": {
+        "x": 576,
+        "y": 94,
+        "width": 195,
+        "height": 28,
+        "text": "Rails models · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-rails",
+          "x": 557.6,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app",
+          "text": "app",
+          "x": 771.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "ruby-folder:app/models",
+          "text": "models",
+          "x": 877.6,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M922 58V84",
+      "boxes": [
+        {
+          "part": "ruby-folder:app/controllers",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 360,
+          "height": 96,
+          "look": "frame",
+          "name": "app/controllers/",
+          "text": "1 of 2 use it"
+        },
+        {
+          "part": "ruby-file:app/controllers/beds_controller.rb",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "beds_controller.rb",
+          "text": "GET /beds"
+        },
+        {
+          "part": "ruby-file:app/models/application_record.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "application_record.rb",
+          "text": "asks the database"
+        },
+        {
+          "part": "ruby-file:app/models/bed.rb",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 165,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "bed.rb"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 660,
+          "y": 288,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `config/database.yml`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "ruby-file:app/controllers/beds_controller.rb",
+          "to": "ruby-file:app/models/bed.rb",
+          "removed": false,
+          "path": "M408 192L414 192Q420 192 420 186L420 186Q420 180 426 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "ruby-file:app/models/application_record.rb",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M936 144L942 144Q948 144 948 150L948 292Q948 300 940 300L871 300",
+          "arrow": {
+            "x": 864,
+            "y": 300,
+            "direction": "left"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    }
+  ],
+  "compared": null
+}

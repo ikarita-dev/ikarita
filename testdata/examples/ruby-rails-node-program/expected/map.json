@@ -658,6 +658,13 @@
       "place": null
     },
     {
+      "text": "the tables of a Rails app with no db/schema.rb and no db/structure.sql",
+      "place": {
+        "path": "config/application.rb",
+        "line": null
+      }
+    },
+    {
       "text": "the tables of a database, and the code that reads or writes them",
       "place": null
     },

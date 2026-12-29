@@ -36,6 +36,8 @@ A page with the section "Addresses to check" names the addresses that can use it
 - services at an address that the code gives to a function of its own, which sends the request
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
+- the tables of a Rails app with no db/schema.rb and no db/structure.sql
+  - [`config/application.rb`](../../config/application.rb)
 - which code of a Rails app reads a table, and which code writes it
 
 ## Descriptions

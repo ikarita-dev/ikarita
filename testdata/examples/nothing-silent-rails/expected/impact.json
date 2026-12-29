@@ -1,0 +1,683 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "config-folder:config",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/beds_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-app:.",
+    "selected": [
+      {
+        "part": "config-folder:config",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-app:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/application_record.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/beds_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/bed.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/controllers",
+    "selected": [
+      {
+        "part": "route-file:config/routes.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/application_controller.rb",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "ruby-file:app/controllers/beds_controller.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/bed.rb",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/controllers",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "ruby-folder:app/models",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/application_record.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/controllers/beds_controller.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/application_record.rb",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-file:app/models/bed.rb",
+        "boxes": [
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "ruby-folder:app/models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "ruby-file:app/controllers/beds_controller.rb",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-file:app/controllers/beds_controller.rb",
+            "to": "ruby-file:app/models/bed.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

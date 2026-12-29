@@ -25,6 +25,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 - services that the code reaches by an address from configuration or a variable
 - tests, examples, benchmarks and build scripts
 - the path of a request through the code
+- the tables of a Rails app with no db/schema.rb and no db/structure.sql
+  - [`config/application.rb`](../../config/application.rb)
 - the tables of a database, and the code that reads or writes them
 - the way in of this app: no pattern of this tool knows its routes
   - [`config/application.rb`](../../config/application.rb)

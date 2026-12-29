@@ -1,0 +1,287 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:garden-api",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:garden-api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "crate:garden-api",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:garden-api",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:garden-api",
+    "selected": [
+      {
+        "part": "crate:garden-api",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/src/main.rs",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:garden-api::sheds",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:garden-api::stats",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:garden-api::visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "file:api/src/main.rs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:garden-api::sheds",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:garden-api::stats",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:garden-api::visits",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:api/src",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::sheds",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::stats",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:garden-api::sheds",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden-api::stats",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden-api::visits",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:api/src",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:api/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:api/src/main.rs",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:garden-api::sheds",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:garden-api::stats",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:garden-api::visits",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/src/main.rs",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::sheds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::stats",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:garden-api::sheds",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:garden-api::stats",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:garden-api::visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:garden-api::sheds",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:api/src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::sheds",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden-api::sheds",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:garden-api::stats",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:api/src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::stats",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden-api::stats",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:garden-api::visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:api/src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/src/main.rs",
+            "to": "module:garden-api::visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:garden-api::visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,366 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 595,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 534.8,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "nothing-silent-axum · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-axum",
+          "x": 125.3,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "crate:garden-api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 109.4,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:garden-api",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M211.4 298L211.4 345",
+          "arrow": {
+            "x": 211.4,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 148,
+        "boxes": [
+          [
+            "jobs",
+            392.8,
+            182
+          ]
+        ]
+      }
+    },
+    {
+      "open": "crate:garden-api",
+      "width": 768,
+      "height": 556,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 660,
+        "height": 324,
+        "heightNow": 324
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 291,
+        "height": 28,
+        "text": "crate garden-api · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-axum",
+          "x": 250.9,
+          "y": 12,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "crate:garden-api",
+          "text": "garden-api",
+          "x": 457.1,
+          "y": 12,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M517.1 46V60",
+      "boxes": [
+        {
+          "part": "dir:api/src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 276,
+          "look": "frame",
+          "name": "src/",
+          "text": "4 files"
+        },
+        {
+          "part": "file:api/src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "main.rs",
+          "text": "4 URLs in 1 file",
+          "kind": "routes"
+        },
+        {
+          "part": "module:garden-api::visits",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "visits.rs",
+          "text": "/visits\n1 table",
+          "kind": "2 URLs"
+        },
+        {
+          "part": "module:garden-api::sheds",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 213,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "sheds.rs",
+          "text": "/sheds",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:garden-api::stats",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 280,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "stats.rs",
+          "text": "/stats\n1 table: beds",
+          "kind": "1 URL"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 436,
+          "width": 204,
+          "height": 96,
+          "text": "1 table"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:api/src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 372L198 429",
+          "arrow": {
+            "x": 198,
+            "y": 436,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 206,
+            "y": 418
+          }
+        },
+        {
+          "from": "file:api/src/main.rs",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 386Q324 394 316 394L206 394Q198 394 198 402L198 429",
+          "arrow": {
+            "x": 198,
+            "y": 436,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:api/src/main.rs",
+          "to": "module:garden-api::sheds",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 231Q324 237 330 237L329 237",
+          "arrow": {
+            "x": 336,
+            "y": 237,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:api/src/main.rs",
+          "to": "module:garden-api::stats",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 298Q324 304 330 304L329 304",
+          "arrow": {
+            "x": 336,
+            "y": 304,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:api/src/main.rs",
+          "to": "module:garden-api::visits",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 171L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:garden-api::sheds",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 260L570 260Q576 260 576 266L576 386Q576 394 568 394L206 394Q198 394 198 402L198 429",
+          "arrow": {
+            "x": 198,
+            "y": 436,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:garden-api::stats",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 341L570 341Q576 341 576 347L576 386Q576 394 568 394L206 394Q198 394 198 402L198 429",
+          "arrow": {
+            "x": 198,
+            "y": 436,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:garden-api::visits",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 193L570 193Q576 193 576 199L576 386Q576 394 568 394L206 394Q198 394 198 402L198 429",
+          "arrow": {
+            "x": 198,
+            "y": 436,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "api/migrations",
+            600,
+            96
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 298Q324 304 330 304L329 304M324 156H329M324 237H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 237,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 304,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [],
+        "summary": "4 URLs in 1 file · a request can reach 1 table"
+      }
+    }
+  ],
+  "compared": null
+}

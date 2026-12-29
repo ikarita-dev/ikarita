@@ -1,0 +1,159 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 574,
+      "height": 328,
+      "rowCount": 3,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 513.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "nothing-silent-go · 1 part"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-go",
+          "x": 122.3,
+          "y": 30,
+          "width": 156.6,
+          "height": 34
+        }
+      ],
+      "contains": "M200.6 64C200.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "boxes": [
+        {
+          "part": "go-module:api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 98.6,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [],
+      "quiet": {
+        "width": 148,
+        "boxes": [
+          [
+            "tools/seed",
+            371.2,
+            182
+          ]
+        ]
+      }
+    },
+    {
+      "open": "go-module:api",
+      "width": 528,
+      "height": 276,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 420,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 269,
+        "height": 28,
+        "text": "Go module api · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-go",
+          "x": 162.7,
+          "y": 12,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:api",
+          "text": "api",
+          "x": 353.3,
+          "y": 12,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M389.3 46V60",
+      "boxes": [
+        {
+          "part": "dir:api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 228,
+          "height": 144,
+          "look": "frame",
+          "name": "Go packages",
+          "text": "1 file"
+        },
+        {
+          "part": "go-package:api/cmd/desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 88,
+          "look": "large",
+          "name": "cmd/desk/",
+          "text": "3 URLs in 1 file\n/beds, /version, /visits\n1 table: beds",
+          "kind": "routes"
+        }
+      ],
+      "lines": [],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "api/db/migrations",
+            336,
+            96
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [],
+        "captions": [],
+        "summary": "3 URLs in 1 file · a request can reach 1 table"
+      }
+    }
+  ],
+  "compared": null
+}

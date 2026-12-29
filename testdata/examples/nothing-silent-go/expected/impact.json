@@ -1,0 +1,32 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "go-module:api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-module:api",
+    "selected": [
+      {
+        "part": "dir:api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-module:api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:api/cmd/desk",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  }
+]
