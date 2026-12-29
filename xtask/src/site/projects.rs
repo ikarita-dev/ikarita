@@ -19,7 +19,7 @@ pub const PROJECTS_VERSION: &str = "0.1.0-alpha.49";
 /// The version whose view shows them: the one that made them, or a later one
 /// with the same form of the snapshot (D1112: the view of 0.1.0-alpha.49 cut
 /// the description of a card).
-pub const PROJECTS_VIEW: &str = "0.1.0-alpha.52";
+pub const PROJECTS_VIEW: &str = "0.1.0-alpha.53";
 
 /// The page of the view of `PROJECTS_VIEW`: of this build when the site
 /// has the same version, else the one that the service keeps.

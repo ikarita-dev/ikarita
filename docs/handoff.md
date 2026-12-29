@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-29"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T10:47:23+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
 ---
 
 # Handoff — the state of 2026-12-29
@@ -19,14 +19,13 @@ and the newest entries of the [log](/log.md).
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
-- **Built, not published:** `fix/folder-that-is-a-part`, for `0.1.0-alpha.53`: the card of a part that is a folder
-  opens this folder on GitHub (D1115).
+- **Prepared, not published:** `0.1.0-alpha.53` on `release/0.1.0-alpha.53` (with `fix/folder-that-is-a-part` and
+  `feat/phone-layout`): the layout for a phone (D1116 to D1120), and the button of a folder (D1115). The owner looks at
+  the pictures of the phone before the release.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
-- **Before the next change of the page:** the page of the local server has 3 bytes free of 224 000. Make space
+- **Before the next change of the page:** the page of the local server has 45 bytes free of 224 000, and the files of the phone 1 byte of 12 000. Make space
   first, with shorter code and never with a removed function.
-- **A layout for a phone matters more now** (D107, [12a](/spec/12a-interactive-page.md), "A narrow window"): the
-  page is at least 1024 px wide, and people open a shared link on a phone. It is built on `feat/phone-layout`, and the owner has not accepted it.
 - **The owner stopped new features on 2026-12-26.** The last one is a comment of ikarita in a
   pull request. Then comes the feedback of other engineers.
 - **The first real comment in a pull request** is in the public example app `ikarita-dev/bike-workshop`
@@ -44,7 +43,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `fix/folder-that-is-a-part`, `feat/phone-layout`, the paused branch (above),
+- **Branches with work on them:** `release/0.1.0-alpha.53` (with `fix/folder-that-is-a-part` and
+  `feat/phone-layout`), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.52`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
@@ -64,6 +64,9 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.53`** (prepared, not published): a layout for a phone and a narrow window (D1116 to D1120,
+  [12h](/spec/12h-page-narrow.md)), and the button of a folder leads to the folder (D1115,
+  [12e](/spec/12e-page-card.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.52`** (run 52415156729): each name of a file or a folder in a card opens (D1113), and a
   mark keeps its width (D1114, [12e](/spec/12e-page-card.md), [12c](/spec/12c-page-views.md)). Snapshot 21, map
   data format 10.

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T09:12:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -235,7 +235,7 @@ the `Copy` buttons, which show only with the script.
   block is not a script that runs, so the content policy needs no hash for
   it. In a frame the map follows D169 and D170. In a window under
   1080 px, the home page shows a picture of each view in place of the frame,
-  because a page of a map has a minimum width of 1024 px (D107), and loads no live map.
+  because a page of a map in a frame has a minimum width of 1024 px (D784), and loads no live map.
 - **The same app in Next.js and in Rails** (D925). Next.js shows first, with
   no choice. The choice is in the dark frame, in a column
   of its own at the left of the map: two small names, one above the other, and the

@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T06:34:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,34 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.53`
+
+New since `0.1.0-alpha.52`: **a shared map works on a phone.**
+
+**New: a layout for a phone.** A person who opened the link of a map on a phone saw a small part of a page for a
+computer, and a tap opened a card outside the screen. In a window under 1024 px the page now has a layout of its own:
+
+- **The map starts at a size that you can read,** with the first box and the box beside it. `Fit` shows the complete map.
+- **A tap on a box opens its card from below,** and the box stays visible. `×` closes the card.
+- **One finger moves the map from each place,** also from a box. Two fingers make it larger or smaller. A tap near a
+  box or near a small row takes it.
+- **`Parts` opens the list over the complete screen,** with rows for a finger. The colours `ink` and `paper` are at its end.
+
+The layout is on the shared maps, on the maps of the page [Examples](https://ikarita.dev/examples) and in the page of
+`ikarita open`, also in a narrow window of a computer. The page of `open --out` keeps the layout of a computer, because
+one file cannot load it. A window of 1024 px or more does not change.
+
+**Repaired:**
+
+- **The card of a folder opens the folder on GitHub.** The card of a part that is a folder, for example `controllers/`,
+  a package of Go or a crate, said `Read the file on GitHub` and opened one file deep in the folder. Now it says
+  `Open the folder on GitHub`. The cards of `views/`, `config/` and `public/` had no button, and have it now.
+
+A map that you shared before keeps the page of its version: share it again to get the layout for a phone.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit `docs/ikarita/`,
+`AGENTS.md` and the CI job file together. Then each person of the team needs `0.1.0-alpha.53`. Your descriptions stay.
 
 ## `0.1.0-alpha.52` (2026-12-29)
 

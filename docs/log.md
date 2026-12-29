@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The release `0.1.0-alpha.53` is prepared on `release/0.1.0-alpha.53`: a layout for a phone ([12h](/spec/12h-page-narrow.md), D1116 to D1120) and the button of a folder ([12e](/spec/12e-page-card.md), D1115). Nothing is published.
 - The release `0.1.0-alpha.52` is published at 09:56 (run 52415156729, the tag on 223fc86c9): each name of a file or a folder in a card opens.
 - The page has a layout for a phone and a narrow window ([12h](/spec/12h-page-narrow.md), D1116 to D1120, I41), on `feat/phone-layout`; the owner has not accepted it and nothing is published.
 - The card of a part that is a folder opens this folder on GitHub, and not one file deep in it ([12e](/spec/12e-page-card.md), D1115), on `fix/folder-that-is-a-part`, for `0.1.0-alpha.53`; nothing is published.

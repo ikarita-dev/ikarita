@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T05:34:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -334,8 +334,10 @@ open. Escape, the button `Legend` and a large card close it.
   selection. A press and its release on one box is a click. A drag of the
   map, the wheel, a zoom and a click in the panel keep the panel. A click in
   the tree or in the bar does what it did before.
-- In a window narrower than 1024 px the page scrolls sideways
-  ([A narrow window](/spec/12a-interactive-page.md)), and the panel does not:
+- In a window narrower than 1024 px the panel has the width of the screen
+  ([The page on a phone](/spec/12h-page-narrow.md)). Only a page in a file
+  (`open --out`) scrolls sideways there
+  ([A narrow window](/spec/12a-interactive-page.md)), and its panel does not:
   it is 12 px from the left of the window, at most as wide as the window
   − 24 px, and at most 70 % of its height.
 - The panel lies over the card where the two meet.

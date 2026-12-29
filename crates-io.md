@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.52
+cargo install ikarita --locked --version 0.1.0-alpha.53
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.52
+cargo binstall ikarita@0.1.0-alpha.53
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -146,21 +146,23 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/guide/limits), for each language.
 
-## New since `0.1.0-alpha.51`
+## New since `0.1.0-alpha.52`
 
-**Each name of a file or a folder in a card opens.** The card of a folder such as `hooks/` listed its files, and
-a click on them did nothing. Now a click opens the file over the map in the page of `ikarita open`, and on GitHub
-on a shared map. The files of a change and the file that sets a database open too.
+**A shared map works on a phone.** The link opened a page for a computer: you saw a small part of it, and a tap
+opened a card outside the screen. Now the map starts at a size that you can read. A tap on a box opens its card from
+below, and one finger moves the map from each place. `Parts` opens the list over the complete screen.
 
-**The button of a folder says `Open the folder on GitHub`.** It said `Read the file on GitHub`.
+This layout also comes in a narrow window of a computer, and in the page of `ikarita open`. The page of
+`open --out` keeps the layout of a computer.
 
-A shared map of a repository with no GitHub link still shows these names as text.
+**The card of a folder opens the folder on GitHub.** The card of `controllers/` or of a package said
+`Read the file on GitHub` and opened one file deep in the folder.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.52`. Your descriptions stay.
+of the team needs `0.1.0-alpha.53`. Your descriptions stay.
 [All about an update](https://ikarita.dev/guide/install-and-set-up#update).
 
 The versions before are in
