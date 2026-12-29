@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:54:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -155,6 +155,8 @@ counts of the size of the picture.
 When the block cannot be parsed, or the snapshot has a version that the
 page does not know, a local page shows the page of an error (below) with
 the message `The data in this page cannot be read. Run "ikarita open" again.`
+When the later code does not start (D1142), the message is
+`Part of this page did not start. Load it again.`
 
 ## The page of an error
 

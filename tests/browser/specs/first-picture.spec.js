@@ -1,32 +1,14 @@
 // What the first picture leaves for after it (12g): the other levels and the
-// folders in them, and the code of the cards, the ways and the marks. An action or an address that comes before that work gets
-// the same page as one that comes after it.
+// folders in them, and the code of the cards, the ways and the marks. An
+// action or an address that comes before that work gets the same page, with
+// the same focus, as one that comes after it.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('../support/test');
 const { NAME } = require('../support/repo');
 const { pages, snapshot, watch, open, fileUrl, encode, shownLevels } = require('../support/page');
-
-// Keeps the work that waits for the first picture: it comes only when the
-// page asks for it itself, or with `window.__rest()`.
-function hold() {
-  const wait = window.setTimeout;
-  window.setTimeout = (act, ms, ...more) => {
-    if (ms !== undefined || window.__rest) return wait(act, ms, ...more);
-    window.__rest = act;
-    return 0;
-  };
-}
-
-// The complete page but its data and the look under the pointer, which the
-// browser gives at its own time.
-const whole = (page) => page.evaluate(() => {
-  const copy = document.body.cloneNode(true);
-  for (const node of copy.querySelectorAll('script')) node.remove();
-  for (const node of copy.querySelectorAll('.lit, .hint, .one-part')) node.classList.remove('lit', 'hint', 'one-part');
-  return copy.innerHTML;
-});
+const { hold, whole } = require('../support/latercode');
 
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
 const row = (page, key) => page.locator(`.row[data-key="${key}"]`);
@@ -51,6 +33,12 @@ const FIRST = {
   'the pointer over a box': ['fleet', (page) => box(page, 'crate:fleet-api').hover()],
   'Enter on a box': ['fleet', (page) => enter(page, 'crate:fleet-api')],
   'Escape after a box': ['fleet', async (page) => { await enter(page, 'crate:fleet-api'); await page.keyboard.press('Escape'); }],
+  'Tab to the first box and Enter': ['fleet', async (page) => {
+    await page.locator('#aside .tree .row').last().focus();
+    await page.keyboard.press('Tab');
+    for (let at = 0; at < 9 && !await page.evaluate(() => document.activeElement.matches('.box')); at += 1) await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+  }],
   'the view Change': ['fleet', (page) => page.click('#views [data-view="change"]')],
   'the view Impact': ['fleet', (page) => page.click('#views [data-view="impact"]')],
   'a click on a row of the list': ['fleet', (page) => row(page, 'crate:fleet-cli').locator('.name').click()],

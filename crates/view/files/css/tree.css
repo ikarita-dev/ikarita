@@ -43,7 +43,6 @@
 .repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev { width: 12px; font-size: 14px; line-height: 16px; text-align: center; transition: transform 0.12s; }
 .chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
-.chev.turned { transform: rotate(90deg); }
 .icon { overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }

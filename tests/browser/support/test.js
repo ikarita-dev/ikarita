@@ -20,4 +20,8 @@ const test = base.extend({
   }, { auto: true }],
 });
 
-module.exports = { test, expect };
+// The errors until now, for a test of a page that must fail: they are then
+// not a fault of the test.
+const takeErrors = () => thrown.splice(0);
+
+module.exports = { test, expect, takeErrors };

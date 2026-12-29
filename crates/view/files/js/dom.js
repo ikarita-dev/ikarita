@@ -84,6 +84,8 @@ const nodes = (root, selector) => [...root.querySelectorAll(selector)];
 // code that no first picture needs, which waits as text in a page of the tool:
 // the policy allows no script from a text, but it allows this block to move.
 let later = null;
+// The later code sets it with its last line.
+let isWhole = false;
 function finish() {
   const work = later;
   later = null;
@@ -91,6 +93,11 @@ function finish() {
   if (code) {
     code.id = code.type = '';
     document.body.append(code);
+    // Nothing may be half dead with no word: the act of the person stops here.
+    if (!isWhole) {
+      showError('Part of this page did not start. Load it again.');
+      throw new Error('later');
+    }
   }
   work?.();
 }

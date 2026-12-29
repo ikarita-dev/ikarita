@@ -48,18 +48,22 @@ fn the_data_and_the_html_of_the_page_of_example_fleet_are_at_most_285_kb() {
     );
 }
 
-/// The bytes of the inline style and of the two scripts. The block of the
+/// The bytes of the inline style and of the three scripts. The block of the
 /// data has a type, so it is no code.
 fn code_bytes(page: &str) -> usize {
     let mut bytes = 0;
     let mut found = 0;
-    for (open, close) in [("<script>", "</script>"), ("<style>", "</style>")] {
+    for (open, close) in [
+        ("<script>", "</script>"),
+        ("<script type=\"text/plain\" id=\"later\">", "</script>"),
+        ("<style>", "</style>"),
+    ] {
         for (at, _) in page.match_indices(open) {
             let block = &page[at + open.len()..];
             bytes += block.find(close).expect("the end of a block");
             found += 1;
         }
     }
-    assert_eq!(found, 3, "the ground, the style and the script");
+    assert_eq!(found, 4, "the ground, the style and the two scripts");
     bytes
 }

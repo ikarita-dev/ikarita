@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:54:09+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -253,7 +253,11 @@ page of `open --out` has neither: it sends nothing.
   a type that is no script (D1142): the browser does not read it for the
   first picture. The page starts it in the task after the first frame, or
   before the first action or the first address with a position. A test draws
-  each page of the tests without it. The script asks for no size before
+  each page of the tests without it. Other tests start it with a tap, a key
+  and an address, in a tab in the background, and from the local server.
+  When the browser refuses that block, or it stops at an error, the page
+  shows the page of an error ([The interactive page](/spec/12a-interactive-page.md))
+  and does nothing else. The script asks for no size before
   the boxes of the first picture are there: each such question makes the
   browser lay out the complete page one more time. A test checks this.
 - At the start the page reads only the level of the first picture (D1099).

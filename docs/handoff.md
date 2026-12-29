@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:00:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -32,7 +32,7 @@ and the newest entries of the [log](/log.md).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 1 529 free, a shared map 3 313, the page of the local server 8 587. The files
+  to a file with the button `Share` has 1 502 free, a shared map 3 302, the page of the local server 8 560. The files
   of the phone have 5 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map

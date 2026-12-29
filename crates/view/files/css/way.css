@@ -1,12 +1,10 @@
 /* The way of an address (35a): only the way is strong. */
 .follows .box:not(.on-way, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
 .follows .open-folder:not(.on-way) { opacity: 0.5; }
-.follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way) { display: none; }
+.follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way), .follows :is(.off-way, .inside, .l4) { display: none; }
 .follows .line.on-way { --lw: 2.4; display: inline; opacity: 1; }
 .follows .request * { opacity: 1; }
-.follows .off-way { display: none; }
 .on-way:not(.open-folder) .shape { stroke: var(--accent); stroke-width: 1.8; }
-.follows .inside, .follows .l4 { display: none; }
 .way-number { min-width: 15px; padding: 0 3px; background: var(--accent-fill); font: 700 10.5px/15px var(--mono); text-align: center; color: var(--bg); }
 .way-lines { display: block; font-weight: 700; color: var(--text); }
 .way-lines div { white-space: nowrap; }

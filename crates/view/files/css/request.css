@@ -16,10 +16,11 @@
 .item .icon { flex-shrink: 0; }
 #map .icon, .inside-list .icon { fill: none; stroke: var(--muted); }
 .marked .slash { color: inherit; }
-.item-text { margin-left: auto; }
-.quiet-box.marked .item-text, .counted .item-text, .item .stale-word { display: none; }
-/* The sign takes the place of the icon: the name keeps its room (D789). */
-.item.marked:not(.quiet-box) .icon { display: none; }
+.item-text, .aside-word { margin-left: auto; }
+.quiet-box.marked .item-text, .counted .item-text, .item .stale-word, .flow.counted .kind { display: none; }
+/* The sign takes the place of the icon: the name keeps its room (D789). The
+   words "description not updated" take the place of the last line. */
+.item.marked:not(.quiet-box) .icon, .station .stale-word ~ .fact-line:last-child { display: none; }
 .open-folder .mark-word, .small:not(.quiet-box) .mark-word { order: -1; width: 14px; padding: 0; text-align: center; }
 /* A changed file with no box of its own. */
 .row-sign { width: 14px; background: var(--changed); font-weight: 700; line-height: 14px; text-align: center; color: var(--box); }
@@ -40,13 +41,9 @@
 .station .text { padding: 7px 11px 0; }
 .has-flow .station .label { margin: 0; line-height: 17px; }
 .station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
-.flow.counted .kind { display: none; }
-.aside-word { margin-left: auto; }
 .fact-line { line-height: 14.5px; }
 .fact-line, .says { color: var(--soft); }
-/* The words "description not updated" take the place of the last line. */
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
-.station .stale-word ~ .fact-line:last-child { display: none; }
 .has-flow .frame-row .item-text { margin-left: auto; }
 /* A quiet box: the name, and the reason under it. */
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
@@ -57,7 +54,7 @@
 /* A folder with no card shows its rows under it. */
 .inside-list.rows details { flex: 1; min-width: 0; }
 .inside-list.rows .inside-list { padding-left: 19px; }
-[open] > summary > .chev { transform: rotate(90deg); }
+[open] > summary > .chev, .chev.turned { transform: rotate(90deg); }
 /* The card of the routes. */
 .route-field { width: 100%; padding: 6px 9px; background: var(--panel-3); font: 12.5px var(--mono); color: var(--text); }
 .route-field:focus { outline: 1px solid var(--text); }

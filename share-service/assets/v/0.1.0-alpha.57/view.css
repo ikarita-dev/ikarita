@@ -243,9 +243,9 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .item .icon { flex-shrink: 0; }
 #map .icon, .inside-list .icon { fill: none; stroke: var(--muted); }
 .marked .slash { color: inherit; }
-.item-text { margin-left: auto; }
-.quiet-box.marked .item-text, .counted .item-text, .item .stale-word { display: none; }
-.item.marked:not(.quiet-box) .icon { display: none; }
+.item-text, .aside-word { margin-left: auto; }
+.quiet-box.marked .item-text, .counted .item-text, .item .stale-word, .flow.counted .kind { display: none; }
+.item.marked:not(.quiet-box) .icon, .station .stale-word ~ .fact-line:last-child { display: none; }
 .open-folder .mark-word, .small:not(.quiet-box) .mark-word { order: -1; width: 14px; padding: 0; text-align: center; }
 .row-sign { width: 14px; background: var(--changed); font-weight: 700; line-height: 14px; text-align: center; color: var(--box); }
 .route-count { font-size: 10.5px; font-weight: 600; color: var(--text); }
@@ -263,12 +263,9 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .station .text { padding: 7px 11px 0; }
 .has-flow .station .label { margin: 0; line-height: 17px; }
 .station .l1 { flex-wrap: nowrap; height: 20px; margin: -2px 0 -3px; }
-.flow.counted .kind { display: none; }
-.aside-word { margin-left: auto; }
 .fact-line { line-height: 14.5px; }
 .fact-line, .says { color: var(--soft); }
 .station .stale-word { flex-shrink: 0; line-height: 11px; }
-.station .stale-word ~ .fact-line:last-child { display: none; }
 .has-flow .frame-row .item-text { margin-left: auto; }
 .quiet-box .shape { fill: none; stroke: var(--line-bright); }
 .quiet-box .text { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 0 7px; }
@@ -277,7 +274,7 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .inside-list.rows :is(li, .part-link, summary) { display: flex; align-items: center; gap: 7px; }
 .inside-list.rows details { flex: 1; min-width: 0; }
 .inside-list.rows .inside-list { padding-left: 19px; }
-[open] > summary > .chev { transform: rotate(90deg); }
+[open] > summary > .chev, .chev.turned { transform: rotate(90deg); }
 .route-field { width: 100%; padding: 6px 9px; background: var(--panel-3); font: 12.5px var(--mono); color: var(--text); }
 .route-field:focus { outline: 1px solid var(--text); }
 .route-hint, .not-in-list { margin-top: 6px !important; font-size: 11.5px; color: var(--quiet); }
@@ -291,12 +288,10 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .inside-list .item-text { flex: 1; font-size: 11.5px; text-align: right; }
 .follows .box:not(.on-way, .path-box), .follows .frame-row:not(.on-way), .follows .more-row:not(.on-way) { opacity: 0.3; }
 .follows .open-folder:not(.on-way) { opacity: 0.5; }
-.follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way) { display: none; }
+.follows .line:not(.on-way), .follows .line-word[data-to]:not(.on-way), .follows :is(.off-way, .inside, .l4) { display: none; }
 .follows .line.on-way { --lw: 2.4; display: inline; opacity: 1; }
 .follows .request * { opacity: 1; }
-.follows .off-way { display: none; }
 .on-way:not(.open-folder) .shape { stroke: var(--accent); stroke-width: 1.8; }
-.follows .inside, .follows .l4 { display: none; }
 .way-number { min-width: 15px; padding: 0 3px; background: var(--accent-fill); font: 700 10.5px/15px var(--mono); text-align: center; color: var(--bg); }
 .way-lines { display: block; font-weight: 700; color: var(--text); }
 .way-lines div { white-space: nowrap; }
@@ -447,7 +442,6 @@ noscript { display: block; padding: 60px 16px; text-align: center; color: var(--
 .repo-icon { width: 14px; height: 14px; border: 2px solid var(--text); }
 .chev { width: 12px; font-size: 14px; line-height: 16px; text-align: center; transition: transform 0.12s; }
 .chev:not(.none):hover { background: var(--panel-3); color: var(--text); }
-.chev.turned { transform: rotate(90deg); }
 .icon { overflow: visible; }
 .icon path { fill: var(--box); stroke: var(--muted); stroke-width: 1.1; }
 .icon path.extra { fill: none; }

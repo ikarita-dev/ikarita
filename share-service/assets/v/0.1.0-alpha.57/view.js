@@ -65,6 +65,7 @@ const flag = (node, name, is = true) => node.classList.toggle(name, is);
 const nodes = (root, selector) => [...root.querySelectorAll(selector)];
 
 let later = null;
+let isWhole = false;
 function finish() {
   const work = later;
   later = null;
@@ -72,6 +73,10 @@ function finish() {
   if (code) {
     code.id = code.type = '';
     document.body.append(code);
+    if (!isWhole) {
+      showError('Part of this page did not start. Load it again.');
+      throw new Error('later');
+    }
   }
   work?.();
 }

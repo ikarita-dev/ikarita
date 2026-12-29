@@ -35,12 +35,13 @@ pub(crate) const ALL_AT_START: &str = "//# allFunctionsCalledOnLoad";
 
 /// The text of the script of the first picture, and of the block of the
 /// later code, with the files that `is_held` names. The two have one scope,
-/// so no function is around them.
+/// so no function is around them. The last line of the later code says that all
+/// of it ran (`finish` in `dom.js`).
 pub(crate) fn scripts(version: &str, is_held: impl Fn(&str) -> bool) -> (String, String) {
     let first = joined_script(version, |path| is_held(path) && !FILES.contains(&path));
     let later = joined_script(version, |path| is_held(path) && FILES.contains(&path));
     (
         format!("\n{ALL_AT_START}\n\"use strict\";\n{first}"),
-        format!("\n\"use strict\";\n{later}"),
+        format!("\n\"use strict\";\n{later}isWhole = true;\n"),
     )
 }
