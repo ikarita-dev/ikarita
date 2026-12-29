@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:05:55+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -948,6 +948,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1117 | 2026-12-29 | **On a phone the picture starts at 85 %, at the word `request` or at the first box, and not complete** (12h). The complete picture of a normal app has 20 % to 40 % there, and nobody can read it. At 360 px the start is 78 %. `Fit` shows all. A picture that fits at 85 % or more shows complete. Proposed by the lead; the owner has not confirmed it. |
 | D1118 | 2026-12-29 | **On a phone one finger moves the map from each place, also from a box, and two fingers zoom around their middle** (12h; it completes D170). At 85 % most of the screen is boxes, and a finger on a box did not move the map. A finger that moves less than 8 px is a tap. Proposed by the lead; the owner has not confirmed it. |
 | D1119 | 2026-12-29 | **On a phone a tap that hits nothing takes the nearest target within 22 px** (12h). At this scale the row `+15 more` is 14 px high and a finger needs 44 px. A larger distance would make it hard to close the panel with a tap on the map. Proposed by the lead; the owner has not confirmed it. |
+| D1120 | 2026-12-29 | **On a phone the start of the picture shows the first box and the box beside it** (12h; it completes D1117). A map of Next.js started with one box, `middleware.ts`, and an empty screen: 6 % of the screen had boxes, and the reader learned nothing about the app. The start moves to the right until the next box shows, and only when the screen then has more of the boxes. saas-starter has 23 % and 12 boxes now, once-campfire 19 % and 6, and no map of the tests has less than before. No rule names a framework. A smaller scale was the other choice: the small words would have less than 9 px. Asked by the lead; the owner has not confirmed it. |
 
 # Notes
 

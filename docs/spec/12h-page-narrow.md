@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:05:55+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -13,7 +13,7 @@ minimum width of 1024 px (D784): a person who opened the link of a shared
 map on a phone saw a small part of a wide page, and a tap opened a card
 outside the screen. The layout of a computer does not change.
 Each rule here was proposed by the lead; the owner has not confirmed it
-(D1116 to D1119).
+(D1116 to D1120).
 
 # When a page has this layout
 
@@ -55,8 +55,17 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   complete, as on a computer.
 - Each other picture starts at 85 % (D1117). At 360 px it is 78 %: the scale
   is the width divided by 460, and never more than 85 %. It starts at the
-  word `request`, else at its first box in the middle of the width. A person
-  reads the first box and sees that there is more.
+  word `request`, else at its first box in the middle of the width.
+- A first box can say only that it passes a request on, for example a
+  `middleware.ts`. So the start then moves to the right, until the box beside
+  the first one shows too (D1120). The rule is the same for each map:
+  - When the first box is complete at the left side and a third of the next
+    one shows, the start is there: the name of the next box is on the screen.
+  - Else the start moves until 60 % of the next box shows. The end of the first
+    box and the word on the line, for example `runs`, stay at the left.
+  - The start moves only when the screen then shows more of the boxes. A map
+    with many boxes below its first one does not move. A quiet box, which says
+    only that a folder is there, does not count.
 - `Fit` shows the complete picture, also when its words are then too small.
 - A followed address keeps its own rule ([35a](/spec/35a-follow-one-address.md)).
 
@@ -108,6 +117,8 @@ Each rule here was proposed by the lead; the owner has not confirmed it
   Firefox: Firefox has the tests that need no touch.
 - One test taps a part of each kind of card and checks two things: the card
   is inside the screen, and the box is visible.
+- A test checks the start of the five maps of the page Examples at 360 and 390 px:
+  the first box and the box beside it show, or the first box and the boxes below it.
 - A test checks that a computer asks for none of the two files.
 
 # Not in this layout
@@ -122,7 +133,7 @@ Each rule here was proposed by the lead; the owner has not confirmed it
 | Decision | Where in this file |
 | --- | --- |
 | D1116 | When a page has this layout |
-| D1117 | The start of the picture |
+| D1117, D1120 | The start of the picture |
 | D1118, D1119 | The fingers on the map |
 
 # Related

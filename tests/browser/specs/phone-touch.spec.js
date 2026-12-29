@@ -41,6 +41,8 @@ async function fingers(page, browserName, moves, steps = 8) {
 test.beforeEach(async ({ page }) => {
   await openPhone(page, CAMPFIRE);
   await ready(page);
+  // The start shows only the end of this box (D1120): each finger needs all of it.
+  await bring(page, shape(ROUTES), 195, 330);
 });
 
 test('one finger moves the picture from a box, a row and the empty map, and it selects nothing', async ({ page, browserName }) => {
@@ -110,7 +112,6 @@ test('a mouse in a narrow window works as on a computer', async ({ page }) => {
 });
 
 test('a tap takes the nearest target within 22 px, and farther away it closes the panel', async ({ page }) => {
-  await bring(page, shape(ROUTES), 195, 330);
   const at = await rect(page, shape(ROUTES));
   await page.touchscreen.tap(at.left + 60, at.top - 20);
   await expect(page.locator('.card-label')).toHaveText('routes.rb');

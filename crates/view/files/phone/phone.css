@@ -38,16 +38,16 @@ html:not(.phone-ready) .map { visibility: hidden; }
 .size .tool { width: 48px; height: 44px; margin-top: -1px; padding: 0; background: var(--raise); font-size: 14px; }
 
 /* A panel comes from below, over half of the map. */
-.card:not(.large, .folded), .card.of-way:not(.large, .folded) { top: 42%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; border-width: 2px 0 0; }
+.card.card:not(.large, .folded) { top: 42%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; border-width: 2px 0 0; }
 .card.large { border-top: 2px solid var(--text); }
-.card .card-body, .card.large .card-body { padding: 14px 16px 28px; container: none; }
+.card.card .card-body { padding: 14px 16px 28px; container: none; }
 .card-content { font-size: 14px; }
-.card .card-content::before, .card[aria-label^="Card of"]:not(.folded) .card-fold { display: none; }
-.card .card-size, .card.large .card-size { top: 8px; right: 60px; width: 44px; height: 44px; }
+.card .card-content::before, [aria-label^="Card of"]:not(.folded) .card-fold { display: none; }
+.card.card .card-size { top: 8px; right: 60px; width: 44px; height: 44px; }
 /* The changes have no `Close`: they fold to one line beside the size. */
-.card .card-fold { right: 8px; }
+.card.card .card-fold { right: 8px; }
 .card.folded.folded { top: auto; left: 8px; right: 64px; bottom: 60px; max-width: none; }
-.folded .card-fold { top: 0; right: 0; }
+.card.folded .card-fold { top: 0; right: 0; }
 .card.folded .card-body { padding: 10px 50px 10px 16px; }
 .folded .card-head { min-height: 0; }
 .card-head { position: static; min-height: 44px; padding-right: 100px; }
@@ -56,8 +56,8 @@ html:not(.phone-ready) .map { visibility: hidden; }
 .card-buttons > .card-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 14px; }
 /* The last button of a part and of an address is `Close`: here it is the `×`
    at the top. */
-.card[aria-label^="Card of"] .card-buttons > :last-child { position: absolute; top: 8px; right: 8px; justify-content: center; width: 44px; padding: 0; font-size: 0; }
-.card[aria-label^="Card of"] .card-buttons > :last-child::before { content: "×"; font-size: 24px; font-weight: 400; }
+[aria-label^="Card of"] .card-buttons > :last-child { position: absolute; top: 8px; right: 8px; justify-content: center; width: 44px; padding: 0; font-size: 0; }
+[aria-label^="Card of"] .card-buttons > :last-child::before { content: "×"; font-size: 24px; font-weight: 400; }
 /* What opens something is a row of 44 px. */
 .card-section :is(button, a, summary) { min-height: 44px; }
 .card-section :is(.part-link, .place, .card-button, summary) { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
@@ -92,7 +92,7 @@ html:not(.phone-ready) .map { visibility: hidden; }
   .bar { flex-wrap: nowrap; }
   .path { flex: 1; }
   .bar > .views { flex: 0 0 270px; }
-  .card:not(.large, .folded), .card.of-way:not(.large, .folded) { top: 0; left: 50%; border-width: 0 0 0 2px; }
+  .card.card:not(.large, .folded) { top: 0; left: 50%; border-width: 0 0 0 2px; }
   .legend { width: 50%; max-height: 100%; border-width: 0 2px 0 0; }
   .tip { top: 54px; }
 }

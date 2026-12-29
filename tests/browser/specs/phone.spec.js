@@ -24,6 +24,35 @@ const viewBox = (page) => page.locator('#map').getAttribute('viewBox');
 const percent = async (page) => Number((await page.locator('#percent').textContent()).slice(0, -1));
 const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
+// The first box of the picture, and the first one that says something about the
+// app: the box beside it, or on docs-rs the next program below it (12h).
+const STARTS = {
+  'docs-rs': ['crate:docs_rs_web', 'crate:docs_rs_admin'],
+  'laravel-io': ['route-file:routes', 'php-folder:app/Http/Controllers'],
+  miniflux: ['dir:internal/http', 'go-package:internal/ui'],
+  'once-campfire': ['route-file:config/routes.rb', CONTROLLERS],
+  'saas-starter': ['js-file:middleware.ts', 'js-folder:app/(dashboard)'],
+};
+for (const [width, height] of [[360, 740], [390, 844]]) {
+  test.describe(`the start at ${width} px`, () => {
+    test.use({ viewport: { width, height }, hasTouch: true });
+    for (const name of EXAMPLES) {
+      test(`${name} shows its first box and a box that says something about the app`, async ({ page }) => {
+        await openPhone(page, name);
+        await ready(page);
+        const [first, next] = await Promise.all(STARTS[name].map((part) => rect(page, `${boxOf(part)} .shape`)));
+        const shown = ({ left, right }) => Math.min(right, width) - Math.max(left, 0);
+        expect(shown(first)).toBeGreaterThanOrEqual(48 * width / 460 - 1);
+        // The name of the next box shows: a third of it beside a complete
+        // first box, else 60 %.
+        const isWhole = shown(first) > first.width - 1;
+        expect(shown(next) / next.width).toBeGreaterThan(isWhole ? 0.33 : 0.59);
+        for (const box of [first, next]) expect(box.bottom).toBeLessThan(height - 52);
+      });
+    }
+  });
+}
+
 test.describe('when it loads', () => {
   test('a computer asks for no file of it, and a window that becomes narrow gets it and gives it back', async ({ page }) => {
     const asked = await openPhone(page, CAMPFIRE, { hash: `sel=${encodeURIComponent(CONTROLLERS)}` });
@@ -140,7 +169,6 @@ for (const [width, height] of SIZES) {
       await expect(page.locator('#ground')).toBeHidden();
       // 85 %, or the width divided by 460.
       expect(await percent(page)).toBe(Math.round(Math.min(0.85, width / 460) * 100));
-      expect((await rect(page, '.request .line-word, .line-word')).left).toBeGreaterThanOrEqual(0);
       await page.locator('#parts').tap();
       await expect(page.locator('#parts')).toHaveText('Close');
       await expect(page.locator('#ground')).toBeVisible();

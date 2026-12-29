@@ -3,15 +3,42 @@
 
 const one = (selector) => document.querySelector(selector);
 const rectOf = (node) => node.getBoundingClientRect();
+const apart = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 
 // The scale of the start, and the width that shows the first box and the
 // start of the next one at this scale.
 const START = 0.85;
 const START_WIDTH = 460;
+// The part of the next box that the start shows, and the rest of the first box.
+const NEXT = 0.6;
+const REST = 48;
 // A finger that moves less is a tap; a tap takes a target this near to it.
 const TAP = 8;
 const NEAR = 22;
 const TARGETS = '.box:not(.open-folder), .more-row, .crumb';
+
+// The place and the size of a box in the picture.
+const placeOf = (node) => {
+  const { width, height } = node.getBBox();
+  return [...node.getAttribute('transform').match(/[\d.-]+/g).map(Number), width, height];
+};
+
+// The left side of the start. When the screen then shows more of the boxes,
+// it moves to the right until the box beside the first one shows too: a first
+// box that only passes a request on says nothing about the app. The first box
+// stays complete when the next one can say its name beside it.
+function moveStart(from, top, wide, high) {
+  const shared = (a, b, c, d) => Math.max(0, Math.min(a + b, c + d) - Math.max(a, c));
+  const boxes = [...document.querySelectorAll('#map .box:not(.path-box, .open-folder, .quiet-box)')].map(placeOf)
+    .sort(([a, b], [c, d]) => a + b - c - d);
+  const [x, y, width, height] = boxes[0] ?? [];
+  const next = boxes.find((own) => own[0] >= x + width && shared(own[1], own[3], y, height) > 0);
+  if (!next) return from;
+  const [nextX, , size] = next;
+  const seen = (at) => boxes.reduce((sum, [a, b, c, d]) => sum + shared(a, c, at, wide) * shared(b, d, top, high), 0);
+  const to = shared(nextX, size, x - 8, wide) > size / 3 ? x - 8 : Math.min(nextX + size * NEXT - wide, x + width - REST);
+  return to > from && seen(to) > seen(from) ? to : from;
+}
 
 // The start of a picture that is too large to read on this screen: at the
 // word `request`, else at its first box, with the top of its frame. `Fit`
@@ -31,17 +58,15 @@ function makeStart({ camera: { view }, state }) {
     }
     // The same picture: it stays where it is, also when a panel opens.
     if (isKnown) return true;
-    const boxOf = (selector) => one(`#map ${selector}`)?.getBBox();
-    const word = boxOf('.request:not(.shared) .line-word');
-    const frame = boxOf('.frame');
+    const word = one('#map .request:not(.shared) .line-word')?.getBBox();
     const first = one('#map .boxes > .box');
-    const [, x, y] = /translate\((\S+) (\S+)\)/.exec(first?.getAttribute('transform')) || [0, 0, 0];
+    const [x, y, size] = first ? placeOf(first) : [0, 0, 0];
     view.k = k;
-    view.x = word ? word.x - 8 / k : Math.max(-8 / k, Number(x) + (first?.getBBox().width ?? 0) / 2 - width / 2 / k);
-    view.y = Math.max(view.start, (frame?.y ?? 0) - 12 / k);
+    const [left, at] = word ? [word.x - 8 / k, word.y] : [Math.max(-8 / k, x + size / 2 - width / 2 / k), y];
+    view.y = Math.max(view.start, (one('#map .frame')?.getBBox().y ?? 0) - 12 / k);
     // The way in stays on the screen when the frame is high.
-    const at = word ? word.y : Number(y);
     if ((at - view.y) * k > height * 0.7) view.y = at - height * 0.4 / k;
+    view.x = moveStart(left, view.y, width / k, height / k);
     return true;
   };
 }
@@ -53,8 +78,7 @@ function nearest(svg, { target, clientX, clientY }) {
     const { left, right, top, bottom } = rectOf(node);
     return Math.hypot(Math.max(left - clientX, 0, clientX - right), Math.max(top - clientY, 0, clientY - bottom));
   };
-  const [found] = [...svg.querySelectorAll(TARGETS)].map((node) => [far(node), node]).filter(([length]) => length <= NEAR).sort(([a], [b]) => a - b);
-  return found?.[1] ?? null;
+  return [...svg.querySelectorAll(TARGETS)].map((node) => [far(node), node]).filter(([length]) => length <= NEAR).sort(([a], [b]) => a - b)[0]?.[1];
 }
 
 // The fingers on the map: one moves it, also from a box, and two make it
@@ -63,7 +87,9 @@ function nearest(svg, { target, clientX, clientY }) {
 function followFingers({ camera }, narrow) {
   const [stage, svg] = ['#stage', '#map'].map(one);
   const fingers = new Map();
-  let [from, moved, aim] = [null, false, null];
+  let from;
+  let moved;
+  let aim;
   const listen = (type, act) => stage.addEventListener(type, (event) => {
     if (narrow.matches && svg.contains(event.target)) act(event);
   }, true);
@@ -77,12 +103,12 @@ function followFingers({ camera }, narrow) {
     const old = fingers.get(event.pointerId);
     if (!old) return;
     event.stopPropagation();
-    if (!moved && Math.hypot(event.clientX - from.clientX, event.clientY - from.clientY) < TAP) return;
+    if (!moved && apart(event, from) < TAP) return;
     moved = true;
     // The point between the first two fingers and their distance.
     const pair = () => {
       const [a, b = a] = fingers.values();
-      return [(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)];
+      return [(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2, apart(a, b)];
     };
     const [oldX, oldY, before] = pair();
     fingers.set(event.pointerId, event);
@@ -98,14 +124,13 @@ function followFingers({ camera }, narrow) {
       if (!moved && !aim) return;
       // Not a tap on the empty map: the page ends its press with no click.
       event.stopPropagation();
-      svg.dispatchEvent(new PointerEvent('pointercancel', { pointerId: event.pointerId }));
+      svg.dispatchEvent(new PointerEvent('pointercancel', event));
     });
   }
   listen('click', (event) => {
     if (!event.isTrusted || event.detail === 0 || !(moved || aim)) return;
     event.stopPropagation();
-    const { clientX, clientY, detail } = event;
-    if (!moved) aim.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX, clientY, detail }));
+    if (!moved) aim.dispatchEvent(new MouseEvent('click', event));
     [moved, aim] = [false, null];
   });
 }
@@ -114,16 +139,16 @@ function followFingers({ camera }, narrow) {
 // window, so this one has a class of its own.
 function makeList({ state }, narrow) {
   const [button, aside, main] = ['#parts', '#aside', '#stage'].map(one);
-  const root = document.documentElement;
-  const isOpen = () => root.matches('.list-open');
-  const words = button.lastChild.data;
+  const { classList } = document.documentElement;
+  const isOpen = () => classList.contains('list-open');
+  const position = () => `${state.open} ${state.sel}`;
   const say = () => {
-    const pressed = narrow.matches ? String(isOpen()) : String(!aside.hidden);
-    if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
-    button.lastChild.data = isOpen() ? 'Close' : words;
+    const pressed = String(narrow.matches ? isOpen() : !aside.hidden);
+    if (button.ariaPressed !== pressed) button.ariaPressed = pressed;
+    button.lastChild.data = isOpen() ? 'Close' : 'Parts';
   };
   const show = (on) => {
-    root.classList.toggle('list-open', on);
+    classList.toggle('list-open', on);
     main.inert = on;
     say();
   };
@@ -146,10 +171,10 @@ function makeList({ state }, narrow) {
   aside.addEventListener('click', (event) => {
     if (!isOpen() || event.target.closest('.chev:not(.none), a, .file:not(.repository)')) return;
     const key = event.target.closest('.row')?.dataset.key;
-    const before = `${state.open} ${state.sel}`;
+    const before = position();
     setTimeout(() => {
       const row = key !== undefined && one(`.row[data-key="${CSS.escape(key)}"]`);
-      if (key === '' || before !== `${state.open} ${state.sel}` || row?.matches('.selected')) show(false);
+      if (key === '' || before !== position() || row?.matches('.selected')) show(false);
     });
   }, true);
   return show;
@@ -161,9 +186,9 @@ export function start(page, narrow) {
   const place = makeStart(page);
   const share = one('#share').lastChild;
   const words = share.data;
-  const hint = document.createElement('span');
-  hint.className = 'help';
-  hint.textContent = 'Tap a box to see what it does. Drag to see more.';
+  const hint = Object.assign(document.createElement('span'), {
+    className: 'help', textContent: 'Tap a box to see what it does. Drag to see more.',
+  });
   followFingers(page, narrow);
   const showList = makeList(page, narrow);
   // The page writes the note again at the first tap: the hint goes with it.
