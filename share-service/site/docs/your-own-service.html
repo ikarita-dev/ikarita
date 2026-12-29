@@ -1,0 +1,36 @@
+<!doctype html>
+{{LICENCE}}
+<html lang="en">
+<head>
+<title>Host your own service: the docs of {{NAME}}</title>
+<meta name="description" content="How the share service works, and how a company hosts its own with one Cloudflare Worker and one R2 bucket.">
+{{HEAD}}
+</head>
+<body>
+{{BAR}}
+<div class="in g-layout">
+{{DOCS_MENU}}
+<main id="main" class="g-text">
+<h1>Host your own service</h1>
+<p class="g-lede">A company can keep its locked maps on its own Cloudflare account.</p>
+<section aria-labelledby="service">
+<h2 id="service"><a href="#service">The share service</a></h2>
+<p><code>{{NAME}} share</code>, and the button <code>Share</code> of the page of <code>{{NAME}} open</code>, lock the snapshot on your computer (AES-256-GCM, with a new key for each share) and send only the locked bytes to a share service. The key is in the part of the link after <code>#</code>, which a browser never sends, so the service cannot read the map. The service keeps each share until it stops (at most 90 days) and serves the view of each released version at <code>/v/&lt;version&gt;/</code>, so an old link still opens.</p>
+<p>The service of this project is <code>https://{{NAME}}.dev</code>. Each release deploys it before the tool of that version is published, so the service can always show a share of a published version.</p>
+</section>
+<section aria-labelledby="host">
+<h2 id="host"><a href="#host">Host your own service</a></h2>
+<p>The service is one Cloudflare Worker with one R2 bucket, in <code>share-service/</code> of <a href="https://github.com/{{NAME}}-dev/{{NAME}}/tree/main/share-service">the repository</a>, with the same licence. A company can host its own:</p>
+<ol class="g-list">
+<li>Deploy the Worker of the commit of a release with its own bucket, its own domain and its own report address (<code class="g-long">npx wrangler deploy --domain &lt;domain&gt; --var REPORT_ADDRESS:&lt;address&gt;</code> in <code>share-service/</code>, after <code>npm ci</code>), and add the rule that deletes old shares: <code class="g-long">npx wrangler r2 bucket lifecycle add {{NAME}}-shares expire-shares shares/ --expire-days 91</code>.</li>
+<li>Put the routes <code>/s/*</code> and <code>GET /api/v1/shares/*</code> behind its own sign-in. <code>POST /api/v1/shares</code> and <code>DELETE /api/v1/shares/*</code> stay open to the network of the company: the tool sends no sign-in header, and they carry only locked bytes.</li>
+<li>Set <code class="g-long">{{NAME_UPPER}}_SHARE_SERVICE=https://&lt;domain&gt;</code> on the computers of the developers, or use <code class="g-long">{{NAME}} share --service https://&lt;domain&gt;</code> and <code class="g-long">{{NAME}} open --service https://&lt;domain&gt;</code>.</li>
+<li>The button <code>Share</code> of the local page posts from a page of a file (<code>Origin: null</code>), so the service answers it with CORS on its two write routes while its variable <code>LOCAL_PAGES</code> is <code>on</code>. Any web page can send the same requests, so a service whose upload is open to the network of the company can set <code>LOCAL_PAGES</code> to <code>off</code>: then the page shows the <code>{{NAME}} share</code> command.</li>
+</ol>
+<p>The details are in <a href="https://github.com/{{NAME}}-dev/{{NAME}}/blob/main/docs/spec/14f-share-service-safety.md">the spec of the service</a>.</p>
+</section>
+</main>
+</div>
+{{FOOT}}
+</body>
+</html>

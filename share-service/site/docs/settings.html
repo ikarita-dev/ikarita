@@ -22,7 +22,7 @@
 <tr><th scope="row"><code>{{NAME_UPPER}}_NO_AGENTS=1</code></th><td><code>{{NAME}} map</code> does not write the <a href="/docs/first-map#rules">block in <code>AGENTS.md</code></a>.</td></tr>
 <tr><th scope="row"><code>{{NAME_UPPER}}_BASE</code></th><td>The commit before the change, for the check of the descriptions, as <code>{{NAME}} check --base</code>. The CI job sets it.</td></tr>
 <tr><th scope="row"><code>{{NAME_UPPER}}_DESCRIPTIONS</code></th><td><code>warn</code> or <code>fail</code>: what the check does with a changed part that has no description. It wins over the file below.</td></tr>
-<tr><th scope="row"><code>{{NAME_UPPER}}_SHARE_SERVICE</code></th><td>The address of <a href="/guide/shared-links#host">your own share service</a>.</td></tr>
+<tr><th scope="row"><code>{{NAME_UPPER}}_SHARE_SERVICE</code></th><td>The address of <a href="/docs/your-own-service">your own share service</a>.</td></tr>
 </tbody>
 </table>
 </section>
@@ -79,7 +79,7 @@ required = true</code></pre>
 <tr><th scope="row"><code>docs/{{NAME}}/</code></th><td>The map, with your descriptions in <code>descriptions/</code>.</td></tr>
 <tr><th scope="row"><code>AGENTS.md</code>, <code>CLAUDE.md</code></th><td><a href="/docs/first-map#rules">The block of rules</a>, and nothing outside it.</td></tr>
 <tr><th scope="row"><code>.github/workflows/{{NAME}}.yml</code></th><td><a href="/docs/keep-it-current#ci">The CI job</a>.</td></tr>
-<tr><th scope="row"><code>.github/workflows/{{NAME}}-comment.yml</code></th><td><a href="/guide/keep-it-current#pull-request">The comment of a pull request</a>, only when you turn it on.</td></tr>
+<tr><th scope="row"><code>.github/workflows/{{NAME}}-comment.yml</code></th><td><a href="/docs/pull-request-comment">The comment of a pull request</a>, only when you turn it on.</td></tr>
 </tbody>
 </table>
 <h3 id="git"><a href="#git">In .git, never in a commit</a></h3>

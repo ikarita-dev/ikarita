@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Host your own service: the docs of ikarita</title>
+<meta name="description" content="How the share service works, and how a company hosts its own with one Cloudflare Worker and one R2 bucket.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Host your own service: the docs of ikarita">
+<meta property="og:description" content="How the share service works, and how a company hosts its own with one Cloudflare Worker and one R2 bucket.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a href="/guide/">Guide</a>
+<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>Host your own service</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/docs/shared-links">Shared links</a></li>
+<li><a href="/docs/pull-request-comment">A comment in each pull request</a></li>
+<li><a href="/docs/your-own-service" aria-current="page">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/docs/shared-links">Shared links</a></li>
+<li><a href="/docs/pull-request-comment">A comment in each pull request</a></li>
+<li><a href="/docs/your-own-service" aria-current="page">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>Host your own service</h1>
+<p class="g-lede">A company can keep its locked maps on its own Cloudflare account.</p>
+<section aria-labelledby="service">
+<h2 id="service"><a href="#service">The share service</a></h2>
+<p><code>ikarita share</code>, and the button <code>Share</code> of the page of <code>ikarita open</code>, lock the snapshot on your computer (AES-256-GCM, with a new key for each share) and send only the locked bytes to a share service. The key is in the part of the link after <code>#</code>, which a browser never sends, so the service cannot read the map. The service keeps each share until it stops (at most 90 days) and serves the view of each released version at <code>/v/&lt;version&gt;/</code>, so an old link still opens.</p>
+<p>The service of this project is <code>https://ikarita.dev</code>. Each release deploys it before the tool of that version is published, so the service can always show a share of a published version.</p>
+</section>
+<section aria-labelledby="host">
+<h2 id="host"><a href="#host">Host your own service</a></h2>
+<p>The service is one Cloudflare Worker with one R2 bucket, in <code>share-service/</code> of <a href="https://github.com/ikarita-dev/ikarita/tree/main/share-service">the repository</a>, with the same licence. A company can host its own:</p>
+<ol class="g-list">
+<li>Deploy the Worker of the commit of a release with its own bucket, its own domain and its own report address (<code class="g-long">npx wrangler deploy --domain &lt;domain&gt; --var REPORT_ADDRESS:&lt;address&gt;</code> in <code>share-service/</code>, after <code>npm ci</code>), and add the rule that deletes old shares: <code class="g-long">npx wrangler r2 bucket lifecycle add ikarita-shares expire-shares shares/ --expire-days 91</code>.</li>
+<li>Put the routes <code>/s/*</code> and <code>GET /api/v1/shares/*</code> behind its own sign-in. <code>POST /api/v1/shares</code> and <code>DELETE /api/v1/shares/*</code> stay open to the network of the company: the tool sends no sign-in header, and they carry only locked bytes.</li>
+<li>Set <code class="g-long">IKARITA_SHARE_SERVICE=https://&lt;domain&gt;</code> on the computers of the developers, or use <code class="g-long">ikarita share --service https://&lt;domain&gt;</code> and <code class="g-long">ikarita open --service https://&lt;domain&gt;</code>.</li>
+<li>The button <code>Share</code> of the local page posts from a page of a file (<code>Origin: null</code>), so the service answers it with CORS on its two write routes while its variable <code>LOCAL_PAGES</code> is <code>on</code>. Any web page can send the same requests, so a service whose upload is open to the network of the company can set <code>LOCAL_PAGES</code> to <code>off</code>: then the page shows the <code>ikarita share</code> command.</li>
+</ol>
+<p>The details are in <a href="https://github.com/ikarita-dev/ikarita/blob/main/docs/spec/14f-share-service-safety.md">the spec of the service</a>.</p>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

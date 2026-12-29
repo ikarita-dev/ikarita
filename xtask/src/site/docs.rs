@@ -154,17 +154,17 @@ pub const GROUPS: [Group; 6] = [
         "Sharing and privacy",
         &[
             page(
-                "/guide/shared-links",
+                "/docs/shared-links",
                 "Shared links",
                 "Make a link, open it, delete it",
             ),
             page(
-                "/guide/keep-it-current#pull-request",
+                "/docs/pull-request-comment",
                 "A comment in each pull request",
                 "What changed and which URLs to check, for the person who reviews",
             ),
             page(
-                "/guide/shared-links#host",
+                "/docs/your-own-service",
                 "Host your own service",
                 "The share service on your own Cloudflare account",
             ),

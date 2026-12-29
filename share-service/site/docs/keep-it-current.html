@@ -44,7 +44,7 @@ Run "{{NAME}} map" and commit the result.</code></pre>
 required = true</code></pre>
 <p>Only the parts that the change touches count, so an old part with no description never fails. A description whose code changed never fails: the map only says that the code changed after the text. The variable <code>{{NAME_UPPER}}_DESCRIPTIONS</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), set to <code>warn</code> or <code>fail</code>, wins over the file. To run it yourself, use <code>{{NAME}} check --base HEAD~1</code>.</p>
 <p>At a new version of {{NAME}}, a job file that you did not change gets the new text. In a file that you changed, only the version changes. <a href="/docs/problems#base">When CI does not say which parts have no description</a></p>
-<p id="pull-request">CI can also write <a href="/guide/keep-it-current#pull-request">a comment in each pull request</a>: what changed, and which URLs to check.</p>
+<p id="pull-request">CI can also write <a href="/docs/pull-request-comment">a comment in each pull request</a>: what changed, and which URLs to check.</p>
 </section>
 <section aria-labelledby="hooks">
 <h2 id="hooks"><a href="#hooks">With your own folder of hooks</a></h2>
