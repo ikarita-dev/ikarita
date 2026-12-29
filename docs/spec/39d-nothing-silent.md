@@ -1,16 +1,16 @@
 ---
 type: Spec
 title: "ikarita spec 39d — nothing goes away with no word: four lines for routes and tables that are missing"
-description: "For 0.1.0-alpha.57: a line for a git submodule, for Go and Rust code with no manifest, for a Rails app with no schema, and for a table with no CREATE TABLE in an Axum or a Go app. Files that git ignores get a note in the terminal and no line on the map, because the map must be the same on each computer. With the words, the conditions, the cost and the tests."
+description: "Released in 0.1.0-alpha.57: a line for a git submodule, for Go and Rust code with no manifest, for a Rails app with no schema, and for a table with no CREATE TABLE in an Axum or a Go app. Files that git ignores get a note in the terminal and no line on the map, because the map must be the same on each computer. With the words, the conditions, the cost and the tests."
 tags: [ikarita, spec, core, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T22:50:42+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T07:30:12+09:00" }
 ---
 
 [39c](/spec/39c-routes-or-tables-missing.md) has ten cases where the map does not say why a route or a table is
 missing. This file is for its numbers 1, 2, 4 and 5 (D1135 to D1137). The lead chose them for `0.1.0-alpha.57`; the
-owner has not confirmed it. The others get only a text: `/docs/not-on-the-map` of the site. It is built on
-`feat/no-silent-gaps`.
+owner has not confirmed it. The others get only a text: `/docs/not-on-the-map` of the site. It is released in
+`0.1.0-alpha.57`, on 2026-12-30.
 
 It serves questions 1 and 4: a person must know what the map does not have, before they trust it.
 

@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:18:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T07:30:12+09:00" }
 ---
 
 # Changelog
@@ -62,7 +62,7 @@ the section "Addresses to check". For the other apps, no page of the map changes
 the CI job file together. When you use the comment, commit its job file too. Then each person of the team needs
 `0.1.0-alpha.58`. Your descriptions stay.
 
-## `0.1.0-alpha.57`
+## `0.1.0-alpha.57` (2026-12-30)
 
 New since `0.1.0-alpha.55`: **when your routes or your tables are not on the map, you can find out why.** The first page
 of a map says what is missing for your own app, the site has a menu on a phone, and the first picture comes sooner.

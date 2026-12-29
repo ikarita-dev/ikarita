@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T04:18:30+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T07:30:12+09:00" }
 ---
 
 ## Question
@@ -879,7 +879,10 @@ not pale (D1146). The owner asked for the path of a request in Python; the lead 
 confirmed them. The tables of SQLAlchemy, SQLModel and Django models are the next steps. The release adds no crate. The map
 data keeps format 10 and the snapshot version 21. The style and the script of a local page have 222 989 of 224 000 bytes.
 
-The release `0.1.0-alpha.57` is prepared on `release/0.1.0-alpha.57`, on 2026-12-30; nothing is published. A route or a
+The release `0.1.0-alpha.57` is published on 2026-12-30 at 07:25 (run 52617961072, the tag on 93f05ba48). The CI of
+`development` (run 52582349766) was green at the eighth try: in the seven before, `test (macos-15)` got no machine, and
+no test was red. The CI of `main` (run 52611800020) was green at the first try, 14 of 14 jobs. After it, the site, the
+Docs, the menu on a phone and the example maps were opened live, with no error in the page. A route or a
 table that is missing has a word on the first page of the map ([39d](/spec/39d-nothing-silent.md), D1135, D1136), the
 Docs have a page for it (D1137), and the site has a menu in a narrow window (D1138). The map of the link of a comment
 says what it counts and names the branch (D1133, D1134). The page reads the code of the cards after the first picture
@@ -940,6 +943,10 @@ page: **0 tries**, because the first two parts used the 60 s. The test that was 
 two versions have 35 tries together, with no failure, and **the cause is still open**. From `0.1.0-alpha.57`, each part
 has its own share of the time. The same page is the first part, with the three files in the order of the test that was
 red. A part with no try says `NOT MEASURED`.
+
+The measurement of `0.1.0-alpha.57` in CI (run 52582349766) was green, and each part had its tries. The same page: 12 of
+12 texts came, the slowest after 183 ms. A new page: 6 of 6, the slowest after 111 ms. A new page beside a busy one: 6 of
+6, the slowest after 155 ms. So the three versions have 59 tries together, with no failure, and **the cause is still open**.
 
 The comment of a pull request can have a link to the map, off at the start ([37a](/spec/37a-pull-request-comment.md),
 [37b](/spec/37b-comment-command.md), D1121 to D1124), and in the view Change everything that did not change is pale
