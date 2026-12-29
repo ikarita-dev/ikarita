@@ -208,7 +208,7 @@
           "kind": "routes"
         },
         {
-          "part": "python-folder:board/src",
+          "part": "python-file:board/src/board/db.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -311,6 +311,30 @@
           }
         },
         {
+          "from": "python-file:board/src/board/db.py",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M300 351L316 351Q324 351 324 359L324 470Q324 478 316 478L206 478Q198 478 198 486L198 513",
+          "arrow": {
+            "x": 198,
+            "y": 520,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:board/src/board/server.py",
+          "to": "python-file:board/src/board/db.py",
+          "removed": false,
+          "path": "M300 193L316 193Q324 193 324 201L324 343Q324 351 316 351L307 351",
+          "arrow": {
+            "x": 300,
+            "y": 351,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
           "from": "python-file:board/src/board/server.py",
           "to": "python-file:board/src/board/deps.py",
           "removed": false,
@@ -336,18 +360,6 @@
         },
         {
           "from": "python-file:board/src/board/server.py",
-          "to": "python-folder:board/src",
-          "removed": false,
-          "path": "M300 193L316 193Q324 193 324 201L324 343Q324 351 316 351L307 351",
-          "arrow": {
-            "x": 300,
-            "y": 351,
-            "direction": "left"
-          },
-          "quiet": true
-        },
-        {
-          "from": "python-file:board/src/board/server.py",
           "to": "python-folder:board/src/board/routes",
           "removed": false,
           "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
@@ -355,18 +367,6 @@
             "x": 336,
             "y": 156,
             "direction": "right"
-          },
-          "quiet": true
-        },
-        {
-          "from": "python-folder:board/src",
-          "to": "database:sqlite",
-          "removed": false,
-          "path": "M300 351L316 351Q324 351 324 359L324 470Q324 478 316 478L206 478Q198 478 198 486L198 513",
-          "arrow": {
-            "x": 198,
-            "y": 520,
-            "direction": "down"
           },
           "quiet": true
         },

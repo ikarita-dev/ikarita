@@ -59,19 +59,11 @@
       "open": "python-app:board",
       "boxes": [
         {
-          "part": "database:sqlite",
-          "mark": "may-be-affected"
-        },
-        {
           "part": "python-file:board/src/board/server.py",
           "mark": "may-be-affected"
         },
         {
           "part": "python-file:board/src/board/store.py",
-          "mark": "changed"
-        },
-        {
-          "part": "python-folder:board/src",
           "mark": "changed"
         },
         {
@@ -86,9 +78,9 @@
       "lines": [],
       "counts": {
         "new": 0,
-        "changed": 3,
+        "changed": 2,
         "removed": 0,
-        "mayBeAffected": 3
+        "mayBeAffected": 2
       }
     },
     {
