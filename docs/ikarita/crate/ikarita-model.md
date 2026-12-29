@@ -44,7 +44,7 @@ None.
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 9 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
 - [crate `ikarita-share`](ikarita-share.md) · exact · Cargo dependency, and 1 relation of a part inside · [`crates/share/Cargo.toml:11`](../../../crates/share/Cargo.toml#L11)
 - [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, `use` line · [`crates/view/Cargo.toml:13`](../../../crates/view/Cargo.toml#L13)
-- [crate `xtask`](xtask.md) · exact · Cargo dependency, and 5 relations of parts inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
+- [crate `xtask`](xtask.md) · exact · Cargo dependency, and 7 relations of parts inside · [`xtask/Cargo.toml:13`](../../../xtask/Cargo.toml#L13)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 31 parts inside, 8 related parts outside and 87 relations.
+This part has 31 parts inside, 9 related parts outside and 88 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -63,7 +63,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-model::boundary`](ikarita-model/boundary.md) · The reader boundary (03a): what a reader receives (`Tree`), what it gives back (`Facts`), and the trait `Reader`. · uses 13, used by 0
-- [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 2, used by 7
+- [module `ikarita-model::catalog`](ikarita-model/catalog.md) · The catalog of known packages (21b, D273 to D275): the one table that maps a package of npm, crates.io or Go modules, or the host of an address (22b, D303), to an outside service or a database engine. · uses 2, used by 8
 - [module `ikarita-model::code_files`](ikarita-model/code_files.md) · Parses the code files of a reader in its parse child: the limits of a file, the reply for each file, and what a language must give. · uses 4, used by 0
 - [module `ikarita-model::data_file`](ikarita-model/data_file.md) · The text files that a reader reads as data (a manifest, a template, a schema), with one limit of size, so that a huge file never fills the memory (03a). · uses 0, used by 0
 - [module `ikarita-model::json`](ikarita-model/json.md) · The JSON form of the map data, byte by byte (02c): the writer and the reader. · uses 2, used by 0

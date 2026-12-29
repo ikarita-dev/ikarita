@@ -56,10 +56,11 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
   - [`src/replies.rs:117`](../../src/replies.rs#L117)
   - [`src/sharing/record.rs:120`](../../src/sharing/record.rs#L120)
   - [`xtask/src/ci/oldest.rs:15`](../../xtask/src/ci/oldest.rs#L15)
+  - [`xtask/src/docs.rs:80`](../../xtask/src/docs.rs#L80)
   - [`xtask/src/exceptions.rs:30`](../../xtask/src/exceptions.rs#L30)
   - [`xtask/src/files.rs:54`](../../xtask/src/files.rs#L54)
   - [`xtask/src/readme.rs:81`](../../xtask/src/readme.rs#L81)
-  - [`xtask/src/site.rs:100`](../../xtask/src/site.rs#L100)
+  - [`xtask/src/site.rs:104`](../../xtask/src/site.rs#L104)
   - [`xtask/src/view.rs:100`](../../xtask/src/view.rs#L100)
 - entry points of frameworks with no pattern
 - environment variables with a name that is not a fixed text
@@ -87,13 +88,13 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 ## Descriptions
 
-0 of 997 parts have no description.
+0 of 998 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
 ## The top of the repository
 
-The top of the repository has 21 parts and 36 relations.
+The top of the repository has 21 parts and 37 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -107,7 +108,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [crate `ikarita`](crate/ikarita.md) · library, binary · The map of your code: a CLI tool that writes an always-current graphic view of the architecture of a Rust, Go, TypeScript, JavaScript, Ruby, PHP or Python repository. · uses 14, used by 0
 - [crate `ikarita-share-service`](crate/ikarita-share-service.md) · Worker · The share service: one Cloudflare Worker that stores and serves locked snapshots. · uses 2, used by 1
-- [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 2, used by 0
+- [crate `xtask`](crate/xtask.md) · binary · The tasks of the repository. · uses 3, used by 0
 
 ### Row 3
 
@@ -115,7 +116,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 4
 
-- [crate `ikarita-core`](crate/ikarita-core.md) · library · From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map. · uses 1, used by 1
+- [crate `ikarita-core`](crate/ikarita-core.md) · library · From the facts of the readers to the map data, the levels, the change, the impact, the places and the pages of the committed map. · uses 1, used by 2
 - [crate `ikarita-exec`](crate/ikarita-exec.md) · library · The only code that starts an outside program, with its time limit and its environment. · uses 1, used by 2
 - [crate `ikarita-reader-go`](crate/ikarita-reader-go.md) · library · The Go reader: modules, packages, imports and patterns of a Go repository. · uses 1, used by 1
 - [crate `ikarita-reader-js`](crate/ikarita-reader-js.md) · library · The TypeScript and JavaScript reader: the Apps, their folders and files, and the imports of a repository. · uses 2, used by 1

@@ -41,9 +41,11 @@ None.
 - [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/view.rs:26`](../../../../xtask/src/view.rs#L26)
 - [module `xtask::site`](site.md) · approximate · `use` line · [`xtask/src/view.rs:27`](../../../../xtask/src/view.rs#L27)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
-None.
+- [module `xtask::docs`](docs.md) · approximate · path in the code · [`xtask/src/docs.rs:84`](../../../../xtask/src/docs.rs#L84)
 
 ## Neighbours
 
@@ -51,9 +53,11 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_view("crate ikarita-view · library"):::outside
+  crate__xtask__docs["module docs"]
   crate__xtask__error["module error"]
   crate__xtask__site["module site"]
   crate__xtask__view["module view"]:::this
+  crate__xtask__docs -.-> crate__xtask__view
   crate__xtask__view -.-> crate__ikarita_model
   crate__xtask__view -.-> crate__ikarita_view
   crate__xtask__view -.-> crate__xtask__error

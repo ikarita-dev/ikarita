@@ -34,6 +34,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 56 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
+- [crate `xtask`](xtask.md) · exact · Cargo dependency, and 1 relation of a part inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
 
 ## Neighbours
 
@@ -42,8 +43,10 @@ flowchart TB
   crate__ikarita("crate ikarita · library, binary")
   crate__ikarita_core("crate ikarita-core · library"):::this
   crate__ikarita_model("crate ikarita-model · library")
+  crate__xtask("crate xtask · binary")
   crate__ikarita --> crate__ikarita_core
   crate__ikarita_core --> crate__ikarita_model
+  crate__xtask --> crate__ikarita_core
   classDef this stroke-width:3px
 ```
 

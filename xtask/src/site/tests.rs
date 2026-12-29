@@ -108,6 +108,28 @@ fn each_page_of_the_docs_is_in_one_group_and_in_the_menu() {
     assert_eq!(sources.expect("the folder").count(), files);
 }
 
+/// The page Limits has each general limit of the map (D186), and the page
+/// of the frameworks the number of services of the catalog, from the code.
+#[test]
+fn the_docs_have_the_limits_and_the_number_of_services_of_the_code() {
+    let limits = text("docs/limits.html");
+    let section = super::between(&limits, "id=\"not-there\"", "</section>").expect("the section");
+    for text in ikarita_core::GENERAL_NOT_LOOKED_FOR {
+        assert!(section.contains(&format!("<li>{text}</li>")), "{text}");
+    }
+    let count = ikarita_model::catalog().targets().len();
+    let frameworks = text("docs/frameworks.html");
+    assert!(frameworks.contains(&format!(
+        "the catalog has {count} services and database engines"
+    )));
+    for (path, page) in pages() {
+        assert!(
+            !path.starts_with("site/docs/") || !page.contains("{{"),
+            "{path}"
+        );
+    }
+}
+
 /// A page of the Docs is short: one question, at most 900 words. The page
 /// with the help of each command is the exception (39a).
 #[test]

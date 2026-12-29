@@ -58,26 +58,8 @@ fn assert_shown(page: &str, help: &str, command: &str) {
     let block = format!("<code>{}</code></pre>", escaped(help.trim_end()));
     assert!(
         page.contains(&block),
-        "share-service/site/docs/commands.html does not show the help of `{command}` as the program prints it; copy this text into its block:\n{}",
-        escaped(help.trim_end())
+        "share-service/site/docs/commands.html does not show the help of `{command}` as the program prints it; run \"cargo xtask docs --write\", then cargo xtask view"
     );
-}
-
-/// The page "Limits" of the reference lists each general limit of the
-/// map (D186): the interactive page no longer lists them, so this page is
-/// where a reader finds them.
-#[test]
-fn the_page_limits_lists_each_general_limit() {
-    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("share-service/site/guide/limits.html");
-    let page = std::fs::read_to_string(source).expect("the page");
-    let start = page.find("id=\"not-there\"").expect("the section");
-    let section = &page[start..start + page[start..].find("</section>").expect("its end")];
-    for text in ikarita_core::GENERAL_NOT_LOOKED_FOR {
-        assert!(
-            section.contains(&format!("<li>{}</li>", escaped(text))),
-            "the page does not list: {text}"
-        );
-    }
 }
 
 /// The text of a source without its tags, with one space for each space or

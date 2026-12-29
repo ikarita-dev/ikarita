@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 mod ci;
+mod docs;
 mod error;
 mod exceptions;
 mod files;
@@ -33,6 +34,8 @@ Tasks:
           crates/model/src/name.rs (16a)
   readme  fail when crates-io.md is not README.md without its front
           matter; cargo xtask readme --write writes it (16a)
+  docs    cargo xtask docs --write writes the help of each command into
+          the page Commands of the Docs (39a)
   mark    fail when git tracks a file named Cargo.toml.orig, the mark of a
           release build (16a, D161)
   ci      run the steps of the jobs lint and test of ci.yml (16b)
@@ -45,13 +48,19 @@ Tasks:
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let task = match args.as_slice() {
-        [task, flag] if task == "readme" && flag == "--write" => {
-            let written = repository_root().and_then(|root| readme::write(&root));
-            return match written.map(|findings| report("readme --write", findings)) {
+        [task, flag] if ["readme", "docs"].contains(&task.as_str()) && flag == "--write" => {
+            let write = if task == "docs" {
+                docs::write
+            } else {
+                readme::write
+            };
+            let written = repository_root().and_then(|root| write(&root));
+            let label = format!("{task} --write");
+            return match written.map(|findings| report(&label, findings)) {
                 Ok(true) => ExitCode::SUCCESS,
                 Ok(false) => ExitCode::FAILURE,
                 Err(error) => {
-                    eprintln!("xtask readme --write: {error}");
+                    eprintln!("xtask {label}: {error}");
                     ExitCode::FAILURE
                 }
             };

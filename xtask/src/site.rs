@@ -19,6 +19,9 @@
 //! - Each page of the Docs gets the menu of its groups (`{{DOCS_MENU}}`),
 //!   and the first one the list of all pages (`{{DOCS_GROUPS}}`), from
 //!   `site/docs.rs`.
+//! - `{{GENERAL_LIMITS}}` is the list of what each map does not look for,
+//!   from the core, and `{{SERVICES}}` the number of services and
+//!   databases of the catalog.
 //! - `site.css` is the style files of `css/` in the order of `STYLES`;
 //!   `site.js` is the licence comment and `site.js`.
 //! - The fonts with their licence texts, the pictures and the icon are
@@ -38,7 +41,8 @@
 use std::fs;
 use std::path::Path;
 
-use ikarita_model::NAME;
+use ikarita_core::GENERAL_NOT_LOOKED_FOR;
+use ikarita_model::{NAME, catalog};
 use ikarita_view::{data_block, named, service};
 
 use crate::error::Error;
@@ -183,11 +187,22 @@ fn page(root: &Path, version: &str, source: &str, door: Door) -> Result<String, 
             .replace("{{GUIDE_NEXT}}", &guide_next(name)),
         Door::Docs(name) => text
             .replace("{{DOCS_MENU}}", &docs_menu(name))
-            .replace("{{DOCS_GROUPS}}", &docs_groups()),
+            .replace("{{DOCS_GROUPS}}", &docs_groups())
+            .replace("{{GENERAL_LIMITS}}", &general_limits())
+            .replace("{{SERVICES}}", &catalog().targets().len().to_string()),
         Door::None => text,
     };
     let text = text.replace("{{NAME_UPPER}}", &NAME.to_ascii_uppercase());
     Ok(named(&text, version))
+}
+
+/// What each map does not look for, as the items of a list.
+fn general_limits() -> String {
+    let items = GENERAL_NOT_LOOKED_FOR.iter().map(|text| {
+        let text = text.replace('&', "&amp;").replace('<', "&lt;");
+        format!("<li>{text}</li>")
+    });
+    items.collect::<Vec<_>>().join("\n")
 }
 
 /// The page of a live map: the view of `version` with a snapshot in its

@@ -35,6 +35,9 @@ x-ikarita-format: "1"
 > - Each page of the Docs gets the menu of its groups (`{{DOCS_MENU}}`),
 >   and the first one the list of all pages (`{{DOCS_GROUPS}}`), from
 >   `site/docs.rs`.
+> - `{{GENERAL_LIMITS}}` is the list of what each map does not look for,
+>   from the core, and `{{SERVICES}}` the number of services and
+>   databases of the catalog.
 > - `site.css` is the style files of `css/` in the order of `STYLES`;
 >   `site.js` is the licence comment and `site.js`.
 > - The fonts with their licence texts, the pictures and the icon are
@@ -57,23 +60,28 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line · [`xtask/src/site.rs:41`](../../../../xtask/src/site.rs#L41)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:42`](../../../../xtask/src/site.rs#L42)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:44`](../../../../xtask/src/site.rs#L44)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`xtask/src/site.rs:44`](../../../../xtask/src/site.rs#L44)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:45`](../../../../xtask/src/site.rs#L45)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:46`](../../../../xtask/src/site.rs#L46)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:48`](../../../../xtask/src/site.rs#L48)
 
 ## Used by
 
 - [module `xtask::view`](view.md) · approximate · `use` line · [`xtask/src/view.rs:27`](../../../../xtask/src/view.rs#L27)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid
 flowchart TB
+  crate__ikarita_core("crate ikarita-core · library"):::outside
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_view("crate ikarita-view · library"):::outside
   crate__xtask__error["module error"]
   crate__xtask__site["module site"]:::this
   crate__xtask__view["module view"]
+  crate__xtask__site -.-> crate__ikarita_core
   crate__xtask__site -.-> crate__ikarita_model
   crate__xtask__site -.-> crate__ikarita_view
   crate__xtask__site -.-> crate__xtask__error

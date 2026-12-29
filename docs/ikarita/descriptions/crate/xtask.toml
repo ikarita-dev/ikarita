@@ -1,5 +1,12 @@
 # The descriptions of the parts of xtask. Write them with: ikarita describe
 
+["module:xtask::docs"]
+text = "Writes the help of each command, from the program, into the page Commands of the Docs, so that nobody copies it by hand."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T17:41:18+09:00
+commit = "1aa789781d94ac77611b6b83a3210748280bd9a2"
+code = "sha256:48fb105d47b0a09b"
+
 ["module:xtask::site::docs"]
 text = "Keeps the six groups of the Docs with the address, the title and one line of each page, and makes their menu and the list on the first page."
 by = "claude-code/claude-opus-5-6"

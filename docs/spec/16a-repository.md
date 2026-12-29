@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: layout and rules of the c
 description: "Specifies the Cargo workspace of ikarita, the crates and their responsibilities, the tree of folders, the view files, the share service, the skill file, the one definition of the name, and the rules of the code: size of a file, Rust, Go, Node.js, git and systems."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:40:19+09:00" }
 ---
 
 This file is the first of four files on the repository of ikarita itself:
@@ -75,7 +75,7 @@ responsibility (D152):
 | `ikarita-view` | `crates/view` | The view: the HTML, the style and the script of the page, without data (`12a`–`12g`, `14e`); it gives the local page and the four files of the view of the service (its module `service`); the test page of the lock (`14d`), only in the tests | model |
 | `ikarita-share` | `crates/share` | The share format: the API version 1 (routes, headers, codes, limits, the form of an identifier; its module `api`) and the layout `IKS1` of the locked bytes (`14b`, `14d`). With its feature `lock`, also the lock itself. | model |
 | `ikarita-share-service` | `share-service` | The share service: one Cloudflare Worker (`14b`, `14e`). Not published. | share |
-| `xtask` | `xtask` | The tasks of the repository (below), a tool of the developers. Not published. | view, model |
+| `xtask` | `xtask` | The tasks of the repository (below), a tool of the developers. Not published. | view, core, model |
 
 The reasons:
 
@@ -167,6 +167,10 @@ matter as a large heading, so it is `README.md` without its front matter
 it), with no OKF front matter. `cargo xtask readme` fails when it is
 different or `README.md` has no front matter, and names the repair
 `cargo xtask readme --write`, which writes it.
+
+`cargo xtask docs --write` writes the help of each command, from the
+program of the checkout, into the page Commands of the Docs (39a). The
+test `tests/site.rs` fails when the page is old.
 
 `build.rs` of the root package marks a release build: the `cfg`
 `release_build` when the folder of the package has `Cargo.toml.orig`
