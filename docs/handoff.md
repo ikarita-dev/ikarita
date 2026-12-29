@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-29"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:12:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
 ---
 
 # Handoff — the state of 2026-12-29
@@ -14,15 +14,15 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.53` (2026-12-29 16:17, run 52467153911), tag
-  `v0.1.0-alpha.53` on `62527221d`. Fifteen crates on crates.io, the GitHub Release with
+- **Published:** `0.1.0-alpha.54` (2026-12-29 20:40, run 52508709919), tag
+  `v0.1.0-alpha.54` on `b1593583e`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
 - **Open:** a test of the phone layout (D1116 to D1120) on a real phone. The owner accepted it from the pictures.
-- **Prepared, not published:** `0.1.0-alpha.54` on `release/0.1.0-alpha.54` (with `feat/comment-link` and
-  `feat/show-change`): the link to the map in the comment of a pull request (D1121 to D1124), and the change that stands
-  out in the view Change (D1125, D1126). After its publication: one try of the link in `ikarita-dev/bike-workshop`.
+- **Open:** one try of the link in the comment of a pull request (D1121 to D1124) in `ikarita-dev/bike-workshop`.
+- **Open, the cause is not known:** in WebKit on Linux, the text of a file sometimes does not come
+  (`read-hostile.spec.js:74`, runs 52294976821 and 52493693836). `0.1.0-alpha.55` has a measurement for it.
 - **Prepared, not published:** `0.1.0-alpha.55` on `release/0.1.0-alpha.55` (with `docs/two-doors`): the Docs of the site
   ([39a](/spec/39a-two-doors.md), D1127 to D1129).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
@@ -49,10 +49,9 @@ and the newest entries of the [log](/log.md).
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `release/0.1.0-alpha.55` (with `docs/two-doors`),
-  `release/0.1.0-alpha.54` (with `feat/comment-link` and `feat/show-change`),
   `proto/own-tap` (a click of the page itself, not used), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.53`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.54`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -72,7 +71,7 @@ and the newest entries of the [log](/log.md).
 
 - **`0.1.0-alpha.55`** (prepared, not published): the site has its Docs, and its pictures show the page of today
   ([39a](/spec/39a-two-doors.md)). Snapshot 21, map data format 10.
-- **`0.1.0-alpha.54`** (prepared, not published): a link to the map in the comment of a pull request
+- **`0.1.0-alpha.54`** (run 52508709919): a link to the map in the comment of a pull request
   ([37a](/spec/37a-pull-request-comment.md)), and the change stands out ([38a](/spec/38a-only-the-change.md)). Snapshot
   21, map data format 10.
 - **`0.1.0-alpha.53`** (run 52467153911): a layout for a phone and a narrow window (D1116 to D1120,

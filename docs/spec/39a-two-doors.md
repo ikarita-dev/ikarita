@@ -4,7 +4,7 @@ title: "ikarita spec 39a — two doors on the site: Guide and Docs, the first st
 description: "Built for 0.1.0-alpha.55, not published: the site gets a second door, Docs, with six groups in place of the nine pages of the reference. The pages and their addresses, where each section of today goes, what is cut, what comes from the code, how each old address leads to its new place, and what the tests check."
 tags: [ikarita, spec, site, docs]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:50:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
 ---
 
 The lead accepted this plan on 2026-12-29 (D1127 to D1129). It is built on `docs/two-doors` for `0.1.0-alpha.55`; nothing is published.
@@ -103,7 +103,7 @@ of a request, the first sentence says it.
 
 These are 27 pages, the first page of Docs, and the page Privacy. Each of the 27 except `commands` has at
 most 900 words. The plan said at most 12 000 words together, without `commands`, in place of 17 045. **The
-build does not reach this number:** the pages have about 16 100 words. The lead accepted it on 2026-12-29: no fact goes
+build does not reach this number:** the pages have about 16 200 words. The lead accepted it on 2026-12-29: no fact goes
 away for a number. Rust, Go and Settings are new pages. A person reads one page of 100 to 900 words, not
 one of up to 3 800.
 

@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:12:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
 ---
 
 # Changelog
@@ -46,7 +46,7 @@ The map and the commands do not change.
 `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the team
 needs `0.1.0-alpha.55`. Your descriptions stay.
 
-## `0.1.0-alpha.54`
+## `0.1.0-alpha.54` (2026-12-29)
 
 New since `0.1.0-alpha.53`: **the comment in a pull request can open the change on the map, and the change stands out.**
 

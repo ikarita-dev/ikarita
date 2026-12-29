@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:12:40+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T20:48:25+09:00" }
 ---
 
 ## Question
@@ -878,11 +878,19 @@ and each old address leads to its new place. All pictures of the map on the site
 `tests/browser/pictures/make.js`, except the five of the page Examples, which show the page of today. The release adds no
 crate. The map data keeps format 10 and the snapshot version 21, and the page code does not change.
 
-The release `0.1.0-alpha.54` is prepared on `release/0.1.0-alpha.54`, on 2026-12-29; nothing is published. The comment
-of a pull request can have a link to the map, off at the start ([37a](/spec/37a-pull-request-comment.md),
+The release `0.1.0-alpha.54` is published on 2026-12-29 at 20:40 (run 52508709919, the tag on b1593583e). The run passed
+at the first try. The CI of `development` (run 52478007597) passed at the fourth try: in the three before,
+`test (macos-15)` got no machine, and nothing else was red. **The CI of `main` (run 52493693836) had a red test.** At the first
+try, `browser (webkit)` failed in `read-hostile.spec.js:74`, one of 722 tests: the text of a file did not come. At the
+second try of the same commit this job was green. The run was green at the fourth try, because `test (macos-15)` got no
+machine in the first three. **The cause of the red test is not known.** The code is old: the same test failed on
+2026-12-28 in run 52294976821. The next version, `0.1.0-alpha.55`, has a measurement that looks for the cause in CI
+(`tests/browser/specs/read-repeat.spec.js`).
+
+The comment of a pull request can have a link to the map, off at the start ([37a](/spec/37a-pull-request-comment.md),
 [37b](/spec/37b-comment-command.md), D1121 to D1124), and in the view Change everything that did not change is pale
 ([38a](/spec/38a-only-the-change.md), D1125, D1126). No link was made on GitHub yet: the job installs ikarita from
-crates.io, so the first try is after the publication. The release adds no crate. The map data keeps format 10 and the
+crates.io, so the first try comes now. The release adds no crate. The map data keeps format 10 and the
 snapshot version 21. The page code has 223 929 of 224 000 bytes, and the two files of the phone 11 995 of 12 000. The
 maps of the page Examples use the view of this version. Six pictures of the site still show the view Change with
 strong boxes: `app-changes`, `app-changes-full`, `change`, `why`, `next-change` and `rails-change`.
