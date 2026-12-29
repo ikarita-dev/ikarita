@@ -34,9 +34,9 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::routes::views`](views.md) · approximate · `use` line · [`crates/reader-python/src/routes/views.rs:3`](../../../../../crates/reader-python/src/routes/views.rs#L3)
-- [module `ikarita-reader-python::routes::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/routes/web.rs:6`](../../../../../crates/reader-python/src/routes/web.rs#L6)
+- [module `ikarita-reader-python::routes::web`](web.md) · approximate · `use` line · [`crates/reader-python/src/routes/web.rs:5`](../../../../../crates/reader-python/src/routes/web.rs#L5)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Neighbours
 

@@ -124,3 +124,12 @@ pub(super) fn imports(
     }
     vec![(import, locals)]
 }
+
+/// The names that one import statement gives, each with its full name.
+pub(crate) fn imported(node: Node<'_>, source: &str) -> Vec<(String, String)> {
+    let mut names = Names::default();
+    imports(node, source, &mut names);
+    let mut found: Vec<(String, String)> = names.0.into_iter().collect();
+    found.sort();
+    found
+}

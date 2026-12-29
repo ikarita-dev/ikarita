@@ -28,7 +28,9 @@ pub(crate) fn items(files: &[(&str, &str)]) -> Vec<String> {
         }
     }
     for entry in &facts.not_looked_for {
-        if let Some(place) = &entry.place {
+        if let Some(place) = &entry.place
+            && entry.text != crate::request::NO_PROGRAM
+        {
             let line = place.line.unwrap_or(0);
             found.push(format!("? {} {}:{line}", entry.text, place.path));
         }

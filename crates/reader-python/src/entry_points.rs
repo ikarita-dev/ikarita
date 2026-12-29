@@ -1,6 +1,6 @@
 use std::collections::{BTreeSet, HashMap};
 
-use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place};
+use ikarita_model::{EntryPoint, Interface, NotLookedFor, Page, PartFact, Place, StableName};
 
 use crate::commands::commands;
 use crate::look::Look;
@@ -8,7 +8,7 @@ use crate::pages::Pages;
 use crate::parts::Parts;
 use crate::paths::Repo;
 use crate::routes::drf::Routers;
-use crate::routes::{Drawn, django, web};
+use crate::routes::{Drawn, Included, Route, django, web};
 use crate::tools::{TOOL, tools};
 
 /// Adds each item one time to its part.
@@ -40,13 +40,13 @@ impl Items<'_> {
 }
 
 /// Adds the routes of the kept files to the parts that answer them (32f);
-/// gives the entries.
+/// gives the entries, and the routes for the path of a request.
 pub(crate) fn add(
     repo: &Repo<'_>,
     look: &Look<'_>,
     kept: &[Vec<&str>],
     parts: &mut Parts,
-) -> Vec<NotLookedFor> {
+) -> (Vec<NotLookedFor>, Vec<(StableName, Route)>, Vec<Included>) {
     let (run, files) = (look.run, look.files);
     let all: Vec<&str> = kept.iter().flatten().copied().collect();
     let mut drawn = Drawn::default();
@@ -74,6 +74,7 @@ pub(crate) fn add(
         parts: &mut parts.list,
         seen: BTreeSet::new(),
     };
+    let mut routes = Vec::new();
     for route in drawn.routes {
         let part = of_file.get(&route.place.path).map(|name| name.as_str());
         items.entry_point(
@@ -83,8 +84,13 @@ pub(crate) fn add(
                 interface: Interface::Rest,
                 label: format!("{} {}", route.method, route.path),
                 pattern: route.pattern.to_owned(),
-                place: route.place,
+                place: route.place.clone(),
             },
+        );
+        routes.extend(
+            of_file
+                .get(&route.place.path)
+                .map(|name| (name.clone(), route)),
         );
     }
     let found = tools(look, &all);
@@ -131,5 +137,5 @@ pub(crate) fn add(
             }
         }
     }
-    list.into_iter().collect()
+    (list.into_iter().collect(), routes, drawn.included)
 }

@@ -38,7 +38,7 @@ None.
 - [crate `ikarita-reader-go`](ikarita-reader-go.md) · exact · Cargo dependency, `use` line, path in the code, and 35 relations of parts inside · [`crates/reader-go/Cargo.toml:11`](../../../crates/reader-go/Cargo.toml#L11)
 - [crate `ikarita-reader-js`](ikarita-reader-js.md) · exact · Cargo dependency, `use` line, path in the code, and 39 relations of parts inside · [`crates/reader-js/Cargo.toml:12`](../../../crates/reader-js/Cargo.toml#L12)
 - [crate `ikarita-reader-php`](ikarita-reader-php.md) · exact · Cargo dependency, `use` line, path in the code, and 58 relations of parts inside · [`crates/reader-php/Cargo.toml:12`](../../../crates/reader-php/Cargo.toml#L12)
-- [crate `ikarita-reader-python`](ikarita-reader-python.md) · exact · Cargo dependency, `use` line, path in the code, and 38 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
+- [crate `ikarita-reader-python`](ikarita-reader-python.md) · exact · Cargo dependency, `use` line, path in the code, and 45 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 - [crate `ikarita-reader-ruby`](ikarita-reader-ruby.md) · exact · Cargo dependency, `use` line, path in the code, and 49 relations of parts inside · [`crates/reader-ruby/Cargo.toml:12`](../../../crates/reader-ruby/Cargo.toml#L12)
 - [crate `ikarita-reader-rust`](ikarita-reader-rust.md) · exact · Cargo dependency, `use` line, path in the code, and 60 relations of parts inside · [`crates/reader-rust/Cargo.toml:11`](../../../crates/reader-rust/Cargo.toml#L11)
 - [crate `ikarita-reader-wrangler`](ikarita-reader-wrangler.md) · exact · Cargo dependency, `use` line, path in the code, and 9 relations of parts inside · [`crates/reader-wrangler/Cargo.toml:12`](../../../crates/reader-wrangler/Cargo.toml#L12)
@@ -54,7 +54,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 31 parts inside, 9 related parts outside and 88 relations.
+This part has 31 parts inside, 9 related parts outside and 89 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -74,7 +74,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-model::page_files`](ikarita-model/page_files.md) · The files that a page asks from its own site (33d, "The templates and the scripts"): the scripts and the styles of a static folder. · uses 3, used by 2
 - [module `ikarita-model::pattern`](ikarita-model/pattern.md) · The part of the boundary of a pattern (03c) that does not depend on the syntax tree of a reader: what a pattern gives, one item that it finds, and the budget that keeps its work linear on hostile input. · uses 2, used by 0
 - [module `ikarita-model::route`](ikarita-model/route.md) · The match of a path with a route (22c, "The match of a path"): segment by segment, with the dynamic and the catch-all segments of the frameworks, and an open path whose end is not known. · uses 0, used by 0
-- [module `ikarita-model::sql`](ikarita-model/sql.md) · The tables of an SQL text (33d, "The tables"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes. · uses 1, used by 3
+- [module `ikarita-model::sql`](ikarita-model/sql.md) · The tables of an SQL text (33d, "The tables"): the names that a statement reads and writes, and the tables that `CREATE TABLE` makes. · uses 1, used by 4
 - [module `ikarita-model::stack`](ikarita-model/stack.md) · The thread with a large stack on which a reader parses and walks its files (04b, 05a). · uses 1, used by 0
 - [module `ikarita-model::unread`](ikarita-model/unread.md) · Says which file could not be read, at which line and why. · uses 0, used by 0
 

@@ -31,15 +31,16 @@ None.
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/routes/starts.rs:5`](../../../../crates/reader-python/src/routes/starts.rs#L5)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · 2 relations of parts inside · [`crates/reader-python/src/routes/django.rs:13`](../../../../crates/reader-python/src/routes/django.rs#L13)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::commands`](commands.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/commands/graph.rs:5`](../../../../crates/reader-python/src/commands/graph.rs#L5)
 - [module `ikarita-reader-python::entry_points`](entry_points.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/entry_points.rs:11`](../../../../crates/reader-python/src/entry_points.rs#L11)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/pages.rs:11`](../../../../crates/reader-python/src/pages.rs#L11)
+- [module `ikarita-reader-python::request`](request.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-python/src/request.rs:25`](../../../../crates/reader-python/src/request.rs#L25)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Neighbours
 
@@ -47,7 +48,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 7 parts inside, 9 related parts outside and 38 relations.
+This part has 7 parts inside, 10 related parts outside and 39 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -67,4 +68,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-python::routes::answers`](routes/answers.md) · Finds the methods of one route and the function or the class that answers it. · uses 4, used by 2
 - [module `ikarita-reader-python::routes::rules`](routes/rules.md) · Turns the regular expression of an address into a path that a person can read. · uses 0, used by 2
 - [module `ikarita-reader-python::routes::starts`](routes/starts.md) · Finds the files where the routes of a Django app start. · uses 4, used by 1
-- [module `ikarita-reader-python::routes::web`](routes/web.md) · Draws the routes of FastAPI and Flask, with the prefix of each router and blueprint. · uses 5, used by 4
+- [module `ikarita-reader-python::routes::web`](routes/web.md) · Draws the routes of FastAPI and Flask, with the prefix of each router and blueprint. · uses 5, used by 5

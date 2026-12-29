@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Walks the lists of routes of Django and gives each address to its view.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit d2137df.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit d2137df. The code changed after this text.
 
 ## Entry points and pages
 

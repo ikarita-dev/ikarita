@@ -122,7 +122,7 @@ impl<'r> Search<'r> {
 
     /// The file that defines a name of the file `path`; `None` when the
     /// file does not have the name.
-    fn name(&self, app: usize, path: &str, name: &str, step: usize) -> Option<Spot> {
+    pub(crate) fn name(&self, app: usize, path: &str, name: &str, step: usize) -> Option<Spot> {
         let key = (path.to_owned(), name.to_owned());
         if let Some(found) = self.memory.borrow().get(&key) {
             return found.clone();

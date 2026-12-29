@@ -28,7 +28,7 @@ None.
 - [module `ikarita-reader-python::apps`](apps.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/keep.rs:5`](../../../../crates/reader-python/src/keep.rs#L5)
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/keep.rs:7`](../../../../crates/reader-python/src/keep.rs#L7)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
@@ -38,7 +38,7 @@ Indirect: 3 more parts, through the parts above.
 - [module `ikarita-reader-python::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/reads.rs:5`](../../../../crates/reader-python/src/reads.rs#L5)
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:6`](../../../../crates/reader-python/src/run.rs#L6)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 

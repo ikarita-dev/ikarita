@@ -16,7 +16,7 @@ x-ikarita-format: "1"
 
 > Draws the routes that the routers of Django REST framework make from the view sets.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit d2137df.
+Written by claude-code/claude-opus-5-6 on 2026-12-24, for commit d2137df. The code changed after this text.
 
 ## Entry points and pages
 

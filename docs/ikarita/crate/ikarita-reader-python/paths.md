@@ -41,6 +41,7 @@ None.
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line · [`crates/reader-python/src/parse.rs:9`](../../../../crates/reader-python/src/parse.rs#L9)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/parts.rs:13`](../../../../crates/reader-python/src/parts.rs#L13)
 - [module `ikarita-reader-python::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/reads.rs:8`](../../../../crates/reader-python/src/reads.rs#L8)
+- [module `ikarita-reader-python::request`](request.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/programs.rs:8`](../../../../crates/reader-python/src/request/programs.rs#L8)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:6`](../../../../crates/reader-python/src/resolve.rs#L6)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/routes/starts.rs:5`](../../../../crates/reader-python/src/routes/starts.rs#L5)
 - [module `ikarita-reader-python::run`](run.md) · approximate · `use` line · [`crates/reader-python/src/run.rs:8`](../../../../crates/reader-python/src/run.rs#L8)

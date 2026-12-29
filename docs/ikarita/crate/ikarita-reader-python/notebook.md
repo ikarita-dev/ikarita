@@ -27,13 +27,13 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/notebook.rs:1`](../../../../crates/reader-python/src/notebook.rs#L1)
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line · [`crates/reader-python/src/notebook.rs:5`](../../../../crates/reader-python/src/notebook.rs#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse.rs:8`](../../../../crates/reader-python/src/parse.rs#L8)
 
-Indirect: 24 more parts, through the parts above.
+Indirect: 25 more parts, through the parts above.
 
 ## Neighbours
 

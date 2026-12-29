@@ -146,7 +146,7 @@ fn register(walk: &mut Walk<'_, '_, '_>, one: &Registered<'_>, prefix: &str, sla
         let whole = format!("{}{}{slash}", list.trim_end_matches('/'), route.path);
         let methods = std::slice::from_ref(&route.method);
         walk.drawn
-            .route(walk.app, DRF, methods, &whole, &route.place);
+            .route(walk.app, DRF, methods, &whole, &route.place, None);
     }
 }
 

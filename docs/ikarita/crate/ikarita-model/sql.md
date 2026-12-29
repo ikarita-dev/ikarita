@@ -30,6 +30,7 @@ None.
 
 - [crate `ikarita-reader-go`](../ikarita-reader-go.md) · approximate · 3 relations of parts inside · [`crates/reader-go/src/request/outline/expr.rs:38`](../../../../crates/reader-go/src/request/outline/expr.rs#L38)
 - [crate `ikarita-reader-php`](../ikarita-reader-php.md) · approximate · 1 relation of a part inside · [`crates/reader-php/src/request/schema.rs:8`](../../../../crates/reader-php/src/request/schema.rs#L8)
+- [crate `ikarita-reader-python`](../ikarita-reader-python.md) · approximate · 3 relations of parts inside · [`crates/reader-python/src/request.rs:9`](../../../../crates/reader-python/src/request.rs#L9)
 - [crate `ikarita-reader-rust`](../ikarita-reader-rust.md) · approximate · 6 relations of parts inside · [`crates/reader-rust/src/request/follow/values.rs:15`](../../../../crates/reader-rust/src/request/follow/values.rs#L15)
 
 ## Neighbours
@@ -38,11 +39,13 @@ None.
 flowchart TB
   crate__ikarita_reader_go("crate ikarita-reader-go · library"):::outside
   crate__ikarita_reader_php("crate ikarita-reader-php · library"):::outside
+  crate__ikarita_reader_python("crate ikarita-reader-python · library"):::outside
   crate__ikarita_reader_rust("crate ikarita-reader-rust · library"):::outside
   crate__ikarita_model__repo_Upath["module repo_path"]
   crate__ikarita_model__sql["module sql"]:::this
   crate__ikarita_reader_go -.-> crate__ikarita_model__sql
   crate__ikarita_reader_php -.-> crate__ikarita_model__sql
+  crate__ikarita_reader_python -.-> crate__ikarita_model__sql
   crate__ikarita_reader_rust -.-> crate__ikarita_model__sql
   crate__ikarita_model__sql -.-> crate__ikarita_model__repo_Upath
   classDef this stroke-width:3px

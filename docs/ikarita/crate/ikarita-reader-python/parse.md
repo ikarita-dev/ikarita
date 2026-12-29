@@ -27,6 +27,9 @@ None.
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-python/src/parse.rs:4`](../../../../crates/reader-python/src/parse.rs#L4)
 - [module `ikarita-reader-python::notebook`](notebook.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse.rs:8`](../../../../crates/reader-python/src/parse.rs#L8)
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/parse.rs:9`](../../../../crates/reader-python/src/parse.rs#L9)
+- [module `ikarita-reader-python::request`](request.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/parse.rs:10`](../../../../crates/reader-python/src/parse.rs#L10)
+
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
@@ -42,6 +45,7 @@ None.
 - [module `ikarita-reader-python::notebook`](notebook.md) · approximate · `use` line · [`crates/reader-python/src/notebook.rs:5`](../../../../crates/reader-python/src/notebook.rs#L5)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:7`](../../../../crates/reader-python/src/pages.rs#L7)
 - [module `ikarita-reader-python::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/reads.rs:7`](../../../../crates/reader-python/src/reads.rs#L7)
+- [module `ikarita-reader-python::request`](request.md) · approximate · 3 relations of parts inside · [`crates/reader-python/src/request/outline/body.rs:6`](../../../../crates/reader-python/src/request/outline/body.rs#L6)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-python/src/routes.rs:7`](../../../../crates/reader-python/src/routes.rs#L7)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:13`](../../../../crates/reader-python/src/services.rs#L13)
@@ -58,7 +62,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 23 parts inside, 2 related parts outside and 60 relations.
+This part has 23 parts inside, 3 related parts outside and 61 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,7 +77,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 2
 
 - [module `ikarita-reader-python::parse::top`](parse/top.md) · Finds the names that a file gives at its top level, and says if an __init__.py only repeats names of other files. · uses 6, used by 1
-- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 16, used by 4
+- [module `ikarita-reader-python::parse::walk`](parse/walk.md) · Visits each node of a parsed file one time and collects its facts. · uses 17, used by 4
 
 ### Row 3
 

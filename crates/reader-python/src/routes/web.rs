@@ -2,8 +2,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{NotLookedFor, Place};
 
-use super::Drawn;
 use super::answers::answers;
+use super::{Added, Drawn, Included};
 use crate::entries::{NOT_ON_MAP, PATH_NOT_FIXED, entry};
 use crate::look::{Look, Object};
 use crate::parse::{Act, Call, Expr, HOLE};
@@ -230,6 +230,10 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
                 if child == parent {
                     continue;
                 }
+                drawn.included.push(Included {
+                    router: child.clone(),
+                    call: added_to(parent, path, call),
+                });
                 graph.links.entry(child.clone()).or_default().push(Link {
                     parent: parent.clone(),
                     prefix: prefix.map(|prefix| look.text(path, prefix, call.line)),
@@ -268,6 +272,7 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
                 continue;
             }
             let app = look.app(path);
+            let to = added_to(&object, path, call);
             for start in &starts {
                 let mut whole = kind.join(start, &rule);
                 if !whole.starts_with('/') {
@@ -275,10 +280,19 @@ pub(crate) fn draw(look: &Look<'_>, kept: &[&str], drawn: &mut Drawn) {
                 }
                 for (method, place) in &answers {
                     let methods = std::slice::from_ref(method);
-                    drawn.route(app, kind.pattern(), methods, &whole, place);
+                    drawn.route(app, kind.pattern(), methods, &whole, place, Some(&to));
                 }
             }
         }
+    }
+}
+
+fn added_to(to: &Object, path: &str, call: &Call) -> Added {
+    Added {
+        to: to.clone(),
+        name: call.object().to_owned(),
+        path: path.to_owned(),
+        line: call.line,
     }
 }
 

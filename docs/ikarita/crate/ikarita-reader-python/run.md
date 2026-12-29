@@ -31,12 +31,12 @@ None.
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/run.rs:8`](../../../../crates/reader-python/src/run.rs#L8)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/run.rs:9`](../../../../crates/reader-python/src/run.rs#L9)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::databases`](databases.md) · approximate · `use` line · [`crates/reader-python/src/databases.rs:9`](../../../../crates/reader-python/src/databases.rs#L9)
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:17`](../../../../crates/reader-python/src/facts.rs#L17)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:18`](../../../../crates/reader-python/src/facts.rs#L18)
 - [module `ikarita-reader-python::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/lines.rs:11`](../../../../crates/reader-python/src/lines.rs#L11)
 - [module `ikarita-reader-python::look`](look.md) · approximate · `use` line · [`crates/reader-python/src/look.rs:6`](../../../../crates/reader-python/src/look.rs#L6)
 - [module `ikarita-reader-python::parts`](parts.md) · approximate · `use` line · [`crates/reader-python/src/parts.rs:15`](../../../../crates/reader-python/src/parts.rs#L15)
@@ -44,7 +44,7 @@ Indirect: 2 more parts, through the parts above.
 - [module `ikarita-reader-python::strings`](strings.md) · approximate · `use` line · [`crates/reader-python/src/strings.rs:7`](../../../../crates/reader-python/src/strings.rs#L7)
 - [module `ikarita-reader-python::words`](words.md) · approximate · `use` line · [`crates/reader-python/src/words.rs:9`](../../../../crates/reader-python/src/words.rs#L9)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Neighbours
 

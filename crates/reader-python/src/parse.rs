@@ -7,6 +7,7 @@ use tree_sitter::{Node, Parser, Tree};
 
 use crate::notebook;
 use crate::paths::is_notebook;
+use crate::request::Outline;
 
 mod address;
 mod calls;
@@ -40,7 +41,9 @@ pub(crate) use env::EnvRead;
 pub(crate) use errors::has_error;
 pub(crate) use expr::{Call, Expr, HOLE};
 pub(crate) use jobs::{Planned, Timer};
+pub(crate) use names::imported;
 use nodes::kind;
+pub(crate) use nodes::kind as node_kind;
 pub(crate) use path::FilePath;
 pub(crate) use reads::{FoundRead, ReadFrom};
 pub(crate) use refs::{RefKind, StringRef};
@@ -157,6 +160,9 @@ pub(crate) struct PyFile {
     pub foreign: bool,
     /// True when the file has more references than `REFERENCES`.
     pub over: bool,
+    /// Its functions for the path of a request (33k).
+    #[serde(default)]
+    pub outline: Outline,
 }
 
 /// The parser of the reader; one for each run.
@@ -217,6 +223,7 @@ impl CodeParser for PyParser {
                 settings: Vec::new(),
                 ports: Vec::new(),
                 setup: None,
+                outline: Outline::default(),
                 ..file
             };
         }

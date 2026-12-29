@@ -33,7 +33,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::parse::reads`](reads.md) · approximate · `use` line · [`crates/reader-python/src/parse/reads.rs:4`](../../../../../crates/reader-python/src/parse/reads.rs#L4)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:5`](../../../../../crates/reader-python/src/parse/walk.rs#L5)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line · [`crates/reader-python/src/parse/walk.rs:7`](../../../../../crates/reader-python/src/parse/walk.rs#L7)
 
 Indirect: 6 more parts, through the parts above.
 

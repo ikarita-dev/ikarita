@@ -31,7 +31,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:235`](../../../../../crates/reader-python/src/parse/walk.rs#L235)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · path in the code · [`crates/reader-python/src/parse/walk.rs:240`](../../../../../crates/reader-python/src/parse/walk.rs#L240)
 
 Indirect: 6 more parts, through the parts above.
 

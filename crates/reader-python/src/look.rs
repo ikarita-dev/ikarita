@@ -53,6 +53,12 @@ impl<'r> Look<'r> {
         self.search.find(self.app(path), path, full)
     }
 
+    /// What a name of the file `path` gives: its own item, a module inside
+    /// it, or the item of another file.
+    pub(crate) fn member(&self, path: &str, name: &str) -> Option<Spot> {
+        self.search.name(self.app(path), path, name, 0)
+    }
+
     /// The file and the name of an item that a string of `path` names.
     pub(crate) fn absolute(&self, path: &str, full: &str) -> Option<Spot> {
         self.search.absolute(self.app(path), path, full)

@@ -29,7 +29,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-python::manifest`](../manifest.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/manifest/text.rs:2`](../../../../../crates/reader-python/src/manifest/text.rs#L2)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:15`](../../../../../crates/reader-python/src/parse/walk.rs#L15)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:17`](../../../../../crates/reader-python/src/parse/walk.rs#L17)
 
 Indirect: 6 more parts, through the parts above.
 

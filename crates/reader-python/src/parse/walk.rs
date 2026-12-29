@@ -2,6 +2,8 @@ use std::collections::HashMap;
 
 use tree_sitter::{Node, Tree};
 
+use crate::request::outline;
+
 use super::address::{addresses, is_client};
 use super::collect::Collector;
 use super::errors::errors;
@@ -108,6 +110,9 @@ pub(super) fn facts_of(tree: &Tree, source: &str) -> PyFile {
         &mut walk.file,
     );
     walk.file.quiet &= !partial;
+    if !partial {
+        walk.file.outline = outline(tree, source);
+    }
     walk.file
 }
 

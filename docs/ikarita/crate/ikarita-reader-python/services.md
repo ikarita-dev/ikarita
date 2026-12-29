@@ -35,11 +35,11 @@ None.
 - [module `ikarita-reader-python::paths`](paths.md) · approximate · `use` line · [`crates/reader-python/src/services.rs:15`](../../../../crates/reader-python/src/services.rs#L15)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line · [`crates/reader-python/src/services.rs:16`](../../../../crates/reader-python/src/services.rs#L16)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:18`](../../../../crates/reader-python/src/facts.rs#L18)
+- [module `ikarita-reader-python::facts`](facts.md) · approximate · `use` line · [`crates/reader-python/src/facts.rs:19`](../../../../crates/reader-python/src/facts.rs#L19)
 
 ## Neighbours
 

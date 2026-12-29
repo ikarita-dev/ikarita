@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use ikarita_model::{Budget, NotLookedFor, Place};
 
 use crate::entries::{PACKAGE_ROUTES, PATH_NOT_FIXED, entry};
-use crate::look::Look;
+use crate::look::{Look, Object};
 use crate::parse::{Class, Expr, HOLE};
 
 mod answers;
@@ -25,6 +25,26 @@ pub(crate) struct Route {
     pub pattern: &'static str,
     /// The line of the code that answers it.
     pub place: Place,
+    /// Where the code adds it to an app or to a router (33k).
+    pub added: Option<Added>,
+}
+
+/// One call on an app or on a router: `app.get(…)`, `app.include_router(…)`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Added {
+    /// The app or the router.
+    pub to: Object,
+    /// Its name at the call.
+    pub name: String,
+    pub path: String,
+    pub line: u32,
+}
+
+/// A router that a call puts in an app or in another router.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Included {
+    pub router: Object,
+    pub call: Added,
 }
 
 /// The routes of a run, with one budget for each App.
@@ -32,6 +52,7 @@ pub(crate) struct Route {
 pub(crate) struct Drawn {
     pub routes: Vec<Route>,
     pub entries: Vec<NotLookedFor>,
+    pub included: Vec<Included>,
     pub budgets: BTreeMap<(usize, &'static str), Budget>,
 }
 
@@ -57,6 +78,7 @@ impl Drawn {
         methods: &[String],
         path: &str,
         place: &Place,
+        added: Option<&Added>,
     ) {
         for method in methods {
             let cost = method.len() + path.len() + 1;
@@ -68,6 +90,7 @@ impl Drawn {
                 path: path.to_owned(),
                 pattern,
                 place: place.clone(),
+                added: added.cloned(),
             });
         }
     }

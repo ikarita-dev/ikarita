@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-python::parse::collect`](collect.md) · approximate · `use` line · [`crates/reader-python/src/parse/collect.rs:5`](../../../../../crates/reader-python/src/parse/collect.rs#L5)
 - [module `ikarita-reader-python::parse::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/parse/names.rs:5`](../../../../../crates/reader-python/src/parse/names.rs#L5)
 - [module `ikarita-reader-python::parse::returns`](returns.md) · approximate · `use` line · [`crates/reader-python/src/parse/returns.rs:4`](../../../../../crates/reader-python/src/parse/returns.rs#L4)
-- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:9`](../../../../../crates/reader-python/src/parse/walk.rs#L9)
+- [module `ikarita-reader-python::parse::walk`](walk.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/parse/walk.rs:11`](../../../../../crates/reader-python/src/parse/walk.rs#L11)
 
 Indirect: 14 more parts, through the parts above.
 

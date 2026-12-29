@@ -192,7 +192,8 @@ impl Walk<'_, '_, '_> {
                     let path = format!("/{whole}");
                     for (method, place) in answers {
                         let methods = [method];
-                        self.drawn.route(self.app, DJANGO, &methods, &path, &place);
+                        self.drawn
+                            .route(self.app, DJANGO, &methods, &path, &place, None);
                     }
                 }
                 View::Nothing => {}
@@ -250,7 +251,8 @@ impl Walk<'_, '_, '_> {
         let path = format!("/{}*", at.prefix);
         let place = at.place();
         let any = ["ANY".to_owned()];
-        self.drawn.route(self.app, DJANGO, &any, &path, &place);
+        self.drawn
+            .route(self.app, DJANGO, &any, &path, &place, None);
     }
 }
 

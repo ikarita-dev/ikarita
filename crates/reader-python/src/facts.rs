@@ -13,12 +13,16 @@ use crate::look::Look;
 use crate::parts::{name, parts};
 use crate::paths::{Repo, is_code};
 use crate::reads;
+use crate::request::{self, request_facts};
 use crate::resolve::{Modules, Search};
 use crate::run::{Run, packages};
 use crate::services::services;
 
 /// The most kept code files of a repository (32e).
 pub(crate) const FILES: usize = 20_000;
+
+/// The largest file with SQL or with a command that the reader opens.
+const TEXT: usize = 4 << 20;
 
 /// The facts of a run.
 pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts, ReaderError> {
@@ -37,7 +41,22 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         files,
         run,
     };
-    list.extend(entry_points::add(repo, &look, &kept, &mut parts));
+    let (entries, routes, included) = entry_points::add(repo, &look, &kept, &mut parts);
+    list.extend(entries);
+    let all: Vec<&str> = kept.iter().flatten().copied().collect();
+    let read = |path: &str| String::from_utf8(files.bytes(path, TEXT).ok()?).ok();
+    let request = request_facts(
+        &look,
+        &all,
+        &routes,
+        &included,
+        &request::Files {
+            all: repo.files,
+            read: &read,
+        },
+        &|path| name(&PYTHON_APP, &run.apps.list[run.plan.get(path)?.app].folder).ok(),
+    );
+    list.extend(request.entries);
     let jobs = jobs(&look, &kept, &parts)?;
     list.extend(jobs.entries);
     let mut found = Vec::new();
@@ -121,6 +140,14 @@ pub(crate) fn facts(repo: &Repo<'_>, run: &Run, files: &PyFiles) -> Result<Facts
         listens: services.listens,
         not_owned,
         not_looked_for: list,
+        can_reach: !request.starts.is_empty(),
+        starts: request.starts,
+        ways_in: request.ways_in,
+        steps: request.steps,
+        tables: request.tables,
+        open_queries: request.open_queries,
+        tables_made: request.tables_made,
+        functions: request.functions,
         ..Facts::default()
     };
     facts.sort();
