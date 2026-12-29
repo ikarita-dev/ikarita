@@ -2,10 +2,12 @@
 
 ## 2026-12-29
 
+- The release `0.1.0-alpha.53` is published at 16:17 (run 52467153911, the tag on 62527221d): a shared map works on a phone. A test on a real phone is still open.
+- The owner said "Go ahead" to the link to the map in the comment of a pull request, off at the start (D1121).
 - The release `0.1.0-alpha.54` is prepared on `release/0.1.0-alpha.54`: the link to the map in the comment of a pull request ([37a](/spec/37a-pull-request-comment.md), D1121 to D1124) and the change that stands out ([38a](/spec/38a-only-the-change.md), D1125, D1126). Nothing is published.
 - In the view Change, everything that did not change is pale ([38a](/spec/38a-only-the-change.md), D1125, D1126, I43), on `feat/show-change`: the strength 0.6, no box moves, and there is no button. Nothing is published.
 - The comment of a pull request can have a link to the map ([37a](/spec/37a-pull-request-comment.md), [37b](/spec/37b-comment-command.md), D1121 to D1124, I42), on `feat/comment-link`: off at the start, `ikarita comment --on --link` turns it on. Nothing is published, and no link was made on GitHub.
-- The owner confirmed the phone layout (D1116 to D1120).
+- The owner accepted the phone layout from the pictures (D1116 to D1120).
 - The lost tap of CI run 52445360217 has a known cause: Chromium on Linux gives no click for a tap soon after a move of the map. Run 52451953489 measured it: no click at 20 and 51 ms after a slow move, and none from 20 to 600 ms after a fast one; the second tap always worked. The page now takes the moves of a finger from the browser ([12h](/spec/12h-page-narrow.md)). Run 52456585115 confirmed it on Linux: a click at each gap from 20 to 600 ms, slow and fast; with `preventDefault` only at the end of the touch, none at 20 and 50 ms after a slow move and none after a fast one. No real Android phone was measured.
 - The second try to install a browser in CI waits for the packages of the first one ([16b](/spec/16b-tests-release.md)). The limit of 5 minutes ended `npx` but not `apt-get`, which held the lock, so the second try failed at once (run 52435227463).
 - The release `0.1.0-alpha.53` is prepared on `release/0.1.0-alpha.53`: a layout for a phone ([12h](/spec/12h-page-narrow.md), D1116 to D1120) and the button of a folder ([12e](/spec/12e-page-card.md), D1115). Nothing is published.

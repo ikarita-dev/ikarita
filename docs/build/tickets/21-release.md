@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:48:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T16:35:23+09:00" }
 ---
 
 ## Question
@@ -881,13 +881,16 @@ snapshot version 21. The page code has 223 929 of 224 000 bytes, and the two fil
 maps of the page Examples use the view of this version. Six pictures of the site still show the view Change with
 strong boxes: `app-changes`, `app-changes-full`, `change`, `why`, `next-change` and `rails-change`.
 
-The release `0.1.0-alpha.53` is prepared on `release/0.1.0-alpha.53`, on 2026-12-29; nothing is published, and the
-owner has not accepted the pictures of the phone. The page has a layout for a window under 1024 px
-([12h](/spec/12h-page-narrow.md), D1116 to D1120), and the button in the card of a folder leads to the folder
-([12e](/spec/12e-page-card.md), D1115). The release adds no crate. The map data keeps format 10 and the snapshot
-version 21. The page code has 223 955 of 224 000 bytes, and the two files of the phone 11 999 of 12 000. The first
-picture takes 280 ms, and 278 ms in `0.1.0-alpha.52` in the same run. The maps of the page Examples use the view
-of this version.
+The release `0.1.0-alpha.53` is published on 2026-12-29 at 16:17 (run 52467153911, the tag on 62527221d). The CI of
+`development` (run 52456585115) passed. The CI of `main` (run 52460496124) passed at the second try: at the first,
+`test (macos-15)` got no machine. Before, three rounds of `development` were red on the lost tap (runs 52435227463,
+52445360217 and 52451953489), and the third one measured the cause ([12h](/spec/12h-page-narrow.md)). The live site was
+checked at 390 px in Chromium and WebKit: the five example maps open, and a tap opens the panel of a box. In Chromium a
+tap directly after a fast swipe opens it too. The owner accepted the phone layout from the pictures; a test on a real
+phone is still open. The page has a layout for a window under 1024 px (D1116 to D1120), and the button in the card of a
+folder leads to the folder ([12e](/spec/12e-page-card.md), D1115). The release adds no crate. The map data keeps format
+10 and the snapshot version 21. The page code has 223 955 of 224 000 bytes, and the two files of the phone 11 995 of
+12 000. The maps of the page Examples use the view of this version.
 
 The release `0.1.0-alpha.52` is published on 2026-12-29 at 09:56 (run 52415156729, the tag on 223fc86c9). The run
 passed at the second try: at the first, GitHub had no Mac for one build. The CI of `development` (run 52405759804)
