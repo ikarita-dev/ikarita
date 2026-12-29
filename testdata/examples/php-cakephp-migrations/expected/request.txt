@@ -1,0 +1,15 @@
+# Written by hand from the code in repo/, before the program ran.
+
+ANY /
+  answer src/Controller/SongsController.php index
+  read songs
+
+ANY /concerts/{id}
+  answer src/Controller/ConcertsController.php view
+  read concerts
+  read songs
+
+ANY /concerts/{id}/cancel
+  answer src/Controller/ConcertsController.php cancel
+  read concerts
+  write concerts

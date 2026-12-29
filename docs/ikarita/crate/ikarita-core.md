@@ -34,7 +34,7 @@ Indirect: 1 more part, through the parts above.
 ## Used by
 
 - [crate `ikarita`](ikarita.md) · exact · Cargo dependency, and 56 relations of parts inside · [`Cargo.toml:87`](../../../Cargo.toml#L87)
-- [crate `xtask`](xtask.md) · exact · Cargo dependency, and 1 relation of a part inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
+- [crate `xtask`](xtask.md) · exact · Cargo dependency, and 2 relations of parts inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
 
 ## Neighbours
 
@@ -112,7 +112,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 9
 
 - [module `ikarita-core::code_text`](ikarita-core/code_text.md) · The text of the code of a file for its hash (29a, "The hash of the code"; D595): the text without its comments, without the empty lines and without the spaces at the end of a line. · uses 1, used by 2
-- [module `ikarita-core::frameworks`](ikarita-core/frameworks.md) · Says which frameworks the map follows from a request to the tables, and what stays out for each one. · uses 2, used by 1
+- [module `ikarita-core::frameworks`](ikarita-core/frameworks.md) · Has the table of what the map gives for each framework, with the example repositories that prove it. · uses 2, used by 1
 - [module `ikarita-core::hash`](ikarita-core/hash.md) · The hashes of the content of a part (07a, D34, D44): the lines of a file, the hash of a file, the oid of a Git LFS pointer and the hash of a span. · uses 0, used by 3
 - [module `ikarita-core::hosted`](ikarita-core/hosted.md) · The join of the Apps that only build the code of an App of another reader (27a, "One box for a Rails app"; D423): the JavaScript of a Rails app sits inside the Rails app. · uses 2, used by 2
 - [module `ikarita-core::local`](ikarita-core/local.md) · The line from a local address to a program of the repository (27c, "Local addresses", D441): a string `http://127.0.0.1:<port>` or `http://localhost:<port>` of the code reaches the one program whose start script listens on that port. · uses 2, used by 1

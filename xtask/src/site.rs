@@ -19,6 +19,8 @@
 //! - Each page of the Docs gets the menu of its groups (`{{DOCS_MENU}}`),
 //!   and the first one the list of all pages (`{{DOCS_GROUPS}}`), from
 //!   `site/docs.rs`.
+//! - `{{FRAMEWORKS}}` and `{{FRAMEWORKS_SHORT}}` are the tables of the frameworks,
+//!   from the code (39b);
 //! - `{{GENERAL_LIMITS}}` is the list of what each map does not look for,
 //!   from the core, and `{{SERVICES}}` the number of services and
 //!   databases of the catalog.
@@ -48,6 +50,7 @@ use ikarita_view::{data_block, named, service};
 use crate::error::Error;
 
 mod docs;
+mod frameworks;
 mod guide;
 pub mod projects;
 
@@ -184,10 +187,12 @@ fn page(root: &Path, version: &str, source: &str, door: Door) -> Result<String, 
     text = match door {
         Door::Guide(name) => text
             .replace("{{GUIDE_MENU}}", &guide_menu(name))
-            .replace("{{GUIDE_NEXT}}", &guide_next(name)),
+            .replace("{{GUIDE_NEXT}}", &guide_next(name))
+            .replace("{{FRAMEWORKS_SHORT}}", &frameworks::short_table()),
         Door::Docs(name) => text
             .replace("{{DOCS_MENU}}", &docs_menu(name))
             .replace("{{DOCS_GROUPS}}", &docs_groups())
+            .replace("{{FRAMEWORKS}}", &frameworks::table())
             .replace("{{GENERAL_LIMITS}}", &general_limits())
             .replace("{{SERVICES}}", &catalog().targets().len().to_string()),
         Door::None => text,

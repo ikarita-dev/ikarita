@@ -94,9 +94,13 @@ fn compare(name: &str) {
 #[test]
 fn each_request_of_the_cakephp_example_reaches_what_a_person_found_in_the_code() {
     compare("php-cakephp-workshop");
+    compare("php-cakephp-migrations-before");
+    compare("php-cakephp-migrations");
 }
 
 #[test]
 fn each_request_of_the_laravel_example_reaches_what_a_person_found_in_the_code() {
     compare("php-laravel-theatre");
+    compare("php-laravel-migrations-before");
+    compare("php-laravel-migrations");
 }

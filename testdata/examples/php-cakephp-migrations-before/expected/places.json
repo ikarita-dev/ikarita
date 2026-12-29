@@ -1,0 +1,1126 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 495,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 434.8,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 300.8,
+        "height": 28,
+        "text": "php-cakephp-migrations-before · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 122.3,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        }
+      ],
+      "contains": "M247.4 64C247.4 95 194.4 95 194.4 126L194.4 142L194.4 148",
+      "boxes": [
+        {
+          "part": "php-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 145.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 145.4,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-app:.",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M247.4 298L247.4 345",
+          "arrow": {
+            "x": 247.4,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "config-folder:config",
+      "width": 433,
+      "height": 480,
+      "rowCount": 4,
+      "frame": {
+        "x": 45.9,
+        "y": 134,
+        "width": 341.2,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 59.9,
+        "y": 148,
+        "width": 207.2,
+        "height": 28,
+        "text": "settings config · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 30,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "config-folder:config",
+          "text": "config",
+          "x": 314.2,
+          "y": 30,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M358.6 64C358.6 95 163.5 95 163.5 126L163.5 142L163.5 148",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 114.5,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 130.5,
+          "y": 396,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src",
+          "removed": false,
+          "path": "M216.5 298L216.5 318L216.5 334L216.5 389",
+          "arrow": {
+            "x": 216.5,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-app:.",
+      "width": 1140,
+      "height": 732,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 1032,
+        "height": 468,
+        "heightNow": 468
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "CakePHP app choir · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 465.9,
+          "y": 24,
+          "width": 268.2,
+          "height": 34
+        }
+      ],
+      "contains": "M600 58V84",
+      "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 276,
+          "height": 192,
+          "look": "frame",
+          "name": "config/"
+        },
+        {
+          "part": "route-file:config/routes.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 180,
+          "width": 228,
+          "height": 96,
+          "look": "large",
+          "name": "routes.php",
+          "text": "3 URLs"
+        },
+        {
+          "part": "php-folder:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 444,
+          "y": 132,
+          "width": 312,
+          "height": 372,
+          "look": "frame",
+          "name": "src/"
+        },
+        {
+          "part": "php-folder:src/Controller",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 468,
+          "y": 180,
+          "width": 264,
+          "height": 96,
+          "look": "large",
+          "name": "Controller/",
+          "text": "2 files for 3 URLs"
+        },
+        {
+          "part": "php-file:src/Application.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 309,
+          "width": 168,
+          "height": 30,
+          "look": "small",
+          "name": "Application.php"
+        },
+        {
+          "part": "php-folder:src/Model",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 468,
+          "y": 384,
+          "width": 264,
+          "height": 96,
+          "look": "large",
+          "name": "Model/",
+          "text": "2 tables: concerts, songs"
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 816,
+          "y": 132,
+          "width": 264,
+          "height": 132,
+          "look": "frame",
+          "name": "templates/"
+        },
+        {
+          "part": "template-folder:templates/Concerts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 177,
+          "width": 216,
+          "height": 30,
+          "look": "small",
+          "name": "Concerts/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:templates/Songs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 213,
+          "width": 216,
+          "height": 30,
+          "look": "small",
+          "name": "Songs/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 492,
+          "y": 612,
+          "width": 204,
+          "height": 96,
+          "text": "2 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M528 276L528 377",
+          "arrow": {
+            "x": 528,
+            "y": 384,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 490,
+            "y": 334
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M732 228L809 228",
+          "arrow": {
+            "x": 816,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 762,
+            "y": 219
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Concerts",
+          "removed": false,
+          "path": "M732 204L833 204",
+          "arrow": {
+            "x": 840,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Songs",
+          "removed": false,
+          "path": "M732 240L833 240",
+          "arrow": {
+            "x": 840,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M600 480L600 605",
+          "arrow": {
+            "x": 600,
+            "y": 612,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 608,
+            "y": 544
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src/Controller",
+          "removed": false,
+          "path": "M360 228L461 228",
+          "arrow": {
+            "x": 468,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 399,
+            "y": 219
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "config-folder:config",
+          "text": "app.php",
+          "note": "chooses MySQL",
+          "x": 132,
+          "y": 288,
+          "width": 228
+        }
+      ],
+      "request": {
+        "path": "M12 228L125 228",
+        "arrow": {
+          "x": 132,
+          "y": 228,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 219
+        }
+      },
+      "quiet": {
+        "width": 264,
+        "boxes": [
+          [
+            "bin",
+            816,
+            312
+          ]
+        ]
+      }
+    },
+    {
+      "open": "php-folder:src",
+      "width": 582,
+      "height": 738,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 171.2,
+        "height": 28,
+        "text": "folder src · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 112.9,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 397.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M433.1 64C433.1 87 394 87 394 110L394 180C394 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 205,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Application.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Controller",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Model",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 189,
+          "y": 460,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 97.9,
+          "y": 654,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 303.9,
+          "y": 654,
+          "width": 180.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "config-folder:config",
+          "to": "php-folder:src/Controller",
+          "removed": false,
+          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M371.2 406C371.2 429.5 291 429.5 291 453",
+          "arrow": {
+            "x": 291,
+            "y": 460,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M448.8 406C448.8 429 410 429 410 452L410 564L410 576L410 592C410 619.5 394 619.5 394 647",
+          "arrow": {
+            "x": 394,
+            "y": 654,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M291 556L291 576L291 592C291 619.5 183.9 619.5 183.9 647",
+          "arrow": {
+            "x": 183.9,
+            "y": 654,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Controller",
+      "width": 820,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 760,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 308,
+        "height": 28,
+        "text": "CakePHP controllers Controller · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 154.9,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 439.1,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 545.1,
+          "y": 30,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M605.1 64C605.1 87 513 87 513 110L513 180C513 207 198 207 198 234L198 250L198 256",
+      "boxes": [
+        {
+          "part": "config-folder:config",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Controller/ConcertsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Controller/SongsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-folder:src/Model",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 216.9,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 422.9,
+          "y": 504,
+          "width": 180.2,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "config-folder:config",
+          "to": "php-file:src/Controller/ConcertsController.php",
+          "removed": false,
+          "path": "M377.3 172C377.3 203 410 203 410 234L410 250L410 248L410 292L410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "config-folder:config",
+          "to": "php-file:src/Controller/SongsController.php",
+          "removed": false,
+          "path": "M442.7 172C442.7 203 579 203 579 234L579 250L579 248L579 292C579 297.5 648 297.5 648 303",
+          "arrow": {
+            "x": 648,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/ConcertsController.php",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M371.2 406L371.2 426L371.2 442C371.2 469.5 270.2 469.5 270.2 497",
+          "arrow": {
+            "x": 270.2,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/ConcertsController.php",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M448.8 406L448.8 426L448.8 442C448.8 469.5 478.8 469.5 478.8 497",
+          "arrow": {
+            "x": 478.8,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/SongsController.php",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M609.2 406L609.2 426L609.2 442C609.2 469.5 335.6 469.5 335.6 497",
+          "arrow": {
+            "x": 335.6,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/SongsController.php",
+          "to": "template-folder:templates",
+          "removed": false,
+          "path": "M686.8 406L686.8 426L686.8 442C686.8 469.5 547.2 469.5 547.2 497",
+          "arrow": {
+            "x": 547.2,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Model",
+      "width": 532,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 105.8,
+        "y": 242,
+        "width": 319.6,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 119.8,
+        "y": 256,
+        "width": 185.6,
+        "height": 28,
+        "text": "folder Model · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 30,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 314.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Model",
+          "text": "Model",
+          "x": 420.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M460.7 64C460.7 87 382.8 87 382.8 110L382.8 180C382.8 207 212.6 207 212.6 234L212.6 250L212.6 256",
+      "boxes": [
+        {
+          "part": "php-folder:src/Controller",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 165.4,
+          "y": 118,
+          "width": 200.4,
+          "height": 54
+        },
+        {
+          "part": "php-folder:src/Model/Table",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 163.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 179.6,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M265.6 172C265.6 203 322.4 203 322.4 234L322.4 250L322.4 248L322.4 292C322.4 297.5 265.6 297.5 265.6 303",
+          "arrow": {
+            "x": 265.6,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Model/Table",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M265.6 406L265.6 426L265.6 442L265.6 497",
+          "arrow": {
+            "x": 265.6,
+            "y": 504,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "php-folder:src/Model/Table",
+      "width": 638,
+      "height": 588,
+      "rowCount": 5,
+      "frame": {
+        "x": 57.6,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 71.6,
+        "y": 256,
+        "width": 243.2,
+        "height": 28,
+        "text": "CakePHP tables Table · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 30,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 314.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Model",
+          "text": "Model",
+          "x": 420.2,
+          "y": 30,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Model/Table",
+          "text": "Table",
+          "x": 526.2,
+          "y": 30,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M566.7 64C566.7 87 435.8 87 435.8 110L435.8 180C435.8 207 193.2 207 193.2 234L193.2 250L193.2 256",
+      "boxes": [
+        {
+          "part": "php-folder:src/Controller",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 218.4,
+          "y": 118,
+          "width": 200.4,
+          "height": 54
+        },
+        {
+          "part": "php-file:src/Model/Table/ConcertsTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 97.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "php-file:src/Model/Table/SongsTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 335.6,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 232.6,
+          "y": 504,
+          "width": 172,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Model/Table/ConcertsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M199.6 406L199.6 426L199.6 442C199.6 469.5 285.9 469.5 285.9 497",
+          "arrow": {
+            "x": 285.9,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/SongsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M437.6 406L437.6 426L437.6 442C437.6 469.5 351.3 469.5 351.3 497",
+          "arrow": {
+            "x": 351.3,
+            "y": 504,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-file:src/Model/Table/ConcertsTable.php",
+          "removed": false,
+          "path": "M280.5 172C280.5 203 331.8 203 331.8 234L331.8 250L331.8 248L331.8 292C331.8 297.5 199.6 297.5 199.6 303",
+          "arrow": {
+            "x": 199.6,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-file:src/Model/Table/SongsTable.php",
+          "removed": false,
+          "path": "M356.7 172C356.7 203 403.1 203 403.1 234L403.1 250L403.1 248L403.1 292C403.1 297.5 437.6 297.5 437.6 303",
+          "arrow": {
+            "x": 437.6,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "template-folder:templates",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 164,
+        "height": 28,
+        "text": "templates · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-migrations-before",
+          "x": 92.8,
+          "y": 30,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "template-folder:templates",
+          "text": "templates",
+          "x": 377,
+          "y": 30,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M433.1 64C433.1 87 394 87 394 110L394 180C394 207 126 207 126 234L126 250L126 256",
+      "boxes": [
+        {
+          "part": "php-folder:src",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 205,
+          "y": 118,
+          "width": 172,
+          "height": 54
+        },
+        {
+          "part": "template-folder:templates/Concerts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "template-folder:templates/Songs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:src",
+          "to": "template-folder:templates/Concerts",
+          "removed": false,
+          "path": "M258.3 172C258.3 203 225 203 225 234L225 250L225 248L225 292C225 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "template-folder:templates/Songs",
+          "removed": false,
+          "path": "M323.7 172C323.7 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

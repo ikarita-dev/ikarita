@@ -14,6 +14,13 @@ at = 2026-12-29T17:10:02+09:00
 commit = "0a66e3b1bf77b2332609da92f206e7e1c3acd16f"
 code = "sha256:74f17b7f55cddc6e"
 
+["module:xtask::site::frameworks"]
+text = "Writes the tables of the frameworks of the site from the table of the code, so a page never promises what a test does not prove."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T18:58:00+09:00
+commit = "31c7852f80ab10e8e3b0b016579e407b3bff73a9"
+code = "sha256:451c2f6f0498ddee"
+
 ["module:xtask::site::guide"]
 text = "Holds the pages of the guide, its menu and its link to the next page, and the old pages that only lead to the Docs."
 by = "claude-code/claude-opus-5-6"

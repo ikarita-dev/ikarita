@@ -15,11 +15,18 @@ commit = "998f1a4732c8f3161d74b0bbddc9154dbb81d07a"
 code = "sha256:da8e240e8df52491"
 
 ["module:ikarita-core::frameworks"]
-text = "Says which frameworks the map follows from a request to the tables, and what stays out for each one. The first page of a map takes its lines about requests and tables from it."
+text = "Has the table of what the map gives for each framework, with the example repositories that prove it. The site shows it, so a person knows before the install what the map has for their app."
 by = "claude-code/claude-opus-5-6"
-at = 2026-12-29T18:52:37+09:00
-commit = "647f6985382ed082a8cd60acc8effdbf86e6a24d"
-code = "sha256:6eb3df3efbcaa4d1"
+at = 2026-12-29T18:57:59+09:00
+commit = "31c7852f80ab10e8e3b0b016579e407b3bff73a9"
+code = "sha256:e8d48eb6bbf801c4"
+
+["module:ikarita-core::frameworks::followed"]
+text = "Finds the frameworks that the map follows from a request to the tables in one repository, and what stays out for each one. The first page of a map takes its lines about requests and tables from it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-29T18:58:00+09:00
+commit = "31c7852f80ab10e8e3b0b016579e407b3bff73a9"
+code = "sha256:b13fec8e14177e04"
 
 ["module:ikarita-core::levels::beside"]
 text = "Puts the other Apps, data, services and jobs of the repository into the picture of the App in the root folder, so that the repository has one first picture."

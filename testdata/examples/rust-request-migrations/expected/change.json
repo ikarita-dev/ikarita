@@ -1,0 +1,68 @@
+{
+  "parts": [
+    {
+      "part": "crate:seed-library",
+      "change": "changed",
+      "changedInside": true,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    },
+    {
+      "part": "module:seed-library::loans",
+      "change": "changed",
+      "changedInside": false,
+      "descriptionNotUpdated": true,
+      "entryPoints": [],
+      "pages": []
+    }
+  ],
+  "removedParts": [],
+  "levels": [
+    {
+      "open": null,
+      "boxes": [
+        {
+          "part": "crate:seed-library",
+          "mark": "changed"
+        },
+        {
+          "part": "database:postgresql",
+          "mark": "may-be-affected"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 1
+      }
+    },
+    {
+      "open": "crate:seed-library",
+      "boxes": [
+        {
+          "part": "database:postgresql",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "file:src/main.rs",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "module:seed-library::loans",
+          "mark": "changed"
+        }
+      ],
+      "lines": [],
+      "counts": {
+        "new": 0,
+        "changed": 1,
+        "removed": 0,
+        "mayBeAffected": 2
+      }
+    }
+  ],
+  "folders": []
+}

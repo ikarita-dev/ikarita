@@ -1,0 +1,684 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "config-folder:config",
+      "kind": "config-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "settings",
+      "label": "config",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "config/database.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "config/database.php"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "laravel/framework in composer.json"
+        },
+        {
+          "name": "default-of",
+          "value": "config/database.php:4"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/HarvestController.php",
+        "line": 7
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-app:.",
+      "kind": "php-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Laravel app",
+      "label": "garden",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": {
+        "summary": "A garden that many people share: its beds and what they harvest.",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "A garden that many people share: its beds and what they harvest.",
+          "place": {
+            "path": "composer.json",
+            "line": 4
+          },
+          "lastLine": 4
+        }
+      },
+      "facts": [],
+      "tags": [
+        "laravel/framework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "composer.json",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "artisan",
+        "bootstrap/app.php",
+        "composer.json"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/BedController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "BedController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the beds of the garden.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the beds of the garden.",
+          "place": {
+            "path": "app/Http/Controllers/BedController.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/BedController.php",
+            "line": 12
+          },
+          "page": "beds/index.blade.php"
+        },
+        {
+          "interface": "rest",
+          "label": "GET /beds/{bed}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/BedController.php",
+            "line": 17
+          },
+          "page": "beds/show.blade.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "beds/index.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/beds/index.blade.php",
+            "line": null
+          }
+        },
+        {
+          "label": "beds/show.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/beds/show.blade.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/Http/Controllers/BedController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/BedController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Http/Controllers/HarvestController.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "HarvestController.php",
+      "parent": "php-folder:app/Http/Controllers",
+      "outputs": [],
+      "description": {
+        "summary": "Writes down what a person took home.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes down what a person took home.",
+          "place": {
+            "path": "app/Http/Controllers/HarvestController.php",
+            "line": 10
+          },
+          "lastLine": 10
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /harvests/{harvest}",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/HarvestController.php",
+            "line": 22
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /beds/{bed}/harvests",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "app/Http/Controllers/HarvestController.php",
+            "line": 14
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/HarvestController.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Controllers/HarvestController.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Bed.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Bed.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": {
+        "summary": "One bed of the garden, with its number.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "One bed of the garden, with its number.",
+          "place": {
+            "path": "app/Models/Bed.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Bed.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Bed.php"
+      ]
+    },
+    {
+      "name": "php-file:app/Models/Harvest.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Harvest.php",
+      "parent": "php-folder:app/Models",
+      "outputs": [],
+      "description": {
+        "summary": "What a person took from a bed on one day.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "What a person took from a bed on one day.",
+          "place": {
+            "path": "app/Models/Harvest.php",
+            "line": 8
+          },
+          "lastLine": 8
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Harvest.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Models/Harvest.php"
+      ]
+    },
+    {
+      "name": "php-folder:app",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "app",
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/BedController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Http",
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/BedController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http/Controllers",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Laravel controllers",
+      "label": "Controllers",
+      "stations": [
+        "answer"
+      ],
+      "parent": "php-folder:app/Http",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Controllers/BedController.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Models",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Eloquent models",
+      "label": "Models",
+      "stations": [
+        "data"
+      ],
+      "parent": "php-folder:app",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Models/Bed.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "route-file:routes",
+      "kind": "route-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "routes",
+      "label": "routes",
+      "stations": [
+        "way-in"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "urls",
+          "value": "4"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "routes/web.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "routes/web.php"
+      ]
+    },
+    {
+      "name": "template-folder:resources/views",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "resources/views",
+      "stations": [
+        "page"
+      ],
+      "parent": "php-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        },
+        {
+          "name": "folders",
+          "value": "beds"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/beds/index.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "template-folder:resources/views/beds",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "beds",
+      "parent": "template-folder:resources/views",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "2 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/beds/index.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/beds/index.blade.php",
+        "resources/views/beds/show.blade.php"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "php-file:app/Http/Controllers/BedController.php",
+      "to": "php-file:app/Models/Bed.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/BedController.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Bed"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/BedController.php",
+      "to": "template-folder:resources/views/beds",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Controllers/BedController.php",
+            "line": 14
+          },
+          "name": "beds/index.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/HarvestController.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Http/Controllers/HarvestController.php",
+            "line": 7
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Controllers/HarvestController.php",
+      "to": "php-file:app/Models/Harvest.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Controllers/HarvestController.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Harvest"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Bed.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Bed.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Models/Harvest.php",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "app/Models/Harvest.php",
+            "line": 5
+          },
+          "name": "laravel/framework"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/BedController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 7
+          },
+          "name": "GET /"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "php-file:app/Http/Controllers/HarvestController.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 9
+          },
+          "name": "POST /beds/{bed}/harvests"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "PHP code in configuration files",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "classes and functions that a service container, a facade, a hook or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tables with no model that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "the content of Blade, Twig and PHP templates",
+      "place": null
+    },
+    {
+      "text": "the database engine that the environment chooses: the map shows the default of the configuration",
+      "place": {
+        "path": "config/database.php",
+        "line": 4
+      }
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "php-app:.",
+      "reason": "scripts",
+      "files": 3
+    },
+    {
+      "app": "php-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}

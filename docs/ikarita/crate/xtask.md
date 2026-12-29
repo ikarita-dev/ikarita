@@ -27,7 +27,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 1 relation of a part inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
+- [crate `ikarita-core`](ikarita-core.md) · exact · Cargo dependency, and 2 relations of parts inside · [`xtask/Cargo.toml:12`](../../../xtask/Cargo.toml#L12)
 - [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, and 7 relations of parts inside · [`xtask/Cargo.toml:13`](../../../xtask/Cargo.toml#L13)
 - [crate `ikarita-view`](ikarita-view.md) · exact · Cargo dependency, and 4 relations of parts inside · [`xtask/Cargo.toml:14`](../../../xtask/Cargo.toml#L14)
 

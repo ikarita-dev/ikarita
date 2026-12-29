@@ -1,0 +1,24 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Book {
+  id       Int      @id @default(autoincrement())
+  title    String
+  opinions Opinion[]
+
+  @@map("books")
+}
+
+model Opinion {
+  id     Int    @id @default(autoincrement())
+  text   String
+  bookId Int
+  book   Book   @relation(fields: [bookId], references: [id])
+
+  @@map("opinions")
+}

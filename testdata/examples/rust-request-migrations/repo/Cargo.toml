@@ -1,0 +1,10 @@
+[package]
+name = "seed-library"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "A library of seeds: a person takes some, and brings new ones back."
+
+[dependencies]
+axum = "0.8"
+sqlx = { version = "0.8", features = ["postgres"] }

@@ -1,0 +1,229 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "crate:seed-library",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:seed-library",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "crate:seed-library",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:seed-library",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "crate:seed-library",
+    "selected": [
+      {
+        "part": "crate:seed-library",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:src/main.rs",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:seed-library::loans",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:seed-library::seeds",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "file:src/main.rs",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:seed-library::loans",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:seed-library::seeds",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:src/main.rs",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:src/main.rs",
+            "to": "module:seed-library::loans",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:src/main.rs",
+            "to": "module:seed-library::seeds",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "module:seed-library::loans",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:seed-library::seeds",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:src",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:src/main.rs",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:seed-library::loans",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:seed-library::seeds",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:src/main.rs",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:src/main.rs",
+            "to": "module:seed-library::loans",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:src/main.rs",
+            "to": "module:seed-library::seeds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:seed-library::loans",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "module:seed-library::seeds",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "module:seed-library::loans",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:src/main.rs",
+            "to": "module:seed-library::loans",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:seed-library::loans",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "module:seed-library::seeds",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:src/main.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:src/main.rs",
+            "to": "module:seed-library::seeds",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:seed-library::seeds",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

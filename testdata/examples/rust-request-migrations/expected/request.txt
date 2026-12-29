@@ -1,0 +1,18 @@
+# Written by hand from the code in repo/, before the program ran.
+
+DELETE /loans
+  answer src/loans.rs bring_back
+  write loans
+
+GET /seeds
+  answer src/seeds.rs list
+  read seeds
+
+POST /loans
+  answer src/loans.rs take
+  write letters
+  write loans
+
+helpers
+
+not looked for

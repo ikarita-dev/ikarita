@@ -1,0 +1,1565 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 387,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 326.8,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 192.8,
+        "height": 28,
+        "text": "js-next-prisma · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 126.8,
+          "y": 30,
+          "width": 133.2,
+          "height": 34
+        }
+      ],
+      "contains": "M193.4 64C193.4 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "boxes": [
+        {
+          "part": "js-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 91.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 91.4,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M193.4 298L193.4 345",
+          "arrow": {
+            "x": 193.4,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "js-app:.",
+      "width": 744,
+      "height": 636,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 636,
+        "height": 372,
+        "heightNow": 372
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 365,
+        "height": 28,
+        "text": "Next.js app reading-circle · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 326.4,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M402 58V84",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 348,
+          "height": 276,
+          "look": "frame",
+          "name": "app/"
+        },
+        {
+          "part": "js-folder:app/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 177,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "api/"
+        },
+        {
+          "part": "js-folder:app/api/books",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 213,
+          "width": 282,
+          "height": 30,
+          "look": "small",
+          "name": "books/",
+          "text": "DELETE GET /api/books"
+        },
+        {
+          "part": "js-folder:app/books",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 249,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "books/"
+        },
+        {
+          "part": "js-folder:app/books/[id]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 150,
+          "y": 285,
+          "width": 282,
+          "height": 30,
+          "look": "small",
+          "name": "[id]/",
+          "text": "/books/[id] · + actions.ts"
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 321,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/"
+        },
+        {
+          "part": "js-file:app/layout.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 132,
+          "y": 357,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "layout.tsx"
+        },
+        {
+          "part": "js-folder:lib",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 492,
+          "y": 132,
+          "width": 204,
+          "height": 42,
+          "look": "small",
+          "name": "lib/",
+          "text": "1 part inside"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 180,
+          "y": 516,
+          "width": 204,
+          "height": 96,
+          "text": "2 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M132 348L126 348Q120 348 120 354L120 520Q120 528 128 528L173 528",
+          "arrow": {
+            "x": 180,
+            "y": 528,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M432 324L460 324Q468 324 468 316L468 176Q468 168 476 168L485 168",
+          "arrow": {
+            "x": 492,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M276 408L276 509",
+          "arrow": {
+            "x": 276,
+            "y": 516,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 284,
+            "y": 472
+          }
+        },
+        {
+          "from": "js-folder:app",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M456 168L485 168",
+          "arrow": {
+            "x": 492,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/books",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M432 240L472 240Q480 240 480 248L480 520Q480 528 472 528L391 528",
+          "arrow": {
+            "x": 384,
+            "y": 528,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/books",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M432 216L438 216Q444 216 444 210L444 176Q444 168 452 168L485 168",
+          "arrow": {
+            "x": 492,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books/[id]",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M432 312L438 312Q444 312 444 318L444 532Q444 540 436 540L391 540",
+          "arrow": {
+            "x": 384,
+            "y": 540,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books/[id]",
+          "to": "js-folder:lib",
+          "removed": false,
+          "path": "M432 288L438 288Q444 288 444 282L444 164Q444 156 452 156L485 156",
+          "arrow": {
+            "x": 492,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:lib",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M696 168L736 168Q744 168 744 176L744 544Q744 552 736 552L391 552",
+          "arrow": {
+            "x": 384,
+            "y": 552,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 204,
+        "boxes": [
+          [
+            "prisma",
+            492,
+            182,
+            "part of the Next.js app"
+          ]
+        ]
+      }
+    },
+    {
+      "open": "js-folder:app",
+      "width": 852,
+      "height": 516,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 396,
+        "height": 384,
+        "heightNow": 384
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 246,
+        "height": 28,
+        "text": "folder app · 3 URLs · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 162.4,
+          "y": 24,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 329.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M365.6 58V84",
+      "boxes": [
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/ · reads books"
+        },
+        {
+          "part": "js-file:app/layout.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 165,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "layout.tsx"
+        },
+        {
+          "part": "js-folder:app/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 228,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "api/"
+        },
+        {
+          "part": "js-folder:app/api/books",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 273,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "books/",
+          "text": "DELETE GET /api/books"
+        },
+        {
+          "part": "js-folder:app/books",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 348,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "books/"
+        },
+        {
+          "part": "js-folder:app/books/[id]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 393,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "[id]/",
+          "text": "/books/[id]"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 588,
+          "y": 84,
+          "width": 240,
+          "height": 128,
+          "text": "2 of 2 tables\nbooks · read and written\nopinions · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M444 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads books",
+            "x": 487,
+            "y": 135
+          }
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M444 264L450 264Q456 264 456 258L456 188Q456 180 464 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/books",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M408 288L496 288Q504 288 504 280L504 212Q504 204 512 204L581 204",
+          "arrow": {
+            "x": 588,
+            "y": 204,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads and writes books",
+            "x": 512,
+            "y": 250
+          }
+        },
+        {
+          "from": "js-folder:app/api/books",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M444 384L484 384Q492 384 492 376L492 212Q492 204 500 204L581 204",
+          "arrow": {
+            "x": 588,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books/[id]",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M408 408L496 408Q504 408 504 400L504 200Q504 192 512 192L581 192",
+          "arrow": {
+            "x": 588,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 512,
+            "y": 328
+          }
+        },
+        {
+          "from": "js-folder:app/books/[id]",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "js-file:app/page.tsx",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        },
+        "others": [
+          {
+            "part": "js-folder:app/api/books",
+            "path": "M12 288L149 288",
+            "arrow": {
+              "x": 156,
+              "y": 288,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 279
+            }
+          },
+          {
+            "part": "js-folder:app/books/[id]",
+            "path": "M12 408L149 408",
+            "arrow": {
+              "x": 156,
+              "y": 408,
+              "direction": "right"
+            },
+            "word": {
+              "text": "request",
+              "x": 12,
+              "y": 399
+            }
+          }
+        ]
+      }
+    },
+    {
+      "open": "js-folder:app/api",
+      "width": 684,
+      "height": 448,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 576,
+        "height": 168,
+        "heightNow": 168
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 239,
+        "height": 28,
+        "text": "folder api · 1 URL · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 199.4,
+          "y": 24,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 366.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api",
+          "text": "api",
+          "x": 472.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M508.6 58V84",
+      "boxes": [
+        {
+          "part": "js-folder:app/api/books",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 504,
+          "height": 96,
+          "look": "frame",
+          "name": "books/"
+        },
+        {
+          "part": "js-file:app/api/books/route.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "route.ts",
+          "text": "DELETE GET /api/books · reads and writes books"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 252,
+          "y": 312,
+          "width": 228,
+          "height": 112,
+          "text": "1 of 2 tables\nbooks · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/api/books/route.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M372 207L372 305",
+          "arrow": {
+            "x": 372,
+            "y": 312,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes books",
+            "x": 380,
+            "y": 269
+          }
+        },
+        {
+          "from": "js-file:app/api/books/route.ts",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/books",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M360 228L360 305",
+          "arrow": {
+            "x": 360,
+            "y": 312,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/api/books",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "js-file:app/api/books/route.ts",
+        "path": "M12 192L149 192",
+        "arrow": {
+          "x": 156,
+          "y": 192,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 183
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/api/books",
+      "width": 612,
+      "height": 388,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 504,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "folder books · 1 URL · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 105.9,
+          "y": 24,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 273.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api",
+          "text": "api",
+          "x": 379.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/api/books",
+          "text": "books",
+          "x": 485.1,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M525.6 58V84",
+      "boxes": [
+        {
+          "part": "js-file:app/api/books/route.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "route.ts",
+          "text": "DELETE GET /api/books · reads and writes books"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 216,
+          "y": 252,
+          "width": 228,
+          "height": 112,
+          "text": "1 of 2 tables\nbooks · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/api/books/route.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M336 159L336 245",
+          "arrow": {
+            "x": 336,
+            "y": 252,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes books",
+            "x": 344,
+            "y": 209
+          }
+        },
+        {
+          "from": "js-file:app/api/books/route.ts",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "js-file:app/api/books/route.ts",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/books",
+      "width": 588,
+      "height": 524,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 480,
+        "height": 228,
+        "heightNow": 228
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "folder books · 1 URL · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 146.9,
+          "y": 24,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 314.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/books",
+          "text": "books",
+          "x": 420.1,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M460.6 58V84",
+      "boxes": [
+        {
+          "part": "js-folder:app/books/[id]",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 408,
+          "height": 156,
+          "look": "frame",
+          "name": "[id]/"
+        },
+        {
+          "part": "js-file:app/books/[id]/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/books/[id] · reads 2 tables"
+        },
+        {
+          "part": "js-file:app/books/[id]/actions.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 237,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "actions.ts",
+          "text": "addOpinion · writes opinions"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 204,
+          "y": 372,
+          "width": 240,
+          "height": 128,
+          "text": "2 of 2 tables\nbooks · read\nopinions · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/books/[id]/actions.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M324 267L324 365",
+          "arrow": {
+            "x": 324,
+            "y": 372,
+            "direction": "down"
+          },
+          "word": {
+            "text": "writes opinions",
+            "x": 332,
+            "y": 329
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/actions.ts",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M492 192L498 192Q504 192 504 198L504 376Q504 384 496 384L451 384",
+          "arrow": {
+            "x": 444,
+            "y": 384,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 459,
+            "y": 280
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "js-file:app/books/[id]/actions.ts",
+          "removed": false,
+          "path": "M324 207L324 230",
+          "arrow": {
+            "x": 324,
+            "y": 237,
+            "direction": "down"
+          },
+          "word": {
+            "text": "requests",
+            "x": 332,
+            "y": 226
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books/[id]",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M312 288L312 365",
+          "arrow": {
+            "x": 312,
+            "y": 372,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-folder:app/books/[id]",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "js-file:app/books/[id]/page.tsx",
+        "path": "M12 192L149 192",
+        "arrow": {
+          "x": 156,
+          "y": 192,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 183
+        }
+      }
+    },
+    {
+      "open": "js-folder:app/books/[id]",
+      "width": 527,
+      "height": 464,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 408,
+        "height": 168,
+        "heightNow": 168
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 246,
+        "height": 28,
+        "text": "folder [id] · 1 URL · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 61.8,
+          "y": 24,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app",
+          "text": "app",
+          "x": 229,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/books",
+          "text": "books",
+          "x": 335,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "js-folder:app/books/[id]",
+          "text": "[id]",
+          "x": 441,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M477.6 58V70H468V84",
+      "boxes": [
+        {
+          "part": "js-file:app/books/[id]/page.tsx",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/books/[id] · reads 2 tables"
+        },
+        {
+          "part": "js-file:app/books/[id]/actions.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "actions.ts",
+          "text": "addOpinion · writes opinions"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 168,
+          "y": 312,
+          "width": 240,
+          "height": 128,
+          "text": "2 of 2 tables\nbooks · read\nopinions · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/books/[id]/actions.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M288 219L288 305",
+          "arrow": {
+            "x": 288,
+            "y": 312,
+            "direction": "down"
+          },
+          "word": {
+            "text": "writes opinions",
+            "x": 296,
+            "y": 269
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/actions.ts",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M456 144L462 144Q468 144 468 150L468 316Q468 324 460 324L415 324",
+          "arrow": {
+            "x": 408,
+            "y": 324,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 423,
+            "y": 238
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "js-file:app/books/[id]/actions.ts",
+          "removed": false,
+          "path": "M288 159L288 182",
+          "arrow": {
+            "x": 288,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "requests",
+            "x": 296,
+            "y": 178
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "js-file:app/books/[id]/page.tsx",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "js-folder:lib",
+      "width": 1128,
+      "height": 516,
+      "rowCount": 2,
+      "frame": {
+        "x": 780,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 804,
+        "y": 94,
+        "width": 180,
+        "height": 28,
+        "text": "folder lib · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "js-next-prisma",
+          "x": 822.4,
+          "y": 24,
+          "width": 133.2,
+          "height": 34
+        },
+        {
+          "name": "js-folder:lib",
+          "text": "lib",
+          "x": 989.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M1025.6 58V84",
+      "boxes": [
+        {
+          "part": "js-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 588,
+          "height": 204,
+          "look": "frame",
+          "name": "app/",
+          "text": "4 of 5 use it"
+        },
+        {
+          "part": "js-file:app/api/books/route.ts",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "api/books/route.ts",
+          "text": "DELETE GET /api/books · reads and writes books"
+        },
+        {
+          "part": "js-file:app/books/[id]/actions.ts",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "books/[id]/actions.ts",
+          "text": "addOpinion · writes opinions"
+        },
+        {
+          "part": "js-file:app/books/[id]/page.tsx",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "books/[id]/page.tsx",
+          "text": "/books/[id] · reads 2 tables"
+        },
+        {
+          "part": "js-file:app/page.tsx",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 285,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "page.tsx",
+          "text": "/ · reads books"
+        },
+        {
+          "part": "js-file:lib/db.ts",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 816,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "db.ts",
+          "text": "asks the database"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 840,
+          "y": 396,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `prisma/schema.prisma`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-file:app/api/books/route.ts",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "M636 192L688 192Q696 192 696 184L696 152Q696 144 704 144L809 144",
+          "arrow": {
+            "x": 816,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/actions.ts",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "M636 228L820 228Q828 228 828 220L828 166",
+          "arrow": {
+            "x": 828,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:app/books/[id]/page.tsx",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "M636 264L832 264Q840 264 840 256L840 166",
+          "arrow": {
+            "x": 840,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:app/page.tsx",
+          "to": "js-file:lib/db.ts",
+          "removed": false,
+          "path": "M636 300L844 300Q852 300 852 292L852 166",
+          "arrow": {
+            "x": 852,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "js-file:lib/db.ts",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M936 159L936 389",
+          "arrow": {
+            "x": 936,
+            "y": 396,
+            "direction": "down"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    }
+  ],
+  "compared": null
+}

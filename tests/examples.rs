@@ -7,10 +7,12 @@
 
 /// The modules of this test, in the folder `tests/examples/`.
 mod examples {
+    pub mod by_hand;
     pub mod committed;
     pub mod extra;
     pub mod fleet;
     pub mod folders;
+    pub mod frameworks;
     pub mod harness;
     pub mod level_lines;
     pub mod limits;

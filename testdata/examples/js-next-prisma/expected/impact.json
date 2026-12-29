@@ -1,0 +1,1162 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-app:.",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api/books",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/books/[id]",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-app:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api/books",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/books/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/layout.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/api/books",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/books",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-folder:app/books/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-folder:lib",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "js-folder:lib",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api/books",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/books/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "js-folder:lib",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:lib",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/api/books",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-folder:app/books/[id]",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/books",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/layout.tsx",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/books",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/books",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/books/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/api",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/api/books/route.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/api/books/route.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/books",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/api/books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/api/books",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/api/books/route.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/api/books/route.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/api/books",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/books",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/books/[id]/actions.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/books/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:app/books/[id]/actions.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/books",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/books/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:app/books/[id]",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:app/books/[id]",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/books/[id]/actions.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/books/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:app/books/[id]/actions.ts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:app/books/[id]",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "js-folder:lib",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-file:app/api/books/route.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/api/books/route.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/books/[id]/actions.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/books/[id]/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:app/page.tsx",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-file:lib/db.ts",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/api/books/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "js-folder:lib",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-file:app/api/books/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/actions.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/books/[id]/page.tsx",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "js-file:app/page.tsx",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-file:app/api/books/route.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/actions.ts",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/books/[id]/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:app/page.tsx",
+            "to": "js-file:lib/db.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:lib/db.ts",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

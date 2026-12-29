@@ -1,115 +1,231 @@
-//! The frameworks whose apps the map follows from a request to the tables
-//! (39b): their names, and what the map does not find in an app of each one.
+//! What the map has for each framework (39b): the table of the site, which a
+//! test compares with the map of an example repository of each one.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+mod followed;
 
-use ikarita_model::{PartFact, ReaderId, Role, StableName};
+pub(crate) use followed::Stack;
+pub(crate) use followed::{Followed, followed};
 
-use crate::run::ReaderFacts;
-
-/// A framework with the path of a request, or a group of them with one word.
+/// What the map has for an app of a framework (39b): the rows of the table on
+/// the page of the frameworks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Stack {
-    CakePhp,
-    Laravel,
-    Rails,
-    Next,
-    Axum,
-    /// net/http, chi, Gin, Echo and gorilla/mux.
-    Go,
+pub enum MapFact {
+    /// The first picture goes the way of a request.
+    Path,
+    /// The addresses that a changed file can break.
+    ToCheck,
+    /// Which code can read and which can write a table.
+    ReadWrite,
+    /// The way of one address.
+    Follow,
+    /// Where and why the code changed: from git, for each language.
+    WhereWhy,
+    /// What an address uses now that it did not use before.
+    Different,
+    /// The place that makes a table.
+    TableMade,
+    /// The columns of a table, and a query to copy.
+    Columns,
+    /// The tables that a foreign key joins with a table.
+    ForeignKeys,
 }
 
-impl Stack {
-    pub const ALL: [Stack; 6] = [
-        Stack::CakePhp,
-        Stack::Laravel,
-        Stack::Rails,
-        Stack::Next,
-        Stack::Axum,
-        Stack::Go,
+impl MapFact {
+    pub const ALL: [MapFact; 9] = [
+        MapFact::Path,
+        MapFact::ToCheck,
+        MapFact::ReadWrite,
+        MapFact::Follow,
+        MapFact::WhereWhy,
+        MapFact::Different,
+        MapFact::TableMade,
+        MapFact::Columns,
+        MapFact::ForeignKeys,
     ];
 
-    /// The word before `app` in a sentence.
+    /// The words of the row.
     #[must_use]
-    pub fn word(self) -> &'static str {
+    pub fn words(self) -> &'static str {
         match self {
-            Stack::CakePhp => "CakePHP",
-            Stack::Laravel => "Laravel",
-            Stack::Rails => "Rails",
-            Stack::Next => "Next.js",
-            Stack::Axum => "Axum",
-            Stack::Go => "Go",
-        }
-    }
-
-    /// What the map does not find about the tables of such an app.
-    #[must_use]
-    pub fn limit(self) -> &'static str {
-        match self {
-            Stack::CakePhp | Stack::Laravel => {
-                "tables with no model that only a job or a command uses"
-            }
-            Stack::Rails => "which code of a Rails app reads a table, and which code writes it",
-            Stack::Next => "tables of a Next.js app that do not come from Prisma or Drizzle",
-            Stack::Axum | Stack::Go => "tables that only a job or a command uses",
-        }
-    }
-
-    /// The framework of an App whose requests a reader follows.
-    fn of(reader: ReaderId, app: &PartFact) -> Option<Self> {
-        match reader {
-            ReaderId::Rust => Some(Stack::Axum),
-            ReaderId::Go => Some(Stack::Go),
-            _ => {
-                let first = app.word.split(' ').next()?;
-                Stack::ALL.into_iter().find(|own| own.word() == first)
-            }
+            MapFact::Path => "The path of a request",
+            MapFact::ToCheck => "Addresses to check",
+            MapFact::ReadWrite => "Which code can read or write a table",
+            MapFact::Follow => "Follow one address",
+            MapFact::WhereWhy => "Where and why the code changed",
+            MapFact::Different => "Different now",
+            MapFact::TableMade => "Where a table is made",
+            MapFact::Columns => "The columns of a table, and a query to copy",
+            MapFact::ForeignKeys => "The tables that a foreign key joins with a table",
         }
     }
 }
 
-/// The Apps of a repository, by what the map knows of their requests.
-#[derive(Debug, Default, PartialEq, Eq)]
-pub(crate) struct Followed {
-    /// The frameworks with an address, and how many Apps have each one.
-    pub stacks: BTreeMap<Stack, usize>,
-    /// True when an App has code that no request of these Apps passes.
-    pub others: bool,
+/// The answer of a framework for one fact.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Answer {
+    Yes,
+    /// Yes, with words that say for which code.
+    For(&'static str),
+    NotYet,
+    /// The map does not follow the framework; with what it has in its place.
+    No(&'static str),
 }
 
-/// What the readers follow in this repository.
-pub(crate) fn followed(all: &[ReaderFacts]) -> Followed {
-    let parts = all.iter().flat_map(|own| &own.facts.parts);
-    let parts: HashMap<&StableName, &PartFact> = parts.map(|part| (&part.name, part)).collect();
-    let app_of = |name: &StableName| {
-        let mut part = *parts.get(name)?;
-        for _ in 0..=parts.len() {
-            if part.role == Role::App {
-                return Some(part);
-            }
-            part = parts.get(part.parent.as_ref()?)?;
-        }
-        None
-    };
-    let mut passed: BTreeSet<&StableName> = BTreeSet::new();
-    let mut stacks: BTreeMap<Stack, BTreeSet<&StableName>> = BTreeMap::new();
-    for own in all {
-        for start in &own.facts.starts {
-            let app = app_of(&start.owner);
-            let found = app.and_then(|app| Some((Stack::of(own.reader, app)?, app)));
-            if let Some((stack, app)) = found {
-                stacks.entry(stack).or_default().insert(&app.name);
-                passed.insert(&app.name);
-            }
-        }
-        passed.extend(own.facts.not_followed.iter().map(|own| &own.app));
+impl Answer {
+    #[must_use]
+    pub fn is_yes(self) -> bool {
+        matches!(self, Answer::Yes | Answer::For(_))
     }
-    let mut apps = parts.values().filter(|part| part.role == Role::App);
-    Followed {
-        stacks: stacks
-            .into_iter()
-            .map(|(stack, apps)| (stack, apps.len()))
-            .collect(),
-        others: apps.any(|app| !passed.contains(&app.name)),
+
+    /// The words of the cell.
+    #[must_use]
+    pub fn words(self) -> String {
+        match self {
+            Answer::Yes => "yes".to_owned(),
+            Answer::For(words) => format!("yes, {words}"),
+            Answer::NotYet => "not yet".to_owned(),
+            Answer::No("") => "no".to_owned(),
+            Answer::No(words) => format!("no: {words}"),
+        }
     }
+}
+
+/// One framework, with the example repositories that prove its answers.
+#[derive(Clone, Copy, Debug)]
+pub struct Framework {
+    pub name: &'static str,
+    /// The pattern of its routes in the map; empty for the others.
+    pub pattern: &'static str,
+    /// The words of the column that it is in.
+    pub column: &'static str,
+    /// Folders of `testdata/examples`. An example with a folder
+    /// `<name>-before` proves what is different after a change.
+    pub proofs: &'static [&'static str],
+    answers: fn(MapFact) -> Answer,
+}
+
+impl Framework {
+    #[must_use]
+    pub fn answer(&self, fact: MapFact) -> Answer {
+        (self.answers)(fact)
+    }
+}
+
+const PHP: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::TableMade => Answer::For("from the migrations and SQL files"),
+    MapFact::Columns | MapFact::ForeignKeys => Answer::NotYet,
+    _ => Answer::Yes,
+};
+const RAILS: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::Path | MapFact::ToCheck | MapFact::WhereWhy => Answer::Yes,
+    _ => Answer::NotYet,
+};
+const PRISMA: &str = "with the tables of Prisma and Drizzle";
+const NEXT: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::Path | MapFact::ReadWrite | MapFact::Follow => Answer::For(PRISMA),
+    MapFact::ToCheck | MapFact::WhereWhy => Answer::Yes,
+    _ => Answer::NotYet,
+};
+const FROM_SQL: &str = "from SQL files and SQL text (not from Diesel or SeaORM)";
+const AXUM: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::ReadWrite | MapFact::Follow => {
+        Answer::For("with the tables of SQL text (not of Diesel or SeaORM)")
+    }
+    MapFact::TableMade | MapFact::Columns | MapFact::ForeignKeys => Answer::For(FROM_SQL),
+    _ => Answer::Yes,
+};
+const GO: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::Path | MapFact::ToCheck | MapFact::WhereWhy => Answer::Yes,
+    MapFact::ReadWrite => Answer::For("with the tables of SQL text and GORM"),
+    _ => Answer::NotYet,
+};
+const OTHER: fn(MapFact) -> Answer = |fact| match fact {
+    MapFact::Path => Answer::No("a box for each top folder"),
+    MapFact::WhereWhy => Answer::For("without the way of a request"),
+    _ => Answer::No(""),
+};
+
+/// The column of the frameworks that the map does not follow.
+pub const ANOTHER: &str = "Another framework";
+const PHP_COLUMN: &str = "CakePHP, Laravel";
+const GO_COLUMN: &str = "Go: net/http, chi, Gin, Echo, gorilla/mux";
+const GO_PROOFS: &[&str] = &["go-request-workshop"];
+
+const fn go(name: &'static str, pattern: &'static str) -> Framework {
+    Framework {
+        name,
+        pattern,
+        column: GO_COLUMN,
+        proofs: GO_PROOFS,
+        answers: GO,
+    }
+}
+
+/// What the map has for each framework. A test makes the map of each example
+/// and compares: a wrong yes fails, and so does a wrong `not yet`.
+pub const FRAMEWORKS: [Framework; 11] = [
+    Framework {
+        name: "CakePHP",
+        pattern: "cakephp-route",
+        column: PHP_COLUMN,
+        proofs: &["php-cakephp-migrations", "php-cakephp-workshop"],
+        answers: PHP,
+    },
+    Framework {
+        name: "Laravel",
+        pattern: "laravel-route",
+        column: PHP_COLUMN,
+        proofs: &["php-laravel-migrations", "php-laravel-theatre"],
+        answers: PHP,
+    },
+    Framework {
+        name: "Ruby on Rails",
+        pattern: "rails-route",
+        column: "Ruby on Rails",
+        proofs: &["ruby-rails-workshop"],
+        answers: RAILS,
+    },
+    Framework {
+        name: "Next.js",
+        pattern: "next-app-route",
+        column: "Next.js",
+        proofs: &["js-next-prisma", "js-next-workshop"],
+        answers: NEXT,
+    },
+    Framework {
+        name: "Axum",
+        pattern: "axum-route",
+        column: "Rust: Axum",
+        proofs: &["rust-request-library", "rust-request-migrations"],
+        answers: AXUM,
+    },
+    go("net/http", "net-http-route"),
+    go("chi", "chi-route"),
+    go("Gin", "gin-route"),
+    go("Echo", "echo-route"),
+    go("gorilla/mux", "gorilla-mux-route"),
+    Framework {
+        name: ANOTHER,
+        pattern: "",
+        column: ANOTHER,
+        proofs: &[
+            "python-django-shop",
+            "php-symfony-desk",
+            "python-fastapi-desk",
+        ],
+        answers: OTHER,
+    },
+];
+
+/// The columns of the table, each with one of its frameworks: all the
+/// frameworks of a column have the same answers.
+#[must_use]
+pub fn columns() -> Vec<Framework> {
+    let mut found: Vec<Framework> = Vec::new();
+    for own in FRAMEWORKS {
+        if found.iter().all(|other| other.column != own.column) {
+            found.push(own);
+        }
+    }
+    found
 }

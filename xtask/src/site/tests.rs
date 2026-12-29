@@ -129,6 +129,14 @@ fn the_docs_have_the_limits_and_the_number_of_services_of_the_code() {
     }
 }
 
+/// The README has no build step: this test keeps its table equal to the code.
+#[test]
+fn the_readme_has_the_table_of_the_frameworks_of_the_code() {
+    let readme = std::fs::read_to_string(root().join("README.md")).expect("the README");
+    let rows = super::frameworks::readme_rows();
+    assert!(readme.contains(&rows), "README.md must have:\n{rows}");
+}
+
 /// A page of the Docs is short: one question, at most 900 words. The page
 /// with the help of each command is the exception (39a).
 #[test]

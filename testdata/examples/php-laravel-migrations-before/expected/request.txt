@@ -1,0 +1,19 @@
+# Written by hand from the code in repo/, before the program ran.
+# "read" comes before "write" of a found row: Laravel reads {bed} and {harvest}.
+
+DELETE /harvests/{harvest}
+  answer app/Http/Controllers/HarvestController.php destroy
+  read harvests
+  write harvests
+
+GET /
+  answer app/Http/Controllers/BedController.php index
+  read beds
+
+GET /beds/{bed}
+  answer app/Http/Controllers/BedController.php show
+  read beds
+
+POST /beds/{bed}/harvests
+  answer app/Http/Controllers/HarvestController.php store
+  write harvests

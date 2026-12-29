@@ -1,0 +1,12 @@
+{
+  "name": "reading-circle",
+  "private": true,
+  "description": "The books that a reading circle reads, and what each member says.",
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": {
+    "@prisma/client": "^7.0.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

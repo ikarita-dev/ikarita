@@ -171,6 +171,10 @@ fn check(reader: &dyn Reader, example: &str, ways_in: &[&str]) {
 #[test]
 fn each_request_of_the_rust_example_reaches_what_a_person_found_in_the_code() {
     check(&RustReader, "rust-request-library", &["src/routes.rs"]);
+    let small = ["rust-request-migrations-before", "rust-request-migrations"];
+    for example in small {
+        check(&RustReader, example, &["src/main.rs"]);
+    }
 }
 
 /// The files for the browser have no fixed address in the page: a function

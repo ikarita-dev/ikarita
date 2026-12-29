@@ -1,0 +1,3 @@
+# Written by hand from the code in repo/, before the program ran.
+concerts config/Migrations/20260110000000_CreateChoir.php:13
+songs config/Migrations/20260110000000_CreateChoir.php:9

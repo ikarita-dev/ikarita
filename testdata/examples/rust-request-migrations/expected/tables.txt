@@ -1,0 +1,9 @@
+# Written by hand from the code in repo/, before the program ran.
+letters migrations/0002_letters.sql:1
+  columns id, loan_id
+  points to loans
+loans migrations/0001_seeds.sql:7
+  columns id, seed_id, person
+  points to seeds
+seeds migrations/0001_seeds.sql:2
+  columns id, name, sown_in

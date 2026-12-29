@@ -1,0 +1,19 @@
+# The way of each address, written by hand from the code in repo/, before the
+# program ran. An action has its own lines: the address only asks it.
+
+/
+  reads books
+
+/books/[id]
+  asks addOpinion
+  reads books
+  reads opinions
+
+DELETE /api/books
+  writes books
+
+GET /api/books
+  reads books
+
+addOpinion
+  writes opinions

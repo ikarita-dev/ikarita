@@ -1,0 +1,74 @@
+# Which addresses can use a file, written by hand from the code in repo/,
+# before the program ran. "~" is approximate: the code does not prove it.
+# A page after a save that fails counts: `render :new`.
+
+app/jobs/collection_reminder_job.rb
+
+app/mailers/invoice_mailer.rb
+  POST /repairs/:repair_id/invoice
+
+app/mailers/repair_mailer.rb
+  PATCH /repairs/:id/finish
+
+app/services/take_payment.rb
+  GET /invoices/:id/paid
+  POST /invoices/:id/pay
+
+app/views/parts/_form.html.erb
+  GET /parts/:id/edit
+  GET /parts/new
+  PATCH /parts/:id
+  POST /parts
+  PUT /parts/:id
+
+app/views/repair_mailer/reminder.html.erb
+
+app/views/repairs/_fitted_part.html.erb
+  GET /repairs/:id/edit
+  GET /repairs/new
+  PATCH /repairs/:id
+  POST /repairs
+  PUT /repairs/:id
+
+app/views/repairs/_repair.html.erb
+  GET /
+  GET /bikes/:id
+  GET /repairs
+
+app/views/sessions/new.html.erb
+  GET /session/new
+  POST /session
+
+app/views/shared/_navigation.html.erb
+  GET /
+  GET /bikes
+  GET /bikes/:id
+  GET /bikes/:id/edit
+  GET /customers
+  GET /customers/:customer_id/bikes/new
+  GET /customers/:id
+  GET /customers/:id/edit
+  GET /customers/new
+  GET /invoices
+  GET /invoices/:id
+  GET /parts
+  GET /parts/:id/edit
+  GET /parts/new
+  GET /repairs
+  GET /repairs/:id
+  GET /repairs/:id/edit
+  GET /repairs/new
+  GET /session/new
+  PATCH /bikes/:id
+  PATCH /customers/:id
+  PATCH /parts/:id
+  PATCH /repairs/:id
+  POST /customers
+  POST /customers/:customer_id/bikes
+  POST /parts
+  POST /repairs
+  POST /session
+  PUT /bikes/:id
+  PUT /customers/:id
+  PUT /parts/:id
+  PUT /repairs/:id

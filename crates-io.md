@@ -122,10 +122,10 @@ hooks keep it current, and a CI job checks it. It also adds a short block to `AG
 
 | Framework | Path of a request | URLs to check | Follow one URL |
 | --- | --- | --- | --- |
-| Next.js | yes | yes | yes |
 | CakePHP, Laravel | yes | yes | yes |
-| Rust: Axum | yes | yes | yes |
 | Ruby on Rails | yes | yes | not yet |
+| Next.js | yes | yes | yes |
+| Rust: Axum | yes | yes | yes |
 | Go: net/http, chi, Gin, Echo, gorilla/mux | yes | yes | not yet |
 | Another framework | no | no | no |
 

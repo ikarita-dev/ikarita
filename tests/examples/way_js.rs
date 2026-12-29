@@ -73,8 +73,14 @@ fn way_text(made: &CoreMap) -> String {
 }
 
 #[test]
-fn each_address_of_the_next_example_has_the_way_that_a_person_found_in_the_code() {
-    let example = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples/js-next-workshop");
+fn each_address_of_the_next_examples_has_the_way_that_a_person_found_in_the_code() {
+    compare("js-next-workshop");
+    compare("js-next-prisma");
+}
+
+fn compare(example: &str) {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
+    let example = folder.join(example);
     let made = map_of(&example.join("repo"), &[&JsReader]).expect("the map");
     let expected = fs::read_to_string(example.join("expected/way.txt")).expect("the file");
     let expected: Vec<&str> = expected.lines().filter(|line| !is_comment(line)).collect();

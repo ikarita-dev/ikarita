@@ -1,0 +1,307 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "crate:seed-library",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "seed-library",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "A library of seeds: a person takes some, and brings new ones back.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Starts the seed library.",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "A library of seeds: a person takes some, and brings new ones back.",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 6
+          },
+          "lastLine": 6
+        }
+      },
+      "facts": [],
+      "tags": [
+        "axum",
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "migrations/0001_seeds.sql",
+        "migrations/0002_letters.sql",
+        "src/main.rs"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:seed-library::loans",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "loans",
+      "parent": "crate:seed-library",
+      "outputs": [],
+      "description": {
+        "summary": "Writes down who has which seeds.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Writes down who has which seeds.",
+          "place": {
+            "path": "src/loans.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /loans",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/main.rs",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /loans",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/main.rs",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/loans.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/loans.rs"
+      ]
+    },
+    {
+      "name": "module:seed-library::seeds",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "seeds",
+      "parent": "crate:seed-library",
+      "outputs": [],
+      "description": {
+        "summary": "Shows the seeds.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Shows the seeds.",
+          "place": {
+            "path": "src/seeds.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /seeds",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/main.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/seeds.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/seeds.rs"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:seed-library",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 10
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/main.rs",
+            "line": 10
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:seed-library::loans",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/loans.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:seed-library::seeds",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/seeds.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .route_service and .nest_service",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
+      "place": null
+    },
+    {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

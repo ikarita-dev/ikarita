@@ -1,0 +1,604 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 452,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "rust-request-migrations · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-migrations",
+          "x": 124.1,
+          "y": 30,
+          "width": 203.4,
+          "height": 34
+        }
+      ],
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "boxes": [
+        {
+          "part": "crate:seed-library",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 123.8,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:seed-library",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M225.8 298L225.8 345",
+          "arrow": {
+            "x": 225.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:seed-library",
+      "width": 768,
+      "height": 484,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 660,
+        "height": 252,
+        "heightNow": 252
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 306,
+        "height": 28,
+        "text": "crate seed-library · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-migrations",
+          "x": 303.3,
+          "y": 12,
+          "width": 221.4,
+          "height": 34
+        }
+      ],
+      "contains": "M414 46V60",
+      "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 204,
+          "look": "frame",
+          "name": "src/",
+          "text": "3 files"
+        },
+        {
+          "part": "file:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "main.rs",
+          "text": "2 URLs in 1 file",
+          "kind": "routes"
+        },
+        {
+          "part": "module:seed-library::loans",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "loans.rs",
+          "text": "/loans\n2 tables: loans, letters",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:seed-library::seeds",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 213,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "seeds.rs",
+          "text": "/seeds\n1 table: seeds",
+          "kind": "1 URL"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 364,
+          "width": 204,
+          "height": 96,
+          "text": "3 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 300L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 346
+          }
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 314Q324 322 316 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "module:seed-library::loans",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 171L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "module:seed-library::seeds",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 231Q324 237 330 237L329 237",
+          "arrow": {
+            "x": 336,
+            "y": 237,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:seed-library::loans",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 193L570 193Q576 193 576 199L576 314Q576 322 568 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:seed-library::seeds",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 274L570 274Q576 274 576 280L576 314Q576 322 568 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "migrations",
+            600,
+            96
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 231Q324 237 330 237L329 237M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 237,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [],
+        "summary": "2 URLs in 1 file · a request can reach 3 tables"
+      }
+    }
+  ],
+  "compared": [
+    {
+      "open": null,
+      "width": 452,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 391.6,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 257.6,
+        "height": 28,
+        "text": "rust-request-migrations · 2 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-migrations",
+          "x": 124.1,
+          "y": 30,
+          "width": 203.4,
+          "height": 34
+        }
+      ],
+      "contains": "M225.8 64C225.8 95 172.8 95 172.8 126L172.8 142L172.8 148",
+      "boxes": [
+        {
+          "part": "crate:seed-library",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 123.8,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 123.8,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:seed-library",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M225.8 298L225.8 345",
+          "arrow": {
+            "x": 225.8,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "crate:seed-library",
+      "width": 768,
+      "height": 484,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 660,
+        "height": 252,
+        "heightNow": 252
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 306,
+        "height": 28,
+        "text": "crate seed-library · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-migrations",
+          "x": 303.3,
+          "y": 12,
+          "width": 221.4,
+          "height": 34
+        }
+      ],
+      "contains": "M414 46V60",
+      "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 204,
+          "look": "frame",
+          "name": "src/",
+          "text": "3 files"
+        },
+        {
+          "part": "file:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "main.rs",
+          "text": "2 URLs in 1 file",
+          "kind": "routes"
+        },
+        {
+          "part": "module:seed-library::loans",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "loans.rs",
+          "text": "/loans\n2 tables: loans, letters",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:seed-library::seeds",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 213,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "seeds.rs",
+          "text": "/seeds\n1 table: seeds",
+          "kind": "1 URL"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 364,
+          "width": 204,
+          "height": 96,
+          "text": "3 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 300L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 346
+          }
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 314Q324 322 316 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "module:seed-library::loans",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 171L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "module:seed-library::seeds",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 231Q324 237 330 237L329 237",
+          "arrow": {
+            "x": 336,
+            "y": 237,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:seed-library::loans",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 193L570 193Q576 193 576 199L576 314Q576 322 568 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:seed-library::seeds",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 274L570 274Q576 274 576 280L576 314Q576 322 568 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "migrations",
+            600,
+            96
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 231Q324 237 330 237L329 237M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 237,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [],
+        "summary": "2 URLs in 1 file · a request can reach 3 tables"
+      }
+    }
+  ]
+}

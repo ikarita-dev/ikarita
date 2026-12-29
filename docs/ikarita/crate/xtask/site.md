@@ -35,6 +35,8 @@ x-ikarita-format: "1"
 > - Each page of the Docs gets the menu of its groups (`{{DOCS_MENU}}`),
 >   and the first one the list of all pages (`{{DOCS_GROUPS}}`), from
 >   `site/docs.rs`.
+> - `{{FRAMEWORKS}}` and `{{FRAMEWORKS_SHORT}}` are the tables of the frameworks,
+>   from the code (39b);
 > - `{{GENERAL_LIMITS}}` is the list of what each map does not look for,
 >   from the core, and `{{SERVICES}}` the number of services and
 >   databases of the catalog.
@@ -60,10 +62,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line · [`xtask/src/site.rs:44`](../../../../xtask/src/site.rs#L44)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:45`](../../../../xtask/src/site.rs#L45)
-- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:46`](../../../../xtask/src/site.rs#L46)
-- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:48`](../../../../xtask/src/site.rs#L48)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:46`](../../../../xtask/src/site.rs#L46)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 1 relation of a part inside · [`xtask/src/site.rs:47`](../../../../xtask/src/site.rs#L47)
+- [crate `ikarita-view`](../ikarita-view.md) · approximate · `use` line, and 2 relations of parts inside · [`xtask/src/site.rs:48`](../../../../xtask/src/site.rs#L48)
+- [module `xtask::error`](error.md) · approximate · `use` line, path in the code · [`xtask/src/site.rs:50`](../../../../xtask/src/site.rs#L50)
 
 ## Used by
 
@@ -92,16 +94,19 @@ flowchart TB
 
 ## Inside
 
-This part has 3 parts inside, 1 related part outside and 1 relation.
+This part has 4 parts inside, 2 related parts outside and 2 relations.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_core("crate ikarita-core · library"):::outside
   crate__ikarita_view("crate ikarita-view · library"):::outside
   subgraph crate__xtask__site ["module site"]
     crate__xtask__site__docs["module docs"]
+    crate__xtask__site__frameworks["module frameworks"]
     crate__xtask__site__guide["module guide"]
     crate__xtask__site__projects["module projects"]
   end
+  crate__xtask__site__frameworks -.-> crate__ikarita_core
   crate__xtask__site__projects -.-> crate__ikarita_view
   classDef outside stroke-dasharray:4 3
 ```
@@ -111,5 +116,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `xtask::site::docs`](site/docs.md) · Keeps the six groups of the Docs with the address, the title and one line of each page, and makes their menu and the list on the first page. · uses 0, used by 0
+- [module `xtask::site::frameworks`](site/frameworks.md) · Writes the tables of the frameworks of the site from the table of the code, so a page never promises what a test does not prove. · uses 1, used by 0
 - [module `xtask::site::guide`](site/guide.md) · Holds the pages of the guide, its menu and its link to the next page, and the old pages that only lead to the Docs. · uses 0, used by 0
 - [module `xtask::site::projects`](site/projects.md) · The maps of known public projects (the page Examples): for each file `share-service/site/examples/<name>.json`, a snapshot at one commit of the project, one page `site/examples/<name>.html`. · uses 1, used by 0
