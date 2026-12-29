@@ -175,6 +175,22 @@ function showPlace() {
   if (own.bottom > seen - 64) menu.scrollTop = own.top - (frame.top + seen) / 2;
 }
 
+// The menu of a narrow window closes with Escape, with a tap outside, and
+// with a link, because some links lead to a place of the same page.
+function wireMenu() {
+  const menu = document.querySelector('.menu');
+  if (!menu) return;
+  const summary = menu.querySelector('summary');
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    if (menu.contains(document.activeElement)) summary.focus();
+    menu.open = false;
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target) || event.target.closest('li a')) menu.open = false;
+  });
+}
+
 // A page that moved has a link for each of its old sections: an address
 // with a section opens the new place at once.
 function openMoved() {
@@ -186,6 +202,7 @@ function openMoved() {
 document.addEventListener('DOMContentLoaded', () => {
   openMoved();
   showPlace();
+  wireMenu();
   wireCopy();
   wireMap();
   wireWays();

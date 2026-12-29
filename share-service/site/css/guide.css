@@ -167,3 +167,7 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
 /* A long piece of code in a text of the reference: one line that moves
    sideways when the column is narrower. */
 .g-long { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: bottom; }
+/* The smallest phones: a long path can break, so no page moves sideways. */
+@media (max-width: 350px) {
+  .g-text p code, .g-list code { white-space: normal; overflow-wrap: anywhere; }
+}

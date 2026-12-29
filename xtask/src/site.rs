@@ -153,8 +153,8 @@ enum Door<'a> {
 }
 
 /// One page with its parts and tokens.
-fn page(root: &Path, version: &str, source: &str, door: Door) -> Result<String, Error> {
-    let source = source_text(root, source)?;
+fn page(root: &Path, version: &str, name: &str, door: Door) -> Result<String, Error> {
+    let source = source_text(root, name)?;
     let mark = |here: bool| if here { " aria-current=\"page\"" } else { "" };
     let mut text = source
         .replace(
@@ -167,6 +167,7 @@ fn page(root: &Path, version: &str, source: &str, door: Door) -> Result<String, 
                 .trim_end()
                 .replace("{{GUIDE_CURRENT}}", mark(matches!(door, Door::Guide(_))))
                 .replace("{{DOCS_CURRENT}}", mark(matches!(door, Door::Docs(_))))
+                .replace("{{EXAMPLES_CURRENT}}", mark(name == "examples.html"))
                 .as_str(),
         )
         .replace("{{FOOT}}", source_text(root, "parts/foot.html")?.trim_end())

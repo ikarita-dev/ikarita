@@ -30,9 +30,20 @@
 <nav class="nav" aria-label="Main">
 <a class="wide" href="/#map">The map</a>
 <a class="wide" href="/#share">Share</a>
-<a href="/guide/">Guide</a>
-<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="/guide/">Guide</a>
+<a class="wide" href="/docs/" aria-current="page">Docs</a>
 <a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="/#map">The map</a></li>
+<li><a href="/#share">Share</a></li>
+<li><a href="/guide/">Guide</a></li>
+<li><a href="/docs/" aria-current="page">Docs</a></li>
+<li><a href="/examples">Examples</a></li>
+<li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li>
+</ul>
+</details>
 <a class="btn" href="/#install">Install</a>
 </nav>
 </div>
@@ -83,6 +94,7 @@
 </ul>
 <p class="g-menu-title">When something is wrong</p>
 <ul class="g-pages">
+<li><a href="/docs/not-on-the-map">Missing routes or tables</a></li>
 <li><a href="/docs/problems">Problems and repairs</a></li>
 <li><a href="/docs/limits">Limits</a></li>
 </ul>
@@ -131,6 +143,7 @@
 </ul>
 <p class="g-menu-title">When something is wrong</p>
 <ul class="g-pages">
+<li><a href="/docs/not-on-the-map">Missing routes or tables</a></li>
 <li><a href="/docs/problems">Problems and repairs</a></li>
 <li><a href="/docs/limits">Limits</a></li>
 </ul>
@@ -138,6 +151,7 @@
 <main id="main" class="g-text">
 <h1>Rust</h1>
 <p class="g-lede">What the map shows for a Cargo workspace and for a web app with Axum. The <a href="/docs/frameworks">table of the frameworks</a> has the short answer.</p>
+<p><strong>With Actix or Rocket</strong>, the map does not have your routes: <a href="/docs/frameworks#another">what is left</a>. <a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
 <section aria-labelledby="shows">
 <h2 id="shows"><a href="#shows">What the map shows</a></h2>
 <h3 id="picture"><a href="#picture">The first picture</a></h3>
@@ -152,6 +166,13 @@
 <li>Click an address to see <a href="/docs/impact#follow">its way</a>: the code that answers, the tables that it can read and write, and the page.</li>
 <li>After a change, the card says <a href="/docs/changes#different">what each address does now</a> that it did not do before.</li>
 <li><code>more are not read</code> beside a number of URLs means that the app also uses a router that ikarita does not read, for example <code>utoipa-axum</code>.</li>
+</ul>
+<h3 id="commands"><a href="#commands">Commands and tools</a></h3>
+<p>A program with no web app has other ways in. They are on the card of the file, under <code>Entry points and pages</code>:</p>
+<ul class="g-list">
+<li>the commands of clap, for example <code>jobs-cli orders export</code>;</li>
+<li>the commands of a desktop app with Tauri, for example <code>command load_orders</code>;</li>
+<li>the tools of an MCP server with rmcp, for example <code>tool find_product</code>.</li>
 </ul>
 <h3 id="lines"><a href="#lines">Lines between files</a></h3>
 <ul class="g-list">

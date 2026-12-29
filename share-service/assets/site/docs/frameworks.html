@@ -30,9 +30,20 @@
 <nav class="nav" aria-label="Main">
 <a class="wide" href="/#map">The map</a>
 <a class="wide" href="/#share">Share</a>
-<a href="/guide/">Guide</a>
-<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="/guide/">Guide</a>
+<a class="wide" href="/docs/" aria-current="page">Docs</a>
 <a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="/#map">The map</a></li>
+<li><a href="/#share">Share</a></li>
+<li><a href="/guide/">Guide</a></li>
+<li><a href="/docs/" aria-current="page">Docs</a></li>
+<li><a href="/examples">Examples</a></li>
+<li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li>
+</ul>
+</details>
 <a class="btn" href="/#install">Install</a>
 </nav>
 </div>
@@ -83,6 +94,7 @@
 </ul>
 <p class="g-menu-title">When something is wrong</p>
 <ul class="g-pages">
+<li><a href="/docs/not-on-the-map">Missing routes or tables</a></li>
 <li><a href="/docs/problems">Problems and repairs</a></li>
 <li><a href="/docs/limits">Limits</a></li>
 </ul>
@@ -131,6 +143,7 @@
 </ul>
 <p class="g-menu-title">When something is wrong</p>
 <ul class="g-pages">
+<li><a href="/docs/not-on-the-map">Missing routes or tables</a></li>
 <li><a href="/docs/problems">Problems and repairs</a></li>
 <li><a href="/docs/limits">Limits</a></li>
 </ul>
@@ -155,6 +168,16 @@
 </tbody>
 </table></div>
 <p><strong>Another framework</strong> is, for example, Symfony, Django, FastAPI, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The first page of the map says that the path of a request is not there.</p>
+</section>
+<section aria-labelledby="another">
+<h2 id="another"><a href="#another">What is left for another framework</a></h2>
+<p>The map does not follow a request or name the tables. It still has:</p>
+<ul class="g-list">
+<li>a box for each folder and each file (in Rust, each module), with the lines between them;</li>
+<li>the outside services and the database engine that your packages name, with a line from each file;</li>
+<li><a href="/docs/changes">what changed</a> and the reason in each commit, and <a href="/docs/impact">Impact</a>: which parts use a part.</li>
+</ul>
+<p><strong>Your routes</strong> are on the card of the file that answers in Symfony, Django, FastAPI and Flask. It does not have the routes of Express, Actix and Rocket.</p>
 </section>
 <section aria-labelledby="request">
 <h2 id="request"><a href="#request">The path of a request</a></h2>

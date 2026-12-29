@@ -30,9 +30,20 @@
 <nav class="nav" aria-label="Main">
 <a class="wide" href="/#map">The map</a>
 <a class="wide" href="/#share">Share</a>
-<a href="/guide/">Guide</a>
-<a href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="/guide/">Guide</a>
+<a class="wide" href="/docs/" aria-current="page">Docs</a>
 <a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="/#map">The map</a></li>
+<li><a href="/#share">Share</a></li>
+<li><a href="/guide/">Guide</a></li>
+<li><a href="/docs/" aria-current="page">Docs</a></li>
+<li><a href="/examples">Examples</a></li>
+<li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li>
+</ul>
+</details>
 <a class="btn" href="/#install">Install</a>
 </nav>
 </div>
@@ -83,6 +94,7 @@
 </ul>
 <p class="g-menu-title">When something is wrong</p>
 <ul class="g-pages">
+<li><a href="/docs/not-on-the-map">Missing routes or tables</a></li>
 <li><a href="/docs/problems">Problems and repairs</a></li>
 <li><a href="/docs/limits">Limits</a></li>
 </ul>
@@ -131,6 +143,7 @@
 </ul>
 <p class="g-menu-title">When something is wrong</p>
 <ul class="g-pages">
+<li><a href="/docs/not-on-the-map">Missing routes or tables</a></li>
 <li><a href="/docs/problems">Problems and repairs</a></li>
 <li><a href="/docs/limits">Limits</a></li>
 </ul>
@@ -138,11 +151,12 @@
 <main id="main" class="g-text">
 <h1>PHP: Laravel, CakePHP and Symfony</h1>
 <p class="g-lede">What the map shows for a PHP app, a package and a plain PHP website.</p>
+<p><strong>With Filament</strong>, the addresses of its pages are not there: the package makes them. <strong>For Symfony</strong>, see <a href="/docs/frameworks#another">what is left</a>. <a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
 <section aria-labelledby="php">
 <h2 id="php"><a href="#php">What the map shows</a></h2>
 <h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
-<li>The first picture of a Laravel or a CakePHP app <a href="/docs/frameworks#request">follows a request</a>: the routes, the code that answers, the pages, and below them the data and the files for the browser. Select the routes and paste a URL to <a href="/docs/impact#follow">follow it</a>. A large folder of plugins with their own routes has an arrow <code>request</code> of its own. Symfony does not have this picture yet: it has a box for each top folder.</li>
+<li>The first picture of a Laravel or a CakePHP app <a href="/docs/frameworks#request">follows a request</a>: the routes, the code that answers, the pages, and below them the data and the files for the browser. A large folder of plugins with their own routes has an arrow <code>request</code> of its own; a small one can be a box at the side.</li>
 <li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. ikarita runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
 <li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
 <li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. Migrations, tests and <code>vendor/</code> are no parts: a quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
@@ -160,6 +174,7 @@
 </ul>
 <h3 id="data"><a href="#data">Data</a></h3>
 <ul class="g-list">
+<li>In Laravel and CakePHP, paste a URL to <a href="/docs/impact#follow">follow it</a>: its way names the tables that it can read and write.</li>
 <li>The database engine comes from the configuration. When only a default names it, the card says so. ikarita reads the name of the engine from <code>.env.example</code> and never opens <code>.env</code>.</li>
 </ul>
 <h3 id="services"><a href="#services">Services and jobs</a></h3>
@@ -176,20 +191,16 @@
 </section>
 <section aria-labelledby="limits">
 <h2 id="limits"><a href="#limits">What it does not show</a></h2>
-<p>The map does not find yet:</p>
+<p>The map does not find:</p>
 <ul class="g-list">
-<li>The routes that a package adds (<code>Auth::routes()</code>, Filament, API Platform, a Symfony bundle) and the routes of another framework, for example Slim. The first page of the map names each place that it found.</li>
+<li>The routes that a package adds (<code>Auth::routes()</code>, API Platform, a Symfony bundle) and the routes of another framework, for example Slim. The first page of the map names each place that it found.</li>
 <li>In CakePHP, an action that comes from a base class or a trait, and the routes that a function of the project adds. The first page of the map names each controller that no route reaches.</li>
-<li>A schedule whose time or command the code makes when it runs, and the schedules of CakePHP, which has none in its code.</li>
+<li>A schedule whose time or command the code makes when it runs, and the schedules of CakePHP.</li>
 <li>The content of a Blade, Twig or CakePHP template.</li>
 <li>A class that a service container, a facade, a hook or a name in a string gives, so the hooks of WordPress and Drupal and the XML configuration of Magento give no line.</li>
-</ul>
-<p>These limits stay too:</p>
-<ul class="g-list">
-<li>In a Laravel app with its models directly in <code>app/</code>, the picture shows no box for the data.</li>
-<li>A small folder of plugins can be a box at the side, with no arrow <code>request</code>.</li>
-<li>In Symfony, the map does not name the table of a Doctrine entity.</li>
-<li id="to-check">In CakePHP and Laravel, the list <a href="/docs/impact#to-check">Addresses to check</a> does not have an address that uses the file only through an association or a relation of another table or model, a facade, an event, a queue, or a name that the code makes when it runs.</li>
+<li>The box for the data in a Laravel app with its models directly in <code>app/</code>.</li>
+<li>The table of a Doctrine entity in Symfony.</li>
+<li id="to-check">In the list <a href="/docs/impact#to-check">Addresses to check</a> of CakePHP and Laravel, an address that uses the file only through an association or a relation of another table or model, a facade, an event, a queue, or a name that the code makes when it runs.</li>
 </ul>
 </section>
 <section aria-labelledby="example">

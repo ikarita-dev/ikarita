@@ -1,5 +1,5 @@
 // The Docs of the site (39a): the menu of its groups in each width, and the
-// bar with its two doors.
+// wide bar with its two doors. The narrow one is in site-menu.spec.js.
 
 const { test, expect } = require('../support/test');
 const { service, DOCS } = require('../support/site');
@@ -46,17 +46,17 @@ test('the closed menu of a phone says where the reader is, and opens each group'
   await page.waitForURL(at('/docs/ruby'));
 });
 
-test('the bar has the two doors side by side at each width', async ({ page }) => {
-  for (const width of [360, 390, 768, 1024, 1440]) {
+test('the wide bar has the two doors side by side', async ({ page }) => {
+  for (const width of [861, 1024, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     for (const path of ['/', '/guide/', '/docs/']) {
       await page.goto(at(path));
-      const doors = page.locator('.nav a[href="/guide/"], .nav a[href="/docs/"]');
+      const doors = page.locator('.nav > a[href="/guide/"], .nav > a[href="/docs/"]');
       await expect(doors).toHaveText(['Guide', 'Docs']);
       const [guide, docs] = await doors.evaluateAll((all) => all.map((door) => door.getBoundingClientRect().toJSON()));
       expect(docs.y, `${path} at ${width}`).toBe(guide.y);
       expect(docs.x - guide.right, `${path} at ${width}`).toBeGreaterThan(12);
-      const marked = await page.locator('.nav [aria-current="page"]').evaluateAll((all) => all.map((door) => door.getAttribute('href')));
+      const marked = await page.locator('.nav > [aria-current="page"]').evaluateAll((all) => all.map((door) => door.getAttribute('href')));
       expect(marked).toEqual(path === '/' ? [] : [path]);
     }
   }

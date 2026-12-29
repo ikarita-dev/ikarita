@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- ikarita 0.1.0-alpha.56 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<html lang="en">
+<head>
+<title>Missing routes or tables: the docs of ikarita</title>
+<meta name="description" content="Why a route or a table is not on the map, and what to do: your framework, the lines of the first page of the map, git, and the cases with no line.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.56">
+<script src="/site/site.js?v=0.1.0-alpha.56"></script>
+<meta property="og:site_name" content="ikarita">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Missing routes or tables: the docs of ikarita">
+<meta property="og:description" content="Why a route or a table is not on the map, and what to do: your framework, the lines of the first page of the map, git, and the cases with no line.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+<div class="in">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span><span class="tag">alpha</span></a>
+<nav class="nav" aria-label="Main">
+<a class="wide" href="/#map">The map</a>
+<a class="wide" href="/#share">Share</a>
+<a class="wide" href="/guide/">Guide</a>
+<a class="wide" href="/docs/" aria-current="page">Docs</a>
+<a class="wide" href="https://github.com/ikarita-dev/ikarita">GitHub</a>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="/#map">The map</a></li>
+<li><a href="/#share">Share</a></li>
+<li><a href="/guide/">Guide</a></li>
+<li><a href="/docs/" aria-current="page">Docs</a></li>
+<li><a href="/examples">Examples</a></li>
+<li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li>
+</ul>
+</details>
+<a class="btn" href="/#install">Install</a>
+</nav>
+</div>
+</header>
+<div class="in g-layout">
+<details class="g-menu-small">
+<summary>Docs <span>Missing routes or tables</span></summary>
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/docs/shared-links">Shared links</a></li>
+<li><a href="/docs/pull-request-comment">A comment in each pull request</a></li>
+<li><a href="/docs/your-own-service">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/not-on-the-map" aria-current="page">Missing routes or tables</a></li>
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</details>
+<nav class="g-menu g-menu-docs" aria-label="Docs">
+<p class="g-menu-title">Set up</p>
+<ul class="g-pages">
+<li><a href="/docs/install">Install</a></li>
+<li><a href="/docs/first-map">Your first map</a></li>
+<li><a href="/docs/keep-it-current">Keep it current</a></li>
+<li><a href="/docs/agents">Your agent</a></li>
+<li><a href="/docs/update-and-remove">Update and remove</a></li>
+</ul>
+<p class="g-menu-title">The map</p>
+<ul class="g-pages">
+<li><a href="/docs/boxes-and-lines">Boxes and lines</a></li>
+<li><a href="/docs/cards-and-files">Cards and files</a></li>
+<li><a href="/docs/descriptions">Descriptions</a></li>
+<li><a href="/docs/changes">What changed</a></li>
+<li><a href="/docs/impact">Impact and addresses</a></li>
+<li><a href="/docs/services-and-folders">Services, jobs and folders</a></li>
+<li><a href="/docs/how-it-works">How it works</a></li>
+</ul>
+<p class="g-menu-title">Your stack</p>
+<ul class="g-pages">
+<li><a href="/docs/frameworks">What each framework has</a></li>
+<li><a href="/docs/javascript">TypeScript and JavaScript</a></li>
+<li><a href="/docs/ruby">Ruby and Rails</a></li>
+<li><a href="/docs/php">PHP</a></li>
+<li><a href="/docs/python">Python</a></li>
+<li><a href="/docs/rust">Rust</a></li>
+<li><a href="/docs/go">Go</a></li>
+</ul>
+<p class="g-menu-title">Commands and settings</p>
+<ul class="g-pages">
+<li><a href="/docs/commands">Commands</a></li>
+<li><a href="/docs/settings">Settings and files</a></li>
+<li><a href="/docs/json">The map as JSON</a></li>
+</ul>
+<p class="g-menu-title">Sharing and privacy</p>
+<ul class="g-pages">
+<li><a href="/docs/shared-links">Shared links</a></li>
+<li><a href="/docs/pull-request-comment">A comment in each pull request</a></li>
+<li><a href="/docs/your-own-service">Host your own service</a></li>
+<li><a href="/privacy">Privacy</a></li>
+</ul>
+<p class="g-menu-title">When something is wrong</p>
+<ul class="g-pages">
+<li><a href="/docs/not-on-the-map" aria-current="page">Missing routes or tables</a></li>
+<li><a href="/docs/problems">Problems and repairs</a></li>
+<li><a href="/docs/limits">Limits</a></li>
+</ul>
+</nav>
+<main id="main" class="g-text">
+<h1>My routes or my tables are not there</h1>
+<p class="g-lede">Go through these steps in this order. Each one takes about a minute, and most of the time the first two give the answer.</p>
+<section aria-labelledby="followed">
+<h2 id="followed"><a href="#followed">1. Does the map follow your framework?</a></h2>
+<p>The map follows a request in Laravel, CakePHP, Rails, Next.js, Axum and Go. <a href="/docs/frameworks">The table of the frameworks</a> says what each one has. With another framework, for example Express, Symfony or Django, the map has your code and your services, but not the way of a request and not its tables.</p>
+</section>
+<section aria-labelledby="line">
+<h2 id="line"><a href="#line">2. Read what the map did not look for</a></h2>
+<p>Open <code>docs/ikarita/README.md</code> and find "What the map did not look for". A line with a file is often your answer. If the file is not there, <code>ikarita map</code> writes it. These lines are about routes and tables:</p>
+<table class="g-table">
+<thead><tr><th scope="col">The line</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><td>routes that a package adds</td><td>Nothing. The routes are in the package, for example those of <code>Auth::routes()</code></td></tr>
+<tr><td>routes whose path is not a fixed text</td><td>Write the path as a text in the code, if you want it on the map</td></tr>
+<tr><td>the code of a git submodule, which is another repository</td><td>Make a map in that repository</td></tr>
+<tr><td>Go files outside a module, Rust files outside a Cargo package</td><td>Look for the <code>go.mod</code> or the <code>Cargo.toml</code>. It must be in the folder of the file or in a folder above it</td></tr>
+<tr><td>the tables of a Rails app with no db/schema.rb and no db/structure.sql</td><td>Commit the schema. The names of the tables come from it</td></tr>
+<tr><td>the table visits, which no CREATE TABLE of the repository makes</td><td>Is the name right? If another repository makes the table, nothing is wrong</td></tr>
+<tr><td>SQL with a table name that is not a fixed text</td><td>The code puts the name into the query while it runs, so the map cannot know it</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="git">
+<h2 id="git"><a href="#git">3. Does git have the file?</a></h2>
+<p>The map has only what git has or can take. If git ignores a file, it is not on the map. <code>ikarita map</code> and <code>ikarita open</code> say so for the files where a framework keeps its routes and its tables:</p>
+<pre class="g-out"><code>ikarita: git ignores routes/api.php, so it is not on the map.</code></pre>
+<p>For each other file, ask git. It prints the rule that ignores the file, or nothing:</p>
+<div class="command"><code>git check-ignore -v routes/api.php</code><button type="button" class="copy" data-copy="git check-ignore -v routes/api.php" hidden>Copy</button></div>
+</section>
+<section aria-labelledby="silent">
+<h2 id="silent"><a href="#silent">4. The cases with no line of their own</a></h2>
+<p>For these, the map does not name the file or the package:</p>
+<ul class="g-list">
+<li><strong>Laravel:</strong> the routes that Filament adds. When your models are directly in <code>app/</code>, the ways of the addresses have their tables, but there is no box for the models.</li>
+<li><strong>Next.js:</strong> <code>rewrites</code> and <code>redirects</code> of <code>next.config</code>, and the addresses of your own server. The tables come from Prisma or Drizzle, and not from TypeORM or Supabase.</li>
+<li><strong>Axum:</strong> a route that a macro makes.</li>
+<li><strong>Go:</strong> a file with a build constraint for another system, for example <code>extra_windows.go</code>.</li>
+<li><strong>Each language:</strong> tests, examples and scripts. Code in <code>examples/</code> or <code>tools/</code> can be one of them.</li>
+</ul>
+</section>
+<section aria-labelledby="table">
+<h2 id="table"><a href="#table">5. Only a table is missing</a></h2>
+<p>Run <code>ikarita open</code>, and open the card of an address that uses the table. The last lines of "The way of this address" say what the map does not follow, and which query has no name. A table that only a job or a command uses is on no address.</p>
+</section>
+<section aria-labelledby="fault">
+<h2 id="fault"><a href="#fault">6. Else it is a fault of ikarita</a></h2>
+<p>Please <a href="https://github.com/ikarita-dev/ikarita/issues/new">open an issue</a>. Write the framework and its version, the output of <code>ikarita --version</code>, and a few lines of code with one route or one table that is missing. Issues are public: change the names that must stay private.</p>
+</section>
+</main>
+</div>
+<footer class="foot">
+<div class="in">
+<div class="foot-brand">
+<a class="name" href="/" aria-label="ikarita, home"><span class="mark" aria-hidden="true"></span><span class="word">ikarita</span></a>
+<p>The map of your code.</p>
+</div>
+<div class="foot-cols">
+<nav aria-labelledby="foot-get"><h2 id="foot-get">Get it</h2><ul><li><a href="https://github.com/ikarita-dev/ikarita">GitHub</a></li><li><a href="https://crates.io/crates/ikarita">crates.io</a></li><li><a href="https://github.com/ikarita-dev/ikarita/releases">Releases</a></li></ul></nav>
+<nav aria-labelledby="foot-read"><h2 id="foot-read">Read</h2><ul><li><a href="/guide/">Guide</a></li><li><a href="/docs/">Docs</a></li><li><a href="/examples">Examples</a></li><li><a href="https://github.com/ikarita-dev/ikarita#licence">Licence: <span class="nw">MIT OR Apache-2.0</span></a></li></ul></nav>
+<nav aria-labelledby="foot-agents"><h2 id="foot-agents">For agents</h2><ul><li><a href="/setup.md">setup.md</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></nav>
+<nav aria-labelledby="foot-shared"><h2 id="foot-shared">Shared maps</h2><ul><li><a href="/privacy">Privacy</a></li><li><a href="/privacy#report">Report a map</a></li></ul></nav>
+</div>
+</div>
+</footer>
+</body>
+</html>

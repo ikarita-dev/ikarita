@@ -62,8 +62,9 @@ fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
             .find(|(path, _)| path == &format!("site/guide/{name}.html"))
             .expect("a page of the guide");
         assert!(page.contains(&format!("<h1>{title}</h1>")), "{name}");
-        // Guide in the bar, and the page in the two forms of the menu.
-        assert_eq!(page.matches(" aria-current=\"page\"").count(), 3, "{name}");
+        // Guide in the two forms of the bar, and the page in the two forms of
+        // the menu.
+        assert_eq!(page.matches(" aria-current=\"page\"").count(), 4, "{name}");
         let next = GUIDE
             .get(at + 1)
             .map(|(next, _)| format!("<a class=\"g-next\" href=\"/guide/{next}\">"));
@@ -97,7 +98,7 @@ fn each_page_of_the_docs_is_in_one_group_and_in_the_menu() {
         let text = page(name);
         assert!(text.contains(&format!("<title>{}: ", own.title)), "{name}");
         // Docs in the bar, and the page in the two forms of the menu.
-        assert_eq!(text.matches(" aria-current=\"page\"").count(), 3, "{name}");
+        assert_eq!(text.matches(" aria-current=\"page\"").count(), 4, "{name}");
     }
     let files = pages
         .iter()
@@ -166,7 +167,7 @@ fn a_moved_page_of_the_guide_links_to_the_new_place_of_each_section() {
             .find(|(path, _)| path == &format!("site/guide/{name}.html"))
             .expect("a moved page");
         assert!(page.contains(&format!("<h1>{title}</h1>")), "{name}");
-        assert_eq!(page.matches(" aria-current=\"page\"").count(), 1, "{name}");
+        assert_eq!(page.matches(" aria-current=\"page\"").count(), 2, "{name}");
         let places: Vec<&str> = page
             .split("<li id=\"")
             .skip(1)

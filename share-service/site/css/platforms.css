@@ -91,3 +91,8 @@
 @media (max-width: 389px) {
   .platforms, .g-text .platforms { column-gap: 8px; }
 }
+/* The smallest phones: no icon, so the three columns have their place. */
+@media (max-width: 350px) {
+  .platform { grid-template-columns: auto; }
+  .platform svg { display: none; }
+}
