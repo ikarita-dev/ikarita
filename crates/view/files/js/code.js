@@ -1,42 +1,5 @@
-// A place in the code and its link, the text of a doc comment, and the
+// The nodes of a place in the code, the text of a doc comment, and the
 // age of a description (12e, 13b).
-
-// The one form of a base address that makes a link (12e).
-const CODE_BASE = /^https:\/\/github\.com\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\/blob\/[0-9a-f]{40}\/$/;
-
-// Each UTF-8 byte of a text that does not match `keep` as `%XX`.
-function percent(text, keep) {
-  let out = '';
-  for (const byte of new TextEncoder().encode(text)) {
-    const c = String.fromCharCode(byte);
-    out += keep.test(c) ? c : `%${byte.toString(16).toUpperCase().padStart(2, '0')}`;
-  }
-  return out;
-}
-
-// A base of another form is null.
-function readLinks(data) {
-  const links = data.codeLinks || {};
-  const base = (text) => (CODE_BASE.test(text) ? text : null);
-  return { now: base(links.now), before: base(links.before), notCommitted: new Set(links.notCommitted || []) };
-}
-
-const codeLink = (text, attributes, look = 'place link') => element('a', look, text, { ...attributes, target: '_blank', rel: 'noopener noreferrer' });
-
-const isFolder = (path) => /^$|\/$/.test(path);
-
-// The address of that exact place, or null; `before` has no test of
-// `notCommitted` (D146). A folder ends with `/` (28a), and '' is the
-// folder of the repository.
-function codeHref(links, { path, line }, before) {
-  const base = before ? links.before : links.now;
-  // A browser resolves `..`: the link would go to another repository.
-  if (!base || /(^|\/)\.\.?(\/|$)/.test(path) || (!before && links.notCommitted.has(path))) return null;
-  return `${isFolder(path) ? base.replace('/blob/', '/tree/') : base}${path.split('/').map((name) => percent(name, /[A-Za-z0-9\-._~]/)).join('/')}${line === null ? '' : `#L${line}`}`;
-}
-
-// The sign of a file that opens on GitHub and not in the map.
-const outSign = () => span('out', '↗', { role: 'img', 'aria-label': 'Opens on GitHub in a new tab' });
 
 // What opens a file or a folder: with a server, a plain click on a file of now
 // opens it over the map (34a); else a link to GitHub. Null with neither.

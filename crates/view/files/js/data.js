@@ -71,7 +71,7 @@ function readData() {
 
 // The page of an error (12a): the message fills the stage.
 function showError(message) {
-  byId('main').classList.remove('no-aside');
+  flag(byId('main'), 'no-aside', false);
   byId('aside').hidden = false;
   byId('note').hidden = true;
   // The attribute, not the property: an SVG element has no `hidden`.
@@ -81,7 +81,7 @@ function showError(message) {
     para(null, message),
   ]);
   put(box, 'role', 'alert');
-  byId('stage').appendChild(box);
+  byId('stage').append(box);
 }
 
 const showUnread = () => showError('The data in this page cannot be read. Run "{{NAME}} open" again.');

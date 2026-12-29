@@ -23,7 +23,7 @@
 .legend-entries .role-sign { margin: 3px 0 0 7px; }
 .legend-entries li.word-entry { grid-template-columns: 1fr; gap: 2px; }
 /* The last line: the tool and its version, quiet (D345). */
-.legend-version { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font: 400 10.5px/14px var(--mono); }
+.legend-version { margin: 10px 0 0; padding-top: 8px; border-top: var(--rule); font: 400 10.5px/14px var(--mono); }
 
 /* Under it, when the committed map is older: a line and a dot on
    `Legend` in the colour of `not updated` (D497). */
@@ -38,16 +38,16 @@
 .sample.box.m-affected { border-style: dotted; background: var(--box); }
 .sample.box.indirect, .sample.box.i-uses { border-width: 1px; background: var(--box); }
 .sample.box.i-uses.indirect { opacity: 0.5; }
-.sample.box.outside { border: 1px solid var(--line-bright); background: var(--box-out); }
+.sample.box.outside { border: var(--rule-bright); background: var(--box-out); }
 .sample.line { position: relative; width: 26px; height: 0; margin-top: 9px; border-top: 2px solid var(--accent); opacity: var(--rest); }
 .sample.line.dashed { border-top-style: dashed; }
 .sample.line.quiet { opacity: 0.32; }
-.sample.line.contains { border-top: 1px solid var(--line-bright); opacity: 1; }
+.sample.line.contains { border-top: var(--rule-bright); opacity: 1; }
 .sample.box.folder { border: 1px solid var(--box-line); background: linear-gradient(var(--box-line), var(--box-line)) 0 3px / 10px 1px no-repeat, var(--box); }
 .sample.line.m-new { border-top-color: var(--new); opacity: 1; }
 .sample.line.m-removed { border-top: 2px dashed var(--removed); opacity: 1; }
 .sign-sample { left: 7px; top: -7px; width: 12px; height: 12px; border: 1px solid var(--mk); background: var(--raise); font: 700 10px/10px var(--mono); text-align: center; color: var(--mk); }
-.sample.frame { position: relative; width: 26px; height: 18px; border: 1px solid var(--line-bright); border-radius: 5px; background: var(--frame-fill); }
+.sample.frame { position: relative; width: 26px; height: 18px; border: var(--rule-bright); border-radius: 5px; background: var(--frame-fill); }
 .sample.frame::before { content: ""; position: absolute; left: 2px; top: 2px; width: 11px; height: 6px; border: 1px solid var(--box-line); }
 .word-sample { justify-self: start; padding: 0 6px; border: 1px solid var(--earth); background: var(--box); font: 600 10px/14px var(--mono); color: var(--earth); }
 .word-sample.none { padding: 0; border: 0; background: none; font: italic 400 11px/14px var(--mono); }

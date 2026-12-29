@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the file and its areas"
 description: "Specifies what the interactive page is as a file, its three modes, the data inside it, its three areas, each control of the bar, the note under the bar, the line of facts, the controls for the size of the picture, the exact sizes and a narrow window."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:54:09+09:00" }
 ---
 
 This file is the first of seven files on the interactive page. It
@@ -89,7 +89,8 @@ or the snapshot, the lock and the share service (see
    `<link rel="stylesheet" href="/v/<v>/view.css">`.
 4. `<body>` with the bar, the note, the main area (the aside and the
    stage), then the data block (only in the local page), then the main
-   script: one `<script>` block in the local page,
+   script: in the local page the block of the later code
+   (`<script type="text/plain" id="later">`, D1142) and one `<script>` block,
    `<script src="/v/<v>/view.js">` in the view of the service.
 5. A `<noscript>` element as the first child of `<body>`, with the text
    `This page needs JavaScript to draw the map.`
@@ -376,6 +377,7 @@ speed of the page are in [The tests](/spec/12g-page-grounds-tests.md).
 | D192 | What the page is (the network after a click); The order of the file; The three modes; The bar (`Share`) |
 | D185 | The line of facts (the button `Legend`) |
 | D187 | The note |
+| D1142 | The order of the file (the later code) |
 | D499 | The three areas (the dots of the stage); The size of the picture |
 
 # Related

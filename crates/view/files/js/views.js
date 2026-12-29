@@ -22,7 +22,7 @@ function makeLegendButton(panel, draw) {
   }, { 'aria-controls': panel.id, 'aria-expanded': 'false' });
   // A small mark when the committed map is older (D497).
   if (olderMap()) {
-    button.classList.add('older');
+    flag(button, 'older');
     button.title = 'The map files in docs/{{NAME}}/ are older than {{NAME}} {{VERSION}}';
   }
   return button;
@@ -42,3 +42,7 @@ function startGround() {
   }
   show();
 }
+
+// The version of an older committed map: a `<meta>` of the pages of
+// `open` only, never in a share (D497).
+const olderMap = () => pick(document, 'meta[name="{{NAME}}-map-older"]')?.content;

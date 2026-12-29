@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "static folder crates/view/files"
-description: "Static folder: files `49 .js, 17 .css, 1 .html`."
+description: "Static folder: files `51 .js, 17 .css, 1 .html`."
 x-ikarita-format: "1"
 ---
 
@@ -14,7 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- Files: `49 .js, 17 .css, 1 .html`
+- Files: `51 .js, 17 .css, 1 .html`
 - Folders: `css, js, phone, served`
 
 ## Entry points and pages

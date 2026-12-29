@@ -95,10 +95,6 @@ function resolvePosition(found, map) {
 // and the history"); '' in the other modes.
 let addressKey = '';
 
-function keepAddressKey(keyText) {
-  addressKey = `k=${keyText}`;
-}
-
 // After the first `#`, without `k=<key>`; null with no `#`.
 function addressText() {
   const href = window.location.href;

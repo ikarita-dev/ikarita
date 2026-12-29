@@ -1,55 +1,25 @@
 // The words of the page (02a, 02b, 12b, 12e) for the machine values of
 // the map data. The word of a part is in the map data (D204).
 
-const OUTPUT_WORDS = {
-  library: 'library',
-  binary: 'binary',
-  worker: 'Worker',
-  'desktop-app': 'desktop app',
-};
+const OUTPUT_WORDS = { worker: 'Worker', 'desktop-app': 'desktop app' };
 
 // Why files of an App are not on the map (19b, D203): one file, more.
-const LEFT_OUT_WORDS = {
-  tests: ['test'],
-  benchmarks: ['benchmark'],
-  examples: ['example'],
-  stories: ['story', 'stories'],
-  scripts: ['script'],
-  helpers: ['helper'],
-  configuration: ['configuration file'],
-  generated: ['generated file'],
-  built: ['built file'],
-  types: ['file of types', 'files of types'],
-  minified: ['minified file'],
-  'third-party': ['third-party file'],
-};
+const LEFT_OUT_WORDS = { stories: ['story', 'stories'], types: ['file of types', 'files of types'] };
 
 // The quiet line of an App (D203): `Not on the map: 50 tests, 4 helpers.`
 function leftOutLine(items) {
   const words = items.map((item) => {
-    return plural(item.files, ...(LEFT_OUT_WORDS[item.reason] || [item.reason, item.reason]));
+    // `tests` is `1 test`, and `built` is `1 built file`.
+    return plural(item.files, ...(LEFT_OUT_WORDS[item.reason] || [item.reason.endsWith('s') ? item.reason.slice(0, -1) : `${item.reason} file`]));
   });
   return words.length > 0 ? `Not on the map: ${words.join(', ')}.` : null;
 }
 
 // The interface types of the entry points, in the order of their badges.
-const INTERFACE_BADGES = [
-  ['rest', 'REST'],
-  ['mcp', 'MCP'],
-  ['utcp', 'UTCP'],
-  ['cli', 'CLI'],
-  ['worker', 'Worker'],
-  ['desktop', 'Desktop'],
-];
+const INTERFACE_BADGES = ['REST', 'MCP', 'UTCP', 'CLI', 'Worker', 'Desktop'];
 
 // A fact whose word is its name, as `queue`, has no entry (D317).
 const FACT_WORDS = {
-  'database-name': 'database name',
-  'bucket-name': 'bucket name',
-  'queue-name': 'queue name',
-  'class-name': 'class name',
-  'defined-in': 'defined in',
-  'script-name': 'script name',
   worker: 'Worker',
   'wrangler-file': 'Wrangler file',
   schema: 'engine set in',
@@ -59,12 +29,8 @@ const FACT_WORDS = {
   schedule: 'schedule (UTC)',
   'local-schedule': 'schedule',
   'vercel-file': 'vercel.json',
-  'schedule-file': 'schedule file',
-  'base-class': 'base class',
   'shown-at': 'shown at (approximate)',
-  'served-at': 'served at',
   urls: 'URLs',
-  'runs-in': 'runs in',
 };
 
 // What the code does not prove, for each role that is not code (21d,
@@ -97,7 +63,6 @@ const NOT_KNOWN_HOST = 'Whether the code calls this address in production. The m
 const FOUND_WORDS = {
   'cargo-dependency': 'Cargo dependency',
   'go-import': 'Go import',
-  'package-dependency': 'package dependency',
   'use-line': '`use` line',
   path: 'path in the code',
   'runs-route': 'a route runs it',
@@ -106,6 +71,9 @@ const FOUND_WORDS = {
 
 // An app, or a part inside an app. The other roles show facts in place of
 // a description (02a).
+// The words of a name of the map data that says itself what it is: `queue-name`.
+const spaced = (name) => name.replaceAll('-', ' ');
+
 const isCode = (part) => part.role === 'app' || part.role === 'inside';
 
 // The fact with this name, else nothing.
@@ -133,14 +101,13 @@ function outputWords(part) {
 function badgeWords(part) {
   const found = new Set(part.entryPoints.map((entry) => entry.interface));
   const said = new Set([part.word, ...outputWords(part)].join(' ').toLowerCase().split(/\s+/));
-  const words = INTERFACE_BADGES.filter(([value, word]) => found.has(value) && !said.has(word.toLowerCase()))
-    .map(([, word]) => word);
+  const words = INTERFACE_BADGES.filter((word) => found.has(word.toLowerCase()) && !said.has(word.toLowerCase()));
   if (part.pages.length > 0) words.push('Page');
   return words;
 }
 
 // `12 .svg` stays on one line.
-const storeFacts = (part) => part.facts.map(({ name, value }) => [FACT_WORDS[name] || name, name === 'files' ? value.replace(/(\d) /g, '$1\u00a0') : value]);
+const storeFacts = (part) => part.facts.map(({ name, value }) => [FACT_WORDS[name] || spaced(name), name === 'files' ? value.replace(/(\d) /g, '$1\u00a0') : value]);
 
 // How a line was found (12e): each word of `found` of `direct` (14a, or
 // null) once, then the parts inside, with what these read.
@@ -154,7 +121,7 @@ function foundWords(line, direct, reads = []) {
     const word = named
       ? (item.name === null ? named : item.fact === 'constant' && item.name.includes(' ')
         ? `\`${item.name.replace(' ', '\u00a0')}\`` : `${named} \`${item.name}\``)
-      : FOUND_WORDS[item.fact] || item.fact;
+      : FOUND_WORDS[item.fact] || spaced(item.fact);
     if (!words.includes(word)) words.push(word);
   }
   let text = words.join(', ');

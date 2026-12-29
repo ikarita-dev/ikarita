@@ -1,5 +1,5 @@
 /* The bar and the note under it (12a, "The bar", "The note"). */
-.bar { gap: 12px; height: 50px; padding: 0 14px; background: var(--chrome); border-bottom: 1px solid var(--line); }
+.bar { gap: 12px; height: 50px; padding: 0 14px; background: var(--chrome); border-bottom: var(--rule); }
 .name { gap: 8px; color: var(--text); text-decoration: none; }
 .name .mark { position: relative; width: 15px; height: 15px; background: var(--accent); }
 .name .mark::after { content: ""; position: absolute; left: 4px; top: 4px; width: 7px; height: 7px; background: var(--bg); }
@@ -9,9 +9,9 @@
 
 /* An item of the note does not break; when the items are longer than the
    line, the next item starts a second line. */
-.note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 6px 16px; background: var(--chrome); border-bottom: 1px solid var(--line); font-size: 12px; }
+.note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; padding: 6px 16px; background: var(--chrome); border-bottom: var(--rule); font-size: 12px; }
 .note strong { color: var(--text); }
-.note .snapshot { border: 1px solid var(--line-bright); padding: 1px 8px; color: var(--soft); }
+.note .snapshot { border: var(--rule-bright); padding: 1px 8px; color: var(--soft); }
 
 /* A bare map: the page around its frame has a bar of its own (12b). */
 .bare-map .bar, .bare-map .note:not(:has(.tallies, .impact-line)) { display: none; }

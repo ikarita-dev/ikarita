@@ -56,10 +56,12 @@ function neighbourSection(cls, title, items, indirect, world) {
 
 const insideParts = (name, all) => [...all.values()].filter((part) => part.name !== name && isIn(all, part.name, name));
 
+const badgeOf = (name) => INTERFACE_BADGES.findIndex((word) => word.toLowerCase() === name);
+
 // The entry points by interface type, label and place, then the pages by
 // label and place (02b).
 function itemOrder(a, b) {
-  const rank = (item) => (item.page ? 9 : INTERFACE_BADGES.findIndex(([value]) => value === item.item.interface));
+  const rank = (item) => (item.page ? 9 : badgeOf(item.item.interface));
   const [p, q] = [a.item.place, b.item.place];
   return rank(a) - rank(b) || codeOrder(a.item.label, b.item.label) || codeOrder(p.path, q.path)
     || (p.line ?? -1) - (q.line ?? -1);
@@ -88,12 +90,11 @@ function entrySection(part, world) {
     }
   }
   if (items.length === 0) return null;
-  const badges = new Map(INTERFACE_BADGES);
   // A click on an address follows it (35a), when the map can.
   const numberOf = (item) => [world.reach.numbers.get(item)].find((number) => world.ways.routes.has(number));
   const row = ({ item, owner, page, change }) => li('entry', [
     div('entry-head', [
-      span('badge entry-badge', page ? 'Page' : badges.get(item.interface) || item.interface),
+      span('badge entry-badge', page ? 'Page' : INTERFACE_BADGES[badgeOf(item.interface)] || item.interface),
       numberOf(item) === undefined ? span('entry-label', breakable(item.label))
         : actionButton('entry-label card-button', ['Follow ', breakable(item.label.replace(/^ANY /, ''))], followRoute(owner, numberOf(item), world)),
       change && span(`item-chip m-${change}`, change),
@@ -110,4 +111,15 @@ function entrySection(part, world) {
       return [found.length, list(found)];
     }, 'button.entry-label')
     : section('entries', title, items.length, list(items));
+}
+
+// `Inside` of a folder: each item as a link, by label, and the relations
+// between them.
+function insideSection(part, world) {
+  const items = part.folder.items.map((name) => world.parts.get(name)).sort(byLabel);
+  const count = part.folder.relations;
+  return section('inside-items', 'Inside', items.length, [
+    ul('inside-list', items.map((item) => li(null, partLink(item, 'inside-part', world.show)))),
+    count > 0 && para('inside-relations', `${plural(count, 'relation')} between the parts inside.`),
+  ]);
 }

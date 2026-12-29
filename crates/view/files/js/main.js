@@ -1,7 +1,7 @@
 // The page: the position, its actions, and the start (12f). Each change goes
-// through `go`. V8 reads a large function in parentheses one time (12g).
+// through `go`.
 
-const startMap = (function (data) {
+function startMap(data) {
   const models = treeModels(data);
   const home = [firstLevel(data)];
   nameFrames(data.folders, home, models.plain);
@@ -37,11 +37,9 @@ const startMap = (function (data) {
   const top = pictures.of(data.homeOpen).path[1] ? null : data.homeOpen;
   const inChange = () => state.view === 'change';
   const address = (more) => canonical({ ...state, follow: state.follow === null ? null : world.reach.routes[state.follow].item.label, ...more }, data.homeOpen);
-  let impact = null;
-  // `list`: the button `Parts`.
-  let [list, hovered, pendingFit, notices] = [null, null, false, []];
-  // The box that the last click opened: Escape goes back to it (D243).
-  let clicked = null;
+  // `list`: the button `Parts`. `clicked`: the box that the last click opened,
+  // and Escape goes back to it (D243).
+  let [impact, list, hovered, clicked, pendingFit, notices] = [null, null, null, null, false, []];
 
   const levelOf = (open) => levels.get(open ?? top);
   // A removed part shows at the box of its highest removed ancestor (12f).
@@ -75,7 +73,7 @@ const startMap = (function (data) {
     if (!legend.hidden) showLegend(legend, legendButton, data, state.view, levelOf(state.open), state.follow !== null);
   }
 
-  const treeMark = (name) => markInTree(name, state.view, change, removed, impact);
+  const treeMark = (name) => state.view !== 'structure' && markInTree(name, state.view, change, removed, impact);
 
   const focusBox = (name) => boxesOf(svg, name)[0]?.focus();
   const select = (name) => go({ ...state, sel: name });
@@ -121,6 +119,7 @@ const startMap = (function (data) {
   }
   const levelOne = () => go({ ...state, open: null, sel: null });
 
+  const limits = once(() => limitsOf(data.now.notLookedFor, models.plain, parts));
   const reach = once(() => readReach(data, parts, models.change));
   const world = {
     get view() { return state.view; }, get commit() { return state.commit; }, get places() { return levelOf(state.open); },
@@ -129,7 +128,7 @@ const startMap = (function (data) {
     ages: new Map(data.ages.map((age) => [age.part, age])),
     get reach() { return reach(); },
     ways: readWays(data),
-    limits: limitsOf(data.now.notLookedFor, models.plain, parts),
+    get limits() { return limits(); },
     leftOut: (data.now.leftOut || []).reduce((all, item) => addTo(all, item.app, item), new Map()),
     // A related part in the card: its box in the view, else the part (12e).
     go: (name) => (boxesOf(svg, name).length > 0 ? select(name) : showPart(name)),
@@ -172,7 +171,7 @@ const startMap = (function (data) {
       paintChange(svg, marks, level.frame, drawn, data.now.relations);
       markRows(svg, world.reach);
     }
-    if (!isOne) paintReach(svg, world, null);
+    if (inChange() && !isOne) paintReach(svg, world, null);
     drawFacts();
     showLegendFor();
     camera.setPicture(...bareHome(svg, level));
@@ -212,7 +211,7 @@ const startMap = (function (data) {
     const view = next.view !== state.view;
     const chosen = next.sel !== state.sel;
     const drawnPlaces = level ? null : levelOf(state.open);
-    const before = level || view ? motionBefore(svg) : null;
+    const before = how.first || !(level || view) ? null : motionBefore(svg);
     Object.assign(state, next, { commit, follow });
     other ||= !level && !view && levelOf(state.open) !== drawnPlaces;
     if (level) clicked = how.clicked || null;
@@ -342,7 +341,7 @@ const startMap = (function (data) {
   readAddress(true);
   globalThis.{{NAME}}Narrow?.({ camera, state, fit });
   requestAnimationFrame(() => setTimeout(finish));
-});
+}
 
 startGround();
 // `start.js` in a page of the tool, `shared.js` in the view of the share

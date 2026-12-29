@@ -81,7 +81,7 @@ function paintBox(own, way, title) {
   const [icon, line, top, label] = ['.item-head .icon, .quiet-box .icon', '.item-line', '.l1', '.l2, .label'].map((cls) => pick(box, cls));
   const room = pick(box, 'foreignObject').width.baseVal.value / 6.7 - 4;
   const words = boxWords(own, way, title, room);
-  box.classList.add('on-way');
+  flag(box, 'on-way');
   if (icon && !top) icon.replaceWith(wayNumbers(steps));
   if (line) {
     pick(line, '.item-text')?.remove();
@@ -120,7 +120,7 @@ function paintHidden(svg, hidden) {
   }
   for (const [row, { steps, paths, inside }] of rows) {
     const name = inside.length * 7 > row.parentNode.width.baseVal.value - 42 ? fileName(inside) : inside;
-    row.classList.add('on-way');
+    flag(row, 'on-way');
     row.replaceChildren(wayNumbers(steps), span('row-name', `${name}${paths.size > 1 ? ` +${paths.size - 1}` : ''}`, { title: [...paths].join('\n') }));
   }
 }
@@ -151,16 +151,16 @@ function paintFlow(svg, { boxes: all, request, flow }, says, world) {
   const wayIn = request && boxes.filter(({ look }) => look !== 'frame').find(at(request.arrow.x, request.arrow.y));
   if (wayIn) {
     const around = ({ look, x, y, width, height }) => look === 'frame' && wayIn.x >= x && wayIn.x < x + width && wayIn.y >= y && wayIn.y < y + height;
-    for (const place of [wayIn, ...boxes.filter(around)]) node(place).classList.add('on-way');
+    for (const place of [wayIn, ...boxes.filter(around)]) flag(node(place), 'on-way');
   }
   const strong = boxes.filter((place) => node(place).matches('.on-way'));
   nodes(svg, '.shared').forEach((group, index) => {
     const own = sharedWay(flow.shared[index], (x, y) => strong.some(at(x, y)));
-    group.classList.toggle('off-way', !own);
+    flag(group, 'off-way', !own);
     if (!own) return;
     put(pick(group, '.path'), 'd', own.path);
     const ends = strong.filter((place) => own.to.some(({ x, y }) => at(x, y)(place))).map(({ part }) => isSureLine(null, part, says, world));
-    group.classList.toggle('approximate', ends.includes(false) && !ends.includes(true));
+    flag(group, 'approximate', ends.includes(false) && !ends.includes(true));
     nodes(group, '.head').forEach((head, number) => { head.style.display = own.to.includes(flow.shared[index].arrows[number]) ? '' : 'none'; });
   });
 }
@@ -187,12 +187,12 @@ function paintWay(svg, way, title, places, world) {
   svg.drawHidden?.();
   const holds = (name) => holdsPath(world.parts.get(name), world);
   const { on, hidden } = wayBoxes(svg, way, places, world);
-  svg.classList.add('follows');
+  flag(svg, 'follows');
   for (const own of on) paintBox(own, way, title);
   paintHidden(svg, hidden);
   const says = waySays(way);
   paintFlow(svg, places, says, world);
-  for (const box of nodes(svg, '.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holds(box.dataset.part)(path)))) box.classList.add('on-way');
+  for (const box of nodes(svg, '.open-folder')) if (way.items.some(({ uses }) => uses.some(({ path }) => holds(box.dataset.part)(path)))) flag(box, 'on-way');
   const frames = new Set(nodes(svg, '.open-folder').map((box) => box.dataset.part));
   const names = new Set(nodes(svg, '.box.on-way').map((box) => box.dataset.part));
   // A box that has only the routes sends the address to its code, or with no
@@ -209,10 +209,10 @@ function paintWay(svg, way, title, places, world) {
     if (node.matches('.quiet-line') && !on.some(({ part, calls }) => part.name === from && calls.has(to))) continue;
     if (!names.has(from) || !names.has(to) || (from === sends && !(target && holds(to)(target.uses[0].path)))) continue;
     if (frames.has(from) && asksFrom(from, to) === false && lines.some(({ dataset: other }) => other.to === to && names.has(other.from) && asksFrom(other.from, to))) continue;
-    node.classList.add('on-way');
+    flag(node, 'on-way');
     const isSure = node.matches('.line') ? isSureLine(from, to, says, world) : null;
     if (isSure !== null) {
-      node.classList.toggle('approximate', !isSure);
+      flag(node, 'approximate', !isSure);
       const said = pick(node, 'title');
       said.textContent = said.textContent.replace(/ — (exact|approximate)/, isSure ? '' : ' — perhaps');
     }
@@ -230,8 +230,8 @@ function paintWay(svg, way, title, places, world) {
   // main file when the address is in a plugin, which has a line of its own.
   const at = places.request?.arrow;
   const first = at && nodes(svg, '.box:not(.path-box, .on-way)').some((box) => places.boxes.some(({ part, look, x, y, height }) => look !== 'frame' && part === box.dataset.part && x === at.x && at.y >= y && at.y <= y + height));
-  if (first) pick(svg, '.request:not(.shared)').classList.add('off-way');
+  if (first) flag(pick(svg, '.request:not(.shared)'), 'off-way');
   const sentBy = way.items.filter(({ kind }) => kind === 'routes').flatMap(({ uses }) => uses.map(({ path }) => path));
-  for (const line of nodes(svg, '.request[data-part]')) line.classList.toggle('off-way', !sentBy.some(holds(line.dataset.part)));
+  for (const line of nodes(svg, '.request[data-part]')) flag(line, 'off-way', !sentBy.some(holds(line.dataset.part)));
   return { boxes: nodes(svg, '.box.on-way:not(.open-folder), .more-row.on-way'), lines: nodes(svg, '.line.on-way, .line-word.on-way, .request:not(.off-way)') };
 }

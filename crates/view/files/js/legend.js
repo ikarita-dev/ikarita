@@ -40,8 +40,8 @@ function sample(classes) {
   if (classes.startsWith('role ')) return roleSign(classes.slice(5), null);
   const node = span(`sample ${classes}`);
   put(node, 'aria-hidden', 'true');
-  if (classes === 'line m-new') append(node, span('sign-sample', '+'));
-  if (classes === 'line m-removed') append(node, span('sign-sample', '−'));
+  const sign = { 'line m-new': '+', 'line m-removed': '−' }[classes];
+  if (sign) append(node, span('sign-sample', sign));
   return node;
 }
 
@@ -49,8 +49,7 @@ function sample(classes) {
 function noDescriptionEntry(data) {
   const code = data.now.parts.filter((part) => isCode(part) && !hasFiles(part));
   const n = code.filter((part) => !part.description).length;
-  if (n === 0) return [];
-  return [['none', `The part has no description. This map has ${n} of ${plural(code.length, 'part')} with no description.`]];
+  return n > 0 ? [['none', `The part has no description. This map has ${n} of ${plural(code.length, 'part')} with no description.`]] : [];
 }
 
 // The shapes of the roles with a sign, when the map has such a part (D216).
@@ -61,13 +60,6 @@ function roleEntries(data) {
   };
   return Object.keys(ROLE_SIGNS).filter((role) => data.now.parts.some((part) => part.role === role))
     .map((role) => [`role ${role}`, entries[role]]);
-}
-
-// The version of an older committed map: a `<meta>` of the pages of
-// `open` only, never in a share (D497).
-function olderMap() {
-  const meta = pick(document, 'meta[name="{{NAME}}-map-older"]');
-  return meta?.content;
 }
 
 // The lines of a followed address say what its card says (35a).

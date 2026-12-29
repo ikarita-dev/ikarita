@@ -23,21 +23,9 @@ function countNode(counts, key, cls) {
 const USED_BY = '▲ used by';
 const USES = '▼ uses';
 
-// Null with no change data.
-function readChange(data) {
-  if (!data.change) return null;
-  const parts = new Map(data.change.parts.map((item) => [item.part, item]));
-  const levels = new Map(data.change.levels.map((item) => [item.open ?? '', item]));
-  return {
-    part: (name) => parts.get(name) || null,
-    level: (open) => levels.get(open ?? '') || null,
-    removedParts: data.change.removedParts,
-  };
-}
-
 // { cls, word, stale }, or null.
 function changeMark(change, levelChange, name) {
-  const box = levelChange ? levelChange.boxes.find((item) => item.part === name) : null;
+  const box = levelChange?.boxes.find((item) => item.part === name);
   if (!box || !CHANGE_MARKS[box.mark]) return null;
   const mark = { ...CHANGE_MARKS[box.mark] };
   const part = change.part(name);
@@ -194,7 +182,7 @@ const impactWord = (mark) => `${mark.uses ? USES : USED_BY} · ${mark.direct ? '
 // The words of the compared point (13a, "The words"), from `compared` and
 // `uncommitted` of the snapshot (14a).
 function comparedWords(compared, uncommitted) {
-  const short = compared.commit ? compared.commit.slice(0, 7) : '';
+  const short = (compared.commit || '').slice(0, 7);
   const nothing = {
     'first-commit': 'HEAD is the first commit.',
     shallow: 'the parent of HEAD is not in this clone (a shallow clone).',
@@ -212,10 +200,35 @@ function comparedWords(compared, uncommitted) {
 
 // The mark of a row of the tree (12c, "The marks in the tree").
 function markInTree(name, view, change, removed, impact) {
-  const item = view === 'change' && change ? change.part(name) : null;
+  const item = view === 'change' && change?.part(name);
   const kind = item?.change ? item.change : (view === 'change' && removed.has(name) && 'removed');
   if (CHANGE_MARKS[kind] && kind !== 'may-be-affected') return { ...CHANGE_MARKS[kind], sign: CHANGE_MARKS[kind].word[0], light: false };
   if (item?.changedInside) return { cls: 'm-changed', word: CHANGED_INSIDE, sign: '~', light: true };
-  const mark = view === 'impact' && impact ? impact.boxes.get(name) : null;
+  const mark = view === 'impact' && impact?.boxes.get(name);
   return mark && { cls: mark.uses ? 'i-uses' : 'i-usedby', word: impactWord(mark), sign: mark.uses ? '▼' : '▲', light: !mark.direct };
+}
+
+// The marks of a file and a folder with no box in the change view.
+const SIGN_MARKS = { '+': 'new', '?': 'new', '~': 'changed', '-': 'removed' };
+
+// The quiet mark of a closed folder row with a marked part inside (12c).
+function folderMark(view, marks) {
+  if (marks.length === 0) return null;
+  if (view === 'change') return { cls: 'm-changed', word: `${CHANGED_INSIDE} this folder`, sign: '~', light: true };
+  const usedBy = marks.some((mark) => mark.cls === 'i-usedby');
+  const uses = marks.some((mark) => mark.cls === 'i-uses');
+  return {
+    cls: usedBy ? 'i-usedby' : 'i-uses',
+    word: `${[usedBy && USED_BY, uses && USES].filter(Boolean).join(', ')} · inside this folder`,
+    sign: `${usedBy ? '▲' : ''}${uses ? '▼' : ''}`,
+    light: true,
+  };
+}
+
+// The change mark of a quiet box: its own sign, or one below it (12c).
+function quietMark(node, nodes) {
+  const own = SIGN_MARKS[node.sign];
+  if (own) return { ...CHANGE_MARKS[own], stale: false };
+  const below = (at) => at.children.map((key) => nodes.get(key)).some((child) => child.sign || below(child));
+  return below(node) ? { cls: 'm-changed', word: CHANGED_INSIDE, stale: false } : null;
 }

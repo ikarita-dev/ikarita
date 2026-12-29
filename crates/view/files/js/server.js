@@ -34,8 +34,15 @@ atServer = ({ data, svg, world, models, parts, state, go, drawMap }) => {
   world.edit = globalThis.{{NAME}}Editor?.({ element, describe }, data, () => go({ ...state }, { replace: true })) || world.edit;
   // The text of a file (`read.js`, 34a).
   world.read = globalThis.{{NAME}}Reader?.({ element, world, paths, put, codeHref });
-  // The reasons of the changes (`why.js`).
-  return globalThis.{{NAME}}Why?.({ element, append, actionButton, section, plural, moreRows, placeNode, holdsPath, routeNumbers, svgNode, arrowHead, markBox, clearMarks, markRows, paintReach, checkSection, nearestApp, isFollowed, NO_ADDRESSES, docText, noneHere, nameNode, svg, world, paths,
+  // The reasons of the changes (`why.js`), with functions that can start later.
+  const late = (act) => (...all) => {
+    finish();
+    return act()(...all);
+  };
+  return globalThis.{{NAME}}Why?.({ element, append, actionButton, plural, svgNode, arrowHead, NO_ADDRESSES, noneHere, svg, world, paths,
+    section: late(() => section), moreRows: late(() => moreRows), placeNode: late(() => placeNode), nameNode: late(() => nameNode), docText: late(() => docText),
+    holdsPath: late(() => holdsPath), routeNumbers: late(() => routeNumbers), nearestApp: late(() => nearestApp), isFollowed: late(() => isFollowed), checkSection: late(() => checkSection),
+    markBox: late(() => markBox), clearMarks: late(() => clearMarks), markRows: late(() => markRows), paintReach: late(() => paintReach),
     move: (next, how) => go({ ...state, ...next }, how) });
 };
 

@@ -1,5 +1,6 @@
 // The marks on the drawing (12c): classes on a box or a line, the word
 // of a box, the sign of a new or removed line. The style has the colours.
+// Then the words of the change view and of the impact view in the note.
 
 const MARK_CLASSES = ['marked', 'm-new', 'm-changed', 'm-removed', 'm-affected',
   'i-usedby', 'i-uses', 'direct', 'indirect', 'dim', 'stale', 'by-rows'];
@@ -10,7 +11,7 @@ function clearMarks(svg) {
   // Only the signs of the lines: the button `<n> inside ›` has a sign too.
   for (const node of nodes(svg, '.mark-word, .stale-word, .line > .sign, .route-count')) node.remove();
   for (const box of nodes(svg, '.box')) {
-    box.classList.remove('counted');
+    flag(box, 'counted', false);
     sayBox(box, '');
   }
 }
@@ -39,7 +40,7 @@ function countBox(box, words) {
     if (mark) mark.after(node);
     else pick(box, '.l1').prepend(node);
   }
-  box.classList.add('counted');
+  flag(box, 'counted');
   // In the place of the number of URLs, beside the button and `for ...`.
   const line = node.closest('.flow .l1');
   if (line && line.scrollWidth > line.clientWidth) node.textContent = short;
@@ -61,7 +62,7 @@ function markBox(box, mark) {
   else pick(box, '.l1').prepend(word);
   if (path) pick(box.ownerSVGElement, '.frame').classList.add('marked', ...mark.classes);
   if (mark.stale) {
-    box.classList.add('stale');
+    flag(box, 'stale');
     (item ? word : pick(box, '.flow div.label, .summary') || pick(box, '.text').lastChild).after(span('stale-word', NOT_UPDATED));
   }
   sayBox(box, `, ${mark.word}${mark.way ? `: ${mark.way}` : ''}${mark.stale ? `, ${NOT_UPDATED}` : ''}`);
@@ -81,7 +82,7 @@ function signPoint(path, frame) {
 // A square of 14 × 14 points with the sign in its middle.
 function addSign(line, text, frame) {
   const point = signPoint(pick(line, '.path'), frame);
-  line.appendChild(svgNode('g', { class: 'sign', ...UNSAID }, [
+  line.append(svgNode('g', { class: 'sign', ...UNSAID }, [
     svgNode('rect', { x: point.x - 7, y: point.y - 7, width: 14, height: 14 }),
     svgNode('text', { x: point.x, y: point.y + 4 }, text),
   ]));
@@ -109,8 +110,8 @@ function paintChange(svg, marks, frame, parts, relations) {
     marked.push(line);
   }
   const twice = marked.filter((line) => line.matches('.quiet-line.m-new') && isShownByRows(line, marked, parts, relations));
-  for (const line of twice) line.classList.add('by-rows');
-  svg.classList.toggle('many-marks', marked.length - twice.length > FULL_LINES);
+  for (const line of twice) flag(line, 'by-rows');
+  flag(svg, 'many-marks', marked.length - twice.length > FULL_LINES);
   raiseLines(marked);
 }
 
@@ -118,7 +119,7 @@ function paintChange(svg, marks, frame, parts, relations) {
 function paintImpact(svg, impact) {
   clearMarks(svg);
   if (impact === null) return;
-  svg.classList.add('has-focus');
+  flag(svg, 'has-focus');
   const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
   const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (pick(box, '.label') || box).textContent]));
   for (const box of nodes(svg, '.box:not(.open-part)')) {
@@ -132,7 +133,7 @@ function paintImpact(svg, impact) {
         way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
       });
     } else if (!impact.inside(name)) {
-      box.classList.add('dim');
+      flag(box, 'dim');
     }
   }
   for (const line of nodes(svg, '.line')) {
@@ -140,9 +141,37 @@ function paintImpact(svg, impact) {
     if (mark) line.classList.add('marked', ...classes(mark));
   }
   // The word of a line with no mark.
-  for (const word of nodes(svg, '.line-word[data-to]')) word.classList.toggle('dim', !impact.lines.has(keyOf(word)));
+  for (const word of nodes(svg, '.line-word[data-to]')) flag(word, 'dim', !impact.lines.has(keyOf(word)));
   raiseLines(nodes(svg, '.line.indirect'));
   const direct = nodes(svg, '.line.direct');
-  svg.classList.toggle('many-marks', impact.seeds.size > 1 && direct.length > FULL_LINES);
+  flag(svg, 'many-marks', impact.seeds.size > 1 && direct.length > FULL_LINES);
   raiseLines(direct);
+}
+
+// Four counts, then the compared point (12c, D99).
+function changeSummary(data, levelChange) {
+  const text = comparedWords(data.compared, data.uncommitted);
+  const words = span('compared', levelChange ? text.replace(/^C/, 'Boxes in this picture, c') : text);
+  // The full commit and the time.
+  words.title = dotted([data.compared.commit, data.compared.time]);
+  if (!levelChange) return span('summary-line', words);
+  const counts = span('tallies', SUMMARY.map((key) => countNode(levelChange.counts, key, levelChange.counts[key] ? 'tally ' : 'tally zero ')));
+  return span('summary-line', [counts, words]);
+}
+
+// The sentence of the impact view (12c, D187).
+function impactLine(label, { usedBy, uses, inside }, routes) {
+  const sign = (cls, text) => span(`impact-sign ${cls}`, text, UNSAID);
+  const name = strong(label);
+  const [users, needs] = [usedBy, uses].map((walk) => {
+    const depths = [...walk].filter(([name]) => !inside(name)).map(([, depth]) => depth);
+    const direct = depths.filter((depth) => depth === 1).length;
+    return { direct, more: depths.length - direct };
+  });
+  return span('impact-line', [
+    users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
+      // The routes reach a file of templates or SQL, and no part does.
+      : routes ? [sign('i-usedby', '▲'), ` ${routes.replace(/approximate$/, '$& routes')} can use a file of `, name, '.'] : ['Nothing in this picture uses ', name, '.'],
+    needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part')}.`] : ' It uses no other part in this picture.',
+  ]);
 }

@@ -4,6 +4,9 @@
 
 // The smallest valid locked item: the magic and the nonce, no ciphertext.
 const LOCK_SMALLEST = 32;
+// The magic and the nonce.
+const LOCK_HEADER = 16;
+const BASE64URL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 // True when the browser has each feature of the unlock (14d);
 // `crypto.subtle` needs a secure context.

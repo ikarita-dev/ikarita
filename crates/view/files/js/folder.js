@@ -1,5 +1,5 @@
-// The folder box and the section `Inside` of its card (20b, D255). The
-// page gives a folder the role `folder`; it has no description (D52).
+// The folder box (20b, D255). The page gives a folder the role `folder`; it
+// has no description (D52).
 
 // The counts of a folder in the change view (20a): each one that is not
 // 0, with its sign and its colour.
@@ -19,16 +19,5 @@ function folderGroup(place, part, look) {
       div('l4', [span('badges'), insideButton(look)]),
     ]),
     titleNode(`folder ${part.label}`),
-  ]);
-}
-
-// `Inside` of a folder: each item as a link, by label, and the relations
-// between them.
-function insideSection(part, world) {
-  const items = part.folder.items.map((name) => world.parts.get(name)).sort(byLabel);
-  const count = part.folder.relations;
-  return section('inside-items', 'Inside', items.length, [
-    ul('inside-list', items.map((item) => li(null, partLink(item, 'inside-part', world.show)))),
-    count > 0 && para('inside-relations', `${plural(count, 'relation')} between the parts inside.`),
   ]);
 }

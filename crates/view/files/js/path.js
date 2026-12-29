@@ -37,7 +37,7 @@ function startPartsButton(button, main, aside, changed) {
   const apply = () => {
     const on = shown && !held;
     aside.hidden = !on;
-    main.classList.toggle('no-aside', !on);
+    flag(main, 'no-aside', !on);
     put(button, 'aria-pressed', on);
   };
   on(button, 'click', () => {

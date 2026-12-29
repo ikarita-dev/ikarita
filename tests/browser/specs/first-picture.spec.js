@@ -1,5 +1,5 @@
 // What the first picture leaves for after it (12g): the other levels and the
-// folders in them. An action or an address that comes before that work gets
+// folders in them, and the code of the cards, the ways and the marks. An action or an address that comes before that work gets
 // the same page as one that comes after it.
 
 const fs = require('node:fs');
@@ -113,6 +113,31 @@ for (const name of ['fleet', 'bikes']) {
     }
   });
 }
+
+// Every page of the tests: a function of the later code that the first
+// picture asks for is an error here.
+test('each first picture shows before the later code starts', async ({ context }) => {
+  test.setTimeout(180000);
+  let seen = 0;
+  for (const [name, file] of Object.entries(pages())) {
+    const text = typeof file === 'string' && fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    if (!text.includes('id="later"')) continue;
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.addInitScript(hold);
+    await page.goto(`${fileUrl(file)}#`);
+    await page.waitForFunction(() => window.__rest);
+    await expect(page.locator('#later'), name).toHaveCount(1);
+    expect(await page.locator('#map .box').count(), name).toBeGreaterThan(0);
+    await page.evaluate(() => window.__rest());
+    await expect(page.locator('#later'), name).toHaveCount(0);
+    expect(errors, name).toEqual([]);
+    await page.close();
+    seen += 1;
+  }
+  expect(seen).toBeGreaterThan(30);
+});
 
 test('a level after the first one that cannot be read stops the page, before and at an action', async ({ context }, info) => {
   const text = fs.readFileSync(pages().fleet, 'utf8');

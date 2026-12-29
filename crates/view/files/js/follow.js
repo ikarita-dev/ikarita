@@ -6,20 +6,6 @@ const holdsNumber = (runs, number) => runs.some((first, at) => at % 2 === 0 && f
 // True for a sure number, false for an approximate one, null for no one.
 const sureOf = ([sure, unsure], number) => holdsNumber(sure, number) || (holdsNumber(unsure, number) ? false : null);
 
-// By the number of a route: `routes` the line that has it, `joins` the files
-// whose routers it passes before, `code` the function that answers it.
-function readWays({ ways = [], wayLimits = [], wayStarts = [], wayPieces = [] }) {
-  const [routes, code, joins] = [new Map(), new Map(), new Map()];
-  const joinsOf = (number) => joins.get(number) || [];
-  for (const [path, lines, functions, [wayIn, through]] of ways) {
-    eachNumber(wayIn, (number) => joins.set(number, [{ path, line: null, joins: true }, ...joinsOf(number)]));
-    eachNumber(through, (number) => joins.set(number, [...joinsOf(number), { path, line: null, joins: true }]));
-    for (const [line, runs] of lines) eachNumber(runs, (number) => routes.set(number, { path, line }));
-    for (const [name, line, runs] of functions) eachNumber(runs, (number) => code.set(number, { path, name, line }));
-  }
-  return { ways, routes, joinsOf, code, starts: new Map(wayStarts), pieces: wayPieces, limits: new Map(wayLimits.map(([app, leftOut, builders]) => [app, { leftOut, builders }])) };
-}
-
 // The names of the uses, each with true when one use is sure. First the ones
 // of the code that answers, then the ones that the address names, then the
 // most used.
@@ -150,7 +136,7 @@ function tableList(names, { uses }, items, world) {
 // The nearest tables of a long list, then the other ones (35c).
 function nearTables(all, step, items, world) {
   const isNear = (own) => step.names.some(({ name, near }) => near && name === own);
-  const [near, far] = [true, false].map((own) => all.filter((name) => isNear(name) === own));
+  const [near, far] = halves(all, isNear);
   return near.length > 0 && far.length > 0
     ? [tableList(near, step, items, world), moreRows(`+${plural(far.length, 'more table')}`, tableList(far, step, items, world))]
     : tableList(all, step, items, world);
@@ -180,7 +166,7 @@ function stepWords(step, { answer: first, builders, items }, world) {
   if (kind === 'through' || (kind === 'writes' && step.isBoth)) return null;
   if (kind === 'gap') {
     const lines = (all) => all.map(({ name }) => div(null, breakable(name)));
-    return [lines(names.slice(0, 3)), names.length > 3 && moreRows(`+${plural(names.length - 3, 'more gap')}`, lines(names.slice(3)))];
+    return firstRows(lines(names), 3, 'more gap');
   }
   if (kind === 'routes') {
     const files = uses.map(({ path }) => fileName(path));
@@ -195,7 +181,7 @@ function stepWords(step, { answer: first, builders, items }, world) {
   if (kind === 'open') return [`The map cannot name the table of ${plural(uses.length, 'query', 'queries')}. Perhaps it uses ${hasTables ? 'more tables' : 'some'}.`, library];
   if (kind === 'page' && names.length === 0) return 'The map finds no page. It can answer with data, or go to another address.';
   const word = { reads: step.isBoth ? 'read and write' : 'read', writes: 'write', calls: 'call', page: 'show' }[kind];
-  const [sure, unsure] = [true, false].map((own) => names.filter((name) => name.sure === own).map(({ name }) => useName(step, name, world)));
+  const [sure, unsure] = halves(names, (own) => own.sure).map((own) => own.map(({ name }) => useName(step, name, world)));
   // One function that is not the one that answers.
   const [{ path, code } = {}] = uses;
   const other = kind !== 'page' && uses.every((use) => use.path === path && use.code === code) && (path !== answer.path || code !== answer.name);
@@ -253,8 +239,9 @@ const FIRST_PACKAGES = 5;
 function packagesLine({ packages }) {
   const said = (own, start) => {
     const names = packages.filter(({ sure }) => sure === own).map(({ name }) => name);
-    return names.length > 0 && div(null, [`${start} uses packages that this way does not follow: `, strongNames(names.slice(0, FIRST_PACKAGES)), names.length > FIRST_PACKAGES ? '' : '.',
-      names.length > FIRST_PACKAGES && moreRows(`+${plural(names.length - FIRST_PACKAGES, 'more package')}`, div(null, strongNames(names.slice(FIRST_PACKAGES))))]);
+    const more = names.splice(FIRST_PACKAGES);
+    return names.length > 0 && div(null, [`${start} uses packages that this way does not follow: `, strongNames(names),
+      more.length > 0 ? moreRows(`+${plural(more.length, 'more package')}`, div(null, strongNames(more))) : '.']);
   };
   return packages.length > 0 && div('way-packages', [said(true, 'It also'), said(false, 'Perhaps it also')]);
 }

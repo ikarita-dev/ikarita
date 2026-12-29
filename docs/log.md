@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The first picture of the interactive page is faster (D1142), for `0.1.0-alpha.57`: 0.96 of the reference page, before 1.08; on the normal machine 249 ms, before 280 ms. The page draws the same pixels: a script compared the old and the new code with the data of all examples. The style and the script have 1 529 free bytes under the limit of 224 000. Nothing is published.
 - The measurement of the red test of WebKit was green in the CI of `0.1.0-alpha.56` (run 52543106252), but its third part had no try. For `0.1.0-alpha.57`, each part has its own share of the time, and a part with no try says so. The cause is still open ([21](/build/tickets/21-release.md)).
 
 ## 2026-12-29

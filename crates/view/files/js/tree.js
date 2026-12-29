@@ -1,24 +1,7 @@
 // The list "Parts" in the aside (12d): its rows, clicks and keys.
 
-// The marks of a file and a folder with no box in the change view.
-const SIGN_MARKS = { '+': 'new', '?': 'new', '~': 'changed', '-': 'removed' };
-
-// The quiet mark of a closed folder row with a marked part inside (12c).
-function folderMark(view, marks) {
-  if (marks.length === 0) return null;
-  if (view === 'change') return { cls: 'm-changed', word: `${CHANGED_INSIDE} this folder`, sign: '~', light: true };
-  const usedBy = marks.some((mark) => mark.cls === 'i-usedby');
-  const uses = marks.some((mark) => mark.cls === 'i-uses');
-  return {
-    cls: usedBy ? 'i-usedby' : 'i-uses',
-    word: `${[usedBy && USED_BY, uses && USES].filter(Boolean).join(', ')} · inside this folder`,
-    sign: `${usedBy ? '▲' : ''}${uses ? '▼' : ''}`,
-    light: true,
-  };
-}
-
 // `world` gives the parts and the actions (isBox: a folder box, 20b).
-const makeTree = (function (aside, world) {
+function makeTree(aside, world) {
   const tree = div('tree', null, { role: 'tree', 'aria-label': 'Parts of the repository' });
   const say = para('tree-say', null, { role: 'status' });
   aside.replaceChildren(div('aside-label', 'Parts'), tree, say);
@@ -75,7 +58,7 @@ const makeTree = (function (aside, world) {
     for (const [name, on] of Object.entries({
       open: isOpen(node), selected, repository: key === '', outside: key === OUTSIDE, bare: node.bare && !top,
       file: !node.folder && !node.part, removed: node.sign === '-' || (node.part && world.removed.has(node.part.name)),
-    })) item.classList.toggle(name, Boolean(on));
+    })) flag(item, name, Boolean(on));
     if (node.keys.includes(state.open)) put(item, 'aria-current', 'location');
     const names = node.steps.map((step) => {
       const [, name, slash] = /^(.*?)(\/?)$/s.exec(step.name);
@@ -123,10 +106,10 @@ const makeTree = (function (aside, world) {
     for (const item of nodes(tree, '.lit, .hint')) item.classList.remove('lit', 'hint');
     lit = on ? part : null;
     if (!on) return;
-    if (rowOf(keyOf(part))) rowOf(keyOf(part)).classList.add('lit');
+    if (rowOf(keyOf(part))) flag(rowOf(keyOf(part)), 'lit');
     else {
       const key = above(part).reverse().find((item) => rowOf(item));
-      if (key !== undefined) rowOf(key).classList.add('hint');
+      if (key !== undefined) flag(rowOf(key), 'hint');
     }
   }
 
@@ -247,4 +230,4 @@ const makeTree = (function (aside, world) {
   };
   onHover(tree, pointer);
   return { show, markFromMap, unfold };
-});
+}
