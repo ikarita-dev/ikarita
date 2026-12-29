@@ -2,8 +2,8 @@
 {{LICENCE}}
 <html lang="en">
 <head>
-<title>Keep it current: the reference of {{NAME}}</title>
-<meta name="description" content="The git hooks and the CI job that keep the map current, and what to do when the map is old.">
+<title>Keep it current: {{NAME}}</title>
+<meta name="description" content="The page Keep it current has moved to the Docs: here is the new place of each section.">
 {{HEAD}}
 </head>
 <body>
@@ -12,103 +12,18 @@
 {{GUIDE_MENU}}
 <main id="main" class="g-text">
 <h1>Keep it current</h1>
-<p class="g-lede">The git hooks write the map again at each commit and merge. CI checks it. Most days you do nothing.</p>
-<section aria-labelledby="commit">
-<h2 id="commit"><a href="#commit">At a commit</a></h2>
-<p>Change the code and commit it as always. The hook writes the map and adds it to the same commit. It never stops a commit.</p>
-<p>When the commit changes a part that has no description, the hook names it, with the command that describes it. The commit passes:</p>
-<pre class="g-out"><code>{{NAME}}: no description: src/pay.ts. Run: {{NAME}} describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
-<p>When you remove a part, the hook removes its description too. When {{NAME}} cannot read a file, for example a <code>package.json</code> with a conflict mark of git, its parts are not on the map until you repair it. All other parts stay on the map, and in Change the parts of this file are not "removed". The hook says so and keeps their descriptions:</p>
-<pre class="g-out"><code>{{NAME}}: cannot read web/package.json:4 (a conflict of git), so {{NAME}} keeps 2 descriptions. Their parts are not on the map now. Repair the file, and they show again.</code></pre>
-<p>Versions before 0.1.0-alpha.38 removed them. To get them back, find the commit and the file:</p>
-<div class="command"><code>git log --stat -- docs/{{NAME}}/descriptions</code><button type="button" class="copy" data-copy="git log --stat -- docs/{{NAME}}/descriptions" hidden>Copy</button></div>
-<p>Take that file from the commit before it, then run <code>{{NAME}} map</code>:</p>
-<div class="command"><code>git restore --source=&lt;commit&gt;^ -- &lt;file&gt;</code><button type="button" class="copy" data-copy="git restore --source=&lt;commit&gt;^ -- &lt;file&gt;" hidden>Copy</button></div>
-</section>
-<section aria-labelledby="check">
-<h2 id="check"><a href="#check">Check it</a></h2>
-<p>This compares the map in the repository with the map of the code, and writes nothing:</p>
-<div class="command"><code>{{NAME}} check</code><button type="button" class="copy" data-copy="{{NAME}} check" hidden>Copy</button></div>
-<p class="g-see">You see, when the map is current:</p>
-<pre class="g-out"><code>The map in docs/{{NAME}}/ is current: 56 files.</code></pre>
-<p class="g-see">And when the code changed and the map did not:</p>
-<pre class="g-out"><code>different docs/{{NAME}}/js-app/@root/lib.md
-different docs/{{NAME}}/js-app/@root/lib/payments~2ets.md
-different docs/{{NAME}}/js-app/@root/lib/session~2ets.md
-The map in docs/{{NAME}}/ is not the map of the code: 3 different, 0 missing, 0 extra, 0 foreign.
-Run "{{NAME}} map" and commit the result.</code></pre>
-<p>The exit code is 0 when the map is current, 1 when it is not, and 2 when the check could not run.</p>
-</section>
-<section aria-labelledby="ci">
-<h2 id="ci"><a href="#ci">In CI</a></h2>
-<p>The first map writes <code>.github/workflows/{{NAME}}.yml</code>. This job runs <code>{{NAME}} check</code> at each push and pull request. For another CI, install {{NAME}} in the job and run the same command.</p>
-<p>The job gives the check the commit before the change, so it also names each changed part with no description. That is a warning:</p>
-<pre class="g-out"><code>warning: no description: src/pay.ts. Run: {{NAME}} describe src/pay.ts "&lt;what it does&gt;" --by &lt;you&gt;</code></pre>
-<p>A team that wants the check to fail on such a part writes this in <code>{{NAME}}.toml</code> at the root:</p>
-<pre class="g-out"><code>[descriptions]
-required = true</code></pre>
-<p>Only the parts that the change touches count, so an old part with no description never fails. A description whose code changed never fails: the map only says that the code changed after the text. The variable <code>{{NAME_UPPER}}_DESCRIPTIONS</code> in the settings of the GitHub repository (Settings, Secrets and variables, Actions, Variables), set to <code>warn</code> or <code>fail</code>, wins over the file. To run it yourself, use <code>{{NAME}} check --base HEAD~1</code>.</p>
-<p>At a new version of {{NAME}}, a job file that you did not change gets the new text. A job file that you changed gets only the new version, so it gives no base commit, and the check of the descriptions does not run. <a href="/guide/install-and-set-up#map">How to add the base</a>.</p>
-</section>
-<section aria-labelledby="pull-request">
-<h2 id="pull-request"><a href="#pull-request">A comment in each pull request</a></h2>
-<p>For the person who reads a pull request and does not have {{NAME}}: what changed, and which URLs to check. The comment is off. On GitHub, one line turns it on:</p>
-<div class="command"><code>{{NAME}} comment --on</code><button type="button" class="copy" data-copy="{{NAME}} comment --on" hidden>Copy</button></div>
-<p>It writes <code>.github/workflows/{{NAME}}-comment.yml</code>. Commit this file. Each pull request then gets one comment, which each push updates:</p>
-<pre class="g-out"><code>3 parts changed. 2 of 181 URLs use them.
-
-Changed part                       URLs that use it
-app/models/search.rb                              2
-app/models/search_parser.rb                       2
-app/views/search/index.html.erb                   2
-
-Check these URLs.
-- /search
-- /search/:q</code></pre>
-<p>The job that reads the code cannot write. The job that writes the comment never has the code. For a pull request from a fork, the text is in the summary of the job, not in a comment. To turn the comment off, delete the file.</p>
-<h3 id="pull-request-link">A link to the map in the comment</h3>
-<p>The comment can also have a link that opens the change on the map, on a computer or on a phone. The reader installs nothing.</p>
-<p>GitHub sends a locked map to {{NAME}}.dev at each push. {{NAME}}.dev cannot read it, because the key is only in the link. Each person who can read the pull request can open the map. In a public repository, this is everybody. In a private one, it is only your team.</p>
-<p>So the link is off at the start. The owner of a repository turns it on one time, and commits the file:</p>
-<div class="command"><code>{{NAME}} comment --on <span class="nw">--link</span></code><button type="button" class="copy" data-copy="{{NAME}} comment --on --link" hidden>Copy</button></div>
-<p>The comment then has this line below its first sentence:</p>
-<pre class="g-out"><code>See this change on the map. The link works until 5 January 2027.</code></pre>
-<p>When the link is off, the comment shows the command <code>{{NAME}} open --since main</code>, with the name of the branch that gets the change. It shows the command also for a pull request from a fork, and when {{NAME}}.dev does not answer.</p>
-<ul class="g-list">
-<li>Each push makes a new map. A map stops after 7 days, and you cannot delete it before.</li>
-<li>To turn only the link off, run <code>{{NAME}} comment --on</code> again and commit the file. The maps of older pushes stop after their 7 days.</li>
-<li>With <a href="/guide/shared-links#host">your own service</a>, add <code>--service https://maps.example.com</code>.</li>
+<p class="g-lede">This page is now in <a href="/docs/">the Docs</a>, with one page for each question. Find your section here.</p>
+<ul class="g-list g-moved">
+<li id="commit"><a href="/docs/keep-it-current#commit">At a commit</a></li>
+<li id="check"><a href="/docs/keep-it-current#check">Check it</a></li>
+<li id="ci"><a href="/docs/keep-it-current#ci">In CI</a></li>
+<li id="pull-request"><a href="/docs/pull-request-comment#comment">A comment in each pull request</a></li>
+<li id="pull-request-link"><a href="/docs/pull-request-comment#link">A link to the map in the comment</a></li>
+<li id="repair"><a href="/docs/problems#repair">When CI says that the map is old</a></li>
+<li id="conflict"><a href="/docs/problems#conflict">At a merge conflict</a></li>
+<li id="replaced"><a href="/docs/problems#replaced">When a hook replaces a commit</a></li>
+<li id="hooks"><a href="/docs/keep-it-current#hooks">With your own folder of hooks</a></li>
 </ul>
-<p><strong>This file is only for GitHub.</strong> On GitLab, Forgejo, Gitea, Bitbucket and each other host, {{NAME}} prints the text as Markdown, and your own job posts it. <code>--short</code> leaves out the closed lists, for a host that does not show them:</p>
-<div class="command"><code>{{NAME}} comment --since origin/main</code><button type="button" class="copy" data-copy="{{NAME}} comment --since origin/main" hidden>Copy</button></div>
-<p>A list can miss a URL. For Rails, Next.js and Go the number is each URL that uses a changed file, so it can be high. <a href="/guide/limits">What the map does not see</a>.</p>
-</section>
-<section aria-labelledby="repair">
-<h2 id="repair"><a href="#repair">When CI says that the map is old</a></h2>
-<p>The hooks do not run at a rebase, at a cherry-pick or a revert of several commits, at <code>git commit --no-verify</code>, or at a merge on GitHub. Then write the map yourself, and commit it:</p>
-<div class="command"><code>{{NAME}} map</code><button type="button" class="copy" data-copy="{{NAME}} map" hidden>Copy</button></div>
-<div class="command"><code>git add docs/{{NAME}} &amp;&amp; git commit -m "Update the map"</code><button type="button" class="copy" data-copy="git add docs/{{NAME}} &amp;&amp; git commit -m &quot;Update the map&quot;" hidden>Copy</button></div>
-</section>
-<section aria-labelledby="conflict">
-<h2 id="conflict"><a href="#conflict">At a merge conflict</a></h2>
-<p>Resolve the conflicts in the code. Then run <code>{{NAME}} map</code>, which resolves <code>docs/{{NAME}}/</code>, and finish with <code>git commit</code>.</p>
-<p>After a merge, the hook can replace the new commit with the same commit plus the map. It prints both commits. To undo that merge, reset to <code>ORIG_HEAD</code>, not to <code>HEAD@{1}</code>.</p>
-</section>
-<section aria-labelledby="replaced">
-<h2 id="replaced"><a href="#replaced">When a hook replaces a commit</a></h2>
-<p>At a merge, a cherry-pick or a revert, git makes the commit before the hook can add the map. So the hook replaces that new commit with the same commit plus the map: the same parents, message, author, committer and signing key. It prints <code class="g-long">{{NAME}}: the map was added to the commit &lt;old&gt;; it is now &lt;new&gt;.</code> The commit exists only in your clone at that time, so no shared history changes. When {{NAME}} cannot copy the commit exactly (for example a commit signed with a key that is not your default key), it replaces nothing and says so; CI then finds the old map.</p>
-<p>To undo a merge or a pick that {{NAME}} replaced, reset to <code>ORIG_HEAD</code> (after a merge) or, right after it, to <code>HEAD@{2}</code>. <code>HEAD@{1}</code> is the replaced commit, not the commit before. The entry of <code>git reflog</code> names the commit to reset to.</p>
-</section>
-<section aria-labelledby="hooks">
-<h2 id="hooks"><a href="#hooks">With your own folder of hooks</a></h2>
-<p>When the git setting <code>core.hooksPath</code> names a folder of hooks, or a hook manager writes the hooks, {{NAME}} writes no hook by itself. Then the map does not update at each commit, and <code>{{NAME}} map</code> and <code>{{NAME}} check</code> print one line:</p>
-<pre class="g-out"><code>{{NAME}}: the map does not update at each commit: the git hooks in ~/.githooks do not run {{NAME}}. Run "{{NAME}} hooks" to add them.</code></pre>
-<p>Run the command that it names one time:</p>
-<div class="command"><code>{{NAME}} hooks</code><button type="button" class="copy" data-copy="{{NAME}} hooks" hidden>Copy</button></div>
-<p>In a folder outside the repository, such as <code>~/.githooks</code> for all your repositories, it adds the four hooks of {{NAME}}. A hook that was there moves to <code>before-{{NAME}}/</code> in that folder and still runs. In a repository with no map, the hooks do nothing. A second run changes nothing.</p>
-<p>With husky, lefthook, the pre-commit framework, or a folder of hooks inside the repository, it writes nothing. It prints the line to add to each hook. Add it in a commit that a person reviews.</p>
-<p>To remove the hooks, follow the steps in <a href="/guide/install-and-set-up#remove">Remove</a>.</p>
-</section>
 {{GUIDE_NEXT}}
 </main>
 </div>

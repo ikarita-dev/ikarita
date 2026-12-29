@@ -4,7 +4,7 @@ title: "ikarita v0 spec — sharing: the shared page"
 description: "Specifies what the browser does when it opens a shared link, each message, the line of a shared page, Share position in a shared page, the safety rules of the view and the headers, and the site of the share service: its pages, its guide and its live map."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:50:55+09:00" }
 ---
 
 This file specifies the shared page: what the browser does from a shared
@@ -215,13 +215,14 @@ the `Copy` buttons, which show only with the script.
 | `/` | the home page: what ikarita is, the live map of an example app with four questions as tabs, the sharing of a map, the install, what is on the map, and what is not on the map yet. Below the live map: a link to its code on GitHub, only for the app in Next.js, whose code has a public repository, and a line with links to the maps of three known public projects and to `Examples` |
 | `/privacy` | that the service cannot read a shared map, what Cloudflare records, how long a link lives, how to report a shared map, the licence |
 | `/guide/` | the guide, page 1 `Start`; `/guide` goes there with `301` |
-| `/guide/<page>` | the short pages `the-architecture-now`, `what-each-part-does`, `see-a-change` (`What changed`), `what-a-change-impacts`, `share-with-your-team`, `use-it-with-your-agent`; the reference `install-and-set-up`, `marks-and-words`, `languages-and-frameworks`, `keep-it-current`, `shared-links`, `agents-and-json`, `how-it-works`, `limits`, `commands`; and `read-the-map`, which has only the links to the new places |
+| `/guide/<page>` | the short pages `the-architecture-now`, `what-each-part-does`, `see-a-change` (`What changed`), `what-a-change-impacts`, `share-with-your-team`, `use-it-with-your-agent`; and seven old pages which have only the links to the new places: `install-and-set-up`, `marks-and-words`, `languages-and-frameworks`, `keep-it-current`, `agents-and-json`, `limits`, `read-the-map` |
+| `/docs/`, `/docs/<page>` | the Docs: 27 pages in six groups, one page for each question ([39a](/spec/39a-two-doors.md)); `/docs` goes to `/docs/` with `301` |
 | `/example` | the live map: the view of this version with the snapshot of the bike workshop in Next.js (`js-next-workshop`) in its data block, in the mode `file` |
 | `/example/rails` | the same app in Rails (`ruby-rails-workshop`) (D925) |
 | `/examples` | the page `Examples` (the home page and the foot link to it), with a picture, the link to its code at the commit of the map, the date, the stack and the licence for each of five known public projects, Campfire first, what a person learns from its map and what is not on it. It says that the projects have no relation to ikarita |
 | `/examples/<name>` | the map of one project: `miniflux`, `once-campfire`, `laravel-io`, `saas-starter`, `docs-rs` |
 | `/robots.txt` | no search engine reads `/s/`, `/api/`, `/example` and the maps under `/examples/`; it names the sitemap |
-| `/sitemap.xml` | the home page, the page `Examples`, the privacy page and the pages of the guide (30b, D696) |
+| `/sitemap.xml` | the home page, the page `Examples`, the privacy page, the pages of the guide and the pages of the Docs (30b, D696, 39a) |
 | `/setup.md` | the runbook that a coding agent follows, as markdown (30b, D692) |
 | `/install.sh` | the install script, as text (30a, D531 to D534, D539) |
 | `/llms.txt` | the page for agents, as text (30a, D536) |
@@ -300,7 +301,8 @@ the `Copy` buttons, which show only with the script.
   `parts/platforms.html`.
 - **The page `Commands`** shows the help of each command exactly as the
   program prints it, except `hook` (D183). The test `tests/site.rs` fails
-  when the help changes and the page does not.
+  when the help changes and the page does not; `cargo xtask docs --write`
+  writes the help into the page (39a).
 - **The pictures** and the snapshot of the live map come from one script
   (D182): `node tests/browser/pictures/make.js`. It writes
   `site/example/next.json`, `site/example/rails.json` and the files of `site/img/`.

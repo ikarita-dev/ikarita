@@ -10,8 +10,8 @@ generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T16:35:23+09:00" 
 
 What each version changed, the newest first. Each text is the text of its release: a limit
 that it names can be gone since then. The limits of today are in the
-[guide](https://ikarita.dev/guide/limits). How to update is in
-[Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+[docs](https://ikarita.dev/docs/limits). How to update is in
+[Update and remove](https://ikarita.dev/docs/update-and-remove#update).
 
 ## `0.1.0-alpha.54`
 
@@ -32,7 +32,7 @@ pull requests on GitHub.
   `ikarita open --since main`. This is so when the link is off, for a pull request from a fork, and when ikarita.dev does
   not answer. The comment never fails because of the link.
 
-More in the guide: [A link to the map in the comment](https://ikarita.dev/guide/keep-it-current#pull-request-link).
+More in the docs: [A link to the map in the comment](https://ikarita.dev/docs/pull-request-comment#link).
 
 **New: in the view `Change`, everything that did not change is pale.** Before, all boxes were as strong as the changed
 ones, and you had to look for the change. Strong are now the parts that changed and the parts that may be affected. No
@@ -925,7 +925,7 @@ wrote has its own date and never waited.
   stay, and the terminal names the file to repair.
   - **To get a lost text back,** take the description file from the commit before the loss: the
     guide has the two commands, in
-    [Keep it current](https://ikarita.dev/guide/keep-it-current).
+    [Keep it current](https://ikarita.dev/docs/keep-it-current).
   - **What still goes:** when you delete an ordinary code file, or leave it empty, its
     description goes too, as before.
 - **Each line to a service has its word,** for example `sends e-mails`. At the edge of the

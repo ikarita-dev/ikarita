@@ -4,7 +4,7 @@
 // without JavaScript.
 
 const { test, expect } = require('../support/test');
-const { service, PAGES, GUIDE, watch, lowContrast } = require('../support/site');
+const { service, PAGES, GUIDE, DOCS, watch, lowContrast } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.
 test.use({ offline: false });
@@ -110,34 +110,11 @@ test('each public project has its map, its code at the commit of the map, its st
   expect(await page.locator('.known a').evaluateAll((all) => all.map((own) => own.pathname))).toEqual(['/examples/once-campfire', '/examples/miniflux', '/examples/docs-rs', '/examples']);
 });
 
-// The addresses that the guide had before it became short: a link that a
-// person saved still finds its section.
-const OLD = {
-  '/guide/': ['agent', 'agent-list', 'by-hand', 'install', 'map', 'commit', 'open'],
-  '/guide/read-the-map': ['boxes', 'deeper', 'card', 'file', 'request', 'impact', 'to-check', 'follow', 'pages', 'typescript', 'ruby', 'services', 'addresses', 'php', 'python', 'folders', 'not-there'],
-  '/guide/see-a-change': ['last-look', 'since', 'marks', 'why', 'review'],
-  '/guide/keep-it-current': ['commit', 'check', 'ci', 'repair', 'conflict', 'hooks'],
-  '/guide/share-with-your-team': ['click', 'share', 'position', 'snapshot', 'time', 'private', 'file'],
-  '/guide/use-it-with-your-agent': ['prompt', 'next', 'skill', 'before', 'after', 'describe', 'json', 'limits'],
-  '/guide/commands': ['all', 'map', 'check', 'open', 'describe', 'share', 'unshare', 'skill', 'hooks'],
-};
-test('each old address of the guide still has its sections', async ({ page }) => {
-  for (const [path, ids] of Object.entries(OLD)) {
-    expect((await page.goto(at(path))).status(), path).toBe(200);
-    for (const id of ids) await expect(page.locator(`[id="${id}"]`), `${path}#${id}`).toHaveCount(1);
-  }
-  await page.goto(at('/guide/read-the-map'));
-  for (const href of await page.locator('main li a').evaluateAll((all) => all.map((a) => a.href))) {
-    await page.goto(href);
-    await expect(page.locator(new URL(href).hash), href).toHaveCount(1);
-  }
-});
-
 test('Copy copies the command, and a Copy button shows only with the script', async ({ page, browserName }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: { writeText: (text) => { window.copied = text; return Promise.resolve(); } } });
   });
-  for (const path of ['/', ...GUIDE]) {
+  for (const path of ['/', ...GUIDE, ...DOCS]) {
     await page.goto(at(path));
     for (const button of await page.locator('.copy').all()) {
       await openWay(page, button);
@@ -280,7 +257,7 @@ test('the menu of the guide marks its page and works with the keyboard', async (
   for (const path of GUIDE) {
     await page.goto(at(path));
     const menu = page.locator('nav.g-menu a');
-    await expect(menu).toHaveCount(GUIDE.length);
+    await expect(menu).toHaveCount(GUIDE.length + 1);
     await expect(page.locator('nav.g-menu a[aria-current="page"]')).toHaveAttribute('href', path);
   }
   await page.goto(at('/guide/'));
@@ -333,6 +310,6 @@ test.describe('without JavaScript', () => {
     await page.keyboard.press('Enter');
     await expect(menu.locator('a').first()).toBeVisible();
     await menu.locator('a').last().click();
-    await page.waitForURL(at('/guide/commands'));
+    await page.waitForURL(at('/docs/'));
   });
 });

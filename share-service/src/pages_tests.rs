@@ -15,7 +15,7 @@ pub fn site() -> Fake {
         ("home.html", "home page"),
         ("privacy.html", "<p>privacy</p>{{REPORT}}<p>end</p>"),
         ("guide/start.html", "start page"),
-        ("guide/commands.html", "commands page"),
+        ("docs/commands.html", "commands page"),
         ("example.html", "example page"),
         ("example-rails.html", "rails page"),
         ("examples.html", "examples page"),

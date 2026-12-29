@@ -32,6 +32,11 @@ for page in "$assets"/site/examples/*.html; do
   pages="$pages /examples/$(basename "$page" .html)"
 done
 
+# An old page of the reference leads to its new place (39a).
+moved() {
+  [ "$(curl -sS --max-time 30 -o /dev/null -w '%{http_code} %{redirect_url}' "$SERVICE/guide/commands" || true)" = "301 $SERVICE/docs/commands" ]
+}
+
 # A new deploy can take some seconds to reach each place.
 for attempt in $(seq 1 12); do
   failed=""
@@ -44,6 +49,7 @@ for attempt in $(seq 1 12); do
   for page in $pages; do
     if [ "$(code "$page")" != 200 ]; then failed="$failed $page"; fi
   done
+  if ! moved; then failed="$failed /guide/commands"; fi
   if [ -z "$failed" ]; then break; fi
   echo "attempt $attempt: not served yet:$failed"
   if [ "$attempt" -lt 12 ]; then sleep 10; fi

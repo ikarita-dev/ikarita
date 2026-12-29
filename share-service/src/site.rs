@@ -23,6 +23,21 @@ pub const TOP_FILES: [&str; 5] = [
     "/setup.md",
 ];
 
+/// The pages of the older reference with one new place (39a): their
+/// sections keep their names, and a browser keeps the part after `#`.
+const MOVED: [&str; 3] = ["commands", "how-it-works", "shared-links"];
+
+/// The new address of a page that moved, or `None`: the first page of each
+/// door without its last `/`, and the pages of `MOVED`.
+#[must_use]
+pub fn moved_to(path: &str) -> Option<String> {
+    if path == "/guide" || path == "/docs" {
+        return Some(format!("{path}/"));
+    }
+    let name = path.strip_prefix("/guide/")?;
+    MOVED.contains(&name).then(|| format!("/docs/{name}"))
+}
+
 /// The header `Link` of a page of the site and of `/setup.md`: the page for
 /// agents that covers them, as llmstxt.org recommends (D696).
 const DESCRIBED_BY: (&str, &str) = (

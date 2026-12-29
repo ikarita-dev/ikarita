@@ -174,7 +174,16 @@ function showPlace() {
   if (own.bottom > seen - 64) menu.scrollTop = own.top - (frame.top + seen) / 2;
 }
 
+// A page that moved has a link for each of its old sections: an address
+// with a section opens the new place at once.
+function openMoved() {
+  const id = location.hash.slice(1);
+  const link = id && document.querySelector(`.g-moved > #${CSS.escape(id)} > a`);
+  if (link) location.replace(link.href);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  openMoved();
   showPlace();
   wireCopy();
   wireMap();

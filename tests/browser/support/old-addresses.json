@@ -1,0 +1,19 @@
+{
+  "/guide/agents-and-json": ["install", "list", "runs", "skill", "before", "after", "describe", "work", "json", "limits"],
+  "/guide/commands": ["all", "map", "check", "open", "describe", "comment", "share", "unshare", "skill", "hooks"],
+  "/guide/how-it-works": ["readers", "commands"],
+  "/guide/install-and-set-up": ["install", "rust", "binaries", "map", "commit", "open", "update", "remove", "source"],
+  "/guide/keep-it-current": ["commit", "check", "ci", "pull-request", "pull-request-link", "repair", "conflict", "replaced", "hooks"],
+  "/guide/languages-and-frameworks": ["frameworks", "livewire", "rails-checks", "next-way", "request", "sources", "typescript", "ruby", "php", "python"],
+  "/guide/limits": ["not-there", "requests", "way", "to-check", "typescript", "ruby", "php", "python", "services", "folders", "page", "program"],
+  "/guide/marks-and-words": ["boxes", "deeper", "card", "file", "impact", "to-check", "follow", "last-look", "since", "marks", "why", "services", "addresses", "folders", "pages"],
+  "/guide/read-the-map": ["boxes", "deeper", "card", "file", "request", "impact", "to-check", "follow", "pages", "typescript", "ruby", "services", "addresses", "php", "python", "folders", "not-there"],
+  "/guide/see-a-change": ["since", "why", "review", "last-look", "marks"],
+  "/guide/share-with-your-team": ["share", "click", "position", "phone", "private", "snapshot", "time", "file"],
+  "/guide/shared-links": ["click", "share", "position", "snapshot", "time", "private", "file", "service", "host"],
+  "/guide/": ["install", "tab-agent", "tab-terminal", "agent", "agent-list", "terminal", "by-hand", "platform-macos", "platform-linux", "platform-windows", "map", "open", "change", "commit", "frameworks"],
+  "/guide/the-architecture-now": ["read", "several", "follow", "missing"],
+  "/guide/use-it-with-your-agent": ["install", "prompt", "next", "keep", "before", "after", "limits", "skill", "describe", "json"],
+  "/guide/what-a-change-impacts": ["impact", "to-check", "agent"],
+  "/guide/what-each-part-does": ["card", "describe"]
+}

@@ -49,18 +49,7 @@
 <li><a href="/guide/share-with-your-team">Share with your team</a></li>
 <li><a href="/guide/use-it-with-your-agent" aria-current="page">Use it with your agent</a></li>
 </ol>
-<p class="g-menu-title">Reference</p>
-<ul class="g-pages">
-<li><a href="/guide/install-and-set-up">Install and set up</a></li>
-<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
-<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
-<li><a href="/guide/keep-it-current">Keep it current</a></li>
-<li><a href="/guide/shared-links">Shared links</a></li>
-<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
-<li><a href="/guide/how-it-works">How it works</a></li>
-<li><a href="/guide/limits">Limits</a></li>
-<li><a href="/guide/commands">Commands</a></li>
-</ul>
+<p class="g-more"><a href="/docs/">Every detail is in Docs</a></p>
 </details>
 <nav class="g-menu" aria-label="Guide">
 <p class="g-menu-title">Guide</p>
@@ -73,18 +62,7 @@
 <li><a href="/guide/share-with-your-team">Share with your team</a></li>
 <li><a href="/guide/use-it-with-your-agent" aria-current="page">Use it with your agent</a></li>
 </ol>
-<p class="g-menu-title">Reference</p>
-<ul class="g-pages">
-<li><a href="/guide/install-and-set-up">Install and set up</a></li>
-<li><a href="/guide/marks-and-words">Marks and words of the map</a></li>
-<li><a href="/guide/languages-and-frameworks">Languages and frameworks</a></li>
-<li><a href="/guide/keep-it-current">Keep it current</a></li>
-<li><a href="/guide/shared-links">Shared links</a></li>
-<li><a href="/guide/agents-and-json">Agents and JSON</a></li>
-<li><a href="/guide/how-it-works">How it works</a></li>
-<li><a href="/guide/limits">Limits</a></li>
-<li><a href="/guide/commands">Commands</a></li>
-</ul>
+<p class="g-more"><a href="/docs/">Every detail is in Docs</a></p>
 </nav>
 <main id="main" class="g-text">
 <h1>Use it with your agent</h1>
@@ -93,7 +71,7 @@
 <h2 id="install"><a href="#install">Let your agent install it</a></h2>
 <p id="prompt">Open Claude Code, Codex or another agent in your repository, and paste:</p>
 <div class="command ask agent-ask"><code>Read <span class="nw">https://ikarita.dev/setup.md</span> <span class="nw">and follow it.</span></code><button type="button" class="copy" data-copy="Read https://ikarita.dev/setup.md and follow it." hidden>Copy</button></div>
-<p>The agent looks at your computer, shows a list and stops. Nothing is installed or changed until you say yes. <a href="/guide/agents-and-json#list">See the list</a>, or read <a href="/setup.md">setup.md</a> before you paste.</p>
+<p>The agent looks at your computer, shows a list and stops. Nothing is installed or changed until you say yes. <a href="/docs/agents#list">See the list</a>, or read <a href="/setup.md">setup.md</a> before you paste.</p>
 </section>
 <section aria-labelledby="next">
 <h2 id="next"><a href="#next">Ask for the map</a></h2>
@@ -105,7 +83,7 @@
 <h2 id="keep"><a href="#keep">Give the map to each agent</a></h2>
 <p>This puts the map into your repository, so that an agent reads it before it changes the code:</p>
 <div class="command ask"><code>Keep the map in this repository.</code><button type="button" class="copy" data-copy="Keep the map in this repository." hidden>Copy</button></div>
-<p>The agent runs <code>ikarita map</code>. It writes the pages in <code>docs/ikarita/</code>, git hooks that keep them current at each commit, a CI job, and a short block of rules in <code>AGENTS.md</code>. <a href="/guide/install-and-set-up#map">All that it writes</a></p>
+<p>The agent runs <code>ikarita map</code>. It writes the pages in <code>docs/ikarita/</code>, git hooks that keep them current at each commit, a CI job, and a short block of rules in <code>AGENTS.md</code>. <a href="/docs/first-map#map">All that it writes</a></p>
 <p>The rules ask each agent for three things: read the map before a change, describe each part that it changes, and write the reason in each commit. You see this reason in <a href="/guide/see-a-change#why">What changed</a>.</p>
 </section>
 <section aria-labelledby="before">
@@ -116,8 +94,8 @@
 </section>
 <section aria-labelledby="limits">
 <h2 id="limits"><a href="#limits">What to tell your agent</a></h2>
-<p>The map says where to look first. The code has the last word: the map does not have <a href="/guide/limits">each relation</a>.</p>
-<p>More: <a id="skill" href="/guide/agents-and-json#skill">the skill</a>, <a id="describe" href="/guide/agents-and-json#describe">the descriptions</a>, <a id="json" href="/guide/agents-and-json#json">the map as JSON</a>.</p>
+<p>The map says where to look first. The code has the last word: the map does not have <a href="/docs/limits">each relation</a>.</p>
+<p>More: <a id="skill" href="/docs/first-map#skill">the skill</a>, <a id="describe" href="/docs/descriptions#describe">the descriptions</a>, <a id="json" href="/docs/json#json">the map as JSON</a>.</p>
 </section>
 
 </main>

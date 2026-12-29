@@ -30,6 +30,7 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
 .g-pages a[aria-current="page"] { border-left-color: var(--accent); background: var(--accent-wash); color: var(--strong); font-weight: 600; }
 .g-pages a[aria-current="page"]::before { color: var(--accent-strong); }
 
+.g-more { margin-top: 20px; font-size: 15px; }
 .g-menu-small { display: none; }
 
 .g-text { min-width: 0; }
@@ -123,6 +124,7 @@ ol.g-pages a::before { content: counter(page); min-width: 1ch; color: var(--mute
   .g-menu-small summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); }
   .g-menu-small[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
   .g-menu-small .g-pages { padding: 4px 8px 12px; }
+  .g-menu-small .g-more { margin: 0 20px 16px; }
 }
 @media (max-width: 560px) {
   .g-text section { margin-top: 48px; }

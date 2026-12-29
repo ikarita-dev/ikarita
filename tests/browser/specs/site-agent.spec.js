@@ -4,7 +4,7 @@
 // runbook as text, and the ways for a robot to find the pages for agents.
 
 const { test, expect } = require('../support/test');
-const { service, PAGES, GUIDE } = require('../support/site');
+const { service, PAGES, MOVED, GUIDE } = require('../support/site');
 
 // The service runs on localhost: the page needs its network.
 test.use({ offline: false });
@@ -70,7 +70,7 @@ test('Start and the home page say the same about the way with the agent', async 
   }
   expect(words['/guide/']).toEqual(words['/']);
   expect(await page.locator('main h2').allTextContents()).toEqual(['Install', 'Your map', 'Understand one change', 'What works for your framework']);
-  await page.goto(at('/guide/agents-and-json'));
+  await page.goto(at('/docs/agents'));
   await expect(page.locator('#list + pre')).toContainText('I INSTALL WHEN YOU SAY YES');
   for (const file of ['/setup.md', '/install.sh']) await expect(page.locator(`section[aria-labelledby="install"] a[href="${file}"]`)).toHaveCount(1);
 });
@@ -137,7 +137,7 @@ test('no Copy button of the site changes its size with its text, also with wider
 test('no line of the list breaks on a phone', async ({ page }) => {
   for (const width of [360, 390]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto(at('/guide/agents-and-json'));
+    await page.goto(at('/docs/agents'));
     const list = page.locator('#list + pre code');
     const [lines, rows] = await list.evaluate((code) => {
       const height = Number.parseFloat(getComputedStyle(code.parentElement).lineHeight);
@@ -175,7 +175,7 @@ test('each page names llms.txt, the footer links to it, and robots.txt names the
   const sitemap = await request.get(at('/sitemap.xml'));
   expect(sitemap.headers()['content-type']).toBe('application/xml; charset=utf-8');
   const pages = [...(await sitemap.text()).matchAll(/<loc>https:\/\/[a-z]+\.dev([^<]*)<\/loc>/g)].map(([, path]) => path);
-  expect(pages.sort()).toEqual([...PAGES].sort());
+  expect(pages.sort()).toEqual(PAGES.filter((path) => !MOVED.includes(path)).sort());
   expect(await (await request.get(at('/llms.txt'))).text()).toMatch(/follow\s+https:\/\/[a-z]+\.dev\/setup\.md\./);
 });
 

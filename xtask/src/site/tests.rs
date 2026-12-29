@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use super::docs::{GROUPS, docs_address, names};
 use super::projects::{PROJECTS_VERSION, PROJECTS_VIEW};
-use super::{GUIDE, MOVED, REFERENCE, site_files};
+use super::{GUIDE, MOVED, site_files};
 use crate::view::VERSION;
 
 fn root() -> PathBuf {
@@ -56,7 +56,7 @@ fn each_page_has_its_title_its_description_and_the_preview_of_a_link() {
 #[test]
 fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
     let pages = pages();
-    for (at, (name, title)) in GUIDE.iter().chain(&REFERENCE).enumerate() {
+    for (at, (name, title)) in GUIDE.iter().enumerate() {
         let (_, page) = pages
             .iter()
             .find(|(path, _)| path == &format!("site/guide/{name}.html"))
@@ -64,7 +64,6 @@ fn the_menu_of_the_guide_marks_its_page_and_links_to_the_next() {
         assert!(page.contains(&format!("<h1>{title}</h1>")), "{name}");
         // Guide in the bar, and the page in the two forms of the menu.
         assert_eq!(page.matches(" aria-current=\"page\"").count(), 3, "{name}");
-        // The reference has no order, so its pages have no next page.
         let next = GUIDE
             .get(at + 1)
             .map(|(next, _)| format!("<a class=\"g-next\" href=\"/guide/{next}\">"));
@@ -165,9 +164,9 @@ fn a_moved_page_of_the_guide_links_to_the_new_place_of_each_section() {
             .skip(1)
             .filter_map(|rest| rest.split_once('"').map(|(id, _)| id))
             .collect();
-        assert_eq!(places.len(), 17, "{name}");
+        assert!(places.len() >= 9, "{name}");
         for id in places {
-            let link = format!("#{id}\">");
+            let link = format!("<li id=\"{id}\"><a href=\"/docs/");
             assert!(page.contains(&link), "{name}: {id}");
         }
     }
@@ -281,12 +280,7 @@ fn the_sitemap_has_each_page_and_robots_txt_names_it() {
     let mut expected = ["/", "/examples", "/privacy", "/guide/"]
         .map(str::to_owned)
         .to_vec();
-    expected.extend(
-        GUIDE[1..]
-            .iter()
-            .chain(&REFERENCE)
-            .map(|(name, _)| format!("/guide/{name}")),
-    );
+    expected.extend(GUIDE[1..].iter().map(|(name, _)| format!("/guide/{name}")));
     expected.extend(names().map(docs_address));
     assert_eq!(found, expected);
     assert_eq!(

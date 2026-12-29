@@ -1,13 +1,13 @@
 ---
 type: Spec
 title: "ikarita spec 39a — two doors on the site: Guide and Docs, the first step"
-description: "In build for 0.1.0-alpha.55: the site gets a second door, Docs, with six groups in place of the nine pages of the reference. The pages and their addresses, where each section of today goes, what is cut, what comes from the code, how each old address leads to its new place, and what the tests check."
+description: "Built for 0.1.0-alpha.55, not published: the site gets a second door, Docs, with six groups in place of the nine pages of the reference. The pages and their addresses, where each section of today goes, what is cut, what comes from the code, how each old address leads to its new place, and what the tests check."
 tags: [ikarita, spec, site, docs]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:08:55+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:50:55+09:00" }
 ---
 
-The lead accepted this plan on 2026-12-29 (D1127 to D1129). It is in build for `0.1.0-alpha.55`.
+The lead accepted this plan on 2026-12-29 (D1127 to D1129). It is built on `docs/two-doors` for `0.1.0-alpha.55`; nothing is published.
 
 # The problem
 
@@ -102,7 +102,10 @@ of a request, the first sentence says it.
 | `/docs/limits` | Limits | `limits`: What is not on the map, The page of the map, The program |
 
 These are 27 pages, the first page of Docs, and the page Privacy. Each of the 27 except `commands` has at
-most 900 words. Together, without `commands`, they have at most 12 000 words. Today it is about 17 100.
+most 900 words. The plan said at most 12 000 words together, without `commands`, in place of 17 045. **The
+build does not reach this number:** the pages have 16 084 words. The cuts are real, but Rust, Go and Settings are new
+pages, and no limit and no fact was cut to reach a number. A person reads one page of 100 to 900 words, not
+one of up to 3 800.
 
 # What is cut
 
@@ -129,8 +132,8 @@ No limit is cut. The change says in its commit where each limit went.
 | Text | Today | In this step |
 | --- | --- | --- |
 | The help of each command | a copy by hand, and a test compares it | `cargo xtask docs --write` puts it in the page, as `readme --write` does; the test stays |
-| The list "What is not on the map" | a copy by hand, and a test compares it | written from `GENERAL` |
-| The number of services in the catalog (`82`) | written by hand | counted from the catalog |
+| The list "What is not on the map" | a copy by hand, and a test compares it | the build of the site writes it from `GENERAL` (`{{GENERAL_LIMITS}}`) |
+| The number of services in the catalog (`82`) | written by hand, and wrong: the catalog has 85 | the build of the site counts them (`{{SERVICES}}`) |
 
 The table of the frameworks moves as it is. The second step (I46) is one table in `crates/core`, and a
 test that runs the example repository of each framework: for each "yes" the map must have the fact, and
@@ -149,6 +152,7 @@ A browser keeps the part after `#` when the service sends it to another address.
   as `read-the-map` does (`MOVED` in `xtask/src/site/guide.rs`): `install-and-set-up`, `marks-and-words`,
   `languages-and-frameworks`, `keep-it-current`, `agents-and-json`, `limits`. A small script opens the new
   place at once when the address names a section. Without JavaScript the person clicks one time.
+- The pages with a `301` are in `MOVED` of `share-service/src/site.rs`.
 - `read-the-map` gets the new places, so that nobody goes through two lists.
 
 These pages are not in a menu and not in the sitemap. The README, the CHANGELOG, `llms.txt`, the home
@@ -157,7 +161,8 @@ page, the foot and the page Privacy link to the new addresses directly.
 # What the tests check
 
 1. Each address of `/guide/` of `0.1.0-alpha.54`, with each `id` that it had, leads to a page that exists and
-   to an `id` that exists on it. The list of the old addresses is a file of the tests.
+   to an `id` that exists on it. The list of the old addresses is a file of the
+   tests (`tests/browser/support/old-addresses.json`).
 2. No page of the site links to an old address.
 3. Each page of Docs is in one group, in the menu, on `/docs/` and in the sitemap, one time.
 4. The help, the list of `GENERAL` and the number of services are equal to the code.

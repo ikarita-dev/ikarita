@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the share service"
 description: "Specifies the share service of ikarita v0: the Worker and its bucket, the API version 1, the time of the service, the stored object, expiry, limits, the view of each released version, the licence notice, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T17:50:55+09:00" }
 ---
 
 This file is the second of six files on sharing. It specifies the share
@@ -83,8 +83,9 @@ The routes, with no other route:
 | `OPTIONS /api/v1/shares`, `OPTIONS /api/v1/shares/<id>` | only the preflight of a local page ("A share from a local page") |
 | `GET /s/<id>` | the view of the version of that share |
 | `GET /v/<version>/<file>` | a file of a view |
-| `GET /`, `/privacy`, `/guide/`, `/guide/<page>` | a page of the site (D180) |
-| `GET /guide` | `301` to `/guide/` |
+| `GET /`, `/privacy`, `/guide/`, `/guide/<page>`, `/docs/`, `/docs/<page>` | a page of the site (D180, 39a) |
+| `GET /guide`, `/docs` | `301` to `/guide/`, `/docs/` |
+| `GET /guide/commands`, `/guide/how-it-works`, `/guide/shared-links` | `301` to the page of the same name under `/docs/` (39a) |
 | `GET /example` | the live map of the home page |
 | `GET /site/<path>`, `/robots.txt` | a file of the site |
 
@@ -112,7 +113,8 @@ The routes, with no other route:
   ([The share service: safety and own hosting](/spec/14f-share-service-safety.md)).
   No other page has a token.
 - A page of the site is a file of `assets/site/`: `home.html`,
-  `privacy.html`, `guide/<page>.html` (`/guide/` is `start.html`) and
+  `privacy.html`, `guide/<page>.html` (`/guide/` is `start.html`), `docs/<page>.html`
+  (`/docs/` is `index.html`) and
   `example.html` (`/example/rails` is `example-rails.html`). `<page>` is 1 to 40 characters of `a`–`z` and `-`.
   `GET /site/<path>` answers only the types of a file of a page (`css`,
   `js`, `woff2`, `webp`, `png`, `svg`, `txt`), with no segment that starts

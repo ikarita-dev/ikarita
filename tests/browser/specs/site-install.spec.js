@@ -23,7 +23,7 @@ test('the install commands come in their order and name the version of the site'
   expect(home[1]).toMatch(/^cargo install [a-z]+ --locked --version \d+\.\d+\.\d+/);
   await expect(page.locator('#install')).toContainText('needs Rust 1.89 or later and a C compiler');
   await expect(page.locator('body')).not.toContainText('binstall');
-  await page.goto(at('/guide/install-and-set-up'));
+  await page.goto(at('/docs/install'));
   const start = await page.locator('section[aria-labelledby="install"] .copy').evaluateAll((all) => all.map((b) => b.dataset.copy));
   expect(start).toHaveLength(3);
   expect(start[0]).toBe(home[0]);
@@ -36,7 +36,7 @@ test('the install commands come in their order and name the version of the site'
 // The install script and the page for agents are text at the top of the
 // site (D539); the script installs the version of the site (D531).
 test('/install.sh and /llms.txt are text, with the version of the site', async ({ request }) => {
-  const version = /data-copy="cargo install [a-z]+ --locked --version ([^"]+)"/.exec(await (await request.get(at('/guide/install-and-set-up'))).text())[1];
+  const version = /data-copy="cargo install [a-z]+ --locked --version ([^"]+)"/.exec(await (await request.get(at('/docs/install'))).text())[1];
   for (const path of ['/install.sh', '/llms.txt']) {
     const answer = await request.get(at(path));
     expect(answer.status(), path).toBe(200);

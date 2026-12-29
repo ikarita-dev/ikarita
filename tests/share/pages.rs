@@ -50,7 +50,7 @@ fn a_share_of_each_view_opens_and_each_route_has_its_headers() {
     for path in [
         "/privacy",
         "/guide/",
-        "/guide/commands",
+        "/docs/commands",
         "/site/site.css",
         "/site/site.js",
         // The pages name the version in the address of the style and the

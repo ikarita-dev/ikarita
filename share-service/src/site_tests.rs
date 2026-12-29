@@ -36,7 +36,7 @@ fn the_privacy_page_has_the_report_line_of_the_address() {
 #[test]
 fn a_page_names_llms_txt_in_the_header_link() {
     let fake = site();
-    for path in ["/", "/privacy", "/guide/", "/guide/commands", "/setup.md"] {
+    for path in ["/", "/privacy", "/guide/", "/docs/commands", "/setup.md"] {
         let answer = send(&fake, Sent::new("GET", path), NOW);
         assert_eq!(
             answer.header("Link"),
@@ -62,7 +62,7 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         ("/", "home page", "text/html; charset=utf-8"),
         ("/guide/", "start page", "text/html; charset=utf-8"),
         (
-            "/guide/commands",
+            "/docs/commands",
             "commands page",
             "text/html; charset=utf-8",
         ),
@@ -98,7 +98,12 @@ fn the_pages_and_the_files_of_the_site_have_their_routes() {
         );
         assert_eq!(answer.header("Content-Type"), Some(kind), "{path}");
     }
-    for (path, to) in [("/guide", "/guide/"), ("/docs", "/docs/")] {
+    for (path, to) in [
+        ("/guide", "/guide/"),
+        ("/docs", "/docs/"),
+        ("/guide/commands", "/docs/commands"),
+        ("/guide/shared-links", "/docs/shared-links"),
+    ] {
         let moved = send(&fake, Sent::new("GET", path), NOW);
         assert_eq!(moved.status, 301);
         assert_eq!(moved.header("Location"), Some(to));

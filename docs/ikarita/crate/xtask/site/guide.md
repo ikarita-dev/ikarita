@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module xtask::site::guide"
-description: "Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page."
+description: "Holds the pages of the guide, its menu and its link to the next page, and the old pages that only lead to the Docs."
 x-ikarita-format: "1"
 ---
 
@@ -16,15 +16,15 @@ x-ikarita-format: "1"
 
 The description file:
 
-> Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page.
+> Holds the pages of the guide, its menu and its link to the next page, and the old pages that only lead to the Docs.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-27, for commit e6f0ee3. The code changed after this text.
+Written by claude-code/claude-opus-5-6 on 2026-12-29, for commit c3ab679.
 
 The doc comment:
 
 > The pages of the guide of the site (14e "The guide"): their order, the
 > menu and the link to the next page. The guide itself is short; each
-> other detail is in the reference.
+> other detail is in the Docs (`site/docs.rs`).
 
 ## Entry points and pages
 

@@ -51,7 +51,7 @@ Read https://ikarita.dev/setup.md and follow it.
 The agent shows you a list and stops. Nothing is installed or changed until you
 say yes. Then it installs ikarita and opens your map. No `sudo`, no password, and
 no change in your code.
-[See an example of the list](https://ikarita.dev/guide/agents-and-json#list).
+[See an example of the list](https://ikarita.dev/docs/agents#list).
 
 ### In your terminal
 
@@ -77,7 +77,8 @@ cargo binstall ikarita@0.1.0-alpha.54
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
 TypeScript, JavaScript, Ruby, PHP and Python need nothing more.
-[Binaries, checksums, update and remove](https://ikarita.dev/guide/install-and-set-up).
+[Binaries and checksums](https://ikarita.dev/docs/install).
+[Update and remove](https://ikarita.dev/docs/update-and-remove).
 
 ## Your map
 
@@ -122,7 +123,7 @@ ikarita map
 
 This writes `docs/ikarita/`, one page for each part, for your team and your agents. Git
 hooks keep it current, and a CI job checks it. It also adds a short block to `AGENTS.md`.
-[What the first map writes](https://ikarita.dev/guide/install-and-set-up#map).
+[What the first map writes](https://ikarita.dev/docs/first-map#map).
 
 ## What works for your framework
 
@@ -138,7 +139,7 @@ hooks keep it current, and a CI job checks it. It also adds a short block to `AG
 With another framework, for example Django, Express or Nuxt, you get the folders, the
 services, the databases, and the reason of each change. You do not get the URLs.
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
-[All that each framework has](https://ikarita.dev/guide/languages-and-frameworks).
+[All that each framework has](https://ikarita.dev/docs/frameworks).
 
 ## Main limits
 
@@ -151,7 +152,7 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 - ikarita writes no description by itself. A person or an agent writes them.
 - A shared link holds a map of one moment, and it stops after at most 90 days.
 
-[All the limits](https://ikarita.dev/guide/limits), for each language.
+[All the limits](https://ikarita.dev/docs/limits), for each language.
 
 ## New since `0.1.0-alpha.53`
 
@@ -174,7 +175,7 @@ moves.
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
 of the team needs `0.1.0-alpha.54`. Your descriptions stay.
-[All about an update](https://ikarita.dev/guide/install-and-set-up#update).
+[All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in
 [CHANGELOG.md](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
@@ -184,11 +185,12 @@ The versions before are in
 - [The guide](https://ikarita.dev/guide/): start in five minutes.
 - [Share with your team](https://ikarita.dev/guide/share-with-your-team) and
   [use it with your agent](https://ikarita.dev/guide/use-it-with-your-agent).
-- [Commands](https://ikarita.dev/guide/commands), and
+- [The docs](https://ikarita.dev/docs/): one page for each question.
+- [Commands](https://ikarita.dev/docs/commands), and
   [llms.txt](https://ikarita.dev/llms.txt) for an agent.
-- [How it works](https://ikarita.dev/guide/how-it-works), and
+- [How it works](https://ikarita.dev/docs/how-it-works), and
   [the spec](https://github.com/ikarita-dev/ikarita/tree/main/docs/spec).
-- [Host your own share service](https://ikarita.dev/guide/shared-links#host).
+- [Host your own share service](https://ikarita.dev/docs/your-own-service#host).
 
 **Did something stop you?**
 [Tell us](https://github.com/ikarita-dev/ikarita/issues/new?template=what-stopped-you.yml).

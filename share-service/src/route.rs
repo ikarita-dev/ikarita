@@ -55,17 +55,17 @@ pub async fn answer(
         }
         return pages::shared(platform, request, id, now).await;
     }
+    if let Some(to) = site::moved_to(&path) {
+        if !reads {
+            return answer::method(&method, READ);
+        }
+        return answer::moved(&to);
+    }
     if let Some(page) = site::page_of(&path) {
         if !reads {
             return answer::method(&method, READ);
         }
         return site::page(platform, &page, &settings.report_address).await;
-    }
-    if path == "/guide" || path == "/docs" {
-        if !reads {
-            return answer::method(&method, READ);
-        }
-        return answer::moved(&format!("{path}/"));
     }
     if let Some((version, name)) = path
         .strip_prefix("/v/")

@@ -111,5 +111,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `xtask::site::docs`](site/docs.md) · Keeps the six groups of the Docs with the address, the title and one line of each page, and makes their menu and the list on the first page. · uses 0, used by 0
-- [module `xtask::site::guide`](site/guide.md) · Keeps the order of the pages of the guide and of the reference, and makes their menu and the link to the next page. · uses 0, used by 0
+- [module `xtask::site::guide`](site/guide.md) · Holds the pages of the guide, its menu and its link to the next page, and the old pages that only lead to the Docs. · uses 0, used by 0
 - [module `xtask::site::projects`](site/projects.md) · The maps of known public projects (the page Examples): for each file `share-service/site/examples/<name>.json`, a snapshot at one commit of the project, one page `site/examples/<name>.html`. · uses 1, used by 0

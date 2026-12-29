@@ -52,7 +52,7 @@ mod guide;
 pub mod projects;
 
 use docs::{docs_address, docs_groups, docs_menu};
-use guide::{GUIDE, MOVED, REFERENCE, guide_address, guide_menu, guide_next};
+use guide::{GUIDE, MOVED, guide_address, guide_menu, guide_next};
 use projects::{PROJECTS_VERSION, projects};
 
 /// The folder of the sources of the site, from the root.
@@ -231,7 +231,6 @@ fn map_page(html: &str, version: &str, title: &str, snapshot: &str) -> String {
 fn sitemap() -> String {
     let guide = GUIDE
         .iter()
-        .chain(&REFERENCE)
         .map(|(name, _)| guide_address(name))
         .chain(docs::names().map(docs_address));
     let urls: String = ["/", "/examples", "/privacy"]
@@ -274,7 +273,7 @@ pub fn site_files(root: &Path, version: &str) -> Result<Vec<(String, Vec<u8>)>, 
             page(root, version, name, Door::None)?.into_bytes(),
         ));
     }
-    for (name, _) in GUIDE.iter().chain(&REFERENCE).chain(&MOVED) {
+    for (name, _) in GUIDE.iter().chain(&MOVED) {
         let source = format!("guide/{name}.html");
         files.push((
             format!("site/{source}"),

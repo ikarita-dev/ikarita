@@ -131,5 +131,7 @@ Run each command in a folder of the git repository.
 - [An example map](https://ikarita.dev/example): a bike workshop in Next.js; the
   same app in Rails is at https://ikarita.dev/example/rails
 - [The guide](https://ikarita.dev/guide/): for a person, each step with its output
+- [The docs](https://ikarita.dev/docs/): one page for each question: each language, each
+  setting, each problem
 - [Use it with your agent](https://ikarita.dev/guide/use-it-with-your-agent): what to ask
 - [The source](https://github.com/ikarita-dev/ikarita)
