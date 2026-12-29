@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.53 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.54 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Keep it current: the reference of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.53">
-<script src="/site/site.js?v=0.1.0-alpha.53"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.54">
+<script src="/site/site.js?v=0.1.0-alpha.54"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -141,6 +141,19 @@ Check these URLs.
 - /search
 - /search/:q</code></pre>
 <p>The job that reads the code cannot write. The job that writes the comment never has the code. For a pull request from a fork, the text is in the summary of the job, not in a comment. To turn the comment off, delete the file.</p>
+<h3 id="pull-request-link">A link to the map in the comment</h3>
+<p>The comment can also have a link that opens the change on the map, on a computer or on a phone. The reader installs nothing.</p>
+<p>GitHub sends a locked map to ikarita.dev at each push. ikarita.dev cannot read it, because the key is only in the link. Each person who can read the pull request can open the map. In a public repository, this is everybody. In a private one, it is only your team.</p>
+<p>So the link is off at the start. The owner of a repository turns it on one time, and commits the file:</p>
+<div class="command"><code>ikarita comment --on <span class="nw">--link</span></code><button type="button" class="copy" data-copy="ikarita comment --on --link" hidden>Copy</button></div>
+<p>The comment then has this line below its first sentence:</p>
+<pre class="g-out"><code>See this change on the map. The link works until 5 January 2027.</code></pre>
+<p>When the link is off, the comment shows the command <code>ikarita open --since main</code>, with the name of the branch that gets the change. It shows the command also for a pull request from a fork, and when ikarita.dev does not answer.</p>
+<ul class="g-list">
+<li>Each push makes a new map. A map stops after 7 days, and you cannot delete it before.</li>
+<li>To turn only the link off, run <code>ikarita comment --on</code> again and commit the file. The maps of older pushes stop after their 7 days.</li>
+<li>With <a href="/guide/shared-links#host">your own service</a>, add <code>--service https://maps.example.com</code>.</li>
+</ul>
 <p><strong>This file is only for GitHub.</strong> On GitLab, Forgejo, Gitea, Bitbucket and each other host, ikarita prints the text as Markdown, and your own job posts it. <code>--short</code> leaves out the closed lists, for a host that does not show them:</p>
 <div class="command"><code>ikarita comment --since origin/main</code><button type="button" class="copy" data-copy="ikarita comment --since origin/main" hidden>Copy</button></div>
 <p>A list can miss a URL. For Rails, Next.js and Go the number is each URL that uses a changed file, so it can be high. <a href="/guide/limits">What the map does not see</a>.</p>

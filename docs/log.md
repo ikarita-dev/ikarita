@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The release `0.1.0-alpha.54` is prepared on `release/0.1.0-alpha.54`: the link to the map in the comment of a pull request ([37a](/spec/37a-pull-request-comment.md), D1121 to D1124) and the change that stands out ([38a](/spec/38a-only-the-change.md), D1125, D1126). Nothing is published.
 - In the view Change, everything that did not change is pale ([38a](/spec/38a-only-the-change.md), D1125, D1126, I43), on `feat/show-change`: the strength 0.6, no box moves, and there is no button. Nothing is published.
 - The comment of a pull request can have a link to the map ([37a](/spec/37a-pull-request-comment.md), [37b](/spec/37b-comment-command.md), D1121 to D1124, I42), on `feat/comment-link`: off at the start, `ikarita comment --on --link` turns it on. Nothing is published, and no link was made on GitHub.
 - The owner confirmed the phone layout (D1116 to D1120).

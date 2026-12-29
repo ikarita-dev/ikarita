@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T12:26:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:48:45+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,38 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [guide](https://ikarita.dev/guide/limits). How to update is in
 [Install and set up](https://ikarita.dev/guide/install-and-set-up#update).
+
+## `0.1.0-alpha.54`
+
+New since `0.1.0-alpha.53`: **the comment in a pull request can open the change on the map, and the change stands out.**
+
+**New: a link to the map in the comment of a pull request.** The comment said what changed in words. Now it can also
+have the link `See this change on the map`. The reader installs nothing, and the map opens on a phone too. It works for
+pull requests on GitHub.
+
+- **It is off at the start.** The owner of a repository turns it on one time: `ikarita comment --on --link`. Commit the
+  file that it writes. `ikarita comment --on` turns only the link off.
+- **Who can open the map:** each person who can read the pull request. In a public repository, this is everybody. In a
+  private one, it is only your team.
+- **What is sent:** GitHub sends a locked map to ikarita.dev at each push. ikarita.dev cannot read it, because the key is
+  only in the link. With your own share service, add `--service` and its address.
+- **How long it works:** 7 days, and the comment says the last day. You cannot delete the map before.
+- **With no link,** the comment shows the command that opens the map on your computer, for example
+  `ikarita open --since main`. This is so when the link is off, for a pull request from a fork, and when ikarita.dev does
+  not answer. The comment never fails because of the link.
+
+More in the guide: [A link to the map in the comment](https://ikarita.dev/guide/keep-it-current#pull-request-link).
+
+**New: in the view `Change`, everything that did not change is pale.** Before, all boxes were as strong as the changed
+ones, and you had to look for the change. Strong are now the parts that changed and the parts that may be affected. No
+box moves, and a pale box is complete again when you point at it or select it. When most parts changed, most boxes stay
+strong.
+
+A map that you shared before keeps the page of its version.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. Commit `docs/ikarita/`,
+`AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the team
+needs `0.1.0-alpha.54`. Your descriptions stay.
 
 ## `0.1.0-alpha.53`
 

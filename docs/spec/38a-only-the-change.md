@@ -84,4 +84,4 @@ gave 162. The files of the phone and the data do not change.
 - With nothing to compare, no box is quiet.
 - A quiet box is complete under the pointer, with the focus and when it is selected.
 - With a selected commit, and with an address in it, the boxes keep the strengths of 36a and 35a.
-- The first four are in `change-stands-out.spec.js`; the fifth is in `why.spec.js` and `differs.spec.js`.
+- The first three are in `change-stands-out.spec.js`; the fourth is in `why.spec.js` and `differs.spec.js`.

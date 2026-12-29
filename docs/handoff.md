@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-29"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:47:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:48:45+09:00" }
 ---
 
 # Handoff — the state of 2026-12-29
@@ -22,6 +22,9 @@ and the newest entries of the [log](/log.md).
 - **Prepared, not published:** `0.1.0-alpha.53` on `release/0.1.0-alpha.53` (with `fix/folder-that-is-a-part` and
   `feat/phone-layout`): the layout for a phone (D1116 to D1120), and the button of a folder (D1115). The owner accepted
   the pictures of the phone and confirmed the layout on 2026-12-29.
+- **Prepared, not published:** `0.1.0-alpha.54` on `release/0.1.0-alpha.54` (with `feat/comment-link` and
+  `feat/show-change`): the link to the map in the comment of a pull request (D1121 to D1124), and the change that stands
+  out in the view Change (D1125, D1126). After its publication: one try of the link in `ikarita-dev/bike-workshop`.
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
@@ -45,7 +48,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.53` (with `fix/folder-that-is-a-part` and
+- **Branches with work on them:** `release/0.1.0-alpha.54` (with `feat/comment-link` and `feat/show-change`),
+  `release/0.1.0-alpha.53` (with `fix/folder-that-is-a-part` and
   `feat/phone-layout`), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.52`, for example
@@ -66,6 +70,9 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.54`** (prepared, not published): a link to the map in the comment of a pull request
+  ([37a](/spec/37a-pull-request-comment.md)), and the change stands out ([38a](/spec/38a-only-the-change.md)). Snapshot
+  21, map data format 10.
 - **`0.1.0-alpha.53`** (prepared, not published): a layout for a phone and a narrow window (D1116 to D1120,
   [12h](/spec/12h-page-narrow.md)), and the button of a folder leads to the folder (D1115,
   [12e](/spec/12e-page-card.md)). Snapshot 21, map data format 10.

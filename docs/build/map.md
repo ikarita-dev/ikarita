@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T11:12:22+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T15:48:45+09:00" }
 ---
 
 ## Destination
@@ -219,6 +219,8 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   with no new crate.
   `0.1.0-alpha.53` gives the page a layout for a phone, and the button of a folder leads to the folder (`12h`,
   `12e`, D1115 to D1120): it is prepared, with no new crate.
+  `0.1.0-alpha.54` gives the comment of a pull request a link to the map, and the change stands out in the view
+  Change (`37a`, `37b`, `38a`, D1121 to D1126): it is prepared, with no new crate.
 
 ## Decisions so far
 
