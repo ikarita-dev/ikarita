@@ -1,20 +1,21 @@
 ---
 type: Spec
 title: "ikarita spec 39b — your stack: the truth about tables, a table of the frameworks that a test proves, and the open questions"
-description: "A draft, no code: the map says for its own app only what it does not look for in tables and requests (I45). The table of the frameworks comes from the code, and an example repository proves each answer (I46). The questions that a person with each stack still has after its page of the Docs, the most important ones first."
+description: "Parts 1 and 2 are built for 0.1.0-alpha.56, not published: the map says for its own app only what it does not look for in tables and requests (I45). The table of the frameworks comes from the code, and an example repository proves each answer (I46). The questions that a person with each stack still has after its page of the Docs, the most important ones first."
 tags: [ikarita, spec, site, docs, request, tables]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T18:47:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T19:02:00+09:00" }
 ---
 
 The second step of the Docs ([39a](/spec/39a-two-doors.md) was the first), with
-I45 and I46 of the [initiatives](/initiatives.md). This is a proposal. Nothing is
-built, and no decision of the owner is in it.
+I45 and I46 of the [initiatives](/initiatives.md). Parts 1 and 2 are
+built on `docs/your-stack` for `0.1.0-alpha.56`; part 3 has no text yet. The lead decided D1130 and D1131. The
+owner has not confirmed them.
 
 | Part | What the reader gets | Size | Bytes of page code |
 | --- | --- | --- | --- |
 | 1. The truth about tables (I45) | Questions 1 and 4: the first page of a map no longer denies the tables that the picture shows. It names the real limit of this app | one small commit of code, and one commit of about 390 expected files that the test writes | 0, and 0 bytes of page data |
-| 2. The table from the code (I46) | All four questions, before the install: a "yes" is a promise that a test keeps | a list and a test, 5 new small example repositories, one token of the site | 0 |
+| 2. The table from the code (I46) | All four questions, before the install: a "yes" is a promise that a test keeps | a list and a test, 7 new small example repositories, one token of the site | 0 |
 | 3. The open questions | All four questions, for a person who asks "and for my app?" | six pages of text later; none of it is written yet | 0 |
 
 Part 2 needs the list of part 1, so the order is 1, 2, 3.
@@ -41,7 +42,7 @@ requests: the same fact that gives `Addresses to check`.
 | The repository | The lines of its map |
 | --- | --- |
 | No App is followed (Django, Symfony, Express, a library, a command) | `the path of a request through the code` and `the tables of a database, and the code that reads or writes them` |
-| Some Apps are followed | `the path of a request, and the tables of a database, in the code that is not an app with Laravel`. The names are only the frameworks that the map follows in this repository |
+| Some Apps are followed | `the path of a request, and the tables of a database, outside the Laravel app`, or `… outside the Rails app and the Next.js app`. The names are only the frameworks that the map follows in this repository |
 | Each App is followed | no such line |
 
 A followed App adds only the limits of its own framework:
@@ -50,14 +51,19 @@ A followed App adds only the limits of its own framework:
 | --- | --- | --- |
 | Rails | `which code of a Rails app reads a table, and which code writes it` | new |
 | Next.js | `tables of a Next.js app that do not come from Prisma or Drizzle` | new |
-| Axum, Go, Laravel, CakePHP | `tables that only code outside a request names, for example a job or a command` | new |
-| Go with ent, Bun, XORM or Squirrel in `go.mod` | `tables of ent, Bun, XORM and Squirrel` | new, as Rust does it |
+| Axum, Go | `tables that only a job or a command uses` | new |
+| Laravel, CakePHP | `tables with no model that only a job or a command uses` | new |
+| Go with ent, Bun, XORM, Squirrel or goqu | for example `tables that Go code uses through ent` | yes |
 | Rust with Diesel or SeaORM | `tables of Diesel and SeaORM` | yes |
 | CakePHP, Laravel | `queries of a CakePHP or a Laravel app whose table the code does not name` | yes |
 
-The line about code outside a request is measured: a table that only a function
-outside each request writes is not on the map of an Axum, a Go and a Laravel
-example. CakePHP is not measured. The step that builds it measures it first.
+The line about jobs and commands is measured. A table that only a function outside each
+request uses is not on the map of an Axum and a Go example. In CakePHP and Laravel, the map
+counts each table that has a model or a table class, also when only a job uses it; a table
+with none is not there.
+
+A library that an app uses is not "outside": the requests pass its code. The list of the
+readers says which Apps the requests pass, and the core takes it from there.
 
 For example, the list of a Rails app loses `SQL tables`, `the difference between a
 read and a write` and the ten names, and gets one line about its own code.
@@ -74,11 +80,11 @@ read and a write` and the ten names, and gets one line about its own code.
 - The interactive page does not change: it shows only the lines that have a place in the
   code (D186), and the new lines have none.
 - The format of the map data stays 10: the lines are text, not a new key.
-- **In this repository**: `docs/ikarita/README.md`, 198 `README.md` and 194 `map.json` of
-  `testdata/examples`. The saved snapshots of old versions do not change.
+- **In this repository**: `docs/ikarita/README.md`, 194 `README.md` and 194 `map.json` of
+  `testdata/examples`, in a commit of their own. The saved snapshots of old versions do not change.
 - `/docs/limits#not-there`: its list comes from `GENERAL`, so it gets shorter. The two
-  sentences that correct it today go away. One sentence takes their place and leads to the
-  table of part 2.
+  sentences that corrected it are gone. A short text says what a map adds for its own apps, and
+  leads to the table of part 2.
 
 **Not proposed: a line on the card of each App that is not followed.** It is possible with no page
 code, because a line with a place shows under `Not looked for here`. But it adds data to
@@ -98,29 +104,28 @@ A file of its own, `crates/core/src/frameworks.rs`: one row for each framework, 
 for each fact.
 
 ```rust
-pub struct Framework {
-    pub name: &'static str,          // "Laravel"
-    pub answers: [Answer; 8],        // in the order of FACTS
-    pub proofs: &'static [&'static str], // folders of testdata/examples
-}
 pub enum Answer {
     Yes,
-    Partly(&'static str),            // "with the tables of Prisma and Drizzle"
+    For(&'static str),   // "with the tables of Prisma and Drizzle"
     NotYet,
+    No(&'static str),    // "a box for each top folder"
 }
 ```
 
+A `Framework` has its name, the pattern of its routes, its column on the page, its answer for each
+`MapFact`, and `proofs`: the folders of `testdata/examples`.
+
 - **The rows**: CakePHP, Laravel, Rails, Next.js, Axum, net/http, chi, Gin, Echo,
-  gorilla/mux, and "another framework". The site joins neighbours with the same answers in one
-  column, so the page keeps its six columns.
+  gorilla/mux, and "another framework". Frameworks with the same column have the same
+  answers, so the page keeps its six columns.
 - **The facts** are the eight rows of the page of today: the path of a request; Addresses to
   check; Follow one address; Where and why the code changed; Different now; Where a table is
   made; the columns of a table and a query to copy; the tables that a foreign key joins.
-- `can read` and `can write` become a ninth fact. Today this answer is only in a sentence of the
-  limits, and part 1 needs it.
+- `Which code can read or write a table` is a ninth fact, and a new row of the page. This answer was
+  only in a sentence of the limits.
 - `/docs/frameworks`, the short table of the guide page Start and the one of `README.md`
-  come from it, as the help and the number of services do now (D1129). Part 1 takes the names from it
-  too, so there is one list.
+  come from it, as the help and the number of services do now (D1129). A test compares the README,
+  which has no build step.
 - It is data for the site and for texts. No code decides from it what the map does: the map keeps
   its own facts, and the test compares the two.
 
@@ -132,47 +137,42 @@ other tests of the examples do. The two facts that need a change take the pair `
 
 | Fact | What the test looks for |
 | --- | --- |
-| The path of a request | the picture of the App has the stations of a request |
-| Addresses to check | one file of the example has the addresses that the row names |
-| Follow one address | one address has a way with a table |
+| The path of a request | the picture of an App has the stations of a request, and a route has the pattern of the framework |
+| Addresses to check | a file whose code a request of the framework runs |
 | Can read, can write | one table that is read and one that is written |
-| Different now | the pair gives a difference with the name of a table |
+| Follow one address | one address of the framework has a way with a table |
+| Different now | the pair gives an address with a new table; a `not yet` with no pair fails when the map compares the App |
 | Where a table is made | one table with the file and the line |
 | Columns, foreign keys | one table with a list of each |
-| Where and why the code changed | one test for all: it comes from git and not from a framework |
+| Where and why the code changed | it comes from git and not from a framework: `why-check.spec.js` opens changes of the examples of Rust, Rails, Django and Next.js |
+
+The five routers of Go have one example, which has routes of each one. The path and the
+addresses are tested for each router; the tables are the same code for all.
 
 **It fails in both directions.** A `Yes` with no such fact fails, and so does a `NotYet` that has the
 fact. So the page cannot promise too much, and a new feature cannot stay hidden. For each `Yes`, the
 test needs an example. A `Yes` with no example does not pass.
 
-## Which "yes" of today has no example that proves it
+## The "yes" that had no example, and what proves them now
 
-I looked at each "yes" on 2026-12-29. "By hand" means that a person or an agent wrote the
-expected answer from the code before the program ran, so it proves more than a file that the
-program wrote.
+"By hand" means that a person or an agent wrote the expected answer from the code before the
+program ran, so it proves more than a file that the program wrote.
 
-| The "yes" | What proves it today | What is missing |
+| The "yes" | The proof before | The proof now, by hand |
 | --- | --- | --- |
-| **Next.js with Prisma**: the path, and one address | tests of the reader only. The example `services-prisma` is not a Next.js app | an example. **A try by hand on 2026-12-29 was correct** |
-| **Laravel: Different now** | the comparison has tests with no language, and the browser tests use a Rust app | a pair. The try was correct |
-| **CakePHP: Different now** | the same | a pair. The try was correct |
-| **Laravel: where a table is made** | tests of the reader only: no example has a migration | an example. The try was correct |
-| **CakePHP: where a table is made** | the same | an example. The try was correct |
-| Rails: the path, and Addresses to check | `ruby-rails-workshop`, but its expected files come from the program; tests of the reader; a browser test of the card | an answer by hand (`request.txt`) |
-| Next.js: Addresses to check | small cases by hand in `tests/examples/request_js.rs` | nothing for the "yes"; no whole app |
-| Another framework: where and why | tests with Rust and CakePHP | one example of a framework that is not followed |
+| Next.js with Prisma: one address | tests of the reader | `js-next-prisma`, `way.txt` |
+| Laravel: Different now | none in Laravel | the pair `php-laravel-migrations`, `differs.txt` |
+| CakePHP: Different now | none in CakePHP | the pair `php-cakephp-migrations`, `differs.txt` |
+| Laravel, CakePHP: where a table is made | tests of the reader | the same pairs, `tables.txt` |
+| Axum: Different now | the browser tests, which change the example while they run | the pair `rust-request-migrations`, `differs.txt` |
+| Axum: the foreign keys | the same | the same pair, `tables.txt` |
+| Rails: Addresses to check | expected files that the program wrote | `ruby-rails-workshop`, `to-check.txt`: ten files and their addresses |
 
-These have an example with an answer by hand: the path and the addresses of CakePHP, Laravel, Axum
-and Go; **each of the five routers of Go** and GORM (all in `go-request-workshop`); the way of one address
-of Next.js with Drizzle (`way.txt`). Where a table is made, its columns and its foreign
-keys in a Rust app have `rust-request-library` and tests in the browser.
+The draft named five of them. The test found the two of Axum when it ran for the first time. All
+the answers by hand were equal to the ones of the program at its first run; only the form of some
+lines in the files was corrected.
 
-No "yes" that I tried is wrong. But for five of them, no test of a whole repository would see it when they
-break.
-
-**The new examples**: `js-next-prisma`, and the pairs `php-laravel-migrations` and
-`php-cakephp-migrations`. That is 5 folders. The examples of the workshops stay as they are,
-because the pictures of the site come from them. `ruby-rails-workshop` gets a `request.txt` by hand.
+The examples of the workshops stay as they are, because the pictures of the site come from them.
 
 # 3. The open questions of each stack
 
@@ -272,9 +272,9 @@ the page does not say it. **Map** means that the map does not have it, so the pa
 5. The limits that decide if a person can use the tool, at the top: Supabase, Filament, "which action writes" in Rails.
 
 Numbers 1 to 4 are mostly text. The work on the map that would help the most people is the way of
-one address in Rails, and the path of a request in Python. This spec does not propose it.
+one address in Rails, and the path of a request in Python (I47 and I48, not decided).
 
-# Open questions for the owner
+# The next step
 
-1. Is one line for the repository enough, or must the card of an App that is not followed say it too (more page data)?
-2. May the test need an example for each "yes"? Then a new framework cannot be on the page before its example is there.
+The texts for these five come in `0.1.0-alpha.57`, on a branch of their own. The true reasons for number 1 are in
+[39c](/spec/39c-routes-or-tables-missing.md). The other questions stay here.
