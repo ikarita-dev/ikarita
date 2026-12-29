@@ -127,6 +127,7 @@ hooks keep it current, and a CI job checks it. It also adds a short block to `AG
 | Next.js | yes | yes | yes |
 | Rust: Axum | yes | yes | yes |
 | Go: net/http, chi, Gin, Echo, gorilla/mux | yes | yes | not yet |
+| Python: FastAPI | yes | yes | yes |
 | Another framework | no | no | no |
 
 With another framework, for example Django, Express or Nuxt, you get the folders, the

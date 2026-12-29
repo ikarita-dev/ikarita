@@ -141,7 +141,7 @@ const GO: fn(MapFact) -> Answer = |fact| match fact {
 };
 const FASTAPI: fn(MapFact) -> Answer = |fact| match fact {
     MapFact::ReadWrite | MapFact::Follow => {
-        Answer::For("with the tables of SQL text (not of SQLAlchemy, SQLModel or another library)")
+        Answer::For("with the tables of SQL text (not of SQLAlchemy or SQLModel)")
     }
     MapFact::TableMade | MapFact::Columns | MapFact::ForeignKeys => {
         Answer::For("from SQL files and SQL text (not from the models of a library)")
