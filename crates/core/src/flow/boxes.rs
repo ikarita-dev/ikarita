@@ -53,7 +53,9 @@ impl<'a> Child<'a> {
         let is_module = rest == name
             || (depth == 0 && rest.starts_with(stem))
             || (depth == 1 && rest.ends_with("/mod.rs"));
-        if is_module && part.span.is_none() {
+        // The place of a folder can be its first file: that file has its own part.
+        let is_file = |own: &Part| own.name.key() == own.code.path;
+        if is_module && part.span.is_none() && !self.part.is_some_and(is_file) {
             self.part = Some(part);
         }
     }

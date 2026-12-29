@@ -2,6 +2,8 @@
 //! has a picture to open (33c).
 
 use super::*;
+use crate::flow::boxes::Child;
+use crate::tests::kinds::{GO_PACKAGE, MODULE, map_part};
 
 const FILE: &str = "src/main.rs";
 
@@ -70,4 +72,20 @@ fn an_app_with_the_picture_of_a_request_keeps_it() {
     let own = levels.iter().find(|level| level.open == app);
     let own = own.expect("the level of the App");
     assert!(own.request.is_some() && own.flow.is_none());
+}
+
+/// The place of a Python folder is its first file: the box of this file is
+/// the file, and not the folder around it.
+#[test]
+fn the_box_of_a_file_is_the_file_and_not_a_folder_with_its_place() {
+    let [file, folder] = ["module:src/db.py", "go-package:src"];
+    let place = Place::file("src/db.py");
+    let of = |own: &str, kind| map_part(own, kind, own, None, place.clone());
+    let parts = [of(file, &MODULE), of(folder, &GO_PACKAGE)];
+    for [one, two] in [[0, 1], [1, 0]] {
+        let mut child = Child::default();
+        child.see(&parts[one], "src", "db.py");
+        child.see(&parts[two], "src", "db.py");
+        assert_eq!(child.part.map(|part| &part.name), Some(&name(file)));
+    }
 }

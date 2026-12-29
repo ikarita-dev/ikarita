@@ -4,7 +4,7 @@ title: "ikarita spec 33k — the path of a request in a FastAPI app"
 description: "The first step for Python: the picture of 33c for a FastAPI app with its tables from SQL text; what the reader must follow, each with a line of a public app; what stays a gap and how the card says it; the plan judged on nine public apps; and what the code for Rust gives again."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:47:50+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T03:14:22+09:00" }
 ---
 
 The owner said yes to initiative I48 on 2026-12-29. This file is the plan of step 1. The lead accepted it
@@ -189,8 +189,8 @@ types. My estimate is between the one of Next.js and the one of Go.
 4. An example `python-request-board` with the answers written by hand before the program runs. It
    has each line of the table of forms, and each gap.
 5. The nine apps again with the real program, then the times of `map` and `open` before and after.
-6. The last test is msgboard at 339a5b6: 135 addresses, 37 tables and no false table. The lead reads ten
-   addresses by hand.
+6. The last test is msgboard at 339a5b6: 135 addresses, 36 of 37 tables and no false table. The lead reads ten
+   addresses by hand: done on 2026-12-30, and the one gap that it showed is repaired (see the proof with SQLite).
 
 # The decisions
 

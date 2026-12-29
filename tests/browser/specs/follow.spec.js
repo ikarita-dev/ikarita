@@ -292,7 +292,17 @@ test('a box that the address only passes is not pale, and has no number', async 
     await expect(helper.locator('.way-number')).toHaveCount(0);
     expect(await opacity(`python-file:board/src/board/${name}`)).toBe('1');
   }
-  // No line and no light of a file that it does not pass.
-  await expect(box(page, 'python-folder:board/src/board/routes')).not.toHaveClass(/passed|on-way/);
-  expect(await opacity('python-folder:board/src/board/routes')).toBe('0.3');
+  const others = page.locator('#map .box', { hasText: 'other files' });
+  for (const quiet of [box(page, 'python-folder:board/src/board/routes'), others]) {
+    await expect(quiet).not.toHaveClass(/passed|on-way/);
+    expect(await quiet.evaluate((node) => getComputedStyle(node).opacity)).toBe('0.3');
+  }
+});
+
+// The folder of the tables says nothing when it is the one of the code that answers.
+test('a long list of tables has no folder when the code that answers asks for them', async ({ page }) => {
+  await at(page, 'memos', 'GET /v1/all');
+  const step = page.locator('.card .way-step', { hasText: 'notes_fts' });
+  await expect(step).toContainText('polls');
+  await expect(page.locator('.card .way-tables')).toHaveCount(0);
 });

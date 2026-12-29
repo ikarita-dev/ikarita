@@ -19,7 +19,8 @@
 //   themselves, through the file that opens it, and two folders with more
 //   files than rows, 81 and 300 (33i).
 // - `payments`: this workshop when the payments are new, as on the site.
-// - `memos`: a FastAPI app that two programs start, and a second app (33k).
+// - `memos`: a FastAPI app that two programs start, and a second app (33k),
+//   with one more address that reads seven tables.
 // - `nested`: a repository whose only App is in the folder `site/`.
 
 const fs = require('node:fs');
@@ -137,10 +138,20 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
-  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes'], ['memos', 'python-request-board']]) {
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes']]) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }
+  const memos = ScratchRepo.ofExample(scratch, 'memos', 'python-request-board', 'memos');
+  const server = path.join(memos.root, 'board/src/board/server.py');
+  const tables = path.join(memos.root, 'board/src/board/db.py');
+  fs.appendFileSync(tables, '\nPOLLS = "CREATE TABLE polls (id INTEGER)"\n');
+  const all = 'SELECT 1 FROM audit, marks, members, notes, notes_fts, polls, reactions';
+  const seven = `    @app.get("/v1/all")\n    async def all_of_it():\n        return await db.read(lambda c: c.execute("${all}"))\n\n`;
+  fs.writeFileSync(server, fs.readFileSync(server, 'utf8').replace('    app.include_router(', `${seven}$&`));
+  memos.commitAll();
+  pages.memos = out(scratch, 'memos.html');
+  memos.run(['open', '--out', pages.memos]);
   const packets = ScratchRepo.ofExample(scratch, 'packets', 'php-cakephp-routes', 'packets');
   write(packets.root, PACKETS);
   packets.commitAll();
