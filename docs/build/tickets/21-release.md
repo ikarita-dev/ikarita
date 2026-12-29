@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:43:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T23:53:28+09:00" }
 ---
 
 ## Question
@@ -878,7 +878,10 @@ is two clicks on one row (D1132): [39b](/spec/39b-your-stack.md). The lead decid
 confirmed them. The release adds no crate. The map data keeps format 10 and the snapshot version 21. The page that `open`
 writes to a file with the button `Share` has 223 990 of 224 000 bytes of style and script.
 
-The release `0.1.0-alpha.55` is prepared on `release/0.1.0-alpha.55`, on 2026-12-29; nothing is published. The site has the
+The release `0.1.0-alpha.55` is published on 2026-12-29 at 23:36 (run 52537857890, the tag on 4af0423c2). The run passed
+at the first try. The CI of `development` (run 52517054580) was green at the third try: in the two before,
+`test (macos-15)` got no machine, and nothing else was red. The CI of `main` (run 52530310484) was green at the first
+try. The fifteen crates are on crates.io, and the GitHub Release has its six files. The site has the
 Docs, 27 pages in six groups, in place of the nine pages of the reference ([39a](/spec/39a-two-doors.md), D1127 to D1129),
 and each old address leads to its new place. All pictures of the map on the site were made again with
 `tests/browser/pictures/make.js`, except the five of the page Examples, which show the page of today. The release adds no

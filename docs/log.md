@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- The release `0.1.0-alpha.55` is published at 23:36 (run 52537857890, the tag on 4af0423c2): the site has its Docs. The CI of `main` (run 52530310484) was green at the first try, and the one of `development` (run 52517054580) at the third try, because `test (macos-15)` got no machine before.
 - The site has a menu in a narrow window ([39a](/spec/39a-two-doors.md), D1138), for `0.1.0-alpha.57`. The owner asked for it after a look on a real phone: three links of the bar had no place there.
 - The release `0.1.0-alpha.54` is published at 20:40 (run 52508709919, the tag on b1593583e): the comment of a pull request can open the change on the map. The first try of the CI of `main` (run 52493693836) was red in `browser (webkit)`, `read-hostile.spec.js:74`; the second try of the same commit was green there. The cause is not known. The same test failed on 2026-12-28 (run 52294976821), and `0.1.0-alpha.55` measures it.
 - The first real link of a comment had two faults, repaired on `feat/no-silent-gaps`, for `0.1.0-alpha.57`: the map says that it counts boxes, and it names the branch that gets the change, not a full commit number (D1133, D1134). Nothing is published.
