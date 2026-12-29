@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T00:16:48+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:00:00+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,14 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.57` is prepared on `release/0.1.0-alpha.57`, on 2026-12-30; nothing is published. A route or a
+table that is missing has a word on the first page of the map ([39d](/spec/39d-nothing-silent.md), D1135, D1136), the
+Docs have a page for it (D1137), and the site has a menu in a narrow window (D1138). The map of the link of a comment
+says what it counts and names the branch (D1133, D1134). The page reads the code of the cards after the first picture
+(D1142). The owner asked for the menu; the lead decided the others, and the owner has not confirmed them. The release adds
+no crate. The map data keeps format 10 and the snapshot version 21. The style and the script of a local page have
+222 471 of 224 000 bytes.
 
 The release `0.1.0-alpha.56` is prepared on `release/0.1.0-alpha.56`, on 2026-12-29; nothing is published. The first page
 of a map has the limits of its own apps (D1130), a test proves the table of the frameworks (D1131), and a double click

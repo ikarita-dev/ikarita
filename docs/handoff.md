@@ -1,12 +1,12 @@
 ---
 type: Handoff
-title: "Handoff — the state of 2026-12-29"
+title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T23:53:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:00:00+09:00" }
 ---
 
-# Handoff — the state of 2026-12-29
+# Handoff — the state of 2026-12-30
 
 Read this first when the work resumes. Then read the
 [brief](/brief.md) (the four questions), the [build map](/build/map.md)
@@ -26,10 +26,13 @@ and the newest entries of the [log](/log.md).
   of `0.1.0-alpha.55` was green; it stays in `0.1.0-alpha.56`, now also on a busy machine.
 - **Prepared, not published:** `0.1.0-alpha.56` on `release/0.1.0-alpha.56` (with `docs/your-stack`): the limits of the
   own app, the table of the frameworks from the code, and the double click ([39b](/spec/39b-your-stack.md), D1130 to D1132).
+- **Prepared, not published:** `0.1.0-alpha.57` on `release/0.1.0-alpha.57` (with `feat/no-silent-gaps`): a word for routes
+  and tables that are missing, the menu of the site on a phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md),
+  D1133 to D1138, D1142).
 - **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 10 free, a shared map 1 906, the page of the local server 7 617. The files
+  to a file with the button `Share` has 1 529 free, a shared map 3 313, the page of the local server 8 587. The files
   of the phone have 5 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
@@ -49,7 +52,8 @@ and the newest entries of the [log](/log.md).
 - **Branches that stay:** `main`, `development` and
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
-- **Branches with work on them:** `release/0.1.0-alpha.56` (with `docs/your-stack`),
+- **Branches with work on them:** `feat/python-request` (the path of a request in Python, `33k` on that branch),
+  `release/0.1.0-alpha.57` (with `feat/no-silent-gaps`), `release/0.1.0-alpha.56` (with `docs/your-stack`),
   `proto/own-tap` (a click of the page itself, not used), the paused branch (above),
   and the branches of the audit (below).
   The branches of `0.1.0-alpha.19` to `0.1.0-alpha.55`, for example
@@ -70,6 +74,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.57`** (prepared, not published): a word for routes and tables that are missing, the menu of the site on a
+  phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.56`** (prepared, not published): the first page of a map has the limits of its own apps, and a test
   proves the table of the frameworks ([39b](/spec/39b-your-stack.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.55`** (run 52537857890): the site has its Docs, and its pictures show the page of today
