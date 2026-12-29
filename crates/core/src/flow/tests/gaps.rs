@@ -26,6 +26,7 @@ fn not_followed(app: &str, gaps: Vec<RouteGap>) -> NotFollowed {
         ending: ".rs".to_owned(),
         text: "This list can miss an address.".to_owned(),
         gaps,
+        unread: Vec::new(),
     }
 }
 
@@ -63,6 +64,26 @@ fn an_app_whose_routes_are_all_read_does_not_say_it() {
         assert_eq!(own(&flow, "routes.rs").lines[0], "2 URLs in 1 file");
         assert!(!flow.summary.contains("not read"), "{}", flow.summary);
     }
+}
+
+#[test]
+fn an_app_with_tables_that_are_not_read_says_it_next_to_their_number() {
+    let words = "the tables of SQLModel are not read yet";
+    let mut own = not_followed("crate:shop", Vec::new());
+    own.unread = vec![words.to_owned()];
+    let some = flow(|facts| facts.not_followed = vec![own.clone()]);
+    assert_eq!(
+        some.summary,
+        format!("2 URLs in 1 file · a request can reach 1 table · {words} · 1 page shown")
+    );
+    let none = flow(|facts| {
+        facts.not_followed = vec![own.clone()];
+        facts.tables.clear();
+    });
+    assert_eq!(
+        none.summary,
+        format!("2 URLs in 1 file · {words} · 1 page shown")
+    );
 }
 
 /// Two servers in one App: the box of the first one has its own URLs, and the

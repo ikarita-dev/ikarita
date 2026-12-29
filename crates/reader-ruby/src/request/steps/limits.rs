@@ -24,6 +24,7 @@ pub(super) fn not_followed(context: &Context<'_>) -> Result<Vec<NotFollowed>, Re
                 ending: ".rb".to_owned(),
                 text: TEXT.to_owned(),
                 gaps: Vec::new(),
+                unread: Vec::new(),
             })
         })
         .collect()

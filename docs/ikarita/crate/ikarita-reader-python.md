@@ -29,7 +29,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 47 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
+- [crate `ikarita-model`](ikarita-model.md) · exact · Cargo dependency, `use` line, path in the code, and 48 relations of parts inside · [`crates/reader-python/Cargo.toml:11`](../../../crates/reader-python/Cargo.toml#L11)
 
 Indirect: 1 more part, through the parts above.
 
@@ -51,7 +51,7 @@ flowchart TB
 
 ## Inside
 
-This part has 29 parts inside, 1 related part outside and 162 relations.
+This part has 29 parts inside, 1 related part outside and 163 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -93,7 +93,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 6
 
-- [module `ikarita-reader-python::request`](ikarita-reader-python/request.md) · The path of a request in a FastAPI app (33k): the steps from each route to the functions and the tables that it can reach. · uses 7, used by 2
+- [module `ikarita-reader-python::request`](ikarita-reader-python/request.md) · The path of a request in a FastAPI app (33k): the steps from each route to the functions and the tables that it can reach. · uses 7, used by 3
 - [module `ikarita-reader-python::routes`](ikarita-reader-python/routes.md) · Collects the routes of the Python frameworks and the entries of what the code does not say. · uses 6, used by 4
 
 ### Row 7
@@ -103,7 +103,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 8
 
-- [module `ikarita-reader-python::entries`](ikarita-reader-python/entries.md) · Holds the texts that say what the map did not look for in Python code. · uses 2, used by 9
+- [module `ikarita-reader-python::entries`](ikarita-reader-python/entries.md) · Holds the texts that say what the map did not look for in Python code. · uses 3, used by 9
 - [module `ikarita-reader-python::keep`](ikarita-reader-python/keep.md) · Decides which Python files are on the map, and why each other one is left out: tests, migrations, virtual environments, scripts, generated code. · uses 3, used by 5
 - [module `ikarita-reader-python::kinds`](ikarita-reader-python/kinds.md) · Declares the kinds of the Python parts: the App, the folder and the file. · uses 1, used by 5
 - [module `ikarita-reader-python::notebook`](ikarita-reader-python/notebook.md) · Reads a notebook: its title and the code of its cells, never an output. · uses 2, used by 1

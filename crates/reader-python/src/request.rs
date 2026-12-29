@@ -5,12 +5,13 @@ use std::cell::OnceCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use ikarita_model::{
-    FunctionLines, NotLookedFor, OpenQuery, Place, RouteStart, StableName, StepFact, TableFact,
-    TableMade, WayInFact, sql,
+    FunctionLines, NotFollowed, NotLookedFor, OpenQuery, Place, RouteStart, StableName, StepFact,
+    TableFact, TableMade, WayInFact, WayLimits, sql,
 };
 
 mod code;
 mod depends;
+mod limits;
 mod outline;
 mod programs;
 mod reach;
@@ -52,6 +53,8 @@ pub(crate) struct RequestFacts {
     pub tables_made: Vec<TableMade>,
     pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
+    pub not_followed: Vec<NotFollowed>,
+    pub way_limits: Option<WayLimits>,
 }
 
 fn entry(text: &str, place: Place) -> NotLookedFor {
@@ -115,6 +118,7 @@ pub(crate) fn request_facts<'r>(
     let mut around: BTreeMap<Id, BTreeSet<Id>> = BTreeMap::new();
     // The ways in of each App, with the place of an app that they hold.
     let mut apps: BTreeMap<StableName, BTreeMap<String, Place>> = BTreeMap::new();
+    let mut with_routes: BTreeSet<StableName> = BTreeSet::new();
     for (owner, route) in routes {
         let Some(added) = &route.added else {
             continue;
@@ -124,6 +128,7 @@ pub(crate) fn request_facts<'r>(
         let way_in = way_in.or(way.files.first()).unwrap_or(&added.path);
         let way_in = way_in.clone();
         way.through.remove(&way_in);
+        with_routes.extend(app_of(&way_in));
         if let Some(object) = way.app
             && let Some(app) = app_of(&way_in)
         {
@@ -144,6 +149,9 @@ pub(crate) fn request_facts<'r>(
             to: to.map(|to| reach.stop(to)),
         });
     }
+    let (words, limits) = limits::limits(&code, &with_routes, app_of);
+    facts.not_followed = words;
+    facts.way_limits = Some(limits);
     for (app, own) in apps {
         let is_known = own.keys().any(|path| is_started(path));
         for (path, place) in &own {

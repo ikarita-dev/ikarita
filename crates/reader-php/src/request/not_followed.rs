@@ -55,6 +55,7 @@ pub(crate) fn not_followed(context: &Context<'_>, apps: &[StableName]) -> Vec<No
             ending: ".php".to_owned(),
             text,
             gaps: Vec::new(),
+            unread: Vec::new(),
         });
     }
     found

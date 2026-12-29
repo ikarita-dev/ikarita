@@ -126,6 +126,9 @@ pub struct NotFollowed {
     pub text: String,
     /// The routes of the App that the reader knows it does not read.
     pub gaps: Vec<RouteGap>,
+    /// What the reader does not read of the tables of the App, in words for
+    /// the line under the picture: `the tables of SQLModel are not read yet`.
+    pub unread: Vec<String>,
 }
 
 /// Routes that a reader does not read, so that a person never believes a

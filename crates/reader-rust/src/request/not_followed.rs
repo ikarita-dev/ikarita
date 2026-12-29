@@ -98,6 +98,7 @@ pub(super) fn not_followed(
                 ending: ".rs".to_owned(),
                 text,
                 gaps,
+                unread: Vec::new(),
             }
         })
         .collect()

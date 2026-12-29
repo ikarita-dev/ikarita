@@ -264,9 +264,11 @@ pub(super) fn flow(
     if is_inner {
         tops.extend(other_programs(starts, home, folder));
     }
-    let mut limits = reader.facts.not_followed.iter();
-    let has_gap = limits.any(|own| own.app == app.name && !own.gaps.is_empty());
-    let summary = summary(starts, has_gap, all_tables.len(), direct.len());
+    let limits = reader.facts.not_followed.iter();
+    let mut limits = limits.filter(|own| own.app == app.name);
+    let unread: BTreeSet<&String> = limits.clone().flat_map(|own| &own.unread).collect();
+    let has_gap = limits.any(|own| !own.gaps.is_empty());
+    let summary = summary(starts, has_gap, all_tables.len(), &unread, direct.len());
     name_ways(&mut made, &ways, starts, &source, has_gap);
     let part_of = |name: &String| made.get(name).map(|item| item.part.clone());
     let mut homes: BTreeMap<StableName, StableName> = homes

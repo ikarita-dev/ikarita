@@ -33,6 +33,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-python::request::limits`](limits.md) · approximate · `use` line · [`crates/reader-python/src/request/limits.rs:8`](../../../../../crates/reader-python/src/request/limits.rs#L8)
 - [module `ikarita-reader-python::request::programs`](programs.md) · approximate · `use` line · [`crates/reader-python/src/request/programs.rs:5`](../../../../../crates/reader-python/src/request/programs.rs#L5)
 - [module `ikarita-reader-python::request::reach`](reach.md) · approximate · `use` line, path in the code, and 2 relations of parts inside · [`crates/reader-python/src/request/reach.rs:10`](../../../../../crates/reader-python/src/request/reach.rs#L10)
 - [module `ikarita-reader-python::request::schema`](schema.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:9`](../../../../../crates/reader-python/src/request/schema.rs#L9)
@@ -41,30 +42,7 @@ Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_python__look["module look"]:::outside
-  crate__ikarita_reader_python__request__code["module code"]:::this
-  crate__ikarita_reader_python__request__depends["module depends"]
-  crate__ikarita_reader_python__request__outline["module outline"]
-  crate__ikarita_reader_python__request__programs["module programs"]
-  crate__ikarita_reader_python__request__reach["module reach"]
-  crate__ikarita_reader_python__request__schema["module schema"]
-  crate__ikarita_reader_python__request__texts["module texts"]
-  crate__ikarita_reader_python__request__ways["module ways"]
-  crate__ikarita_reader_python__resolve["module resolve"]:::outside
-  crate__ikarita_reader_python__request__code -.-> crate__ikarita_reader_python__look
-  crate__ikarita_reader_python__request__code -.-> crate__ikarita_reader_python__request__depends
-  crate__ikarita_reader_python__request__code -.-> crate__ikarita_reader_python__request__outline
-  crate__ikarita_reader_python__request__code -.-> crate__ikarita_reader_python__resolve
-  crate__ikarita_reader_python__request__programs -.-> crate__ikarita_reader_python__request__code
-  crate__ikarita_reader_python__request__reach -.-> crate__ikarita_reader_python__request__code
-  crate__ikarita_reader_python__request__schema -.-> crate__ikarita_reader_python__request__code
-  crate__ikarita_reader_python__request__texts -.-> crate__ikarita_reader_python__request__code
-  crate__ikarita_reader_python__request__ways -.-> crate__ikarita_reader_python__request__code
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.
 
 ## Inside
 

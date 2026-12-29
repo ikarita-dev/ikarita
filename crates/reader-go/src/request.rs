@@ -96,6 +96,7 @@ impl RequestFacts {
                         true => Vec::new(),
                         false => vec![RouteGap::Libraries(routers)],
                     },
+                    unread: Vec::new(),
                 }
             })
             .collect()

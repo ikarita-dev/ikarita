@@ -5,6 +5,7 @@ use crate::paths::Repo;
 use crate::{facts, run};
 
 mod board;
+mod limits;
 mod print;
 
 /// The facts of a FastAPI app with these files.

@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 use ikarita_model::{CodeRead, NotLookedFor, Place};
 
 use crate::parse::PyFile;
+use crate::request::{NO_PROGRAM, OPEN_TABLE, OVER_STEPS};
 
 pub(crate) const LOOSE: &str = "Python files outside a Python project";
 pub(crate) const PARTIAL: &str = "Python files that the map reads only in part";
@@ -59,6 +60,9 @@ pub fn not_looked_for_texts() -> Vec<String> {
         IN_CODE_JOBS,
         SERVER_CRON,
         FOREIGN,
+        OVER_STEPS,
+        OPEN_TABLE,
+        NO_PROGRAM,
         ikarita_model::HOST_NOT_FIXED,
         ikarita_model::FOLDER_NOT_FIXED,
     ]

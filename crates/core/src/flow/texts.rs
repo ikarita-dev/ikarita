@@ -44,6 +44,7 @@ pub(super) fn summary(
     starts: &[&RouteStart],
     has_gap: bool,
     tables: usize,
+    unread: &BTreeSet<&String>,
     pages: usize,
 ) -> Vec<String> {
     let (urls, files) = urls_of(starts);
@@ -57,6 +58,7 @@ pub(super) fn summary(
             count(tables, "table", "tables")
         ));
     }
+    summary.extend(unread.iter().map(|own| (*own).clone()));
     if pages > 0 {
         summary.push(format!("{} shown", count(pages, "page", "pages")));
     }

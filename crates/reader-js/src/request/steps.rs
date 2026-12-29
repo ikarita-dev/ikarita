@@ -258,6 +258,7 @@ pub(super) fn add(
         ending: String::new(),
         text: LIMITS.to_owned(),
         gaps: Vec::new(),
+        unread: Vec::new(),
     });
     facts.way_limits = Some(way::limits());
 }

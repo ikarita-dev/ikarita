@@ -23,6 +23,9 @@ fn the_path_of_a_repository() {
     for own in &facts.open_queries {
         println!("OPEN {} {:?}", short(&own.from), own.place);
     }
+    for own in &facts.not_followed {
+        println!("UNREAD {:?} {:?}", own.app, own.unread);
+    }
     for own in &facts.not_looked_for {
         println!("ENTRY {} {:?}", own.text, own.place);
     }
