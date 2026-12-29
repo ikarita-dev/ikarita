@@ -4,6 +4,7 @@
 
 const { test, expect } = require('../support/test');
 const { reading } = require('../support/reading');
+const { trace } = require('../support/read-trace');
 
 test.use({ offline: false });
 
@@ -81,15 +82,22 @@ test('a very large and a very deep file open', async ({ page }) => {
     'deep.md': `${'> '.repeat(500)}a\n`,
     'large.txt': 'a'.repeat(1_000_001),
   }, async () => {
-    const open = (name) => page.locator(`.tree [data-key="/${name}"]`).click();
-    await open('lines.txt');
-    await expect(page.locator('.read-text')).toBeVisible({ timeout: HANG });
-    await open('many.md');
-    await expect(page.locator('.read-document')).toBeVisible({ timeout: HANG });
-    await open('deep.md');
-    await expect(page.locator('.read-say')).toHaveText('This document has more than 64 levels inside each other, so here is its plain text.');
-    await expect(page.locator('.read-text')).toBeVisible();
-    await open('large.txt');
-    await expect(page.locator('.read-say')).toHaveText('This file is larger than 1 MB, so its text does not show here.');
+    const seen = await trace(page);
+    try {
+      const open = (name) => page.locator(`.tree [data-key="/${name}"]`).click();
+      await open('lines.txt');
+      await expect(page.locator('.read-text')).toBeVisible({ timeout: HANG });
+      await open('many.md');
+      await expect(page.locator('.read-document')).toBeVisible({ timeout: HANG });
+      await open('deep.md');
+      await expect(page.locator('.read-say')).toHaveText('This document has more than 64 levels inside each other, so here is its plain text.');
+      await expect(page.locator('.read-text')).toBeVisible();
+      await open('large.txt');
+      await expect(page.locator('.read-say')).toHaveText('This file is larger than 1 MB, so its text does not show here.');
+    } catch (error) {
+      // It failed 2 times in 43 rounds of WebKit on Linux, with no known cause.
+      console.log(`What the page and the server did:\n  ${await seen.report()}`);
+      throw error;
+    }
   });
 });
