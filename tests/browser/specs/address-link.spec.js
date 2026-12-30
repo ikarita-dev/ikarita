@@ -15,7 +15,8 @@ test.use({ offline: false });
 const card = (page) => page.locator('#stage > .card');
 const look = (node) => node.evaluate((own) => {
   const { color, textDecorationLine: line, cursor } = getComputedStyle(own);
-  return { color, line, cursor };
+  // A link shows the hand by itself: WebKit gives `auto` for it.
+  return { color, line, cursor: own.matches('a[href]') && cursor === 'auto' ? 'pointer' : cursor };
 });
 const row = (page, at = 0) => {
   const entry = card(page).locator('.entry').nth(at);
