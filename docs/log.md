@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- `0.1.0-alpha.59` is not published (D1170): the page was under the limit, but the control of the speed test failed on `main` (run 52658638701), so the measurement said nothing. `0.1.0-alpha.60` has all of it. The view of `0.1.0-alpha.59` is removed. See [21](/build/tickets/21-release.md).
+- The speed test reads the fastest third of 21 loads, and it measures again only when its own control fails (D1169, [12g](/spec/12g-page-grounds-tests.md)). The limit stays 300 ms. The page takes 252 ms on the normal machine. Nothing is published.
 - The release `0.1.0-alpha.60` is prepared on `release/0.1.0-alpha.60`: the path of a request in Django ([33m](/spec/33m-request-map-python-django.md)). Its texts have the numbers of the real program: 2,275 of 3,941 uses that the statements of three apps showed, and 37 missing in the code of the views. Nothing is published.
 - The release `0.1.0-alpha.58` is published at 09:38 (run 52644108381, the tag on 921085363): the path of a request in a FastAPI app with SQL text. The CI of `development` (run 52630256305) and the one of `main` (run 52637829073) were green at the first try.
 - In a Django app with tags (`taggit`), the map shows who writes the tags of a row and who only reads them (D1167, [33m](/spec/33m-request-map-python-django.md)). In babybuddy 12 pages to change a row showed no tag before. Nothing is published.

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:28:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T11:51:36+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -27,10 +27,12 @@ and the newest entries of the [log](/log.md).
 - **Not published, and it never will be:** `0.1.0-alpha.56` (bcb9d29c9). Its first picture was too slow in CI: 304 ms on
   `development` (run 52543106252, attempt 1) and 328 ms on `main` (run 52567803288), and the limit is 300 ms. A red speed
   test is not run again to get a green one (D1143). `0.1.0-alpha.57` has all of it.
-- **Prepared, not published:** `0.1.0-alpha.59` on `release/0.1.0-alpha.59` (with `feat/python-orm`): the tables of SQLAlchemy and
-  SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153).
+- **Not published, and it never will be:** `0.1.0-alpha.59` (eef5ae28a on `main`). Its page was under the limit (265 ms), but the
+  control of the speed test failed (run 52658638701): 40 % more work showed as 8 % more time, so the measurement said nothing. The test
+  now counts the work of the page and not its waits (D1169). `0.1.0-alpha.60` has all of it (D1170).
 - **Prepared, not published:** `0.1.0-alpha.60` on `release/0.1.0-alpha.60`: the path of a request in Django
-  ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168). Step 3b (the middleware and the templates) is not built.
+  ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168), and the tables of SQLAlchemy and SQLModel
+  ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153). Step 3b (the middleware and the templates) is not built.
 - **The owner decided on 2026-12-30:** after `0.1.0-alpha.58`, `0.1.0-alpha.59`, Django in `0.1.0-alpha.60`, and a written plan for
   Flask from a study of public apps, the work stops. No code for Flask and no other new feature. He looks at the work then.
 - **On hold with the other features:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
@@ -79,7 +81,7 @@ and the newest entries of the [log](/log.md).
 
 - **`0.1.0-alpha.60`** (prepared, not published): the path of a request in Django
   ([33m](/spec/33m-request-map-python-django.md)). Snapshot 21, map data format 10.
-- **`0.1.0-alpha.59`** (prepared, not published): the tables of SQLAlchemy and SQLModel
+- **`0.1.0-alpha.59`** (never published, D1170; all of it is in `0.1.0-alpha.60`): the tables of SQLAlchemy and SQLModel
   ([33l](/spec/33l-request-map-python-orm.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.58`** (run 52644108381): the path of a request in a FastAPI app with SQL text
   ([33k](/spec/33k-request-map-python.md)). Snapshot 21, map data format 10.

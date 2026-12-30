@@ -4,7 +4,7 @@ title: "ikarita spec 33m — the path of a request in Django"
 description: "The third step for Python: the path of a request in a Django app and in its REST framework, the tables of Django models, what counts as a read and as a write, each with a line of a public app; what stays a gap and its words; and the plan judged on six public apps and on the statements that Django sent in the tests of three of them."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:23:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T11:51:36+09:00" }
 ---
 
 This file is the plan of step 3, and what the program does now. The lead accepted the plan on 2026-12-30, with D1154 to D1157. What the build changed is in "What the program does". The picture, the card and the checks
@@ -207,7 +207,7 @@ babybuddy with an endpoint, and the delete of old pings in healthchecks. The oth
 
 linkding has 71 URLs, and the map said 568. Its file has `urlpatterns = [path("", include((urlpatterns, "linkding")))]`: the list goes into a new list with
 the same name. The reader follows the new list again, up to its limit, and makes `/…`, `/……`, `/………`. The rule: a list with its own name inside means the list **before** this line. This
-is repaired in `0.1.0-alpha.59` (D1158).
+is repaired in `0.1.0-alpha.60` (D1158).
 
 # The time
 
@@ -217,7 +217,7 @@ for FastAPI, is part of this step.
 
 # The order of work
 
-1. The repair of `urlpatterns`: done, in `0.1.0-alpha.59`.
+1. The repair of `urlpatterns`: done, in `0.1.0-alpha.60`.
 2. The models: names, fields, relations, tables between two, managers. The same schema as in 33l.
 3. The queries and the rows, then functions as views. healthchecks and khoj are the check.
 4. The classes of Django, the forms and the REST framework. babybuddy, linkding and paperless-ngx are the check.

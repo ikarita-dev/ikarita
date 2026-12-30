@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:28:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
 ---
 
 # Changelog
@@ -15,10 +15,12 @@ that it names can be gone since then. The limits of today are in the
 
 ## `0.1.0-alpha.60`
 
-New since `0.1.0-alpha.59`: **the map follows a request in a Django app.** Before, the map of such an app had its addresses, its
-files and its models. It did not say how a request goes through the code, or which tables an address uses.
+New since `0.1.0-alpha.58`: **the map follows a request in a Django app, and it reads the tables of SQLAlchemy and SQLModel in a
+FastAPI app.** Before, the map of a Django app had its addresses, its files and its models, but not how a request goes through the
+code. The map of a FastAPI app had the way of each request, and said that these tables are not read yet.
+`0.1.0-alpha.59` was not published, and all of it is here.
 
-**What it shows now:**
+**New for Django:**
 
 - **Follow one address**: each file and each function on the way, the tables that the address can read and write, and the services.
   It works for views that are functions, for the classes of Django, and for Django REST framework.
@@ -30,41 +32,7 @@ files and its models. It did not say how a request goes through the code, or whi
   two it joins.
 - **The first picture and the "Addresses to check"** have the addresses of a Django app too.
 
-**What it does not show yet:**
-
-- **The middleware and the sign-in.** Most requests read the session and the user before your view starts. The card of each address
-  says that the map does not look there.
-- **The templates.** A template can read more rows, for example `{% for item in order.items.all %}`.
-- **The tables that a package uses by itself**, for example the sessions and the permissions of Django, or the ones of `allauth`, and
-  the addresses that a package answers. The users of Django are on the map when your own code uses them.
-- **The admin.** The map has only one address for it, `ANY /admin/*`, and no way from there.
-- **A value that only some callers give**, when the map does not know which. The card says that the map does not follow it.
-
-[What the map shows for Python](https://ikarita.dev/docs/python).
-
-We tried it on public apps. For three of them (healthchecks, babybuddy and linkding), we compared the map with the SQL statements
-that Django sent in their own tests, for 570 views, each method for itself. A use is one table that one view reads or writes. The statements
-showed 3,941 uses, and the map has 2,275 of them. Of the other 1,666, 1,629 are of the first three gaps above, and 37 are in the code of the views.
-
-**Clearer, for each framework:** when an address uses many tables, its card puts them below the folder that makes them.
-
-**Repaired:** in "Different now", the full stop after the name of a table could stand alone on the next line.
-
-**The time:** the map of a large Django app, netbox with 1,221 addresses, takes 0.75 to 1 second. Before, it was 0.65 to 0.75. An app
-with 70 to 270 addresses takes 0.2 to 0.5 seconds, at most 0.07 more than before.
-
-The commands do not change.
-
-**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a Django app get the
-"Addresses to check". For the other apps, no page of the map changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together.
-When you use the comment, commit its job file too. Then each person of the team needs `0.1.0-alpha.60`. Your descriptions stay.
-
-## `0.1.0-alpha.59`
-
-New since `0.1.0-alpha.58`: **the map reads the tables of SQLAlchemy and SQLModel in a FastAPI app.** Before, the map of such
-an app had the way of each request, and said that its tables are not read yet.
-
-**What it shows now:**
+**New for SQLAlchemy and SQLModel, in a FastAPI app:**
 
 - **Follow one address**: the tables that it can read and write, each one with its line. The first picture and the "Addresses to
   check" have them too.
@@ -76,22 +44,39 @@ an app had the way of each request, and said that its tables are not read yet.
 - **The card of a table**: the class that makes it, its columns, its foreign keys, and the first sentence of the docstring of
   the class.
 
-**What it does not show yet:**
+**What it does not show yet, for Django:**
+
+- **The middleware and the sign-in.** Most requests read the session and the user before your view starts. The card of each address
+  says that the map does not look there.
+- **The templates.** A template can read more rows, for example `{% for item in order.items.all %}`.
+- **The tables that a package uses by itself**, for example the sessions and the permissions of Django, or the ones of `allauth`, and
+  the addresses that a package answers. The users of Django are on the map when your own code uses them.
+- **The admin.** The map has only one address for it, `ANY /admin/*`, and no way from there.
+- **A value that only some callers give**, when the map does not know which. The card says that the map does not follow it.
+
+**What it does not show yet, for SQLAlchemy and SQLModel:**
 
 - **Objects that come through a `Protocol` class.** The code chooses them when it starts. When an app reaches all of its tables
   in this way, the line under the picture says so, for example `the map cannot follow them to the 45 tables`.
 - **A table whose name the code makes when it runs**, for example `__tablename__ = snake_case(…)`. "What the map did not look for"
   has the place.
-- **The tables of Django models**, and the path of a request in Django and Flask.
-- A row that is read again after a commit, only for the answer. The card has the table as a write.
+- **A row that is read again after a commit**, only for the answer. The card has the table as a write.
 
-[What the map shows for Python](https://ikarita.dev/docs/python).
+The path of a request in Flask is not on the map yet. [What the map shows for Python](https://ikarita.dev/docs/python).
 
-We tried it on six public apps with one of the two libraries. For two of them, SQLAlchemy itself said which tables each address
-uses, while the tests of the app or a script asked 79 addresses. Of 106 uses, the map had 105. The missing one is such a read after a commit.
+**We compared the map with the SQL statements of public apps.** A use is one table that one address reads or writes.
 
-**Clearer, for each framework:** two files with one name in the way of an address get their folders:
-`app/main.py and api/main.py join it`. Before, the card said `main.py and main.py`.
+- **Django**: three apps (healthchecks, babybuddy and linkding), 570 views, each method for itself, in their own tests. The statements
+  showed 3,941 uses, and the map has 2,275 of them. Of the other 1,666, 1,629 are of the first three gaps above, and 37 are in the code
+  of the views.
+- **SQLAlchemy**: two apps, 79 addresses, asked by their tests or by a script. Of 106 uses, the map has 105. The missing one is a read
+  after a commit.
+
+**Clearer, for each framework:**
+
+- When an address uses many tables, its card puts them below the folder that makes them.
+- Two files with one name in the way of an address get their folders: `app/main.py and api/main.py join it`. Before, the card said
+  `main.py and main.py`.
 
 **Repaired:**
 
@@ -100,17 +85,22 @@ uses, while the tests of the app or a script asked 79 addresses. Of 106 uses, th
 - A list of routes that the code replaces is no longer on the map, and `urlpatterns += […]` keeps the list that an import gives.
 - When a list of routes is too deep for the reader, "What the map did not look for" says so.
 - A query on more than one line, with the name of its table in a value, counted two times on the card.
+- In "Different now", the full stop after the name of a table could stand alone on the next line.
 
-**The time:** a FastAPI app with 564 addresses takes 0.31 seconds more than in `0.1.0-alpha.55`, where Python had no path of a request:
-0.75 seconds and not 0.44. One with 855 addresses takes 0.66 and not 0.37. Most of it came with `0.1.0-alpha.58`. The map of a
-small app takes at most 0.03 seconds more.
+**The time:** the map of a large Django app, netbox with 1,221 addresses, takes 0.9 seconds. In `0.1.0-alpha.58`, it took 0.6. An app
+with 70 to 270 addresses takes 0.2 to 0.6 seconds, at most 0.05 more than before. A FastAPI app takes at most 0.02 seconds more.
 
 The commands do not change.
 
-**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a FastAPI app with SQLAlchemy
-or SQLModel can get more "Addresses to check". For the other
-apps, no page of the map changes, except for a Django app with such a list of routes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job
-file too. Then each person of the team needs `0.1.0-alpha.59`. Your descriptions stay.
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a Django app, and of a
+FastAPI app with SQLAlchemy or SQLModel, can get more "Addresses to check". For the other apps, no page of the map changes. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the
+team needs `0.1.0-alpha.60`. Your descriptions stay.
+
+## `0.1.0-alpha.59` (not published)
+
+This version was not published, because a test of its speed gave no valid result in the check before the release. The page itself was
+under the limit. All of it is in `0.1.0-alpha.60`: the tables of SQLAlchemy and SQLModel, and the repair of the addresses of Django.
 
 ## `0.1.0-alpha.58`
 

@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:28:06+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
 ---
 
 ## Question
@@ -876,9 +876,16 @@ The release `0.1.0-alpha.60` is prepared on `release/0.1.0-alpha.60`, on 2026-12
 in a Django app ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168). The middleware, the sign-in, the templates, the tables of
 packages and the admin stay gaps, and the texts say it. The lead accepted the rules, and the owner has not confirmed them. The release
 adds no crate. The map data keeps format 10 and the snapshot version 21, with one more key that can be absent (`tableHomes`). The style
-and the script of a local page have 223 592 of 224 000 bytes.
+and the script of a local page have 223 592 of 224 000 bytes. It has all of `0.1.0-alpha.59`, which was not published.
 
-The release `0.1.0-alpha.59` is prepared on `release/0.1.0-alpha.59`, on 2026-12-30; nothing is published. The map reads the
+**The release `0.1.0-alpha.59` is not published, and it never will be** (D1170): no tag, no crate, no GitHub Release. All of it is in
+`0.1.0-alpha.60`. The CI of `development` (run 52648122262) was green with 297 ms. The CI of `main` (run 52658638701, eef5ae28a) was
+red in `browser (chromium)`, `speed.spec.js:49`. The page was under the limit of 300 ms, with 265 ms. The control failed: the page with
+40 % more work showed 286 ms and must be over 300. So the measurement could not find a slower page. The last six runs of CI gave 237 to
+298 ms for almost the same page. The repair is in the test (D1169), not in the page. The view of `0.1.0-alpha.59` was in
+`share-service/assets/v/` and is removed: with no tag, no share of it exists (D84).
+
+What it had: the map reads the
 tables of SQLAlchemy and SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1150), and an app whose tables it cannot
 reach says so (D1151). The card of a table has the docstring of its class (D1152), and two files with one name get their folders
 (D1153). The lead decided the details, and the owner has not confirmed them. The release adds no crate. The map data keeps

@@ -149,12 +149,15 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.59`
+## New since `0.1.0-alpha.58`
 
 **The map follows a request in a Django app.** You see which files and tables each URL can use, for views that are functions,
 for the classes of Django and for Django REST framework. It reads the forms, the serializers, the queries and the signals.
 
-**Not yet:** what the middleware, the sign-in and the templates use, what a package uses by itself, and the URLs of the admin.
+**The map reads the tables of SQLAlchemy and SQLModel in a FastAPI app.** You see which tables each URL can read and write, and the
+line that does it, also when a `relationship` does it by itself.
+
+**Not yet, for Django:** what the middleware, the sign-in and the templates use, what a package uses by itself, and the URLs of the admin.
 [What the map shows for Python](https://ikarita.dev/docs/python).
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
