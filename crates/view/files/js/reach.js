@@ -180,7 +180,7 @@ function addressList(rows, world) {
       span('route-url', breakable(path || 'Every address', /(?<=[/_])/)),
       span('route-page', what),
     ], inside ? () => button.replaceWith(...addressList(inside, world)) : followRoute(owner, number, world),
-    { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : 'Follow this address' });
+    { title: inside ? 'Show each address' : number === null ? `Select ${pathOf(owner)}` : FOLLOW });
     return button;
   });
 }

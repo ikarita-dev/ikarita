@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The release `0.1.0-alpha.61` is prepared on `release/0.1.0-alpha.61`: an address in a card is the link, and its file is a quiet link (D1171, [12e](/spec/12e-page-card.md)); on a phone, the text of a card goes below the ground of its two buttons and not below the buttons ([12h](/spec/12h-page-narrow.md)). The owner asked for the link and accepted it. Nothing is published.
 - `0.1.0-alpha.59` is not published (D1170): the page was under the limit, but the control of the speed test failed on `main` (run 52658638701), so the measurement said nothing. `0.1.0-alpha.60` has all of it. The view of `0.1.0-alpha.59` is removed. See [21](/build/tickets/21-release.md).
 - The speed test reads the fastest third of 21 loads, and it measures again only when its own control fails (D1169, [12g](/spec/12g-page-grounds-tests.md)). The limit stays 300 ms. The page takes 252 ms on the normal machine. Nothing is published.
 - The release `0.1.0-alpha.60` is prepared on `release/0.1.0-alpha.60`: the path of a request in Django ([33m](/spec/33m-request-map-python-django.md)). Its texts have the numbers of the real program: 2,275 of 3,941 uses that the statements of three apps showed, and 37 missing in the code of the views. Nothing is published.

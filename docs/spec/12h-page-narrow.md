@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T14:57:28+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -77,12 +77,18 @@ layout on 2026-12-29.
 - The selected box is always visible next to the open card: the picture
   moves when it is not.
 - The head of the card has two buttons of 44 px: one shows the card on the
-  full map, and `×` closes it. The card has no button that folds it.
+  full map, and `×` closes it. The card has no button that folds it. The two
+  buttons have a ground of their own, as wide as the card: when the card moves,
+  its text goes below this ground and never below a button (D1171).
 - On the page of the local server, the view Change opens the list of the
   changes there ([36a](/spec/36a-where-and-why.md)). This list has no `×`: its
   second button folds it to one line, at the bottom of the map and beside the
   buttons of the size. A tap on a box then opens the card of this box.
 - Each link and each button of the card is 44 px high.
+- An address and the file below it have 44 px each, and the two areas touch and
+  never cover each other: a tap on the address follows it, a tap on the file
+  opens the code. Their texts are near each other, and the free room is between
+  two addresses, so a person sees which file belongs to which address (D1171).
 - The legend and the message of `Share` also have the width of the screen.
 
 # The list of the parts
@@ -134,6 +140,9 @@ layout on 2026-12-29.
   tap the browser gives a click. It fails when a tap 200 ms or more after a move
   gives none, or when the next tap gives none.
 - A test checks that a computer asks for none of the two files.
+- A test measures the areas and the texts of the addresses and their files,
+  taps both, and checks that nothing is below the two buttons of a card that
+  moved and that the sign of each button is in its middle.
 
 # Not in this layout
 
@@ -149,6 +158,7 @@ layout on 2026-12-29.
 | D1116 | When a page has this layout |
 | D1117, D1120 | The start of the picture |
 | D1118, D1119 | The fingers on the map |
+| D1171 | The panel |
 
 # Related
 

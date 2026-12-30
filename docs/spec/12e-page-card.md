@@ -3,7 +3,7 @@ type: Spec
 title: "ikarita v0 spec — the interactive page: the card"
 description: "Specifies the card of the selected part: when it shows, where it lies, each section in order with its exact words, what the map did not look for in the code of the part, how a place in the code shows and when it is a link, the large card and the folded card."
 tags: [ikarita, spec]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T08:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
 ---
 
 This file specifies the card: the detail of the selected part (D43). It
@@ -239,20 +239,25 @@ then label, then place), then the pages (by label, then place)
 - the badge of its interface type (`REST`, `MCP`, `UTCP`, `CLI`, `Worker`,
   `Desktop`), or `Page` for a page: the look of a badge of a box, at least
   34 px wide, centred;
-- the label: 500 12px. An address that the map can follow is a button with a
-  border and the words `Follow <URL>` (`Follow /bikes/[id]`,
-  `Follow GET /api/bikes`, and `Follow /books` with no `ANY`), and a click
-  follows it (35a, D890, D1077). Each address has its own button. An address
-  that the map cannot follow is a text, never a button;
+- the label: 500 12px. An address that the map can follow is the link of its
+  row: only its text (`/bikes/[id]`, `GET /api/bikes`, and `/books` with no
+  `ANY`), with no border and no other word, in the look of a link ("A place in
+  the code"). A click follows it (35a, D890, D1171). For the keyboard and a
+  screen reader it is a button with the title `Follow this address` and the
+  name `Follow <URL>`. An address that the map cannot follow is a text, never a
+  button;
 - when the owner of the item is a part inside: on its own line, the owner as a
-  link (its kind word, a space, its label; 12px, `--soft`), with the
+  quiet link (its kind word, a space, its label; 11px, `--quiet`), with the
   click of a related part ("Uses, Used by");
 - in the change view, a chip `new` or `removed` when an `ItemChange` of
   `entryPoints` or `pages` of the `PartChange` of its owner marks the item
   so ([The core: the change](/spec/07c-core-change.md)): 600 11px, the
   colour of the mark as text and border, the wash as fill; an item is the
   item of an `ItemChange` when all their fields are equal;
-- on its own line, 40 px from the left, its place in the code (below).
+- on its own line, 40 px from the left, its place in the code (below). Below
+  an address that the map can follow, the place is a quiet link: the colour of
+  the text, and an underline only under the pointer or with the focus (D1171).
+  Below any other row it is the only link, so it has the full look of a link.
 
 The card of an App, and each list with more than 30 items, has the field
 `Paste or type a URL` above the rows when the map can follow an address in it
@@ -526,7 +531,7 @@ has only its last name. A name with no server and no address stays text too.
 | D98 | When the card shows |
 | D102 | The large card |
 | D1076 | The folded card |
-| D1077 | Entry points and pages |
+| D1077, D1171 | Entry points and pages |
 | D117 | What it does |
 | D146 | A place in the code |
 | D1111 | A place in the code; The head of the card |

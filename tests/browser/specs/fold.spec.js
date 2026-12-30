@@ -1,5 +1,5 @@
-// The folded card (12e, D1076) and the button that follows an address from
-// the card of its page (D1077): what is behind the card shows, and nothing of
+// The folded card (12e, D1076) and the link that follows an address from
+// the card of its page (D1077, D1171): what is behind the card shows, and nothing of
 // the selection, the lines, the address or the place of the map is lost.
 
 const { test, expect } = require('../support/test');
@@ -194,13 +194,13 @@ test('the card of a page and of its folder follow the address of the page', asyn
     expect(await page.evaluate(() => window.location.hash), part).toBe(address);
     await expect(card(page).locator('h2')).toHaveText('/bikes');
   }
-  // Two addresses: a button for each one.
+  // Two addresses: a link for each one.
   await open(page, pages().cycles, 'sel=js-folder:app/bikes');
-  await expect(card(page).locator('.entry button.entry-label')).toHaveText(['Follow /bikes', 'Follow /bikes/[id]']);
+  await expect(card(page).locator('.entry button.entry-label')).toHaveText(['/bikes', '/bikes/[id]']);
   expect(await watched.all()).toEqual([]);
 });
 
-test('each button Follow has a way, in each framework that the map can follow', async ({ page }) => {
+test('each address that is a link has a way, in each framework that the map can follow', async ({ page }) => {
   for (const [name, app] of [['cycles', 'js-app:.'], ['workshop', 'php-app:.'], ['theatre', 'php-app:.'], ['desk', 'crate:library-desk']]) {
     const { ways, now } = snapshot(pages()[name]);
     expect(ways, name).toBeTruthy();
@@ -211,7 +211,7 @@ test('each button Follow has a way, in each framework that the map can follow', 
     expect(count, name).toBeGreaterThan(2);
     for (let at = 0; at < count; at += 1) {
       const words = await all.nth(at).textContent();
-      expect(words).toMatch(/^Follow (?!ANY )/);
+      expect(words).toMatch(/^(?!ANY |Follow )/);
       await all.nth(at).click();
       await expect(page.locator('#map.follows'), `${name} ${words}`).toHaveCount(1);
       expect(words, name).toContain((await card(page).locator('h2').textContent()).split(' ').at(-1));

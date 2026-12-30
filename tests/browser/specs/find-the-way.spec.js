@@ -19,7 +19,7 @@ const follows = async (page, label) => {
 test('the card of the App: one click on an address follows it, and its place stays a place', async ({ page }) => {
   const watched = await watch(page, pages().workshop);
   await open(page, pages().workshop, APP);
-  const row = card(page).locator('.entry', { hasText: 'Follow /repairs/{id}/close' });
+  const row = card(page).locator('.entry', { has: page.getByRole('button', { name: 'Follow /repairs/{id}/close', exact: true }) });
   await expect(row.locator('.entry-place .place')).toHaveText(/RepairsController\.php:\d+$/);
   // The file is on its own line, with no dot before it.
   await expect(row.locator('.entry-place .owner')).toHaveText('PHP file RepairsController.php');

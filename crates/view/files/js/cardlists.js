@@ -90,17 +90,25 @@ function entrySection(part, world) {
     }
   }
   if (items.length === 0) return null;
-  // A click on an address follows it (35a), when the map can.
+  // An address that the map can follow is the link of its row (35a), and its
+  // place is a quiet one. Else the place is the only link (D1171).
   const numberOf = (item) => [world.reach.numbers.get(item)].find((number) => world.ways.routes.has(number));
-  const row = ({ item, owner, page, change }) => li('entry', [
-    div('entry-head', [
-      span('badge entry-badge', page ? 'Page' : INTERFACE_BADGES[badgeOf(item.interface)] || item.interface),
-      numberOf(item) === undefined ? span('entry-label', breakable(item.label))
-        : actionButton('entry-label card-button', ['Follow ', breakable(item.label.replace(/^ANY /, ''))], followRoute(owner, numberOf(item), world)),
-      change && span(`item-chip m-${change}`, change),
-    ]),
-    div('entry-place', [owner !== part && div(null, partLink(owner, 'owner', world.go)), placeNode(world, item.place, change === 'removed')]),
-  ]);
+  const row = ({ item, owner, page, change }) => {
+    const number = numberOf(item);
+    const isLink = number !== undefined;
+    const label = isLink ? item.label.replace(/^ANY /, '') : item.label;
+    return li('entry', [
+      div('entry-head', [
+        span('badge entry-badge', page ? 'Page' : INTERFACE_BADGES[badgeOf(item.interface)] || item.interface),
+        isLink ? actionButton('place link entry-label', breakable(label), followRoute(owner, number, world), { title: FOLLOW, 'aria-label': `Follow ${label}` }) : span('entry-label', breakable(label)),
+        change && span(`item-chip m-${change}`, change),
+      ]),
+      div('entry-place', [
+        owner !== part && div(null, partLink(owner, 'owner', world.go)),
+        placeNode(world, item.place, change === 'removed', undefined, isLink ? 'place' : undefined),
+      ]),
+    ]);
+  };
   const list = (some) => longList('entry-list', some.map(row));
   items.sort(itemOrder);
   const title = 'Entry points and pages';

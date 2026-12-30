@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T11:47:11+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -182,8 +182,8 @@ changed`.
 
 # The way of an address
 
-`Follow <URL>` stays on the open folder when its picture has each step of the
-way (35a): the box of each file, or `+N more` of the open folder, and each table
+A click on an address stays on the open folder when its picture has each step of
+the way (35a): the box of each file, or `+N more` of the open folder, and each table
 and service. Else the way shows on the first picture, as before. The address of
 the page keeps the open folder. A file says only the tables that it asks itself.
 

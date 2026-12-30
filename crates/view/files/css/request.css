@@ -61,10 +61,7 @@
 .route-hint, .not-in-list { margin-top: 6px !important; font-size: 11.5px; color: var(--quiet); }
 .route-group { padding: 8px 0 4px; border-top: var(--rule-dashed); content-visibility: auto; contain-intrinsic-size: auto 120px; }
 .owner-path { margin-left: 8px; font-size: 11px; }
-.route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; border: 0; background: none; font: 11.5px/1.35 var(--mono); text-align: left; color: var(--text); }
+.route { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 2px 0; font: 11.5px/1.35 var(--mono); color: var(--text); }
 .route:hover { background: var(--panel-3); }
-/* The URL is what a click follows; the name of the file above is quiet. */
-.route[title^="Follow"] .route-url { text-decoration: underline var(--quiet); text-underline-offset: 2px; }
-.route-group .owner { font-size: 11px; color: var(--quiet); }
 .route-page { flex: 0 1 46%; text-align: right; }
 .inside-list .item-text { flex: 1; font-size: 11.5px; text-align: right; }

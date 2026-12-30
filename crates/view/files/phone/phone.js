@@ -1,15 +1,15 @@
 // The layout for a narrow screen (12h): what `phone.css` cannot do. The page
 // loads this file by its address only in a window under 1024 px (`narrow.js`).
 
+const { classList } = document.documentElement;
 const one = (selector) => document.querySelector(selector);
 const on = (node, type, act) => node.addEventListener(type, act, true);
-const rectOf = (node) => node.getBoundingClientRect();
 const apart = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
 
 // The scale of the start, and the width that shows the first box and the
 // start of the next one at this scale.
 const START = 0.85;
-const START_WIDTH = 460;
+const WIDTH = 460;
 // The part of the next box that the start shows, and the rest of the first box.
 const NEXT = 0.6;
 const REST = 48;
@@ -48,7 +48,7 @@ function makeStart({ camera: { view }, state }) {
   on(one('#fit'), 'click', () => { whole = true; });
   return (width, height) => {
     const now = [state.open, view.width, view.height, view.start, width].join();
-    const k = Math.min(START, width / START_WIDTH);
+    const k = Math.min(START, width / WIDTH);
     const isKnown = now === last;
     last = now;
     if (whole || Math.min((width - 16) / view.width, height / (view.height - view.start)) >= k) {
@@ -74,7 +74,7 @@ function makeStart({ camera: { view }, state }) {
 function nearest(svg, { target, clientX, clientY }) {
   if (target.closest(`${TARGETS}, .inside`)) return null;
   const far = (node) => {
-    const { left, right, top, bottom } = rectOf(node);
+    const { left, right, top, bottom } = node.getBoundingClientRect();
     return Math.hypot(Math.max(left - clientX, 0, clientX - right), Math.max(top - clientY, 0, clientY - bottom));
   };
   return [...svg.querySelectorAll(TARGETS)].map((node) => [far(node), node]).filter(([length]) => length <= NEAR).sort(([a], [b]) => a - b)[0]?.[1];
@@ -113,7 +113,7 @@ function followFingers({ camera }, narrow) {
     fingers.set(event.pointerId, event);
     const [x, y, after] = pair();
     camera.moveBy(x - oldX, y - oldY);
-    const { left, top } = rectOf(stage);
+    const { left, top } = stage.getBoundingClientRect();
     if (before > 0 && after > 0) camera.scaleAt(after / before, x - left, y - top);
   });
   // After a fast move a browser can hold a gesture of its own, and the next tap
@@ -142,7 +142,6 @@ function followFingers({ camera }, narrow) {
 // window, so this one has a class of its own.
 function makeList({ state }, narrow) {
   const [button, aside, main] = ['#parts', '#aside', '#stage'].map(one);
-  const { classList } = document.documentElement;
   const isOpen = () => classList.contains('list-open');
   const position = () => `${state.open} ${state.sel}`;
   const say = () => {
@@ -201,12 +200,12 @@ export function start(page, narrow) {
     share.data = matches ? 'Share' : words;
     showList(false);
     if (matches) one('.folded .card-fold')?.click();
-    if (matches && state.sel === null && state.follow === null) {
+    if (matches && (state.sel ?? state.follow) === null) {
       one('#note').append(hint);
       one('#note').hidden = false;
     } else hint.remove();
     fit();
-    document.documentElement.classList.add('phone-ready');
+    classList.add('phone-ready');
   };
   // A tap on a box opens its card, also when the changes are one line.
   on(one('#map'), 'click', ({ target }) => {

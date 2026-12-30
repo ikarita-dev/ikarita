@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T11:51:36+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -33,6 +33,8 @@ and the newest entries of the [log](/log.md).
 - **Prepared, not published:** `0.1.0-alpha.60` on `release/0.1.0-alpha.60`: the path of a request in Django
   ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168), and the tables of SQLAlchemy and SQLModel
   ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153). Step 3b (the middleware and the templates) is not built.
+- **Prepared, not published:** `0.1.0-alpha.61` on `release/0.1.0-alpha.61`: an address in a card is the link, and its file is a
+  quiet link (D1171). The owner asked for it and accepted it.
 - **The owner decided on 2026-12-30:** after `0.1.0-alpha.58`, `0.1.0-alpha.59`, Django in `0.1.0-alpha.60`, and a written plan for
   Flask from a study of public apps, the work stops. No code for Flask and no other new feature. He looks at the work then.
 - **On hold with the other features:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
@@ -79,6 +81,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.61`** (prepared, not published): an address in a card is the link (D1171,
+  [12e](/spec/12e-page-card.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.60`** (prepared, not published): the path of a request in Django
   ([33m](/spec/33m-request-map-python-django.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.59`** (never published, D1170; all of it is in `0.1.0-alpha.60`): the tables of SQLAlchemy and SQLModel

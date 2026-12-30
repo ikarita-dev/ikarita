@@ -97,6 +97,9 @@ function routeTitle(number, { reach, ways }) {
   return row ? `${row.methods} ${row.path}`.trim() : item.label;
 }
 
+// The title of each address that a click follows; the style knows it too.
+const FOLLOW = 'Follow this address';
+
 // A route with no number has no way to follow: its code is selected.
 const followRoute = (owner, number, world) => (event) => (number === null ? world.go(owner.name) : world.follow(number, event.detail === 0));
 
@@ -107,13 +110,18 @@ const followRoute = (owner, number, world) => (event) => (number === null ? worl
 function routeList(rows, world, paged = true) {
   const words = (cls, text) => span(cls, breakable(text, /(?<=[/_])/));
   const owners = [...new Set(rows.map((row) => row.owner))];
-  return owners.map((owner) => div('route-group', [
-    div(null, [partLink(owner, 'owner', world.go), owners.some((other) => other !== owner && other.label === owner.label) && span('owner-path', nameNode(world, owner.code.path))]),
-    rows.filter((row) => row.owner === owner).map(({ path, page, methods, number }) => actionButton('route', [
-      span(null, [words('route-url', path), span('route-method', methods)]),
-      paged && words('route-page', page),
-    ], followRoute(owner, number, world), { title: number === null ? `Select ${owner.label}` : 'Follow this address' })),
-  ]));
+  return owners.map((owner) => {
+    const own = rows.filter((row) => row.owner === owner);
+    // The file has the look of a link only when no address below it is one.
+    const cls = own.some(({ number }) => number !== null) ? 'owner' : 'owner link';
+    return div('route-group', [
+      div(null, [partLink(owner, cls, world.go), owners.some((other) => other !== owner && other.label === owner.label) && span('owner-path', placeNode(world, { path: owner.code.path, line: null }, false, undefined, 'place'))]),
+      own.map(({ path, page, methods, number }) => actionButton('route', [
+        span(null, [words('route-url', path), span('route-method', methods)]),
+        paged && words('route-page', page),
+      ], followRoute(owner, number, world), { title: number === null ? `Select ${owner.label}` : FOLLOW })),
+    ]);
+  });
 }
 
 // A section with the field that finds an address and its list (33a):

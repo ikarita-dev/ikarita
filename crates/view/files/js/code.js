@@ -18,10 +18,11 @@ function openNode(world, place, content, look, before) {
   return node;
 }
 
-// `<path>:<line>` or `<path>`, or other words for it.
+// `<path>:<line>` or `<path>`, or other words for it. The look `place` is a
+// quiet link, below an address that is the link of its row (D1171).
 const placeText = ({ path, line }) => (line === null ? path : `${path}:${line}`);
-function placeNode(world, place, before, text = breakable(placeText(place))) {
-  return openNode(world, place, text, 'place link', before) || span('place', text);
+function placeNode(world, place, before, text = breakable(placeText(place)), look = 'place link') {
+  return openNode(world, place, text, look, before) || span('place', text);
 }
 
 // A path in a text of the card, with its line or with a final `/`: a folder
