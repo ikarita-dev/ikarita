@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T19:39:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T02:36:01+09:00" }
 ---
 
 ## Destination
@@ -228,6 +228,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.59` reads the tables of SQLAlchemy and SQLModel (`33l`, D1147 to D1153): it was never published, because the speed test gave no valid result in CI (D1170). All of it is in `0.1.0-alpha.60`.
   `0.1.0-alpha.60` follows a request in a Django app (`33m`, D1154 to D1168), and has all of `0.1.0-alpha.59`: it is released, with no new crate.
   `0.1.0-alpha.61` makes an address in a card the link (`12e`, `35a`, `12h`, D1171): it is released, with no new crate.
+  `0.1.0-alpha.62` repairs the click on a box in Impact and puts the helpers in two columns (`33c`, `12h`, D1172 to D1174): it is released, with no new crate.
 
 ## Decisions so far
 

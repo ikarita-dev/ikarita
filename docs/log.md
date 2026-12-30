@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-31
+
+- The release `0.1.0-alpha.62` is published at 02:34 (run 52798774096, the tag on a43bcf7fb): a click on a box in Impact opens its card again (D1172), and the helpers stand in two columns when the picture gets larger (D1173, D1174, [33c](/spec/33c-request-map-rust.md)). The CI of `development` (run 52765667258) was green after five new tries, because GitHub had no Mac, and the one of `main` (run 52787736525) after one new try. One gap is written down in the [initiatives](/initiatives.md): the card of `other files` in Impact can have only a name.
+- New work is stopped again: the owner evaluates the work. `docs/map-mockup` (I49) and `docs/flask-plan` (I50) wait for him.
+
 ## 2026-12-30
 
 - On `feat/helpers-two-columns`: the helpers of a Rust, a Go or a Python app stand in two columns when the picture gets at least one tenth larger ([33c](/spec/33c-request-map-rust.md), D1173). The owner asked for it and accepted the pictures. On a phone, such a picture starts at the left side of its first box ([12h](/spec/12h-page-narrow.md), D1174). Nothing is published.
