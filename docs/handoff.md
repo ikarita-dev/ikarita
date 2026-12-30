@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T07:30:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:40:46+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -14,8 +14,8 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.57` (2026-12-30 07:25, run 52617961072), tag
-  `v0.1.0-alpha.57` on `93f05ba48`. Fifteen crates on crates.io, the GitHub Release with
+- **Published:** `0.1.0-alpha.58` (2026-12-30 09:38, run 52644108381), tag
+  `v0.1.0-alpha.58` on `921085363`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
@@ -27,8 +27,6 @@ and the newest entries of the [log](/log.md).
 - **Not published, and it never will be:** `0.1.0-alpha.56` (bcb9d29c9). Its first picture was too slow in CI: 304 ms on
   `development` (run 52543106252, attempt 1) and 328 ms on `main` (run 52567803288), and the limit is 300 ms. A red speed
   test is not run again to get a green one (D1143). `0.1.0-alpha.57` has all of it.
-- **Prepared, not published:** `0.1.0-alpha.58` on `release/0.1.0-alpha.58` (with `feat/python-request`): the path of a request
-  in a FastAPI app with SQL text ([33k](/spec/33k-request-map-python.md), D1139, D1144 to D1146).
 - **Prepared, not published:** `0.1.0-alpha.59` on `release/0.1.0-alpha.59` (with `feat/python-orm`): the tables of SQLAlchemy and
   SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153).
 - **In work:** step 3 of Python, Django, on `feat/python-django`.
@@ -56,10 +54,9 @@ and the newest entries of the [log](/log.md).
   `research/map-prototype`. The last one is kept on purpose, to compare
   the first prototype with the product; never delete it.
 - **Branches with work on them:** `feat/python-django` (step 3 of Python), `release/0.1.0-alpha.59` (with `feat/python-orm`),
-  `release/0.1.0-alpha.58` (with `feat/python-request`),
   `proto/own-tap` (a click of the page itself, not used), the paused branch (above),
   and the branches of the audit (below).
-  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.57`, for example
+  The branches of `0.1.0-alpha.19` to `0.1.0-alpha.58`, for example
   `feat/description-file` and `release/0.1.0-alpha.19`, and the branches of the
   new map (`docs/request-map-spec` and `feat/request-map`) are
   merged into `development`; delete them only with the owner's yes.
@@ -79,7 +76,7 @@ and the newest entries of the [log](/log.md).
 
 - **`0.1.0-alpha.59`** (prepared, not published): the tables of SQLAlchemy and SQLModel
   ([33l](/spec/33l-request-map-python-orm.md)). Snapshot 21, map data format 10.
-- **`0.1.0-alpha.58`** (prepared, not published): the path of a request in a FastAPI app with SQL text
+- **`0.1.0-alpha.58`** (run 52644108381): the path of a request in a FastAPI app with SQL text
   ([33k](/spec/33k-request-map-python.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.57`** (run 52617961072): a word for routes and tables that are missing, the menu of the site on a
   phone, and a faster first picture ([39d](/spec/39d-nothing-silent.md)). Snapshot 21, map data format 10.

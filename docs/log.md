@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The release `0.1.0-alpha.58` is published at 09:38 (run 52644108381, the tag on 921085363): the path of a request in a FastAPI app with SQL text. The CI of `development` (run 52630256305) and the one of `main` (run 52637829073) were green at the first try.
 - The release `0.1.0-alpha.57` is published at 07:25 (run 52617961072, the tag on 93f05ba48): the map says why a route or a table is missing, and it has all of `0.1.0-alpha.56`. The CI of `main` (run 52611800020) was green at the first try, and the one of `development` (run 52582349766) at the eighth try, because `test (macos-15)` got no machine before; no test was red. The measurement of the lost text in WebKit had 24 tries in it, all good; the cause is still open.
 - `urlpatterns` that goes into a new list with its own name no longer gives too many addresses (D1158), on `release/0.1.0-alpha.59`. Nothing is published.
 - The release `0.1.0-alpha.59` is prepared on `release/0.1.0-alpha.59`: the tables of SQLAlchemy and SQLModel ([33l](/spec/33l-request-map-python-orm.md)). The lead accepted step 2 of Python, with its time: 0.31 seconds more for an app with 564 addresses. Nothing is published.
