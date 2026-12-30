@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:54:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -378,7 +378,8 @@ How it is built (step 17):
   first picture is a new page load, and a second test runs it with the
   CPU 4 times slower (D339). This second test compares the page with a
   fixed reference page in the same run, so it finds a slower page and not
-  a slower runner (D712, `support/reference.js`). `SPEED_TEST_CPU=8`
+  a slower runner (D712, `support/reference.js`). It measures again only when
+  its own control fails, at most three times (D1169). `SPEED_TEST_CPU=8`
   stands for a slower machine: the result must be the same. A third test
   (`specs/speed-served.spec.js`) measures the page of the local server, with
   its first byte.
@@ -775,7 +776,7 @@ the permissions that it needs (`permissions: {}` at the top):
 | D248 | The release (the release profile) |
 | D342, D343 | The CI of the repository of ikarita (the job `map`) |
 | D495, D496, D800, D801 | The speed tests |
-| D712 | The page (the speed) |
+| D712, D1169 | The page (the speed) |
 
 # Related
 

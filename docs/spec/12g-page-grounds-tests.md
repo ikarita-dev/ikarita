@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T01:22:02+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -227,13 +227,21 @@ page of `open --out` has neither: it sends nothing.
   (D712): one runner of GitHub is two times faster than another one, and
   the same page took 150 ms to 406 ms there. The reference page is the
   released view of `0.1.0-alpha.22`, which never changes (D84), with a kept
-  snapshot of `example-fleet`. It loads in turn with the page, 9 times
+  snapshot of `example-fleet`. It loads in turn with the page, 21 times
   each. The normal machine is the one where the reference page takes
   260 ms: a slow runner of GitHub, where the page takes about 250 ms. The
-  median of the ratios of the two times, times 260 ms, is the time of the
-  page on the normal machine, and it must be less than 300 ms. The same
+  mean of the fastest third of the loads of the page, divided by the one of
+  the reference page, times 260 ms, is the time of the page on the normal
+  machine, and it must be less than 300 ms. The slower loads show another
+  process of the machine, or a wait for a frame, and not the page (D1169);
+  the log has all of them, with the wait for the frame. The same
   test loads the page a third time with 40 % more work, and this page must
-  be over the limit. The reference page is not made newer with a release:
+  be over the limit, and at least 20 % slower than the page. When it is not,
+  the measurement is not valid: the test measures again, at most three times
+  in all, and the log says so. A page over the limit is red at once, and so
+  are three measurements that are not valid; `specs/speed-rule.spec.js` proves
+  these rules with fixed numbers. A page that is slow only in some of its
+  loads does not show in the fastest third: the log has the median too. The reference page is not made newer with a release:
   the small losses of many releases then add up, and the test finds them.
   The page draws in its main script, at the
   end of the body, so before the event `DOMContentLoaded`: a measure that
@@ -489,6 +497,7 @@ the test waits 110 ms after each change.
 | D339 | The size and the speed (each run is a new page load; the CPU 4 times slower) |
 | D712 | The size and the speed (the reference page) |
 | D1099 | The size and the speed (the first picture reads its own level) |
+| D1169 | The size and the speed (the fastest third; a measurement that is not valid) |
 | D1142 | The content policy; The size and the speed (the later code) |
 | D499 | The colour tokens (`--dot`, `--frame-fill`) |
 

@@ -22,7 +22,11 @@ function watchFirstPicture(extra) {
       const drawn = performance.now();
       const end = drawn + extra * (drawn - performance.getEntriesByType('navigation')[0].responseEnd);
       while (performance.now() < end);
-      requestAnimationFrame(() => { window.__drawn = performance.now(); });
+      const worked = performance.now();
+      requestAnimationFrame(() => {
+        window.__drawn = performance.now();
+        window.__waited = window.__drawn - worked;
+      });
     }
   }).observe(document, { childList: true, subtree: true });
 }
@@ -32,7 +36,8 @@ function watchFirstPicture(extra) {
 // `#`). With `slower`, Chromium runs the CPU that many times slower (CDP).
 // With `extra`, the page works that part of its own time longer. `time`
 // starts when the page is read; `firstByte` and `whole` start when the
-// browser asks the server.
+// browser asks the server. `waited` is the last part of each: the picture is
+// there, and the browser has no frame for it yet.
 async function firstPicture(context, url, { slower, extra } = {}) {
   const page = await context.newPage();
   await page.addInitScript(watchFirstPicture, extra || 0);
@@ -44,7 +49,7 @@ async function firstPicture(context, url, { slower, extra } = {}) {
   await page.waitForFunction(() => window.__drawn !== undefined);
   const found = await page.evaluate(() => {
     const { requestStart, responseStart, responseEnd } = performance.getEntriesByType('navigation')[0];
-    return { time: window.__drawn - responseEnd, firstByte: responseStart - requestStart, whole: window.__drawn - requestStart, origin: performance.timeOrigin };
+    return { time: window.__drawn - responseEnd, firstByte: responseStart - requestStart, whole: window.__drawn - requestStart, waited: window.__waited, origin: performance.timeOrigin };
   });
   await page.close();
   return found;
