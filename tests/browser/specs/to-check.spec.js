@@ -112,12 +112,12 @@ test('with no exact address the row is open, and the number says approximate', a
 });
 
 test('an app whose requests the map does not follow says so one time, and not on a part with its own routes', async ({ page }) => {
-  const show = (file, view) => open(page, pages().notFollowed, `view=${view}&open=python-folder:orders&sel=python-file:orders/${file}`);
-  await show('models.py', 'impact');
+  const show = (folder, file, view) => open(page, pages().notFollowed, `view=${view}&open=${folder}&sel=python-file:${file}`);
+  await show('python-folder:app', 'app/models.py', 'impact');
   await expect(section(page)).toContainText('The map does not know the addresses for this framework yet.');
-  await show('views.py', 'impact');
+  await show('python-folder:app/main', 'app/main/routes.py', 'impact');
   await expect(section(page)).toHaveCount(0);
-  await show('models.py', 'change');
+  await show('python-folder:app', 'app/models.py', 'change');
   await expect(section(page)).toHaveCount(0);
 });
 

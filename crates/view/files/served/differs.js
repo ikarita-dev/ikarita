@@ -68,14 +68,15 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
   }
 
   // The tables that a foreign key joins with this one (36c).
-  function keyLines(name, { to, from, open }) {
+  function keyLines(name, { to, from, open, joins }) {
     if (to.length + from.length === 0 && !open) return null;
     const names = (all) => all.map((own, at) => [at > 0 && ', ', own === name ? 'itself' : tableButton(own)]);
     const few = (all) => [names(all.slice(0, FIRST)), all.length > FIRST && element('details', 'differs-more', [element('summary', null, `+${all.length - FIRST} more`), names(all.slice(FIRST))])];
     return element('div', 'table-keys', [
-      to.length > 0 && element('div', 'table-made', ['Points to ', few([...to].sort((a, b) => (a === name) - (b === name)))]),
+      joins ? element('div', 'table-made', ['It joins ', tableButton(to[0]), to[1] ? [' and ', tableButton(to[1])] : ' with itself'])
+        : to.length > 0 && element('div', 'table-made', ['Points to ', few([...to].sort((a, b) => (a === name) - (b === name)))]),
       from.length > 0 && element('div', 'table-made', from.length === 1 ? [names(from), ' points to it'] : [`${from.length} tables point to it: `, few(from)]),
-      open && noneHere('The list of the tables that it points to, or that point to it, can be incomplete.'),
+      open && !joins && noneHere('The list of the tables that it points to, or that point to it, can be incomplete.'),
     ]);
   }
 
@@ -96,7 +97,7 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
       element('b', 'table-name', breakable(name, /(?<=_)/)),
       // First what the table is for, in the words of its author.
       words ? element('div', 'table-words', [element('p', null, words.text), element('p', 'why-source', words.inDatabase || words.inClass ? [`From the ${words.inClass ? 'text of its class' : 'comment in the database'}, `, link(words.place)] : 'From the comment above it')])
-        : places.length > 0 && noneHere('The map found no comment about this table.'),
+        : places.length > 0 && !foreignKeys?.joins && noneHere('The map found no comment about this table.'),
       foreignKeys && keyLines(name, foreignKeys),
       places.length === 0 ? noneHere('The map does not know where this table is made.')
         : element('p', 'table-made', [`Made in${places.length > 1 ? ' one of' : ''} `, places.map((place, at) => [at > 0 && element('br'), link(place)]), was && `, with the name ${was}`]),
@@ -278,7 +279,16 @@ function makeDiffers({ element, append, actionButton, section, plural, moreRows,
     const rows = document.querySelectorAll('.card .way-step');
     items.forEach(({ kind, names = [], number }) => {
       if (kind !== 'reads' && kind !== 'writes') return;
-      for (const node of rows[number - 1].querySelectorAll('.way-words b')) if (names.some(({ name }) => name === node.textContent)) node.replaceWith(tableButton(node.textContent, [...node.childNodes]));
+      for (const node of rows[number - 1].querySelectorAll('.way-words b')) {
+        if (!names.some(({ name }) => name === node.textContent)) continue;
+        // The sign after the name stays on its line.
+        const sign = node.nextSibling;
+        const own = element('span', 'table-word', tableButton(node.textContent, [...node.childNodes]));
+        node.replaceWith(own);
+        if (!/^[.,]/.test(sign?.data)) continue;
+        sign.splitText(1);
+        own.append(sign);
+      }
     });
   }
 

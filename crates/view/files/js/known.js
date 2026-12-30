@@ -22,7 +22,7 @@ const NO_ADDRESSES = 'The map does not know the addresses for this framework yet
 
 // By the number of a route: `routes` the line that has it, `joins` the files
 // whose routers it passes before, `code` the function that answers it.
-function readWays({ ways = [], wayLimits = [], wayStarts = [], wayPieces = [] }) {
+function readWays({ ways = [], wayLimits = [], wayStarts = [], wayPieces = [], tableHomes = [] }) {
   const [routes, code, joins] = [new Map(), new Map(), new Map()];
   const joinsOf = (number) => joins.get(number) || [];
   for (const [path, lines, functions, [wayIn, through]] of ways) {
@@ -31,7 +31,7 @@ function readWays({ ways = [], wayLimits = [], wayStarts = [], wayPieces = [] })
     for (const [line, runs] of lines) eachNumber(runs, (number) => routes.set(number, { path, line }));
     for (const [name, line, runs] of functions) eachNumber(runs, (number) => code.set(number, { path, name, line }));
   }
-  return { ways, routes, joinsOf, code, starts: new Map(wayStarts), pieces: wayPieces, limits: new Map(wayLimits.map(([app, leftOut, builders]) => [app, { leftOut, builders }])) };
+  return { ways, routes, joinsOf, code, starts: new Map(wayStarts), pieces: wayPieces, homes: new Map(tableHomes.flatMap(([folder, names]) => names.map((name) => [name, folder]))), limits: new Map(wayLimits.map(([app, leftOut, builders]) => [app, { leftOut, builders }])) };
 }
 
 // The one form of a base address that makes a link (12e).

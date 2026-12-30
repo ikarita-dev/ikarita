@@ -14,7 +14,7 @@ test.use({ offline: false, viewport: { width: 1440, height: 900 } });
 
 const RUST = 'rust-request-library';
 const RAILS = 'ruby-rails-workshop';
-const DJANGO = 'python-django-shop';
+const FLASK = 'python-flask-notes';
 const NEXT = 'js-next-workshop';
 const NONE = 'The map found no address that uses this change.';
 const NOT_KNOWN = 'The map does not know the addresses for this framework yet.';
@@ -90,7 +90,7 @@ test('the map follows the App: a change that no address uses says so', async ({ 
 test('the manifest of an App gives the line, and with a second file of this App still one line', async ({ page }) => {
   const manifest = ['apps/desk/Cargo.toml'];
   const both = ['apps/desk/Cargo.toml', 'apps/desk/src/report.rs'];
-  await changes(page, { 'apps/desk': RUST, 'apps/shop': RAILS, site: DJANGO }, [manifest, both], async (choose) => {
+  await changes(page, { 'apps/desk': RUST, 'apps/shop': RAILS, site: FLASK }, [manifest, both], async (choose) => {
     for (const files of [manifest, both]) {
       await choose(files);
       expect(await lines(page), files.join()).toEqual([NONE]);
@@ -99,8 +99,8 @@ test('the manifest of an App gives the line, and with a second file of this App 
 });
 
 test('the map does not follow the App yet: the card says that it does not know, and no box says that its line is missing', async ({ page }) => {
-  const [model, view] = [['customers/models.py'], ['docs/views.py']];
-  await changes(page, { '.': DJANGO }, [model, view], async (choose) => {
+  const [model, view] = [['app/models.py'], ['app/main/routes.py']];
+  await changes(page, { '.': FLASK }, [model, view], async (choose) => {
     const none = await hasNoDifferences(page);
     for (const files of [model, view]) {
       await choose(files);
@@ -156,12 +156,12 @@ test('a change of only documents, tests, CI or files of the top folder has no ad
 });
 
 test('two Apps, one followed and one not: the App of the changed files decides, and both speak when both changed', async ({ page }) => {
-  const [rust, django, both, reached] = [['desk/src/report.rs'], ['shop/customers/models.py'], ['desk/src/report.rs', 'shop/customers/models.py'], ['desk/src/loans/mod.rs', 'shop/customers/models.py']];
-  await changes(page, { desk: RUST, shop: DJANGO }, [rust, django, both, reached], async (choose) => {
+  const [rust, flask, both, reached] = [['desk/src/report.rs'], ['shop/app/models.py'], ['desk/src/report.rs', 'shop/app/models.py'], ['desk/src/loans/mod.rs', 'shop/app/models.py']];
+  await changes(page, { desk: RUST, shop: FLASK }, [rust, flask, both, reached], async (choose) => {
     await choose(rust);
     expect(await lines(page)).toEqual([NONE]);
     await expect(page.locator('.card .differs')).toHaveCount(1);
-    await choose(django);
+    await choose(flask);
     expect(await lines(page)).toEqual([NOT_KNOWN]);
     await expect(page.locator('.card .differs')).toHaveCount(0);
     await choose(both);

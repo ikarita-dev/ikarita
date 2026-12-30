@@ -154,7 +154,7 @@ module.exports = async function setup() {
   ScratchRepo.ofExample(scratch, 'rails-routes', 'ruby-rails-routes').run(['open', '--out', pages.railsRoutes]);
   // An app whose requests the map does not follow yet (D938).
   pages.notFollowed = out(scratch, 'not-followed.html');
-  ScratchRepo.ofExample(scratch, 'not-followed', 'python-django-shop').run(['open', '--out', pages.notFollowed]);
+  ScratchRepo.ofExample(scratch, 'not-followed', 'python-flask-notes').run(['open', '--out', pages.notFollowed]);
   // The content folders and the static folders (28a): one website with
   // both, on a remote of GitHub, and the cases with a compared point.
   const content = ScratchRepo.ofExample(scratch, 'content', 'content-next');

@@ -116,9 +116,11 @@ const folderOf = (path) => path.slice(0, path.lastIndexOf('/') + 1) || './';
 const MANY = 6;
 
 // The tables of a step by folder: of the folders whose code uses a table,
-// the one with the fewest tables is its home. The tables that the address
-// writes are first.
+// the one with the fewest tables is its home. When the names of tables start
+// with the folder that makes them, that folder is the home (33m). The tables
+// that the address writes are first.
 function tableList(names, { uses, answer }, items, world) {
+  const { homes: made } = world.ways;
   const written = new Set(items.find(({ kind }) => kind === 'writes')?.names.map(({ name }) => name));
   const tables = new Map();
   for (const { path, name } of uses) {
@@ -130,16 +132,16 @@ function tableList(names, { uses, answer }, items, world) {
   const folders = new Map();
   const rank = (name) => (written.has(name) ? 0 : 1);
   for (const name of [...names].sort((a, b) => rank(a) - rank(b))) {
-    const [folder] = homes.find(([, own]) => own.has(name));
-    addTo(folders, folder, name);
+    addTo(folders, made.size > 0 ? made.get(name) || '' : homes.find(([, own]) => own.has(name))[0], name);
   }
   // The last name of a folder, when no other one has it.
   const last = (folder) => folder.split('/').slice(-2).join('/');
   const isAlone = (folder) => [...folders.keys()].filter((other) => last(other) === last(folder)).length === 1;
   // The only folder is the one of the code that answers: it says nothing.
-  if (tables.size === 1 && tables.has(folderOf(answer.path || ''))) return div(null, strongNames([...folders.values()][0]));
-  return ul('way-tables', [...folders].map(([folder, own]) => li(null, [
-    span('way-names', [nameNode(world, folder, breakable(isAlone(folder) ? last(folder) : folder)), ': '], { title: folder }), strongNames(own),
+  const only = made.size > 0 ? folders : tables;
+  if (only.size === 1 && (only.has('') || only.has(folderOf(answer.path || '')))) return div(null, strongNames([...folders.values()][0]));
+  return ul('way-tables', [...folders].sort(([a], [b]) => !a - !b).map(([folder, own]) => li(null, [
+    span('way-names', [nameNode(world, folder, folder ? breakable(isAlone(folder) ? last(folder) : folder) : 'other tables'), ': '], { title: folder }), strongNames(own),
   ])));
 }
 
@@ -184,7 +186,7 @@ function stepWords(step, { answer: first, builders, items }, world) {
       : files.length > 1 && [strongNames(files.slice(0, -1)), files.length > 2 ? ' join it, ' : ' joins it, '];
     return [joins, strongNames(files.slice(-1)), ' sends it to the code.'];
   }
-  if (kind === 'code') return answer.name ? [strongNames([answer.name]), ' answers it.'] : 'The map cannot name the code that answers it.';
+  if (kind === 'code') return answer.name ? [strongNames([answer.name.replace(/ on [A-Z]+$/, '')]), ' answers it.'] : 'The map cannot name the code that answers it.';
   const library = builders[0] && ` This app asks its database with ${builders.join(' and ')}: the map reads only the text of SQL.`;
   const hasTables = items.some((own) => own.kind === 'reads' || own.kind === 'writes');
   if (kind === 'none') return ['The map finds no table. Perhaps it uses some.', library];
