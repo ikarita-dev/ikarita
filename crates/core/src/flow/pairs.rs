@@ -16,15 +16,21 @@ fn fits((width, height): (i32, i32)) -> i32 {
     (WINDOW.0 * 1000 / width).min(WINDOW.1 * 1000 / height)
 }
 
+/// True when the picture with two columns is at least one tenth larger: a new
+/// place for a small gain is not worth it.
+pub(super) fn is_worth(one: (i32, i32), two: (i32, i32)) -> bool {
+    fits(one) < 1000 && fits(two) * 10 >= fits(one) * 11
+}
+
 impl<'a> Layout<'a> {
-    /// With two columns of helpers when they make the picture larger.
+    /// With two columns of helpers when they make a small picture larger.
     pub(super) fn new(picture: &'a LevelPicture, flow: &'a FlowPicture, all: bool) -> Self {
         let one = Self::with(picture, flow, all, false);
         if fits(one.size()) >= 1000 {
             return one;
         }
         let two = Self::with(picture, flow, all, true);
-        if fits(two.size()) > fits(one.size()) {
+        if is_worth(one.size(), two.size()) {
             two
         } else {
             one

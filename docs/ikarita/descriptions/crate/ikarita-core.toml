@@ -14,6 +14,13 @@ at = 2026-12-25T10:38:00+09:00
 commit = "998f1a4732c8f3161d74b0bbddc9154dbb81d07a"
 code = "sha256:da8e240e8df52491"
 
+["module:ikarita-core::flow::pairs"]
+text = "Decides if the helpers of a picture stand in one or two columns, and gives the place of each one. Two columns are used only when the complete picture is then at least one tenth larger on the screen."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T21:35:33+09:00
+commit = "a5f9ce5e26e3be842a4986831b96b2a5a8c35fc7"
+code = "sha256:6eec8aa3f504c713"
+
 ["module:ikarita-core::flow::ways"]
 text = "Finds where a request comes in: the files that put addresses into an app that a program starts, each with its own URLs and the way in that it starts too."
 by = "claude-code/claude-opus-5-6"

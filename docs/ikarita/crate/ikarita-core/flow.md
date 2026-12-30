@@ -89,6 +89,6 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::flow::asks`](flow/asks.md) · Who asks whom in `src/` (33c, D834): from the steps of the requests, not from the `use` lines. · uses 2, used by 4
 - [module `ikarita-core::flow::browser`](flow/browser.md) · Finds the folders of scripts, styles and pictures that a request picture shows beside the pages. · uses 3, used by 1
 - [module `ikarita-core::flow::more`](flow/more.md) · The helpers that the picture has room for (33c): the ones that the most parts use, then `+N more`. · uses 3, used by 1
-- [module `ikarita-core::flow::pairs`](flow/pairs.md) · The two columns of the helpers (33c): the most used one is at the left, the next one at its right. · uses 3, used by 1
+- [module `ikarita-core::flow::pairs`](flow/pairs.md) · Decides if the helpers of a picture stand in one or two columns, and gives the place of each one. · uses 3, used by 1
 - [module `ikarita-core::flow::source`](flow/source.md) · The folder of the code of an App, and the box that holds each path in it: `src/`, or the folder of a module whose code is in several folders. · uses 1, used by 9
 - [module `ikarita-core::flow::texts`](flow/texts.md) · The words on the boxes of a flow (33c, "The form"). · uses 2, used by 6

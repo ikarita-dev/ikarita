@@ -12,6 +12,7 @@ mod gaps;
 mod helpers;
 mod module;
 mod one_file;
+mod pairs;
 mod services;
 mod ways;
 

@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::flow::pairs"
-description: "The two columns of the helpers (33c): the most used one is at the left, the next one at its right."
+description: "Decides if the helpers of a picture stand in one or two columns, and gives the place of each one."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/core/src/flow/pairs.rs`](../../../../../crates/core/src/flow/pairs.rs)
 
 ## What it does
+
+The description file:
+
+> Decides if the helpers of a picture stand in one or two columns, and gives the place of each one. Two columns are used only when the complete picture is then at least one tenth larger on the screen.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit a5f9ce5.
+
+The doc comment:
 
 > The two columns of the helpers (33c): the most used one is at the left,
 > the next one at its right.
