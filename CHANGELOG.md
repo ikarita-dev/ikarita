@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:05:33+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,29 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.62`
+
+New since `0.1.0-alpha.61`: **in the view Impact, a click on a box opens its card again.** Since `0.1.0-alpha.30`, a click on many
+boxes opened no card in some maps: 34 of the 45 boxes in one public Django app. This was so in maps that show an open folder
+with the path of a request. The page showed no reason.
+
+- **Each step of a way is true.** The card says how a change reaches a part, for example `server.py → store.py → db.py`. The open folder
+  and its box `other files` were one step before, so a way could stop, or have a step with no name. Now they are two.
+- **`other files` has its mark in Impact**, and the note no longer says that nothing uses a database when the folder uses it.
+
+**The helpers stand in two columns** in the first picture of a Rust, a Go or a Python app, when the picture gets at least one tenth
+larger. Before, they were one long column with much free width beside it, so each box was small. The most used helper is at the
+left, the next one at its right. In four of 20 public apps the picture is larger now, for example 107 % and not 82 %. The others stay as
+they are. The picture inside a folder, and the pictures for PHP, Ruby and TypeScript, do not change.
+
+**On a phone**, such a picture starts at the left side of its first box, with its name.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. No page of the map changes. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the
+team needs `0.1.0-alpha.62`. Your descriptions stay.
 
 ## `0.1.0-alpha.61`
 

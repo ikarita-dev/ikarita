@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.61
+cargo install ikarita --locked --version 0.1.0-alpha.62
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.61
+cargo binstall ikarita@0.1.0-alpha.62
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -149,21 +149,19 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.60`
+## New since `0.1.0-alpha.61`
 
-**Click an address in a card to follow it.** The address is the link now, and the button `Follow` is gone. The file below it is a
-quiet link, and a click on it opens the code.
+**In the view Impact, a click on a box opens its card again.** Since `0.1.0-alpha.30`, many boxes opened no card in maps that show
+an open folder with the path of a request.
 
-**On a phone,** the address and its file are easy to hit, and the text of a card no longer goes below its two buttons.
-
-**The version before, `0.1.0-alpha.60`,** follows a request in a Django app, and reads the tables of SQLAlchemy and SQLModel in a
-FastAPI app. [What the map shows for Python](https://ikarita.dev/docs/python).
+**The helpers stand in two columns** in the first picture of a Rust, a Go or a Python app, when this makes the picture clearly
+larger. On a phone, it starts with the name of its first box.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.61`. Your descriptions stay.
+of the team needs `0.1.0-alpha.62`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in
