@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T19:39:41+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -14,8 +14,11 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Published:** `0.1.0-alpha.58` (2026-12-30 09:38, run 52644108381), tag
-  `v0.1.0-alpha.58` on `921085363`. Fifteen crates on crates.io, the GitHub Release with
+- **New work is stopped since 2026-12-30.** The owner evaluates the work now. No new feature and no code for Flask starts before he
+  decides. Two branches wait for him, not merged: `docs/map-mockup` (the ideas of issue 26, with a mockup, I49) and
+  `docs/flask-plan` (the plan for Flask, I50). When work starts again, he wants to discuss the ideas first, before Flask.
+- **Published:** `0.1.0-alpha.61` (2026-12-30 19:34, run 52727026095), tag
+  `v0.1.0-alpha.61` on `6a1a91034`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
@@ -30,18 +33,16 @@ and the newest entries of the [log](/log.md).
 - **Not published, and it never will be:** `0.1.0-alpha.59` (eef5ae28a on `main`). Its page was under the limit (265 ms), but the
   control of the speed test failed (run 52658638701): 40 % more work showed as 8 % more time, so the measurement said nothing. The test
   now counts the work of the page and not its waits (D1169). `0.1.0-alpha.60` has all of it (D1170).
-- **Prepared, not published:** `0.1.0-alpha.60` on `release/0.1.0-alpha.60`: the path of a request in Django
+- **Published before it:** `0.1.0-alpha.60` (2026-12-30 17:52, run 52710191142), tag on `6e4eb0eb4`: the path of a request in Django
   ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168), and the tables of SQLAlchemy and SQLModel
   ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153). Step 3b (the middleware and the templates) is not built.
-- **Prepared, not published:** `0.1.0-alpha.61` on `release/0.1.0-alpha.61`: an address in a card is the link, and its file is a
-  quiet link (D1171). The owner asked for it and accepted it.
 - **The owner decided on 2026-12-30:** after `0.1.0-alpha.58`, `0.1.0-alpha.59`, Django in `0.1.0-alpha.60`, and a written plan for
-  Flask from a study of public apps, the work stops. No code for Flask and no other new feature. He looks at the work then.
+  Flask from a study of public apps, the work stops. `0.1.0-alpha.61` is one change that he asked for after it (D1171).
 - **On hold with the other features:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 408 free, a shared map 2 208, the page of the local server 7 466. The files
-  of the phone have 5 bytes free of 12 000. Make space
+  to a file with the button `Share` has 253 free, a shared map 2 053, the page of the local server 7 311. The files
+  of the phone have 4 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
   in the comment of a pull request (D1121 to D1124, I42), on `feat/comment-link`. Then comes the feedback of other engineers.
@@ -81,9 +82,9 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
-- **`0.1.0-alpha.61`** (prepared, not published): an address in a card is the link (D1171,
+- **`0.1.0-alpha.61`** (run 52727026095): an address in a card is the link (D1171,
   [12e](/spec/12e-page-card.md)). Snapshot 21, map data format 10.
-- **`0.1.0-alpha.60`** (prepared, not published): the path of a request in Django
+- **`0.1.0-alpha.60`** (run 52710191142): the path of a request in Django
   ([33m](/spec/33m-request-map-python-django.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.59`** (never published, D1170; all of it is in `0.1.0-alpha.60`): the tables of SQLAlchemy and SQLModel
   ([33l](/spec/33l-request-map-python-orm.md)). Snapshot 21, map data format 10.
