@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::classes"
-description: "The classes of the code with the ones above them: which one has a method, and which class an object of a base can have (33m)."
+description: "Gives the classes above and below each class of a Python app, so that a method is found where Python finds it."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/classes.rs`](../../../../../../crates/reader-python/src/request/django/classes.rs)
 
 ## What it does
+
+The description file:
+
+> Gives the classes above and below each class of a Python app, so that a method is found where Python finds it.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The classes of the code with the ones above them: which one has a method,
 > and which class an object of a base can have (33m).

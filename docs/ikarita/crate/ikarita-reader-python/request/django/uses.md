@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::uses"
-description: "What a function reads and writes with the models of Django (33m, D1156), and the methods that it runs."
+description: "Says what one function reads and writes with the models of Django, and which methods it runs."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/uses.rs`](../../../../../../crates/reader-python/src/request/django/uses.rs)
 
 ## What it does
+
+The description file:
+
+> Says what one function reads and writes with the models of Django, and which methods it runs.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > What a function reads and writes with the models of Django (33m, D1156),
 > and the methods that it runs.
@@ -54,14 +62,14 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-python::request::django::uses::gives`](uses/gives.md) · The values that a view gives to its form: `kwargs["timer"] = …` in `get_form_kwargs`. · uses 5, used by 0
 - [module `ikarita-reader-python::request::django::uses::held`](uses/held.md) · A form asks if the table has its row: `if self.instance.pk` (D1161). · uses 5, used by 0
 - [module `ikarita-reader-python::request::django::uses::holds`](uses/holds.md) · The lines of a function that a request does not run: they are for another action of the view, or only for a new row (D1159). · uses 5, used by 0
-- [module `ikarita-reader-python::request::django::uses::lookups`](uses/lookups.md) · The tables that a query joins: `filter(project__owner=user)`, `select_related("project")`. · uses 3, used by 0
+- [module `ikarita-reader-python::request::django::uses::lookups`](uses/lookups.md) · Finds the tables that a query of Django joins, from the names in filter, select_related and the others. · uses 3, used by 0
 - [module `ikarita-reader-python::request::django::uses::others`](uses/others.md) · The other rows of the row of a form: the tags of an item. · uses 3, used by 0
 
 ### Row 2
 
 - [module `ikarita-reader-python::request::django::uses::signed`](uses/signed.md) · The decorators of a view that ask who the user is: `@login_required`. · uses 3, used by 0
 - [module `ikarita-reader-python::request::django::uses::views`](uses/views.md) · What Django and its REST framework do by themselves in a view that is a class (33m, D1155): the methods that they call, and the rows that they read and write. · uses 7, used by 0
-- [module `ikarita-reader-python::request::django::uses::writes`](uses/writes.md) · The calls that change rows, and the functions of Django with a row. · uses 5, used by 0
+- [module `ikarita-reader-python::request::django::uses::writes`](uses/writes.md) · Finds the calls that change rows in a Django app: save, create, update, delete, a relation, a form and login. · uses 5, used by 0
 
 ### Row 3
 

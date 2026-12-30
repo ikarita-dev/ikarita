@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-30"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:40:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:23:33+09:00" }
 ---
 
 # Handoff — the state of 2026-12-30
@@ -29,8 +29,11 @@ and the newest entries of the [log](/log.md).
   test is not run again to get a green one (D1143). `0.1.0-alpha.57` has all of it.
 - **Prepared, not published:** `0.1.0-alpha.59` on `release/0.1.0-alpha.59` (with `feat/python-orm`): the tables of SQLAlchemy and
   SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1153).
-- **In work:** step 3 of Python, Django, on `feat/python-django`.
-- **Next:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
+- **Built, not in a release:** step 3 of Python, Django, on `feat/python-django` ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168).
+  It is for `0.1.0-alpha.60`. Step 3b (the middleware and the templates) is not built.
+- **The owner decided on 2026-12-30:** after `0.1.0-alpha.58`, `0.1.0-alpha.59`, Django in `0.1.0-alpha.60`, and a written plan for
+  Flask from a study of public apps, the work stops. No code for Flask and no other new feature. He looks at the work then.
+- **On hold with the other features:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
   plain TypeScript.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
   to a file with the button `Share` has 714 free, a shared map 2 514, the page of the local server 7 772. The files

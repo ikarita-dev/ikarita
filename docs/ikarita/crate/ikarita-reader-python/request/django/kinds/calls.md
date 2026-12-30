@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::kinds::calls"
-description: "What a call gives, and the function that it runs."
+description: "Says what a call gives in a Django app, and which function of the repository it runs."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/kinds/calls.rs`](../../../../../../../crates/reader-python/src/request/django/kinds/calls.rs)
 
 ## What it does
+
+The description file:
+
+> Says what a call gives in a Django app, and which function of the repository it runs.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > What a call gives, and the function that it runs.
 

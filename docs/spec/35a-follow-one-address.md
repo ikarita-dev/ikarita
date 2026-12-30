@@ -4,7 +4,7 @@ title: "ikarita v0 spec — follow one address"
 description: "How a person follows one address of an app: how to choose it, the first picture with only its way, the card in words, the facts and the data behind it, its limits, and the work."
 tags: [ikarita, spec, page, request, php]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:48:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:47:00+09:00" }
 ---
 
 The first picture shows how all requests move ([33a](/spec/33a-request-map.md)).
@@ -126,10 +126,12 @@ What the map does not follow
 
 - An address with `…` has one sentence below its title: `The map does not know the part of this
   address that it shows as “…”.` It is the same for each language (D1019).
+- The card names the code without the method: `FeedingDelete answers it.` The address above has the method.
 - The order is fixed: the routes, the code, reads, writes, queries with no
   known table, services, the page. It is the order of the kinds, not a promise
   about each line of code.
-- More than 6 tables stand in a list by folder (D902, 35b).
+- More than 6 tables stand in a list by folder (D902, 35b). It is the folder that makes the tables when their names start with it, as in
+  Django (D1164): `people/: people_badge`. The tables that no such folder makes are below `other tables`.
 - A file that only joins the routes of the address is in step 1 too (D901).
 - The tables of the function that answers are first, then the ones that the
   address names, then the most used.

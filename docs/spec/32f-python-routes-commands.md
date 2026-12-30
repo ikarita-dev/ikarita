@@ -4,7 +4,7 @@ title: "ikarita spec 32f — the Python reader, release B: routes, templates, co
 description: "How release B of the Python reader reads the routes of FastAPI (decorators, APIRouter, include_router), Flask (route, blueprints, add_url_rule, MethodView), Django (urls.py with include, class-based views) and the routers of Django REST framework into REST entry points on the function that answers, lists the templates that a view renders and the pages of Streamlit, the commands (project.scripts, manage.py, Click, Typer, Flask) and the tools of an MCP server; with the forms that give nothing. The sixth of eight files on the Python reader. A draft."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T06:03:05+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:25:27+09:00" }
 ---
 
 This file is the sixth of eight files on the Python reader (release B). It
@@ -88,7 +88,7 @@ beside the settings, and walks `urlpatterns`.
 | Form | Gives |
 | --- | --- |
 | `path("orders/<int:id>/", views.show)` | `ANY /orders/<int:id>/` |
-| `re_path(r"^orders/(?P<id>[0-9]+)/$", …)`, `url(…)` | `ANY /orders/<id>/`: `^` and `$` go, and a named group is `<name>`; the rest stays as written |
+| `re_path(r"^orders/(?P<id>[0-9]+)/$", …)`, `url(…)` | `ANY /orders/<id>/`: `^` and `$` go, and a named group is `<name>`; `…` for each other open part ([33m](/spec/33m-request-map-python-django.md), D1165) |
 | `OrderList.as_view()` | the class; when it declares `get`, `post`, … itself, one item for each; else `ANY` |
 | `include("orders.urls")`, `include(orders_urls)`, `include([ … ])`, `include((patterns, "app"))` | a prefix, and the walk goes there |
 | `urlpatterns += [ … ]`, `[ … ] + other`, `i18n_patterns(…)` | as Django; `i18n_patterns` puts `/<language>` before the path |

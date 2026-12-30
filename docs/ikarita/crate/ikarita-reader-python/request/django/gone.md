@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::gone"
-description: "The rows that Django removes or changes when a row goes: `on_delete`, the tables between two models, and `GenericRelation`."
+description: "Says which other rows go or change when Django removes a row: on_delete, the tables between two models, and generic relations."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/gone.rs`](../../../../../../crates/reader-python/src/request/django/gone.rs)
 
 ## What it does
+
+The description file:
+
+> Says which other rows go or change when Django removes a row: on_delete, the tables between two models, and generic relations.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The rows that Django removes or changes when a row goes: `on_delete`, the
 > tables between two models, and `GenericRelation`.

@@ -364,6 +364,111 @@ at = 2026-12-24T10:35:43+09:00
 commit = "904fc59cf0f76e825b7653ed89144b92d8ac39e7"
 code = "sha256:6b37310528c3d78f"
 
+["module:ikarita-reader-python::request::django"]
+text = "Follows a request through the code of a Django app: which models each function reads and writes, and which methods it runs. A method of a base gets the class of its caller."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:55+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:9fe46221573b6684"
+
+["module:ikarita-reader-python::request::django::classes"]
+text = "Gives the classes above and below each class of a Python app, so that a method is found where Python finds it."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:55+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:eece84b47705437b"
+
+["module:ikarita-reader-python::request::django::forms"]
+text = "Says which model a form or a serializer of Django has, and which of its methods the check of new data runs."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:56+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:5dc9b42ef57697c3"
+
+["module:ikarita-reader-python::request::django::gone"]
+text = "Says which other rows go or change when Django removes a row: on_delete, the tables between two models, and generic relations."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:56+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:92b239001de5652a"
+
+["module:ikarita-reader-python::request::django::kinds"]
+text = "Says what a value of the code is for Django: a row, a set of rows, a model, an object or the request."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:56+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:100de3966610f246"
+
+["module:ikarita-reader-python::request::django::kinds::calls"]
+text = "Says what a call gives in a Django app, and which function of the repository it runs."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:57+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:af266946985e0087"
+
+["module:ikarita-reader-python::request::django::kinds::fields"]
+text = "Says what a field of a value is in a Django app: a relation of a row, a manager, or a value that a class has."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:57+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:d586dd9ba694e40f"
+
+["module:ikarita-reader-python::request::django::kinds::given"]
+text = "Gives a parameter with no written type the type of its calls, when all calls agree."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:57+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:e6818e98957e8353"
+
+["module:ikarita-reader-python::request::django::models"]
+text = "Finds the models of Django: which class is a table, its name, and what a relation gives."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:57+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:aee3dbba93d3b0d9"
+
+["module:ikarita-reader-python::request::django::models::joins"]
+text = "Reads the fields of a Django model: columns, relations with their other side, managers, and the table as SQL."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:58+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:bc1bb2d87b7ae69d"
+
+["module:ikarita-reader-python::request::django::models::names"]
+text = "Gives the name of the app of a Django model, and finds the model that a text or a name of the code says."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:58+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:e0c691f66e264d2a"
+
+["module:ikarita-reader-python::request::django::signals"]
+text = "Finds the functions that Django runs when a row is saved or removed."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:58+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:524dd5c43ef11df2"
+
+["module:ikarita-reader-python::request::django::uses"]
+text = "Says what one function reads and writes with the models of Django, and which methods it runs."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:59+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:4f000174efcd98f8"
+
+["module:ikarita-reader-python::request::django::uses::lookups"]
+text = "Finds the tables that a query of Django joins, from the names in filter, select_related and the others."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:59+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:4ac9567aae3e245b"
+
+["module:ikarita-reader-python::request::django::uses::writes"]
+text = "Finds the calls that change rows in a Django app: save, create, update, delete, a relation, a form and login."
+by = "claude-code/claude-opus-5-6"
+at = 2026-12-30T06:36:59+09:00
+commit = "bb9bb7a10f9d7b0ad1dd35dce762da78c1c25308"
+code = "sha256:be625cf53ab64f2d"
+
 ["module:ikarita-reader-python::request::orm"]
 text = "Finds the classes of SQLAlchemy and SQLModel that make a table, so that the map shows the tables of an app with an ORM. It also names the table that an expression of the code means."
 by = "claude-code/claude-opus-5-6"

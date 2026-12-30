@@ -4,7 +4,7 @@ title: "ikarita spec 36b — what an address does now that it did not do before"
 description: "The card of a change says which addresses use another table, service or page, with one line for each difference, and which ones only have a changed function. The picture of an address has the signs. The name of a table opens a card with the place that makes it, the words of its author, the tables that a foreign key joins with it, its columns and a query to copy. What each language gives, what the map does not see, the data that never leaves the computer, the time and the tests."
 tags: [ikarita, spec, page, local-server, request]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T05:29:24+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:25:27+09:00" }
 ---
 
 The view Change says where an agent changed the code and why
@@ -85,6 +85,8 @@ an address. It opens a card under the line:
    `34 tables point to it:` with the first 4 and `+30 more`. A table that points
    to itself says `Points to itself` one time, and it is not in the count. A
    click on a name shows the card of that table in the same place.
+   **(D1166)** A table that only stands between two others says `It joins
+   documents_document and documents_tag`, and then no line about a comment.
 4. `Made in migrations/0001_books.sql:6`. A click opens the file at the line.
    When the table had another name there, the card says it.
 5. **(D969)** `Columns`: each column with its type, as the code writes it. The

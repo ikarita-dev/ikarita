@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::forms"
-description: "The forms of Django, the serializers of its REST framework and the filters of `django_filters`: the model of their `Meta`, their fields, and the methods that a check runs."
+description: "Says which model a form or a serializer of Django has, and which of its methods the check of new data runs."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/forms.rs`](../../../../../../crates/reader-python/src/request/django/forms.rs)
 
 ## What it does
+
+The description file:
+
+> Says which model a form or a serializer of Django has, and which of its methods the check of new data runs.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The forms of Django, the serializers of its REST framework and the filters
 > of `django_filters`: the model of their `Meta`, their fields, and the

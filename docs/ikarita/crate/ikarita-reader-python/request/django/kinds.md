@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::kinds"
-description: "What an expression is for Django (33m): a row, a set of rows, a class of a model, an object of a class, or a request."
+description: "Says what a value of the code is for Django: a row, a set of rows, a model, an object or the request."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/kinds.rs`](../../../../../../crates/reader-python/src/request/django/kinds.rs)
 
 ## What it does
+
+The description file:
+
+> Says what a value of the code is for Django: a row, a set of rows, a model, an object or the request.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > What an expression is for Django (33m): a row, a set of rows, a class of a
 > model, an object of a class, or a request.
@@ -97,8 +105,8 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-python::request::django::kinds::calls`](kinds/calls.md) · What a call gives, and the function that it runs. · uses 3, used by 0
-- [module `ikarita-reader-python::request::django::kinds::fields`](kinds/fields.md) · What a field of a value is: a relation of a row, a manager of a model, or a field of an object. · uses 3, used by 0
-- [module `ikarita-reader-python::request::django::kinds::given`](kinds/given.md) · The kind of a parameter: its written type, else what each caller gives. · uses 3, used by 0
+- [module `ikarita-reader-python::request::django::kinds::calls`](kinds/calls.md) · Says what a call gives in a Django app, and which function of the repository it runs. · uses 3, used by 0
+- [module `ikarita-reader-python::request::django::kinds::fields`](kinds/fields.md) · Says what a field of a value is in a Django app: a relation of a row, a manager, or a value that a class has. · uses 3, used by 0
+- [module `ikarita-reader-python::request::django::kinds::given`](kinds/given.md) · Gives a parameter with no written type the type of its calls, when all calls agree. · uses 3, used by 0
 - [module `ikarita-reader-python::request::django::kinds::views`](kinds/views.md) · The values that Django puts in a view, in a form and in a serializer: `self.object`, `self.get_queryset()`, the `serializer` of `perform_create`. · uses 3, used by 0
 - [module `ikarita-reader-python::request::django::kinds::written`](kinds/written.md) · The kind that a type of the code says: `QuerySet[Check]`, `type[Check]`. · uses 3, used by 0

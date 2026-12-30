@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::models"
-description: "The models of Django (33m, D1154): which class is a table, its name, and the relations between them."
+description: "Finds the models of Django: which class is a table, its name, and what a relation gives."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/models.rs`](../../../../../../crates/reader-python/src/request/django/models.rs)
 
 ## What it does
+
+The description file:
+
+> Finds the models of Django: which class is a table, its name, and what a relation gives.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The models of Django (33m, D1154): which class is a table, its name, and
 > the relations between them.
@@ -91,5 +99,5 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-python::request::django::models::bases`](models/bases.md) · The classes of the packages that make a class of an app a model (D1154). · uses 2, used by 0
-- [module `ikarita-reader-python::request::django::models::joins`](models/joins.md) · The fields of a model: its columns, its relations, the other side of each one, and its managers. · uses 4, used by 0
-- [module `ikarita-reader-python::request::django::models::names`](models/names.md) · The name of the app of a model, the class `Meta`, and the model that a name of the code or a text is. · uses 3, used by 0
+- [module `ikarita-reader-python::request::django::models::joins`](models/joins.md) · Reads the fields of a Django model: columns, relations with their other side, managers, and the table as SQL. · uses 4, used by 0
+- [module `ikarita-reader-python::request::django::models::names`](models/names.md) · Gives the name of the app of a Django model, and finds the model that a text or a name of the code says. · uses 3, used by 0

@@ -67,7 +67,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-reader-python::request::django`](request/django.md) · The path of a request through the code of a Django app (33m): what each function does with the models, and the methods that it runs. · uses 5, used by 3
+- [module `ikarita-reader-python::request::django`](request/django.md) · Follows a request through the code of a Django app: which models each function reads and writes, and which methods it runs. · uses 5, used by 3
 - [module `ikarita-reader-python::request::schema`](request/schema.md) · The tables that the repository makes, with the place of each one (33d, 36b). · uses 7, used by 1
 
 ### Row 4

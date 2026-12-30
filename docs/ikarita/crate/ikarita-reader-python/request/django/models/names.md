@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::models::names"
-description: "The name of the app of a model, the class `Meta`, and the model that a name of the code or a text is."
+description: "Gives the name of the app of a Django model, and finds the model that a text or a name of the code says."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/models/names.rs`](../../../../../../../crates/reader-python/src/request/django/models/names.rs)
 
 ## What it does
+
+The description file:
+
+> Gives the name of the app of a Django model, and finds the model that a text or a name of the code says.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a.
+
+The doc comment:
 
 > The name of the app of a model, the class `Meta`, and the model that a
 > name of the code or a text is.

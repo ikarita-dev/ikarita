@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::signals"
-description: "The functions that Django runs when a row is saved or removed: `@receiver` and `post_save.connect(…)`."
+description: "Finds the functions that Django runs when a row is saved or removed."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/signals.rs`](../../../../../../crates/reader-python/src/request/django/signals.rs)
 
 ## What it does
+
+The description file:
+
+> Finds the functions that Django runs when a row is saved or removed.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The functions that Django runs when a row is saved or removed: `@receiver`
 > and `post_save.connect(…)`.

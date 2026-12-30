@@ -128,9 +128,10 @@ hooks keep it current, and a CI job checks it. It also adds a short block to `AG
 | Rust: Axum | yes | yes | yes |
 | Go: net/http, chi, Gin, Echo, gorilla/mux | yes | yes | not yet |
 | Python: FastAPI | yes | yes | yes |
+| Python: Django | yes | yes | yes |
 | Another framework | no | no | no |
 
-With another framework, for example Django, Express or Nuxt, you get the folders, the
+With another framework, for example Flask, Express or Nuxt, you get the folders, the
 services, the databases, and the reason of each change. You do not get the URLs.
 ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 [All that each framework has](https://ikarita.dev/docs/frameworks).

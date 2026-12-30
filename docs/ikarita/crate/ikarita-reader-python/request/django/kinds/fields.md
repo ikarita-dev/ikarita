@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::kinds::fields"
-description: "What a field of a value is: a relation of a row, a manager of a model, or a field of an object."
+description: "Says what a field of a value is in a Django app: a relation of a row, a manager, or a value that a class has."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/kinds/fields.rs`](../../../../../../../crates/reader-python/src/request/django/kinds/fields.rs)
 
 ## What it does
+
+The description file:
+
+> Says what a field of a value is in a Django app: a relation of a row, a manager, or a value that a class has.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > What a field of a value is: a relation of a row, a manager of a model, or a
 > field of an object.

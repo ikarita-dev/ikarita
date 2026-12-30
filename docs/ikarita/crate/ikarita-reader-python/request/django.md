@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django"
-description: "The path of a request through the code of a Django app (33m): what each function does with the models, and the methods that it runs."
+description: "Follows a request through the code of a Django app: which models each function reads and writes, and which methods it runs."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django.rs`](../../../../../crates/reader-python/src/request/django.rs)
 
 ## What it does
+
+The description file:
+
+> Follows a request through the code of a Django app: which models each function reads and writes, and which methods it runs. A method of a base gets the class of its caller.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The path of a request through the code of a Django app (33m): what each
 > function does with the models, and the methods that it runs.
@@ -71,16 +79,16 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [module `ikarita-reader-python::request::django::forms`](django/forms.md) · The forms of Django, the serializers of its REST framework and the filters of `django_filters`: the model of their `Meta`, their fields, and the methods that a check runs. · uses 4, used by 0
-- [module `ikarita-reader-python::request::django::gone`](django/gone.md) · The rows that Django removes or changes when a row goes: `on_delete`, the tables between two models, and `GenericRelation`. · uses 3, used by 0
-- [module `ikarita-reader-python::request::django::uses`](django/uses.md) · What a function reads and writes with the models of Django (33m, D1156), and the methods that it runs. · uses 6, used by 0
+- [module `ikarita-reader-python::request::django::forms`](django/forms.md) · Says which model a form or a serializer of Django has, and which of its methods the check of new data runs. · uses 4, used by 0
+- [module `ikarita-reader-python::request::django::gone`](django/gone.md) · Says which other rows go or change when Django removes a row: on_delete, the tables between two models, and generic relations. · uses 3, used by 0
+- [module `ikarita-reader-python::request::django::uses`](django/uses.md) · Says what one function reads and writes with the models of Django, and which methods it runs. · uses 6, used by 0
 
 ### Row 2
 
-- [module `ikarita-reader-python::request::django::kinds`](django/kinds.md) · What an expression is for Django (33m): a row, a set of rows, a class of a model, an object of a class, or a request. · uses 4, used by 3
-- [module `ikarita-reader-python::request::django::signals`](django/signals.md) · The functions that Django runs when a row is saved or removed: `@receiver` and `post_save.connect(…)`. · uses 3, used by 1
+- [module `ikarita-reader-python::request::django::kinds`](django/kinds.md) · Says what a value of the code is for Django: a row, a set of rows, a model, an object or the request. · uses 4, used by 3
+- [module `ikarita-reader-python::request::django::signals`](django/signals.md) · Finds the functions that Django runs when a row is saved or removed. · uses 3, used by 1
 
 ### Row 3
 
-- [module `ikarita-reader-python::request::django::classes`](django/classes.md) · The classes of the code with the ones above them: which one has a method, and which class an object of a base can have (33m). · uses 2, used by 4
-- [module `ikarita-reader-python::request::django::models`](django/models.md) · The models of Django (33m, D1154): which class is a table, its name, and the relations between them. · uses 5, used by 2
+- [module `ikarita-reader-python::request::django::classes`](django/classes.md) · Gives the classes above and below each class of a Python app, so that a method is found where Python finds it. · uses 2, used by 4
+- [module `ikarita-reader-python::request::django::models`](django/models.md) · Finds the models of Django: which class is a table, its name, and what a relation gives. · uses 5, used by 2

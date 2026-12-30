@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::kinds::given"
-description: "The kind of a parameter: its written type, else what each caller gives."
+description: "Gives a parameter with no written type the type of its calls, when all calls agree."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/kinds/given.rs`](../../../../../../../crates/reader-python/src/request/django/kinds/given.rs)
 
 ## What it does
+
+The description file:
+
+> Gives a parameter with no written type the type of its calls, when all calls agree.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The kind of a parameter: its written type, else what each caller gives.
 

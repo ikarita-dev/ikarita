@@ -4,7 +4,7 @@ title: "ikarita spec 32a — the Python reader: releases, files, Apps, words"
 description: "How the Python reader of issue 10 finds its files and its Apps (a project with a pyproject.toml, a setup.py or a requirements.txt, a Django project, a folder of scripts with no manifest), what happens in a repository of another language, the label, the word, the outputs and the tags of an App, and the split into three small releases with the measures behind it. The first of eight files on the Python reader. Release A is built."
 tags: [ikarita, spec, python, issue-10]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T11:14:34+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:25:27+09:00" }
 ---
 
 This file is the first of eight files on the Python reader (issue 10).
@@ -88,7 +88,7 @@ manifests below, outside a skipped path.
 | `setup.py` | the fixed texts in the arguments of the call `setup(…)`: `name`, `description`, `install_requires`, `package_dir`, `entry_points`; a name with one fixed value in the file counts |
 | `requirements.txt`, the files that it names with `-r`, `Pipfile` | the names of the packages, their extras and versions |
 | `# /// script` in a code file (inline script metadata) | its `dependencies` |
-| `manage.py` | the fixed text of `DJANGO_SETTINGS_MODULE` |
+| `manage.py` | the fixed text of `DJANGO_SETTINGS_MODULE`, or an import of `django.core.management` |
 | `.env.example` | one word: the name of the database engine (32d) |
 
 - TOML goes through `toml_edit`, which three readers already use (16d).
@@ -114,7 +114,7 @@ each step sees only the folders that the steps before did not take.
 3. **A list of packages:** a folder with a `requirements.txt` or a
    `Pipfile`, when no folder of step 1 or 2 is at or above it.
 4. **A Django project with no manifest:** a folder whose `manage.py` has
-   `DJANGO_SETTINGS_MODULE`, with no folder of steps 1 to 3 at or above it.
+   `DJANGO_SETTINGS_MODULE` or imports `django.core.management`, with no folder of steps 1 to 3 at or above it.
 5. **Scripts:** with no manifest **of any language** at or above it, the
    highest folder that directly holds a code file (D612).
 6. **A program beside another language:** below a manifest of another
@@ -188,7 +188,7 @@ FastAPI for one adapter.
 
 | Sign | Word | Output |
 | --- | --- | --- |
-| a `manage.py` with `DJANGO_SETTINGS_MODULE` in the App | `Django project` | `website` |
+| a `manage.py` with `DJANGO_SETTINGS_MODULE` or an import of `django.core.management` in the App | `Django project` | `website` |
 | makes `FastAPI` | `FastAPI app` | `website` |
 | makes `Flask` | `Flask app` | `website` |
 | makes `FastMCP` or `MCPServer` (packages `mcp`, `fastmcp`) | `MCP server` | `binary` |

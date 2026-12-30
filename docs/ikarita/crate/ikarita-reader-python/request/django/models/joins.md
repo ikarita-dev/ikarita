@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::models::joins"
-description: "The fields of a model: its columns, its relations, the other side of each one, and its managers."
+description: "Reads the fields of a Django model: columns, relations with their other side, managers, and the table as SQL."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/models/joins.rs`](../../../../../../../crates/reader-python/src/request/django/models/joins.rs)
 
 ## What it does
+
+The description file:
+
+> Reads the fields of a Django model: columns, relations with their other side, managers, and the table as SQL.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The fields of a model: its columns, its relations, the other side of each
 > one, and its managers.

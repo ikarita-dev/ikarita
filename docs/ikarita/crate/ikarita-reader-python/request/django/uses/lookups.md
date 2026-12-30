@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::uses::lookups"
-description: "The tables that a query joins: `filter(project__owner=user)`, `select_related(\"project\")`."
+description: "Finds the tables that a query of Django joins, from the names in filter, select_related and the others."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/uses/lookups.rs`](../../../../../../../crates/reader-python/src/request/django/uses/lookups.rs)
 
 ## What it does
+
+The description file:
+
+> Finds the tables that a query of Django joins, from the names in filter, select_related and the others.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The tables that a query joins: `filter(project__owner=user)`,
 > `select_related("project")`.

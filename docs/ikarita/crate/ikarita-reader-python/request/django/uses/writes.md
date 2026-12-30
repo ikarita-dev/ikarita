@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-python::request::django::uses::writes"
-description: "The calls that change rows, and the functions of Django with a row."
+description: "Finds the calls that change rows in a Django app: save, create, update, delete, a relation, a form and login."
 x-ikarita-format: "1"
 ---
 
@@ -13,6 +13,14 @@ x-ikarita-format: "1"
 - Code: [`crates/reader-python/src/request/django/uses/writes.rs`](../../../../../../../crates/reader-python/src/request/django/uses/writes.rs)
 
 ## What it does
+
+The description file:
+
+> Finds the calls that change rows in a Django app: save, create, update, delete, a relation, a form and login.
+
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bb9bb7a. The code changed after this text.
+
+The doc comment:
 
 > The calls that change rows, and the functions of Django with a row.
 
