@@ -81,11 +81,35 @@
             "mark": "uses-direct"
           },
           {
+            "part": "dir:templates",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:smtp",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "dir:src",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "service:smtp",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:templates",
+            "to": "dir:assets",
+            "mark": "uses-indirect"
+          },
           {
             "from": "module:notice-board::assets",
             "to": "dir:assets",
@@ -141,6 +165,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "dir:templates",
             "to": "dir:assets",
@@ -207,6 +236,10 @@
           {
             "part": "dir:assets",
             "mark": "uses-direct"
+          },
+          {
+            "part": "dir:src",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [

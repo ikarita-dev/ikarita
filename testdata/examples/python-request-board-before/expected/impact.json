@@ -138,6 +138,11 @@
         ],
         "lines": [
           {
+            "from": "dir:board/src/board",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-file:board/src/board/db.py",
             "to": "database:sqlite",
             "mark": "uses-direct"
@@ -647,6 +652,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:reports",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
           {
             "from": "file:reports/other files",
             "to": "database:sqlite",

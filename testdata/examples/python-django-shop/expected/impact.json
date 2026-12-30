@@ -230,6 +230,21 @@
         ],
         "lines": [
           {
+            "from": "dir:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-folder:customers",
             "to": "database:postgresql",
             "mark": "uses-direct"

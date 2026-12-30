@@ -76,6 +76,11 @@ function framesOf({ open, boxes, lines }, parts) {
     .map(({ part }) => [part, ends.filter((name) => name !== part && isIn(parts, name, part))]).filter(([, names]) => names.length > 0));
 }
 
+// The lines and the start of a walk, where an open folder is not its box
+// `other files` (33c); `key` is the one of the line in the picture.
+const walkLines = (lines) => lines.map(({ from, to, walk }) => ({ from, to, ...walk, key: lineKey(from, to) }));
+const walkSeeds = (level, name) => [name, ...level.boxes.filter((place) => place.part === name).map((place) => place.walk)];
+
 // The depth of each part that the lines reach from the seeds, forward
 // (uses) or back (used by); without the seeds (07d). It does not go on from
 // a folder of `frames` (33i).
@@ -103,15 +108,16 @@ function walkFrom(seeds, lines, forward, frames) {
 function impactMarks(level, selected, parts) {
   const now = level.boxes;
   const frames = framesOf(level, parts);
+  const folder = level.flow && now.find((place) => place.look === 'frame' && place.text);
   let seeds;
   if (selected !== null && selected === level.open) {
-    seeds = [selected, ...insideBoxes(level).filter((place) => !level.request || place.band === 'code').map((place) => place.part)];
+    seeds = [selected, folder?.walk ?? selected, ...insideBoxes(level).filter((place) => !level.request || place.band === 'code').map((place) => place.part)];
   } else if (hasPlace(now, selected)) {
-    seeds = [selected, ...(frames.get(selected) || [])];
+    seeds = [...walkSeeds(level, selected), ...(frames.get(selected) || [])];
   } else {
     return null;
   }
-  const { lines } = level;
+  const lines = walkLines(level.lines);
   const uses = walkFrom(seeds, lines, true, frames);
   const usedBy = walkFrom(seeds, lines, false, frames);
   const boxes = new Map();
@@ -122,13 +128,13 @@ function impactMarks(level, selected, parts) {
     if (other?.direct && d > 1) continue;
     boxes.set(name, { uses: false, direct: d === 1 });
   }
-  // The boxes in the open folder `src/` have the marks, not the folder (33c).
-  const folder = level.flow && now.find((place) => place.look === 'frame' && place.text);
-  for (const all of folder ? [boxes, uses, usedBy] : []) all.delete(folder.part);
+  // The boxes in the open folder `src/` have the marks, and the folder only
+  // when no box in it has a direct one (33c). A way can go through it, so the
+  // walks keep it.
+  if (folder && insideBoxes(level).some((place) => place.look && boxes.get(place.part)?.direct)) boxes.delete(folder.walk);
   // A file has the mark of its folder, when the picture has a box for it.
-  const isBox = (name) => hasPlace(now, name);
   const stands = new Set([...frames].filter(([, names]) => names.some((name) => boxes.has(name))).map(([name]) => name));
-  for (const name of stands) if (frames.get(name).some((own) => boxes.has(own) && isBox(own))) for (const all of [boxes, uses, usedBy]) all.delete(name);
+  for (const name of stands) if (frames.get(name).some((own) => boxes.has(own) && hasPlace(now, own))) for (const all of [boxes, uses, usedBy]) all.delete(name);
   const inside = (name) => isIn(parts, name, selected);
   for (const name of boxes.keys()) if (inside(name)) boxes.delete(name);
   const own = new Set(seeds);
@@ -137,43 +143,31 @@ function impactMarks(level, selected, parts) {
     const both = (names) => names.has(line.from) && names.has(line.to);
     const from = own.has(line.from);
     const direct = from || own.has(line.to);
-    if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(lineKey(line.from, line.to), { uses: direct ? from : !both(usedBy), direct });
+    if (!both(own) && (direct || both(usedBy) || both(uses))) marks.set(line.key, { uses: direct ? from : !both(usedBy), direct });
   }
-  return { seeds: own, inside: (name) => inside(name) || stands.has(name), boxes, lines: marks, usedBy, uses, walked: lines };
+  return { seeds: own, inside: (name) => inside(name) || stands.has(name), boxes, lines: marks, usedBy, uses, walked: lines, folder, nameOf: (name) => (level.full || level).boxes.find((place) => place.walk === name)?.name ?? parts.get(name).label };
 }
 
 // The shortest ways from a marked box to the selected part: the names of
-// the boxes and the keys of the lines on them (12c).
-function wayTo(impact, name) {
-  const mark = impact.boxes.get(name);
+// the boxes and the keys of the lines on them, and the names on one of these
+// ways, in the direction of the lines "uses" (12c).
+function wayTo({ boxes: marks, uses, usedBy, seeds, walked }, name) {
+  const mark = marks.get(name);
+  const depth = mark?.uses ? uses : usedBy;
+  const at = (part) => (seeds.has(part) ? 0 : depth.get(part));
   const boxes = new Set([name]);
   const lines = new Set();
-  const depth = mark && (mark.uses ? impact.uses : impact.usedBy);
-  const at = (part) => (impact.seeds.has(part) ? 0 : depth.get(part));
+  const names = [name];
   for (const box of mark ? boxes : []) {
-    for (const line of impact.walked) {
+    for (const line of walked) {
       const [near, far] = mark.uses ? [line.from, line.to] : [line.to, line.from];
       if (far !== box || at(near) !== at(far) - 1) continue;
-      lines.add(lineKey(line.from, line.to));
+      lines.add(line.key);
       boxes.add(near);
+      if (names.at(-1) === box) names.push(near);
     }
   }
-  return { boxes, lines };
-}
-
-// One of these ways in words, in the direction of the lines "uses":
-// `A → B → C` (12c). `label` gives the label of a box.
-function wayWords(impact, name, label) {
-  const { uses } = impact.boxes.get(name);
-  const depth = uses ? impact.uses : impact.usedBy;
-  const way = [name];
-  for (let at = depth.get(name); at > 0; at -= 1) {
-    const last = way[way.length - 1];
-    const isNext = (part) => (at === 1 ? impact.seeds.has(part) : depth.get(part) === at - 1);
-    const line = impact.walked.find(({ from, to }) => (uses ? to === last && isNext(from) : from === last && isNext(to)));
-    way.push(uses ? line.from : line.to);
-  }
-  return (uses ? way.reverse() : way).map(label).join(' → ');
+  return { boxes, lines, names: mark?.uses ? names.reverse() : names };
 }
 
 // The word of an impact mark on a box: `▲ used by · direct`.
@@ -215,8 +209,7 @@ const SIGN_MARKS = { '+': 'new', '?': 'new', '~': 'changed', '-': 'removed' };
 function folderMark(view, marks) {
   if (marks.length === 0) return null;
   if (view === 'change') return { cls: 'm-changed', word: `${CHANGED_INSIDE} this folder`, sign: '~', light: true };
-  const usedBy = marks.some((mark) => mark.cls === 'i-usedby');
-  const uses = marks.some((mark) => mark.cls === 'i-uses');
+  const [usedBy, uses] = ['i-usedby', 'i-uses'].map((cls) => marks.some((mark) => mark.cls === cls));
   return {
     cls: usedBy ? 'i-usedby' : 'i-uses',
     word: `${[usedBy && USED_BY, uses && USES].filter(Boolean).join(', ')} · inside this folder`,
@@ -228,7 +221,7 @@ function folderMark(view, marks) {
 // The change mark of a quiet box: its own sign, or one below it (12c).
 function quietMark(node, nodes) {
   const own = SIGN_MARKS[node.sign];
-  if (own) return { ...CHANGE_MARKS[own], stale: false };
+  if (own) return CHANGE_MARKS[own];
   const below = (at) => at.children.map((key) => nodes.get(key)).some((child) => child.sign || below(child));
-  return below(node) ? { cls: 'm-changed', word: CHANGED_INSIDE, stale: false } : null;
+  return below(node) ? { cls: 'm-changed', word: CHANGED_INSIDE } : null;
 }

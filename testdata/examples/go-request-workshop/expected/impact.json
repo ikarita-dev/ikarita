@@ -41,6 +41,10 @@
         "part": "dir:web/templates",
         "boxes": [
           {
+            "part": "dir:.",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "static-folder:web/static",
             "mark": "uses-direct"
           }
@@ -67,6 +71,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:web/templates",
+            "mark": "uses-direct"
+          },
           {
             "from": "dir:web/templates",
             "to": "static-folder:web/static",
@@ -516,6 +525,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:web/templates",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "dir:web/templates",
             "to": "static-folder:web/static",

@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:48:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T21:14:31+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -141,6 +141,13 @@ helper, and a file that each folder uses but that asks nothing is one.
   or removed line (D1016): the list can then be longer.
   The view Impact shows them all when the selected part or a part with a
   direct relation to it is under `+N more`.
+- **The open folder in the view Impact** (D1172). The boxes in the folder have
+  the marks. The folder has a mark only when no box in it has a direct one: a
+  database that only the manifest names is used by the folder. The folder and
+  its box `other files` can be one part of the map, but they are two steps of
+  a way: what the folder uses is not what these files use. A way can go
+  through the folder, for example `web/ → Go packages → PostgreSQL`, and its
+  words then have the name of the folder.
 - A part that no request reaches is not a helper of a request (a command, a
   job, code that only a test uses). It is a small box too, with its reason:
   `program`, `library`, `command` or `no request`.

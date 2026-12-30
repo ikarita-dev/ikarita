@@ -233,7 +233,7 @@ function startMap(data) {
     showSelection(svg, state.sel, state.view !== 'impact');
     lightPart(svg, hovered, hovered !== null, impact);
     notices = (how.redraw ? notices : []).concat(how.notices || []);
-    showNote(note, data, change, state, notices, impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(models.plain.nodes.get(state.sel), world));
+    showNote(note, data, change, state, notices, impact, state.sel === null ? '' : drawn.get(state.sel).label, impact && drawn.get(state.sel)?.quiet && routeCount(drawn.get(state.sel).quiet, world));
     tree.show({ ...state });
     showPath(byId('path'), data, parts, state.open, top, pathActions, level && !how.first);
     if (follow !== null) showWay(how.keyboard);

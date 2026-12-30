@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the core: the impact"
 description: "Specifies the impact of a selected part: the graph, the seeds, the walk, the marks of the boxes and the lines, the open part as the selected part, where the walk runs, and the tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-5", at: "2026-12-28T09:05:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T21:14:31+09:00" }
 ---
 
 This file specifies the impact view: which boxes and lines get the marks
@@ -31,8 +31,8 @@ part) has no impact: no box and no line gets an impact mark.
 - When the selected part is a box of the level (inside or outside), the
   seeds are that one part.
 - When the selected part is the open part, the seeds are the parts of now
-  of the level (the boxes of the bands `code` and `store`). They count as
-  one part.
+  of the level (the boxes of the bands `code` and `store`), and the open
+  folder of the picture of a request (33c). They count as one part.
 
 - In the picture of an open folder, a selected folder that stands for files
   with their own lines starts with these files too
@@ -62,6 +62,10 @@ in both results (a cycle of relations) gets one mark:
    the parts that can break when the selected part changes (D47).
 
 The seeds get no impact mark. The selected box has the selected look.
+
+The open folder of the picture of a request has its mark only when no box in
+it has a direct one ([33c](/spec/33c-request-map-rust.md), D1172). The walk
+always keeps the folder, also without a mark, because a way can go through it.
 
 # The picture of the marks
 

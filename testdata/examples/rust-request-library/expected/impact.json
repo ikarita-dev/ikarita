@@ -266,6 +266,10 @@
           {
             "part": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "part": "dir:src",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -285,6 +289,10 @@
         "part": "crate:library-desk",
         "boxes": [
           {
+            "part": "crate:ledger",
+            "mark": "uses-direct"
+          },
+          {
             "part": "database:postgresql",
             "mark": "uses-direct"
           },
@@ -294,6 +302,26 @@
           }
         ],
         "lines": [
+          {
+            "from": "crate:ledger",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:src",
+            "to": "crate:ledger",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "uses-direct"
+          },
           {
             "from": "dir:templates",
             "to": "static-folder:static",
@@ -393,6 +421,11 @@
             "from": "crate:ledger",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:src",
+            "to": "crate:ledger",
+            "mark": "used-by-indirect"
           },
           {
             "from": "dir:src",
@@ -622,6 +655,10 @@
       {
         "part": "dir:templates",
         "boxes": [
+          {
+            "part": "dir:src",
+            "mark": "used-by-direct"
+          },
           {
             "part": "static-folder:static",
             "mark": "uses-direct"
@@ -2733,6 +2770,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:src",
+            "to": "dir:templates",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "dir:templates",
             "to": "static-folder:static",

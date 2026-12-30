@@ -451,6 +451,26 @@
         ],
         "lines": [
           {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-notify",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "crate:shop-store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/shop-api/src",
+            "to": "r2:shop-files",
+            "mark": "uses-direct"
+          },
+          {
             "from": "file:crates/shop-api/src/lib.rs",
             "to": "r2:shop-files",
             "mark": "uses-direct"

@@ -267,6 +267,11 @@
           },
           {
             "from": "js-app:frontend",
+            "to": "dir:backend/app",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "js-app:frontend",
             "to": "python-folder:backend/app/api",
             "mark": "used-by-indirect"
           },
@@ -363,6 +368,11 @@
         ],
         "lines": [
           {
+            "from": "dir:backend/app",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "js-app:frontend",
             "to": "dir:backend/app",
             "mark": "uses-direct"
@@ -417,6 +427,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:backend/app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:frontend",
+            "to": "dir:backend/app",
+            "mark": "used-by-direct"
+          },
           {
             "from": "js-app:frontend",
             "to": "python-folder:backend/app/api",

@@ -28,7 +28,7 @@ function neighboursOf(part, { levels, relations, parts, top }) {
   const items = (mine, other) => lines.filter((item) => item[mine] === part.name && !frames.has(item[other]))
     .map((item) => ({ part: item[other], line: item, direct: directOf(item, relations), reads: folderReads(item, parts, relations) }))
     .sort((a, b) => codeOrder(a.part, b.part));
-  const indirect = (forward) => [...walkFrom([part.name], lines, forward, frames)].filter(([name, depth]) => depth > 1 && !frames.has(name) && !isIn(parts, name, part.name)).length;
+  const indirect = (forward) => [...walkFrom(level ? walkSeeds(level, part.name) : [], walkLines(lines), forward, frames)].filter(([name, depth]) => depth > 1 && parts.has(name) && !frames.has(name) && !isIn(parts, name, part.name)).length;
   return { uses: items('from', 'to'), usedBy: items('to', 'from'), indirectUses: indirect(true), indirectUsedBy: indirect(false) };
 }
 

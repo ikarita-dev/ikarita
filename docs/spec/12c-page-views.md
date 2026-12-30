@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the views and the marks"
 description: "Specifies the three views of the interactive page, each mark with its colour on ink and on paper, its sign, its word and its border, the marks on boxes, on lines and in the tree, the summary of the change view, the impact view and its sentence, the legend panel and the legend of each view, and the rule of contrast."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T21:11:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T21:14:31+09:00" }
 ---
 
 This file specifies what each view of the interactive page shows, and how
@@ -211,7 +211,9 @@ The lines of the ways take the colour of their mark, 2.4 points, strength
 show with it. An indirect box says one of these ways in words, after the
 word of its mark in the tooltip and the aria label, in the direction of
 "uses": `▲ used by · indirect: AudiosTable.php → SentencesTable.php →
-TagsTable.php`. A tap on a touch screen selects a box, so it shows the
+TagsTable.php`. The words and the lines come from one walk, and each step is
+a line of the map (D1172). A step with no box has its name too: a helper
+under `+N more`, or the open folder. A tap on a touch screen selects a box, so it shows the
 lines of that box and not its way.
 
 - Each line with no mark has the strength 0.2 (D145). Each box that is not a

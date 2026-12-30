@@ -41,6 +41,10 @@
         "part": "dir:pages",
         "boxes": [
           {
+            "part": "dir:.",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "static-folder:static",
             "mark": "uses-direct"
           }
@@ -84,6 +88,11 @@
         ],
         "lines": [
           {
+            "from": "dir:.",
+            "to": "dir:pages",
+            "mark": "uses-direct"
+          },
+          {
             "from": "dir:pages",
             "to": "static-folder:static",
             "mark": "used-by-direct"
@@ -113,6 +122,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:.",
+            "to": "dir:pages",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "dir:pages",
             "to": "static-folder:static",

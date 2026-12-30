@@ -242,6 +242,11 @@
         ],
         "lines": [
           {
+            "from": "dir:library",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-file:library/base.py",
             "to": "database:sqlite",
             "mark": "uses-direct"
@@ -1127,6 +1132,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "dir:stock",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
           {
             "from": "file:stock/other files",
             "to": "database:sqlite",

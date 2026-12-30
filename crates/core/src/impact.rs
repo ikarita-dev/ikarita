@@ -108,14 +108,17 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
             (!inside.is_empty()).then_some((at, inside))
         })
         .collect();
+    // The open folder `src/` around the boxes of a flow (33c).
+    let folder = level.flow.as_ref().map(|flow| folder_box(&flow.source));
     let seeds: Vec<usize> = if level.open.as_ref() == Some(selected) {
         // The parts of now of the level: the bands code and store. In a flow,
-        // also the files of the App with no part (33c).
+        // also the files of the App with no part, and the open folder (33c).
         let flow = level.flow.iter().flat_map(|flow| &flow.boxes);
         level
             .parts
             .iter()
             .chain(flow.filter(|own| !own.removed).map(|own| &own.part))
+            .chain(folder.as_ref())
             .filter_map(|part| graph.number.get(part).copied())
             .collect()
     } else {
@@ -137,9 +140,13 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
     let used_by = graph.depths(&seeds, true, &stops);
     let seed: HashSet<usize> = seeds.iter().copied().collect();
     let result = |depth: Option<usize>| depth.filter(|depth| *depth > 0);
-    // The boxes in the open folder `src/` have the marks, not the folder (33c).
-    let folder = level.flow.as_ref().map(|flow| folder_box(&flow.source));
+    let direct = |at: usize| uses[at] == Some(1) || used_by[at] == Some(1);
+    // The boxes in the open folder have the marks, and the folder only when no
+    // box in it has a direct one (33c).
+    let inner = level.flow.iter().flat_map(|flow| &flow.boxes);
+    let mut inner = inner.filter_map(|own| graph.number.get(&own.part));
     let folder = folder.and_then(|name| graph.number.get(&name).copied());
+    let folder = folder.filter(|_| inner.any(|&at| direct(at)));
     // A box in a folder that shows its files has the mark, not the folder.
     let stands_for = |at: usize| {
         frames.get(&at).is_some_and(|inside| {
@@ -162,7 +169,8 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
         };
         impact.boxes.push(((*name).clone(), mark));
     }
-    let is_marked = |at: usize| !seed.contains(&at) && folder != Some(at) && !stands_for(at);
+    // A way can go through the open folder, so its lines have the mark.
+    let is_marked = |at: usize| !seed.contains(&at) && !stands_for(at);
     let in_uses = |at: usize| is_marked(at) && uses[at].is_some();
     let in_used_by = |at: usize| is_marked(at) && used_by[at].is_some();
     // A line to a part with no box has no drawing.

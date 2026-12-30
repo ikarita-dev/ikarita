@@ -116,7 +116,12 @@
     "selected": [
       {
         "part": "content-folder:data",
-        "boxes": [],
+        "boxes": [
+          {
+            "part": "dir:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
         "lines": [
           {
             "from": "dir:herbarium",
@@ -127,7 +132,12 @@
       },
       {
         "part": "content-folder:herbarium/prompts",
-        "boxes": [],
+        "boxes": [
+          {
+            "part": "dir:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
         "lines": [
           {
             "from": "dir:herbarium",
@@ -138,7 +148,12 @@
       },
       {
         "part": "content-folder:models",
-        "boxes": [],
+        "boxes": [
+          {
+            "part": "dir:herbarium",
+            "mark": "used-by-direct"
+          }
+        ],
         "lines": [
           {
             "from": "dir:herbarium",
@@ -194,11 +209,43 @@
         "part": "python-app:.",
         "boxes": [
           {
+            "part": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:openai",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "dir:herbarium",
+            "to": "content-folder:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:herbarium",
+            "to": "content-folder:herbarium/prompts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:herbarium",
+            "to": "content-folder:models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:herbarium",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
           {
             "from": "python-file:herbarium/stories.py",
             "to": "service:openai",

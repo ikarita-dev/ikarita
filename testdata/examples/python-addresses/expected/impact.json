@@ -322,6 +322,16 @@
         ],
         "lines": [
           {
+            "from": "dir:web/postcards",
+            "to": "python-app:cropper",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:web/postcards",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-file:web/postcards/pictures.py",
             "to": "python-app:cropper",
             "mark": "uses-direct"

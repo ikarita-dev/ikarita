@@ -179,6 +179,16 @@
         ],
         "lines": [
           {
+            "from": "dir:crates/app/src",
+            "to": "crate:data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:crates/app/src",
+            "to": "d1:app-db",
+            "mark": "uses-direct"
+          },
+          {
             "from": "file:crates/app/src/lib.rs",
             "to": "d1:app-db",
             "mark": "uses-direct"

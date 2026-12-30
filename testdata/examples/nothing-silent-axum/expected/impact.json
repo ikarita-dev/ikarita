@@ -49,6 +49,11 @@
         ],
         "lines": [
           {
+            "from": "dir:api/src",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "from": "file:api/src/main.rs",
             "to": "database:postgresql",
             "mark": "uses-direct"

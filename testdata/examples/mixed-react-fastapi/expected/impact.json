@@ -294,6 +294,11 @@
         "lines": [
           {
             "from": "js-app:frontend",
+            "to": "dir:backend/market",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:frontend",
             "to": "python-folder:backend/market/routers",
             "mark": "used-by-direct"
           }

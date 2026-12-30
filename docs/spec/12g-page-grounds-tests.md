@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the grounds, the look and the 
 description: "Specifies the two grounds of the interactive page with each colour token of ink and of paper, how the page starts on the kept ground with no flash, the content policy of the local page, the fonts, the look, the size and the speed of the page, and the automatic check of the page."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T21:14:31+09:00" }
 ---
 
 This file specifies the colours of the two grounds of the interactive
@@ -332,6 +332,10 @@ and view. For each combination it checks:
    `expected/impact.json` of each example
    ([The core: the impact](/spec/07d-core-impact.md)). The core crate has
    this reference implementation of the walk only for the tests.
+9. A click on each box selects it and opens its card, with no error of the
+   script, on the map of each example (`impact-each-box.spec.js`, D1172). On
+   a picture with an open folder, this is done in the three views, and each
+   step of each way in words is a line of the map.
 
 ## Other tests of the page
 

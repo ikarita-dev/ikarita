@@ -99,7 +99,7 @@ function paintChange(svg, marks, frame, parts, relations) {
   clearMarks(svg);
   for (const box of nodes(svg, '.box')) {
     const mark = box.matches('.open-part') ? marks.open : marks.boxes.get(box.dataset.part);
-    if (mark) markBox(box, { classes: [mark.cls], word: mark.word, stale: mark.stale });
+    if (mark) markBox(box, { ...mark, classes: [mark.cls] });
   }
   const marked = [];
   for (const line of nodes(svg, '.line')) {
@@ -121,16 +121,15 @@ function paintImpact(svg, impact) {
   if (impact === null) return;
   flag(svg, 'has-focus');
   const classes = (mark) => [mark.uses ? 'i-uses' : 'i-usedby', mark.direct ? 'direct' : 'indirect'];
-  const labels = new Map(nodes(svg, '.box').map((box) => [box.dataset.part, (pick(box, '.label') || box).textContent]));
   for (const box of nodes(svg, '.box:not(.open-part)')) {
     const name = box.dataset.part;
-    const mark = impact.boxes.get(name);
+    const mark = impact.boxes.get(impact.folder?.part === name && box.matches('.open-folder') ? impact.folder.walk : name);
     if (mark) {
       markBox(box, {
         classes: classes(mark),
         word: impactWord(mark),
         quiet: !mark.direct,
-        way: !mark.direct && wayWords(impact, name, (part) => labels.get(part)),
+        way: !mark.direct && wayTo(impact, name).names.map(impact.nameOf).join(' → '),
       });
     } else if (!impact.inside(name)) {
       flag(box, 'dim');
@@ -160,17 +159,18 @@ function changeSummary(data, levelChange) {
 }
 
 // The sentence of the impact view (12c, D187).
-function impactLine(label, { usedBy, uses, inside }, routes) {
+function impactLine(label, { usedBy, uses, inside, boxes, folder }, routes) {
   const sign = (cls, text) => span(`impact-sign ${cls}`, text, UNSAID);
   const name = strong(label);
   const [users, needs] = [usedBy, uses].map((walk) => {
-    const depths = [...walk].filter(([name]) => !inside(name)).map(([, depth]) => depth);
+    const depths = [...walk].filter(([name]) => boxes.has(name) && !inside(name)).map(([, depth]) => depth);
     const direct = depths.filter((depth) => depth === 1).length;
     return { direct, more: depths.length - direct };
   });
   return span('impact-line', [
-    users.direct ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
-      // The routes reach a file of templates or SQL, and no part does.
+    users.direct && !(routes && boxes.has(folder?.walk)) ? [sign('i-usedby', '▲'), ' If you change ', name, `, ${plural(users.direct, 'part that uses it', 'parts that use it')} may break${users.more ? `, and ${users.more} more through them` : ''}.`]
+      // The routes reach a file of templates or SQL, and no part does, or only
+      // the open folder.
       : routes ? [sign('i-usedby', '▲'), ` ${routes.replace(/approximate$/, '$& routes')} can use a file of `, name, '.'] : ['Nothing in this picture uses ', name, '.'],
     needs.direct ? [' ', sign('i-uses', '▼'), ` It uses ${plural(needs.direct, 'part')}.`] : ' It uses no other part in this picture.',
   ]);

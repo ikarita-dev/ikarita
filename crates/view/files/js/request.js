@@ -116,12 +116,18 @@ function nameFrames(folders, levels, { nodes, paths }) {
   const boxes = new Set(folders.map((folder) => folder.name));
   const named = (name) => (name === 'dir:.' ? open : name.startsWith('file:') ? `/${name.slice(5)}`
     : name.startsWith('dir:') && !boxes.has(name) ? nodes.get(paths.get(name.slice(4)))?.key ?? name : name);
-  for (const level of levels) for (const places of picturesOf(level)) {
+  for (const level of levels) {
     open = level.open;
-    for (const place of places.boxes) place.part = named(place.part);
-    if (!places.flow) continue;
-    for (const row of places.rows || []) row.part = named(row.part);
-    for (const line of places.lines) Object.assign(line, { from: named(line.from), to: named(line.to) });
+    const own = new Set(picturesOf(level).flatMap((places) => places.boxes).map((place) => place.part));
+    // The folder and its box `other files` can be one part. A way does not
+    // go from the one to the other, so they stay two for the walk (33c).
+    const apart = (name) => (own.has(named(name)) ? name : named(name));
+    for (const places of picturesOf(level)) {
+      for (const place of places.boxes) Object.assign(place, { walk: apart(place.part), part: named(place.part) });
+      if (!places.flow) continue;
+      for (const row of places.rows || []) row.part = named(row.part);
+      for (const line of places.lines) Object.assign(line, { walk: { from: apart(line.from), to: apart(line.to) }, from: named(line.from), to: named(line.to) });
+    }
   }
 }
 
