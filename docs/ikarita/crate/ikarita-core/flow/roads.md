@@ -27,14 +27,14 @@ None.
 - [module `ikarita-core::flow::layout`](layout.md) · approximate · `use` line · [`crates/core/src/flow/roads.rs:8`](../../../../../crates/core/src/flow/roads.rs#L8)
 - [module `ikarita-core::request`](../request.md) · approximate · `use` line · [`crates/core/src/flow/roads.rs:9`](../../../../../crates/core/src/flow/roads.rs#L9)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::flow::lines`](lines.md) · approximate · `use` line · [`crates/core/src/flow/lines.rs:7`](../../../../../crates/core/src/flow/lines.rs#L7)
 - [module `ikarita-core::flow::places`](places.md) · approximate · `use` line, path in the code · [`crates/core/src/flow/places.rs:6`](../../../../../crates/core/src/flow/places.rs#L6)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Neighbours
 

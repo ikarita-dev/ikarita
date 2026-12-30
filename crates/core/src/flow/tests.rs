@@ -16,6 +16,7 @@ mod services;
 mod ways;
 
 use super::layout::{HIGHEST, height, sizes};
+use super::pairs::Pairs;
 use super::texts::for_whom;
 use super::{Column, Flow, FlowBox, flows};
 use crate::build::CoreMap;
@@ -255,11 +256,11 @@ fn a_high_column_keeps_each_box() {
     let count = |sizes: &[Option<usize>], own: Option<usize>| {
         sizes.iter().filter(|size| **size == own).count()
     };
-    let few = sizes(&[&item; 4]);
+    let few = sizes(&[&item; 4], &Pairs::new(&[&item; 4], 0, false));
     assert_eq!(count(&few, Some(3)), 4);
-    let more = sizes(&[&item; 8]);
+    let more = sizes(&[&item; 8], &Pairs::new(&[&item; 8], 0, false));
     assert_eq!((count(&more, Some(2)), count(&more, None)), (8, 0));
-    let many = sizes(&[&item; 14]);
+    let many = sizes(&[&item; 14], &Pairs::new(&[&item; 14], 0, false));
     assert_eq!(many.len(), 14);
     assert!(count(&many, None) > 0);
     let high: i32 = many.iter().map(|own| own.map_or(28, height) + 8).sum();

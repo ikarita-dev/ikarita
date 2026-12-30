@@ -2,6 +2,8 @@
 //! the pages with the files for the browser at the right, the quiet boxes,
 //! and the stores and the services below.
 
+use super::pairs::Pairs;
+use super::source::OTHERS;
 use super::texts::ROOM;
 use super::{Column, FlowBox, FlowPicture};
 use crate::levels::{LevelPicture, PictureBox};
@@ -46,6 +48,8 @@ pub(super) struct Placed<'a> {
     /// `None` for a small box.
     pub lines: Option<&'a [String]>,
     pub is_last: bool,
+    /// The lane right of a helper that has another one beside it.
+    pub beside: Option<i32>,
 }
 
 /// The right side of a column, and the lane beside it.
@@ -78,16 +82,15 @@ pub(super) fn height(lines: usize) -> i32 {
 /// The boxes of a column, each with the number of its lines or as a small
 /// one. When the column is too high, the last lines go first, then the
 /// boxes with the least to say get small.
-pub(super) fn sizes(items: &[&FlowBox]) -> Vec<Option<usize>> {
+pub(super) fn sizes(items: &[&FlowBox], pairs: &Pairs) -> Vec<Option<usize>> {
     let is_small = |item: &&FlowBox| item.column == Column::Helper || item.removed;
     let mut sizes: Vec<Option<usize>> = items
         .iter()
         .map(|item| (!is_small(item)).then_some(item.lines.len()))
         .collect();
     let high = |sizes: &[Option<usize>]| -> i32 {
-        sizes
-            .iter()
-            .map(|own| own.map_or(SMALL, height) + GAP)
+        let rows = (0..sizes.len()).filter(|at| !pairs.is_right(*at));
+        rows.map(|at| sizes[at].map_or(SMALL, height) + GAP)
             .sum::<i32>()
             - GAP
     };
@@ -156,7 +159,12 @@ fn path_width(picture: &LevelPicture) -> i32 {
 }
 
 impl<'a> Layout<'a> {
-    pub(super) fn new(picture: &'a LevelPicture, flow: &'a FlowPicture, all: bool) -> Self {
+    pub(super) fn with(
+        picture: &'a LevelPicture,
+        flow: &'a FlowPicture,
+        all: bool,
+        pairs: bool,
+    ) -> Self {
         let source = Rect {
             x: LEFT + PAD,
             y: TOP + HEAD,
@@ -180,7 +188,7 @@ impl<'a> Layout<'a> {
             quiet: Vec::new(),
             outside: Vec::new(),
         };
-        let mut bottom = layout.columns(flow, all);
+        let mut bottom = layout.columns(flow, all, pairs);
         layout.source.width =
             layout.columns.last().map_or(0, |last| last.right) + LAST_GAP - source.x;
         let mut right = layout.source.right();
@@ -241,7 +249,7 @@ impl<'a> Layout<'a> {
     }
 
     /// Places the columns of `src/`; gives the y below them.
-    fn columns(&mut self, flow: &'a FlowPicture, all: bool) -> i32 {
+    fn columns(&mut self, flow: &'a FlowPicture, all: bool, pairs: bool) -> i32 {
         let top = self.source.y + HEAD;
         let mut columns: [Vec<&FlowBox>; 3] = Default::default();
         let is_shown =
@@ -264,6 +272,7 @@ impl<'a> Layout<'a> {
                 } else {
                     0
                 }),
+                item.name == OTHERS,
                 std::cmp::Reverse(item.users()),
                 item.name.as_str(),
             )
@@ -275,7 +284,9 @@ impl<'a> Layout<'a> {
         let mut bottom = top;
         let has_answers = !columns[1].is_empty();
         for (at, items) in columns.iter().enumerate() {
-            let width = width(items, if at == 0 { 192 } else { 228 });
+            let least = if at == 0 { 192 } else { 228 };
+            let pairs = Pairs::new(items, least, pairs);
+            let width = pairs.width;
             let gap = if at == 0 && has_answers {
                 RUNS_GAP
             } else {
@@ -289,7 +300,7 @@ impl<'a> Layout<'a> {
             }
             let mut y = top;
             let count = items.len();
-            for (number, (item, size)) in items.iter().zip(sizes(items)).enumerate() {
+            for (number, (item, size)) in items.iter().zip(sizes(items, &pairs)).enumerate() {
                 if item.column == Column::Helper && number > 0 && self.caption.is_none() {
                     self.caption = Some((x, y + CAPTION - 14));
                     y += CAPTION - GAP + 6;
@@ -298,16 +309,14 @@ impl<'a> Layout<'a> {
                 self.boxes.push(Placed {
                     item,
                     column: at,
-                    rect: Rect {
-                        x,
-                        y,
-                        width,
-                        height: high,
-                    },
+                    rect: pairs.rect(number, x, y, high),
                     lines: size.map(|size| &item.lines[..size]),
                     is_last: number + 1 == count,
+                    beside: pairs.beside(number, x),
                 });
-                y += high + GAP;
+                if number + 1 == count || !pairs.is_right(number + 1) {
+                    y += high + GAP;
+                }
             }
             if at == 0 && flow.more_helpers.count > 0 {
                 let height = ROW;
@@ -333,15 +342,6 @@ impl<'a> Layout<'a> {
             column.lane = end + LAST_GAP / 2;
         }
         bottom
-    }
-
-    pub(super) fn size(&self) -> (i32, i32) {
-        let low = self.outside.iter().map(|(_, rect, _)| rect.bottom()).max();
-        let wide = self.outside.iter().map(|(_, rect, _)| rect.right()).max();
-        (
-            wide.unwrap_or(0).max(self.frame.right()) + MARGIN,
-            low.unwrap_or(0).max(self.frame.bottom()) + MARGIN,
-        )
     }
 }
 

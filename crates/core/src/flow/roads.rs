@@ -105,6 +105,16 @@ impl<'l, 'a> Roads<'l, 'a> {
         }
     }
 
+    /// From the right side of a box to its lane at `x`: from a helper at the
+    /// left, over the one beside it.
+    fn side(a: &Placed, y: i32, x: i32) -> Road {
+        let right = a.rect.right();
+        match a.beside {
+            None => vec![(right, y), (x, y)],
+            Some(gap) => vec![(right, y), (gap, y), (gap, a.rect.y - 4), (x, a.rect.y - 4)],
+        }
+    }
+
     /// The free lane at the bottom of `src/`.
     fn channel(&self) -> i32 {
         self.layout.source.bottom() - 6
@@ -114,7 +124,7 @@ impl<'l, 'a> Roads<'l, 'a> {
         let lane = |column: usize| self.layout.columns[column].lane;
         let (y, end) = (out(a), into(b));
         if a.column < b.column {
-            let mut road = vec![(a.rect.right(), y), (lane(a.column), y)];
+            let mut road = Self::side(a, y, lane(a.column));
             if lane(b.column - 1) != lane(a.column) {
                 road.push((lane(a.column), self.channel()));
                 road.push((lane(b.column - 1), self.channel()));
@@ -124,14 +134,14 @@ impl<'l, 'a> Roads<'l, 'a> {
         }
         if a.column == b.column {
             let x = lane(a.column);
-            return vec![(a.rect.right(), y), (x, y), (x, end), (b.rect.right(), end)];
+            return [Self::side(a, y, x), reversed(Self::side(b, end, x))].concat();
         }
         let mut road = vec![(a.rect.x, y), (lane(a.column - 1), y)];
         if lane(b.column) != lane(a.column - 1) {
             road.push((lane(a.column - 1), self.channel()));
             road.push((lane(b.column), self.channel()));
         }
-        road.extend([(lane(b.column), end), (b.rect.right(), end)]);
+        road.extend(reversed(Self::side(b, end, lane(b.column))));
         road
     }
 
@@ -139,14 +149,13 @@ impl<'l, 'a> Roads<'l, 'a> {
         let lane = self.layout.columns[a.column].lane;
         let x = self.layout.source.right() + 30;
         let y = out(a);
-        vec![
-            (a.rect.right(), y),
-            (lane, y),
+        let end = vec![
             (lane, self.channel()),
             (x, self.channel()),
             (x, end),
             (to.x, end),
-        ]
+        ];
+        [Self::side(a, y, lane), end].concat()
     }
 
     /// From the bottom of `src/` to a box below.
@@ -192,7 +201,7 @@ impl<'l, 'a> Roads<'l, 'a> {
         } else {
             lane
         };
-        self.fall(vec![(a.rect.right(), out(a)), (x, out(a))], to, row, number)
+        self.fall(Self::side(a, out(a), x), to, row, number)
     }
 
     /// Down from the last point to the top of a box below: beside the boxes

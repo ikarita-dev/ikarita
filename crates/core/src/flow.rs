@@ -16,6 +16,7 @@ mod module;
 mod more;
 mod outside;
 mod pages;
+mod pairs;
 mod places;
 mod roads;
 mod source;
