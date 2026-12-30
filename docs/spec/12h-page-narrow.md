@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:01:56+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -66,6 +66,11 @@ layout on 2026-12-29.
   - The start moves only when the screen then shows more of the boxes. A map
     with many boxes below its first one does not move. A quiet box, which says
     only that a folder is there, does not count.
+- A first box that takes more than 60 % of the width of the screen starts at
+  its left side (D1174). The rules above moved the start to its right end, and
+  its name was outside: this is so for a first box above two columns of helpers
+  ([33c](/spec/33c-request-map-rust.md)). The box beside it can then be just
+  outside the screen; the arrows and the word on the line say that it is there.
 - `Fit` shows the complete picture, also when its words are then too small.
 - A followed address keeps its own rule ([35a](/spec/35a-follow-one-address.md)).
 
@@ -139,6 +144,10 @@ layout on 2026-12-29.
 - A test prints on each machine for which gaps between a move of the map and a
   tap the browser gives a click. It fails when a tap 200 ms or more after a move
   gives none, or when the next tap gives none.
+- A test opens a map with two columns of helpers at 320, 360 and 390 px: the
+  name of the first box and both columns show, a tap at the right end of this
+  box opens its card, and an address with a selected part shows its name above
+  the card.
 - A test checks that a computer asks for none of the two files.
 - A test measures the areas and the texts of the addresses and their files,
   taps both, and checks that nothing is below the two buttons of a card that

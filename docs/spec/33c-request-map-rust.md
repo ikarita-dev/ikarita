@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T21:14:31+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:01:56+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -148,6 +148,23 @@ helper, and a file that each folder uses but that asks nothing is one.
   a way: what the folder uses is not what these files use. A way can go
   through the folder, for example `web/ → Go packages → PostgreSQL`, and its
   words then have the name of the folder.
+- **Two columns of helpers** (D1173). A long list makes the picture high, so
+  each box gets small, also when the window has much free width. The helpers
+  then stand side by side: the most used one is at the left, the next one at
+  its right, and so on by row. `other files` is last, and `+N more` is below.
+  - The two columns come only when the complete picture is smaller than its
+    full size in a window of 1440 × 900, and gets at least one tenth larger.
+    A new place for a small gain is not worth it.
+  - The boxes of now decide it, for the three views. So a helper keeps its
+    place when a person goes from Structure to Change, unless a new or removed
+    one is before it.
+  - No name is cut: each column has the width of its own texts. The boxes
+    above have the width of both.
+  - A line to or from a box at the left goes between two rows, and never
+    through the box at its right.
+  - It is for the open folder of a Rust, a Go or a Python app. The picture
+    inside a folder ([33i](/spec/33i-inside-a-folder.md)) and the ones of PHP,
+    Ruby and TypeScript have another layout and do not change.
 - A part that no request reaches is not a helper of a request (a command, a
   job, code that only a test uses). It is a small box too, with its reason:
   `program`, `library`, `command` or `no request`.

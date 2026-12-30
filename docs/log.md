@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+- On `feat/helpers-two-columns`: the helpers of a Rust, a Go or a Python app stand in two columns when the picture gets at least one tenth larger ([33c](/spec/33c-request-map-rust.md), D1173). The owner asked for it and accepted the pictures. On a phone, such a picture starts at the left side of its first box ([12h](/spec/12h-page-narrow.md), D1174). Nothing is published.
+- On `fix/impact-way-through-folder`: a click on a box in Impact opened no card in many maps with an open folder, since `0.1.0-alpha.30` (D1172). A test now clicks each box of each example. Nothing is published.
 - New work is stopped: the owner evaluates the work. Two branches wait for him, `docs/map-mockup` (I49) and `docs/flask-plan` (I50), see the [initiatives](/initiatives.md). One more gap of Django is written down: a card says `The map finds no page` for a view that renders a template ([33m](/spec/33m-request-map-python-django.md)).
 - The release `0.1.0-alpha.61` is published at 19:34 (run 52727026095, the tag on 6a1a91034): an address in a card is the link, and its file is a quiet link (D1171, [12e](/spec/12e-page-card.md)); on a phone, the text of a card goes below the ground of its two buttons and not below the buttons ([12h](/spec/12h-page-narrow.md)). The owner asked for the link and accepted it. The CI of `development` (run 52712783694) and the one of `main` (run 52719010058) were green with no new try.
 - `0.1.0-alpha.59` is not published (D1170): the page was under the limit, but the control of the speed test failed on `main` (run 52658638701), so the measurement said nothing. `0.1.0-alpha.60` has all of it. The view of `0.1.0-alpha.59` is removed. See [21](/build/tickets/21-release.md).

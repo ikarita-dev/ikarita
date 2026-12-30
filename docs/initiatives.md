@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T19:39:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:01:56+09:00" }
 ---
 
 # Initiatives of the lead
@@ -75,3 +75,4 @@ The lead still asks the owner before it raises a limit that the owner set
 | later | 2026-12-30 | **A constant with the address of a service belongs to the functions that name it.** When a large file has `GITHUB_API = "https://api.github.com"` at its top, the card of each address of this file says `Perhaps it can call GitHub`, also when its function never names the constant. | Questions 3 and 4: a line with "perhaps" on each address says nothing. | not started. Seen in paperless-ngx, for each language with constants. | none |
 | I49 | 2026-12-30 | **The main idea of an app at first sight:** six ideas from the picture in the README of msgboard ([issue 26](https://github.com/ikarita-dev/ikarita/issues/26)). Who sends the request, the steps of one address in their order, a box for the files of the users, work that no request starts, a folder of test results that is not the data of the app, and the first sentence of the author. | Questions 1 and 2: the map is true, but a new reader needs time to find the main idea. | ideas, nothing is decided. A mockup is on the branch `docs/map-mockup`, not merged. The owner wants to discuss them later; the lead proposes to do it before Flask | none: nothing is built |
 | I50 | 2026-12-30 | **The path of a request in Flask**, the last step of I48. The plan comes from a study of seven public apps. | All four questions, for each person with a Flask app. | it waits. The plan is on the branch `docs/flask-plan`, not merged, and no code is written. The owner decides after his evaluation | none: nothing is built |
+| later | 2026-12-30 | **A line to an outside box goes round the box in its way.** In the public app crates.io, one line from the app to a box below it goes through another box below it. | Question 1: a person can think that the line belongs to the box that it crosses. | not started. It is older than the two columns of helpers (D1173): the same map in `0.1.0-alpha.61` has it too. Seen one time in 7 public apps | none |
