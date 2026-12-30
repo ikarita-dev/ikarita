@@ -18,7 +18,7 @@ The description file:
 
 > Decides if the helpers of a picture stand in one or two columns, and gives the place of each one. Two columns are used only when the complete picture is then at least one tenth larger on the screen.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit a5f9ce5.
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit a5f9ce5. The code changed after this text.
 
 The doc comment:
 

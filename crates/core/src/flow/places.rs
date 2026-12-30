@@ -180,6 +180,8 @@ fn rows(flow: &FlowPicture, layout: &Layout) -> Vec<RowPlace> {
 fn lines(picture: &LevelPicture, flow: &FlowPicture, layout: &Layout, all: bool) -> Vec<LinePlace> {
     let roads = Roads { layout, flow };
     let mut number = 0;
+    // Two lines can come to one box at the same place: one word is for both.
+    let mut said: Vec<(&str, i32, i32)> = Vec::new();
     picture
         .lines
         .iter()
@@ -196,11 +198,19 @@ fn lines(picture: &LevelPicture, flow: &FlowPicture, layout: &Layout, all: bool)
                 let [.., before, end] = road[..] else {
                     return None;
                 };
-                Some(if before.0 != end.0 {
-                    word_place(text, before.0 + 8, end.1 - 9)
+                let (x, y) = if before.0 != end.0 {
+                    (before.0 + 8, end.1 - 9)
                 } else {
-                    word_place(text, end.0 + 8, (end.1 - 18).max(before.1 + 12))
-                })
+                    (end.0 + 8, (end.1 - 18).max(before.1 + 12))
+                };
+                let is_near = |own: &(&str, i32, i32)| {
+                    own.0 == text && (own.1 - x).abs() < 30 && (own.2 - y).abs() < 12
+                };
+                if said.iter().any(is_near) {
+                    return None;
+                }
+                said.push((text, x, y));
+                Some(word_place(text, x, y))
             });
             LinePlace {
                 from: line.from.clone(),

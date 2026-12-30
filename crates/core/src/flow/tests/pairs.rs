@@ -69,13 +69,13 @@ fn columns(own: &[&BoxPlace]) -> usize {
 #[test]
 fn the_second_column_is_for_a_picture_that_is_then_much_larger() {
     // A window has 1168 × 810 points for the picture.
-    assert!(!is_worth((1168, 810), (1000, 700)));
-    assert!(is_worth((1168, 900), (1168, 810)));
+    assert!(!is_worth((1168, 810), || (1000, 700)));
+    assert!(is_worth((1168, 900), || (1168, 810)));
     // 810 of 1000 is 81.0 %, and one tenth more is 89.1 %.
-    assert!(is_worth((900, 1000), (900, 909)));
-    assert!(!is_worth((900, 1000), (900, 910)));
+    assert!(is_worth((900, 1000), || (900, 909)));
+    assert!(!is_worth((900, 1000), || (900, 910)));
     // A picture that is too wide does not get larger when it gets less high.
-    assert!(!is_worth((1500, 1000), (1560, 700)));
+    assert!(!is_worth((1500, 1000), || (1560, 700)));
 }
 
 /// Up to twelve rows the picture fits: it stays as it is.
@@ -111,21 +111,52 @@ fn a_high_picture_has_its_helpers_in_two_columns() {
     assert!(below.count() >= 20);
 }
 
-/// In the view Change, a removed helper takes a place of the two columns too,
-/// and the view Structure of the same picture has no place for it.
-#[test]
-fn new_and_removed_helpers_keep_the_two_columns() {
-    let (now, before) = (shop(0..20), shop(8..34));
-    let changes = (0..8).map(|at| changed_part(&format!("module:shop::extra{at:02}")));
+/// The number of the columns of the helpers in the view Change, and of the
+/// removed helpers there.
+fn in_change(now: &CoreMap, before: &CoreMap, changed: std::ops::Range<usize>) -> (usize, usize) {
+    let changes = changed.map(|at| changed_part(&format!("module:shop::extra{at:02}")));
     let changes: Vec<_> = changes.collect();
     let changed = Changed::of(&changes);
-    let levels = made_levels(&now, Some(&before.map));
-    let levels = crate::flow::with_flows(levels, &now, Some(&before.map), Some(&changed));
+    let levels = made_levels(now, Some(&before.map));
+    let levels = crate::flow::with_flows(levels, now, Some(&before.map), Some(&changed));
     let level = app(&levels);
     let change = level.in_change.as_deref().unwrap_or(level);
     let placed = places(&change.page_picture(&now.map, "shop"));
     assert_eq!(problems(&placed), Vec::<String>::new());
     let own = helpers(&placed);
     let removed = own.iter().filter(|item| item.removed).count();
-    assert_eq!((columns(&own), removed), (2, 14));
+    (columns(&own), removed)
+}
+
+/// A removed helper takes a place of the two columns too. The boxes of now
+/// decide the columns: with many removed ones, each other helper keeps the
+/// place that it has in the view Structure.
+#[test]
+fn new_and_removed_helpers_have_a_place_in_the_view_change() {
+    let (now, before) = (shop(0..24), shop(24..38));
+    assert_eq!(in_change(&now, &before, 0..24), (2, 14));
+    assert_eq!(in_change(&shop(0..4), &shop(4..34), 0..4), (1, 30));
+}
+
+/// Two lines that come to one box at the same place have one word: two equal
+/// words on each other are hard to read.
+#[test]
+fn two_lines_to_one_box_have_one_word_at_one_place() {
+    let core = shop(0..20);
+    let levels = made_levels(&core, None);
+    let mut level = app(&levels).clone();
+    let flow = level.flow.as_mut().expect("a flow");
+    let at = level
+        .lines
+        .iter()
+        .position(|line| line.to.as_str() == "database:postgresql");
+    let (line, mut look) = at
+        .map(|at| (level.lines[at].clone(), flow.lines[at].clone()))
+        .expect("the line");
+    look.word = Some("calls".to_owned());
+    level.lines.extend([line.clone(), line]);
+    flow.lines.extend([look.clone(), look]);
+    let placed = places(&level.page_picture(&core.map, "shop"));
+    let words = placed.lines.iter().filter_map(|line| line.word.as_ref());
+    assert_eq!(words.filter(|word| word.text == "calls").count(), 1);
 }

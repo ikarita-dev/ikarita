@@ -18,23 +18,18 @@ fn fits((width, height): (i32, i32)) -> i32 {
 
 /// True when the picture with two columns is at least one tenth larger: a new
 /// place for a small gain is not worth it.
-pub(super) fn is_worth(one: (i32, i32), two: (i32, i32)) -> bool {
-    fits(one) < 1000 && fits(two) * 10 >= fits(one) * 11
+pub(super) fn is_worth(one: (i32, i32), two: impl FnOnce() -> (i32, i32)) -> bool {
+    fits(one) < 1000 && fits(two()) * 10 >= fits(one) * 11
 }
 
 impl<'a> Layout<'a> {
-    /// With two columns of helpers when they make a small picture larger.
+    /// With two columns of helpers when they make a small picture larger. The
+    /// boxes of now decide it, so that the view Change, which also has the
+    /// removed ones, does not put each helper in another place.
     pub(super) fn new(picture: &'a LevelPicture, flow: &'a FlowPicture, all: bool) -> Self {
-        let one = Self::with(picture, flow, all, false);
-        if fits(one.size()) >= 1000 {
-            return one;
-        }
-        let two = Self::with(picture, flow, all, true);
-        if is_worth(one.size(), two.size()) {
-            two
-        } else {
-            one
-        }
+        let size = |pairs| Self::with(picture, flow, false, pairs).size();
+        let pairs = is_worth(size(false), || size(true));
+        Self::with(picture, flow, all, pairs)
     }
 
     pub(super) fn size(&self) -> (i32, i32) {

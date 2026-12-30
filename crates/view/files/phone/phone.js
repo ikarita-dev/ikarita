@@ -27,14 +27,16 @@ const placeOf = (node) => {
 // The left side of the start. When the screen then shows more of the boxes,
 // it moves to the right until the box beside the first one shows too: a first
 // box that only passes a request on says nothing about the app. The first box
-// stays complete when the next one can say its name beside it.
+// stays complete when the next one can say its name beside it. A first box that
+// takes most of the screen starts at its left side, with its name. With no box
+// beside the first one, no number is larger than `from`.
 function moveStart(from, top, wide, high) {
   const shared = (a, b, c, d) => Math.max(0, Math.min(a + b, c + d) - Math.max(a, c));
   const boxes = [...document.querySelectorAll('#map .box:not(.path-box, .open-folder, .quiet-box)')].map(placeOf)
     .sort(([a, b], [c, d]) => a + b - c - d);
   const [x, y, width, height] = boxes[0] ?? [];
   const [nextX, , size] = boxes.find(([a, b, , d]) => a >= x + width && shared(b, d, y, height) > 0) ?? [];
-  if (!size) return from;
+  if (width > wide * 0.7) return x - 8;
   const seen = (at) => boxes.reduce((sum, [a, b, c, d]) => sum + shared(a, c, at, wide) * shared(b, d, top, high), 0);
   const to = shared(nextX, size, x - 8, wide) > size / 3 ? x - 8 : Math.min(nextX + size * NEXT - wide, x + width - REST);
   return to > from && seen(to) > seen(from) ? to : from;
@@ -87,9 +89,7 @@ function followFingers({ camera }, narrow) {
   const [stage, svg] = ['#stage', '#map'].map(one);
   const fingers = new Map();
   let [from, moved, aim] = [];
-  const listen = (type, act) => on(stage, type, (event) => {
-    if (narrow.matches && svg.contains(event.target)) act(event);
-  });
+  const listen = (type, act) => on(stage, type, (event) => narrow.matches && svg.contains(event.target) && act(event));
   listen('pointerdown', (event) => {
     // The first finger on the screen: the end of an older one was not heard, for
     // example because the window became wide under it.
