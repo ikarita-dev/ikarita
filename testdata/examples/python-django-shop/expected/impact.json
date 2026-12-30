@@ -122,6 +122,11 @@
         ],
         "lines": [
           {
+            "from": "dir:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "python-folder:config",
             "to": "python-folder:orders",
             "mark": "used-by-indirect"
@@ -157,6 +162,11 @@
         ],
         "lines": [
           {
+            "from": "dir:.",
+            "to": "database:redis",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "python-folder:config",
             "to": "python-folder:orders",
             "mark": "used-by-indirect"
@@ -169,9 +179,38 @@
         ]
       },
       {
-        "part": "js-folder:assets",
-        "boxes": [],
-        "lines": []
+        "part": "dir:.",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "python-app:.",
@@ -399,6 +438,11 @@
         ],
         "lines": [
           {
+            "from": "dir:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "python-folder:config",
             "to": "python-folder:orders",
             "mark": "used-by-indirect"
@@ -409,11 +453,6 @@
             "mark": "used-by-direct"
           }
         ]
-      },
-      {
-        "part": "static-folder:static",
-        "boxes": [],
-        "lines": []
       }
     ]
   },

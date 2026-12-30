@@ -8,9 +8,12 @@ use serde::{Deserialize, Serialize};
 mod body;
 mod expr;
 mod file;
+mod given;
+mod guards;
 mod set;
 
 pub(crate) use file::outline;
+pub(crate) use guards::{Asks, Guard};
 
 /// The most expressions of the functions of one file.
 pub(crate) const MOST: usize = 200_000;
@@ -59,12 +62,21 @@ pub(crate) struct Function {
     /// inside it.
     #[serde(rename = "r", default, skip_serializing_if = "Vec::is_empty")]
     pub runs: Vec<Ex>,
+    /// The line of the statement of each one.
+    #[serde(rename = "q", default, skip_serializing_if = "Vec::is_empty")]
+    pub lines: Vec<u32>,
     /// `user.name = value`, with its line.
     #[serde(rename = "s", default, skip_serializing_if = "Vec::is_empty")]
     pub sets: Vec<(Ex, String, u32)>,
     /// The values that it gives back.
     #[serde(rename = "g", default, skip_serializing_if = "Vec::is_empty")]
     pub gives: Vec<Ex>,
+    /// The line of each one.
+    #[serde(rename = "k", default, skip_serializing_if = "Vec::is_empty")]
+    pub given_at: Vec<u32>,
+    /// The lines that run only for some requests.
+    #[serde(rename = "w", default, skip_serializing_if = "Vec::is_empty")]
+    pub guards: Vec<Guard>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -75,6 +87,12 @@ pub(crate) struct Parameter {
     pub of: Option<Ex>,
     #[serde(rename = "v", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<Ex>,
+    /// Its value when that is `True` or `False`.
+    #[serde(rename = "b", default, skip_serializing_if = "Option::is_none")]
+    pub flag: Option<bool>,
+    /// True for `shop=None`.
+    #[serde(rename = "o", default, skip_serializing_if = "is_false")]
+    pub is_none: bool,
 }
 
 /// One class.
@@ -165,6 +183,13 @@ pub(crate) struct Call {
     pub named: Vec<(String, Ex)>,
     #[serde(rename = "l")]
     pub line: u32,
+    /// The arguments with a name that are `True` or `False`.
+    #[serde(rename = "b", default, skip_serializing_if = "Vec::is_empty")]
+    pub flags: Vec<(String, bool)>,
+    /// True for `*args` and `**kwargs`: the code does not say which arguments
+    /// the call gives.
+    #[serde(rename = "o", default, skip_serializing_if = "std::ops::Not::not")]
+    pub is_open: bool,
 }
 
 impl Call {

@@ -312,7 +312,9 @@ pub(super) fn flow(
         };
         let seen = files.iter().copied().filter(|path| !is_left(path));
         let held = held(seen, home, made.keys(), is_drawn);
-        (frame_name(map.parts.iter().filter(own)), held)
+        let coded = map.parts.iter().filter(own);
+        let coded = coded.filter(|part| is_code(&part.code.path));
+        (frame_name(coded), held)
     } else {
         let name = folder.rsplit('/').next().unwrap_or_default();
         (format!("{name}/"), BTreeSet::new())

@@ -18,7 +18,7 @@ The description file:
 
 > Finds the classes of SQLAlchemy and SQLModel that make a table, so that the map shows the tables of an app with an ORM. It also names the table that an expression of the code means.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bae3522.
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bae3522. The code changed after this text.
 
 The doc comment:
 
@@ -39,9 +39,12 @@ Indirect: 4 more parts, through the parts above.
 
 ## Used by
 
+- [module `ikarita-reader-python::request::django`](django.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/django/models/joins.rs:4`](../../../../../crates/reader-python/src/request/django/models/joins.rs#L4)
 - [module `ikarita-reader-python::request::limits`](limits.md) · approximate · `use` line · [`crates/reader-python/src/request/limits.rs:10`](../../../../../crates/reader-python/src/request/limits.rs#L10)
-- [module `ikarita-reader-python::request::reach`](reach.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/request/reach.rs:11`](../../../../../crates/reader-python/src/request/reach.rs#L11)
-- [module `ikarita-reader-python::request::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:10`](../../../../../crates/reader-python/src/request/schema.rs#L10)
+- [module `ikarita-reader-python::request::reach`](reach.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/request/reach.rs:12`](../../../../../crates/reader-python/src/request/reach.rs#L12)
+- [module `ikarita-reader-python::request::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:11`](../../../../../crates/reader-python/src/request/schema.rs#L11)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -49,11 +52,13 @@ Indirect: 4 more parts, through the parts above.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__request__code["module code"]
+  crate__ikarita_reader_python__request__django["module django"]
   crate__ikarita_reader_python__request__limits["module limits"]
   crate__ikarita_reader_python__request__orm["module orm"]:::this
   crate__ikarita_reader_python__request__outline["module outline"]
   crate__ikarita_reader_python__request__reach["module reach"]
   crate__ikarita_reader_python__request__schema["module schema"]
+  crate__ikarita_reader_python__request__django -.-> crate__ikarita_reader_python__request__orm
   crate__ikarita_reader_python__request__limits -.-> crate__ikarita_reader_python__request__orm
   crate__ikarita_reader_python__request__orm -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__orm -.-> crate__ikarita_reader_python__request__code

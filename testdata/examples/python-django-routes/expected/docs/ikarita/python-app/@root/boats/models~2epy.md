@@ -30,6 +30,10 @@ None.
 
 Indirect: 1 more part, through the parts above.
 
+## Addresses to check
+
+- `/api/boats/{slug}/`
+
 ## Neighbours
 
 ```mermaid

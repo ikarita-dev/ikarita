@@ -59,6 +59,8 @@ pub(crate) struct Search<'r> {
     pub modules: &'r Modules<'r>,
     pub files: &'r PyFiles,
     memory: RefCell<Memory>,
+    /// What `find` said: each step of the reader asks for the same names.
+    found: RefCell<Memory>,
     pub needed: RefCell<BTreeSet<String>>,
 }
 
@@ -68,6 +70,7 @@ impl<'r> Search<'r> {
             modules,
             files,
             memory: RefCell::new(Memory::new()),
+            found: RefCell::new(Memory::new()),
             needed: RefCell::new(BTreeSet::new()),
         }
     }
@@ -206,6 +209,16 @@ impl<'r> Search<'r> {
     /// `.views.index`, or a name of the file itself. What stays after an
     /// item is in its name: `app.cli`.
     pub(crate) fn find(&self, app: usize, from: &str, full: &str) -> Option<Spot> {
+        let key = (from.to_owned(), full.to_owned());
+        if let Some(found) = self.found.borrow().get(&key) {
+            return found.clone();
+        }
+        let found = self.search(app, from, full);
+        self.found.borrow_mut().insert(key, found.clone());
+        found
+    }
+
+    fn search(&self, app: usize, from: &str, full: &str) -> Option<Spot> {
         let rest = full.trim_start_matches('.');
         let level = u32::try_from(full.len() - rest.len()).ok()?;
         let names: Vec<&str> = rest.split('.').filter(|name| !name.is_empty()).collect();

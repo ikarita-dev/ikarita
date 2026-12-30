@@ -12,7 +12,7 @@ mod relations;
 mod rows;
 mod uses;
 
-pub(super) use columns::sql;
+pub(super) use columns::{sql, written};
 pub(super) use relations::Relation;
 pub(super) use uses::Uses;
 

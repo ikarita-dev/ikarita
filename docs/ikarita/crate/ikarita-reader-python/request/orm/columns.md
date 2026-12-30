@@ -18,7 +18,7 @@ The description file:
 
 > Reads the columns and the foreign keys of a table from its class, so that the card of the table shows them.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bae3522.
+Written by claude-code/claude-opus-5-6 on 2026-12-30, for commit bae3522. The code changed after this text.
 
 The doc comment:
 

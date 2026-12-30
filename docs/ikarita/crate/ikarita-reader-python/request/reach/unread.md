@@ -35,6 +35,8 @@ Indirect: 1 more part, through the parts above.
 
 - [module `ikarita-reader-python::request::reach::orm`](orm.md) · approximate · `use` line · [`crates/reader-python/src/request/reach/orm.rs:11`](../../../../../../crates/reader-python/src/request/reach/orm.rs#L11)
 
+Indirect: 1 more part, through the parts above.
+
 ## Neighbours
 
 ```mermaid

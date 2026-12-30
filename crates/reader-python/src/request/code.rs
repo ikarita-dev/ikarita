@@ -2,15 +2,17 @@
 //! of a class, or something of a library. It is the text that says it: the
 //! names of a function, an import, a written type and `__init__`.
 
-use std::cell::RefCell;
+use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;
 
 use super::outline::{Bind, Call, Class, Ex, Function, Outline};
 use crate::look::Look;
 use crate::resolve::Spot;
 
+pub(in crate::request) use fast::Fast;
 pub(super) use types::Type;
 
+mod fast;
 mod items;
 mod member;
 mod types;
@@ -62,6 +64,11 @@ pub(super) struct Code<'r> {
     by_path: HashMap<&'r str, usize>,
     /// The place of each import of a file: the code names one many times.
     imports: RefCell<HashMap<(usize, &'r str), Option<Spot>>>,
+    /// The names of each file that are in no function.
+    tops: Vec<OnceCell<Fast<&'r str, Vec<&'r Bind>>>>,
+    /// What each name of a function is: the code of a base class is read again
+    /// for each class below it.
+    names: RefCell<Fast<(Id, &'r str), Option<Value<'r>>>>,
 }
 
 impl<'r> Code<'r> {
@@ -71,6 +78,7 @@ impl<'r> Code<'r> {
             .filter_map(|path| Some((*path, &look.file(path)?.outline)));
         let (paths, outlines): (Vec<&str>, Vec<&Outline>) =
             own.filter(|(_, own)| !own.functions.is_empty()).unzip();
+        let tops = outlines.iter().map(|_| OnceCell::new()).collect();
         Code {
             look,
             by_path: paths
@@ -81,11 +89,19 @@ impl<'r> Code<'r> {
             paths,
             outlines,
             imports: RefCell::default(),
+            tops,
+            names: RefCell::default(),
         }
     }
 
     pub(super) fn file(&self, path: &str) -> Option<usize> {
         self.by_path.get(path).copied()
+    }
+
+    /// The item that a text names: `"api.auth.TokenAuthentication"`.
+    pub(super) fn at_text(&self, text: &str) -> Option<Value<'r>> {
+        let spot = self.look.absolute(self.paths.first()?, text)?;
+        self.of_file(self.file(&spot.path)?, &spot.name?, 0)
     }
 
     pub(super) fn function(&self, id: Id) -> &'r Function {
@@ -104,6 +120,16 @@ impl<'r> Code<'r> {
             .flat_map(|(file, own)| (0..own.functions.len()).map(move |at| Id { file, at }))
     }
 
+    fn top(&self, file: usize) -> &Fast<&'r str, Vec<&'r Bind>> {
+        self.tops[file].get_or_init(|| {
+            let mut found: Fast<&'r str, Vec<&'r Bind>> = Fast::default();
+            for (name, bind) in &self.outlines[file].functions[0].binds {
+                found.entry(name).or_default().push(bind);
+            }
+            found
+        })
+    }
+
     /// Each value that the code gives a name of this function, or of one
     /// around it.
     pub(super) fn binds(&self, name: &str, scope: Id) -> Vec<Value<'r>> {
@@ -114,12 +140,14 @@ impl<'r> Code<'r> {
                 at,
             };
             let own = self.function(id);
-            let mut found: Vec<Value<'r>> = own
-                .binds
-                .iter()
-                .filter(|own| own.0 == name)
-                .filter_map(|(_, bind)| self.bound(bind, id, 0))
-                .collect();
+            let is = |bind: &'r Bind| self.bound(bind, id, 0);
+            let mut found: Vec<Value<'r>> = if at == 0 {
+                let all = self.top(scope.file).get(name).into_iter().flatten();
+                all.filter_map(|bind| is(bind)).collect()
+            } else {
+                let all = own.binds.iter().filter(|own| own.0 == name);
+                all.filter_map(|(_, bind)| is(bind)).collect()
+            };
             let place = own.parameters.iter().position(|own| own.name == name);
             found.extend(place.map(|place| Value::Parameter(id, place)));
             if !found.is_empty() {
@@ -193,10 +221,9 @@ impl<'r> Code<'r> {
             return None;
         }
         let top = Id { file, at: 0 };
-        let binds = &self.outlines[file].functions[0].binds;
-        let mut own = binds.iter().filter(|own| own.0 == name);
+        let mut own = self.top(file).get(name).into_iter().flatten();
         // `try: import a … except: a = None`.
-        let known = own.find_map(|(_, bind)| match bind {
+        let known = own.find_map(|bind| match bind {
             Bind::Value(None | Some(Ex::Hole), None) => None,
             bind => self.bound(bind, top, depth + 1),
         });
@@ -238,6 +265,20 @@ impl<'r> Code<'r> {
         first.or_else(|| self.of_file(scope.file, name, depth + 1))
     }
 
+    /// The same as `name`, and the answer is kept. An answer from far down can
+    /// miss a part: it is not kept.
+    fn kept_name(&self, name: &'r str, scope: Id, depth: usize) -> Option<Value<'r>> {
+        if let Some(known) = self.names.borrow().get(&(scope, name)) {
+            return known.clone();
+        }
+        let found = self.name(name, scope, depth);
+        if depth < STEPS / 4 {
+            let mut names = self.names.borrow_mut();
+            names.insert((scope, name), found.clone());
+        }
+        found
+    }
+
     /// The class of the method that this code is in.
     fn own_class(&self, scope: Id) -> Option<Id> {
         let mut at = scope.at;
@@ -260,7 +301,7 @@ impl<'r> Code<'r> {
             return None;
         }
         match ex {
-            Ex::Name(name) => self.name(name, scope, depth + 1),
+            Ex::Name(name) => self.kept_name(name, scope, depth + 1),
             Ex::Field(on, name) => {
                 let on = self.value(on, scope, depth + 1)?;
                 self.member(&on, name, depth + 1)

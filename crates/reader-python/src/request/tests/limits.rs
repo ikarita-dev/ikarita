@@ -29,12 +29,12 @@ fn unread(code: &str) -> (Vec<String>, Vec<String>) {
 fn an_app_with_tables_of_a_library_says_that_they_are_not_read() {
     let cases = [
         (
-            "from django.db import models\n",
-            "the tables of Django models are not read yet",
+            "from peewee import Model\n",
+            "the tables of Peewee are not read yet",
         ),
         (
-            "from sqlmodel import SQLModel\nfrom tortoise.models import Model\nimport peewee\nfrom django.db import models\n",
-            "the tables of Django models, Peewee and Tortoise ORM are not read yet",
+            "from sqlmodel import SQLModel\nfrom tortoise.models import Model\nimport peewee\n",
+            "the tables of Peewee and Tortoise ORM are not read yet",
         ),
         ("import aiosql\n", "the queries of aiosql are not read"),
     ];
@@ -52,7 +52,8 @@ fn a_session_or_a_text_of_the_library_says_nothing_about_tables() {
         "from sqlalchemy import create_engine, text\n",
         "import sqlalchemy as sa\nfrom sqlalchemy.ext.asyncio import AsyncSession\n",
         "from sqlmodel import Session\n",
-        // Their classes are tables on the map (33l).
+        // Their classes are tables on the map (33l, 33m).
+        "from django.db import models\n",
         "from sqlalchemy.orm import DeclarativeBase\nclass Base(DeclarativeBase): pass\n",
     ] {
         assert_eq!(unread(code), (Vec::new(), Vec::new()), "{code}");
@@ -66,7 +67,7 @@ fn an_app_says_nothing_about_the_library_of_another_one() {
     let facts = super::facts_in(&[
         ("one/requirements.txt", "fastapi\n"),
         ("one/main.py", APP),
-        ("one/db.py", "from django.db import models\n"),
+        ("one/db.py", "from peewee import Model\n"),
         ("two/requirements.txt", "fastapi\n"),
         ("two/main.py", APP),
     ]);
@@ -77,5 +78,5 @@ fn an_app_says_nothing_about_the_library_of_another_one() {
     assert_eq!(all, [("python-app:one", 1), ("python-app:two", 0)]);
     let limits = facts.way_limits.expect("limits");
     assert!(limits.builders.is_empty());
-    assert!(limits.left_out[0].contains("Django models, in the apps that use it"));
+    assert!(limits.left_out[0].contains("Peewee, in the apps that use it"));
 }

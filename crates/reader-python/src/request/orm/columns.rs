@@ -20,7 +20,7 @@ const WORDS: [&str; 16] = [
     "order", "primary", "select", "table", "user",
 ];
 
-fn written(name: &str) -> String {
+pub(in crate::request) fn written(name: &str) -> String {
     let is_plain = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_';
     if name.chars().all(is_plain) && !WORDS.contains(&name) {
         name.to_owned()

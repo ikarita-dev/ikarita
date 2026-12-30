@@ -45,7 +45,7 @@ Indirect: 9 more parts, through the parts above.
 - [module `ikarita-reader-python::notebook`](notebook.md) · approximate · `use` line · [`crates/reader-python/src/notebook.rs:5`](../../../../crates/reader-python/src/notebook.rs#L5)
 - [module `ikarita-reader-python::pages`](pages.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/pages.rs:7`](../../../../crates/reader-python/src/pages.rs#L7)
 - [module `ikarita-reader-python::reads`](reads.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/reads.rs:7`](../../../../crates/reader-python/src/reads.rs#L7)
-- [module `ikarita-reader-python::request`](request.md) · approximate · 4 relations of parts inside · [`crates/reader-python/src/request/outline/body.rs:6`](../../../../crates/reader-python/src/request/outline/body.rs#L6)
+- [module `ikarita-reader-python::request`](request.md) · approximate · 6 relations of parts inside · [`crates/reader-python/src/request/outline/body.rs:11`](../../../../crates/reader-python/src/request/outline/body.rs#L11)
 - [module `ikarita-reader-python::resolve`](resolve.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/resolve.rs:5`](../../../../crates/reader-python/src/resolve.rs#L5)
 - [module `ikarita-reader-python::routes`](routes.md) · approximate · `use` line, path in the code, and 7 relations of parts inside · [`crates/reader-python/src/routes.rs:7`](../../../../crates/reader-python/src/routes.rs#L7)
 - [module `ikarita-reader-python::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/services.rs:13`](../../../../crates/reader-python/src/services.rs#L13)

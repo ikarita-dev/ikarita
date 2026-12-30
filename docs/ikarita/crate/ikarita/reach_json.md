@@ -30,8 +30,8 @@ None.
 
 ## Uses
 
-- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:5`](../../../../src/reach_json.rs#L5)
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:6`](../../../../src/reach_json.rs#L6)
+- [crate `ikarita-core`](../ikarita-core.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:6`](../../../../src/reach_json.rs#L6)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code · [`src/reach_json.rs:7`](../../../../src/reach_json.rs#L7)
 
 ## Used by
 

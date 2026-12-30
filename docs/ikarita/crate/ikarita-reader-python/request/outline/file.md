@@ -22,9 +22,9 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-python/src/request/outline/file.rs:5`](../../../../../../crates/reader-python/src/request/outline/file.rs#L5)
+- [module `ikarita-reader-python::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-python/src/request/outline/file.rs:7`](../../../../../../crates/reader-python/src/request/outline/file.rs#L7)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 4 more parts, through the parts above.
 
 ## Used by
 

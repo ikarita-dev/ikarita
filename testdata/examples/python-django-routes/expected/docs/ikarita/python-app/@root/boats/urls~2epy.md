@@ -28,6 +28,10 @@ None.
 
 - [folder `ferry`](../ferry.md) · exact · 1 relation of a part inside · [`ferry/urls.py:8`](../../../../../ferry/urls.py#L8)
 
+## Addresses to check
+
+- `/boats/<slug:name>/`
+
 ## Neighbours
 
 ```mermaid

@@ -36,8 +36,9 @@ fn lines(example: &str) -> Vec<String> {
 
 #[test]
 fn a_map_names_no_framework_that_the_repository_does_not_have() {
-    let all: [(&str, &[&str]); 10] = [
-        ("python-django-shop", &NONE),
+    let all: [(&str, &[&str]); 11] = [
+        ("python-flask-routes", &NONE),
+        ("python-django-shop", &[JOB]),
         ("php-symfony-desk", &NONE),
         ("rust-one-crate", &NONE),
         (

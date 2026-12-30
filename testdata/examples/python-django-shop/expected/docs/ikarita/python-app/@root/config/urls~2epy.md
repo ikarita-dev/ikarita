@@ -29,6 +29,10 @@ No description yet.
 
 - [Django settings `config/settings`](settings.md) · approximate · 1 relation of a part inside · [`config/settings/base.py:22`](../../../../../config/settings/base.py#L22)
 
+## Addresses to check
+
+- `/admin/*`, `/orders/`, `/orders/<int:pk>/refund/`
+
 ## Neighbours
 
 ```mermaid

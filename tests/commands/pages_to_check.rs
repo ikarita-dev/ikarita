@@ -101,7 +101,7 @@ fn each_file_of_a_cakephp_app_names_the_pages_to_check() {
 
 #[test]
 fn an_app_whose_requests_the_map_does_not_follow_has_no_pages_to_check() {
-    for example in ["ruby-rails-shop", "php-symfony-desk", "python-django-shop"] {
+    for example in ["ruby-rails-shop", "php-symfony-desk", "python-flask-routes"] {
         assert!(snapshot_of(example).get("reach").is_none(), "{example}");
     }
 }

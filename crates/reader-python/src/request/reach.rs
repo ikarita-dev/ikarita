@@ -5,22 +5,30 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use ikarita_model::sql::Schema;
-use ikarita_model::{FunctionLines, OpenQuery, Place, StepFact, Stop, TableAccess, TableFact};
+use ikarita_model::{FunctionLines, OpenQuery, Place, Stop, TableAccess};
 
 use super::code::{Code, Id, Value};
+use super::django::{Django, Uses};
 use super::orm::Tables;
 use super::outline::{Bind, Ex};
 use super::{OPEN_TABLE, RequestFacts, entry};
 
+mod found;
 mod orm;
 mod said;
 mod tables;
 mod unread;
 mod values;
 
+use found::Found;
+pub(super) use found::View;
+
 pub(super) struct Reach<'c, 'r> {
     pub code: &'c Code<'r>,
     pub orm: &'c Tables<'r>,
+    pub django: &'c Django<'c, 'r>,
+    /// The functions that answer an address of Django.
+    pub addresses: OnceCell<HashSet<Id>>,
     pub kept: RefCell<orm::Kept>,
     pub schema: OnceCell<Schema>,
     pub made: &'c dyn Fn() -> Schema,
@@ -28,12 +36,14 @@ pub(super) struct Reach<'c, 'r> {
 
 /// What one function reaches itself.
 #[derive(Default)]
-struct Own {
+pub(super) struct Own {
     functions: BTreeSet<Id>,
     tables: BTreeSet<(String, TableAccess, Place)>,
     open: BTreeSet<Place>,
     missing: BTreeSet<(String, Place)>,
     relations: BTreeSet<orm::Relation>,
+    /// The models of Django whose rows it removes.
+    removed: BTreeSet<usize>,
 }
 
 /// The methods that `with` runs.
@@ -53,15 +63,17 @@ impl<'r> Reach<'_, 'r> {
     pub(super) fn reach(
         &self,
         answers: BTreeMap<Id, BTreeSet<Id>>,
+        views: Vec<(View, Own)>,
         facts: &mut RequestFacts,
     ) -> (HashSet<Id>, BTreeMap<String, Place>) {
-        let mut steps: BTreeSet<StepFact> = BTreeSet::new();
-        let mut tables: BTreeSet<TableFact> = BTreeSet::new();
-        let mut open: BTreeSet<OpenQuery> = BTreeSet::new();
-        let mut missing: BTreeMap<String, Place> = BTreeMap::new();
-        let mut relations: BTreeMap<orm::Relation, BTreeSet<Stop>> = BTreeMap::new();
+        let mut all = Found::default();
         let mut seen: HashSet<Id> = HashSet::new();
         let mut front: Vec<(Id, BTreeSet<Id>)> = answers.into_iter().collect();
+        for (at, own) in views {
+            facts.functions.push(self.view_lines(&at));
+            let next = all.add(self, &self.view_stop(&at), own);
+            front.extend(next.into_iter().map(|to| (to, BTreeSet::new())));
+        }
         while let Some((id, around)) = front.pop() {
             let is_new = seen.insert(id);
             if !is_new && around.is_empty() {
@@ -74,38 +86,20 @@ impl<'r> Reach<'_, 'r> {
                 Own::default()
             };
             own.functions.extend(around);
-            for to in own.functions.into_iter().filter(|to| *to != id) {
-                steps.insert(StepFact {
-                    from: from.clone(),
-                    to: self.stop(to),
-                    sure: true,
-                });
-                front.push((to, BTreeSet::new()));
-            }
-            tables.extend(
-                own.tables
-                    .into_iter()
-                    .map(|(table, access, place)| TableFact {
-                        from: from.clone(),
-                        table,
-                        access,
-                        sure: true,
-                        place,
-                    }),
-            );
-            open.extend(own.open.into_iter().map(|place| OpenQuery {
-                from: from.clone(),
-                place,
-            }));
-            for relation in own.relations {
-                relations.entry(relation).or_default().insert(from.clone());
-            }
-            for (table, place) in own.missing {
-                let first = missing.entry(table).or_insert_with(|| place.clone());
-                *first = place.min(first.clone());
-            }
+            own.functions.remove(&id);
+            let next = all.add(self, &from, own);
+            front.extend(next.into_iter().map(|to| (to, BTreeSet::new())));
         }
+        let Found {
+            mut steps,
+            mut tables,
+            mut open,
+            missing,
+            relations,
+            removed,
+        } = all;
         let relations = self.relations(relations, &mut steps, &mut tables);
+        let gone = self.django.gone(removed, &mut steps, &mut tables);
         let unread = self.unread(&seen, &open);
         let query = |(id, line): (Id, u32)| OpenQuery {
             from: self.stop(id),
@@ -117,8 +111,11 @@ impl<'r> Reach<'_, 'r> {
         open.extend(unread.built.into_iter().map(query));
         let entries = places.into_iter().map(|place| entry(OPEN_TABLE, place));
         facts.entries.extend(entries);
-        facts.functions = seen.iter().map(|id| self.lines(*id)).collect();
+        facts
+            .functions
+            .extend(seen.iter().map(|id| self.lines(*id)));
         facts.functions.extend(relations);
+        facts.functions.extend(gone);
         facts.functions.sort();
         facts.steps = steps.into_iter().collect();
         facts.tables = tables.into_iter().collect();
@@ -143,6 +140,26 @@ impl<'r> Reach<'_, 'r> {
             first: own.line,
             last: own.end,
         }
+    }
+
+    /// Adds what a function does with the models of Django.
+    fn django(&self, id: Id, own: &mut Own) {
+        let models = self.django.models();
+        if models.is_empty() {
+            return;
+        }
+        self.of_django(id.file, self.django.follow(id), own);
+    }
+
+    fn of_django(&self, file: usize, uses: Uses, own: &mut Own) {
+        let models = self.django.models();
+        let place = |line: u32| Place::line(self.code.paths[file], line);
+        let tables = uses.tables.iter();
+        own.tables
+            .extend(tables.map(|own| (models.table(own.0).to_owned(), own.1, place(own.2))));
+        own.functions.extend(uses.steps.iter().map(|own| own.0));
+        own.removed.extend(uses.removed.iter().map(|own| own.0));
+        own.open.extend(uses.open.iter().map(|line| place(*line)));
     }
 
     fn follow(&self, id: Id) -> Own {
@@ -188,9 +205,12 @@ impl<'r> Reach<'_, 'r> {
             }
         }
         self.orm(id, &mut own);
+        self.django(id, &mut own);
         // Each expression with the line of the call or the text around it.
-        let mut front: Vec<(&'r Ex, u32)> =
-            function.runs.iter().map(|ex| (ex, function.line)).collect();
+        let waits = self.django.waits(id);
+        let runs = function.runs.iter().zip(&function.lines);
+        let runs = runs.filter(|(_, line)| !waits.iter().any(|own| own.has(**line)));
+        let mut front: Vec<(&'r Ex, u32)> = runs.map(|(ex, _)| (ex, function.line)).collect();
         while let Some((ex, line)) = front.pop() {
             let line = match ex {
                 Ex::Text(_, own) | Ex::Sum(_, own) => *own,
@@ -209,21 +229,32 @@ impl<'r> Reach<'_, 'r> {
                 Ex::Name(_) => self.constant(ex, id, line, &mut own),
                 Ex::Field(on, name) => {
                     self.constant(ex, id, line, &mut own);
-                    if let Some(on) = code.value(on, id, 0)
-                        && let Some(class) = code.object(&on, 0)
+                    if let Some(value) = code.value(on, id, 0)
+                        && let Some(class) = code.object(&value, 0)
                         && let Some(Value::Function(to)) = code.of_class(class, name, 0)
                         && code.is_property(to)
+                        && !self.django.is_other_below(id, on, name)
                     {
                         own.functions.insert(to);
                     }
                     front.push((on, line));
                 }
                 Ex::Call(call) => {
-                    self.runs(&call.callee, id, true, 0, &mut own.functions);
-                    let named = call.named.iter().map(|own| &own.1);
-                    for arg in call.args.iter().chain(named.clone()) {
-                        self.runs(arg, id, false, 0, &mut own.functions);
+                    let is_other = matches!(&call.callee, Ex::Field(on, name)
+                        if self.django.is_other_below(id, on, name));
+                    if !is_other {
+                        self.runs(&call.callee, id, true, 0, &mut own.functions);
                     }
+                    let named = call.named.iter().map(|own| &own.1);
+                    let mut given = BTreeSet::new();
+                    for arg in call.args.iter().chain(named.clone()) {
+                        self.runs(arg, id, false, 0, &mut given);
+                    }
+                    // `reverse(add_complete)` names the address of a view, and
+                    // does not run it.
+                    let addresses = self.addresses.get();
+                    given.retain(|to| addresses.is_none_or(|own| !own.contains(to)));
+                    own.functions.extend(given);
                     // `"… FROM {}".format(table)` is the text, not its start.
                     if let Ex::Field(on, name) = &call.callee
                         && name == "format"

@@ -128,3 +128,14 @@ fn python_in_a_rust_repository() {
     assert_eq!(found, list(&[(".", Source::Project)]));
     assert_eq!(kept, ["python/quick_x/a.py"]);
 }
+
+#[test]
+fn a_manage_py_starts_django_also_with_its_settings_in_the_environment() {
+    let manage = "import sys\nif __name__ == '__main__':\n    try:\n        from django.core.management import execute_from_command_line\n    except ImportError:\n        raise\n    execute_from_command_line(sys.argv)\n";
+    let found = apps(&[("web/manage.py", manage), ("web/a.py", "")]);
+    assert_eq!(found.0, list(&[("web", Source::Django)]));
+    // Another framework also gives its tool this name.
+    let flask = "from flask_script import Manager\nManager(app).run()\n";
+    let found = apps(&[("web/manage.py", flask), ("web/a.py", "")]);
+    assert_eq!(found.0, list(&[("web", Source::Scripts)]));
+}

@@ -1,9 +1,10 @@
 //! The routes that reach each file (33b) and the way of each address (35a), in a snapshot (14a, "The top level"): the JSON form of the core data.
 
 use std::borrow::Cow;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_core::{Reach, Reached, WayUse};
-use ikarita_model::{GapKind, StableName};
+use ikarita_model::{GapKind, StableName, TableMade};
 use serde::ser::{Serialize, SerializeSeq, Serializer};
 
 /// One row for each file: its path and the runs of the numbers of its
@@ -132,9 +133,101 @@ pub fn way_limits(reach: &Reach) -> Vec<(&StableName, &[String], &[String])> {
         .collect()
 }
 
+/// The tables that an address uses.
+fn used_tables(reach: &Reach) -> BTreeSet<&str> {
+    let functions = reach.ways.values().flat_map(|file| file.functions.values());
+    let uses = functions.flat_map(|own| own.uses.keys());
+    uses.filter_map(|(_, what)| match what {
+        WayUse::Reads(table) | WayUse::Writes(table) => Some(table.as_str()),
+        _ => None,
+    })
+    .collect()
+}
+
+/// `[folder, tables]`: the tables of the addresses, by the folder that makes
+/// them, when their names start with it. Empty when most of them have another
+/// form of name. A table with a name of its own is in the folder of its place.
+pub fn table_homes<'m>(made: &'m [TableMade], reach: &Reach) -> Vec<(String, Vec<&'m str>)> {
+    let used = used_tables(reach);
+    let made = made.iter().filter(|own| used.contains(&*own.table));
+    homes(&made.collect::<Vec<_>>())
+}
+
+fn homes<'m>(made: &[&'m TableMade]) -> Vec<(String, Vec<&'m str>)> {
+    let mut found: BTreeMap<String, Vec<&str>> = BTreeMap::new();
+    for own in made {
+        if let Some(folder) = own.home() {
+            let all = found.entry(format!("{folder}/")).or_default();
+            all.push(&own.table);
+        }
+    }
+    let count: usize = found.values().map(Vec::len).sum();
+    if count * 2 < made.len() {
+        return Vec::new();
+    }
+    for own in made.iter().filter(|own| own.home().is_none()) {
+        let Some(place) = own.places.first() else {
+            continue;
+        };
+        let near = found
+            .iter_mut()
+            .filter(|(at, _)| place.path.starts_with(*at));
+        if let Some((_, all)) = near.max_by_key(|(at, _)| at.len()) {
+            all.push(&own.table);
+        }
+    }
+    found.into_iter().collect()
+}
+
 /// `[app, sentence]`: what the file with an address does.
 pub fn way_starts(reach: &Reach) -> Vec<(&StableName, &str)> {
     let all = reach.way_limits.iter();
     all.filter_map(|(app, own)| Some((app, own.start.as_deref()?)))
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use ikarita_model::{Place, TableMade};
+
+    use super::homes;
+
+    fn made(table: &str, path: &str) -> TableMade {
+        TableMade {
+            table: table.to_owned(),
+            places: vec![Place {
+                path: path.to_owned(),
+                line: Some(1),
+            }],
+            was: None,
+            words: None,
+            columns: None,
+            relations: None,
+        }
+    }
+
+    #[test]
+    fn the_home_of_a_table_is_the_folder_in_its_name() {
+        let all = [
+            made("api_check", "hc/api/models.py"),
+            made("api_flip", "hc/api/models/flips.py"),
+            made("apiary", "hc/api/models.py"),
+            made("auth_group", "hc/settings.py"),
+        ];
+        let expected = [(
+            "hc/api/".to_owned(),
+            vec!["api_check", "api_flip", "apiary"],
+        )];
+        assert_eq!(homes(&all.iter().collect::<Vec<_>>()), expected);
+    }
+
+    #[test]
+    fn one_name_with_the_word_of_a_folder_is_no_rule_of_the_repository() {
+        let all = [
+            made("ledger_entries", "ledger/migrations/1.sql"),
+            made("members", "ledger/migrations/1.sql"),
+            made("loans", "ledger/migrations/1.sql"),
+        ];
+        assert!(homes(&all.iter().collect::<Vec<_>>()).is_empty());
+    }
 }

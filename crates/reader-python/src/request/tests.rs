@@ -5,6 +5,11 @@ use crate::paths::Repo;
 use crate::{facts, run};
 
 mod board;
+mod django;
+mod django_gives;
+mod django_guards;
+mod django_tags;
+mod django_views;
 mod limits;
 mod orm;
 mod print;

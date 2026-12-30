@@ -71,8 +71,10 @@ impl Maker<'_> {
             "yield" => {
                 let all = self.all(children(node), deep);
                 let at = self.at;
-                let gives = &mut self.found.functions[at].gives;
-                gives.extend(all.iter().cloned());
+                let line = self.line;
+                let own = &mut self.found.functions[at];
+                own.gives.extend(all.iter().cloned());
+                own.given_at.resize(own.gives.len(), line);
                 many(all)
             }
             "named_expression" => self.named(node, deep),
@@ -205,11 +207,16 @@ impl Maker<'_> {
                 vec![list]
             }
         });
+        let is_open = |own: &Node<'_>| node_kind(*own).ends_with("_splat");
+        call.is_open = all.iter().any(is_open);
         for own in all {
             let named = own.child_by_field_name("name");
             match (node_kind(own), named, own.child_by_field_name("value")) {
                 ("keyword_argument", Some(name), Some(value)) => {
                     let name = text(name, self.source).to_owned();
+                    if let Some(flag) = flag(value) {
+                        call.flags.push((name.clone(), flag));
+                    }
                     let value = self.ex(value, depth);
                     call.named.push((name, value));
                 }
@@ -221,6 +228,11 @@ impl Maker<'_> {
         }
         Ex::Call(Box::new(call))
     }
+}
+
+pub(super) fn flag(node: Node<'_>) -> Option<bool> {
+    let kind = node_kind(node);
+    ["true", "false"].contains(&kind).then_some(kind == "true")
 }
 
 /// A sum of texts: two texts side by side are one.

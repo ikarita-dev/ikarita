@@ -116,3 +116,28 @@ fn the_routers_of_the_rest_framework() {
         ]
     );
 }
+
+#[test]
+fn a_start_from_a_setting_ends_with_a_slash() {
+    let found = items(&[
+        SETTINGS,
+        ("site/settings/__init__.py", ""),
+        ("site/__init__.py", ""),
+        (
+            "site/urls.py",
+            "from django.urls import include, path, re_path\nfrom django.conf import settings\nimport about\ninner = [path('in/', about.info), re_path(r'^logo(?:/(?P<name>.+))?/?$', about.info)]\nurlpatterns = [path(settings.BASE_PATH, include(inner)), path(settings.BASE_PATH + 'out', about.info), re_path('.*', about.info)]\n",
+        ),
+        ("about.py", "def info(request): pass\n"),
+    ]);
+    assert_eq!(
+        found,
+        [
+            "ANY /* about.py:1",
+            "ANY /…/in/ about.py:1",
+            "ANY /…/logo… about.py:1",
+            "ANY /…out about.py:1",
+            "? routes whose path is not a fixed text site/urls.py:4",
+            "? routes whose path is not a fixed text site/urls.py:5",
+        ]
+    );
+}

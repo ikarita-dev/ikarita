@@ -28,6 +28,19 @@ pub(crate) struct Route {
     pub place: Place,
     /// Where the code adds it to an app or to a router (33k).
     pub added: Option<Added>,
+    /// The files of routes that Django goes through, from the one that the
+    /// settings name (33m).
+    pub files: Vec<String>,
+    /// The class of the view, when a class answers it (33m).
+    pub view: Option<Seen>,
+}
+
+/// The class of a view, and the action of the REST framework that the address
+/// has: `list`, `archive`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct Seen {
+    pub class: Place,
+    pub action: Option<String>,
 }
 
 /// One call on an app or on a router: `app.get(…)`, `app.include_router(…)`.
@@ -54,6 +67,10 @@ pub(crate) struct Drawn {
     pub routes: Vec<Route>,
     pub entries: Vec<NotLookedFor>,
     pub included: Vec<Included>,
+    /// The files of routes that the walk of Django is in.
+    pub files: Vec<String>,
+    /// The class of the view of the next route.
+    pub view: Option<Seen>,
     pub budgets: BTreeMap<(usize, &'static str), Budget>,
 }
 
@@ -92,6 +109,8 @@ impl Drawn {
                 pattern,
                 place: place.clone(),
                 added: added.cloned(),
+                files: self.files.clone(),
+                view: self.view.clone(),
             });
         }
     }

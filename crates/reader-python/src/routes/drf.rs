@@ -2,6 +2,7 @@ use std::collections::BTreeMap;
 
 use ikarita_model::Place;
 
+use super::Seen;
 use super::django::Walk;
 use super::methods;
 use super::rules::clean;
@@ -145,9 +146,14 @@ fn register(walk: &mut Walk<'_, '_, '_>, one: &Registered<'_>, prefix: &str, sla
     for route in routes(look, &to, class) {
         let whole = format!("{}{}{slash}", list.trim_end_matches('/'), route.path);
         let methods = std::slice::from_ref(&route.method);
+        walk.drawn.view = Some(Seen {
+            class: Place::line(&to, class.line),
+            action: Some(route.action),
+        });
         walk.drawn
             .route(walk.app, DRF, methods, &whole, &route.place, None);
     }
+    walk.drawn.view = None;
 }
 
 /// One route of a view set, below the address that the router gives it.
@@ -155,6 +161,7 @@ struct Below {
     method: String,
     path: String,
     place: Place,
+    action: String,
 }
 
 /// The routes of a view set: the actions that it declares, that a class of
@@ -189,6 +196,7 @@ fn routes(look: &Look<'_>, path: &str, class: &Class) -> Vec<Below> {
                     String::new()
                 },
                 place,
+                action: action.to_owned(),
             });
         }
     }
@@ -201,6 +209,7 @@ fn routes(look: &Look<'_>, path: &str, class: &Class) -> Vec<Below> {
                         method: route.0,
                         path: route.1,
                         place: place(from, method.line),
+                        action: method.name.clone(),
                     });
                 }
             }

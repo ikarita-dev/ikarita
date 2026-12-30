@@ -30,6 +30,10 @@ Indirect: 1 more part, through the parts above.
 
 - [folder `ferry`](../ferry.md) · approximate · 1 relation of a part inside · [`ferry/urls.py:25`](../../../../../ferry/urls.py#L25)
 
+## Addresses to check
+
+- `/<language>/tickets/`, `/<language>/tickets/<int:pk>/`, `/<language>/tickets/<int:pk>/cancel/`, `/<language>/tickets/buy/`
+
 ## Neighbours
 
 ```mermaid

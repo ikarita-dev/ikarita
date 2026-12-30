@@ -7,16 +7,27 @@ use ikarita_model::sql::{self, Schema};
 use ikarita_model::{TableFact, TableMade};
 
 use super::code::{Code, Id};
+use super::django::Models;
 use super::orm::{self, Tables};
 use super::outline::{Bind, Ex};
 use crate::describe;
 use crate::parse::Class;
+
+/// A table that a class makes.
+pub(super) struct Made<'m> {
+    pub name: &'m str,
+    pub class: Option<Id>,
+    /// The file and the line.
+    pub at: (usize, u32),
+    pub sql: String,
+}
 
 /// First the `.sql` files in the order in which they run, then the texts of
 /// the code, in the order of each file.
 pub(super) fn schema<'r>(
     code: &Code<'r>,
     orm: &Tables<'r>,
+    models: &Models<'r>,
     files: &[String],
     read: &dyn Fn(&str) -> Option<String>,
 ) -> Schema {
@@ -74,24 +85,30 @@ pub(super) fn schema<'r>(
             schema.read_at(&text, &place);
         }
     }
-    // The classes of SQLAlchemy and SQLModel. A table that SQL makes too keeps
-    // the columns of the SQL.
-    for own in &orm.all {
-        let place = Place::line(code.paths[own.file], own.line);
-        if schema.table(&own.name).is_some() {
-            schema.make(&own.name, place, None);
+    // The classes of SQLAlchemy, SQLModel and Django. A table that SQL makes too
+    // keeps the columns of the SQL.
+    let tables = orm.all.iter().map(|own| Made {
+        name: &own.name,
+        class: own.class,
+        at: (own.file, own.line),
+        sql: orm::sql(code, own),
+    });
+    for own in tables.chain(models.made()) {
+        let place = Place::line(code.paths[own.at.0], own.at.1);
+        if schema.table(own.name).is_some() {
+            schema.make(own.name, place, None);
         } else {
-            schema.read_at(&orm::sql(code, own), &|_, _| Some(place.clone()));
+            schema.read_at(&own.sql, &|_, _| Some(place.clone()));
         }
         let class = own.class.map(|id| code.class(id));
         let words = class.and_then(|class| {
-            let file = code.look.file(code.paths[own.file])?;
+            let file = code.look.file(code.paths[own.at.0])?;
             let mut all = file.classes.iter();
             let of = |own: &&Class| own.name == class.name && own.line == class.line;
-            describe::of_table(code.paths[own.file], all.find(of)?)
+            describe::of_table(code.paths[own.at.0], all.find(of)?)
         });
         if let Some(words) = words {
-            schema.class_words(&own.name, &words.text, words.place);
+            schema.class_words(own.name, &words.text, words.place);
         }
     }
     schema

@@ -222,6 +222,14 @@ fn each_request_of_the_orm_example_reaches_what_a_person_found_in_the_code() {
     check(&PythonReader, "python-request-orm", &ways_in);
 }
 
+/// The classes of Django and of its REST framework do most of the work (33m).
+#[test]
+fn each_request_of_the_django_example_reaches_what_a_person_found_in_the_code() {
+    for example in ["python-request-django-before", "python-request-django"] {
+        check(&PythonReader, example, &["garden/urls.py"]);
+    }
+}
+
 pub fn is_comment(line: &str) -> bool {
     line.starts_with('#')
 }

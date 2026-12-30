@@ -41,7 +41,7 @@ Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-python::request::reach::found`](found.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/reach/found.rs:8`](../../../../../../crates/reader-python/src/request/reach/found.rs#L8)
 
 ## Neighbours
 
@@ -51,8 +51,10 @@ flowchart TB
   crate__ikarita_reader_python__request__code["module code"]:::outside
   crate__ikarita_reader_python__request__orm["module orm"]:::outside
   crate__ikarita_reader_python__request__outline["module outline"]:::outside
+  crate__ikarita_reader_python__request__reach__found["module found"]
   crate__ikarita_reader_python__request__reach__orm["module orm"]:::this
   crate__ikarita_reader_python__request__reach__unread["module unread"]
+  crate__ikarita_reader_python__request__reach__found -.-> crate__ikarita_reader_python__request__reach__orm
   crate__ikarita_reader_python__request__reach__orm -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__reach__orm -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__reach__orm -.-> crate__ikarita_reader_python__request__orm

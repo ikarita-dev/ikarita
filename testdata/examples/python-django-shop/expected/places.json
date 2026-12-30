@@ -167,214 +167,328 @@
     },
     {
       "open": "python-app:.",
-      "width": 820,
-      "height": 630,
-      "rowCount": 5,
+      "width": 780,
+      "height": 508,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 60,
+        "width": 672,
+        "height": 276,
+        "heightNow": 276
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 236,
+        "x": 96,
+        "y": 64,
+        "width": 320,
         "height": 28,
-        "text": "Django project shop · 6 inside"
+        "text": "Django project shop · 3 files at the top"
       },
       "path": [
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 318.8,
-          "y": 30,
+          "x": 328.8,
+          "y": 12,
           "width": 182.4,
           "height": 34
         }
       ],
-      "contains": "M410 64C410 95 162 95 162 126L162 142L162 148",
+      "contains": "M420 46V60",
       "boxes": [
         {
-          "part": "js-folder:assets",
+          "part": "dir:.",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 228,
+          "look": "frame",
+          "name": "Python files",
+          "text": "22 files"
         },
         {
           "part": "python-folder:config",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "static-folder:static",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-folder:orders",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-folder:docs",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 73,
+          "look": "large",
+          "name": "config/",
+          "text": "3 URLs in 2 files\n/admin",
+          "kind": "routes"
         },
         {
           "part": "python-folder:customers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 352,
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "customers/",
+          "text": "1"
+        },
+        {
+          "part": "python-folder:docs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 277,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "docs/",
+          "text": "1"
+        },
+        {
+          "part": "python-folder:orders",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "orders/",
+          "text": "/orders\n1 table: orders_order",
+          "kind": "2 URLs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 388,
           "width": 204,
-          "height": 96
+          "height": 96,
+          "text": "1 of 6 tables"
         },
         {
           "part": "database:redis",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 103.8,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 324,
+          "y": 388,
+          "width": 204,
+          "height": 96
         },
         {
           "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 309.8,
-          "y": 546,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "database:postgresql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 515.8,
-          "y": 546,
-          "width": 200.4,
+          "row": 1,
+          "x": 552,
+          "y": 388,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "dir:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 324L198 381",
+          "arrow": {
+            "x": 198,
+            "y": 388,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 206,
+            "y": 370
+          }
+        },
+        {
+          "from": "dir:.",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M426 324L426 381",
+          "arrow": {
+            "x": 426,
+            "y": 388,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:.",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M564 324L564 342Q564 350 572 350L634 350Q642 350 642 358L642 381",
+          "arrow": {
+            "x": 642,
+            "y": 388,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
           "from": "python-folder:config",
           "to": "python-folder:docs",
           "removed": false,
-          "path": "M448.8 298C448.8 321.5 410 321.5 410 345",
+          "path": "M300 193L316 193Q324 193 324 201L324 283Q324 291 316 291L307 291",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 300,
+            "y": 291,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:config",
           "to": "python-folder:orders",
           "removed": false,
-          "path": "M371.2 298C371.2 321.5 133.2 321.5 133.2 345",
+          "path": "M300 193L316 193Q324 193 324 185L324 162Q324 156 330 156L329 156",
           "arrow": {
-            "x": 133.2,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:customers",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M648 448L648 468L648 484C648 511.5 654.1 511.5 654.1 539",
+          "path": "M300 255L316 255Q324 255 324 263L324 342Q324 350 316 350L206 350Q198 350 198 358L198 381",
           "arrow": {
-            "x": 654.1,
-            "y": 546,
+            "x": 198,
+            "y": 388,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:orders",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M120.3 448L120.3 468L120.3 484C120.3 511.5 577.9 511.5 577.9 539",
+          "path": "M564 193L570 193Q576 193 576 199L576 342Q576 350 568 350L206 350Q198 350 198 358L198 381",
           "arrow": {
-            "x": 577.9,
-            "y": 546,
+            "x": 198,
+            "y": 388,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:orders",
           "to": "database:redis",
           "removed": false,
-          "path": "M172 448L172 468L172 484C172 511.5 189.8 511.5 189.8 539",
+          "path": "M564 193L570 193Q576 193 576 199L576 342Q576 350 568 350L434 350Q426 350 426 358L426 381",
           "arrow": {
-            "x": 189.8,
-            "y": 546,
+            "x": 426,
+            "y": 388,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:orders",
           "to": "python-folder:customers",
           "removed": false,
-          "path": "M210.8 352C210.8 326 648 319 648 345",
+          "path": "M336 193L330 193Q324 193 324 199L324 247Q324 255 316 255L307 255",
           "arrow": {
-            "x": 648,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 300,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:orders",
           "to": "service:stripe",
           "removed": false,
-          "path": "M223.7 448L223.7 468L223.7 484C223.7 511.5 395.8 511.5 395.8 539",
+          "path": "M552 205L552 342Q552 350 560 350L634 350Q642 350 642 358L642 381",
           "arrow": {
-            "x": 395.8,
-            "y": 546,
+            "x": 642,
+            "y": 388,
             "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 650,
+            "y": 370
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 144,
+        "boxes": [
+          [
+            "assets",
+            600,
+            96,
+            "1 part inside"
+          ],
+          [
+            "static",
+            600,
+            146,
+            "1 file"
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156V156M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "3 URLs in 2 files · a request can reach 1 table"
+      }
     },
     {
       "open": "python-folder:config",

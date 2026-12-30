@@ -25,6 +25,8 @@ None.
 - [module `ikarita-reader-python::parse`](../../parse.md) · approximate · `use` line · [`crates/reader-python/src/request/outline/set.rs:7`](../../../../../../crates/reader-python/src/request/outline/set.rs#L7)
 - [module `ikarita-reader-python::request::outline::body`](body.md) · approximate · `use` line · [`crates/reader-python/src/request/outline/set.rs:5`](../../../../../../crates/reader-python/src/request/outline/set.rs#L5)
 
+Indirect: 3 more parts, through the parts above.
+
 ## Used by
 
 None.

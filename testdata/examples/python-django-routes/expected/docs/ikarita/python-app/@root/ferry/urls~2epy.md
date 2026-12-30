@@ -32,6 +32,10 @@ x-ikarita-format: "1"
 
 - [Django settings `ferry/settings.py`](settings~2epy.md) · approximate · `ROOT_URLCONF ferry.urls` · [`ferry/settings.py:7`](../../../../../ferry/settings.py#L7)
 
+## Addresses to check
+
+- More than 16 routes
+
 ## Neighbours
 
 ```mermaid

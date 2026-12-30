@@ -12,8 +12,7 @@ use super::outline::{Bind, Ex};
 
 /// The names of a library that say that the code has tables of it: a session
 /// or a query text of the same library says nothing about them.
-const TABLES: [(&str, &[&str]); 3] = [
-    ("Django models", &["django.db.models"]),
+const TABLES: [(&str, &[&str]); 2] = [
     ("Peewee", &["peewee", "peewee.Model"]),
     ("Tortoise ORM", &["tortoise.models.Model"]),
 ];
@@ -28,6 +27,20 @@ const LIMITS: [&str; 7] = [
     "a dependency that the app makes only when it runs",
     "jobs that this code puts in a queue, and events",
     NOT_MADE,
+    "rows that the database changes: a trigger, a view, ON DELETE",
+    "a service that a library or a setting names: its card names the files",
+];
+
+/// The same for an App of Django: the code that runs before each view is not
+/// the only part that a person can miss (33m).
+const DJANGO: [&str; 9] = [
+    "the code before each address: the session, the sign-in, the middleware",
+    "queries that the page itself starts",
+    "the tables of a package, for example the sessions of Django",
+    "a method, when the code does not say the type of its object",
+    "a function that hears each saved row and chooses by itself",
+    "lines that wait for a value which only some callers give",
+    "jobs that this code puts in a queue, and events",
     "rows that the database changes: a trigger, a view, ON DELETE",
     "a service that a library or a setting names: its card names the files",
 ];
@@ -168,6 +181,7 @@ pub(super) fn limits(
     unreached: &BTreeMap<StableName, usize>,
     apps: &BTreeSet<StableName>,
     app_of: &dyn Fn(&str) -> Option<StableName>,
+    is_django: bool,
 ) -> (Vec<NotFollowed>, WayLimits) {
     let used = libraries(code, app_of);
     let of = |app: &StableName| used.get(app).cloned().unwrap_or_default();
@@ -204,14 +218,17 @@ pub(super) fn limits(
     {
         builders.push(String::new());
     }
-    let limits = WayLimits {
-        left_out: queries
-            .into_iter()
-            .chain(LIMITS.into_iter().map(|own| match own {
+    let own: Vec<String> = match is_django {
+        true => DJANGO.map(str::to_owned).to_vec(),
+        false => LIMITS
+            .map(|own| match own {
                 NOT_MADE if !orm.is_empty() => NOT_MADE_BY_CLASS.to_owned(),
                 own => own.to_owned(),
-            }))
-            .collect(),
+            })
+            .to_vec(),
+    };
+    let limits = WayLimits {
+        left_out: queries.into_iter().chain(own).collect(),
         builders,
         start: None,
         nearest: true,

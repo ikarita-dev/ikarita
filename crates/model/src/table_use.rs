@@ -70,6 +70,46 @@ pub struct TableMade {
     pub relations: Option<TableRelations>,
 }
 
+impl TableMade {
+    /// True for a table that only joins two others: it has the key of each one
+    /// and nothing more (33m).
+    #[must_use]
+    pub fn is_between(&self) -> bool {
+        let (Some(columns), Some(relations)) = (&self.columns, &self.relations) else {
+            return false;
+        };
+        let names = columns.list.iter().map(|own| own.name.as_str());
+        let (keys, others): (Vec<&str>, Vec<&str>) = names
+            .filter(|name| *name != "id")
+            .partition(|name| name.ends_with("_id"));
+        let is_pair = match relations.to.len() {
+            2 => true,
+            // A table with itself: the two keys say which side each one is.
+            1 => keys
+                .iter()
+                .all(|name| name.starts_with("from_") || name.starts_with("to_")),
+            _ => false,
+        };
+        !columns.is_open && others.is_empty() && keys.len() == 2 && is_pair
+    }
+
+    /// The nearest folder of the place that makes the table whose name is the
+    /// start of its name: `api/` for `api_check` in `hc/api/models.py`.
+    #[must_use]
+    pub fn home(&self) -> Option<&str> {
+        let mut path = self.places.first()?.path.as_str();
+        while let Some((folder, _)) = path.rsplit_once('/') {
+            let last = folder.rsplit('/').next().unwrap_or(folder);
+            let rest = self.table.strip_prefix(last);
+            if rest.is_some_and(|rest| rest.starts_with('_')) {
+                return Some(folder);
+            }
+            path = folder;
+        }
+        None
+    }
+}
+
 /// The tables that a foreign key joins with this one (36c).
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct TableRelations {
@@ -153,4 +193,49 @@ pub struct FunctionsTo {
     pub from: String,
     pub to: String,
     pub count: usize,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{TableColumn, TableColumns, TableMade, TableRelations};
+
+    fn made(columns: &[&str], to: &[&str]) -> TableMade {
+        let column = |name: &&str| TableColumn {
+            name: (*name).to_owned(),
+            written: (*name).to_owned(),
+            kind: String::new(),
+        };
+        TableMade {
+            table: "doc_tags".to_owned(),
+            places: Vec::new(),
+            was: None,
+            words: None,
+            columns: Some(TableColumns {
+                table: "doc_tags".to_owned(),
+                list: columns.iter().map(column).collect(),
+                is_open: false,
+            }),
+            relations: Some(TableRelations {
+                to: to.iter().map(|own| (*own).to_owned()).collect(),
+                ..TableRelations::default()
+            }),
+        }
+    }
+
+    #[test]
+    fn a_table_with_two_keys_and_nothing_more_joins_two_others() {
+        assert!(made(&["id", "doc_id", "tag_id"], &["doc", "tag"]).is_between());
+        assert!(made(&["from_doc_id", "to_doc_id"], &["doc"]).is_between());
+        for (columns, to) in [
+            (&["id", "doc_id", "tag_id", "made"][..], &["doc", "tag"][..]),
+            (&["doc_id"], &["doc"]),
+            // `object_id` is the key of no table.
+            (&["doc_id", "object_id"], &["doc"]),
+        ] {
+            assert!(!made(columns, to).is_between(), "{columns:?}");
+        }
+        let mut open = made(&["doc_id", "tag_id"], &["doc", "tag"]);
+        open.columns.as_mut().expect("columns").is_open = true;
+        assert!(!open.is_between());
+    }
 }

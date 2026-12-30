@@ -13,6 +13,11 @@
     "open": "python-app:.",
     "selected": [
       {
+        "part": "dir:.",
+        "boxes": [],
+        "lines": []
+      },
+      {
         "part": "python-app:.",
         "boxes": [],
         "lines": []

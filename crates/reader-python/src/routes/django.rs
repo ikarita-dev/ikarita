@@ -26,8 +26,6 @@ pub(super) struct Walk<'l, 'r, 'd> {
     pub app: usize,
     /// The files and the routers that the walk reached.
     pub seen: BTreeSet<String>,
-    /// The files that the walk is in.
-    pub stack: Vec<String>,
     pub drawn_routers: BTreeSet<Object>,
     /// The lists that the walk is in: a list in itself has no new route.
     pub open: Vec<Open>,
@@ -52,13 +50,13 @@ impl Walk<'_, '_, '_> {
     /// The routes of one file of routes.
     pub(super) fn file(&mut self, path: &str, prefix: &str, left: usize) {
         // A file of routes that includes itself is an error of Django.
-        if self.stack.iter().any(|file| file == path) {
+        if self.drawn.files.iter().any(|file| file == path) {
             return;
         }
-        self.stack.push(path.to_owned());
+        self.drawn.files.push(path.to_owned());
         self.seen.insert(path.to_owned());
         self.sets(path, prefix, left);
-        self.stack.pop();
+        self.drawn.files.pop();
     }
 
     fn sets(&mut self, path: &str, prefix: &str, left: usize) {
@@ -146,6 +144,11 @@ impl Walk<'_, '_, '_> {
             clean(&rule)
         };
         self.drawn.check(&rule, at.place());
+        let target = call.at(1, &["view"]);
+        // The start of a list of routes ends with `/` in Django: `/…/users`
+        // and not `/…users`, which reads as a cut word.
+        let is_open = target.is_some_and(is_list) && rule.ends_with(HOLE);
+        let rule = if is_open { rule + "/" } else { rule };
         let whole = format!("{}{rule}", at.prefix);
         if !self.drawn.budget(self.app, DJANGO).bytes(whole.len()) {
             return;
@@ -154,7 +157,7 @@ impl Walk<'_, '_, '_> {
             prefix: &whole,
             ..at
         };
-        let Some(target) = call.at(1, &["view"]) else {
+        let Some(target) = target else {
             return;
         };
         match target {
@@ -172,11 +175,13 @@ impl Walk<'_, '_, '_> {
             _ => match view(self.look, at.path, target, call.line) {
                 View::Answers(answers) => {
                     let path = format!("/{whole}");
-                    for (method, place) in answers {
+                    for (method, place, view) in answers {
                         let methods = [method];
+                        self.drawn.view = view;
                         self.drawn
                             .route(self.app, DJANGO, &methods, &path, &place, None);
                     }
+                    self.drawn.view = None;
                 }
                 View::Nothing => {}
                 View::Unknown => {
@@ -236,6 +241,14 @@ impl Walk<'_, '_, '_> {
     }
 }
 
+/// True for the second argument of a route that starts other routes.
+fn is_list(target: &Expr) -> bool {
+    match target {
+        Expr::Call(call) => call.last() == "include",
+        other => matches!(other, Expr::List(_)),
+    }
+}
+
 /// The routes of Django and of its REST framework of one App.
 pub(crate) fn draw(
     look: &Look<'_>,
@@ -255,7 +268,6 @@ pub(crate) fn draw(
         routers,
         app,
         seen: BTreeSet::new(),
-        stack: Vec::new(),
         drawn_routers: BTreeSet::new(),
         open: Vec::new(),
     };

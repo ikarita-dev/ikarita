@@ -34,6 +34,11 @@ No description yet.
 
 - [folder `config`](config.md) · approximate · 1 relation of a part inside · [`config/urls.py:6`](../../../../config/urls.py#L6)
 
+## Addresses to check
+
+- `urls.py`: `/orders/`, `/orders/<int:pk>/refund/`
+- `views.py`: `/orders/`, `/orders/<int:pk>/refund/`
+
 ## Neighbours
 
 ```mermaid

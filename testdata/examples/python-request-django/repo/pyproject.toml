@@ -1,0 +1,4 @@
+[project]
+name = "garden"
+description = "Shares the plots and the seeds of a town garden."
+dependencies = ["django>=6.1", "djangorestframework>=3.18"]

@@ -23,17 +23,20 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-python/src/request/schema.rs:5`](../../../../../crates/reader-python/src/request/schema.rs#L5)
-- [module `ikarita-reader-python::describe`](../describe.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:12`](../../../../../crates/reader-python/src/request/schema.rs#L12)
-- [module `ikarita-reader-python::parse`](../parse.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:13`](../../../../../crates/reader-python/src/request/schema.rs#L13)
+- [module `ikarita-reader-python::describe`](../describe.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:13`](../../../../../crates/reader-python/src/request/schema.rs#L13)
+- [module `ikarita-reader-python::parse`](../parse.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:14`](../../../../../crates/reader-python/src/request/schema.rs#L14)
 - [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:9`](../../../../../crates/reader-python/src/request/schema.rs#L9)
-- [module `ikarita-reader-python::request::orm`](orm.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:10`](../../../../../crates/reader-python/src/request/schema.rs#L10)
-- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:11`](../../../../../crates/reader-python/src/request/schema.rs#L11)
+- [module `ikarita-reader-python::request::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:10`](../../../../../crates/reader-python/src/request/schema.rs#L10)
+- [module `ikarita-reader-python::request::orm`](orm.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:11`](../../../../../crates/reader-python/src/request/schema.rs#L11)
+- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:12`](../../../../../crates/reader-python/src/request/schema.rs#L12)
 
 Indirect: 3 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-reader-python::request::django`](django.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/django/models.rs:8`](../../../../../crates/reader-python/src/request/django/models.rs#L8)
+
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

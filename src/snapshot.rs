@@ -23,7 +23,8 @@ use crate::folders_json::FolderData;
 use crate::history::time::utc_time;
 use crate::history::{Compared, DescriptionAge};
 use crate::reach_json::{
-    ReachData, WayData, not_followed_data, reach_data, way_limits, way_starts, ways_data,
+    ReachData, WayData, not_followed_data, reach_data, table_homes, way_limits, way_starts,
+    ways_data,
 };
 use crate::snapshot_map::{MapData, People};
 use crate::tree_json::TreeData;
@@ -199,6 +200,10 @@ struct Snapshot<'a> {
     /// the one of all routes and its place here. The library that runs it.
     #[serde(skip_serializing_if = "<[_]>::is_empty")]
     way_pieces: &'a [Option<String>],
+    /// `[folder, tables]`: where the tables of an address have their home
+    /// (33m).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    table_homes: Vec<(String, Vec<&'a str>)>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     not_followed: Vec<(&'a str, &'a str, String)>,
     /// The Apps whose routes can reach a file, and do not always do it
@@ -239,6 +244,7 @@ pub fn snapshot_json(
         &views.unread_before,
         header.compared.commit.as_deref(),
     );
+    let homes = table_homes(&now.tables_made, &now.reach);
     let (now, reach) = (&now.map, &now.reach);
     // A share and a page in a file leave the computer (D596).
     let people = match header.mode {
@@ -267,6 +273,7 @@ pub fn snapshot_json(
         way_limits: way_limits(reach),
         way_starts: way_starts(reach),
         way_pieces: &reach.pieces,
+        table_homes: homes,
         not_followed: not_followed_data(reach),
         can_reach: reach.can.iter().collect(),
         compared: &header.compared,

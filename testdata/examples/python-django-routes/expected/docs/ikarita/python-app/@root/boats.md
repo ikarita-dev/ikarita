@@ -41,6 +41,13 @@ None.
 
 - [folder `ferry`](ferry.md) · exact · 2 relations of parts inside · [`ferry/urls.py:9`](../../../../ferry/urls.py#L9)
 
+## Addresses to check
+
+- `api.py`: `/api/boats/`, `/api/boats/free/`, `/api/boats/{slug}/`, `/api/boats/{slug}/to-dock/`, `/api/harbours/`, `/api/harbours/{pk}/`, `/api/trips/`
+- `models.py`: `/api/boats/{slug}/`
+- `urls.py`: `/boats/<slug:name>/`
+- `views.py`: `/boats/<slug:name>/`
+
 ## Neighbours
 
 ```mermaid

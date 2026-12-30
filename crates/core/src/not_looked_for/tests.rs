@@ -127,7 +127,7 @@ fn the_code_outside_the_apps_has_the_names_of_the_apps_that_are_there() {
         end(&all).as_deref(),
         Some("the Laravel app, the Next.js apps and the Go app")
     );
-    // Each one is in the list of the texts: none, one or more of seven.
-    assert_eq!(all_outside().len(), 3_usize.pow(7) - 1);
+    // Each one is in the list of the texts: none, one or more of eight.
+    assert_eq!(all_outside().len(), 3_usize.pow(8) - 1);
     assert!(all_outside().contains(&outside(&all)));
 }

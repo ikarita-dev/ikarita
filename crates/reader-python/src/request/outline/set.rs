@@ -16,6 +16,14 @@ impl Maker<'_> {
             }
             return;
         };
+        // `abstract = False` in a class says nothing: it is the same as no line.
+        if self.class.is_some()
+            && node_kind(right) == "false"
+            && let Some(left) = field("left")
+            && ["abstract", "proxy"].contains(&text(left, self.source))
+        {
+            return;
+        }
         // `a = b = value`.
         if node_kind(right) == "assignment" {
             self.assignment(right);
@@ -35,6 +43,7 @@ impl Maker<'_> {
             value
         };
         if let Some(left) = field("left") {
+            self.keep_given(left, right);
             self.set(left, value, of);
         }
     }
@@ -80,6 +89,14 @@ impl Maker<'_> {
                             self.set(left, item(&value, at), None);
                         }
                     }
+                }
+            }
+            // `kwargs["shop"] = shop`: the function gives a value with this name.
+            "subscript" if text(left, self.source).starts_with("kwargs[") => {
+                let name = left.child_by_field_name("subscript");
+                if let Some(name) = name.filter(|own| node_kind(*own) == "string") {
+                    let name = self.ex(name, 0);
+                    self.bind("", Bind::Value(Some(name), None));
                 }
             }
             _ => {}

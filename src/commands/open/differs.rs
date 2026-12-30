@@ -115,6 +115,7 @@ pub fn answer(now: &Now, root: &Path, made: &Made, time: i64, commit: &str) -> O
 #[must_use]
 pub fn tables_json(made: &[TableMade]) -> Value {
     let rows = made.iter().map(|own| {
+        let joins = own.is_between();
         json!({
             "table": own.table,
             "places": own.places,
@@ -129,6 +130,7 @@ pub fn tables_json(made: &[TableMade]) -> Value {
                 "to": own.to,
                 "from": own.from,
                 "open": own.is_open,
+                "joins": joins,
             })),
             "columns": own.columns.as_ref().map(|columns| json!({
                 "list": columns.list.iter().map(|own| json!({

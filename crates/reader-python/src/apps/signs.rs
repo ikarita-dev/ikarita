@@ -31,9 +31,12 @@ pub(super) fn manages(repo: &Repo<'_>, files: &mut PyFiles) -> Result<Vec<String
     Ok(paths
         .into_iter()
         .filter(|path| {
-            files
-                .code(path)
-                .is_some_and(|file| file.settings_module.is_some())
+            // The settings can come from the environment only.
+            files.code(path).is_some_and(|file| {
+                let mut imports = file.imports.iter();
+                file.settings_module.is_some()
+                    || imports.any(|own| own.module.starts_with("django.core.management"))
+            })
         })
         .collect())
 }

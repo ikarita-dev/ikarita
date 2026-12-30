@@ -28,9 +28,16 @@ pub(super) fn other_apps<'a>(map: &Map, listed: &'a TreeFacts, home: &str) -> Ve
 }
 
 /// The name of the frame of a module, by the kind of its parts: `Go packages`.
-pub(super) fn frame_name<'a>(mut parts: impl Iterator<Item = &'a Part>) -> String {
-    let part = parts.find(|part| part.role == Role::Inside && !part.is_folder_part());
-    part.map_or_else(|| "code".to_owned(), |part| format!("{}s", part.word))
+/// With several kinds, only the plain word is true for all: `Python files`.
+pub(super) fn frame_name<'a>(parts: impl Iterator<Item = &'a Part>) -> String {
+    let parts = parts.filter(|part| part.role == Role::Inside && !part.is_folder_part());
+    let words: BTreeSet<&str> = parts.map(|part| &*part.word).collect();
+    let plain = || words.iter().find(|word| word.ends_with(" file"));
+    let word = match words.first() {
+        Some(word) if words.len() == 1 => Some(word),
+        _ => plain(),
+    };
+    word.map_or_else(|| "code".to_owned(), |word| format!("{word}s"))
 }
 
 /// The files of one package use each other with no import, so the steps say

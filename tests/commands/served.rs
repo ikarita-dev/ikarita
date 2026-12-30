@@ -244,7 +244,7 @@ fn the_differences_and_the_tables_are_in_no_page_and_in_no_file() {
         "{tables}"
     );
     assert!(
-        tables.contains("\"foreignKeys\":{\"from\":[],\"open\":false,\"to\":[\"books\"]}"),
+        tables.contains(r#""foreignKeys":{"from":[],"joins":false,"open":false,"to":["books"]}"#),
         "{tables}"
     );
     assert!(

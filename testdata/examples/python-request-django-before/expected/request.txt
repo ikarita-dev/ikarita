@@ -1,0 +1,180 @@
+# The example python-request-django before a change: the page of a plot has no
+# notes, and a new packet starts no stock. By hand, as the one after it.
+
+DELETE /api/packets/{pk}/
+  answer seeds/api.py PacketViewSet on destroy
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/models.py Note.packet on delete
+  code seeds/models.py Packet.kinds on delete
+  code seeds/models.py Stock.packet on delete
+  code seeds/signals.py write_down
+  read people_badge
+  read people_member
+  read seeds_note
+  read seeds_packet
+  read seeds_stock
+  write seeds_change
+  write seeds_note
+  write seeds_packet
+  write seeds_packet_kinds
+  write seeds_stock
+
+GET /api/notes/
+  answer seeds/api.py notes on GET
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py notes
+  read people_badge
+  read people_member
+  read seeds_note
+  read seeds_packet
+
+GET /api/packets/
+  answer seeds/api.py PacketViewSet on list
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py PacketViewSet.get_serializer_class
+  read people_badge
+  read people_member
+  read seeds_packet
+
+GET /api/packets/{pk}/
+  answer seeds/api.py PacketViewSet on retrieve
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py PacketViewSet.get_serializer_class
+  read people_badge
+  read people_member
+  read seeds_kind
+  read seeds_packet
+  read seeds_packet_kinds
+
+GET /api/stock/
+  answer seeds/api.py StockView.get
+  read seeds_packet
+  read seeds_stock
+
+GET /plots/
+  answer plots/views.py PlotList.get_queryset
+  code plots/models.py PlotRows.is_free
+  read plot
+
+GET /plots/<int:pk>/
+  answer plots/views.py PlotPage on GET
+  read plot
+
+GET /plots/<int:pk>/edit/
+  answer plots/views.py PlotEdit on GET
+  read plot
+
+GET /plots/<int:pk>/keeper/
+  answer plots/views.py keeper
+  read plot
+
+GET /plots/<int:pk>/note/
+  answer plots/views.py add_note on GET
+  code plots/views.py add_note
+  read plot
+
+GET /plots/<int:pk>/remove/
+  answer plots/views.py PlotRemove on GET
+  read plot
+
+GET /plots/<int:pk>/try/
+  answer plots/views.py try_note
+
+GET /plots/new/
+  answer plots/views.py PlotAdd on GET
+  read people_member
+
+GET /plots/sunny/
+  answer plots/views.py sunny
+  read plot
+
+PATCH /api/packets/{pk}/
+  answer seeds/api.py PacketViewSet on partial_update
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py PacketViewSet.get_serializer_class
+  read people_badge
+  read people_member
+  read seeds_packet
+  write seeds_packet
+
+POST /api/notes/
+  answer seeds/api.py notes on POST
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py notes
+  read people_badge
+  read people_member
+  read seeds_packet
+  write seeds_note
+
+POST /api/packets/
+  answer seeds/api.py PacketViewSet on create
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py PacketViewSet.get_serializer_class
+  code seeds/api.py PacketViewSet.perform_create
+  read people_badge
+  read people_member
+  write seeds_packet
+
+POST /api/packets/{pk}/empty/
+  answer seeds/api.py PacketViewSet on empty
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py PacketViewSet.empty
+  read people_badge
+  read people_member
+  read seeds_packet
+  write seeds_packet
+
+POST /plots/<int:pk>/close/
+  answer plots/views.py close
+  code plots/models.py Dated.close
+  read plot
+  write plot
+
+POST /plots/<int:pk>/edit/
+  answer plots/views.py PlotEdit on POST
+  read plot
+  write plot
+
+POST /plots/<int:pk>/help/
+  answer plots/views.py help_with
+  read people_member
+  read plot
+  write plot_helpers
+
+POST /plots/<int:pk>/note/
+  answer plots/views.py add_note on POST
+  code plots/views.py add_note
+  read plot
+  write plots_note
+
+POST /plots/<int:pk>/remove/
+  answer plots/views.py PlotRemove on POST
+  code plots/models.py Note.plot on delete
+  code plots/models.py Plot.helpers on delete
+  code plots/models.py Visit.plot on delete
+  code seeds/signals.py write_down
+  read plot
+  read plots_note
+  write plot
+  write plot_helpers
+  write plots_note
+  write plots_visit
+  write seeds_change
+
+POST /plots/new/
+  answer plots/views.py PlotAdd on POST
+  read people_member
+  write plot
+
+PUT /api/packets/{pk}/
+  answer seeds/api.py PacketViewSet on update
+  code people/badges.py BadgeAuthentication.authenticate
+  code seeds/api.py PacketViewSet.get_serializer_class
+  read people_badge
+  read people_member
+  read seeds_packet
+  write seeds_packet
+
+helpers
+
+not looked for

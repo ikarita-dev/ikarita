@@ -18,10 +18,12 @@ pub(crate) enum Stack {
     /// net/http, chi, Gin, Echo and gorilla/mux.
     Go,
     FastApi,
+    /// Django, also with its REST framework.
+    Django,
 }
 
 impl Stack {
-    pub const ALL: [Stack; 7] = [
+    pub const ALL: [Stack; 8] = [
         Stack::CakePhp,
         Stack::Laravel,
         Stack::Rails,
@@ -29,6 +31,7 @@ impl Stack {
         Stack::Axum,
         Stack::Go,
         Stack::FastApi,
+        Stack::Django,
     ];
 
     /// The word before `app` in a sentence.
@@ -42,6 +45,7 @@ impl Stack {
             Stack::Axum => "Axum",
             Stack::Go => "Go",
             Stack::FastApi => "FastAPI",
+            Stack::Django => "Django",
         }
     }
 
@@ -54,7 +58,9 @@ impl Stack {
             }
             Stack::Rails => "which code of a Rails app reads a table, and which code writes it",
             Stack::Next => "tables of a Next.js app that do not come from Prisma or Drizzle",
-            Stack::Axum | Stack::Go | Stack::FastApi => "tables that only a job or a command uses",
+            Stack::Axum | Stack::Go | Stack::FastApi | Stack::Django => {
+                "tables that only a job or a command uses"
+            }
         }
     }
 
@@ -72,6 +78,7 @@ impl Stack {
                 Stack::Go
             }
             "fastapi-route" => Stack::FastApi,
+            "django-route" | "drf-route" => Stack::Django,
             _ => return None,
         })
     }

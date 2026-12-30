@@ -43,6 +43,11 @@ None.
 
 - [folder `ferry`](ferry.md) · exact · 2 relations of parts inside · [`ferry/urls.py:25`](../../../../ferry/urls.py#L25)
 
+## Addresses to check
+
+- `urls.py`: `/<language>/tickets/`, `/<language>/tickets/<int:pk>/`, `/<language>/tickets/<int:pk>/cancel/`, `/<language>/tickets/buy/`
+- `views.py`: `/`, `/<language>/tickets/`, `/<language>/tickets/<int:pk>/`, `/<language>/tickets/<int:pk>/cancel/`, `/<language>/tickets/buy/`, `/tickets/<code>/`, `/…`
+
 ## Neighbours
 
 ```mermaid

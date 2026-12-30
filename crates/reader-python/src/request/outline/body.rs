@@ -1,7 +1,12 @@
 //! The statements of a function: the names that it binds, and what it runs.
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use tree_sitter::Node;
 
+use super::expr::flag;
+use super::given::Given;
+use super::guards::both;
 use super::{Bind, Class, Ex, Function, Outline, Parameter};
 use crate::parse::{children, imported, line_of, node_kind, text};
 
@@ -18,6 +23,16 @@ pub(super) struct Maker<'s> {
     pub class: Option<usize>,
     /// The expressions beside the one that is read now.
     pub more: Vec<Ex>,
+    /// The line of the statement.
+    pub line: u32,
+    /// The names with a value that only some callers give.
+    pub given: BTreeMap<Given, String>,
+    /// The names that got a value before this line.
+    pub changed: BTreeSet<Given>,
+    /// The names that are true only for a relation that changes.
+    pub joins: BTreeSet<Given>,
+    /// The names that say if a row is new, or the opposite.
+    pub news: BTreeMap<Given, bool>,
 }
 
 impl Maker<'_> {
@@ -35,17 +50,26 @@ impl Maker<'_> {
 
     /// An expression that the code runs.
     pub(super) fn run(&mut self, node: Node<'_>) -> Ex {
+        self.line = line_of(node);
         let ex = self.ex(node, 0);
-        let more = std::mem::take(&mut self.more);
-        self.own().runs.extend(more);
+        for more in std::mem::take(&mut self.more) {
+            self.keep(more);
+        }
         ex
     }
 
     pub(super) fn runs(&mut self, ex: Ex) {
         // A name alone runs nothing.
         if !matches!(ex, Ex::Hole | Ex::Name(_)) {
-            self.own().runs.push(ex);
+            self.keep(ex);
         }
+    }
+
+    fn keep(&mut self, ex: Ex) {
+        let line = self.line;
+        let own = self.own();
+        own.runs.push(ex);
+        own.lines.push(line);
     }
 
     pub(super) fn block(&mut self, node: Node<'_>) {
@@ -83,7 +107,9 @@ impl Maker<'_> {
             "return_statement" => {
                 for own in children(node) {
                     let ex = self.run(own);
+                    let line = self.line;
                     self.own().gives.push(ex.clone());
+                    self.own().given_at.push(line);
                     self.runs(ex);
                 }
             }
@@ -112,9 +138,17 @@ impl Maker<'_> {
                     }
                 }
             },
-            _ => {
+            kind => {
+                if kind == "if_statement" {
+                    self.guards(node);
+                }
+                let condition = node.child_by_field_name("condition");
                 for own in children(node) {
-                    self.part(own);
+                    if Some(own) == condition {
+                        both(own).into_iter().for_each(|own| self.part(own));
+                    } else {
+                        self.part(own);
+                    }
                 }
             }
         }
@@ -222,9 +256,18 @@ impl Maker<'_> {
                 continue;
             };
             let of = own.child_by_field_name("type").map(|own| self.run(own));
-            let value = own.child_by_field_name("value").map(|own| self.run(own));
+            let value = own.child_by_field_name("value");
+            let flag = value.and_then(flag);
+            let is_none = value.is_some_and(|own| node_kind(own) == "none");
+            let value = value.map(|own| self.run(own));
             let name = text(name, self.source).to_owned();
-            self.own().parameters.push(Parameter { name, of, value });
+            self.own().parameters.push(Parameter {
+                name,
+                of,
+                value,
+                flag,
+                is_none,
+            });
         }
     }
 

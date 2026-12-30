@@ -30,13 +30,13 @@ None.
 - [module `ikarita-reader-python::resolve`](../resolve.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/routes/lists.rs:5`](../../../../../crates/reader-python/src/routes/lists.rs#L5)
 - [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/routes/lists.rs:1`](../../../../../crates/reader-python/src/routes/lists.rs#L1)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:7`](../../../../../crates/reader-python/src/routes/django.rs#L7)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 
