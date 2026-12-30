@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.60
+cargo install ikarita --locked --version 0.1.0-alpha.61
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.60
+cargo binstall ikarita@0.1.0-alpha.61
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -156,22 +156,21 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.58`
+## New since `0.1.0-alpha.60`
 
-**The map follows a request in a Django app.** You see which files and tables each URL can use, for views that are functions,
-for the classes of Django and for Django REST framework. It reads the forms, the serializers, the queries and the signals.
+**Click an address in a card to follow it.** The address is the link now, and the button `Follow` is gone. The file below it is a
+quiet link, and a click on it opens the code.
 
-**The map reads the tables of SQLAlchemy and SQLModel in a FastAPI app.** You see which tables each URL can read and write, and the
-line that does it, also when a `relationship` does it by itself.
+**On a phone,** the address and its file are easy to hit, and the text of a card no longer goes below its two buttons.
 
-**Not yet, for Django:** what the middleware, the sign-in and the templates use, what a package uses by itself, and the URLs of the admin.
-[What the map shows for Python](https://ikarita.dev/docs/python).
+**The version before, `0.1.0-alpha.60`,** follows a request in a Django app, and reads the tables of SQLAlchemy and SQLModel in a
+FastAPI app. [What the map shows for Python](https://ikarita.dev/docs/python).
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.60`. Your descriptions stay.
+of the team needs `0.1.0-alpha.61`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in

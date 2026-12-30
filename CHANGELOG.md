@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,23 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.61`
+
+New since `0.1.0-alpha.60`: **click an address in a card to follow it.** Before, a card had a button `Follow <URL>`, and the file below it
+looked like the thing to click.
+
+- **The address is the link.** The list `Entry points and pages` shows `DELETE /channels/{id}`, and a click shows its way through the code.
+- **The file below it is a quiet link.** It gets a line under the pointer or with the keyboard, and a click opens the code. When the
+  map cannot follow an address, the file keeps the clear look of a link.
+- **`All routes`, `Addresses to check` and `Different now`** have the same form.
+- **On a phone**, the address and its file have a large area each, and the text of a card no longer goes below its two buttons.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. No page of the map changes. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the
+team needs `0.1.0-alpha.61`. Your descriptions stay.
 
 ## `0.1.0-alpha.60`
 
