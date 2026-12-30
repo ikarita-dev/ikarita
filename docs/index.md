@@ -31,6 +31,7 @@ open question of the wayfinder map.
 * [What can be extracted from a Rust repository](/research/rust-extraction.md) - What cargo metadata, parsing, rust-analyzer and rustdoc JSON each give.
 * [What can be extracted from a Go repository](/research/go-extraction.md) - What the go command, parsing and a type-check each give.
 * [Tools that can draw an interactive architecture view](/research/interactive-view-tools.md) - What GitHub markdown can show, and what one offline HTML file can do.
+* [Mockup: the main idea of an app at first sight](/research/map-mockup.md) - Six ideas from a README picture, drawn for one app. Nothing is decided.
 
 ## Spec
 

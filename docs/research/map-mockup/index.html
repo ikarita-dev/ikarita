@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Map mockup: the main idea first</title>
+<meta name="claude:search" content="A design mockup of an architecture map for the public FastAPI app msgboard, in a dark ink style. A person switches between the first picture of the app and the steps of one address in their order, and turns the numbers of the six ideas on or off. Boxes for files, tables and services with green lines between them.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a1b26;--panel:#1f2335;--deep:#16161e;--text:#c0caf5;--soft:#a9b1d6;--muted:#8890b8;--line:#3b4261;--edge:#565f89;--green:#22c55e;--teal:#7dcfff;--amber:#e0af68}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inconsolata,ui-monospace,Menlo,monospace;color-scheme:dark}
+header{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px;background:var(--deep);border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:19px;font-weight:600}
+header p{margin:0;color:var(--muted);flex:1 1 200px}
+button{font:inherit;color:var(--soft);background:var(--panel);border:1px solid var(--line);min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--green);color:var(--deep);border-color:var(--green);font-weight:600}
+#marks[aria-pressed=true]{background:none;color:var(--amber);border-color:var(--amber)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tabs{display:flex}.tabs button+button{border-left:0}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+main.way{grid-template-columns:minmax(0,1fr) 392px}
+.scroll{overflow:auto;background:radial-gradient(rgba(192,202,245,.16) 1px,transparent 1.2px) 0 0/22px 22px}
+#stage{position:relative;width:1040px;height:716px;margin:0 auto}
+#stage svg{position:absolute;inset:0;overflow:visible}
+.b,.f{position:absolute;border:1px solid var(--edge);border-radius:3px}
+.f{background:rgba(255,255,255,.025);border-color:var(--line);border-radius:10px}
+.b{background:var(--panel);padding:5px 10px;line-height:1.25;font-size:13px;color:var(--soft);transition:opacity .15s}
+.b b{display:block;font-size:15px;font-weight:600;color:var(--text)}
+.b small{display:block;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.b.quiet{background:none;border-color:var(--line)}
+.b.cyl{border-radius:0 0 50% 50%/0 0 14px 14px;border-top:0;margin-top:7px;padding:12px 12px 8px}
+.b.cyl::before{content:"";position:absolute;inset:-8px -1px auto;height:15px;border:1px solid var(--edge);border-radius:50%;background:var(--panel)}
+.b.out{background:var(--deep);border-style:dashed}
+.b.self{border-style:dashed}
+.b.chip{font-size:12px;display:flex;justify-content:space-between;padding:4px 6px;letter-spacing:-.02em}
+.b button{display:block;min-height:0;margin:4px 0 0;padding:2px 7px;font-size:13px;color:#4ade80}
+.t{position:absolute;font-size:13px;color:var(--soft);white-space:nowrap}
+.t.big{font-size:16px;color:var(--text)}
+.t.say{font-size:15px;color:var(--text)}
+.way .dim{opacity:.28}
+.way .on{border-color:var(--green)}.way .on.cyl::before{border-color:var(--green)}
+.n{display:inline-block;min-width:17px;padding:0 4px;margin-right:4px;background:var(--green);color:var(--deep);font:700 12px/17px Inconsolata,monospace;text-align:center}
+.i{display:inline-block;min-width:18px;border:1px solid var(--amber);border-radius:9px;color:var(--amber);background:var(--bg);font:700 12px/16px Inconsolata,monospace;text-align:center}
+.b>.i{position:absolute;right:-8px;top:-9px;z-index:2}
+.plain .i{display:none}
+li>.n{align-self:start;margin:2px 0 0}
+aside{border-left:1px solid var(--text);background:var(--panel);padding:18px 20px;display:none}
+.way aside{display:block}
+aside h2{margin:0 0 2px;font-size:21px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+aside h3{margin:18px 0 8px;font-size:14px;font-weight:400;color:var(--muted)}
+ol{list-style:none;margin:0;padding:0}
+aside>ol>li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;padding:9px 0;border-top:1px dashed var(--line)}
+li p{margin:0}li .src{font-size:13.5px;color:var(--soft)}
+li .stop{color:var(--amber);font-size:14px}
+.in{margin:7px 0 2px;border-left:2px solid var(--green);padding-left:11px}
+.in li+li{margin-top:9px}
+.main{background:rgba(34,197,94,.14);padding:5px 8px;margin-left:-8px}
+u{text-decoration:underline dotted;text-underline-offset:3px}
+summary{cursor:pointer;color:var(--soft);min-height:28px}
+footer{padding:16px;border-top:1px solid var(--line);background:var(--deep)}
+footer h2{margin:0 0 8px;font-size:17px;font-weight:600}
+footer ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px 26px;max-width:1240px}
+footer li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;align-items:start}
+footer .i{margin-top:3px}
+@media(max-width:900px){main.way{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:2px solid var(--text)}.way .scroll{max-height:46vh}}
+</style></head><body>
+<header>
+<h1>msgboard</h1><p>Mockup. ikarita does not do this yet.</p>
+<div class="tabs"><button id="b-first">First picture</button><button id="b-address">One address</button></div>
+<button id="marks" aria-pressed="true">Numbers of the ideas</button>
+</header>
+<main id="main"><div class="scroll" tabindex="0" aria-label="The map"><div id="stage"></div></div>
+<aside aria-label="The address">
+<h2>POST /v1/channels/<wbr>{channel_id}/messages</h2>
+<h3>What happens, in order <span class="i">2</span></h3>
+<ol>
+<li><span class="n">1</span><div><p><b>authn</b> reads <u>credentials</u> and <u>principals</u>.</p><p class="stop">It can stop here: unauthorized</p><p class="src">server.py:1137</p></div></li>
+<li><span class="n">2</span><div><p>It checks the header <b>Idempotency-Key</b> and the body.</p><p class="stop">It can stop here: bad request</p><p class="src">server.py:1139</p></div></li>
+<li><span class="n">3</span><div><p><b>post_message</b> does this in one transaction.</p><p class="src">store.py:2485</p>
+<ol class="in">
+<li><p><b>channel_for</b>: “Fetch a channel the principal may use.”</p><p class="stop">It can stop here: not found, forbidden</p><p class="src">store.py:2487</p></li>
+<li><p>It looks in <u>messages</u> for the same request.</p><p class="src">store.py:2489</p></li>
+<li class="main"><p><b>It writes a new row in <u>messages</u>.</b></p><p class="src">store.py:2531</p></li>
+<li><p>It changes <u>channels</u>.</p><p class="src">store.py:2541</p></li>
+<li><details><summary>In some cases, it writes 10 more tables</summary><p><u>channel_members</u>, <u>attachments</u>, <u>message_progress</u>, <u>spin_offs</u> and 6 more.</p></details></li>
+</ol></div></li>
+<li><span class="n">4</span><div><p><b>notify</b>: “In-memory per-channel wakeups.”</p><p class="src">server.py:1149</p></div></li>
+<li><span class="n">5</span><div><p>It answers with data: <b>201</b> for a new message, <b>200</b> for the same request again.</p><p class="src">server.py:1154, server.py:1156</p></div></li>
+<li><span class="n">6</span><div><p>After the answer, in some cases: <b>draft_spin_off</b> asks summaries.py.</p><p class="src">server.py:1153</p></div></li>
+</ol></aside></main>
+<footer><h2>The ideas on this page</h2><ol>
+<li><span class="i">1</span><span>The callers that are in the repository stand at the left.</span></li>
+<li><span class="i">2</span><span>An address shows its steps in their order. The main write stands out.</span></li>
+<li><span class="i">3</span><span>The file that keeps the uploads of the users has its own box and its own storage.</span></li>
+<li><span class="i">4</span><span>Work that no request starts has a dashed line.</span></li>
+<li><span class="i">5</span><span>The results of the load tests are in loadtests/, not beside the database.</span></li>
+<li><span class="i">6</span><span>The first sentence of server.py, from its author, is at the top.</span></li>
+</ol></footer>
+<script>{
+const $=i=>document.getElementById(i), idea=n=>n?`<span class="i">${n}</span>`:'';
+// x, y, w, h, kind, small line, name, text, idea, numbers of the steps
+const boxes=[
+[10,150,150,62,'','Web page','dashboard.html','calls /v1',1,'','calls'],
+[10,240,150,62,'','Python client','client.py','calls /v1',0,'','calls'],
+[262,140,230,100,'','Routes','server.py','/v1, /, /agents …',0,'1 2 4 5'],
+[262,256,230,68,'','Routes','space/','12 URLs · asks huggingface.co'],
+[590,140,250,52,'','29 tables','store.py','',0,'1 3'],
+[590,198,250,52,'','11 tables','tasks.py','',0,'','also'],
+[590,256,250,52,'','12 tables','transfer.py',''],
+[590,314,250,52,'','7 tables','summaries.py','',0,'6'],
+[590,372,250,52,'self','In the background','replicate.py','',4],
+[590,430,250,52,'','Keeps files','blobs.py','',3],
+[246,590,190,90,'cyl','SQLite database','SQLite','36 of 37 tables',0,'1 3'],
+[545,590,190,90,'cyl','Folder on the disk','blobs/','the uploads',3],
+[768,596,188,74,'out','Outside service','Hugging Face','copy of the data'],
+...[['.github/','CI'],['design/','web pages'],['docs/','examples'],['hfspace/','2 parts inside'],['loadtests/','tests, results',5],['scripts/','helper programs'],['space/','4 URLs'],['tests/','test code']].map(([n,t,i],k)=>[884,40+k*58,144,48,'quiet','',n,t,i]),
+...[['errors.py',8],['auth.py',6],['db.py',3],['presence.py',2],['analytics.py',1],['guide.py',1],['reservations.py',1],['other files',8]].map(([n,u],k)=>[262+(k%2)*117,360+(k>>1)*31,113,26,'chip','',n,u])];
+const frames=[[230,40,640,470],[246,100,608,396]];
+// path, dashed, shown in the way of the address
+const lines=[
+['M160 181H176V188H258',0,1],['M160 271H176V188',0,1,1],
+['M492 188H540V166H586',0,1],['M540 188V224H586',0,0],['M540 224V282H586',0,0],['M540 282V340H586',0,0],['M540 340V456H586',0,0],
+['M492 290H540',0,0,1],['M341 496V586',0,1],['M640 482V586',0,0],['M840 398H862V592',1,0],
+['M492 214H524V346H586',1,2]];
+const texts=[[166,166,'request'],[348,536,'reads and writes'],[648,536,'reads and writes'],[872,536,'copies, by itself'],[262,338,'helpers · used by']];
+function draw(){
+ const way=location.hash==='#address';
+ $('main').className=way?'way':'';
+ $('b-first').ariaPressed=!way;$('b-address').ariaPressed=way;
+ $('stage').innerHTML=frames.map(([x,y,w,h])=>`<div class="f" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`).join('')
+ +`<div class="t" style="left:246px;top:48px">FastAPI app msgboard</div><div class="t say" style="left:246px;top:68px">“HTTP API: one process, one serialized SQLite writer, a small reader pool.” ${idea(6)}</div><div class="t big" style="left:262px;top:108px">src/msgboard/</div>`
+ +`<svg width="1040" height="716" aria-hidden="true"><defs><marker id="a" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#22c55e"/></marker></defs>${lines.filter(l=>way||l[2]!==2).map(([d,dash,on,end])=>`<path d="${d}" fill="none" stroke="#22c55e" stroke-width="${way&&on?2:1.2}" opacity="${way?(on?1:.15):.75}" ${dash?'stroke-dasharray="5 4"':''} ${end?'':'marker-end="url(#a)"'}/>`).join('')}</svg>`
+ +texts.map(([x,y,t],k)=>`<div class="t ${k>1&&k<4?'dim':''}" style="left:${x}px;top:${y}px">${t}</div>`).join('')
+ +boxes.map(([x,y,w,h,c,s,n,t,i,steps,caller])=>{
+  const lit=steps||caller, num=way&&steps?steps.split(' ').map(q=>`<span class="n">${q}</span>`).join(''):'';
+  const body=c==='chip'?`<span>${n}</span><span>${t}</span>`:`${s?`<small>${num}${s}</small>`:''}<b>${n}</b>${way&&n==='server.py'?'POST /v1/channels/{chann…':way&&n==='store.py'?'':t}${!way&&n==='server.py'?'<button id="urls">91 URLs in 1 file ›</button>':''}`;
+  return `<div class="b ${c} ${lit&&caller!=='also'?'on':caller==='also'||/^(errors|auth|db|presence)\.py$/.test(n)?'':'dim'}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${body}${idea(i)}</div>`}).join('');
+ $('urls')?.addEventListener('click',()=>location.hash='address');
+}
+$('b-first').onclick=()=>location.hash='first';$('b-address').onclick=()=>location.hash='address';
+$('marks').onclick=e=>{const on=document.body.classList.toggle('plain');e.currentTarget.ariaPressed=!on};
+addEventListener('hashchange',draw);draw();
+}</script></body></html>
