@@ -16,7 +16,8 @@ and the newest entries of the [log](/log.md).
 
 - **New work is stopped since 2026-12-30.** The owner evaluates the work now. No new feature and no code for Flask starts before he
   decides. Two branches wait for him, not merged: `docs/map-mockup` (the ideas of issue 26, with a mockup, I49) and
-  `docs/flask-plan` (the plan for Flask, I50). When work starts again, he wants to discuss the ideas first, before Flask.
+  `docs/flask-plan` (the plan for Flask, I50). He wants to discuss the ideas later. The lead
+  proposes to do it before Flask.
 - **Published:** `0.1.0-alpha.61` (2026-12-30 19:34, run 52727026095), tag
   `v0.1.0-alpha.61` on `6a1a91034`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
