@@ -36,7 +36,7 @@ function moveStart(from, top, wide, high) {
     .sort(([a, b], [c, d]) => a + b - c - d);
   const [x, y, width, height] = boxes[0] ?? [];
   const [nextX, , size] = boxes.find(([a, b, , d]) => a >= x + width && shared(b, d, y, height) > 0) ?? [];
-  if (width > wide * 0.7) return x - 8;
+  if (width > wide * 0.6) return x - 8;
   const seen = (at) => boxes.reduce((sum, [a, b, c, d]) => sum + shared(a, c, at, wide) * shared(b, d, top, high), 0);
   const to = shared(nextX, size, x - 8, wide) > size / 3 ? x - 8 : Math.min(nextX + size * NEXT - wide, x + width - REST);
   return to > from && seen(to) > seen(from) ? to : from;

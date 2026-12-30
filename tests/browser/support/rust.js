@@ -13,6 +13,8 @@
 // - `board`: the app that holds its scripts in the program and sends e-mails.
 // - `clinic`: an app whose root file only joins the routers; one address uses
 //   8 tables of two folders and perhaps a service.
+// - `crowd`: the clinic with 14 more small files, so that its helpers stand in
+//   two columns. The last commit adds one, removes one and changes one.
 // - `plants`: an app that writes its queries with Diesel, with no text of SQL.
 // - `twoShops`: the clinic with two Next.js apps that use one library. A page
 //   of the first one is MDX, and the map does not follow it.
@@ -114,7 +116,28 @@ function withNotes(scratch, folder) {
   return desk;
 }
 
+// The clinic with these small files, each one in use by `words.rs`.
+function crowd(repo, names) {
+  const { 'migrations/1.sql': tables, ...clinic } = CLINIC;
+  write(repo.root, {
+    ...clinic,
+    'src/visits/tables.sql': tables,
+    'src/main.rs': `mod rooms;\nmod words;\n${names.map((name) => `mod ${name};\n`).join('')}${CLINIC['src/main.rs'].replace('router())', 'router()).merge(rooms::router())')}`,
+    'src/rooms.rs': 'use axum::{Router, routing::get};\n\npub fn router() -> Router {\n    Router::new().route("/rooms", get(list)).route("/rooms/free", get(list))\n}\n\nasync fn list() -> String {\n    sqlx::query("SELECT id FROM rooms").execute(&pool()).await.unwrap();\n    crate::words::all().concat()\n}\n',
+    'src/visits/http.rs': CLINIC['src/visits/http.rs'].replace('PAY.to_owned()', 'crate::words::all().concat() + PAY'),
+    'src/words.rs': `${names.map((name) => `use crate::${name};\n`).join('')}\npub fn all() -> Vec<&'static str> {\n    vec![${names.map((name) => `${name}::text()`).join(', ')}]\n}\n`,
+    ...Object.fromEntries(names.map((name) => [`src/${name}.rs`, `pub fn text() -> &'static str {\n    "${name}"\n}\n`])),
+  });
+}
+
 function rustPages(scratch, out) {
+  const many = new ScratchRepo(scratch, 'crowd');
+  crowd(many, NOTES);
+  many.commitAll();
+  many.git(['rm', '-q', 'src/note13.rs']);
+  crowd(many, [...NOTES.slice(0, 13), 'note20']);
+  fs.appendFileSync(path.join(many.root, 'src/note02.rs'), 'pub const MORE: &str = "more";\n');
+  many.commitAll();
   const desk = withNotes(scratch, 'desk');
   fs.appendFileSync(path.join(desk.root, 'src/note12.rs'), 'pub const MORE: &str = "more";\n');
   desk.commitAll();
@@ -148,6 +171,8 @@ function rustPages(scratch, out) {
     return [name, repo];
   });
   const pages = { desk: out(scratch, 'desk.html'), hidden: out(scratch, 'hidden.html'), check: out(scratch, 'check.html'), board: out(scratch, 'board.html'), stock: out(scratch, 'stock.html') };
+  pages.crowd = out(scratch, 'crowd.html');
+  many.run(['open', '--out', pages.crowd, '--since', 'HEAD~1']);
   desk.run(['open', '--out', pages.desk, '--since', 'HEAD~1']);
   hidden.run(['open', '--out', pages.hidden, '--since', 'HEAD~1']);
   check.run(['open', '--out', pages.check, '--since', 'HEAD~1']);
