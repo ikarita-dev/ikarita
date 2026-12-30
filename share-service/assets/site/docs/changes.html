@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.59 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.60 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>What changed: the docs of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.59">
-<script src="/site/site.js?v=0.1.0-alpha.59"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.60">
+<script src="/site/site.js?v=0.1.0-alpha.60"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -184,7 +184,7 @@
 <figure class="shot pan g-shot" data-pan-start="1"><img src="/site/img/why.webp" width="1440" height="820" loading="lazy" alt="The change view of a bike workshop in Next.js. At the right, the list of five changes, each with its reason and its places, for example: pay an invoice online, customers had to come back to the shop only to pay. The first row is the work that is not committed yet."></figure>
 <ul class="g-list">
 <li>Click a change. The picture marks only its places. The card has the reason, the addresses to check and the files.</li>
-<li>For a CakePHP, a Laravel, a Next.js, an Axum, a Go or a FastAPI app, the picture also shows the way of a request to these places. <strong>no line here</strong>: the map has no way to this place.</li>
+<li>For a CakePHP, a Laravel, a Next.js, an Axum, a Go, a FastAPI or a Django app, the picture also shows the way of a request to these places. <strong>no line here</strong>: the map has no way to this place.</li>
 <li>The buttons <code>Newer</code> and <code>Older</code> go through the changes. <code>All changes</code>, or Escape, goes back to the list.</li>
 </ul>
 <p>The words come from the commit messages: ikarita writes none of them. When a message has no reason, the card says <code>The commit gives no reason.</code> The <a href="/docs/first-map#rules">rules for your agent</a> ask it to write the reason in each commit.</p>
@@ -192,7 +192,7 @@
 </section>
 <section aria-labelledby="different">
 <h2 id="different"><a href="#different">Different now</a></h2>
-<p>For a CakePHP, a Laravel, an Axum or a FastAPI app, the card also says what each address does now that it did not do before, for example <strong>+ It can now write loans.</strong> The sign <strong>+</strong> is new, and <strong>−</strong> is no longer there. <strong>Changed, same way</strong> lists the addresses whose code changed, but that use the same tables, services and pages: a rule in this code can be different.</p>
+<p>For a CakePHP, a Laravel, an Axum, a FastAPI or a Django app, the card also says what each address does now that it did not do before, for example <strong>+ It can now write loans.</strong> The sign <strong>+</strong> is new, and <strong>−</strong> is no longer there. <strong>Changed, same way</strong> lists the addresses whose code changed, but that use the same tables, services and pages: a rule in this code can be different.</p>
 
 <p>It compares the tables, the services and the pages that an address uses, so it does not see a new condition or a new text. An address that the map finds no more can still be there: the card says <code>The map no longer finds</code>.</p>
 <p id="tables">Click the name of a table to see <a href="/docs/cards-and-files#tables">what the table is</a>.</p>

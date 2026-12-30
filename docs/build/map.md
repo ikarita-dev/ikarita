@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:40:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:28:06+09:00" }
 ---
 
 ## Destination
@@ -226,6 +226,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.57` gives a word to routes and tables that are missing, a menu to the site on a phone, and a faster first picture (`39d`, `39a`, `12g`, D1133 to D1138, D1142), and has all of `0.1.0-alpha.56`: it is released, with no new crate.
   `0.1.0-alpha.58` follows a request in a FastAPI app with SQL text (`33k`, D1139, D1144 to D1146): it is released, with no new crate.
   `0.1.0-alpha.59` reads the tables of SQLAlchemy and SQLModel (`33l`, D1147 to D1153): it is prepared, with no new crate.
+  `0.1.0-alpha.60` follows a request in a Django app (`33m`, D1154 to D1168): it is prepared, with no new crate.
 
 ## Decisions so far
 

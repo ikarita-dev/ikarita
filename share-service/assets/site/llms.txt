@@ -3,7 +3,7 @@
 > ikarita is a CLI tool. It reads the Rust, Go, TypeScript, JavaScript,
 > Ruby, PHP and Python code of one git repository and draws a map of its parts. The map
 > answers four questions: What is the architecture now? What does each part
-> do? What changed? What does each part impact? Version 0.1.0-alpha.59, for
+> do? What changed? What does each part impact? Version 0.1.0-alpha.60, for
 > macOS and Linux. Windows is not supported yet.
 
 ikarita itself uses no LLM. It reads your code and draws the map.
@@ -16,7 +16,7 @@ to wait for a yes. This page is the reference of the commands.
 
     curl -fsSL https://ikarita.dev/install.sh | sh
 
-- The script installs ikarita 0.1.0-alpha.59 in ~/.local/bin after it checks
+- The script installs ikarita 0.1.0-alpha.60 in ~/.local/bin after it checks
   the SHA-256 of the download. Then it runs `ikarita skill`, which installs
   the skill for coding agents. It needs no Rust.
 - IKARITA_VERSION=<version> installs another version.
@@ -24,10 +24,10 @@ to wait for a yes. This page is the reference of the commands.
   IKARITA_NO_SKILL=1 does not install the skill.
 - When the folder is not in PATH, the script prints the line to add. Until
   a new shell reads it, run ~/.local/bin/ikarita.
-- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.59` builds
+- With Rust: `cargo install ikarita --locked --version 0.1.0-alpha.60` builds
   ikarita in one to two minutes. It needs Rust 1.89 or later and a C
   compiler. With cargo-binstall, an extra tool of cargo, there is no build:
-  `cargo binstall ikarita@0.1.0-alpha.59`.
+  `cargo binstall ikarita@0.1.0-alpha.60`.
 
 ## What the map shows
 
@@ -37,7 +37,7 @@ to wait for a yes. This page is the reference of the commands.
   GitHub, also the hidden ones, and why a folder is no part.
 - A box for each folder at the top of an app.
 - For Laravel, CakePHP, Rails, Next.js, Rust with Axum, and Go with net/http, chi, Gin, Echo or
-  gorilla/mux, and Python with FastAPI: the first picture follows a request (the routes or the pages, the code that
+  gorilla/mux, and Python with FastAPI or Django: the first picture follows a request (the routes or the pages, the code that
   answers, the code that asks the database, the templates, the files for the
   browser, the database). Not yet for another framework.
 - For Next.js: a folder of helpers such as `lib/` is open in the first picture when it has a
@@ -47,10 +47,10 @@ to wait for a yes. This page is the reference of the commands.
 - For the same apps: `Addresses to check`, the addresses that can use a file.
   Read this section on the page of a part before you change it, and check the
   addresses after. Not yet for another framework.
-- For Laravel, CakePHP, Rust with Axum and FastAPI: the way of one address in the page of `ikarita open`:
+- For Laravel, CakePHP, Rust with Axum, FastAPI and Django: the way of one address in the page of `ikarita open`:
   the route, the code, the tables that it can read and write, and the page. The
   card says what the map does not follow. Not yet for another framework.
-- For Rust with Axum and FastAPI, with the text of SQL: the card of a table in `ikarita open`, with
+- For Rust with Axum and FastAPI, with the text of SQL, and for Django models: the card of a table in `ikarita open`, with
   its columns, the tables that a foreign key joins with it, and a `SELECT` to copy.
   ikarita never connects to a database. A shared map never holds this. Not yet for
   Laravel, CakePHP or another framework.
@@ -72,7 +72,8 @@ to wait for a yes. This page is the reference of the commands.
   routes, templates and commands, the tools of an MCP server, the schedules
   of Celery beat, APScheduler and Airflow, the services by address, the
   content folders and the notebooks (never an output). For FastAPI, the tables
-  of SQL text, SQLAlchemy and SQLModel. Not yet: the tables of Django.
+  of SQL text, SQLAlchemy and SQLModel. For Django and its REST framework, the
+  tables of the models. Not yet: the path of a request in Flask.
 - For a website and an API in one repository: a dashed line from a call by
   path to the file that answers.
 - Not covered yet: a static folder of a Go library other than net/http, Gin,

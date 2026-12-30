@@ -1,17 +1,17 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.59 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.60 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>What each framework has: the docs of ikarita</title>
-<meta name="description" content="What the map has for CakePHP, Laravel, Rails, Next.js, Axum, Go and for another framework.">
+<meta name="description" content="What the map has for CakePHP, Laravel, Rails, Next.js, Axum, Go, FastAPI, Django and for another framework.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.59">
-<script src="/site/site.js?v=0.1.0-alpha.59"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.60">
+<script src="/site/site.js?v=0.1.0-alpha.60"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="ikarita: Understand any codebase at a glance.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="What each framework has: the docs of ikarita">
-<meta property="og:description" content="What the map has for CakePHP, Laravel, Rails, Next.js, Axum, Go and for another framework.">
+<meta property="og:description" content="What the map has for CakePHP, Laravel, Rails, Next.js, Axum, Go, FastAPI, Django and for another framework.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -150,24 +150,24 @@
 </nav>
 <main id="main" class="g-text">
 <h1>What each framework has</h1>
-<p class="g-lede">What the map has for your framework. The page of your language, in the menu, has the details.</p>
+<p class="g-lede">What the map has for your framework. The page of your language has the details.</p>
 <section aria-labelledby="frameworks">
 <h2 id="frameworks"><a href="#frameworks">The table</a></h2>
 <div class="pan g-grid"><table class="g-table">
-<thead><tr><td></td><th scope="col">CakePHP, Laravel</th><th scope="col">Ruby on Rails</th><th scope="col">Next.js</th><th scope="col">Rust: Axum</th><th scope="col">Go: net/http, chi, Gin, Echo, gorilla/mux</th><th scope="col">Python: FastAPI</th><th scope="col">Another framework</th></tr></thead>
+<thead><tr><td></td><th scope="col">CakePHP, Laravel</th><th scope="col">Ruby on Rails</th><th scope="col">Next.js</th><th scope="col">Rust: Axum</th><th scope="col">Go: net/http, chi, Gin, Echo, gorilla/mux</th><th scope="col">Python: FastAPI</th><th scope="col">Python: Django</th><th scope="col">Another framework</th></tr></thead>
 <tbody>
-<tr><th scope="row">The path of a request</th><td>yes</td><td>yes</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes</td><td>yes</td><td>yes</td><td>no: a box for each top folder</td></tr>
-<tr><th scope="row">Addresses to check</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
-<tr><th scope="row">Which code can read or write a table</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>yes, with the tables of SQL text and GORM</td><td>yes, with the tables of SQL text, SQLAlchemy and SQLModel</td><td>no</td></tr>
-<tr><th scope="row">Follow one address</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>not yet</td><td>yes, with the tables of SQL text, SQLAlchemy and SQLModel</td><td>no</td></tr>
-<tr><th scope="row">Where and why the code changed</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes, without the way of a request</td></tr>
-<tr><th scope="row">Different now</th><td>yes</td><td>not yet</td><td>not yet</td><td>yes</td><td>not yet</td><td>yes</td><td>no</td></tr>
-<tr><th scope="row">Where a table is made</th><td>yes, from the migrations and SQL files</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files, SQL text, SQLAlchemy and SQLModel</td><td>no</td></tr>
-<tr><th scope="row">The columns of a table, and a query to copy</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files, SQL text, SQLAlchemy and SQLModel</td><td>no</td></tr>
-<tr><th scope="row">The tables that a foreign key joins with a table</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files, SQL text, SQLAlchemy and SQLModel</td><td>no</td></tr>
+<tr><th scope="row">The path of a request</th><td>yes</td><td>yes</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no: a box for each top folder</td></tr>
+<tr><th scope="row">Addresses to check</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Which code can read or write a table</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>yes, with the tables of SQL text and GORM</td><td>yes, with the tables of SQL text, SQLAlchemy and SQLModel</td><td>yes, with the tables of Django models</td><td>no</td></tr>
+<tr><th scope="row">Follow one address</th><td>yes</td><td>not yet</td><td>yes, with the tables of Prisma and Drizzle</td><td>yes, with the tables of SQL text (not of Diesel or SeaORM)</td><td>not yet</td><td>yes, with the tables of SQL text, SQLAlchemy and SQLModel</td><td>yes, with the tables of Django models</td><td>no</td></tr>
+<tr><th scope="row">Where and why the code changed</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes, without the way of a request</td></tr>
+<tr><th scope="row">Different now</th><td>yes</td><td>not yet</td><td>not yet</td><td>yes</td><td>not yet</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><th scope="row">Where a table is made</th><td>yes, from the migrations and SQL files</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files, SQL text, SQLAlchemy and SQLModel</td><td>yes, from Django models</td><td>no</td></tr>
+<tr><th scope="row">The columns of a table, and a query to copy</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files, SQL text, SQLAlchemy and SQLModel</td><td>yes, from Django models</td><td>no</td></tr>
+<tr><th scope="row">The tables that a foreign key joins with a table</th><td>not yet</td><td>not yet</td><td>not yet</td><td>yes, from SQL files and SQL text (not from Diesel or SeaORM)</td><td>not yet</td><td>yes, from SQL files, SQL text, SQLAlchemy and SQLModel</td><td>yes, from Django models</td><td>no</td></tr>
 </tbody>
 </table></div>
-<p><strong>Another framework</strong> is, for example, Symfony, Django, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The first page of the map says that the path of a request is not there.</p>
+<p><strong>Another framework</strong> is, for example, Symfony, Flask, Nuxt, SvelteKit, Astro, Remix, Express, Sinatra, Hanami, Actix, Rocket or Fiber. The first page of the map says that the path of a request is not there.</p>
 </section>
 <section aria-labelledby="another">
 <h2 id="another"><a href="#another">What is left for another framework</a></h2>
@@ -177,13 +177,13 @@
 <li>the outside services and the database engine that your packages name, with a line from each file;</li>
 <li><a href="/docs/changes">what changed</a> and the reason in each commit, and <a href="/docs/impact">Impact</a>: which parts use a part.</li>
 </ul>
-<p><strong>Your routes</strong> are on the card of the file that answers in Symfony, Django and Flask. It does not have the routes of Express, Actix and Rocket.</p>
+<p><strong>Your routes</strong> are on the card of the file that answers in Symfony and Flask. It does not have the routes of Express, Actix and Rocket.</p>
 </section>
 <section aria-labelledby="request">
 <h2 id="request"><a href="#request">The path of a request</a></h2>
 <p>The first picture of some apps goes from the left to the right, as a request does: the way in, the code that answers, the code that asks the database, and the pages.</p>
 <p>In a CakePHP, a Laravel or a Rails app, the box of the models names its tables, the most used first. A line to an outside service says what the app does with it, for example <code>takes payments</code> or <code>sends e-mails</code>.</p>
-<p>In a Rust, a Go or a FastAPI app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. Click <code>+N more</code> to see each of the smaller boxes.</p>
+<p>In a Rust, a Go, a FastAPI or a Django app, a box says how many URLs its code answers and which tables it can read and write. <code>can</code> means that the code of an address can reach the table. Click <code>+N more</code> to see the smaller boxes.</p>
 <ul class="g-list">
 <li>A part of a path that the code gives only when it runs shows as <code>…</code>.</li>
 <li>The picture of an open folder that tells the flow is only for Next.js and Rails.</li>
@@ -191,7 +191,7 @@
 </section>
 <section aria-labelledby="way">
 <h2 id="way"><a href="#way">The way of one address</a></h2>
-<p>The way of one address is only for CakePHP, Laravel, Next.js, Axum and FastAPI. It does not have:</p>
+<p>The way of one address is only for CakePHP, Laravel, Next.js, Axum, FastAPI and Django. It does not have:</p>
 <ul class="g-list">
 <li>the code before the address: the sign-in, the permissions and the middleware;</li>
 <li>the events and the jobs that its code starts;</li>
@@ -199,7 +199,7 @@
 <li>the queries that the page itself starts.</li>
 </ul>
 <p>For Next.js, see <a href="/docs/javascript#next-way">what is complete</a>.</p>
-<p>"Different now" is for CakePHP, Laravel, Axum and FastAPI. It compares the tables, the services and the pages that an address uses, so it does not see a new condition or a new text. An address that the map finds no more can still be there: the card says <code>The map no longer finds</code>.</p>
+<p>"Different now" is for CakePHP, Laravel, Axum, FastAPI and Django. It compares the tables, the services and the pages that an address uses, so it does not see a new condition or a new text. An address that the map finds no more can still be there: the card says <code>The map no longer finds</code>.</p>
 </section>
 <section aria-labelledby="sources">
 <h2 id="sources"><a href="#sources">What the map reads</a></h2>

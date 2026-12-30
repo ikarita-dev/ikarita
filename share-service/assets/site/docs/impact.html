@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.59 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.60 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Impact and addresses: the docs of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.59">
-<script src="/site/site.js?v=0.1.0-alpha.59"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.60">
+<script src="/site/site.js?v=0.1.0-alpha.60"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -160,7 +160,7 @@
 <p>For an app that <a href="/docs/frameworks#request">follows a request</a>, the card also names the addresses of your app that use the selected file. In <code>Impact</code>, it is the list to check before a change. In <code>Change</code>, a changed file has the same list.</p>
 <figure class="shot g-shot g-card"><img src="/site/img/addresses.webp" width="380" height="373" loading="lazy" alt="The card of the folder templates/element: Addresses to check, 5 of 9 routes. Each address has the controller that answers it and the page that it shows."></figure>
 <ul class="g-list">
-<li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page. In a CakePHP, a Laravel, an Axum or a FastAPI app, click an address to <a href="#follow">follow it</a>.</li>
+<li>Each address has the code that answers it and the page that it shows. A dash says that it shows no page. In a CakePHP, a Laravel, an Axum, a FastAPI or a Django app, click an address to <a href="#follow">follow it</a>.</li>
 <li>In a Next.js app the folder is the address, so a row has only the address. When each address in a folder uses the file, the folder is one row: click it to see them.</li>
 <li><code>+12 approximate</code>: a closed row at the end. These addresses can use the file, but the code does not say it for sure. The numbers do not count them.</li>
 <li>“7 of 59 routes” counts each address one time. The list has one row for each method of an address, for example one for <code>GET</code> and one for <code>POST</code>, so it can have more rows than the number says. The 59 are all the addresses of the app. A box of the picture says only the ones that its own files declare: <code>58 URLs</code> on <code>routes/</code>.</li>
@@ -172,7 +172,7 @@
 </section>
 <section aria-labelledby="follow">
 <h2 id="follow"><a href="#follow">Follow one address</a></h2>
-<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum or a Python app with FastAPI, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The button <code>Follow</code> on the card of a page, of its folder, of a controller and of the app does the same, for example <code>Follow /bikes</code>. The boxes that are not on the way become quiet.</p>
+<p>In a CakePHP, a Laravel or a Next.js app, and in a Rust app with Axum or a Python app with FastAPI or Django, you can see the way of one address: the route, the code that answers, the tables that it can read and write, and the page that it shows. Click the green mark on the box of the routes, for example <code>155 URLs ›</code>, then click an address or paste a URL. The button <code>Follow</code> on the card of a page, of its folder, of a controller and of the app does the same, for example <code>Follow /bikes</code>. The boxes that are not on the way become quiet.</p>
 <figure class="shot pan g-shot" data-pan-start="0"><img src="/site/img/follow.webp" width="1440" height="820" loading="lazy" alt="The address /repairs/{id}/close of a small CakePHP app. The picture shows its way from routes.php to RepairsController::close, to the tables that it reads and writes in MySQL, and to the page. The card at the right says the same way in steps."></figure>
 <ul class="g-list">
 <li>The number on a box is the number of the step in the card. Each step has the file and the line in the code. In the map of <code>ikarita open</code>, a click opens the file at this line.</li>

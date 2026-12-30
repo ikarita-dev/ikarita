@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T07:30:12+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:28:06+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,52 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.60`
+
+New since `0.1.0-alpha.59`: **the map follows a request in a Django app.** Before, the map of such an app had its addresses, its
+files and its models. It did not say how a request goes through the code, or which tables an address uses.
+
+**What it shows now:**
+
+- **Follow one address**: each file and each function on the way, the tables that the address can read and write, and the services.
+  It works for views that are functions, for the classes of Django, and for Django REST framework.
+- **What Django does by itself.** A class such as `CreateView` calls `form_valid`, saves the form and shows a list. The map follows
+  these steps for each method, so `GET` and `POST` of one address have their own lines.
+- **The rows that no line of the view names**: the rows that go with a delete (`on_delete=CASCADE`), the functions that hear a
+  saved row (`post_save`), the table between two models of a `ManyToManyField`, and the tags of `taggit`.
+- **The card of a table**: the class that makes it, its columns and its foreign keys. The card of a table between two models says which
+  two it joins.
+- **The first picture and the "Addresses to check"** have the addresses of a Django app too.
+
+**What it does not show yet:**
+
+- **The middleware and the sign-in.** Most requests read the session and the user before your view starts. The card of each address
+  says that the map does not look there.
+- **The templates.** A template can read more rows, for example `{% for item in order.items.all %}`.
+- **The tables that a package uses by itself**, for example the sessions and the permissions of Django, or the ones of `allauth`, and
+  the addresses that a package answers. The users of Django are on the map when your own code uses them.
+- **The admin.** The map has only one address for it, `ANY /admin/*`, and no way from there.
+- **A value that only some callers give**, when the map does not know which. The card says that the map does not follow it.
+
+[What the map shows for Python](https://ikarita.dev/docs/python).
+
+We tried it on public apps. For three of them (healthchecks, babybuddy and linkding), we compared the map with the SQL statements
+that Django sent in their own tests, for 570 views, each method for itself. A use is one table that one view reads or writes. The statements
+showed 3,941 uses, and the map has 2,275 of them. Of the other 1,666, 1,629 are of the first three gaps above, and 37 are in the code of the views.
+
+**Clearer, for each framework:** when an address uses many tables, its card puts them below the folder that makes them.
+
+**Repaired:** in "Different now", the full stop after the name of a table could stand alone on the next line.
+
+**The time:** the map of a large Django app, netbox with 1,221 addresses, takes 0.75 to 1 second. Before, it was 0.65 to 0.75. An app
+with 70 to 270 addresses takes 0.2 to 0.5 seconds, at most 0.07 more than before.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of a Django app get the
+"Addresses to check". For the other apps, no page of the map changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together.
+When you use the comment, commit its job file too. Then each person of the team needs `0.1.0-alpha.60`. Your descriptions stay.
 
 ## `0.1.0-alpha.59`
 

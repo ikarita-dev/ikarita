@@ -2,6 +2,7 @@
 
 ## 2026-12-30
 
+- The release `0.1.0-alpha.60` is prepared on `release/0.1.0-alpha.60`: the path of a request in Django ([33m](/spec/33m-request-map-python-django.md)). Its texts have the numbers of the real program: 2,275 of 3,941 uses that the statements of three apps showed, and 37 missing in the code of the views. Nothing is published.
 - The release `0.1.0-alpha.58` is published at 09:38 (run 52644108381, the tag on 921085363): the path of a request in a FastAPI app with SQL text. The CI of `development` (run 52630256305) and the one of `main` (run 52637829073) were green at the first try.
 - In a Django app with tags (`taggit`), the map shows who writes the tags of a row and who only reads them (D1167, [33m](/spec/33m-request-map-python-django.md)). In babybuddy 12 pages to change a row showed no tag before. Nothing is published.
 - The path of a request in Django and its REST framework is on the map ([33m](/spec/33m-request-map-python-django.md), D1159 to D1166), step 3 of Python, on `feat/python-django`. 120 of 120 uses, chosen by chance in three public apps, are true. The number of khoj in the study was wrong (88, now 79). Nothing is published.

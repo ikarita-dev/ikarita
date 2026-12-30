@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.59 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.60 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Python: the docs of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.59">
-<script src="/site/site.js?v=0.1.0-alpha.59"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.60">
+<script src="/site/site.js?v=0.1.0-alpha.60"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -150,14 +150,14 @@
 </nav>
 <main id="main" class="g-text">
 <h1>Python</h1>
-<p class="g-lede">For Python, the map has the apps, their files, routes and services. For a FastAPI app, it also has the <a href="/docs/frameworks#request">path of a request</a> and the tables of SQL text, SQLAlchemy and SQLModel.</p>
-<p>For Django, Flask and others, the first picture has a box for each top folder, and no tables. <a href="/docs/frameworks#another">What is left</a>. <a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
+<p class="g-lede">For Python, the map has the apps, their files, routes and services. For a FastAPI or a Django app, it also has the <a href="/docs/frameworks#request">path of a request</a> and the tables: of SQL text, SQLAlchemy and SQLModel, or of Django models.</p>
+<p>For Flask and others, the first picture has a box for each top folder, and no tables. <a href="/docs/frameworks#another">What is left</a>. <a href="/docs/not-on-the-map">My routes or my tables are not there</a>.</p>
 <section aria-labelledby="python">
 <h2 id="python"><a href="#python">What the map shows</a></h2>
 <h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
-<li>A Django project, a FastAPI or Flask app, a Streamlit app, an MCP server, a package and a folder of scripts are apps with their own box. ikarita finds them from <code>pyproject.toml</code>, <code>setup.py</code>, <code>requirements.txt</code> or <code>manage.py</code>. It runs no Python code and needs no <code>python</code>.</li>
-<li>The known files of Django have their own words, for example <code>Django models</code> and <code>Django views</code>, and so have a <code>FastAPI router</code>, a <code>Flask blueprint</code> and the files with <code>database models</code>. The tests, the migrations and a virtual environment are no parts.</li>
+<li>A Django project, a FastAPI, Flask or Streamlit app, an MCP server, a package and a folder of scripts have their own box. ikarita finds them from <code>pyproject.toml</code>, <code>setup.py</code>, <code>requirements.txt</code> or <code>manage.py</code>. It runs no Python code and needs no <code>python</code>.</li>
+<li>Known files have their own words, for example <code>Django models</code> and <code>FastAPI router</code>. The tests, the migrations and a virtual environment are no parts.</li>
 <li>Each notebook is a box with its title and its imports. ikarita never reads an output of a notebook.</li>
 </ul>
 <h3 id="request"><a href="#request">The path of a request in FastAPI</a></h3>
@@ -167,6 +167,12 @@
 <li>It reads SQL in the code, also a text in a constant or from parts. When it cannot read the text of a query, the card of the address says it.</li>
 <li>A class of SQLAlchemy or SQLModel is a table, with its columns and the first sentence of its docstring. A query, <code>session.add(…)</code> and a new value for a field of a row are uses of it. When a <code>relationship</code> brings more rows by itself, the card has its line too.</li>
 </ul>
+<h3 id="django"><a href="#django">The path of a request in Django</a></h3>
+<ul class="g-list">
+<li>It is for functions, for the classes of Django and for Django REST framework. Django itself calls some methods of a class, for example <code>get_queryset</code>: the map follows them, by the method or the action of the address.</li>
+<li>A model is a table. A <code>ManyToManyField</code> makes one more, and it counts too, so the map can have more tables than your app has models. Its card says which two it joins.</li>
+<li>A query is a read. <code>save</code>, <code>create</code>, <code>update</code> and <code>delete</code> are writes, also of the rows that go too. A function that hears a saved row (<code>post_save</code>) is on the way.</li>
+</ul>
 <h3 id="routes"><a href="#routes">Routes and pages</a></h3>
 <ul class="g-list">
 <li>Each route is an entry point of the file that answers, for example <code>GET /api/v1/items/{id}</code>, at the line of its function. ikarita follows the prefix of each router of FastAPI, each blueprint of Flask, and each <code>include</code> and router of Django and Django REST framework. <code>ANY</code> says that the code names no method, <code>ANY /accounts/*</code> that a package answers there, and <code>…</code> that the code gives a part only when it runs.</li>
@@ -174,8 +180,8 @@
 </ul>
 <h3 id="lines"><a href="#lines">Lines between files</a></h3>
 <ul class="g-list">
-<li>Each import gives a line, also one inside a function or only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
-<li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code> or <code>include("orders.urls")</code>, gives a dashed line.</li>
+<li>Each import gives a line, also one only for types. An <code>__init__.py</code> that only repeats names has no box: the line goes to the file that defines the name.</li>
+<li>A model or a module that Django names in a string, for example <code>ForeignKey("customers.Customer")</code>, gives a dashed line.</li>
 <li>When a website and its API are two apps of one repository, a call such as <code>fetch("/api/v1/items")</code> gives a dashed line to the file that answers, in each language of the API. When two apps can answer, there is no line.</li>
 </ul>
 <h3 id="data"><a href="#data">Data</a></h3>
@@ -192,12 +198,13 @@
 <h2 id="limits"><a href="#limits">What it does not show</a></h2>
 <p>The map does not find yet:</p>
 <ul class="g-list">
-<li>A schedule whose time comes from a name or the environment, or that a database holds.</li>
+<li>A schedule whose time comes from the environment or a database.</li>
 <li>The routes that a package or a function adds, for example Flask-RESTful and <code>include("allauth.urls")</code>: the map shows the address or names the place.</li>
 <li>The commands of <code>argparse</code>, the resources and prompts of an MCP server, and the tools of the older class <code>Server</code>.</li>
 <li>A function that a signal, a plugin or a name in another string gives.</li>
-<li>Other web frameworks, for example Tornado, Sanic, Litestar and Django Ninja: their apps have a box, files and lines, with no word of their own.</li>
-<li>The tables of Django and other libraries. For a FastAPI app, the line under the picture says it: <code class="g-long">the tables of Django models are not read yet</code>.</li>
+<li>Other web frameworks, for example Tornado, Sanic and Django Ninja: only a box, files and lines.</li>
+<li>In Django: the tables that only the middleware, a template or a package uses. The card of an address says it.</li>
+<li>The tables of other libraries, for example Peewee. The line under the picture says it: <code class="g-long">the tables of Peewee are not read yet</code>.</li>
 <li>An object that comes through a <code>Protocol</code> class. When all the tables are behind such objects, the line says <code class="g-long">the map cannot follow them to the 45 tables</code>.</li>
 </ul>
 </section>

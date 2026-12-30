@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T09:40:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T10:28:06+09:00" }
 ---
 
 ## Question
@@ -871,6 +871,12 @@ keeps format 9 and the snapshot has version 14 (D850):
   join were missing, and now none.
 - **The usual shares of the speed tests.** PHP is now 0.310 and Python 0.195
   ([16b](/spec/16b-tests-release.md)).
+
+The release `0.1.0-alpha.60` is prepared on `release/0.1.0-alpha.60`, on 2026-12-30; nothing is published. The map follows a request
+in a Django app ([33m](/spec/33m-request-map-python-django.md), D1154 to D1168). The middleware, the sign-in, the templates, the tables of
+packages and the admin stay gaps, and the texts say it. The lead accepted the rules, and the owner has not confirmed them. The release
+adds no crate. The map data keeps format 10 and the snapshot version 21, with one more key that can be absent (`tableHomes`). The style
+and the script of a local page have 223 592 of 224 000 bytes.
 
 The release `0.1.0-alpha.59` is prepared on `release/0.1.0-alpha.59`, on 2026-12-30; nothing is published. The map reads the
 tables of SQLAlchemy and SQLModel ([33l](/spec/33l-request-map-python-orm.md), D1147 to D1150), and an app whose tables it cannot

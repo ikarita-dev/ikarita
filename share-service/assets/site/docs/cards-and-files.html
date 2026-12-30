@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.59 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.60 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>Cards and files: the docs of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.59">
-<script src="/site/site.js?v=0.1.0-alpha.59"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.60">
+<script src="/site/site.js?v=0.1.0-alpha.60"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -177,10 +177,10 @@
 </section>
 <section aria-labelledby="tables">
 <h2 id="tables"><a href="#tables">What a table is</a></h2>
-<p>Click the name of a table. For a CakePHP, a Laravel, an Axum or a FastAPI app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
-<p>For an Axum or a FastAPI app whose code has SQL, and for the classes of SQLAlchemy and SQLModel, the card also has:</p>
+<p>Click the name of a table. For a CakePHP, a Laravel, an Axum, a FastAPI or a Django app, its card shows the comment of its author first, then the file and the line that make it, and the addresses that write it and read it.</p>
+<p>For an Axum or a FastAPI app whose code has SQL, and for the classes of SQLAlchemy, SQLModel and Django, the card also has:</p>
 <ul class="g-list">
-<li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table.</li>
+<li>the tables that a foreign key joins with it, for example <code>Points to releases</code>. Click a name to see that table. A table that only stands between two others says <code>It joins orders and products</code>.</li>
 <li>its columns with their types, as the migrations or the class make them.</li>
 <li>the button <code>Copy query</code>. It copies a <code>SELECT</code> with these columns, for your own database program. ikarita never connects to a database.</li>
 </ul>

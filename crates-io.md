@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.59
+cargo install ikarita --locked --version 0.1.0-alpha.60
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.59
+cargo binstall ikarita@0.1.0-alpha.60
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -149,21 +149,19 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.58`
+## New since `0.1.0-alpha.59`
 
-**The map reads the tables of SQLAlchemy and SQLModel.** In a FastAPI app you see which tables each URL can read and
-write, also when a `relationship` brings the rows by itself. The card of a table has its columns, and the first sentence of
-the docstring of its class.
+**The map follows a request in a Django app.** You see which files and tables each URL can use, for views that are functions,
+for the classes of Django and for Django REST framework. It reads the forms, the serializers, the queries and the signals.
 
-**Not yet:** the tables of Django models. [What the map shows for Python](https://ikarita.dev/docs/python).
-
-**Two files with one name get their folders** in the way of a URL: `app/main.py and api/main.py`.
+**Not yet:** what the middleware, the sign-in and the templates use, what a package uses by itself, and the URLs of the admin.
+[What the map shows for Python](https://ikarita.dev/docs/python).
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.59`. Your descriptions stay.
+of the team needs `0.1.0-alpha.60`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in

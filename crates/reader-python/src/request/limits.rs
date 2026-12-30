@@ -36,7 +36,7 @@ const LIMITS: [&str; 7] = [
 const DJANGO: [&str; 9] = [
     "the code before each address: the session, the sign-in, the middleware",
     "queries that the page itself starts",
-    "the tables of a package, for example the sessions of Django",
+    "tables that a package uses by itself, for example the sessions of Django",
     "a method, when the code does not say the type of its object",
     "a function that hears each saved row and chooses by itself",
     "lines that wait for a value which only some callers give",

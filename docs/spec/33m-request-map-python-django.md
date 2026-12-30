@@ -70,7 +70,7 @@ that the URL names, not from all.
 | The gap | How often the statements showed it | The words |
 | --- | --- | --- |
 | **the middleware and the login**, which run before each URL | 620 uses, but few tables: `babybuddy_settings`, `accounts_profile`, `bookmarks_globalsettings` | the list of the card has it: `the code before each address: sign-in, permissions, middleware` |
-| **the tables of a package**: sessions, permissions, `taggit`, `axes` | 1,112 uses | new, in the list of the card: `the tables of a package, for example the sessions of Django` |
+| **the tables of a package**: sessions, permissions, `taggit`, `axes` | 1,112 uses | new, in the list of the card: `tables that a package uses by itself, for example the sessions of Django` |
 | **queries of a template**: `{% if project.have_channel_issues %}`, a tag of the app, a context processor | 192 uses | the list has it: `queries that the page itself starts` |
 | the admin of Django, `path("admin/", …)` | not asked | the route `ANY /admin/*`, as today |
 | GraphQL: saleor has 8 URLs and 94 tables, and 6 of them are on a path | not asked | `6 of 94 tables` on the box of the database |
