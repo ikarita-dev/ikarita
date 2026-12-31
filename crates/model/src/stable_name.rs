@@ -89,6 +89,20 @@ impl StableName {
         StableName(format!("crate:{key}"))
     }
 
+    /// True for the name of a crate: its folders have no fixed names, so only
+    /// the ways of its requests say what they are for.
+    #[must_use]
+    pub fn is_crate(&self) -> bool {
+        self.0.starts_with("crate:")
+    }
+
+    /// True for the name of a module: its place is its own file, also when it
+    /// has other ones in it.
+    #[must_use]
+    pub fn is_module(&self) -> bool {
+        self.0.starts_with("module:")
+    }
+
     /// `module:<crate key>[~<target>]::<segment>(::<segment>)*`. A
     /// leading `r#` of a segment is removed. `target` is the name of a
     /// later `bin` target only in the case of rule 6 of 02d.

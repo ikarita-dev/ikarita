@@ -53,7 +53,7 @@ impl<'a> MapLevels<'a> {
             if part.role == Role::Inside && !is_folder(part) {
                 files.entry(part.code.path.as_str()).or_insert(at);
             }
-            let is_module = part.name.as_str().starts_with("module:") || part.word == "crate";
+            let is_module = part.name.is_module() || part.name.is_crate();
             if part.span.is_none() && is_module {
                 modules.entry(part.code.path.as_str()).or_insert(at);
             }

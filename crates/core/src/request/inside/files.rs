@@ -78,7 +78,7 @@ impl<'a> Files<'a> {
             asks: Asks::default(),
             changed,
             joins: work.joins(index.part(app)),
-            is_crate: index.part(app).word == "crate",
+            is_crate: index.part(app).name.is_crate(),
         };
         files.helpers = files.find_helpers();
         files.asks = files.find_asks();
@@ -189,7 +189,7 @@ impl<'a> Files<'a> {
     /// The path of a part from the folder of the App, with a final `/` for a
     /// folder.
     pub(super) fn path(&self, at: usize) -> String {
-        let is_binary = || self.part(self.app).word == "crate" && !self.is_folder(at);
+        let is_binary = || self.part(self.app).name.is_crate() && !self.is_folder(at);
         if !self.index.is_folder(at) && (is_module(self.part(at)) || is_binary()) {
             let app = &self.part(self.app).code.path;
             let source = app.rfind('/').map_or("", |end| &app[..=end]);
@@ -281,7 +281,7 @@ fn opens(index: &Index, work: &Work, app: usize, open: usize) -> bool {
     if work.opens(index.part(app)) {
         return open != app;
     }
-    if index.part(app).word != "crate" {
+    if !index.part(app).name.is_crate() {
         return false;
     }
     let mut paths = Vec::new();

@@ -16,7 +16,7 @@ type Ways = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
 
 /// True for a part whose place is its own file, also when it has parts in it.
 pub(super) fn is_module(part: &Part) -> bool {
-    part.name.as_str().starts_with("module:")
+    part.name.is_module()
 }
 
 impl Files<'_> {
@@ -35,7 +35,7 @@ impl Files<'_> {
             return None;
         }
         let part = self.part(at);
-        let is_crate = part.word == "crate";
+        let is_crate = part.name.is_crate();
         if !is_crate && !self.is_folder(at) && at != self.open {
             return None;
         }

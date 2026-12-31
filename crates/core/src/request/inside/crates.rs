@@ -22,14 +22,14 @@ impl Files<'_> {
         let chain = &self.index.chains[at];
         let is_app = |at: usize| !self.index.is_folder(at) && self.part(at).role == Role::App;
         let app = chain.iter().copied().find(|&at| is_app(at))?;
-        (app != self.app && self.joins && self.part(app).word == "crate").then_some(app)
+        (app != self.app && self.joins && self.part(app).name.is_crate()).then_some(app)
     }
 
     /// True when the code only names a type of a crate, and no request goes
     /// from the file into the code of the crate.
     pub(super) fn only_names_crate(&self, own: &Use) -> Option<bool> {
         let to = own.to;
-        if self.index.is_folder(to) || self.part(to).word != "crate" || !self.joins {
+        if self.index.is_folder(to) || !self.part(to).name.is_crate() || !self.joins {
             return None;
         }
         let steps = self.work.steps.get(&self.part(own.from).code.path);
@@ -47,7 +47,8 @@ impl Files<'_> {
             None => self.holds(at),
         };
         let name = self.crate_name(at);
-        let text = text.map_or_else(|| "crate".to_owned(), |text| format!("crate · {text}"));
+        let word = &self.part(at).word;
+        let text = text.map_or_else(|| word.clone(), |text| format!("{word} · {text}"));
         self.small(at, name, Some(text))
     }
 
@@ -75,7 +76,9 @@ impl Files<'_> {
         crates.sort_by_key(|own| (std::cmp::Reverse(used[own].len()), *own));
         let (shown, more) = self.choose(&crates, ROWS);
         let name = format!("{}/", self.index.name(at).key());
-        let text = format!("{} used here", count(used.len(), "crate", "crates"));
+        let word = crates.first().map_or("", |&own| &self.part(own).word);
+        let number = count(used.len(), word, &format!("{word}s"));
+        let text = format!("{number} used here");
         let mut item = row(self.index.name(at), name, Some(text));
         item.look = Look::Frame;
         item.items = shown.iter().map(|&at| self.crate_row(at, None)).collect();

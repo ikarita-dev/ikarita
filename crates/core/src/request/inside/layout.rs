@@ -207,7 +207,7 @@ pub(super) fn wide_of(left: &[Item], items: &[Item], right: &[Item]) -> i32 {
 /// `module webhook_receiver · 3 URLs · 5 tables · 3 inside`.
 fn head_width(open: &StableName, inside: &Inside) -> i32 {
     let name = open.as_str();
-    if !name.starts_with("module:") && !name.starts_with("crate:") {
+    if !open.is_module() && !open.is_crate() {
         return 0;
     }
     let label = open.key().rsplit("::").next().unwrap_or(name);
