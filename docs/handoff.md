@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-31"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:26:16+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:04:45+09:00" }
 ---
 
 # Handoff — the state of 2026-12-31
@@ -48,9 +48,20 @@ and the newest entries of the [log](/log.md).
   `0.1.0-alpha.62` are decided by the lead, and the owner has not confirmed them: the repair of Impact (D1172) and the start on a
   phone (D1174).
 - **The inside of a folder for the other stacks** ([33i](/spec/33i-inside-a-folder.md)): CakePHP has it since `0.1.0-alpha.63` (D1175,
-  D1176) and Rust since `0.1.0-alpha.64` (D1177 to D1179). Go is ready for `0.1.0-alpha.65` (D1180 to D1185), with the repair of apps
-  that got no map (D1187). Laravel is ready for `0.1.0-alpha.66` (D1188 to D1190), with the phone repair (D1186). Python is next, and
-  the last one. The lead decided D1175 to D1190, and the owner has not confirmed them. Plain TypeScript has no date.
+  D1176), Rust since `0.1.0-alpha.64` (D1177 to D1179), Go in `0.1.0-alpha.65` (D1180 to D1185), with the repair of apps that got no map
+  (D1187), Laravel in `0.1.0-alpha.66` (D1188 to D1190), with the phone repair (D1186), and FastAPI and Django in `0.1.0-alpha.67`
+  (D1191, D1192). It is the last release of the order of the owner. The lead decided D1175 to D1192, and the owner has not confirmed
+  them.
+- **What stays open after `0.1.0-alpha.67`:**
+  - The owner evaluates the five releases, and confirms or changes D1175 to D1192.
+  - Then the mockup (I49, `docs/map-mockup`), and Flask (I50, `docs/flask-plan`). Symfony and plain TypeScript have no date.
+  - Step 3b of Django: the tables of the middleware, of the templates and of the packages ([33m](/spec/33m-request-map-python-django.md)).
+  - The code behind GraphQL is not followed.
+  - What a command, a job or a seed writes is not in the words `read` and `written`, in each stack.
+  - A full folder shows no line between its rows, and a folder that uses very many others has a small picture, for example
+    `saleor/graphql/order/`.
+  - `Console/` of a small Laravel app is smaller with its schedules at the left, 63 % and not 89 % (D1192).
+  - The smaller gaps are rows of the [initiatives](/initiatives.md) with the date 2026-12-31.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
   to a file with the button `Share` has 21 free. The files
   of the phone have 3 bytes free of 12 000. Make space

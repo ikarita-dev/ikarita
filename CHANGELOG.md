@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:26:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:03:20+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,49 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.67`
+
+New since `0.1.0-alpha.66`: **in a FastAPI or a Django app, an open folder tells its part of the way.** Before, it was a list of files
+and lines with no order. Next.js, Rails, CakePHP, Laravel, Rust and Go had this picture already.
+
+- **At the left is who asks the folder.** The arrow `request` goes to the file where the first picture says it: `urls.py` of the project,
+  for example `145 URLs in 7 files`, or the file of the FastAPI app.
+- **In the middle, each file says what it does,** for example `/bills/all/ +2 · reads and writes 2 tables` or `table bills_bill`. Click
+  `+23 more` to see the other files.
+- **At the right are only the files that the folder uses,** and below or beside them the tables and the services.
+- **A file that only names a model asks nothing,** for example a serializer, a form or a type of the database.
+
+**A schedule stands at the left of an open folder,** below the request: it starts work there. More than three of one kind are one frame,
+for example `Celery schedules · 11 start work here`. Before, each one was a box below the folder, and in a large app the picture was too
+small to read. This is also for the schedules of Laravel, and for cron jobs and queue consumers.
+
+**Repaired:** in an app with two FastAPI programs, the way of an address could go through the file of the other program. We saw it in one
+public app: one file had addresses to check that never use it. A long name beside the word `outside` now stays in its box.
+
+**What it does not have yet:**
+
+- Django includes a list of routes by its name in a text, so this line `runs` is dashed.
+- In a full folder, no line shows between the rows. The card of a file has each of them. It is the same for each language.
+- When the settings do not say which database it is, the tables have no box: the head of the folder has their number.
+- The code behind GraphQL is not followed. A folder with such code shows only which files use which.
+- A folder that uses very many others has a long column at the right, and its picture is small.
+- The tables that only the middleware, a template or a package of Django uses are not in the picture. The card of an address says it.
+- The words `read` and `written` come from the code that a request reaches. A write that only another command does, for example a
+  program that fills the database or a task of Celery, does not show there.
+
+Flask, Symfony and plain TypeScript keep the picture that they had.
+
+**The page of a Python app is larger,** because each folder has more words and lines: 2 to 19 % in 13 public apps. In million bytes:
+fastapi-realworld-example-app 0.33 to 0.37, healthchecks 0.68 to 0.80, NetBox 3.0 to 3.6, and Saleor 5.3 to 5.7. The first picture is
+ready in 26 to 72 ms, at most 9 ms later than before.
+
+The commands do not change.
+
+**When you update,** `ikarita check` can fail until you run `ikarita map`, or commit, one time. We compared the pages of the map of 13
+public Python apps: one page of one app changes, the one with the false addresses. Commit `docs/ikarita/`, `AGENTS.md` and the CI job
+file together. When you use the comment, commit its job file too. Then each person of the team needs `0.1.0-alpha.67`. Your descriptions
+stay.
 
 ## `0.1.0-alpha.66`
 

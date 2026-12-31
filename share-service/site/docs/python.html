@@ -20,7 +20,7 @@
 <ul class="g-list">
 <li>A Django project, a FastAPI, Flask or Streamlit app, an MCP server, a package and a folder of scripts have their own box. {{NAME}} finds them from <code>pyproject.toml</code>, <code>setup.py</code>, <code>requirements.txt</code> or <code>manage.py</code>. It runs no Python code and needs no <code>python</code>.</li>
 <li>Known files have their own words, for example <code>Django models</code> and <code>FastAPI router</code>. The tests, the migrations and a virtual environment are no parts.</li>
-<li>Each notebook is a box with its title and its imports. {{NAME}} never reads an output of a notebook.</li>
+<li>Each notebook is a box with its title and its imports, and never an output.</li>
 </ul>
 <h3 id="request"><a href="#request">The path of a request in FastAPI</a></h3>
 <ul class="g-list">
@@ -64,7 +64,8 @@
 <li>The routes that a package or a function adds, for example Flask-RESTful and <code>include("allauth.urls")</code>: the map shows the address or names the place.</li>
 <li>The commands of <code>argparse</code>, the resources and prompts of an MCP server, and the tools of the older class <code>Server</code>.</li>
 <li>A function that a signal, a plugin or a name in another string gives.</li>
-<li>Other web frameworks, for example Tornado, Sanic and Django Ninja: only a box, files and lines.</li>
+<li>Other frameworks, for example Sanic: only a box, files and lines.</li>
+<li>The code behind GraphQL: <code>/graphql/</code> is one URL.</li>
 <li>In Django: the tables that only the middleware, a template or a package uses. The card of an address says it.</li>
 <li>The tables of other libraries, for example Peewee. The line under the picture says it: <code class="g-long">the tables of Peewee are not read yet</code>.</li>
 <li>An object that comes through a <code>Protocol</code> class. When all the tables are behind such objects, the line says <code class="g-long">the map cannot follow them to the 45 tables</code>.</li>

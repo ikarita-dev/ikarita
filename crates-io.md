@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.66
+cargo install ikarita --locked --version 0.1.0-alpha.67
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.66
+cargo binstall ikarita@0.1.0-alpha.67
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -149,18 +149,18 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.65`
+## New since `0.1.0-alpha.66`
 
-**In a Laravel app, an open folder tells its part of the way.** At the left is who asks the folder, in the middle what each file answers,
-reads and writes, and at the right what it uses. Next.js, Rails, CakePHP, Rust and Go had this picture already.
+**In a FastAPI or a Django app, an open folder tells its part of the way.** At the left is who asks the folder, in the middle what each
+file answers, reads and writes, and at the right what it uses. Next.js, Rails, CakePHP, Laravel, Rust and Go had this picture already.
 
-**The components of Livewire are on the way of a request,** beside the controllers, when a route or a page names one.
+**A schedule stands at the left of an open folder,** because it starts work there. Many of one kind are one frame.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.66`. Your descriptions stay.
+of the team needs `0.1.0-alpha.67`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in
