@@ -1264,7 +1264,7 @@
           "height": 96,
           "look": "frame",
           "name": "plugins/Fines/templates/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:plugins/Fines/templates/Fines",
@@ -1278,7 +1278,7 @@
           "height": 30,
           "look": "small",
           "name": "Fines/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -1586,7 +1586,7 @@
           "height": 96,
           "look": "frame",
           "name": "plugins/Fines/templates/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:plugins/Fines/templates/Fines",
@@ -1600,7 +1600,7 @@
           "height": 30,
           "look": "small",
           "name": "Fines/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -2255,7 +2255,7 @@
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Books",
@@ -2269,7 +2269,7 @@
           "height": 30,
           "look": "small",
           "name": "Books/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "php-folder:plugins",
@@ -2671,7 +2671,7 @@
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Books",
@@ -2685,7 +2685,7 @@
           "height": 30,
           "look": "small",
           "name": "Books/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",

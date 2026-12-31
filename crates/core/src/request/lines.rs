@@ -289,6 +289,10 @@ impl<'a> Boxes<'a> {
             }
             (_, Some(Station::WayIn)) if calls => Some("requests".to_owned()),
             (Some(_), Some(Station::Page)) if any(FactKind::ShowsPage) => Some("shows".to_owned()),
+            // A page that shows a component of the server.
+            (Some(Station::Page), Some(Station::Answer)) if any(FactKind::IncludesTemplate) => {
+                Some("shows".to_owned())
+            }
             (Some(Station::WayIn | Station::Answer | Station::Page), Some(Station::Data)) => {
                 Some("asks".to_owned())
             }

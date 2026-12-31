@@ -1,7 +1,7 @@
 //! What each file of the picture of a folder does, in the words of the
 //! first picture (33i).
 
-use ikarita_model::{FactKind, FactName, Role, StableName};
+use ikarita_model::{FactKind, FactName, Role, StableName, Station};
 
 use super::files::{Files, Use};
 use super::lines::{Lines, ROWS};
@@ -147,6 +147,15 @@ impl Files<'_> {
         }
     }
 
+    /// True for a file in the folder of the pages.
+    fn is_page(&self, at: usize) -> bool {
+        let mut above = self.index.chains[at].iter();
+        above.any(|&at| {
+            let is_part = !self.index.is_folder(at);
+            is_part && self.part(at).stations.contains(&Station::Page)
+        })
+    }
+
     pub(super) fn does_outside_itself(&self, at: usize) -> Option<String> {
         if let Some(urls) = self.names_urls(at) {
             // Its groups are on its card: the box beside the folder is small.
@@ -164,6 +173,7 @@ impl Files<'_> {
         }
         let does = match self.own_file(at) {
             Some(_) => self.does_itself(at),
+            None if self.is_folder(at) => self.holds_in_all(at),
             None => self.does(at),
         };
         let store = || {
@@ -234,6 +244,9 @@ impl Files<'_> {
         } else if self.runs(own) {
             Some("runs")
         } else if any(FactKind::ShowsPage) {
+            Some("shows")
+        } else if self.joins && any(FactKind::IncludesTemplate) && !self.is_page(own.to) {
+            // A page that shows a component of the server.
             Some("shows")
         } else if any(FactKind::SendsMail) {
             Some("sends e-mails")

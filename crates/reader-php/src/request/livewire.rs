@@ -23,7 +23,7 @@ use names::{class_names, kebab};
 /// The packages that bring Livewire.
 const PACKAGES: [&str; 3] = ["livewire/livewire", "livewire/volt", "livewire/flux"];
 /// The folder and the namespace of the classes: Livewire 3 and 4, then 2.
-const CLASSES: [(&str, &str); 2] = [
+pub(super) const CLASSES: [(&str, &str); 2] = [
     ("app/Livewire", "App\\Livewire"),
     ("app/Http/Livewire", "App\\Http\\Livewire"),
 ];

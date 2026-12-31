@@ -40,6 +40,7 @@ Indirect: 12 more parts, through the parts above.
 
 - [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:10`](../../../../../crates/reader-php/src/request/lines.rs#L10)
 - [module `ikarita-reader-php::request::not_followed`](not_followed.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/not_followed.rs:5`](../../../../../crates/reader-php/src/request/not_followed.rs#L5)
+- [module `ikarita-reader-php::request::stations`](stations.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/stations.rs:5`](../../../../../crates/reader-php/src/request/stations.rs#L5)
 - [module `ikarita-reader-php::request::templates`](templates.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/templates.rs:1`](../../../../../crates/reader-php/src/request/templates.rs#L1)
 
 Indirect: 5 more parts, through the parts above.

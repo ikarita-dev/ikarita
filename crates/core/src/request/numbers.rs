@@ -33,7 +33,12 @@ pub(super) fn line_of(part: &Part, inside: &[&Part]) -> Option<String> {
         return Some("runs before the routes".to_owned());
     }
     if part.stations.contains(&Station::Answer) {
-        return answer(part, inside);
+        return answer(part, inside).or_else(|| {
+            // The components that only a page shows answer no URL.
+            let files = inside.iter().filter(|own| own.name.key() == own.code.path);
+            let files = files.count();
+            (files > 0).then(|| count(files, "file", "files"))
+        });
     }
     if part.stations.contains(&Station::Data) {
         return data(part, inside);

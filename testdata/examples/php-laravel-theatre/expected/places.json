@@ -463,7 +463,7 @@
     },
     {
       "open": "php-folder:app",
-      "width": 1476,
+      "width": 1500,
       "height": 840,
       "rowCount": 2,
       "frame": {
@@ -605,11 +605,11 @@
           "row": 0,
           "x": 1128,
           "y": 84,
-          "width": 324,
+          "width": 348,
           "height": 132,
           "look": "frame",
           "name": "resources/views/",
-          "text": "5 files"
+          "text": "has 5 files"
         },
         {
           "part": "template-folder:resources/views/shows",
@@ -619,11 +619,11 @@
           "row": 0,
           "x": 1164,
           "y": 129,
-          "width": 252,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "shows/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:resources/views/tickets",
@@ -633,11 +633,11 @@
           "row": 0,
           "x": 1164,
           "y": 165,
-          "width": 252,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "tickets/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -645,7 +645,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 648,
+          "x": 660,
           "y": 576,
           "width": 240,
           "height": 240,
@@ -685,15 +685,15 @@
           "from": "php-folder:app",
           "to": "database:mysql",
           "removed": false,
-          "path": "M768 516L768 569",
+          "path": "M780 516L780 569",
           "arrow": {
-            "x": 768,
+            "x": 780,
             "y": 576,
             "direction": "down"
           },
           "word": {
             "text": "reads and writes",
-            "x": 776,
+            "x": 788,
             "y": 550
           }
         },
@@ -713,9 +713,9 @@
           "from": "php-folder:app/Http",
           "to": "database:mysql",
           "removed": false,
-          "path": "M564 276L558 276Q552 276 552 282L552 568Q552 576 560 576L630 576Q636 576 636 582L636 582Q636 588 642 588L641 588",
+          "path": "M564 276L558 276Q552 276 552 282L552 568Q552 576 560 576L642 576Q648 576 648 582L648 582Q648 588 654 588L653 588",
           "arrow": {
-            "x": 648,
+            "x": 660,
             "y": 588,
             "direction": "right"
           },
@@ -797,9 +797,9 @@
           "from": "php-folder:app/Http/Controllers",
           "to": "database:mysql",
           "removed": false,
-          "path": "M612 267L612 292Q612 300 604 300L560 300Q552 300 552 308L552 568Q552 576 560 576L630 576Q636 576 636 582L636 582Q636 588 642 588L641 588",
+          "path": "M612 267L612 292Q612 300 604 300L560 300Q552 300 552 308L552 568Q552 576 560 576L642 576Q648 576 648 582L648 582Q648 588 654 588L653 588",
           "arrow": {
-            "x": 648,
+            "x": 660,
             "y": 588,
             "direction": "right"
           },
@@ -890,9 +890,9 @@
           "from": "php-folder:app/Models",
           "to": "database:mysql",
           "removed": false,
-          "path": "M564 324L558 324Q552 324 552 330L552 568Q552 576 560 576L630 576Q636 576 636 582L636 582Q636 588 642 588L641 588",
+          "path": "M564 324L558 324Q552 324 552 330L552 568Q552 576 560 576L642 576Q648 576 648 582L648 582Q648 588 654 588L653 588",
           "arrow": {
-            "x": 648,
+            "x": 660,
             "y": 588,
             "direction": "right"
           },
@@ -1469,7 +1469,7 @@
           "height": 132,
           "look": "frame",
           "name": "resources/views/",
-          "text": "5 files"
+          "text": "has 5 files"
         },
         {
           "part": "template-folder:resources/views/shows",
@@ -1483,7 +1483,7 @@
           "height": 30,
           "look": "small",
           "name": "shows/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:resources/views/tickets",
@@ -1497,7 +1497,7 @@
           "height": 30,
           "look": "small",
           "name": "tickets/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -2164,7 +2164,7 @@
           "height": 132,
           "look": "frame",
           "name": "resources/views/",
-          "text": "5 files"
+          "text": "has 5 files"
         },
         {
           "part": "template-folder:resources/views/shows",
@@ -2178,7 +2178,7 @@
           "height": 30,
           "look": "small",
           "name": "shows/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:resources/views/tickets",
@@ -2192,7 +2192,7 @@
           "height": 30,
           "look": "small",
           "name": "tickets/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",

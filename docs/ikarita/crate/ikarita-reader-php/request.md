@@ -55,7 +55,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 15 parts inside, 15 related parts outside and 98 relations.
+This part has 15 parts inside, 15 related parts outside and 99 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,18 +72,18 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 2
 
-- [module `ikarita-reader-php::request::steps`](request/steps.md) · Joins the methods of a CakePHP or Laravel app to the methods, templates and settings that they use, each step exact or approximate. · uses 13, used by 5
+- [module `ikarita-reader-php::request::stations`](request/stations.md) · Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads. · uses 9, used by 4
 
 ### Row 3
 
-- [module `ikarita-reader-php::request::shown`](request/shown.md) · Gives the steps from a method to the page that it shows, and from a template to the templates, scripts and styles that it names. · uses 6, used by 2
-- [module `ikarita-reader-php::request::templates`](request/templates.md) · Reads which templates and which files for the browser one template of CakePHP or Blade names. · uses 3, used by 2
+- [module `ikarita-reader-php::request::livewire`](request/livewire.md) · The components of Livewire in a Laravel app (33b): the class or the Blade file of a name in a template or in a route, and what a component runs when its page shows. · uses 11, used by 4
+- [module `ikarita-reader-php::request::steps`](request/steps.md) · Joins the methods of a CakePHP or Laravel app to the methods, templates and settings that they use, each step exact or approximate. · uses 13, used by 5
 
 ### Row 4
 
 - [module `ikarita-reader-php::request::folders`](request/folders.md) · Makes the parts of the way in, of the settings and of the folders of templates of a CakePHP app and of a Laravel app. · uses 7, used by 2
 - [module `ikarita-reader-php::request::functions`](request/functions.md) · The methods and the functions of the code, with their lines and with the name that a person knows (35a). · uses 2, used by 1
 - [module `ikarita-reader-php::request::layouts`](request/layouts.md) · Finds the layout around each page of a CakePHP or Laravel app, also when the code of CakePHP does not name it. · uses 6, used by 5
-- [module `ikarita-reader-php::request::livewire`](request/livewire.md) · The components of Livewire in a Laravel app (33b): the class or the Blade file of a name in a template or in a route, and what a component runs when its page shows. · uses 11, used by 3
 - [module `ikarita-reader-php::request::settings`](request/settings.md) · Finds the file that gives each setting and each constant of a CakePHP app or a Laravel app. · uses 3, used by 2
-- [module `ikarita-reader-php::request::stations`](request/stations.md) · Gives the parts of a CakePHP app and of a Laravel app their stations of a request, each one from a route, a base class or a folder that the framework reads. · uses 8, used by 4
+- [module `ikarita-reader-php::request::shown`](request/shown.md) · Gives the steps from a method to the page that it shows, and from a template to the templates, scripts and styles that it names. · uses 6, used by 2
+- [module `ikarita-reader-php::request::templates`](request/templates.md) · Reads which templates and which files for the browser one template of CakePHP or Blade names. · uses 3, used by 2

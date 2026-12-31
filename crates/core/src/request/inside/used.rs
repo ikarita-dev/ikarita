@@ -1,5 +1,5 @@
-//! What a folder outside of an open Go package gives it (33i): which of its
-//! files come first, and how many of them the package uses.
+//! What a folder outside gives the open one (33i): which of its
+//! files come first, and how many of them the open one uses.
 
 use std::collections::BTreeSet;
 
@@ -13,7 +13,8 @@ impl Files<'_> {
     /// the open folder uses: `has 42 files`.
     pub(super) fn holds_in_all(&self, at: usize) -> Option<String> {
         let own = self.holds(at)?;
-        let is_total = self.is_go() && own.starts_with(|first: char| first.is_ascii_digit());
+        let is_number = own.starts_with(|first: char| first.is_ascii_digit());
+        let is_total = is_number && (self.is_go() || self.joins && own.contains(" file"));
         Some(if is_total { format!("has {own}") } else { own })
     }
 

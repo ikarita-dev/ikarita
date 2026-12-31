@@ -47,15 +47,15 @@
     },
     {
       "open": "php-app:.",
-      "width": 1200,
-      "height": 660,
+      "width": 1152,
+      "height": 588,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 1092,
-        "height": 552,
-        "heightNow": 552
+        "width": 1044,
+        "height": 480,
+        "heightNow": 480
       },
       "head": {
         "x": 108,
@@ -68,13 +68,13 @@
         {
           "name": null,
           "text": "php-laravel-livewire-2",
-          "x": 523.2,
+          "x": 499.2,
           "y": 24,
           "width": 213.6,
           "height": 34
         }
       ],
-      "contains": "M630 58V84",
+      "contains": "M606 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
@@ -83,12 +83,12 @@
           "changeOnly": false,
           "row": 0,
           "x": 108,
-          "y": 276,
+          "y": 228,
           "width": 228,
           "height": 96,
           "look": "large",
           "name": "routes/",
-          "text": "3 URLs"
+          "text": "4 URLs, 3 of them under `/tours`"
         },
         {
           "part": "php-folder:app",
@@ -98,8 +98,8 @@
           "row": 0,
           "x": 396,
           "y": 132,
-          "width": 372,
-          "height": 456,
+          "width": 324,
+          "height": 384,
           "look": "frame",
           "name": "app/"
         },
@@ -111,8 +111,8 @@
           "row": 0,
           "x": 420,
           "y": 180,
-          "width": 324,
-          "height": 240,
+          "width": 276,
+          "height": 168,
           "look": "frame",
           "name": "Http/"
         },
@@ -124,23 +124,10 @@
           "row": 0,
           "x": 444,
           "y": 228,
-          "width": 276,
-          "height": 168,
-          "look": "frame",
-          "name": "Livewire/"
-        },
-        {
-          "part": "php-folder:app/Http/Livewire/Tours",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 468,
-          "y": 276,
           "width": 228,
           "height": 96,
           "look": "large",
-          "name": "Tours/",
+          "name": "Livewire/",
           "text": "3 files for 3 URLs"
         },
         {
@@ -150,8 +137,8 @@
           "changeOnly": false,
           "row": 0,
           "x": 420,
-          "y": 468,
-          "width": 324,
+          "y": 396,
+          "width": 276,
           "height": 96,
           "look": "large",
           "name": "Models/",
@@ -163,10 +150,10 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 828,
+          "x": 780,
           "y": 132,
           "width": 312,
-          "height": 96,
+          "height": 120,
           "look": "frame",
           "name": "resources/views/"
         },
@@ -176,56 +163,805 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 852,
+          "x": 804,
           "y": 177,
           "width": 264,
           "height": 30,
           "look": "small",
           "name": "livewire/",
-          "text": "2 files"
+          "text": "3 files"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:app/Http/Livewire/Tours",
+          "from": "php-folder:app/Http/Livewire",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M576 372L576 461",
+          "path": "M552 324L552 389",
           "arrow": {
-            "x": 576,
-            "y": 468,
+            "x": 552,
+            "y": 396,
             "direction": "down"
           },
           "word": {
             "text": "asks",
-            "x": 584,
-            "y": 412
+            "x": 560,
+            "y": 364
           }
         },
         {
-          "from": "php-folder:app/Http/Livewire/Tours",
+          "from": "php-folder:app/Http/Livewire",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M696 288L796 288Q804 288 804 280L804 224Q804 216 812 216L821 216",
+          "path": "M672 240L773 240",
           "arrow": {
-            "x": 828,
-            "y": 216,
+            "x": 780,
+            "y": 240,
             "direction": "right"
           },
           "word": {
             "text": "shows",
-            "x": 774,
-            "y": 305
+            "x": 726,
+            "y": 257
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "template-folder:resources/views/livewire",
+          "removed": false,
+          "path": "M672 276L784 276Q792 276 792 268L792 210Q792 204 798 204L797 204",
+          "arrow": {
+            "x": 804,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Livewire",
+          "removed": false,
+          "path": "M336 276L437 276",
+          "arrow": {
+            "x": 444,
+            "y": 276,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 357,
+            "y": 267
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M324 228L324 128Q324 120 332 120L786 120Q792 120 792 126L792 125",
+          "arrow": {
+            "x": 792,
+            "y": 132,
+            "direction": "down"
+          },
+          "word": {
+            "text": "shows",
+            "x": 354,
+            "y": 137
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire",
+          "removed": false,
+          "path": "M780 216L666 216Q660 216 660 222L660 221",
+          "arrow": {
+            "x": 660,
+            "y": 228,
+            "direction": "down"
+          },
+          "word": {
+            "text": "shows",
+            "x": 726,
+            "y": 207
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "template-folder:resources/views",
+          "text": "harbour.blade.php",
+          "x": 804,
+          "y": 216,
+          "width": 264
+        }
+      ],
+      "request": {
+        "path": "M12 276L101 276",
+        "arrow": {
+          "x": 108,
+          "y": 276,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 267
+        }
+      },
+      "quiet": {
+        "width": 312,
+        "boxes": [
+          [
+            "database/migrations",
+            780,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "open": "php-folder:app",
+      "width": 1344,
+      "height": 456,
+      "rowCount": 1,
+      "frame": {
+        "x": 516,
+        "y": 84,
+        "width": 348,
+        "height": 348,
+        "heightNow": 348
+      },
+      "head": {
+        "x": 540,
+        "y": 94,
+        "width": 246,
+        "height": 28,
+        "text": "folder app · 3 URLs · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-livewire-2",
+          "x": 539.2,
+          "y": 24,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 768.8,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M804.8 58V84",
+      "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs, 3 of them under `/tours`"
+        },
+        {
+          "part": "php-folder:app/Http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 132,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "Http/"
+        },
+        {
+          "part": "php-folder:app/Http/Livewire",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 177,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "Livewire/",
+          "text": "3 URLs"
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 252,
+          "width": 276,
+          "height": 156,
+          "look": "frame",
+          "name": "Models/"
+        },
+        {
+          "part": "php-file:app/Models/Boat.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 297,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "Boat.php",
+          "text": "table boats"
+        },
+        {
+          "part": "php-file:app/Models/Tour.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 357,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "Tour.php",
+          "text": "table tours"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 972,
+          "y": 84,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "has 7 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/boats",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1008,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/boats/",
+          "text": "has 1 file"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/tours",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1008,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/tours/",
+          "text": "has 2 files"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Models/Boat.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M696 327L696 350",
+          "arrow": {
+            "x": 696,
+            "y": 357,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 704,
+            "y": 346
+          }
+        },
+        {
+          "from": "php-file:app/Models/Tour.php",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M684 357L684 334",
+          "arrow": {
+            "x": 684,
+            "y": 327,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 646,
+            "y": 346
+          }
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M684 228L684 245",
+          "arrow": {
+            "x": 684,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M828 168L834 168Q840 168 840 162L840 152Q840 144 848 144L1001 144",
+          "arrow": {
+            "x": 1008,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M828 180L1001 180",
+          "arrow": {
+            "x": 1008,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M792 192L808 192Q816 192 816 200L816 304Q816 312 808 312L799 312",
+          "arrow": {
+            "x": 792,
+            "y": 312,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M600 207L600 212Q600 216 596 216L572 216Q564 216 564 224L564 364Q564 372 572 372L581 372",
+          "arrow": {
+            "x": 588,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M780 177L780 172Q780 168 784 168L988 168Q996 168 996 160L996 150Q996 144 1002 144L1001 144",
+          "arrow": {
+            "x": 1008,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 870,
+            "y": 159
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M780 207L780 212Q780 216 784 216L880 216Q888 216 888 208L888 188Q888 180 896 180L1001 180",
+          "arrow": {
+            "x": 1008,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http",
+          "removed": false,
+          "path": "M408 144L414 144Q420 144 420 150L420 160Q420 168 428 168L545 168",
+          "arrow": {
+            "x": 552,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Livewire",
+          "removed": false,
+          "path": "M396 159L396 184Q396 192 404 192L581 192",
+          "arrow": {
+            "x": 588,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 477,
+            "y": 183
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http",
+          "removed": false,
+          "path": "M972 192L835 192",
+          "arrow": {
+            "x": 828,
+            "y": 192,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire",
+          "removed": false,
+          "path": "M984 216L984 232Q984 240 976 240L776 240Q768 240 768 232L768 214",
+          "arrow": {
+            "x": 768,
+            "y": 207,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 870,
+            "y": 257
+          }
+        }
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Http",
+      "width": 1320,
+      "height": 396,
+      "rowCount": 1,
+      "frame": {
+        "x": 516,
+        "y": 84,
+        "width": 324,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 540,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "folder Http · 3 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-livewire-2",
+          "x": 473.6,
+          "y": 24,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 703.2,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 809.2,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M845.8 58V70H816V84",
+      "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs, 3 of them under `/tours`"
+        },
+        {
+          "part": "php-folder:app/Http/Livewire",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 132,
+          "width": 252,
+          "height": 132,
+          "look": "frame",
+          "name": "Livewire/"
+        },
+        {
+          "part": "php-folder:app/Http/Livewire/Tours",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 177,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "Tours/",
+          "text": "3 URLs"
+        },
+        {
+          "part": "php-folder:app/Http/Livewire/Boats",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 213,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "Boats/",
+          "text": "1 file"
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 84,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "2 of 2 used here"
+        },
+        {
+          "part": "php-file:app/Models/Boat.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 984,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Boat.php",
+          "text": "table boats"
+        },
+        {
+          "part": "php-file:app/Models/Tour.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 984,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Tour.php",
+          "text": "table tours"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 240,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "has 7 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/tours",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 984,
+          "y": 285,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/tours/",
+          "text": "has 2 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/boats",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 984,
+          "y": 321,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/boats/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M804 168L856 168Q864 168 864 160L864 152Q864 144 872 144L977 144",
+          "arrow": {
+            "x": 984,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M804 180L977 180",
+          "arrow": {
+            "x": 984,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M756 264L756 328Q756 336 764 336L977 336",
+          "arrow": {
+            "x": 984,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M804 252L856 252Q864 252 864 260L864 292Q864 300 872 300L977 300",
+          "arrow": {
+            "x": 984,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Boats",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M768 228L964 228Q972 228 972 220L972 150Q972 144 978 144L977 144",
+          "arrow": {
+            "x": 984,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 855,
+            "y": 245
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Boats",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M756 243L756 328Q756 336 764 336L977 336",
+          "arrow": {
+            "x": 984,
+            "y": 336,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 764,
+            "y": 281
           }
         },
         {
           "from": "php-folder:app/Http/Livewire/Tours",
-          "to": "template-folder:resources/views/livewire",
+          "to": "php-file:app/Models/Boat.php",
           "removed": false,
-          "path": "M684 276L684 270Q684 264 690 264L784 264Q792 264 792 256L792 212Q792 204 800 204L845 204",
+          "path": "M768 192L964 192Q972 192 972 184L972 150Q972 144 978 144L977 144",
           "arrow": {
-            "x": 852,
-            "y": 204,
+            "x": 984,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Tours",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M756 177L756 172Q756 168 760 168L774 168Q780 168 780 174L780 174Q780 180 786 180L977 180",
+          "arrow": {
+            "x": 984,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Tours",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M600 177L600 172Q600 168 596 168L584 168Q576 168 576 176L576 304Q576 312 584 312L918 312Q924 312 924 306L924 306Q924 300 930 300L977 300",
+          "arrow": {
+            "x": 984,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Livewire",
+          "removed": false,
+          "path": "M408 144L414 144Q420 144 420 150L420 160Q420 168 428 168L545 168",
+          "arrow": {
+            "x": 552,
+            "y": 168,
             "direction": "right"
           },
           "quiet": true
@@ -234,555 +970,987 @@
           "from": "route-file:routes",
           "to": "php-folder:app/Http/Livewire/Tours",
           "removed": false,
-          "path": "M336 324L461 324",
+          "path": "M396 159L396 184Q396 192 404 192L581 192",
           "arrow": {
-            "x": 468,
-            "y": 324,
+            "x": 588,
+            "y": 192,
             "direction": "right"
           },
           "word": {
             "text": "runs",
-            "x": 357,
-            "y": 315
+            "x": 477,
+            "y": 183
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire",
+          "removed": false,
+          "path": "M948 276L896 276Q888 276 888 268L888 224Q888 216 880 216L811 216",
+          "arrow": {
+            "x": 804,
+            "y": 216,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire/Boats",
+          "removed": false,
+          "path": "M948 348L752 348Q744 348 744 340L744 250",
+          "arrow": {
+            "x": 744,
+            "y": 243,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 699,
+            "y": 281
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire/Tours",
+          "removed": false,
+          "path": "M948 360L572 360Q564 360 564 352L564 200Q564 192 572 192L581 192",
+          "arrow": {
+            "x": 588,
+            "y": 192,
+            "direction": "right"
           }
         }
       ],
       "request": {
-        "path": "M12 324L101 324",
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
         "arrow": {
-          "x": 108,
-          "y": 324,
+          "x": 84,
+          "y": 144,
           "direction": "right"
         },
         "word": {
           "text": "request",
           "x": 12,
-          "y": 315
+          "y": 135
         }
-      },
-      "quiet": {
-        "width": 312,
-        "boxes": [
-          [
-            "database/migrations",
-            828,
-            276
-          ]
-        ]
       }
     },
     {
-      "open": "php-folder:app",
-      "width": 366,
-      "height": 738,
-      "rowCount": 6,
-      "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 305.2,
-        "height": 342,
-        "heightNow": 342
-      },
-      "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
-        "height": 28,
-        "text": "folder app · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-livewire-2",
-          "x": 31.8,
-          "y": 30,
-          "width": 195.6,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 261.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        }
-      ],
-      "contains": "M297.4 64C297.4 87 285.6 87 285.6 110L285.6 180C285.6 207 129.6 207 129.6 234L129.6 250L129.6 256",
-      "boxes": [
-        {
-          "part": "route-file:routes",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 96.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-folder:app/Http",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 80.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 80.6,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 69.1,
-          "y": 654,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M221.4 406C221.4 429.5 182.6 429.5 182.6 453",
-          "arrow": {
-            "x": 182.6,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M143.8 406C143.8 429 63.6 429 63.6 452L63.6 564L63.6 576L63.6 592C63.6 619.5 182.6 619.5 182.6 647",
-          "arrow": {
-            "x": 182.6,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http",
-          "removed": false,
-          "path": "M182.6 172C182.6 203 232.2 203 232.2 234L232.2 250L232.2 248L232.2 292C232.2 297.5 182.6 297.5 182.6 303",
-          "arrow": {
-            "x": 182.6,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Http",
-      "width": 493,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 90.3,
-        "y": 242,
-        "width": 312.4,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 104.3,
-        "y": 256,
-        "width": 178.4,
-        "height": 28,
-        "text": "folder Http · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-livewire-2",
-          "x": 42.1,
-          "y": 30,
-          "width": 195.6,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 271.7,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http",
-          "text": "Http",
-          "x": 377.7,
-          "y": 30,
-          "width": 73.2,
-          "height": 34
-        }
-      ],
-      "contains": "M414.3 64C414.3 87 349.5 87 349.5 110L349.5 180C349.5 207 193.5 207 193.5 234L193.5 250L193.5 256",
-      "boxes": [
-        {
-          "part": "route-file:routes",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 160.5,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-folder:app/Http/Livewire",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 144.5,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 236,
-          "y": 504,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app/Http/Livewire",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M207.7 406L207.7 426L207.7 442C207.7 469.5 116 469.5 116 497",
-          "arrow": {
-            "x": 116,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Livewire",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M285.3 406L285.3 426L285.3 442C285.3 469.5 349.5 469.5 349.5 497",
-          "arrow": {
-            "x": 349.5,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http/Livewire",
-          "removed": false,
-          "path": "M246.5 172C246.5 203 299.7 203 299.7 234L299.7 250L299.7 248L299.7 292C299.7 297.5 246.5 297.5 246.5 303",
-          "arrow": {
-            "x": 246.5,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
       "open": "php-folder:app/Http/Livewire",
-      "width": 606,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1572,
+      "height": 492,
+      "rowCount": 1,
       "frame": {
-        "x": 132.4,
-        "y": 242,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 516,
+        "y": 84,
+        "width": 576,
+        "height": 384,
+        "heightNow": 384
       },
       "head": {
-        "x": 146.4,
-        "y": 256,
-        "width": 207.2,
+        "x": 540,
+        "y": 94,
+        "width": 313,
         "height": 28,
-        "text": "folder Livewire · 1 inside"
+        "text": "Livewire components · 3 URLs · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-livewire-2",
-          "x": 30,
-          "y": 30,
+          "x": 531,
+          "y": 24,
           "width": 195.6,
           "height": 34
         },
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 259.6,
-          "y": 30,
+          "x": 760.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 365.6,
-          "y": 30,
+          "x": 866.6,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:app/Http/Livewire",
           "text": "Livewire",
-          "x": 471.6,
-          "y": 30,
+          "x": 972.6,
+          "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M523.8 64C523.8 87 408.3 87 408.3 110L408.3 180C408.3 207 250 207 250 234L250 250L250 256",
+      "contains": "M1024.8 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 217,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs, 3 of them under `/tours`"
         },
         {
           "part": "php-folder:app/Http/Livewire/Tours",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 201,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 86.5,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 292.5,
-          "y": 504,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app/Http/Livewire/Tours",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M264.2 406L264.2 426L264.2 442C264.2 469.5 172.5 469.5 172.5 497",
-          "arrow": {
-            "x": 172.5,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Livewire/Tours",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M341.8 406L341.8 426L341.8 442C341.8 469.5 406 469.5 406 497",
-          "arrow": {
-            "x": 406,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http/Livewire/Tours",
-          "removed": false,
-          "path": "M303 172C303 203 370.6 203 370.6 234L370.6 250L370.6 248L370.6 292C370.6 297.5 303 297.5 303 303",
-          "arrow": {
-            "x": 303,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Http/Livewire/Tours",
-      "width": 703,
-      "height": 738,
-      "rowCount": 6,
-      "frame": {
-        "x": 90.5,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
-      },
-      "head": {
-        "x": 104.5,
-        "y": 256,
-        "width": 185.6,
-        "height": 28,
-        "text": "folder Tours · 3 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-livewire-2",
-          "x": 30,
-          "y": 30,
-          "width": 195.6,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 259.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http",
-          "text": "Http",
-          "x": 365.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http/Livewire",
-          "text": "Livewire",
-          "x": 471.6,
-          "y": 30,
-          "width": 86.4,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http/Livewire/Tours",
-          "text": "Tours",
-          "x": 592,
-          "y": 30,
-          "width": 81,
-          "height": 34
-        }
-      ],
-      "contains": "M632.5 64C632.5 87 454.5 87 454.5 110L454.5 180C454.5 207 197.3 207 197.3 234L197.3 250L197.3 256",
-      "boxes": [
-        {
-          "part": "route-file:routes",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 265.5,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 552,
+          "y": 132,
+          "width": 504,
+          "height": 192,
+          "look": "frame",
+          "name": "Tours/"
         },
         {
           "part": "php-file:app/Http/Livewire/Tours/Change.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 130.5,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-file:app/Http/Livewire/Tours/Overview.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 368.5,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 588,
+          "y": 177,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Change.php",
+          "text": "GET /tours/{id} · reads 2 tables"
         },
         {
           "part": "php-file:app/Http/Livewire/Tours/Create.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 249.5,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 588,
+          "y": 237,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Create.php",
+          "text": "GET /tours/new · reads and writes 2 tables"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 273,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Overview.php",
+          "text": "GET /tours · reads and writes 2 tables"
+        },
+        {
+          "part": "php-folder:app/Http/Livewire/Boats",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 348,
+          "width": 504,
+          "height": 96,
+          "look": "frame",
+          "name": "Boats/"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 393,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Departures.php",
+          "text": "reads and writes boats"
         },
         {
           "part": "php-folder:app/Models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 135,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1200,
+          "y": 84,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "2 of 2 used here"
+        },
+        {
+          "part": "php-file:app/Models/Tour.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Tour.php",
+          "text": "table tours"
+        },
+        {
+          "part": "php-file:app/Models/Boat.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Boat.php",
+          "text": "table boats"
         },
         {
           "part": "template-folder:resources/views",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 341,
-          "y": 654,
-          "width": 227,
-          "height": 54
+          "row": 0,
+          "x": 1200,
+          "y": 240,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "has 7 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/tours",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 285,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/tours/",
+          "text": "has 2 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/boats",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 321,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/boats/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M1020 408L1168 408Q1176 408 1176 400L1176 188Q1176 180 1184 180L1229 180",
+          "arrow": {
+            "x": 1236,
+            "y": 180,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1138,
+            "y": 364
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M1008 423L1008 428Q1008 432 1012 432L1240 432Q1248 432 1248 424L1248 358",
+          "arrow": {
+            "x": 1248,
+            "y": 351,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1110,
+            "y": 449
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Change.php",
+          "to": "php-file:app/Http/Livewire/Tours/Create.php",
+          "removed": false,
+          "path": "M804 207L804 230",
+          "arrow": {
+            "x": 804,
+            "y": 237,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 812,
+            "y": 226
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Change.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M1020 192L1216 192Q1224 192 1224 184L1224 150Q1224 144 1230 144L1229 144",
+          "arrow": {
+            "x": 1236,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M1020 252L1168 252Q1176 252 1176 244L1176 188Q1176 180 1184 180L1229 180",
+          "arrow": {
+            "x": 1236,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M1008 237L1008 224Q1008 216 1016 216L1156 216Q1164 216 1164 208L1164 152Q1164 144 1172 144L1229 144",
+          "arrow": {
+            "x": 1236,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M996 237L996 232Q996 228 1000 228L1156 228Q1164 228 1164 236L1164 292Q1164 300 1172 300L1229 300",
+          "arrow": {
+            "x": 1236,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M1020 288L1108 288Q1116 288 1116 280L1116 152Q1116 144 1124 144L1229 144",
+          "arrow": {
+            "x": 1236,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M1008 303L1008 308Q1008 312 1012 312L1026 312Q1032 312 1032 306L1032 306Q1032 300 1038 300L1229 300",
+          "arrow": {
+            "x": 1236,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Boats",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M1056 396L1168 396Q1176 396 1176 388L1176 188Q1176 180 1184 180L1229 180",
+          "arrow": {
+            "x": 1236,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Boats",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M1056 420L1216 420Q1224 420 1224 412L1224 342Q1224 336 1230 336L1229 336",
+          "arrow": {
+            "x": 1236,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Tours",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M1056 180L1229 180",
+          "arrow": {
+            "x": 1236,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Tours",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M1056 168L1062 168Q1068 168 1068 162L1068 152Q1068 144 1076 144L1229 144",
+          "arrow": {
+            "x": 1236,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Livewire/Tours",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M1056 300L1229 300",
+          "arrow": {
+            "x": 1236,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Livewire/Tours/Change.php",
+          "removed": false,
+          "path": "M396 159L396 184Q396 192 404 192L581 192",
+          "arrow": {
+            "x": 588,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 477,
+            "y": 183
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Livewire/Tours/Create.php",
+          "removed": false,
+          "path": "M384 159L384 244Q384 252 392 252L581 252",
+          "arrow": {
+            "x": 588,
+            "y": 252,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "removed": false,
+          "path": "M372 159L372 280Q372 288 380 288L581 288",
+          "arrow": {
+            "x": 588,
+            "y": 288,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Livewire/Tours",
+          "removed": false,
+          "path": "M408 144L414 144Q420 144 420 150L420 160Q420 168 428 168L545 168",
+          "arrow": {
+            "x": 552,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "removed": false,
+          "path": "M1212 372L1212 378Q1212 384 1206 384L1012 384Q1008 384 1008 388L1008 386",
+          "arrow": {
+            "x": 1008,
+            "y": 393,
+            "direction": "down"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1098,
+            "y": 375
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "removed": false,
+          "path": "M1200 336L1004 336Q996 336 996 328L996 310",
+          "arrow": {
+            "x": 996,
+            "y": 303,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire/Boats",
+          "removed": false,
+          "path": "M1200 348L1076 348Q1068 348 1068 340L1068 320Q1068 312 1060 312L1052 312Q1044 312 1044 320L1044 341",
+          "arrow": {
+            "x": 1044,
+            "y": 348,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-folder:app/Http/Livewire/Tours",
+          "removed": false,
+          "path": "M1200 276L1063 276",
+          "arrow": {
+            "x": 1056,
+            "y": 276,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Http/Livewire/Boats",
+      "width": 960,
+      "height": 324,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 396,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 195,
+        "height": 28,
+        "text": "folder Boats · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-livewire-2",
+          "x": 12,
+          "y": 24,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 241.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 347.6,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Livewire",
+          "text": "Livewire",
+          "x": 453.6,
+          "y": 24,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Livewire/Boats",
+          "text": "Boats",
+          "x": 574,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M614.5 58V70H456V84",
+      "boxes": [
+        {
+          "part": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "Departures.php",
+          "text": "reads and writes boats"
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 84,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "php-file:app/Models/Boat.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Boat.php",
+          "text": "table boats"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 204,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "has 7 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/boats",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 249,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/boats/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M444 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 519,
+            "y": 135
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M432 159L432 256Q432 264 440 264L617 264",
+          "arrow": {
+            "x": 624,
+            "y": 264,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 510,
+            "y": 255
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "removed": false,
+          "path": "M588 276L428 276Q420 276 420 268L420 166",
+          "arrow": {
+            "x": 420,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 486,
+            "y": 293
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Http/Livewire/Tours",
+      "width": 1500,
+      "height": 360,
+      "rowCount": 1,
+      "frame": {
+        "x": 516,
+        "y": 84,
+        "width": 504,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 540,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "folder Tours · 3 URLs · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-livewire-2",
+          "x": 446.5,
+          "y": 24,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 676.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 782.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Livewire",
+          "text": "Livewire",
+          "x": 888.1,
+          "y": 24,
+          "width": 86.4,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Livewire/Tours",
+          "text": "Tours",
+          "x": 1008.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M1049 58V70H996V84",
+      "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs, 3 of them under `/tours`"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Change.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 129,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Change.php",
+          "text": "GET /tours/{id} · reads 2 tables"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Create.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 189,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Create.php",
+          "text": "GET /tours/new · reads and writes 2 tables"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 225,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Overview.php",
+          "text": "GET /tours · reads and writes 2 tables"
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1128,
+          "y": 84,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "2 of 2 used here"
+        },
+        {
+          "part": "php-file:app/Models/Tour.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Tour.php",
+          "text": "table tours"
+        },
+        {
+          "part": "php-file:app/Models/Boat.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "Boat.php",
+          "text": "table boats"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1128,
+          "y": 240,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "has 7 files"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/tours",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 285,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "livewire/tours/",
+          "text": "has 2 files"
         }
       ],
       "lines": [
@@ -790,119 +1958,180 @@
           "from": "php-file:app/Http/Livewire/Tours/Change.php",
           "to": "php-file:app/Http/Livewire/Tours/Create.php",
           "removed": false,
-          "path": "M271.3 406C271.3 429.5 312.7 429.5 312.7 453",
+          "path": "M768 159L768 182",
           "arrow": {
-            "x": 312.7,
-            "y": 460,
+            "x": 768,
+            "y": 189,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 178
           }
         },
         {
           "from": "php-file:app/Http/Livewire/Tours/Change.php",
-          "to": "php-folder:app/Models",
+          "to": "php-file:app/Models/Tour.php",
           "removed": false,
-          "path": "M193.7 406C193.7 429 227.8 429 227.8 452L227.8 564L227.8 576L227.8 592C227.8 619.5 177.4 619.5 177.4 647",
+          "path": "M984 144L1157 144",
           "arrow": {
-            "x": 177.4,
-            "y": 654,
-            "direction": "down"
+            "x": 1164,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1035,
+            "y": 135
           }
         },
         {
           "from": "php-file:app/Http/Livewire/Tours/Create.php",
-          "to": "php-folder:app/Models",
+          "to": "php-file:app/Models/Boat.php",
           "removed": false,
-          "path": "M312.7 556L312.7 576L312.7 592C312.7 619.5 221 619.5 221 647",
+          "path": "M984 204L1172 204Q1176 204 1176 200L1176 202",
           "arrow": {
-            "x": 221,
-            "y": 654,
-            "direction": "down"
+            "x": 1176,
+            "y": 195,
+            "direction": "up"
           }
         },
         {
           "from": "php-file:app/Http/Livewire/Tours/Create.php",
-          "to": "template-folder:resources/views",
+          "to": "php-file:app/Models/Tour.php",
           "removed": false,
-          "path": "M390.3 556L390.3 576L390.3 592C390.3 619.5 411.4 619.5 411.4 647",
+          "path": "M972 189L972 176Q972 168 980 168L1144 168Q1152 168 1152 160L1152 150Q1152 144 1158 144L1157 144",
           "arrow": {
-            "x": 411.4,
-            "y": 654,
-            "direction": "down"
+            "x": 1164,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M960 189L960 184Q960 180 964 180L1096 180Q1104 180 1104 188L1104 292Q1104 300 1112 300L1157 300",
+          "arrow": {
+            "x": 1164,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1112,
+            "y": 232
           }
         },
         {
           "from": "php-file:app/Http/Livewire/Tours/Overview.php",
-          "to": "php-folder:app/Models",
+          "to": "php-file:app/Models/Tour.php",
           "removed": false,
-          "path": "M431.7 406C431.7 429 468.9 429 468.9 452L468.9 564L468.9 576L468.9 592C468.9 619.5 264.6 619.5 264.6 647",
+          "path": "M984 240L1084 240Q1092 240 1092 232L1092 152Q1092 144 1100 144L1157 144",
           "arrow": {
-            "x": 264.6,
-            "y": 654,
-            "direction": "down"
+            "x": 1164,
+            "y": 144,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:app/Http/Livewire/Tours/Overview.php",
-          "to": "template-folder:resources/views",
+          "to": "template-folder:resources/views/livewire/tours",
           "removed": false,
-          "path": "M509.3 406C509.3 429 472.1 429 472.1 452L472.1 564L472.1 576L472.1 592C472.1 619.5 497.6 619.5 497.6 647",
+          "path": "M972 255L972 292Q972 300 980 300L1157 300",
           "arrow": {
-            "x": 497.6,
-            "y": 654,
-            "direction": "down"
+            "x": 1164,
+            "y": 300,
+            "direction": "right"
           }
         },
         {
           "from": "route-file:routes",
           "to": "php-file:app/Http/Livewire/Tours/Change.php",
           "removed": false,
-          "path": "M307.9 172C307.9 203 307.1 203 307.1 234L307.1 250L307.1 248L307.1 292C307.1 297.5 232.5 297.5 232.5 303",
+          "path": "M408 144L545 144",
           "arrow": {
-            "x": 232.5,
-            "y": 310,
-            "direction": "down"
+            "x": 552,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 465,
+            "y": 135
           }
         },
         {
           "from": "route-file:routes",
           "to": "php-file:app/Http/Livewire/Tours/Create.php",
           "removed": false,
-          "path": "M351.5 172L351.5 234L351.5 250L351.5 248L351.5 292L351.5 302L351.5 414C351.5 433.5 390.3 433.5 390.3 453",
+          "path": "M396 159L396 196Q396 204 404 204L545 204",
           "arrow": {
-            "x": 390.3,
-            "y": 460,
-            "direction": "down"
+            "x": 552,
+            "y": 204,
+            "direction": "right"
           }
         },
         {
           "from": "route-file:routes",
           "to": "php-file:app/Http/Livewire/Tours/Overview.php",
           "removed": false,
-          "path": "M395.1 172C395.1 203 436 203 436 234L436 250L436 248L436 292C436 297.5 470.5 297.5 470.5 303",
+          "path": "M384 159L384 232Q384 240 392 240L545 240",
           "arrow": {
-            "x": 470.5,
-            "y": 310,
-            "direction": "down"
+            "x": 552,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "removed": false,
+          "path": "M1128 312L968 312Q960 312 960 304L960 262",
+          "arrow": {
+            "x": 960,
+            "y": 255,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1026,
+            "y": 329
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "php-folder:app/Models",
-      "width": 485,
-      "height": 586,
-      "rowCount": 5,
+      "width": 1191,
+      "height": 360,
+      "rowCount": 1,
       "frame": {
-        "x": 71.6,
-        "y": 242,
-        "width": 341.2,
-        "height": 342,
-        "heightNow": 342
+        "x": 804,
+        "y": 84,
+        "width": 324,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 85.6,
-        "y": 256,
-        "width": 207.2,
+        "x": 828,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "Eloquent models · 2 inside"
       },
@@ -910,127 +2139,253 @@
         {
           "name": null,
           "text": "php-laravel-livewire-2",
-          "x": 30,
-          "y": 30,
+          "x": 753.8,
+          "y": 24,
           "width": 195.6,
           "height": 34
         },
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 259.6,
-          "y": 30,
+          "x": 983.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:app/Models",
           "text": "Models",
-          "x": 365.6,
-          "y": 30,
+          "x": 1089.4,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M410 64C410 87 345.2 87 345.2 110L345.2 180C345.2 207 189.2 207 189.2 234L189.2 250L189.2 256",
+      "contains": "M1133.8 58V70H1104V84",
       "boxes": [
         {
           "part": "php-folder:app/Http",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 156.2,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 612,
+          "height": 204,
+          "look": "frame",
+          "name": "app/Http/",
+          "text": "4 of 4 use it"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 540,
+          "height": 30,
+          "look": "small",
+          "name": "Livewire/Boats/Departures.php",
+          "text": "reads and writes boats"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Change.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 540,
+          "height": 30,
+          "look": "small",
+          "name": "Livewire/Tours/Change.php",
+          "text": "GET /tours/{id} · reads 2 tables"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Create.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 540,
+          "height": 30,
+          "look": "small",
+          "name": "Livewire/Tours/Create.php",
+          "text": "GET /tours/new"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 285,
+          "width": 540,
+          "height": 30,
+          "look": "small",
+          "name": "Livewire/Tours/Overview.php",
+          "text": "GET /tours · reads and writes 2 tables"
         },
         {
           "part": "php-file:app/Models/Boat.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 140.2,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 840,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Boat.php",
+          "text": "table boats"
         },
         {
           "part": "php-file:app/Models/Tour.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 140.2,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 840,
+          "y": 189,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Tour.php",
+          "text": "table tours"
         }
       ],
       "lines": [
         {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M660 192L820 192Q828 192 828 184L828 150Q828 144 834 144L833 144",
+          "arrow": {
+            "x": 840,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 729,
+            "y": 209
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Change.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M660 228L848 228Q852 228 852 224L852 226",
+          "arrow": {
+            "x": 852,
+            "y": 219,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "php-file:app/Models/Boat.php",
+          "removed": false,
+          "path": "M660 264L820 264Q828 264 828 256L828 150Q828 144 834 144L833 144",
+          "arrow": {
+            "x": 840,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M120 264L114 264Q108 264 108 258L108 176Q108 168 116 168L844 168Q852 168 852 176L852 182",
+          "arrow": {
+            "x": 852,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "to": "php-file:app/Models/Tour.php",
+          "removed": false,
+          "path": "M660 300L844 300Q852 300 852 292L852 226",
+          "arrow": {
+            "x": 852,
+            "y": 219,
+            "direction": "up"
+          }
+        },
+        {
           "from": "php-file:app/Models/Boat.php",
           "to": "php-file:app/Models/Tour.php",
           "removed": false,
-          "path": "M203.4 406C203.4 429.5 242.2 429.5 242.2 453",
+          "path": "M972 159L972 182",
           "arrow": {
-            "x": 242.2,
-            "y": 460,
+            "x": 972,
+            "y": 189,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 980,
+            "y": 178
           }
         },
         {
           "from": "php-file:app/Models/Tour.php",
           "to": "php-file:app/Models/Boat.php",
           "removed": false,
-          "path": "M281 413C281 436.5 293.9 436.5 293.9 460",
+          "path": "M960 189L960 166",
           "arrow": {
-            "x": 281,
-            "y": 406,
+            "x": 960,
+            "y": 159,
             "direction": "up"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/Models/Boat.php",
-          "removed": false,
-          "path": "M209.5 172C209.5 203 308.2 203 308.2 234L308.2 250L308.2 248L308.2 292C308.2 297.5 242.2 297.5 242.2 303",
-          "arrow": {
-            "x": 242.2,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/Models/Tour.php",
-          "removed": false,
-          "path": "M274.9 172C274.9 203 311.4 203 311.4 234L311.4 250L311.4 248L311.4 292C311.4 297 123.2 297 123.2 302L123.2 414C123.2 433.5 190.5 433.5 190.5 453",
-          "arrow": {
-            "x": 190.5,
-            "y": 460,
-            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 922,
+            "y": 178
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:resources/views",
-      "width": 474,
-      "height": 436,
-      "rowCount": 4,
+      "width": 1125,
+      "height": 375,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 413.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 756,
+        "y": 84,
+        "width": 324,
+        "height": 204,
+        "heightNow": 204
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 279.2,
+        "x": 780,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "templates resources/views · 1 inside"
       },
@@ -1038,142 +2393,447 @@
         {
           "name": null,
           "text": "php-laravel-livewire-2",
-          "x": 42.3,
-          "y": 30,
+          "x": 723.7,
+          "y": 24,
           "width": 195.6,
           "height": 34
         },
         {
           "name": "template-folder:resources/views",
           "text": "resources/views",
-          "x": 271.9,
-          "y": 30,
+          "x": 953.3,
+          "y": 24,
           "width": 159,
           "height": 34
         }
       ],
-      "contains": "M351.4 64C351.4 87 339.6 87 339.6 110L339.6 180C339.6 207 183.6 207 183.6 234L183.6 250L183.6 256",
+      "contains": "M1032.8 58V84",
       "boxes": [
         {
           "part": "php-folder:app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 150.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 564,
+          "height": 168,
+          "look": "frame",
+          "name": "app/",
+          "text": "3 of 6 use it"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Livewire/Boats/Departures.php",
+          "text": "reads and writes boats"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Create.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Livewire/Tours/Create.php",
+          "text": "GET /tours/new"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Livewire/Tours/Overview.php",
+          "text": "GET /tours"
+        },
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 321,
+          "width": 564,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs, 3 of them under `/tours`"
         },
         {
           "part": "template-folder:resources/views/livewire",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 134.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app",
-          "to": "template-folder:resources/views/livewire",
-          "removed": false,
-          "path": "M236.6 172C236.6 203 340.2 203 340.2 234L340.2 250L340.2 248L340.2 292C340.2 297.5 236.6 297.5 236.6 303",
-          "arrow": {
-            "x": 236.6,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "template-folder:resources/views/livewire",
-      "width": 569,
-      "height": 436,
-      "rowCount": 4,
-      "frame": {
-        "x": 103.1,
-        "y": 242,
-        "width": 362.8,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 117.1,
-        "y": 256,
-        "width": 228.8,
-        "height": 28,
-        "text": "templates livewire · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-livewire-2",
-          "x": 30,
-          "y": 30,
-          "width": 195.6,
-          "height": 34
+          "row": 0,
+          "x": 792,
+          "y": 132,
+          "width": 252,
+          "height": 132,
+          "look": "frame",
+          "name": "livewire/"
         },
         {
-          "name": "template-folder:resources/views",
-          "text": "resources/views",
-          "x": 259.6,
-          "y": 30,
-          "width": 141,
-          "height": 34
-        },
-        {
-          "name": "template-folder:resources/views/livewire",
-          "text": "livewire",
-          "x": 434.6,
-          "y": 30,
-          "width": 104.4,
-          "height": 34
-        }
-      ],
-      "contains": "M486.8 64C486.8 87 387.5 87 387.5 110L387.5 180C387.5 207 231.5 207 231.5 234L231.5 250L231.5 256",
-      "boxes": [
-        {
-          "part": "php-folder:app",
-          "band": "uses-level",
+          "part": "template-folder:resources/views/livewire/boats",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 198.5,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 828,
+          "y": 177,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "boats/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:resources/views/livewire/tours",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 182.5,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 828,
+          "y": 213,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "tours/",
+          "text": "2 files"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:app",
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "template-folder:resources/views/livewire",
+          "removed": false,
+          "path": "M612 192L618 192Q624 192 624 186L624 186Q624 180 630 180L785 180",
+          "arrow": {
+            "x": 792,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M612 192L821 192",
+          "arrow": {
+            "x": 828,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 702,
+            "y": 209
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "template-folder:resources/views/livewire",
+          "removed": false,
+          "path": "M612 228L618 228Q624 228 624 222L624 222Q624 216 630 216L785 216",
+          "arrow": {
+            "x": 792,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
           "to": "template-folder:resources/views/livewire/tours",
           "removed": false,
-          "path": "M284.5 172C284.5 203 362.9 203 362.9 234L362.9 250L362.9 248L362.9 292C362.9 297.5 284.5 297.5 284.5 303",
+          "path": "M612 228L821 228",
           "arrow": {
-            "x": 284.5,
-            "y": 310,
+            "x": 828,
+            "y": 228,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "to": "template-folder:resources/views/livewire",
+          "removed": false,
+          "path": "M588 279L588 304Q588 312 596 312L796 312Q804 312 804 304L804 271",
+          "arrow": {
+            "x": 804,
+            "y": 264,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M612 264L724 264Q732 264 732 256L732 236Q732 228 740 228L821 228",
+          "arrow": {
+            "x": 828,
+            "y": 228,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M648 336L760 336Q768 336 768 328L768 295",
+          "arrow": {
+            "x": 768,
+            "y": 288,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "removed": false,
+          "path": "M756 168L604 168Q600 168 600 172L600 170",
+          "arrow": {
+            "x": 600,
+            "y": 177,
             "direction": "down"
+          },
+          "word": {
+            "text": "shows",
+            "x": 660,
+            "y": 159
+          }
+        },
+        {
+          "from": "template-folder:resources/views",
+          "to": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "removed": false,
+          "path": "M756 276L678 276Q672 276 672 282L672 282Q672 288 666 288L604 288Q600 288 600 284L600 286",
+          "arrow": {
+            "x": 600,
+            "y": 279,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "template-folder:resources/views/livewire",
+      "width": 1185,
+      "height": 324,
+      "rowCount": 1,
+      "frame": {
+        "x": 756,
+        "y": 84,
+        "width": 324,
+        "height": 144,
+        "heightNow": 144
+      },
+      "head": {
+        "x": 780,
+        "y": 94,
+        "width": 239,
+        "height": 28,
+        "text": "templates livewire · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-livewire-2",
+          "x": 663.5,
+          "y": 24,
+          "width": 195.6,
+          "height": 34
+        },
+        {
+          "name": "template-folder:resources/views",
+          "text": "resources/views",
+          "x": 893.1,
+          "y": 24,
+          "width": 141,
+          "height": 34
+        },
+        {
+          "name": "template-folder:resources/views/livewire",
+          "text": "livewire",
+          "x": 1068.1,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M1120.3 58V70H1056V84",
+      "boxes": [
+        {
+          "part": "php-folder:app",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 564,
+          "height": 168,
+          "look": "frame",
+          "name": "app/",
+          "text": "3 of 6 use it"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Livewire/Boats/Departures.php",
+          "text": "reads and writes boats"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Create.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Livewire/Tours/Create.php",
+          "text": "GET /tours/new"
+        },
+        {
+          "part": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Livewire/Tours/Overview.php",
+          "text": "GET /tours"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/boats",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "boats/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:resources/views/livewire/tours",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 792,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tours/",
+          "text": "2 files"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+          "to": "template-folder:resources/views/livewire/boats",
+          "removed": false,
+          "path": "M612 192L772 192Q780 192 780 184L780 150Q780 144 786 144L785 144",
+          "arrow": {
+            "x": 792,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 666,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Create.php",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M612 228L724 228Q732 228 732 220L732 212Q732 204 740 204L800 204Q804 204 804 200L804 202",
+          "arrow": {
+            "x": 804,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Livewire/Tours/Overview.php",
+          "to": "template-folder:resources/views/livewire/tours",
+          "removed": false,
+          "path": "M612 264L796 264Q804 264 804 256L804 202",
+          "arrow": {
+            "x": 804,
+            "y": 195,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

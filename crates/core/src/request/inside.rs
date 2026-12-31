@@ -58,6 +58,8 @@ pub struct Inside {
     /// True when the App has routes that the reader does not read.
     pub can_miss_urls: bool,
     pub is_go: bool,
+    /// True when the stack has the joined lines and the short words.
+    pub joins: bool,
     /// True when a file of the folder has a route that its reader does not read.
     pub has_unread: bool,
     /// How many of the items the short picture has too, in the picture with
@@ -132,6 +134,7 @@ fn make(
         is_crate: files.is_crate,
         can_miss_urls: files.can_miss_urls(),
         is_go: files.is_go(),
+        joins: files.joins,
         has_unread: files.has_unread(files.open),
         first,
     };

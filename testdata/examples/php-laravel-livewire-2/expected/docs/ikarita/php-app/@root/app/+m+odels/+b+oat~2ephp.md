@@ -27,11 +27,11 @@ None.
 ## Used by
 
 - [PHP file `app/Models/Tour.php`](+t+our~2ephp.md) · exact · class `App\Models\Boat` · [`app/Models/Tour.php:11`](../../../../../../app/Models/Tour.php#L11)
-- [folder `app/Http`](../+h+ttp.md) · exact · 1 relation of a part inside · [`app/Http/Livewire/Tours/Create.php:5`](../../../../../../app/Http/Livewire/Tours/Create.php#L5)
+- [folder `app/Http`](../+h+ttp.md) · exact · 2 relations of parts inside · [`app/Http/Livewire/Boats/Departures.php:5`](../../../../../../app/Http/Livewire/Boats/Departures.php#L5)
 
 ## Addresses to check
 
-- `/tours/new`, `/tours/{id}`
+- `/`, `/tours/new`, `/tours/{id}`
 
 ## Neighbours
 

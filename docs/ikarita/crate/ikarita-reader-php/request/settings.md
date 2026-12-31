@@ -33,7 +33,7 @@ None.
 - [module `ikarita-reader-php::request::lines`](lines.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/lines.rs:11`](../../../../../crates/reader-php/src/request/lines.rs#L11)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:12`](../../../../../crates/reader-php/src/request/steps.rs#L12)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

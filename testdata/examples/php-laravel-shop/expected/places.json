@@ -828,7 +828,7 @@
     },
     {
       "open": "php-folder:app",
-      "width": 1284,
+      "width": 1308,
       "height": 824,
       "rowCount": 2,
       "frame": {
@@ -1028,11 +1028,11 @@
           "row": 0,
           "x": 972,
           "y": 84,
-          "width": 288,
+          "width": 312,
           "height": 96,
           "look": "frame",
           "name": "resources/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/orders",
@@ -1042,11 +1042,11 @@
           "row": 0,
           "x": 1008,
           "y": 129,
-          "width": 216,
+          "width": 240,
           "height": 30,
           "look": "small",
           "name": "views/orders/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -1916,7 +1916,7 @@
           "height": 96,
           "look": "frame",
           "name": "resources/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/orders",
@@ -1930,7 +1930,7 @@
           "height": 30,
           "look": "small",
           "name": "views/orders/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "php-folder:app/Events",
@@ -2313,7 +2313,7 @@
           "height": 96,
           "look": "frame",
           "name": "resources/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/orders",
@@ -2327,7 +2327,7 @@
           "height": 30,
           "look": "small",
           "name": "views/orders/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "php-folder:app/Events",

@@ -45,7 +45,7 @@ None.
 - [module `ikarita-reader-php::request::livewire`](livewire.md) · approximate · `use` line · [`crates/reader-php/src/request/livewire.rs:7`](../../../../../crates/reader-php/src/request/livewire.rs#L7)
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/steps.rs:11`](../../../../../crates/reader-php/src/request/steps.rs#L11)
 
-Indirect: 4 more parts, through the parts above.
+Indirect: 5 more parts, through the parts above.
 
 ## Neighbours
 

@@ -334,7 +334,7 @@
     },
     {
       "open": "php-folder:app",
-      "width": 1320,
+      "width": 1344,
       "height": 576,
       "rowCount": 2,
       "frame": {
@@ -448,11 +448,11 @@
           "row": 0,
           "x": 972,
           "y": 84,
-          "width": 324,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/recipes",
@@ -462,11 +462,11 @@
           "row": 0,
           "x": 1008,
           "y": 129,
-          "width": 252,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "recipes/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "content-folder:content",
@@ -762,7 +762,7 @@
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/recipes",
@@ -776,7 +776,7 @@
           "height": 30,
           "look": "small",
           "name": "recipes/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "content-folder:content",
@@ -1043,7 +1043,7 @@
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/recipes",
@@ -1057,7 +1057,7 @@
           "height": 30,
           "look": "small",
           "name": "recipes/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "content-folder:content",

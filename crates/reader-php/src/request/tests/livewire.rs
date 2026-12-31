@@ -275,3 +275,54 @@ fn a_name_that_the_code_makes_gives_nothing_and_the_list_says_it() {
     without.extend(files);
     assert!(!said(&facts_of(&without)));
 }
+
+/// The stations of an app with these routes, and with a page that shows a
+/// component.
+fn answers(folder: &str, routes: &str, page: &str) -> Vec<String> {
+    let space = folder.trim_start_matches("app/").replace('/', "\\");
+    let paths = ["Orders/ListOrders", "Orders/OrderRow", "Sales/Total"];
+    let classes = paths.map(|path| {
+        let (below, class) = path.split_once('/').expect("a folder");
+        let body = " public function render() { return Order::all(); }";
+        let code = component(&format!("{space}\\{below}"), class, body);
+        (format!("{folder}/{path}.php"), code)
+    });
+    let order = model("Order");
+    let shop = "<?php\nnamespace App\\Http\\Controllers;\nclass ShopController {\n public function index() { return view('home'); }\n}\n";
+    let mut files = vec![
+        ("routes/web.php", routes),
+        ("app/Models/Order.php", order.as_str()),
+        ("app/Http/Controllers/ShopController.php", shop),
+        ("resources/views/home.blade.php", page),
+    ];
+    let own = classes.iter();
+    files.extend(own.map(|(path, code)| (path.as_str(), code.as_str())));
+    let all = super::stations(&app(&files)).into_iter();
+    all.filter(|own| own.ends_with(" Answer")).collect()
+}
+
+const SHOP: &str =
+    "<?php\nRoute::get('/', [App\\Http\\Controllers\\ShopController::class, 'index']);\n";
+
+#[test]
+fn the_components_answer_beside_the_controllers_when_something_runs_one() {
+    for folder in ["app/Livewire", "app/Http/Livewire"] {
+        let controllers = "php-folder:app/Http/Controllers Answer".to_owned();
+        let components = format!("php-folder:{folder} Answer");
+        // A page shows a component.
+        let shown = answers(folder, SHOP, "@livewire('sales.total')\n");
+        assert_eq!(shown.len(), 2, "{shown:?}");
+        assert!(shown.contains(&controllers) && shown.contains(&components));
+        // No route and no page has one: the map does not guess.
+        assert_eq!(answers(folder, SHOP, "<p>shop</p>\n"), [controllers]);
+        // The routes run only components of one folder: all of them answer.
+        let space = folder.trim_start_matches("app/").replace('/', "\\");
+        let routes = format!(
+            "<?php\nRoute::get('/', App\\{space}\\Orders\\ListOrders::class);\nRoute::get('/row', App\\{space}\\Orders\\OrderRow::class);\n"
+        );
+        assert_eq!(
+            answers(folder, &routes, "@livewire('sales.total')\n"),
+            [components]
+        );
+    }
+}

@@ -14,8 +14,8 @@ ikarita writes the files in this folder from the code, at each commit. Do not ed
 
 In [Laravel app `harbour-tours`](php-app/@root.md):
 
-- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 3
-- The code that answers: [folder `app/Http/Livewire/Tours`](php-app/@root/app/+h+ttp/+l+ivewire/+t+ours.md)
+- The way in: [routes `routes`](php-app/@root/routes.md) · URLs: 4, 3 of them under /tours
+- The code that answers: [Livewire components `app/Http/Livewire`](php-app/@root/app/+h+ttp/+l+ivewire.md)
 - The data: [Eloquent models `app/Models`](php-app/@root/app/+m+odels.md)
 - The pages: [templates `resources/views`](php-app/@root/resources-views.md)
 
@@ -44,18 +44,20 @@ A page with the section "Addresses to check" names the addresses that use its fi
 
 ## Descriptions
 
-10 of 11 parts have no description.
+12 of 13 parts have no description.
 
 The description of a part is its entry in `docs/ikarita/descriptions/`, else its doc comment in the code.
 
+- [PHP file `app/Http/Livewire/Boats/Departures.php`](php-app/@root/app/+h+ttp/+l+ivewire/+b+oats/+d+epartures~2ephp.md) · [`app/Http/Livewire/Boats/Departures.php`](../../app/Http/Livewire/Boats/Departures.php)
 - [PHP file `app/Http/Livewire/Tours/Change.php`](php-app/@root/app/+h+ttp/+l+ivewire/+t+ours/+c+hange~2ephp.md) · [`app/Http/Livewire/Tours/Change.php`](../../app/Http/Livewire/Tours/Change.php)
 - [PHP file `app/Http/Livewire/Tours/Create.php`](php-app/@root/app/+h+ttp/+l+ivewire/+t+ours/+c+reate~2ephp.md) · [`app/Http/Livewire/Tours/Create.php`](../../app/Http/Livewire/Tours/Create.php)
 - [PHP file `app/Http/Livewire/Tours/Overview.php`](php-app/@root/app/+h+ttp/+l+ivewire/+t+ours/+o+verview~2ephp.md) · [`app/Http/Livewire/Tours/Overview.php`](../../app/Http/Livewire/Tours/Overview.php)
 - [PHP file `app/Models/Boat.php`](php-app/@root/app/+m+odels/+b+oat~2ephp.md) · [`app/Models/Boat.php`](../../app/Models/Boat.php)
 - [PHP file `app/Models/Tour.php`](php-app/@root/app/+m+odels/+t+our~2ephp.md) · [`app/Models/Tour.php`](../../app/Models/Tour.php)
-- [folder `app`](php-app/@root/app.md) · [`app/Http/Livewire/Tours/Change.php`](../../app/Http/Livewire/Tours/Change.php)
-- [folder `app/Http`](php-app/@root/app/+h+ttp.md) · [`app/Http/Livewire/Tours/Change.php`](../../app/Http/Livewire/Tours/Change.php)
-- [folder `app/Http/Livewire`](php-app/@root/app/+h+ttp/+l+ivewire.md) · [`app/Http/Livewire/Tours/Change.php`](../../app/Http/Livewire/Tours/Change.php)
+- [folder `app`](php-app/@root/app.md) · [`app/Http/Livewire/Boats/Departures.php`](../../app/Http/Livewire/Boats/Departures.php)
+- [folder `app/Http`](php-app/@root/app/+h+ttp.md) · [`app/Http/Livewire/Boats/Departures.php`](../../app/Http/Livewire/Boats/Departures.php)
+- [Livewire components `app/Http/Livewire`](php-app/@root/app/+h+ttp/+l+ivewire.md) · [`app/Http/Livewire/Boats/Departures.php`](../../app/Http/Livewire/Boats/Departures.php)
+- [folder `app/Http/Livewire/Boats`](php-app/@root/app/+h+ttp/+l+ivewire/+b+oats.md) · [`app/Http/Livewire/Boats/Departures.php`](../../app/Http/Livewire/Boats/Departures.php)
 - [folder `app/Http/Livewire/Tours`](php-app/@root/app/+h+ttp/+l+ivewire/+t+ours.md) · [`app/Http/Livewire/Tours/Change.php`](../../app/Http/Livewire/Tours/Change.php)
 - [Eloquent models `app/Models`](php-app/@root/app/+m+odels.md) · [`app/Models/Boat.php`](../../app/Models/Boat.php)
 

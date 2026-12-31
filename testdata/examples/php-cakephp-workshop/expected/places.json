@@ -743,7 +743,7 @@
     },
     {
       "open": "php-folder:src",
-      "width": 1500,
+      "width": 1524,
       "height": 996,
       "rowCount": 2,
       "frame": {
@@ -930,11 +930,11 @@
           "row": 0,
           "x": 1200,
           "y": 84,
-          "width": 276,
+          "width": 300,
           "height": 168,
           "look": "frame",
           "name": "templates/",
-          "text": "16 files"
+          "text": "has 16 files"
         },
         {
           "part": "template-folder:templates/Bikes",
@@ -944,11 +944,11 @@
           "row": 0,
           "x": 1236,
           "y": 129,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Bikes/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Desk",
@@ -958,11 +958,11 @@
           "row": 0,
           "x": 1236,
           "y": 165,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Desk/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Repairs",
@@ -972,11 +972,11 @@
           "row": 0,
           "x": 1236,
           "y": 201,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Repairs/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:mysql",
@@ -984,7 +984,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 648,
+          "x": 660,
           "y": 732,
           "width": 264,
           "height": 240,
@@ -1165,9 +1165,9 @@
           "from": "php-folder:src/Model",
           "to": "database:mysql",
           "removed": false,
-          "path": "M1056 564L1096 564Q1104 564 1104 572L1104 724Q1104 732 1096 732L930 732Q924 732 924 738L924 738Q924 744 918 744L919 744",
+          "path": "M1056 564L1096 564Q1104 564 1104 572L1104 724Q1104 732 1096 732L942 732Q936 732 936 738L936 738Q936 744 930 744L931 744",
           "arrow": {
-            "x": 912,
+            "x": 924,
             "y": 744,
             "direction": "left"
           },
@@ -1476,7 +1476,7 @@
           "height": 168,
           "look": "frame",
           "name": "templates/",
-          "text": "16 files"
+          "text": "has 16 files"
         },
         {
           "part": "template-folder:templates/Bikes",
@@ -1490,7 +1490,7 @@
           "height": 30,
           "look": "small",
           "name": "Bikes/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Desk",
@@ -1504,7 +1504,7 @@
           "height": 30,
           "look": "small",
           "name": "Desk/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Repairs",
@@ -1518,7 +1518,7 @@
           "height": 30,
           "look": "small",
           "name": "Repairs/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "php-folder:src/Service",
@@ -3061,7 +3061,7 @@
           "height": 30,
           "look": "small",
           "name": "webroot/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [

@@ -854,7 +854,7 @@
     },
     {
       "open": "php-folder:plugins",
-      "width": 816,
+      "width": 840,
       "height": 336,
       "rowCount": 1,
       "frame": {
@@ -939,11 +939,11 @@
           "row": 0,
           "x": 516,
           "y": 84,
-          "width": 276,
+          "width": 300,
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/layout",
@@ -953,11 +953,11 @@
           "row": 0,
           "x": 552,
           "y": 129,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "layout/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -1018,7 +1018,7 @@
     },
     {
       "open": "php-folder:plugins/Seeds",
-      "width": 888,
+      "width": 912,
       "height": 492,
       "rowCount": 1,
       "frame": {
@@ -1152,11 +1152,11 @@
           "row": 0,
           "x": 588,
           "y": 84,
-          "width": 276,
+          "width": 300,
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/layout",
@@ -1166,11 +1166,11 @@
           "row": 0,
           "x": 624,
           "y": 129,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "layout/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -1744,7 +1744,7 @@
     },
     {
       "open": "php-folder:src",
-      "width": 1428,
+      "width": 1452,
       "height": 600,
       "rowCount": 1,
       "frame": {
@@ -1957,11 +1957,11 @@
           "row": 0,
           "x": 1092,
           "y": 84,
-          "width": 312,
+          "width": 336,
           "height": 204,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/GardenBeds",
@@ -1971,11 +1971,11 @@
           "row": 0,
           "x": 1128,
           "y": 129,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "GardenBeds/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:templates/Admin/Dashboard",
@@ -1985,11 +1985,11 @@
           "row": 0,
           "x": 1128,
           "y": 165,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "Admin/Dashboard/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/email/html",
@@ -1999,11 +1999,11 @@
           "row": 0,
           "x": 1128,
           "y": 201,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "email/html/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/email/text",
@@ -2013,11 +2013,11 @@
           "row": 0,
           "x": 1128,
           "y": 237,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "email/text/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -2373,7 +2373,7 @@
     },
     {
       "open": "php-folder:src/Controller",
-      "width": 1428,
+      "width": 1452,
       "height": 588,
       "rowCount": 1,
       "frame": {
@@ -2579,11 +2579,11 @@
           "row": 0,
           "x": 1092,
           "y": 84,
-          "width": 312,
+          "width": 336,
           "height": 132,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/GardenBeds",
@@ -2593,11 +2593,11 @@
           "row": 0,
           "x": 1128,
           "y": 129,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "GardenBeds/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:templates/Admin/Dashboard",
@@ -2607,11 +2607,11 @@
           "row": 0,
           "x": 1128,
           "y": 165,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "Admin/Dashboard/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -2822,7 +2822,7 @@
     },
     {
       "open": "php-folder:src/Controller/Admin",
-      "width": 1404,
+      "width": 1428,
       "height": 336,
       "rowCount": 1,
       "frame": {
@@ -2938,11 +2938,11 @@
           "row": 0,
           "x": 1068,
           "y": 84,
-          "width": 312,
+          "width": 336,
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/Admin/Dashboard",
@@ -2952,11 +2952,11 @@
           "row": 0,
           "x": 1104,
           "y": 129,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "Admin/Dashboard/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -3056,7 +3056,7 @@
     },
     {
       "open": "php-folder:src/Controller/Admin/Logs",
-      "width": 1332,
+      "width": 1356,
       "height": 216,
       "rowCount": 1,
       "frame": {
@@ -3153,11 +3153,11 @@
           "row": 0,
           "x": 996,
           "y": 84,
-          "width": 312,
+          "width": 336,
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/Admin/Dashboard",
@@ -3167,11 +3167,11 @@
           "row": 0,
           "x": 1032,
           "y": 129,
-          "width": 240,
+          "width": 264,
           "height": 30,
           "look": "small",
           "name": "Admin/Dashboard/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -3386,7 +3386,7 @@
     },
     {
       "open": "php-folder:src/Mailer",
-      "width": 828,
+      "width": 852,
       "height": 240,
       "rowCount": 1,
       "frame": {
@@ -3453,11 +3453,11 @@
           "row": 0,
           "x": 528,
           "y": 84,
-          "width": 276,
+          "width": 300,
           "height": 132,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/email/html",
@@ -3467,11 +3467,11 @@
           "row": 0,
           "x": 564,
           "y": 129,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "email/html/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/email/text",
@@ -3481,11 +3481,11 @@
           "row": 0,
           "x": 564,
           "y": 165,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "email/text/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -3533,7 +3533,7 @@
     },
     {
       "open": "template-folder:plugins/Seeds/templates",
-      "width": 1416,
+      "width": 1440,
       "height": 252,
       "rowCount": 1,
       "frame": {
@@ -3635,11 +3635,11 @@
           "row": 0,
           "x": 1116,
           "y": 84,
-          "width": 276,
+          "width": 300,
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "23 files"
+          "text": "has 23 files"
         },
         {
           "part": "template-folder:templates/layout",
@@ -3649,11 +3649,11 @@
           "row": 0,
           "x": 1152,
           "y": 129,
-          "width": 204,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "layout/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [
@@ -4075,7 +4075,7 @@
     },
     {
       "open": "template-folder:templates/Admin",
-      "width": 1512,
+      "width": 1536,
       "height": 288,
       "rowCount": 1,
       "frame": {
@@ -4184,11 +4184,11 @@
           "row": 0,
           "x": 1236,
           "y": 81,
-          "width": 252,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "templates/layout/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [

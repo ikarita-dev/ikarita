@@ -83,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::request::inside::rows`](inside/rows.md) · Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room. · uses 6, used by 0
 - [module `ikarita-core::request::inside::stores`](inside/stores.md) · Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder. · uses 7, used by 0
 - [module `ikarita-core::request::inside::totals`](inside/totals.md) · The numbers in the head of an open folder (33i): its URLs and its tables. · uses 6, used by 0
-- [module `ikarita-core::request::inside::used`](inside/used.md) · What a folder outside of an open Go package gives it (33i): which of its files come first, and how many of them the package uses. · uses 3, used by 0
+- [module `ikarita-core::request::inside::used`](inside/used.md) · What a folder outside gives the open one (33i): which of its files come first, and how many of them the open one uses. · uses 3, used by 0
 
 ### Row 3
 

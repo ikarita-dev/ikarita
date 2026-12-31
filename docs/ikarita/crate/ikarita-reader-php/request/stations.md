@@ -31,7 +31,10 @@ None.
 - [module `ikarita-reader-php::frameworks`](../frameworks.md) · approximate · `use` line · [`crates/reader-php/src/request/stations.rs:9`](../../../../../crates/reader-php/src/request/stations.rs#L9)
 - [module `ikarita-reader-php::kinds`](../kinds.md) · approximate · `use` line · [`crates/reader-php/src/request/stations.rs:10`](../../../../../crates/reader-php/src/request/stations.rs#L10)
 - [module `ikarita-reader-php::paths`](../paths.md) · approximate · `use` line · [`crates/reader-php/src/request/stations.rs:11`](../../../../../crates/reader-php/src/request/stations.rs#L11)
+- [module `ikarita-reader-php::request::livewire`](livewire.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/stations.rs:5`](../../../../../crates/reader-php/src/request/stations.rs#L5)
 - [module `ikarita-reader-php::run`](../run.md) · approximate · `use` line · [`crates/reader-php/src/request/stations.rs:12`](../../../../../crates/reader-php/src/request/stations.rs#L12)
+
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 

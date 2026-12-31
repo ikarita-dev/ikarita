@@ -31,7 +31,7 @@ None.
 
 ## Addresses to check
 
-- `/tours`, `/tours/{id}`, approximate: `/tours/new`
+- `/`, `/tours`, `/tours/{id}`, approximate: `/tours/new`
 
 ## Neighbours
 

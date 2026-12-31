@@ -108,7 +108,10 @@ impl<'a> Drawing<'a> {
         layout: Layout<'a>,
         all: bool,
     ) -> Self {
-        let (boxes, middles) = Drawing::ends_of(picture, request, &layout, all);
+        let (boxes, mut middles) = Drawing::ends_of(picture, request, &layout, all);
+        if request.inside.as_ref().is_some_and(|own| own.joins) {
+            outside::stores_last(&boxes, &mut middles, layout.frame.right());
+        }
         let outside = inside::outside_boxes(picture, &boxes, &middles, &layout, &request.notes);
         Drawing {
             picture,

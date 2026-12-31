@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "templates resources/views"
-description: "Templates: files `2 .php`."
+description: "Templates: files `1 .php`."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,7 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- Files: `2 .php`
-- Folders: `livewire`
+- Files: `1 .php`
 
 ## Entry points and pages
 
@@ -23,21 +22,27 @@ None.
 
 ## Uses
 
-None.
+- [folder `app`](app.md) · exact · 2 relations of parts inside · [`resources/views/harbour.blade.php:3`](../../../../resources/views/harbour.blade.php#L3)
 
 ## Used by
 
-- [folder `app`](app.md) · exact · 2 relations of parts inside · [`app/Http/Livewire/Tours/Create.php:97`](../../../../app/Http/Livewire/Tours/Create.php#L97)
+- [folder `app`](app.md) · exact · 3 relations of parts inside · [`app/Http/Livewire/Boats/Departures.php:12`](../../../../app/Http/Livewire/Boats/Departures.php#L12)
+- [routes `routes`](routes.md) · exact · shows `harbour.blade.php` · [`routes/web.php:8`](../../../../routes/web.php#L8)
 
-Indirect: 1 more part, through the parts above.
+## Addresses to check
+
+- `harbour.blade.php`: `/`
 
 ## Neighbours
 
 ```mermaid
 flowchart TB
   php_app___Aroot__app["folder app"]
+  php_app___Aroot__routes["routes routes"]
   php_app___Aroot__resources_views["templates resources/views"]:::this
   php_app___Aroot__app --> php_app___Aroot__resources_views
+  php_app___Aroot__routes --> php_app___Aroot__resources_views
+  php_app___Aroot__resources_views --> php_app___Aroot__app
   classDef this stroke-width:3px
 ```
 
@@ -59,4 +64,4 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
-- [templates `resources/views/livewire`](resources-views/livewire.md) · Templates: files `2 .php`. · uses 0, used by 1
+- [templates `resources/views/livewire`](resources-views/livewire.md) · Templates: files `3 .php`. · uses 0, used by 1

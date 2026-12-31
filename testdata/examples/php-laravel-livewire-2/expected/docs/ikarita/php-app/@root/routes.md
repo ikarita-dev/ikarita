@@ -14,17 +14,17 @@ x-ikarita-format: "1"
 
 ## What it does
 
-- URLs: `3`
+- URLs: `4, 3 of them under /tours`
 
 ## Entry points and pages
 
-None.
+- REST `GET /` · [`routes/web.php:8`](../../../../routes/web.php#L8)
+- Page `harbour.blade.php` · [`resources/views/harbour.blade.php`](../../../../resources/views/harbour.blade.php)
 
 ## Uses
 
-- [folder `app`](app.md) · exact · 3 relations of parts inside · [`routes/web.php:10`](../../../../routes/web.php#L10)
-
-Indirect: 1 more part, through the parts above.
+- [folder `app`](app.md) · exact · 3 relations of parts inside · [`routes/web.php:11`](../../../../routes/web.php#L11)
+- [templates `resources/views`](resources-views.md) · exact · shows `harbour.blade.php` · [`routes/web.php:8`](../../../../routes/web.php#L8)
 
 ## Used by
 
@@ -36,6 +36,8 @@ None.
 flowchart TB
   php_app___Aroot__app["folder app"]
   php_app___Aroot__routes["routes routes"]:::this
+  php_app___Aroot__resources_views["templates resources/views"]
   php_app___Aroot__routes --> php_app___Aroot__app
+  php_app___Aroot__routes --> php_app___Aroot__resources_views
   classDef this stroke-width:3px
 ```

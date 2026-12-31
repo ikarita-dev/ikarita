@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-core::request::inside::used"
-description: "What a folder outside of an open Go package gives it (33i): which of its files come first, and how many of them the package uses."
+description: "What a folder outside gives the open one (33i): which of its files come first, and how many of them the open one uses."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,8 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> What a folder outside of an open Go package gives it (33i): which of its
-> files come first, and how many of them the package uses.
+> What a folder outside gives the open one (33i): which of its
+> files come first, and how many of them the open one uses.
 
 ## Entry points and pages
 

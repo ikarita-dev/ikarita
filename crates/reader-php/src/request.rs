@@ -30,7 +30,7 @@ pub(crate) use lines::{shown, uses};
 pub(crate) use livewire::{Livewire, Registered, registered};
 pub(crate) use not_followed::not_followed;
 pub(crate) use schema::tables_made;
-pub(crate) use stations::{add as add_stations, is_mailer};
+pub(crate) use stations::{add as add_stations, add_components, is_mailer};
 pub(crate) use steps::{Context, steps};
 pub(crate) use way_limits::way_limits;
 

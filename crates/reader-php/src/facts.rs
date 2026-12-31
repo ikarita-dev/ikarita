@@ -92,6 +92,7 @@ pub(crate) fn facts(
         (&passes, &around),
         &parts,
     )?;
+    request::add_components(run, &of_request, &mut parts);
     list.extend(jobs.entries);
     let lines = lines(repo, run, &kept, files)?;
     list.extend(lines.entries);

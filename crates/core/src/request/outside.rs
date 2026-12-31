@@ -126,6 +126,28 @@ pub(super) fn next_row(y: i32, height: i32) -> i32 {
     on_grid(y + height) + ROW_GAP
 }
 
+/// A database with most of its lines from the boxes at the right of an open
+/// folder stands at the right end of its row: these lines do not pass through
+/// the folder (33i). One box alone keeps its place, near all the boxes that ask it.
+pub(super) fn stores_last<'a>(
+    boxes: &[&'a PictureBox],
+    middles: &mut BTreeMap<&'a StableName, Vec<i32>>,
+    end: i32,
+) {
+    if boxes.len() < 2 {
+        return;
+    }
+    let last = middles.values().flatten().copied().max();
+    for item in boxes.iter().filter(|item| item.band == Band::Store) {
+        let xs = middles.get_mut(&item.part).filter(|_| !item.outside);
+        if let (Some(xs), Some(last)) = (xs, last)
+            && 2 * xs.iter().filter(|x| **x > end).count() > xs.len()
+        {
+            *xs = vec![last + 1];
+        }
+    }
+}
+
 /// Places the boxes that are in no frame. `middles` are the x of the boxes
 /// that each one has a line with; the nearest row goes first.
 pub(super) fn place<'a>(

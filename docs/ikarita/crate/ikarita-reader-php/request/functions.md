@@ -29,7 +29,7 @@ None.
 
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line · [`crates/reader-php/src/request/steps.rs:10`](../../../../../crates/reader-php/src/request/steps.rs#L10)
 
-Indirect: 8 more parts, through the parts above.
+Indirect: 9 more parts, through the parts above.
 
 ## Neighbours
 

@@ -25,6 +25,7 @@ mod examples {
     pub mod request;
     pub mod request_go;
     mod request_js;
+    mod request_laravel;
     pub mod request_php;
     pub mod request_rust;
     pub mod shop;

@@ -36,7 +36,7 @@ Indirect: 16 more parts, through the parts above.
 
 - [module `ikarita-reader-php::request::steps`](steps.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/request/steps.rs:9`](../../../../../crates/reader-php/src/request/steps.rs#L9)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 8 more parts, through the parts above.
 
 ## Neighbours
 

@@ -500,7 +500,7 @@
     },
     {
       "open": "php-folder:src",
-      "width": 1524,
+      "width": 1560,
       "height": 764,
       "rowCount": 2,
       "frame": {
@@ -656,11 +656,11 @@
           "row": 0,
           "x": 1236,
           "y": 84,
-          "width": 264,
+          "width": 300,
           "height": 132,
           "look": "frame",
           "name": "templates/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:templates/Concerts",
@@ -670,11 +670,11 @@
           "row": 0,
           "x": 1272,
           "y": 129,
-          "width": 192,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Concerts/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/Songs",
@@ -684,11 +684,11 @@
           "row": 0,
           "x": 1272,
           "y": 165,
-          "width": 192,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Songs/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -824,11 +824,11 @@
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates/Songs",
           "removed": false,
-          "path": "M1092 264L1288 264Q1296 264 1296 256L1296 202",
+          "path": "M1080 192L1080 186Q1080 180 1086 180L1265 180",
           "arrow": {
-            "x": 1296,
-            "y": 195,
-            "direction": "up"
+            "x": 1272,
+            "y": 180,
+            "direction": "right"
           },
           "quiet": true
         },
@@ -1070,7 +1070,7 @@
           "height": 132,
           "look": "frame",
           "name": "templates/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:templates/Concerts",
@@ -1084,7 +1084,7 @@
           "height": 30,
           "look": "small",
           "name": "Concerts/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/Songs",
@@ -1098,7 +1098,7 @@
           "height": 30,
           "look": "small",
           "name": "Songs/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -2424,7 +2424,7 @@
     },
     {
       "open": "php-folder:src",
-      "width": 1524,
+      "width": 1560,
       "height": 764,
       "rowCount": 2,
       "frame": {
@@ -2580,11 +2580,11 @@
           "row": 0,
           "x": 1236,
           "y": 84,
-          "width": 264,
+          "width": 300,
           "height": 132,
           "look": "frame",
           "name": "templates/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:templates/Concerts",
@@ -2594,11 +2594,11 @@
           "row": 0,
           "x": 1272,
           "y": 129,
-          "width": 192,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Concerts/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/Songs",
@@ -2608,11 +2608,11 @@
           "row": 0,
           "x": 1272,
           "y": 165,
-          "width": 192,
+          "width": 228,
           "height": 30,
           "look": "small",
           "name": "Songs/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -2748,11 +2748,11 @@
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates/Songs",
           "removed": false,
-          "path": "M1092 264L1288 264Q1296 264 1296 256L1296 202",
+          "path": "M1080 192L1080 186Q1080 180 1086 180L1265 180",
           "arrow": {
-            "x": 1296,
-            "y": 195,
-            "direction": "up"
+            "x": 1272,
+            "y": 180,
+            "direction": "right"
           },
           "quiet": true
         },
@@ -2994,7 +2994,7 @@
           "height": 132,
           "look": "frame",
           "name": "templates/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:templates/Concerts",
@@ -3008,7 +3008,7 @@
           "height": 30,
           "look": "small",
           "name": "Concerts/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/Songs",
@@ -3022,7 +3022,7 @@
           "height": 30,
           "look": "small",
           "name": "Songs/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",

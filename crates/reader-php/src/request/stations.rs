@@ -1,8 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{PartFact, STATIC_FOLDER, StableName, Station};
+use ikarita_model::{FactKind, PartFact, STATIC_FOLDER, StableName, Station, UsesFact, UsesTarget};
 
-use super::{Answer, Folders, Passes, find};
+use super::{Answer, Folders, Passes, find, livewire};
 use crate::apps::{App, Source};
 use crate::child::PhpFiles;
 use crate::classes::Classes;
@@ -101,6 +101,46 @@ pub(crate) fn add(
             if let Some(part) = find(parts, &name) {
                 part.stations.push(station);
                 part.stations.sort_unstable();
+            }
+        }
+    }
+}
+
+/// Gives the folder of the components of Livewire its station: they answer a
+/// request too, beside the controllers, when a route runs one or a page of
+/// the app shows one.
+pub(crate) fn add_components(run: &Run, uses: &[UsesFact], parts: &mut [PartFact]) {
+    for (at, app) in run.apps.list.iter().enumerate() {
+        if !livewire::uses(run, at) {
+            continue;
+        }
+        for (folder, _) in livewire::CLASSES {
+            let folder = in_folder(&app.folder, folder);
+            let is_used = uses.iter().any(|own| {
+                let UsesTarget::Part(to) = &own.target else {
+                    return false;
+                };
+                let runs = matches!(own.fact, FactKind::RunsRoute | FactKind::IncludesTemplate);
+                runs && to.key().ends_with(".php") && at_or_below(&folder, to.key())
+            });
+            // A folder above it answers already.
+            let is_said = parts.iter().any(|part| {
+                part.stations.contains(&Station::Answer) && at_or_below(part.name.key(), &folder)
+            });
+            let own = part_of(&folder);
+            if !is_used || is_said || find(parts, &own).is_none() {
+                continue;
+            }
+            for part in parts.iter_mut() {
+                // The routes run only components: all of them answer, and not
+                // only the folder with the most of them.
+                if at_or_below(&folder, part.name.key()) {
+                    part.stations.retain(|station| *station != Station::Answer);
+                }
+                if part.name == own {
+                    part.stations.push(Station::Answer);
+                    part.stations.sort_unstable();
+                }
             }
         }
     }

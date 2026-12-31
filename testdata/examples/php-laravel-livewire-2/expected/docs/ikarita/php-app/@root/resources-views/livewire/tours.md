@@ -31,7 +31,7 @@ None.
 ## Addresses to check
 
 - `form.blade.php`: `/tours/new`, `/tours/{id}`
-- `overview.blade.php`: `/tours`
+- `overview.blade.php`: `/`, `/tours`
 
 ## Neighbours
 

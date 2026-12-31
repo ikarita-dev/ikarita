@@ -987,7 +987,7 @@
           "height": 30,
           "look": "small",
           "name": "config/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "service:stripe",

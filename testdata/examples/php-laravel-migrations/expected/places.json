@@ -347,7 +347,7 @@
     },
     {
       "open": "php-folder:app",
-      "width": 1344,
+      "width": 1368,
       "height": 684,
       "rowCount": 2,
       "frame": {
@@ -476,11 +476,11 @@
           "row": 0,
           "x": 996,
           "y": 84,
-          "width": 324,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/beds",
@@ -490,11 +490,11 @@
           "row": 0,
           "x": 1032,
           "y": 129,
-          "width": 252,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "beds/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",
@@ -703,7 +703,7 @@
     },
     {
       "open": "php-folder:app/Http",
-      "width": 1440,
+      "width": 1452,
       "height": 564,
       "rowCount": 2,
       "frame": {
@@ -813,7 +813,7 @@
           "row": 0,
           "x": 1080,
           "y": 84,
-          "width": 336,
+          "width": 348,
           "height": 132,
           "look": "frame",
           "name": "app/Models/",
@@ -827,7 +827,7 @@
           "row": 0,
           "x": 1116,
           "y": 129,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Bed.php",
@@ -841,7 +841,7 @@
           "row": 0,
           "x": 1116,
           "y": 165,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Harvest.php",
@@ -855,11 +855,11 @@
           "row": 0,
           "x": 1080,
           "y": 240,
-          "width": 336,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/beds",
@@ -869,11 +869,11 @@
           "row": 0,
           "x": 1116,
           "y": 285,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "beds/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",
@@ -1080,7 +1080,7 @@
     },
     {
       "open": "php-folder:app/Http/Controllers",
-      "width": 1368,
+      "width": 1380,
       "height": 564,
       "rowCount": 2,
       "frame": {
@@ -1185,7 +1185,7 @@
           "row": 0,
           "x": 1008,
           "y": 84,
-          "width": 336,
+          "width": 348,
           "height": 132,
           "look": "frame",
           "name": "app/Models/",
@@ -1199,7 +1199,7 @@
           "row": 0,
           "x": 1044,
           "y": 129,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Bed.php",
@@ -1213,7 +1213,7 @@
           "row": 0,
           "x": 1044,
           "y": 165,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Harvest.php",
@@ -1227,11 +1227,11 @@
           "row": 0,
           "x": 1008,
           "y": 240,
-          "width": 336,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/beds",
@@ -1241,11 +1241,11 @@
           "row": 0,
           "x": 1044,
           "y": 285,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "beds/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",
@@ -2068,7 +2068,7 @@
     },
     {
       "open": "php-folder:app",
-      "width": 1344,
+      "width": 1368,
       "height": 684,
       "rowCount": 2,
       "frame": {
@@ -2197,11 +2197,11 @@
           "row": 0,
           "x": 996,
           "y": 84,
-          "width": 324,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/beds",
@@ -2211,11 +2211,11 @@
           "row": 0,
           "x": 1032,
           "y": 129,
-          "width": 252,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "beds/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",
@@ -2424,7 +2424,7 @@
     },
     {
       "open": "php-folder:app/Http",
-      "width": 1440,
+      "width": 1452,
       "height": 564,
       "rowCount": 2,
       "frame": {
@@ -2534,7 +2534,7 @@
           "row": 0,
           "x": 1080,
           "y": 84,
-          "width": 336,
+          "width": 348,
           "height": 132,
           "look": "frame",
           "name": "app/Models/",
@@ -2548,7 +2548,7 @@
           "row": 0,
           "x": 1116,
           "y": 129,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Bed.php",
@@ -2562,7 +2562,7 @@
           "row": 0,
           "x": 1116,
           "y": 165,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Harvest.php",
@@ -2576,11 +2576,11 @@
           "row": 0,
           "x": 1080,
           "y": 240,
-          "width": 336,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/beds",
@@ -2590,11 +2590,11 @@
           "row": 0,
           "x": 1116,
           "y": 285,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "beds/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",
@@ -2801,7 +2801,7 @@
     },
     {
       "open": "php-folder:app/Http/Controllers",
-      "width": 1368,
+      "width": 1380,
       "height": 564,
       "rowCount": 2,
       "frame": {
@@ -2906,7 +2906,7 @@
           "row": 0,
           "x": 1008,
           "y": 84,
-          "width": 336,
+          "width": 348,
           "height": 132,
           "look": "frame",
           "name": "app/Models/",
@@ -2920,7 +2920,7 @@
           "row": 0,
           "x": 1044,
           "y": 129,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Bed.php",
@@ -2934,7 +2934,7 @@
           "row": 0,
           "x": 1044,
           "y": 165,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "Harvest.php",
@@ -2948,11 +2948,11 @@
           "row": 0,
           "x": 1008,
           "y": 240,
-          "width": 336,
+          "width": 348,
           "height": 96,
           "look": "frame",
           "name": "resources/views/",
-          "text": "4 files"
+          "text": "has 4 files"
         },
         {
           "part": "template-folder:resources/views/beds",
@@ -2962,11 +2962,11 @@
           "row": 0,
           "x": 1044,
           "y": 285,
-          "width": 264,
+          "width": 276,
           "height": 30,
           "look": "small",
           "name": "beds/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",

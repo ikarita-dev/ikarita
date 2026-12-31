@@ -3,7 +3,7 @@ use crate::paths::below;
 
 /// The folders of each framework that have a word of their own (31b, D559),
 /// from the App folder, with the names of its documentation.
-const LARAVEL: [(&str, &str); 14] = [
+const LARAVEL: [(&str, &str); 15] = [
     ("app/Models", "Eloquent models"),
     ("app/Http/Controllers", "Laravel controllers"),
     ("app/Http/Middleware", "Laravel middleware"),
@@ -18,6 +18,7 @@ const LARAVEL: [(&str, &str); 14] = [
     ("app/Console/Commands", "Artisan commands"),
     ("app/View/Components", "Blade components"),
     ("app/Livewire", "Livewire components"),
+    ("app/Http/Livewire", "Livewire components"),
 ];
 const SYMFONY: [(&str, &str); 11] = [
     ("src/Entity", "Doctrine entities"),

@@ -26,9 +26,9 @@ None.
 
 ## Used by
 
-- [folder `app/Http`](+h+ttp.md) · exact · 4 relations of parts inside · [`app/Http/Livewire/Tours/Change.php:5`](../../../../../app/Http/Livewire/Tours/Change.php#L5)
+- [folder `app/Http`](+h+ttp.md) · exact · 5 relations of parts inside · [`app/Http/Livewire/Boats/Departures.php:5`](../../../../../app/Http/Livewire/Boats/Departures.php#L5)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Neighbours
 

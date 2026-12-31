@@ -47,7 +47,7 @@ impl PictureTexts<'_> {
     /// The text of the head: `<repository> · <n> parts` on the first
     /// picture, `<label> · <n> inside` on a folder, `<kind word> <label> ·
     /// <n> inside` on a part, with no label when the kind word ends with
-    /// it (`Rails models · 3 inside`, D430).
+    /// it or starts with it (`Rails models · 3 inside`, D430).
     pub(super) fn head(&self, level: &Level) -> String {
         let count = level.facts.parts;
         let inside = level.request.as_ref().and_then(|own| own.inside.as_ref());
@@ -65,7 +65,9 @@ impl PictureTexts<'_> {
                     .map_or("", |part| part.word.as_str());
                 let label = self.label(open);
                 let last = word.rsplit(' ').next().unwrap_or(word);
-                if last.eq_ignore_ascii_case(label) {
+                // `Livewire components` says the name too.
+                let is_said = word.split(' ').next() == Some(label);
+                if is_said || last.eq_ignore_ascii_case(label) {
                     format!("{word} · {urls}{count} inside")
                 } else {
                     format!("{word} {label} · {urls}{count} inside")

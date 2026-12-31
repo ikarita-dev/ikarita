@@ -229,3 +229,27 @@ fn the_database_is_beside_a_tall_folder_and_the_path_is_never_cut() {
     let frame = tall.frame.as_ref().expect("the frame");
     assert!(database.x.value() > frame.x.value() + frame.width.value());
 }
+
+#[test]
+fn a_database_with_most_lines_from_the_right_is_the_last_of_its_row() {
+    use crate::levels::{Band, PictureBox};
+    let item = |part: &str, outside: bool| PictureBox {
+        part: name(part),
+        band: Band::Store,
+        removed: false,
+        outside,
+    };
+    let (database, service) = (item("database:mysql", false), item("service:chat", true));
+    let end = 100;
+    let last = |boxes: &[&PictureBox], lines: Vec<i32>| {
+        let (one, other) = (database.part.clone(), service.part.clone());
+        let mut middles = [(&one, lines), (&other, vec![300])].into_iter().collect();
+        crate::request::outside::stores_last(boxes, &mut middles, end);
+        middles[&one] == [301]
+    };
+    let both = [&database, &service];
+    assert!(last(&both, vec![40, 200, 220]));
+    assert!(!last(&both, vec![40, 60, 200]));
+    // One box alone keeps its place.
+    assert!(!last(&[&database], vec![200, 220]));
+}

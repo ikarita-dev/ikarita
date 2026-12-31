@@ -1774,7 +1774,7 @@
     },
     {
       "open": "php-folder:app",
-      "width": 1236,
+      "width": 1260,
       "height": 716,
       "rowCount": 2,
       "frame": {
@@ -1929,11 +1929,11 @@
           "row": 0,
           "x": 912,
           "y": 84,
-          "width": 300,
+          "width": 324,
           "height": 204,
           "look": "frame",
           "name": "resources/",
-          "text": "16 files"
+          "text": "has 16 files"
         },
         {
           "part": "js-folder:resources/js/Pages/Cakes",
@@ -1943,11 +1943,11 @@
           "row": 0,
           "x": 948,
           "y": 129,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "js/Pages/Cakes/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:resources/views/cakes",
@@ -1957,11 +1957,11 @@
           "row": 0,
           "x": 948,
           "y": 165,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "views/cakes/",
-          "text": "5 files"
+          "text": "has 5 files"
         },
         {
           "part": "template-folder:resources/views/orders",
@@ -1971,11 +1971,11 @@
           "row": 0,
           "x": 948,
           "y": 201,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "views/orders/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:resources/views/mail",
@@ -1985,11 +1985,11 @@
           "row": 0,
           "x": 948,
           "y": 237,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "views/mail/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",
@@ -2946,7 +2946,7 @@
           "height": 168,
           "look": "frame",
           "name": "resources/",
-          "text": "16 files"
+          "text": "has 16 files"
         },
         {
           "part": "js-folder:resources/js/Pages/Cakes",
@@ -2960,7 +2960,7 @@
           "height": 30,
           "look": "small",
           "name": "js/Pages/Cakes/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:resources/views/cakes",
@@ -2974,7 +2974,7 @@
           "height": 30,
           "look": "small",
           "name": "views/cakes/",
-          "text": "5 files"
+          "text": "has 5 files"
         },
         {
           "part": "template-folder:resources/views/orders",
@@ -2988,7 +2988,7 @@
           "height": 30,
           "look": "small",
           "name": "views/orders/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "php-folder:app/Mail",
@@ -3649,7 +3649,7 @@
           "height": 168,
           "look": "frame",
           "name": "resources/",
-          "text": "16 files"
+          "text": "has 16 files"
         },
         {
           "part": "js-folder:resources/js/Pages/Cakes",
@@ -3663,7 +3663,7 @@
           "height": 30,
           "look": "small",
           "name": "js/Pages/Cakes/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:resources/views/cakes",
@@ -3677,7 +3677,7 @@
           "height": 30,
           "look": "small",
           "name": "views/cakes/",
-          "text": "5 files"
+          "text": "has 5 files"
         },
         {
           "part": "template-folder:resources/views/orders",
@@ -3691,7 +3691,7 @@
           "height": 30,
           "look": "small",
           "name": "views/orders/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "php-folder:app/Mail",
@@ -4499,7 +4499,7 @@
           "height": 96,
           "look": "frame",
           "name": "resources/",
-          "text": "16 files"
+          "text": "has 16 files"
         },
         {
           "part": "template-folder:resources/views/mail",
@@ -4513,7 +4513,7 @@
           "height": 30,
           "look": "small",
           "name": "views/mail/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "database:postgresql",

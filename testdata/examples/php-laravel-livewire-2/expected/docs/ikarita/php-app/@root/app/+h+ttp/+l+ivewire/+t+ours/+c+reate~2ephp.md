@@ -5,7 +5,7 @@ description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../../../README.md) › [Laravel app `harbour-tours`](../../../../../@root.md) › [folder `app`](../../../../app.md) › [folder `app/Http`](../../../+h+ttp.md) › [folder `app/Http/Livewire`](../../+l+ivewire.md) › [folder `app/Http/Livewire/Tours`](../+t+ours.md) › PHP file `app/Http/Livewire/Tours/Create.php`
+[Map](../../../../../../README.md) › [Laravel app `harbour-tours`](../../../../../@root.md) › [folder `app`](../../../../app.md) › [folder `app/Http`](../../../+h+ttp.md) › [Livewire components `app/Http/Livewire`](../../+l+ivewire.md) › [folder `app/Http/Livewire/Tours`](../+t+ours.md) › PHP file `app/Http/Livewire/Tours/Create.php`
 
 # PHP file `app/Http/Livewire/Tours/Create.php`
 
@@ -26,10 +26,12 @@ No description yet.
 - [Eloquent models `app/Models`](../../../+m+odels.md) · exact · 2 relations of parts inside · [`app/Http/Livewire/Tours/Create.php:5`](../../../../../../../../app/Http/Livewire/Tours/Create.php#L5)
 - [templates `resources/views`](../../../../resources-views.md) · exact · 1 relation of a part inside · [`app/Http/Livewire/Tours/Create.php:97`](../../../../../../../../app/Http/Livewire/Tours/Create.php#L97)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
 - [PHP file `app/Http/Livewire/Tours/Change.php`](+c+hange~2ephp.md) · exact · class `App\Http\Livewire\Tours\Create` · [`app/Http/Livewire/Tours/Change.php:7`](../../../../../../../../app/Http/Livewire/Tours/Change.php#L7)
-- [routes `routes`](../../../../routes.md) · exact · runs `GET /tours/new` · [`routes/web.php:9`](../../../../../../../../routes/web.php#L9)
+- [routes `routes`](../../../../routes.md) · exact · runs `GET /tours/new` · [`routes/web.php:10`](../../../../../../../../routes/web.php#L10)
 
 ## Addresses to check
 

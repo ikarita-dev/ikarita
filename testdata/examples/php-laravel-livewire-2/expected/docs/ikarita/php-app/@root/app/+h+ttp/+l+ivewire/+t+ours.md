@@ -5,7 +5,7 @@ description: "No description yet."
 x-ikarita-format: "1"
 ---
 
-[Map](../../../../../README.md) › [Laravel app `harbour-tours`](../../../../@root.md) › [folder `app`](../../../app.md) › [folder `app/Http`](../../+h+ttp.md) › [folder `app/Http/Livewire`](../+l+ivewire.md) › folder `app/Http/Livewire/Tours`
+[Map](../../../../../README.md) › [Laravel app `harbour-tours`](../../../../@root.md) › [folder `app`](../../../app.md) › [folder `app/Http`](../../+h+ttp.md) › [Livewire components `app/Http/Livewire`](../+l+ivewire.md) › folder `app/Http/Livewire/Tours`
 
 # folder `app/Http/Livewire/Tours`
 
@@ -29,9 +29,14 @@ No description yet.
 - [Eloquent models `app/Models`](../../+m+odels.md) · exact · 4 relations of parts inside · [`app/Http/Livewire/Tours/Change.php:5`](../../../../../../../app/Http/Livewire/Tours/Change.php#L5)
 - [templates `resources/views`](../../../resources-views.md) · exact · 2 relations of parts inside · [`app/Http/Livewire/Tours/Create.php:97`](../../../../../../../app/Http/Livewire/Tours/Create.php#L97)
 
+Indirect: 1 more part, through the parts above.
+
 ## Used by
 
-- [routes `routes`](../../../routes.md) · exact · 3 relations of parts inside · [`routes/web.php:10`](../../../../../../../routes/web.php#L10)
+- [routes `routes`](../../../routes.md) · exact · 3 relations of parts inside · [`routes/web.php:11`](../../../../../../../routes/web.php#L11)
+- [templates `resources/views`](../../../resources-views.md) · exact · 1 relation of a part inside · [`resources/views/harbour.blade.php:4`](../../../../../../../resources/views/harbour.blade.php#L4)
+
+Indirect: 1 more part, through the parts above.
 
 ## Neighbours
 
@@ -44,13 +49,14 @@ flowchart TB
   php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours --> php_app___Aroot__app___Pm_Podels
   php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours --> php_app___Aroot__resources_views
   php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours
+  php_app___Aroot__resources_views --> php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
 
 ## Inside
 
-This part has 3 parts inside, 3 related parts outside and 9 relations.
+This part has 3 parts inside, 3 related parts outside and 10 relations.
 
 ```mermaid
 flowchart TB
@@ -71,6 +77,7 @@ flowchart TB
   php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours___Pc_Phange_T2ephp
   php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours___Pc_Preate_T2ephp
   php_app___Aroot__routes --> php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours___Po_Pverview_T2ephp
+  php_app___Aroot__resources_views --> php_app___Aroot__app___Ph_Pttp___Pl_Pivewire___Pt_Pours___Po_Pverview_T2ephp
   classDef outside stroke-dasharray:4 3
 ```
 
@@ -79,7 +86,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [PHP file `app/Http/Livewire/Tours/Change.php`](+t+ours/+c+hange~2ephp.md) · No description yet. · uses 2, used by 1
-- [PHP file `app/Http/Livewire/Tours/Overview.php`](+t+ours/+o+verview~2ephp.md) · No description yet. · uses 2, used by 1
+- [PHP file `app/Http/Livewire/Tours/Overview.php`](+t+ours/+o+verview~2ephp.md) · No description yet. · uses 2, used by 2
 
 ### Row 2
 

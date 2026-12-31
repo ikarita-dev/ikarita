@@ -81,7 +81,7 @@ fn a_folder_that_uses_many_crates_has_one_box_for_them() {
         [
             "post.rs | asks RabbitMQ",
             "crates/ | 9 crates used here",
-            "error/ | 2 files"
+            "error/ | has 2 files"
         ]
     );
     // `utoipa-axum` has a route that the reader does not read.

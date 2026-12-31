@@ -43,6 +43,38 @@
       ]
     },
     {
+      "name": "php-file:app/Http/Livewire/Boats/Departures.php",
+      "kind": "php-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "PHP file",
+      "label": "Departures.php",
+      "parent": "php-folder:app/Http/Livewire/Boats",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [
+        {
+          "label": "livewire/boats/departures.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/livewire/boats/departures.blade.php",
+            "line": null
+          }
+        }
+      ],
+      "code": {
+        "path": "app/Http/Livewire/Boats/Departures.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "app/Http/Livewire/Boats/Departures.php"
+      ]
+    },
+    {
       "name": "php-file:app/Http/Livewire/Tours/Change.php",
       "kind": "php-file",
       "role": "inside",
@@ -222,7 +254,7 @@
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "app/Http/Livewire/Tours/Change.php",
+        "path": "app/Http/Livewire/Boats/Departures.php",
         "line": null
       },
       "span": null,
@@ -243,7 +275,7 @@
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "app/Http/Livewire/Tours/Change.php",
+        "path": "app/Http/Livewire/Boats/Departures.php",
         "line": null
       },
       "span": null,
@@ -254,8 +286,11 @@
       "kind": "php-folder",
       "role": "inside",
       "form": "plain",
-      "word": "folder",
+      "word": "Livewire components",
       "label": "Livewire",
+      "stations": [
+        "answer"
+      ],
       "parent": "php-folder:app/Http",
       "outputs": [],
       "description": null,
@@ -264,7 +299,28 @@
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "app/Http/Livewire/Tours/Change.php",
+        "path": "app/Http/Livewire/Boats/Departures.php",
+        "line": null
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "php-folder:app/Http/Livewire/Boats",
+      "kind": "php-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "Boats",
+      "parent": "php-folder:app/Http/Livewire",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "app/Http/Livewire/Boats/Departures.php",
         "line": null
       },
       "span": null,
@@ -277,9 +333,6 @@
       "form": "plain",
       "word": "folder",
       "label": "Tours",
-      "stations": [
-        "answer"
-      ],
       "parent": "php-folder:app/Http/Livewire",
       "outputs": [],
       "description": null,
@@ -334,12 +387,32 @@
       "facts": [
         {
           "name": "urls",
-          "value": "3"
+          "value": "4, 3 of them under /tours"
         }
       ],
       "tags": [],
-      "entryPoints": [],
-      "pages": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /",
+          "pattern": "laravel-route",
+          "place": {
+            "path": "routes/web.php",
+            "line": 8
+          },
+          "page": "harbour.blade.php"
+        }
+      ],
+      "pages": [
+        {
+          "label": "harbour.blade.php",
+          "pattern": "laravel-view",
+          "place": {
+            "path": "resources/views/harbour.blade.php",
+            "line": null
+          }
+        }
+      ],
       "code": {
         "path": "routes/web.php",
         "line": null
@@ -365,22 +438,20 @@
       "facts": [
         {
           "name": "files",
-          "value": "2 .php"
-        },
-        {
-          "name": "folders",
-          "value": "livewire"
+          "value": "1 .php"
         }
       ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "resources/views/livewire/tours/form.blade.php",
+        "path": "resources/views/harbour.blade.php",
         "line": null
       },
       "span": null,
-      "files": []
+      "files": [
+        "resources/views/harbour.blade.php"
+      ]
     },
     {
       "name": "template-folder:resources/views/livewire",
@@ -395,22 +466,50 @@
       "facts": [
         {
           "name": "files",
-          "value": "2 .php"
+          "value": "3 .php"
         },
         {
           "name": "folders",
-          "value": "tours"
+          "value": "boats, tours"
         }
       ],
       "tags": [],
       "entryPoints": [],
       "pages": [],
       "code": {
-        "path": "resources/views/livewire/tours/form.blade.php",
+        "path": "resources/views/livewire/boats/departures.blade.php",
         "line": null
       },
       "span": null,
       "files": []
+    },
+    {
+      "name": "template-folder:resources/views/livewire/boats",
+      "kind": "template-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "templates",
+      "label": "boats",
+      "parent": "template-folder:resources/views/livewire",
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "files",
+          "value": "1 .php"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "resources/views/livewire/boats/departures.blade.php",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "resources/views/livewire/boats/departures.blade.php"
+      ]
     },
     {
       "name": "template-folder:resources/views/livewire/tours",
@@ -443,6 +542,36 @@
     }
   ],
   "relations": [
+    {
+      "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+      "to": "php-file:app/Models/Boat.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "class-name",
+          "place": {
+            "path": "app/Http/Livewire/Boats/Departures.php",
+            "line": 5
+          },
+          "name": "App\\Models\\Boat"
+        }
+      ]
+    },
+    {
+      "from": "php-file:app/Http/Livewire/Boats/Departures.php",
+      "to": "template-folder:resources/views/livewire/boats",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "app/Http/Livewire/Boats/Departures.php",
+            "line": 12
+          },
+          "name": "livewire/boats/departures.blade.php"
+        }
+      ]
+    },
     {
       "from": "php-file:app/Http/Livewire/Tours/Change.php",
       "to": "php-file:app/Http/Livewire/Tours/Create.php",
@@ -587,7 +716,7 @@
           "fact": "runs-route",
           "place": {
             "path": "routes/web.php",
-            "line": 10
+            "line": 11
           },
           "name": "GET /tours/{id}"
         }
@@ -602,7 +731,7 @@
           "fact": "runs-route",
           "place": {
             "path": "routes/web.php",
-            "line": 9
+            "line": 10
           },
           "name": "GET /tours/new"
         }
@@ -617,9 +746,54 @@
           "fact": "runs-route",
           "place": {
             "path": "routes/web.php",
-            "line": 8
+            "line": 9
           },
           "name": "GET /tours"
+        }
+      ]
+    },
+    {
+      "from": "route-file:routes",
+      "to": "template-folder:resources/views",
+      "exact": true,
+      "found": [
+        {
+          "fact": "shows-page",
+          "place": {
+            "path": "routes/web.php",
+            "line": 8
+          },
+          "name": "harbour.blade.php"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:resources/views",
+      "to": "php-file:app/Http/Livewire/Boats/Departures.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "resources/views/harbour.blade.php",
+            "line": 3
+          },
+          "name": "boats.departures"
+        }
+      ]
+    },
+    {
+      "from": "template-folder:resources/views",
+      "to": "php-file:app/Http/Livewire/Tours/Overview.php",
+      "exact": true,
+      "found": [
+        {
+          "fact": "includes-template",
+          "place": {
+            "path": "resources/views/harbour.blade.php",
+            "line": 4
+          },
+          "name": "tours.overview"
         }
       ]
     }

@@ -816,7 +816,7 @@
     },
     {
       "open": "php-folder:src",
-      "width": 1440,
+      "width": 1464,
       "height": 876,
       "rowCount": 2,
       "frame": {
@@ -1002,11 +1002,11 @@
           "row": 0,
           "x": 1116,
           "y": 81,
-          "width": 300,
+          "width": 324,
           "height": 30,
           "look": "small",
           "name": "config/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates",
@@ -1016,11 +1016,11 @@
           "row": 0,
           "x": 1116,
           "y": 144,
-          "width": 300,
+          "width": 324,
           "height": 204,
           "look": "frame",
           "name": "templates/",
-          "text": "24 files"
+          "text": "has 24 files"
         },
         {
           "part": "template-folder:templates/Books",
@@ -1030,11 +1030,11 @@
           "row": 0,
           "x": 1152,
           "y": 189,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "Books/",
-          "text": "3 files"
+          "text": "has 3 files"
         },
         {
           "part": "template-folder:templates/Members",
@@ -1044,11 +1044,11 @@
           "row": 0,
           "x": 1152,
           "y": 225,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "Members/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Notes",
@@ -1058,11 +1058,11 @@
           "row": 0,
           "x": 1152,
           "y": 261,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "Notes/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/Admin/Reports",
@@ -1072,11 +1072,11 @@
           "row": 0,
           "x": 1152,
           "y": 297,
-          "width": 228,
+          "width": 252,
           "height": 30,
           "look": "small",
           "name": "Admin/Reports/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -1084,7 +1084,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 636,
+          "x": 648,
           "y": 708,
           "width": 228,
           "height": 144,
@@ -1310,9 +1310,9 @@
           "from": "php-folder:src/Model",
           "to": "database:mysql",
           "removed": false,
-          "path": "M972 540L1012 540Q1020 540 1020 548L1020 700Q1020 708 1012 708L882 708Q876 708 876 714L876 714Q876 720 870 720L871 720",
+          "path": "M972 540L1012 540Q1020 540 1020 548L1020 700Q1020 708 1012 708L894 708Q888 708 888 714L888 714Q888 720 882 720L883 720",
           "arrow": {
-            "x": 864,
+            "x": 876,
             "y": 720,
             "direction": "left"
           },
@@ -1578,7 +1578,7 @@
           "height": 30,
           "look": "small",
           "name": "config/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "php-folder:src/Model",
@@ -1676,7 +1676,7 @@
           "height": 204,
           "look": "frame",
           "name": "templates/",
-          "text": "24 files"
+          "text": "has 24 files"
         },
         {
           "part": "template-folder:templates/Books",
@@ -1690,7 +1690,7 @@
           "height": 30,
           "look": "small",
           "name": "Books/",
-          "text": "3 files"
+          "text": "has 3 files"
         },
         {
           "part": "template-folder:templates/Members",
@@ -1704,7 +1704,7 @@
           "height": 30,
           "look": "small",
           "name": "Members/",
-          "text": "2 files"
+          "text": "has 2 files"
         },
         {
           "part": "template-folder:templates/Notes",
@@ -1718,7 +1718,7 @@
           "height": 30,
           "look": "small",
           "name": "Notes/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "template-folder:templates/Admin/Reports",
@@ -1732,7 +1732,7 @@
           "height": 30,
           "look": "small",
           "name": "Admin/Reports/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -2174,7 +2174,7 @@
           "height": 96,
           "look": "frame",
           "name": "templates/",
-          "text": "24 files"
+          "text": "has 24 files"
         },
         {
           "part": "template-folder:templates/Admin/Reports",
@@ -2188,7 +2188,7 @@
           "height": 30,
           "look": "small",
           "name": "Admin/Reports/",
-          "text": "1 file"
+          "text": "has 1 file"
         },
         {
           "part": "database:mysql",
@@ -3556,7 +3556,7 @@
           "height": 30,
           "look": "small",
           "name": "webroot/",
-          "text": "1 file"
+          "text": "has 1 file"
         }
       ],
       "lines": [

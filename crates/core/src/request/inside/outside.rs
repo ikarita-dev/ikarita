@@ -320,7 +320,7 @@ impl Files<'_> {
         let is_whole = files.iter().chain(named).any(|&own| self.is_folder(own));
         item.text = match (is_whole, is_left) {
             (true, _) if self.is_go() => Some(used),
-            (true, _) => self.holds(at),
+            (true, _) => self.holds_in_all(at),
             (_, true) => Some(format!("{all} of {below} use it")),
             _ => Some(format!("{} of {below} used here", all + group.named.len())),
         };
