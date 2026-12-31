@@ -543,5 +543,1581 @@
         ]
       }
     ]
+  },
+  {
+    "open": "go-package:cmd/board",
+    "selected": [
+      {
+        "part": "file:cmd/board/main.go",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/board/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/clock/clock.go",
+        "boxes": [
+          {
+            "part": "file:cmd/board/main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/board/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:cmd/board",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/board/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:cmd/desk",
+    "selected": [
+      {
+        "part": "dir:internal",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "dir:internal",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/admin.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "dir:internal",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/admin.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/main.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "static-folder:web/static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "dir:internal",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/admin.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "static-folder:web/static",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/tools.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "dir:internal",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/pages/pages.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/stock/stock.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/store/db.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/admin.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/store/tools.sql.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/admin.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:cmd/desk",
+        "boxes": [
+          {
+            "part": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "static-folder:web/static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "dir:internal",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "static-folder:web/static",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "dir:internal",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:web/static",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "static-folder:web/static",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:cmd/kiosk",
+    "selected": [
+      {
+        "part": "file:cmd/kiosk/main.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:cmd/kiosk",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-package:cmd/status",
+    "selected": [
+      {
+        "part": "file:cmd/status/main.go",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/clock/clock.go",
+        "boxes": [
+          {
+            "part": "file:cmd/status/main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/notify/notify.go",
+        "boxes": [
+          {
+            "part": "file:cmd/status/main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:cmd/status",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/clock",
+    "selected": [
+      {
+        "part": "file:cmd/board/main.go",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/board/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/status/main.go",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/clock/clock.go",
+        "boxes": [
+          {
+            "part": "file:cmd/board/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/status/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/board/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/stock/stock.go",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/clock",
+        "boxes": [
+          {
+            "part": "file:cmd/board/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/status/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/board/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/models",
+    "selected": [
+      {
+        "part": "dir:cmd",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/kiosk/main.go",
+            "to": "go-package:internal/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/kiosk/main.go",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "file:cmd/kiosk/main.go",
+            "to": "go-package:internal/models",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/models/models.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/models",
+        "boxes": [
+          {
+            "part": "file:cmd/kiosk/main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/kiosk/main.go",
+            "to": "go-package:internal/models",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/notify",
+    "selected": [
+      {
+        "part": "file:cmd/status/main.go",
+        "boxes": [
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/notify/mocknotify/mock.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "file:internal/notify/notify.go",
+        "boxes": [
+          {
+            "part": "file:cmd/status/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/stock/stock.go",
+        "boxes": [
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/notify",
+        "boxes": [
+          {
+            "part": "file:cmd/status/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/status/main.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/notify/mocknotify",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/notify/mocknotify",
+    "selected": [
+      {
+        "part": "file:internal/notify/mocknotify/mock.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/notify/mocknotify",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/pages",
+    "selected": [
+      {
+        "part": "file:cmd/desk/main.go",
+        "boxes": [
+          {
+            "part": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/tools.go",
+        "boxes": [
+          {
+            "part": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/pages/pages.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/pages",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/pages/pages.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/paths",
+    "selected": [
+      {
+        "part": "dir:cmd",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/paths",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/paths",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/main.go",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/paths",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/paths/paths.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/paths",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/paths",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/paths",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/stock",
+    "selected": [
+      {
+        "part": "dir:cmd",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/stock",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/stock",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/main.go",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/stock",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/tools.go",
+        "boxes": [
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/clock/clock.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/notify/notify.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/stock/stock.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/stock",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/stock",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/stock",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/stock/stock.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/clock/clock.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:internal/stock/stock.go",
+            "to": "file:internal/notify/notify.go",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/store",
+    "selected": [
+      {
+        "part": "dir:cmd",
+        "boxes": [
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/store",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/admin.go",
+        "boxes": [
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/main.go",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/store",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/tools.go",
+        "boxes": [
+          {
+            "part": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/store/db.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/store/tools.sql.go",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:internal/store",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/main.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/admin.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/main.go",
+            "to": "go-package:internal/store",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/db.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "file:internal/store/tools.sql.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:internal/views",
+    "selected": [
+      {
+        "part": "dir:cmd",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/views",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "go-package:internal/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:cmd/desk/tools.go",
+        "boxes": [],
+        "lines": [
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "go-package:internal/views",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:internal/views/frame_templ.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "file:internal/views/member_templ.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:internal/views",
+        "boxes": [
+          {
+            "part": "file:cmd/desk/tools.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "dir:cmd",
+            "to": "go-package:internal/views",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:cmd/desk/tools.go",
+            "to": "go-package:internal/views",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
   }
 ]

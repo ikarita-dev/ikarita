@@ -618,6 +618,2077 @@
         ],
         "summary": "16 URLs in 6 files · a request can reach 7 tables · 3 pages shown"
       }
+    },
+    {
+      "open": "go-package:cmd/board",
+      "width": 912,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 372,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 320,
+        "height": 28,
+        "text": "Go package cmd/board · 3 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 110.8,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:cmd/board",
+          "text": "cmd/board",
+          "x": 317,
+          "y": 24,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M373.1 58V84",
+      "boxes": [
+        {
+          "part": "file:cmd/board/main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "/api/news +2"
+        },
+        {
+          "part": "dir:internal",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 84,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/",
+          "text": "1 of 11 used here"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 600,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "clock/clock.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/board/main.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M420 144L593 144",
+          "arrow": {
+            "x": 600,
+            "y": 144,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:cmd/board/main.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:cmd/desk",
+      "width": 1032,
+      "height": 387,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 360,
+        "height": 228,
+        "heightNow": 228
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 312,
+        "height": 28,
+        "text": "Go package cmd/desk · 8 URLs · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 108.7,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:cmd/desk",
+          "text": "cmd/desk",
+          "x": 314.9,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M367.1 58V84",
+      "boxes": [
+        {
+          "part": "file:cmd/desk/admin.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "admin.go",
+          "text": "/admin +1"
+        },
+        {
+          "part": "file:cmd/desk/main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "6 URLs in 3 files"
+        },
+        {
+          "part": "file:cmd/desk/tools.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "tools.go",
+          "text": "GET /loans/members/{id}"
+        },
+        {
+          "part": "dir:internal",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 84,
+          "width": 456,
+          "height": 228,
+          "look": "frame",
+          "name": "internal/",
+          "text": "3 tables"
+        },
+        {
+          "part": "file:internal/store/db.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "store/db.go",
+          "text": "reads members"
+        },
+        {
+          "part": "file:internal/store/tools.sql.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 165,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "store/tools.sql.go",
+          "text": "reads and writes 2 tables"
+        },
+        {
+          "part": "file:internal/pages/pages.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 201,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "pages/pages.go"
+        },
+        {
+          "part": "file:internal/stock/stock.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 237,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "stock/stock.go",
+          "text": "writes loans"
+        },
+        {
+          "part": "static-folder:web/static",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 333,
+          "width": 456,
+          "height": 30,
+          "look": "small",
+          "name": "web/static/",
+          "text": "2 files"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/desk/admin.go",
+          "to": "file:internal/store/db.go",
+          "removed": false,
+          "path": "M408 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 483,
+            "y": 161
+          }
+        },
+        {
+          "from": "file:cmd/desk/admin.go",
+          "to": "file:internal/store/tools.sql.go",
+          "removed": false,
+          "path": "M396 159L396 172Q396 180 404 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "dir:internal",
+          "removed": false,
+          "path": "M408 204L545 204",
+          "arrow": {
+            "x": 552,
+            "y": 204,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "file:cmd/desk/admin.go",
+          "removed": false,
+          "path": "M264 189L264 166",
+          "arrow": {
+            "x": 264,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "runs",
+            "x": 272,
+            "y": 178
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "file:cmd/desk/tools.go",
+          "removed": false,
+          "path": "M264 219L264 242",
+          "arrow": {
+            "x": 264,
+            "y": 249,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 272,
+            "y": 238
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "file:internal/pages/pages.go",
+          "removed": false,
+          "path": "M396 219L396 224Q396 228 400 228L414 228Q420 228 420 222L420 222Q420 216 426 216L581 216",
+          "arrow": {
+            "x": 588,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "go-package:internal/paths",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "go-package:internal/stock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "static-folder:web/static",
+          "removed": false,
+          "path": "M384 219L384 232Q384 240 392 240L460 240Q468 240 468 248L468 340Q468 348 476 348L545 348",
+          "arrow": {
+            "x": 552,
+            "y": 348,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "dir:internal",
+          "removed": false,
+          "path": "M372 279L372 316Q372 324 380 324L558 324Q564 324 564 318L564 319",
+          "arrow": {
+            "x": 564,
+            "y": 312,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/pages/pages.go",
+          "removed": false,
+          "path": "M408 264L414 264Q420 264 420 258L420 224Q420 216 428 216L581 216",
+          "arrow": {
+            "x": 588,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/stock/stock.go",
+          "removed": false,
+          "path": "M396 279L396 284Q396 288 400 288L568 288Q576 288 576 280L576 258Q576 252 582 252L581 252",
+          "arrow": {
+            "x": 588,
+            "y": 252,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/store/db.go",
+          "removed": false,
+          "path": "M120 264L114 264Q108 264 108 258L108 128Q108 120 116 120L596 120Q600 120 600 124L600 122",
+          "arrow": {
+            "x": 600,
+            "y": 129,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/store/tools.sql.go",
+          "removed": false,
+          "path": "M384 279L384 292Q384 300 392 300L520 300Q528 300 528 292L528 188Q528 180 536 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "go-package:internal/views",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "rows": [
+        {
+          "part": "dir:internal",
+          "text": "+4 more",
+          "more": true,
+          "x": 588,
+          "y": 276,
+          "width": 384
+        }
+      ],
+      "request": {
+        "part": "file:cmd/desk/main.go",
+        "path": "M12 204L113 204",
+        "arrow": {
+          "x": 120,
+          "y": 204,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 195
+        }
+      }
+    },
+    {
+      "open": "go-package:cmd/kiosk",
+      "width": 552,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 444,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 396,
+        "height": 28,
+        "text": "Go package cmd/kiosk · 3 URLs · 4 tables · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 146.8,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:cmd/kiosk",
+          "text": "cmd/kiosk",
+          "x": 353,
+          "y": 24,
+          "width": 112.2,
+          "height": 34
+        }
+      ],
+      "contains": "M409.1 58V84",
+      "boxes": [
+        {
+          "part": "file:cmd/kiosk/main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "3 URLs · reads and writes 4 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/kiosk/main.go",
+          "to": "go-package:internal/models",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "file:cmd/kiosk/main.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:cmd/status",
+      "width": 924,
+      "height": 240,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 384,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 328,
+        "height": 28,
+        "text": "Go package cmd/status · 2 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 112.9,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:cmd/status",
+          "text": "cmd/status",
+          "x": 319.1,
+          "y": 24,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M379.1 58V84",
+      "boxes": [
+        {
+          "part": "file:cmd/status/main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "/status/bell +1"
+        },
+        {
+          "part": "dir:internal",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 84,
+          "width": 324,
+          "height": 132,
+          "look": "frame",
+          "name": "internal/",
+          "text": "2 of 11 used here"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "clock/clock.go"
+        },
+        {
+          "part": "file:internal/notify/notify.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "notify/notify.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/status/main.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M432 144L605 144",
+          "arrow": {
+            "x": 612,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/status/main.go",
+          "to": "file:internal/notify/notify.go",
+          "removed": false,
+          "path": "M420 159L420 172Q420 180 428 180L605 180",
+          "arrow": {
+            "x": 612,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:cmd/status/main.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/clock",
+      "width": 912,
+      "height": 408,
+      "rowCount": 1,
+      "frame": {
+        "x": 540,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 564,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/clock · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 535.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/clock",
+          "text": "internal/clock",
+          "x": 741.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M817.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 132,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "2 of 6 use it"
+        },
+        {
+          "part": "file:cmd/board/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "board/main.go",
+          "text": "/api/news +2"
+        },
+        {
+          "part": "file:cmd/status/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "status/main.go",
+          "text": "/status/bell +1"
+        },
+        {
+          "part": "go-package:internal/stock",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 288,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/stock/",
+          "text": "1 of 1 use it"
+        },
+        {
+          "part": "file:internal/stock/stock.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 333,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "stock.go",
+          "text": "writes loans"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "clock.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/board/main.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M396 192L448 192Q456 192 456 184L456 152Q456 144 464 144L569 144",
+          "arrow": {
+            "x": 576,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/status/main.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M396 228L580 228Q588 228 588 220L588 166",
+          "arrow": {
+            "x": 588,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/stock/stock.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M396 348L592 348Q600 348 600 340L600 166",
+          "arrow": {
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/models",
+      "width": 1032,
+      "height": 252,
+      "rowCount": 1,
+      "frame": {
+        "x": 660,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 684,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/models · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 651.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/models",
+          "text": "internal/models",
+          "x": 857.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M937.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 468,
+          "height": 96,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "1 of 6 use it"
+        },
+        {
+          "part": "file:cmd/kiosk/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "kiosk/main.go",
+          "text": "3 URLs · reads and writes 4 tables"
+        },
+        {
+          "part": "file:internal/models/models.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 696,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "models.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:cmd",
+          "to": "go-package:internal/models",
+          "removed": false,
+          "path": "M552 180L653 180",
+          "arrow": {
+            "x": 660,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/kiosk/main.go",
+          "to": "go-package:internal/models",
+          "removed": false,
+          "path": "M504 177L504 172Q504 168 508 168L653 168",
+          "arrow": {
+            "x": 660,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/notify",
+      "width": 912,
+      "height": 372,
+      "rowCount": 1,
+      "frame": {
+        "x": 540,
+        "y": 84,
+        "width": 348,
+        "height": 228,
+        "heightNow": 228
+      },
+      "head": {
+        "x": 564,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/notify · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 531.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/notify",
+          "text": "internal/notify",
+          "x": 737.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M817.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "1 of 6 use it"
+        },
+        {
+          "part": "file:cmd/status/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "status/main.go",
+          "text": "/status/bell +1"
+        },
+        {
+          "part": "go-package:internal/stock",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 252,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/stock/",
+          "text": "1 of 1 use it"
+        },
+        {
+          "part": "file:internal/stock/stock.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 297,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "stock.go",
+          "text": "writes loans"
+        },
+        {
+          "part": "file:internal/notify/notify.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "notify.go"
+        },
+        {
+          "part": "go-package:internal/notify/mocknotify",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 192,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "mocknotify/"
+        },
+        {
+          "part": "file:internal/notify/mocknotify/mock.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 237,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "mock.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/status/main.go",
+          "to": "file:internal/notify/notify.go",
+          "removed": false,
+          "path": "M396 192L448 192Q456 192 456 184L456 152Q456 144 464 144L569 144",
+          "arrow": {
+            "x": 576,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/stock/stock.go",
+          "to": "file:internal/notify/notify.go",
+          "removed": false,
+          "path": "M396 312L448 312Q456 312 456 304L456 152Q456 144 464 144L569 144",
+          "arrow": {
+            "x": 576,
+            "y": 144,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/notify/mocknotify",
+      "width": 540,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 432,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 380,
+        "height": 28,
+        "text": "Go package internal/notify/mocknotify · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 74.5,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/notify/mocknotify",
+          "text": "internal/notify/mocknotify",
+          "x": 280.7,
+          "y": 24,
+          "width": 244.8,
+          "height": 34
+        }
+      ],
+      "contains": "M403.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/notify/mocknotify/mock.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "mock.go"
+        }
+      ],
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/pages",
+      "width": 960,
+      "height": 288,
+      "rowCount": 1,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/pages · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 583.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/pages",
+          "text": "internal/pages",
+          "x": 789.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M865.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 396,
+          "height": 132,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "2 of 6 use it"
+        },
+        {
+          "part": "file:cmd/desk/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/main.go",
+          "text": "6 URLs in 3 files"
+        },
+        {
+          "part": "file:cmd/desk/tools.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/tools.go",
+          "text": "GET /loans/members/{id}"
+        },
+        {
+          "part": "file:internal/pages/pages.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "pages.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "file:internal/pages/pages.go",
+          "removed": false,
+          "path": "M444 192L496 192Q504 192 504 184L504 152Q504 144 512 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/pages/pages.go",
+          "removed": false,
+          "path": "M444 228L628 228Q636 228 636 220L636 166",
+          "arrow": {
+            "x": 636,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/paths",
+      "width": 912,
+      "height": 252,
+      "rowCount": 1,
+      "frame": {
+        "x": 540,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 564,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/paths · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 535.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/paths",
+          "text": "internal/paths",
+          "x": 741.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M817.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "1 of 6 use it"
+        },
+        {
+          "part": "file:cmd/desk/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "desk/main.go",
+          "text": "6 URLs in 3 files"
+        },
+        {
+          "part": "file:internal/paths/paths.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "paths.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:cmd",
+          "to": "go-package:internal/paths",
+          "removed": false,
+          "path": "M432 180L533 180",
+          "arrow": {
+            "x": 540,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "go-package:internal/paths",
+          "removed": false,
+          "path": "M384 177L384 172Q384 168 388 168L533 168",
+          "arrow": {
+            "x": 540,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/stock",
+      "width": 1500,
+      "height": 324,
+      "rowCount": 1,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 408,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 360,
+        "height": 28,
+        "text": "Go package internal/stock · 1 table · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 613.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/stock",
+          "text": "internal/stock",
+          "x": 819.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M895.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 396,
+          "height": 132,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "2 of 6 use it"
+        },
+        {
+          "part": "file:cmd/desk/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/main.go",
+          "text": "6 URLs in 3 files"
+        },
+        {
+          "part": "file:cmd/desk/tools.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/tools.go",
+          "text": "GET /loans/members/{id}"
+        },
+        {
+          "part": "file:internal/stock/stock.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "stock.go",
+          "text": "writes loans"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1104,
+          "y": 84,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/clock/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "clock.go"
+        },
+        {
+          "part": "go-package:internal/notify",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1104,
+          "y": 204,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/notify/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "file:internal/notify/notify.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 249,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "notify.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:cmd",
+          "to": "go-package:internal/stock",
+          "removed": false,
+          "path": "M480 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "go-package:internal/stock",
+          "removed": false,
+          "path": "M432 177L432 172Q432 168 436 168L581 168",
+          "arrow": {
+            "x": 588,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/stock/stock.go",
+          "removed": false,
+          "path": "M444 228L628 228Q636 228 636 220L636 166",
+          "arrow": {
+            "x": 636,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 525,
+            "y": 219
+          }
+        },
+        {
+          "from": "file:internal/stock/stock.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M960 144L1133 144",
+          "arrow": {
+            "x": 1140,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/stock/stock.go",
+          "to": "file:internal/notify/notify.go",
+          "removed": false,
+          "path": "M948 159L948 256Q948 264 956 264L1133 264",
+          "arrow": {
+            "x": 1140,
+            "y": 264,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/store",
+      "width": 1032,
+      "height": 324,
+      "rowCount": 1,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 420,
+        "height": 144,
+        "heightNow": 144
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 372,
+        "height": 28,
+        "text": "Go package internal/store · 3 tables · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 619.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/store",
+          "text": "internal/store",
+          "x": 825.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M901.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 396,
+          "height": 168,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "3 of 6 use it"
+        },
+        {
+          "part": "file:cmd/desk/admin.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/admin.go",
+          "text": "/admin +1"
+        },
+        {
+          "part": "file:cmd/desk/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/main.go",
+          "text": "6 URLs in 3 files"
+        },
+        {
+          "part": "file:cmd/desk/tools.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/tools.go",
+          "text": "GET /loans/members/{id}"
+        },
+        {
+          "part": "file:internal/store/db.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "db.go",
+          "text": "reads members"
+        },
+        {
+          "part": "file:internal/store/tools.sql.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 165,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "tools.sql.go",
+          "text": "reads and writes 2 tables"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:cmd",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M480 216L581 216",
+          "arrow": {
+            "x": 588,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/admin.go",
+          "to": "file:internal/store/db.go",
+          "removed": false,
+          "path": "M444 192L604 192Q612 192 612 184L612 150Q612 144 618 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 513,
+            "y": 209
+          }
+        },
+        {
+          "from": "file:cmd/desk/admin.go",
+          "to": "file:internal/store/tools.sql.go",
+          "removed": false,
+          "path": "M432 177L432 172Q432 168 436 168L450 168Q456 168 456 174L456 174Q456 180 462 180L617 180",
+          "arrow": {
+            "x": 624,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/main.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M444 228L450 228Q456 228 456 222L456 222Q456 216 462 216L581 216",
+          "arrow": {
+            "x": 588,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/store/db.go",
+          "removed": false,
+          "path": "M444 264L604 264Q612 264 612 256L612 150Q612 144 618 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "file:internal/store/tools.sql.go",
+          "removed": false,
+          "path": "M432 279L432 284Q432 288 436 288L628 288Q636 288 636 280L636 202",
+          "arrow": {
+            "x": 636,
+            "y": 195,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/views",
+      "width": 960,
+      "height": 252,
+      "rowCount": 1,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 348,
+        "height": 144,
+        "heightNow": 144
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/views · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-workshop",
+          "x": 583.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/views",
+          "text": "internal/views",
+          "x": 789.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M865.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:cmd",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 396,
+          "height": 96,
+          "look": "frame",
+          "name": "cmd/",
+          "text": "1 of 6 use it"
+        },
+        {
+          "part": "file:cmd/desk/tools.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "desk/tools.go",
+          "text": "GET /loans/members/{id}"
+        },
+        {
+          "part": "file:internal/views/frame_templ.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "frame_templ.go"
+        },
+        {
+          "part": "file:internal/views/member_templ.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 165,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "member_templ.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:cmd",
+          "to": "go-package:internal/views",
+          "removed": false,
+          "path": "M480 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:cmd/desk/tools.go",
+          "to": "go-package:internal/views",
+          "removed": false,
+          "path": "M444 192L581 192",
+          "arrow": {
+            "x": 588,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

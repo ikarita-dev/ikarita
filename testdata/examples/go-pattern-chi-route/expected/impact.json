@@ -55,5 +55,121 @@
         ]
       }
     ]
+  },
+  {
+    "open": "go-package:admin",
+    "selected": [
+      {
+        "part": "file:admin/admin.go",
+        "boxes": [
+          {
+            "part": "file:api/router.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/router.go",
+            "to": "file:admin/admin.go",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "file:api/router.go",
+        "boxes": [
+          {
+            "part": "file:admin/admin.go",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/router.go",
+            "to": "file:admin/admin.go",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:api/router.go",
+            "to": "go-package:admin",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:admin",
+        "boxes": [
+          {
+            "part": "file:api/router.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/router.go",
+            "to": "file:admin/admin.go",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:api/router.go",
+            "to": "go-package:admin",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:api",
+    "selected": [
+      {
+        "part": "file:api/router.go",
+        "boxes": [
+          {
+            "part": "go-package:admin",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/router.go",
+            "to": "go-package:admin",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:admin",
+        "boxes": [
+          {
+            "part": "file:api/router.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/router.go",
+            "to": "go-package:admin",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:api",
+        "boxes": [
+          {
+            "part": "go-package:admin",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:api/router.go",
+            "to": "go-package:admin",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
   }
 ]

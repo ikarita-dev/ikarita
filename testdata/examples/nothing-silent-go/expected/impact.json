@@ -28,5 +28,20 @@
         "lines": []
       }
     ]
+  },
+  {
+    "open": "go-package:api/cmd/desk",
+    "selected": [
+      {
+        "part": "file:api/cmd/desk/main.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:api/cmd/desk",
+        "boxes": [],
+        "lines": []
+      }
+    ]
   }
 ]

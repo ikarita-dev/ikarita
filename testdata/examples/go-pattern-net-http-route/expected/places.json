@@ -169,6 +169,146 @@
         "captions": [],
         "summary": "9 URLs in 2 files"
       }
+    },
+    {
+      "open": "go-package:admin",
+      "width": 456,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package admin · 6 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-net-http-route",
+          "x": 91,
+          "y": 24,
+          "width": 219,
+          "height": 34
+        },
+        {
+          "name": "go-package:admin",
+          "text": "admin",
+          "x": 344,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M384.5 58V84",
+      "boxes": [
+        {
+          "part": "file:admin/admin.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "admin.go",
+          "text": "/ping +5"
+        }
+      ],
+      "lines": [],
+      "request": {
+        "part": "file:admin/admin.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:api",
+      "width": 432,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "Go package api · 3 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-net-http-route",
+          "x": 83.5,
+          "y": 24,
+          "width": 219,
+          "height": 34
+        },
+        {
+          "name": "go-package:api",
+          "text": "api",
+          "x": 336.5,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M372.5 58V84",
+      "boxes": [
+        {
+          "part": "file:api/api.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "api.go",
+          "text": "/static/ +2"
+        }
+      ],
+      "lines": [],
+      "request": {
+        "part": "file:api/api.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     }
   ],
   "compared": null

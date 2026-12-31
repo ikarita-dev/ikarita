@@ -140,5 +140,78 @@
         ]
       }
     ]
+  },
+  {
+    "open": "go-package:.",
+    "selected": [
+      {
+        "part": "file:folders.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "file:main.go",
+        "boxes": [
+          {
+            "part": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:main.go",
+            "to": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "go-package:.",
+        "boxes": [
+          {
+            "part": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:main.go",
+            "to": "static-folder:static",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "static-folder:static",
+        "boxes": [
+          {
+            "part": "file:main.go",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:main.go",
+            "to": "static-folder:static",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "go-package:assets/docs",
+    "selected": [
+      {
+        "part": "file:assets/docs/docs.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:assets/docs",
+        "boxes": [],
+        "lines": []
+      }
+    ]
   }
 ]

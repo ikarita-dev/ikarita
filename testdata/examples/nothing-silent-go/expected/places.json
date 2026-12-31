@@ -153,6 +153,84 @@
         "captions": [],
         "summary": "3 URLs in 1 file · a request can reach 1 table"
       }
+    },
+    {
+      "open": "go-package:api/cmd/desk",
+      "width": 576,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 468,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 387,
+        "height": 28,
+        "text": "Go package cmd/desk · 3 URLs · 1 table · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "nothing-silent-go",
+          "x": 117.5,
+          "y": 24,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "go-module:api",
+          "text": "api",
+          "x": 308.1,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "go-package:api/cmd/desk",
+          "text": "cmd/desk",
+          "x": 414.1,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M466.3 58V84",
+      "boxes": [
+        {
+          "part": "file:api/cmd/desk/main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "/beds +2 · reads beds"
+        }
+      ],
+      "lines": [],
+      "request": {
+        "part": "file:api/cmd/desk/main.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     }
   ],
   "compared": null

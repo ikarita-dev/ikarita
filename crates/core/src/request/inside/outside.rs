@@ -48,6 +48,9 @@ struct Group {
     first: bool,
     /// True when a file of the routes in the open folder runs its code.
     runs: bool,
+    /// True when a file of this folder has a box of its own: a frame of the
+    /// folder would not hold it.
+    is_closed: bool,
 }
 
 impl Files<'_> {
@@ -60,6 +63,7 @@ impl Files<'_> {
             let mut chain = self.index.chains[at].iter().rev();
             chain.find_map(|at| rows.iter().position(|row| row == at))
         };
+        let ways = self.ways_in();
         let mut groups: BTreeMap<usize, Group> = BTreeMap::new();
         for own in self.uses() {
             let (from, to) = (self.own.contains(&own.from), self.own.contains(&own.to));
@@ -73,7 +77,10 @@ impl Files<'_> {
                 continue;
             }
             let mut group = self.group(other);
-            if self.joins && to && self.names_urls(other).is_some() && !self.is_folder(other) {
+            // A Go file with routes can also use a package that answers none.
+            let is_way = !self.is_go() || ways.contains(&other);
+            let has_urls = || self.names_urls(other).is_some();
+            if self.joins && to && is_way && has_urls() && !self.is_folder(other) {
                 // The file of the routes is where the request comes in, also
                 // when the folder uses the settings beside it.
                 group = other;
@@ -91,7 +98,12 @@ impl Files<'_> {
                 group.used.entry(other).or_default().insert(by);
             }
         }
-        for at in self.ways_in() {
+        for at in ways {
+            if self.is_go()
+                && let Some(folder) = groups.get_mut(&self.group(at))
+            {
+                folder.is_closed = true;
+            }
             let group = groups.entry(at).or_default();
             group.first = true;
             group.callers.insert(at);
@@ -257,7 +269,7 @@ impl Files<'_> {
         {
             return self.small(only, self.path(only), self.does_outside(only));
         }
-        if is_left && (all > CALLERS || group.first) || *room == 0 {
+        if is_left && (all > CALLERS || group.first) || *room == 0 || group.is_closed {
             item.text = Some(match (all, is_left) {
                 (many, true) => files_use_it(many),
                 (many, false) => format!("{} used here", count(many, "file", "files")),

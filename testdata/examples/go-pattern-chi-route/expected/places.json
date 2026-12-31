@@ -169,6 +169,220 @@
         "captions": [],
         "summary": "16 URLs in 2 files"
       }
+    },
+    {
+      "open": "go-package:admin",
+      "width": 852,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 480,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 504,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package admin · 12 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-chi-route",
+          "x": 506.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "go-package:admin",
+          "text": "admin",
+          "x": 720.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M761 58V84",
+      "boxes": [
+        {
+          "part": "file:api/router.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "api/router.go",
+          "text": "12 URLs in 2 files"
+        },
+        {
+          "part": "file:admin/admin.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "admin.go",
+          "text": "/admin/cache +11"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:api/router.go",
+          "to": "file:admin/admin.go",
+          "removed": false,
+          "path": "M372 144L509 144",
+          "arrow": {
+            "x": 516,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 429,
+            "y": 135
+          }
+        },
+        {
+          "from": "file:api/router.go",
+          "to": "go-package:admin",
+          "removed": false,
+          "path": "M360 129L360 124Q360 120 364 120L473 120",
+          "arrow": {
+            "x": 480,
+            "y": 120,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "file:api/router.go",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:api",
+      "width": 888,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 420,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "Go package api · 4 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-pattern-chi-route",
+          "x": 151,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "go-package:api",
+          "text": "api",
+          "x": 365,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        }
+      ],
+      "contains": "M401 58V84",
+      "boxes": [
+        {
+          "part": "file:api/router.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "router.go",
+          "text": "/orders +3 · 12 URLs in 2 files"
+        },
+        {
+          "part": "go-package:admin",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "admin/",
+          "text": "12 URLs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:api/router.go",
+          "to": "go-package:admin",
+          "removed": false,
+          "path": "M468 144L616 144Q624 144 624 136L624 118",
+          "arrow": {
+            "x": 624,
+            "y": 111,
+            "direction": "up"
+          },
+          "word": {
+            "text": "runs",
+            "x": 531,
+            "y": 135
+          }
+        }
+      ],
+      "request": {
+        "part": "file:api/router.go",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     }
   ],
   "compared": null

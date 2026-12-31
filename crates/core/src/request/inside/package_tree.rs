@@ -28,6 +28,10 @@ pub(super) fn grow(parts: &mut Vec<Part>) {
         })
         .collect();
     let own: BTreeSet<&str> = packages.iter().map(|(path, _)| path.as_str()).collect();
+    let names = parts.iter().filter(|part| part.name.is_go_package());
+    let names: BTreeMap<String, StableName> = names
+        .map(|part| (part.name.key().to_owned(), part.name.clone()))
+        .collect();
     // What is directly in each folder: a folder with one thing in it is no
     // box, as in the list.
     let mut holds: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
@@ -47,7 +51,7 @@ pub(super) fn grow(parts: &mut Vec<Part>) {
             .rev()
             .find(|path| is_box(path))
             .map(|path| match own.contains(path) {
-                true => StableName::from_text(&format!("go-package:{path}")),
+                true => names[path].clone(),
                 false => folder(path),
             })
     };

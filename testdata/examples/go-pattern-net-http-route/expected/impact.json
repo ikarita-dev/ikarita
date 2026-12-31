@@ -55,5 +55,35 @@
         ]
       }
     ]
+  },
+  {
+    "open": "go-package:admin",
+    "selected": [
+      {
+        "part": "file:admin/admin.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:admin",
+        "boxes": [],
+        "lines": []
+      }
+    ]
+  },
+  {
+    "open": "go-package:api",
+    "selected": [
+      {
+        "part": "file:api/api.go",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "go-package:api",
+        "boxes": [],
+        "lines": []
+      }
+    ]
   }
 ]
