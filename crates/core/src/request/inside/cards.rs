@@ -54,7 +54,8 @@ impl Files<'_> {
     fn end(&self, at: usize, drawn: &Drawn, is_row: bool) -> Option<&StableName> {
         let is_own = self.own.contains(&at);
         if is_own && is_row {
-            let mut near = self.index.chains[at].iter().rev();
+            let near = self.index.chains[at].iter().rev();
+            let mut near = near.take_while(|own| self.own.contains(own));
             let closed = near.find_map(|&own| {
                 let name = self.index.name(own);
                 let is_frame = drawn.get(name)?;
@@ -75,6 +76,13 @@ impl Files<'_> {
             if let Some(&app) = app.filter(|app| **app != self.app) {
                 return Some(self.index.name(app));
             }
+        }
+        // A file of a Go package is no part of the map data, so its package has
+        // the card. A file with a box keeps the lines of its box.
+        if self.is_go() && self.file(at).is_some() && !drawn.contains_key(self.index.name(at)) {
+            let mut near = chain.iter().rev();
+            let package = near.find(|&&own| self.index.name(own).is_go_package());
+            return package.map(|&own| self.index.name(own));
         }
         (!self.index.is_folder(at) && at != self.app).then(|| self.index.name(at))
     }

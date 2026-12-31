@@ -97,7 +97,7 @@ impl Files<'_> {
         file.filter(|_| self.is_inline(at)).unwrap_or(at)
     }
 
-    fn file(&self, at: usize) -> Option<&str> {
+    pub(super) fn file(&self, at: usize) -> Option<&str> {
         self.has_code(at).then(|| self.part(at).code.path.as_str())
     }
 

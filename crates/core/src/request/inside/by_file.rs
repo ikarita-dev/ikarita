@@ -41,6 +41,10 @@ pub(crate) fn package_levels(
             // The folders between the App and the package are no levels
             // of the page.
             let steps = holders(now, part);
+            let others = [level.in_full.as_deref_mut(), level.in_change.as_deref_mut()];
+            for own in others.into_iter().flatten() {
+                own.path.retain(|own| steps.contains(own));
+            }
             level.path.retain(|own| steps.contains(own));
             level
         })

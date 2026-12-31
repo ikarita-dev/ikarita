@@ -18,7 +18,7 @@ The description file:
 
 > Keeps each relation of the files of an open folder that its picture does not draw, so the card names it and Impact counts it.
 
-Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit 07e99ea.
+Written by claude-code/claude-opus-5-6 on 2026-12-28, for commit 07e99ea. The code changed after this text.
 
 The doc comment:
 
