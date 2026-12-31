@@ -257,4 +257,11 @@ func health(w http.ResponseWriter, r *http.Request) {}
     ];
     let (own, _) = facts(&own);
     assert_eq!((own.starts.len(), own.helpers.len()), (2, 0));
+    // A program that measures itself is no helper of the tests.
+    let own = main.replace(
+        "import \"net/http\"",
+        "import (\n\t\"net/http\"\n\t\"testing\"\n)",
+    );
+    let (own, _) = facts(&[("main.go", own.as_str())]);
+    assert_eq!((own.starts.len(), own.helpers.len()), (1, 0));
 }

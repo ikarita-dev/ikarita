@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T15:06:17+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:34:46+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -154,6 +154,40 @@ so the picture starts there:
 `crates/` (it is no code of one app, and its boxes are the crates), and a library
 that no request passes.
 
+# Go
+
+A package of a Go module has this picture, with the rules for joined lines
+(D1175), when the module has the picture of [33e](/spec/33e-request-map-go.md)
+(D1180). A package is one part of the map, but the reader of the map asks about
+its files. So the picture has a row for each file of the package, and the map
+data has no new part: the card of a file is the one of a file, and the card of
+the package names packages.
+
+- **The way in is at the left, or a row.** The file with the routes is first. When
+  it answers in other files, it says `12 URLs in 5 files`, and each other file
+  says `answers 2 URLs`.
+- **The packages in the package** are rows below its files, one row for each.
+- **The packages outside are in a box for each folder at the top**: `modules/`,
+  `83 packages used here`. The number is what this package uses, and not what the
+  folder has. A closed folder says what it has: `has 7 files`, `has 2 URLs`.
+  When all files of a folder are used, the box says `1 of 1 used here`.
+- **Many packages that use this one** are rows of their folder, and one box for
+  the others: `internal/`, `5 more packages use it`.
+- **The files that ask a database come first** at the right, one for each
+  database, and each database that the package reaches has its box. A file whose
+  own package opens the driver says `package asks SQLite` (D1181): an import in Go
+  is for the package, and another file of it can have it.
+- **A package that only helps the tests** is a closed row, and what only it uses is
+  not in the picture (D1182, [33e](/spec/33e-request-map-go.md)).
+- **When the map does not read the routes of a file**, the file and the head say
+  `URLs are not read` (D1183). When it reads some of them, the head says
+  `3 URLs, some can be missing`.
+- **A word stands only beside its own line** (D1184). When there is no such place,
+  the line has no word, and the card has the relation.
+
+**What keeps the old picture:** a Go module with no route that the map reads,
+and a folder that only holds packages.
+
 # A full folder
 
 A person who opens a folder with 81 files finds the rows of the first picture
@@ -284,7 +318,7 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 
 # What the first version does not do yet
 
-- The other stacks: Go, Laravel, Python (Django, FastAPI) and plain
+- The other stacks: Laravel, Python (Django, FastAPI) and plain
   TypeScript, in this order. Sinatra and other Ruby programs keep the old
   picture too.
 - The file of the routes of a CakePHP plugin (`plugins/Admin/config/routes.php`)
@@ -295,6 +329,10 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 - A file of a Rust app that has only `diesel::prelude::*`, in an app with
   `diesel-async`, does not say that it asks the database: a file of models has
   the same line and asks nothing.
+- In a Go app, the line `request` can go around the rows when the file with the
+  routes is not the first row, lines cross in a package with many files that use
+  each other, and the lines to three databases are near each other.
+- CakePHP and Rust do not have the words `has 7 files` and `used here` yet.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
@@ -315,6 +353,10 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   the crates, and the errors in the first picture.
 - The browser for Rust: a click on each box of each picture of five examples, in
   Structure and in Impact, stops no page.
+- The examples for Go: a package that reaches three databases, a router type of
+  the app, a helper of the tests, and a package that 20 others use.
+- The browser for Go: the databases in the three views, the words for the routes
+  that are not read, and a click on each box of each picture of two examples.
 - All examples of all stacks: each end of each line has a box or a name.
-- The examples of a Next.js app, of a Rails app, of the CakePHP apps and of the
-  Rust apps have the new places.
+- The examples of a Next.js app, of a Rails app, of the CakePHP apps, of the
+  Rust apps and of the Go apps have the new places.

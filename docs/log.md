@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- On `feat/inside-go`: an open package of a Go app shows its files and tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1180 to D1184). A package that only helps the tests gives no address, and the map names the files with routes that it does not read. A file that a part names stays in it, also when the reader of another language leaves its folder out (D1185). Nothing is published.
 - The release `0.1.0-alpha.63` is published at 16:57 (run 52924239777, the tag on 3266a2405): an open folder of a CakePHP app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1175, D1176). The CI of `development` (run 52902398300) was green after one new try, and the one of `main` (run 52912453008) at the first try.
 - The owner started the work again. His order: the inside of a folder for CakePHP, Rust, Go, Laravel, and Python last. Then he evaluates the work, and after that come the mockup (I49) and Flask (I50).
 - On `feat/inside-rust`: an open folder of a Rust app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1177 to D1179). A click on some boxes beside a folder stopped the page in this work; a test now clicks each box of five Rust examples, and another test looks at each line of each example of all stacks. Nothing is published.

@@ -1,6 +1,6 @@
 //! The path of a request in small Go programs (33e).
 
-use ikarita_model::{Folder, PartFact, Place, StableName, TableAccess};
+use ikarita_model::{Folder, Output, PartFact, Place, StableName, TableAccess};
 
 use super::*;
 use crate::kinds::GO_PACKAGE;
@@ -33,13 +33,17 @@ fn facts(files: &[(&str, &str)]) -> (RequestFacts, Vec<ReadPackage>) {
             continue;
         }
         let folder = Folder::new(folder).expect("the folder is valid");
+        let mut part = PartFact::new(
+            StableName::of_go_package(&folder),
+            &GO_PACKAGE,
+            ".",
+            Place::file(path),
+        );
+        if text.contains("package main\n") {
+            part.outputs = vec![Output::Binary];
+        }
         packages.push(ReadPackage {
-            part: PartFact::new(
-                StableName::of_go_package(&folder),
-                &GO_PACKAGE,
-                ".",
-                Place::file(path),
-            ),
+            part,
             import_path,
             content: vec![content],
             broken: Vec::new(),

@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the reader boundary"
 description: "Specifies what a reader is, what it receives and gives back, its errors, the rules that each reader obeys, the outside commands, and the patterns."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-28T02:10:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:34:46+09:00" }
 ---
 
 This file specifies the boundary between the readers and the core: what a
@@ -147,6 +147,7 @@ Facts          { parts: [PartFact], uses: [UsesFact],
                  folderWords: [FolderWord],                           // 0.1.0-alpha.13 (27b, D431)
                  inside: [StableName],                                // 0.1.0-alpha.13 (27a, D440)
                  localCalls: [LocalCallFact], listens: [ListenFact], // 0.1.0-alpha.13 (27c, D441)
+                 unreadRoutes: [Path], testHelpers: [StableName],     // 0.1.0-alpha.65 (33e, D1182, D1183): files with a route that is not read, parts that only help the tests
                  reads: [ReadFact] }                                  // the paths that the code reads (28a, D541)
 FolderWord     { folder: Path, word: string }  // the word of a known folder of an App of hosts (27b)
 LocalCallFact  { from: StableName, port: u16, address: string, variable: string?, place: Place }  // a local address (27c)

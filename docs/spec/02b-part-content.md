@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the content of a part"
 description: "Specifies the entry points and pages, the descriptions and the first sentence, the relation \"uses\", what the map did not look for, and the files of a part."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T02:12:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:34:46+09:00" }
 ---
 
 This file is the second of five files on the model of ikarita v0. It
@@ -312,7 +312,8 @@ The core computes `files`. A reader gives only three facts for it (see
    - the files in `notOwned`: the files of tests, examples, benchmarks,
      build scripts and copies of published crates (D35; for the copies,
      see [The Rust reader](/spec/04a-rust-reader.md)), which each reader
-     lists;
+     lists. A file that the reader of another language gives to a part
+     stays in this part (D1185);
    - each file in a skipped path: a path with a folder of the list of
      skipped folders in [The reader boundary](/spec/03a-reader-boundary.md)
      (`testdata`, `node_modules`, `target`, `vendor`, or a name that

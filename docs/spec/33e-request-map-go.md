@@ -4,7 +4,7 @@ title: "ikarita spec 33e — the path of a request in a Go app"
 description: "The facts of the Go reader for the picture of 33c: the routes of net/http, chi, Gin, Echo and gorilla/mux with their joined prefixes, the steps from a handler to each function, template and table, the rules to follow a call with no type checker, the tables of the migrations and of GORM, the example, the measures, the limits and the decisions."
 tags: [ikarita, spec, reader, go, work]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T09:19:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:34:46+09:00" }
 ---
 
 A Go app has a folder for each feature, as a Rust app. So its picture is the
@@ -26,6 +26,17 @@ steps and the table uses (D860). This file has only the rules of Go.
 
 The entry of a library is there only when a Go package imports it. A Go
 repository with none of these libraries keeps its map as it is.
+
+**A router type of the App** (D1183). An App can make its own type around a
+library: a struct with a router in a field, and methods with the names of the
+verbs. The reader does not follow these methods, so it does not know these
+routes. It names each file that calls such a method with a fixed path: the entry
+is `Go routes on a router type of the app`, and the pages say that addresses can
+be missing.
+
+**The helpers of the tests** (D1182). A package that is no test file but only
+helps the tests gives no route. It is such a package when it imports `testing`,
+is no program, and only such packages and files of tests use it. Without this rule, the server of a test gave its addresses to the App.
 
 # How the reader works
 
@@ -288,6 +299,10 @@ older patterns read the tree of a file again. The rule is at most 15 % more
 | D870 | A folder below a root package says what is in it |
 | D874 | The reason of a quiet box is never cut |
 | D875 | The addresses to check |
+| D1180 | An open package shows its files ([33i](/spec/33i-inside-a-folder.md)) |
+| D1181 | The database of a package |
+| D1182 | A package that only helps the tests gives no route |
+| D1183 | The files with routes that the reader does not read |
 
 # Related
 
