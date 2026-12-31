@@ -65,14 +65,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.62
+cargo install ikarita --locked --version 0.1.0-alpha.63
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.62
+cargo binstall ikarita@0.1.0-alpha.63
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -156,19 +156,17 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.61`
+## New since `0.1.0-alpha.62`
 
-**In the view Impact, a click on a box opens its card again.** Since `0.1.0-alpha.30`, many boxes opened no card in maps that show
-an open folder with the path of a request.
-
-**The helpers stand in two columns** in the first picture of a Rust, a Go or a Python app, when this makes the picture clearly
-larger. On a phone, it starts with the name of its first box.
+**In a CakePHP app, an open folder tells its part of the way.** At the left is who asks it, in the middle each file with its URLs and
+what it does, at the right only the files that it uses, and below them the tables. Before, it was a set of large boxes with lines
+that had no word. Next.js and Rails had this picture already.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.62`. Your descriptions stay.
+of the team needs `0.1.0-alpha.63`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in

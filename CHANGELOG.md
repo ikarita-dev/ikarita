@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:05:33+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T13:02:57+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,38 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.63`
+
+New since `0.1.0-alpha.62`: **in a CakePHP app, an open folder tells its part of the way.** Before, it was a set of large boxes, a
+database with no tables, and lines with no word. Next.js and Rails had this picture already, and now it has the facts of CakePHP.
+
+- **At the left is who asks the folder.** For the controllers, this is `config/routes.php` with its number of URLs, and the arrow
+  `request`. When you open `config/`, the arrow goes to `routes.php`.
+- **In the middle, each file says what it does,** for example `/carts/detail/* +24 · reads 4 tables`, or `table carts`. Click
+  `+5 more` to see the other files.
+- **At the right are only the files that the folder uses,** with the folders of templates that its controllers show, and below them
+  the tables and the services.
+- **In `Model/`, the tables come first.** `Table/` is open, and `Entity/` is one row with its number of files. An entity does not say
+  that it asks the database: only a file whose code opens a table or asks one says it. Its card still has the relation.
+- **Each picture of an app has the same number of tables,** or says `22 of 56 tables`. A class such as `BaseTable`, which only other
+  table classes extend, is no table. A table of a package that your code asks counts too.
+- **Lines that run together are one line with one word.** The card has each relation.
+
+**What it does not have yet.** The route file of a plugin, for example `plugins/Admin/config/routes.php`, has no box of its own: the
+arrow goes to the frame of the plugin. A repository that has only plugins keeps the simpler picture. In a folder with many files that
+ask each other, some lines still cross. Laravel, Symfony and the other frameworks keep the picture that they had.
+
+**The page of a CakePHP app is larger,** because each open folder now says more: 10 %, 20 % and 37 % in three public apps.
+
+**A chosen box is no longer a little under its card.** This could happen, in each language, when the click gave the note above the
+picture a second line.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. No page of the map changes. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the
+team needs `0.1.0-alpha.63`. Your descriptions stay.
 
 ## `0.1.0-alpha.62`
 
