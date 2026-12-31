@@ -4,14 +4,14 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{FactKind, Map, Relation, Role, StableName};
+use ikarita_model::{FactKind, Found, Map, Relation, Role, StableName};
 
 use super::ends::find;
 use super::outside::{notes, service_word, sql_store, table_words};
 use super::{Flow, FlowBox, FlowPicture, folder_box};
 use crate::build::CoreMap;
 use crate::levels::{Band, Level, LevelLine, PictureBox, RelationKey};
-use crate::request::{Changed, LineLook, More, choose_rows};
+use crate::request::{Changed, LineLook, More, choose_rows, names_type};
 
 pub(super) type Pair = (StableName, StableName);
 
@@ -266,13 +266,16 @@ impl<'a> Maker<'a> {
         }
         let store = sql_store(&self.now.map, ends.keys());
         let store = store.as_ref();
+        let is_type = |found: &Found| names_type(&self.flow.types, found);
         for (end, pairs) in ends {
             let Some(part) = find(&self.now.map, &end).or_else(|| find(self.before?, &end)) else {
                 continue;
             };
             let caller = |pair: &&Pair| {
                 let own = boxes.iter().find(|item| item.part == pair.0)?;
-                (own.calls && !lines[*pair].removed).then(|| lines[*pair].behind.len())
+                let behind = lines[*pair].behind.iter();
+                let asks = behind.filter(|own| !own.found.iter().all(|own| is_type(own)));
+                Some(asks.count()).filter(|asks| own.calls && !lines[*pair].removed && *asks > 0)
             };
             let caller = pairs
                 .iter()

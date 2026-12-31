@@ -53,7 +53,7 @@ pub(crate) use repository::{is_group, with_repository};
 pub(crate) use shapes::{Rect, on_grid, text_width};
 pub(crate) use urls::{Declared, add_urls, paths_by_app, urls_of_files};
 pub use work::Work;
-pub(crate) use work::work;
+pub(crate) use work::{names_type, type_lines, work};
 
 /// What the picture of an App with a request has, besides the boxes and
 /// the lines of its level.

@@ -129,6 +129,8 @@ pub struct Flow {
     pub tables: usize,
     /// The number of all its tables.
     pub all_tables: usize,
+    /// The lines that only name a type of a library: they ask nothing.
+    pub(crate) types: BTreeSet<(String, Option<u32>)>,
     /// The words of a folder at the top that a request reaches.
     pub tops: BTreeMap<String, String>,
     /// The counts of the line at the bottom.

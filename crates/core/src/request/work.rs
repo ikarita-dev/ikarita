@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{FactKind, Map, Part, Relation, Role, StableName, TableAccess};
+use ikarita_model::{FactKind, Found, Map, Part, Relation, Role, StableName, TableAccess};
 
 use super::changed::More;
 use super::items::is_folder;
@@ -59,6 +59,19 @@ pub struct Work {
     pub requests: ways::Requests,
 }
 
+/// True when the code of this place only names a type or an error of a
+/// library: it asks nothing. `types` has these lines.
+pub(crate) fn names_type(types: &BTreeSet<(String, Option<u32>)>, found: &Found) -> bool {
+    let place = || (found.place.path.clone(), found.place.line);
+    found.fact == FactKind::Package && types.contains(&place())
+}
+
+/// The lines of these facts that only name a type.
+pub(crate) fn type_lines(facts: &ReaderFacts) -> BTreeSet<(String, Option<u32>)> {
+    let types = facts.facts.only_types.iter();
+    types.map(|own| (own.path.clone(), own.line)).collect()
+}
+
 /// The stacks that had the picture of 33i first: their pictures stay as they
 /// are.
 const FIRST_STACKS: [&str; 3] = ["Next.js app", "Rails app", "Rails engine"];
@@ -79,10 +92,10 @@ impl Work {
     pub(super) fn is_type(&self, own: &Relation) -> bool {
         !self.only_types.is_empty()
             && !own.found.is_empty()
-            && own.found.iter().all(|found| {
-                let place = (found.place.path.clone(), found.place.line);
-                found.fact == FactKind::Package && self.only_types.contains(&place)
-            })
+            && own
+                .found
+                .iter()
+                .all(|own| names_type(&self.only_types, own))
     }
 
     /// True when no request goes from one file to the other: the code only
@@ -102,8 +115,7 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
             own.insert(to.clone());
         }
     }
-    let types = all.iter().flat_map(|own| &own.facts.only_types);
-    found.only_types = types.map(|own| (own.path.clone(), own.line)).collect();
+    found.only_types = all.iter().flat_map(type_lines).collect();
     // The file of a schema has the tables, and it asks none of them.
     let schemas = all.iter().flat_map(|own| &own.facts.schemas);
     let schemas: BTreeSet<(&str, Option<u32>)> = schemas

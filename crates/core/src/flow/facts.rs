@@ -18,7 +18,7 @@ use super::pages::pages;
 use super::source::{OTHERS, Source, inside, joined};
 use super::texts::{path_of, store_word, summary, tops};
 use super::ways::{answered, main_folder, name_ways, other_programs, ways};
-use crate::request::app_of;
+use crate::request::{app_of, names_type, type_lines};
 use crate::run::ReaderFacts;
 use crate::tree::{Reason, TreeFacts};
 
@@ -226,6 +226,7 @@ pub(super) fn flow(
     }
 
     // 4. Who uses and who asks whom.
+    let types = type_lines(reader);
     for relation in &map.relations {
         let is_split = |name: &StableName| split.is_some_and(|part| part.name == *name);
         let home = |name: &StableName, path: &str| match homes.get(name) {
@@ -245,6 +246,7 @@ pub(super) fn flow(
                 }
             } else if let Some(to) = part(map, &relation.to)
                 && to.role == Role::Outside
+                && !names_type(&types, found)
                 && let Some(child) = children.get_mut(&from)
             {
                 let mail = found.fact == FactKind::SendsMail || sends_mail(&to.word);
@@ -339,6 +341,7 @@ pub(super) fn flow(
         browsers,
         tables: all_tables.len(),
         all_tables: all,
+        types,
         store_word: store_word(reads, writes).map(str::to_owned),
         tops,
         summary: summary.join(" · "),
