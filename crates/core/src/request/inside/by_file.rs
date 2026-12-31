@@ -69,10 +69,13 @@ fn of_packages(mut level: Level, now: &Map, old: Option<&Map>) -> Level {
     for own in others.into_iter().flatten() {
         own.lines.iter_mut().for_each(of_line);
         own.facts.no_description = 0;
+        own.parts.clear();
     }
     level.lines.iter_mut().for_each(of_line);
     // Only a package can have a description, not each of its files.
     level.facts.no_description = 0;
+    // The files are no parts of the map data: the page would look for them.
+    level.parts.clear();
     level
 }
 
