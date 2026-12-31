@@ -285,7 +285,9 @@ impl Files<'_> {
                 }
             }
             let is_plain = !line.look.quiet && line.look.word.is_none();
-            plain += usize::from(is_plain && !same.contains(pair));
+            // The line of a box outside to its database is no line of the folder.
+            let is_beside = self.is_go() && !self.is_own(&pair.0) && !self.is_own(&pair.1);
+            plain += usize::from(is_plain && !same.contains(pair) && !is_beside);
         }
         if plain > MOST {
             for (pair, line) in &mut found.pairs {

@@ -821,7 +821,7 @@
           "height": 228,
           "look": "frame",
           "name": "internal/",
-          "text": "3 tables"
+          "text": "8 used here"
         },
         {
           "part": "file:internal/store/db.go",
@@ -852,7 +852,7 @@
           "text": "reads and writes 2 tables"
         },
         {
-          "part": "file:internal/pages/pages.go",
+          "part": "file:internal/stock/stock.go",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
@@ -862,10 +862,11 @@
           "width": 384,
           "height": 30,
           "look": "small",
-          "name": "pages/pages.go"
+          "name": "stock/stock.go",
+          "text": "writes loans"
         },
         {
-          "part": "file:internal/stock/stock.go",
+          "part": "file:internal/pages/pages.go",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
@@ -875,8 +876,7 @@
           "width": 384,
           "height": 30,
           "look": "small",
-          "name": "stock/stock.go",
-          "text": "writes loans"
+          "name": "pages/pages.go"
         },
         {
           "part": "static-folder:web/static",
@@ -890,7 +890,7 @@
           "height": 30,
           "look": "small",
           "name": "web/static/",
-          "text": "2 files"
+          "text": "has 2 files"
         }
       ],
       "lines": [
@@ -968,10 +968,10 @@
           "from": "file:cmd/desk/main.go",
           "to": "file:internal/pages/pages.go",
           "removed": false,
-          "path": "M396 219L396 224Q396 228 400 228L414 228Q420 228 420 222L420 222Q420 216 426 216L581 216",
+          "path": "M396 219L396 232Q396 240 404 240L414 240Q420 240 420 246L420 246Q420 252 426 252L581 252",
           "arrow": {
             "x": 588,
-            "y": 216,
+            "y": 252,
             "direction": "right"
           }
         },
@@ -1015,7 +1015,7 @@
           "from": "file:cmd/desk/main.go",
           "to": "static-folder:web/static",
           "removed": false,
-          "path": "M384 219L384 232Q384 240 392 240L460 240Q468 240 468 248L468 340Q468 348 476 348L545 348",
+          "path": "M384 219L384 224Q384 228 388 228L520 228Q528 228 528 236L528 340Q528 348 536 348L545 348",
           "arrow": {
             "x": 552,
             "y": 348,
@@ -1038,10 +1038,10 @@
           "from": "file:cmd/desk/tools.go",
           "to": "file:internal/pages/pages.go",
           "removed": false,
-          "path": "M408 264L414 264Q420 264 420 258L420 224Q420 216 428 216L581 216",
+          "path": "M408 264L414 264Q420 264 420 258L420 258Q420 252 426 252L581 252",
           "arrow": {
             "x": 588,
-            "y": 216,
+            "y": 252,
             "direction": "right"
           }
         },
@@ -1049,10 +1049,10 @@
           "from": "file:cmd/desk/tools.go",
           "to": "file:internal/stock/stock.go",
           "removed": false,
-          "path": "M396 279L396 284Q396 288 400 288L568 288Q576 288 576 280L576 258Q576 252 582 252L581 252",
+          "path": "M396 279L396 284Q396 288 400 288L568 288Q576 288 576 280L576 222Q576 216 582 216L581 216",
           "arrow": {
             "x": 588,
-            "y": 252,
+            "y": 216,
             "direction": "right"
           }
         },
@@ -1071,7 +1071,7 @@
           "from": "file:cmd/desk/tools.go",
           "to": "file:internal/store/tools.sql.go",
           "removed": false,
-          "path": "M384 279L384 292Q384 300 392 300L520 300Q528 300 528 292L528 188Q528 180 536 180L581 180",
+          "path": "M384 279L384 292Q384 300 392 300L508 300Q516 300 516 292L516 188Q516 180 524 180L581 180",
           "arrow": {
             "x": 588,
             "y": 180,
@@ -1452,7 +1452,8 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "clock.go"
+          "name": "clock.go",
+          "text": "3 files use it"
         }
       ],
       "lines": [
@@ -1730,7 +1731,8 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "notify.go"
+          "name": "notify.go",
+          "text": "2 files use it"
         },
         {
           "part": "go-package:internal/notify/mocknotify",
@@ -1957,7 +1959,8 @@
           "width": 276,
           "height": 30,
           "look": "small",
-          "name": "pages.go"
+          "name": "pages.go",
+          "text": "2 files use it"
         }
       ],
       "lines": [

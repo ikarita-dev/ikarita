@@ -66,23 +66,31 @@ impl Files<'_> {
         part.is_some_and(|part| self.work.test_helpers.contains(&part.name))
     }
 
+    /// True for the code of such a package, when it is not the open part: what
+    /// a test uses is no use of the app. Its own picture has it.
+    pub(super) fn is_for_tests(&self, at: usize) -> bool {
+        if self.work.test_helpers.is_empty() {
+            return false;
+        }
+        let mut near = self.index.chains[at].iter().rev().take(2);
+        near.any(|&at| self.is_helper(at) && !self.index.chains[self.open].contains(&at))
+    }
+
     /// The files that ask a database first, one for each database before a
     /// second one for the same; a package that the code only imports says less
     /// than a file.
     pub(super) fn askers_first(&self, files: &mut [(usize, usize)]) {
+        // The folder of the drivers has all their databases: its files say more.
+        files.sort_by_key(|&(_, at)| self.is_folder(at));
         let mut seen: BTreeSet<usize> = BTreeSet::new();
         let mut order: Vec<(usize, (usize, usize))> = Vec::new();
         for &own in &*files {
-            if self.is_helper(own.1) {
-                order.push((4, own));
-                continue;
-            }
             let asked = self.databases(own.1);
             let place = match (asked.is_subset(&seen), asked.is_empty()) {
                 (false, _) => 0,
-                (true, false) => 1,
-                (true, true) if self.asks(own.1) || self.asking(own.1) > 0 => 1,
                 _ if self.is_folder(own.1) => 3,
+                (true, false) => 1,
+                (true, true) if self.asks(own.1) => 1,
                 _ => 2,
             };
             seen.extend(asked);

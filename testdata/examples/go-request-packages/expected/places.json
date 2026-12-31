@@ -1,0 +1,7261 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 820,
+      "height": 478,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 760,
+        "height": 342,
+        "heightNow": 342
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "go-request-packages · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 323.9,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M410 64C410 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "go-module:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "go-module:.",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M358.3 298C358.3 321.5 172 321.5 172 345",
+          "arrow": {
+            "x": 172,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-module:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M410 298L410 345",
+          "arrow": {
+            "x": 410,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-module:.",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M461.7 298C461.7 321.5 648 321.5 648 345",
+          "arrow": {
+            "x": 648,
+            "y": 352,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "go-module:.",
+      "width": 972,
+      "height": 868,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 864,
+        "height": 636,
+        "heightNow": 636
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 380,
+        "height": 28,
+        "text": "Go module example.com/garden · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 420.9,
+          "y": 12,
+          "width": 190.2,
+          "height": 34
+        }
+      ],
+      "contains": "M516 46V60",
+      "boxes": [
+        {
+          "part": "dir:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 840,
+          "height": 588,
+          "look": "frame",
+          "name": "Go packages",
+          "text": "44 files"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 252,
+          "height": 73,
+          "look": "large",
+          "name": "internal/server/",
+          "text": "5 URLs · more are not read\n/health, /ready",
+          "kind": "routes"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 241,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "20"
+        },
+        {
+          "part": "go-package:internal/admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 277,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/admin/",
+          "text": "1"
+        },
+        {
+          "part": "go-package:internal/mail",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 313,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/mail/",
+          "text": "1"
+        },
+        {
+          "part": "go-package:cmd/garden",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 349,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "cmd/garden/",
+          "text": "program"
+        },
+        {
+          "part": "go-package:internal/barrow",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 385,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/barrow/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/bucket",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 421,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/bucket/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/dibber",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 457,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/dibber/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/fork",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 493,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/fork/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/gloves",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 529,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/gloves/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/hoe",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 565,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/hoe/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/hose",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 601,
+          "width": 252,
+          "height": 28,
+          "look": "small",
+          "name": "internal/hose/",
+          "text": "no request"
+        },
+        {
+          "part": "go-package:internal/api",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 396,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "internal/api/",
+          "text": "/api",
+          "kind": "2 URLs"
+        },
+        {
+          "part": "go-package:internal/web",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 396,
+          "y": 199,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "internal/web/",
+          "text": "/admin",
+          "kind": "1 URL"
+        },
+        {
+          "part": "go-package:internal/store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 684,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "internal/store/",
+          "text": "plants, beds, harvests +3",
+          "kind": "6 tables",
+          "aside": "for api/, server/"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 748,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 748,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 552,
+          "y": 748,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:.",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M198 684L198 741",
+          "arrow": {
+            "x": 198,
+            "y": 748,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M426 684L426 741",
+          "arrow": {
+            "x": 426,
+            "y": 748,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:.",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M654 684L654 741",
+          "arrow": {
+            "x": 654,
+            "y": 748,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/garden",
+          "to": "go-package:internal/server",
+          "removed": false,
+          "path": "M360 363L376 363Q384 363 384 355L384 164Q384 156 376 156L367 156",
+          "arrow": {
+            "x": 360,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/admin",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M360 291L376 291Q384 291 384 299L384 670Q384 678 392 678L658 678Q666 678 666 670L666 164Q666 156 674 156L677 156",
+          "arrow": {
+            "x": 684,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/admin",
+          "to": "go-package:internal/web",
+          "removed": false,
+          "path": "M360 291L376 291Q384 291 384 283L384 229Q384 223 390 223L389 223",
+          "arrow": {
+            "x": 396,
+            "y": 223,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/api",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 179L390 179Q384 179 384 185L384 247Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/api",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M624 179L658 179Q666 179 666 171L666 164Q666 156 674 156L677 156",
+          "arrow": {
+            "x": 684,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/barrow",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 399L376 399Q384 399 384 391L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/bucket",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 435L376 435Q384 435 384 427L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/dibber",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 471L376 471Q384 471 384 463L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/fork",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 507L376 507Q384 507 384 499L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/gloves",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 543L376 543Q384 543 384 535L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/hoe",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 579L376 579Q384 579 384 571L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/hose",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 615L376 615Q384 615 384 607L384 263Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/knife",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/label",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/ladder",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/net",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/pot",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/rake",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/saw",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/admin",
+          "removed": false,
+          "path": "M360 193L376 193Q384 193 384 201L384 283Q384 291 376 291L367 291",
+          "arrow": {
+            "x": 360,
+            "y": 291,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/api",
+          "removed": false,
+          "path": "M360 193L376 193Q384 193 384 185L384 162Q384 156 390 156L389 156",
+          "arrow": {
+            "x": 396,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M360 193L376 193Q384 193 384 201L384 247Q384 255 376 255L367 255",
+          "arrow": {
+            "x": 360,
+            "y": 255,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/mail",
+          "removed": false,
+          "path": "M360 193L376 193Q384 193 384 201L384 319Q384 327 376 327L367 327",
+          "arrow": {
+            "x": 360,
+            "y": 327,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M360 193L376 193Q384 193 384 201L384 670Q384 678 392 678L658 678Q666 678 666 670L666 164Q666 156 674 156L677 156",
+          "arrow": {
+            "x": 684,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/web",
+          "removed": false,
+          "path": "M360 193L376 193Q384 193 384 201L384 217Q384 223 390 223L389 223",
+          "arrow": {
+            "x": 396,
+            "y": 223,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/shears",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/sieve",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/spade",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/store",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M912 179L918 179Q924 179 924 185L924 706Q924 714 916 714L206 714Q198 714 198 722L198 741",
+          "arrow": {
+            "x": 198,
+            "y": 748,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M912 179L918 179Q924 179 924 185L924 706Q924 714 916 714L434 714Q426 714 426 722L426 741",
+          "arrow": {
+            "x": 426,
+            "y": 748,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/store",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M912 179L918 179Q924 179 924 185L924 706Q924 714 916 714L662 714Q654 714 654 722L654 741",
+          "arrow": {
+            "x": 654,
+            "y": 748,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/trowel",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "rows": [
+        {
+          "part": "dir:.",
+          "text": "+11 more",
+          "more": true,
+          "x": 108,
+          "y": 637,
+          "width": 252
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M360 156H384M384 156L384 217Q384 223 390 223L389 223M384 156H389",
+            "arrows": [
+              {
+                "x": 396,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 396,
+                "y": 223,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 364,
+              "y": 147
+            }
+          },
+          {
+            "path": "M624 179H666M666 156V179M666 156H677",
+            "arrows": [
+              {
+                "x": 684,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 632,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 229
+          }
+        ],
+        "summary": "5 URLs in 2 files · more are not read · a request can reach 6 tables"
+      }
+    },
+    {
+      "open": "go-package:cmd/garden",
+      "width": 876,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "Go package cmd/garden · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 82.9,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:cmd/garden",
+          "text": "cmd/garden",
+          "x": 289.1,
+          "y": 24,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M349.1 58V84",
+      "boxes": [
+        {
+          "part": "file:cmd/garden/main.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "uses server/"
+        },
+        {
+          "part": "dir:internal",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 84,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/",
+          "text": "1 package used here"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 552,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "server/",
+          "text": "has 3 URLs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/garden/main.go",
+          "to": "go-package:internal/server",
+          "removed": false,
+          "path": "M372 144L545 144",
+          "arrow": {
+            "x": 552,
+            "y": 144,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/admin",
+      "width": 1440,
+      "height": 288,
+      "rowCount": 1,
+      "frame": {
+        "x": 552,
+        "y": 84,
+        "width": 480,
+        "height": 180,
+        "heightNow": 180
+      },
+      "head": {
+        "x": 576,
+        "y": 94,
+        "width": 432,
+        "height": 28,
+        "text": "Go package internal/admin · URLs are not read · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 613.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/admin",
+          "text": "internal/admin",
+          "x": 819.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M895.1 58V84",
+      "boxes": [
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 360,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/server/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "file:internal/server/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "5 URLs in 2 files"
+        },
+        {
+          "part": "file:internal/admin/routes.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "URLs are not read"
+        },
+        {
+          "part": "file:internal/admin/beds.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 165,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "uses store/"
+        },
+        {
+          "part": "file:internal/admin/plants.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 201,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "uses store/"
+        },
+        {
+          "part": "go-package:internal/store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 81,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/",
+          "text": "has 6 tables"
+        },
+        {
+          "part": "go-package:internal/web",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 117,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "internal/web/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/admin/beds.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M996 180L1048 180Q1056 180 1056 172L1056 104Q1056 96 1064 96L1133 96",
+          "arrow": {
+            "x": 1140,
+            "y": 96,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/admin/plants.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M996 216L1048 216Q1056 216 1056 208L1056 104Q1056 96 1064 96L1133 96",
+          "arrow": {
+            "x": 1140,
+            "y": 96,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/admin/routes.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M996 144L1048 144Q1056 144 1056 136L1056 104Q1056 96 1064 96L1133 96",
+          "arrow": {
+            "x": 1140,
+            "y": 96,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/admin/routes.go",
+          "to": "go-package:internal/web",
+          "removed": false,
+          "path": "M984 129L984 124Q984 120 988 120L1002 120Q1008 120 1008 126L1008 126Q1008 132 1014 132L1133 132",
+          "arrow": {
+            "x": 1140,
+            "y": 132,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/admin",
+          "removed": false,
+          "path": "M408 192L545 192",
+          "arrow": {
+            "x": 552,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/admin",
+          "removed": false,
+          "path": "M444 180L545 180",
+          "arrow": {
+            "x": 552,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/api",
+      "width": 1620,
+      "height": 396,
+      "rowCount": 1,
+      "frame": {
+        "x": 576,
+        "y": 84,
+        "width": 540,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 600,
+        "y": 94,
+        "width": 492,
+        "height": 28,
+        "text": "Go package internal/api · 2 URLs, some can be missing · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 675.1,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/api",
+          "text": "internal/api",
+          "x": 881.3,
+          "y": 24,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M949.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/server/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "internal/server/routes.go",
+          "text": "5 URLs in 2 files"
+        },
+        {
+          "part": "file:internal/api/routes.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "2 URLs in 2 files"
+        },
+        {
+          "part": "file:internal/api/beds.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 189,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "/api/beds/{id}"
+        },
+        {
+          "part": "file:internal/api/plants.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 225,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "/api/plants"
+        },
+        {
+          "part": "go-package:internal/store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1224,
+          "y": 84,
+          "width": 372,
+          "height": 168,
+          "look": "frame",
+          "name": "internal/store/",
+          "text": "3 of 12 used here"
+        },
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1260,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1260,
+          "y": 165,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "file:internal/store/seeds.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1260,
+          "y": 201,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "seeds.go",
+          "text": "writes plants"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1224,
+          "y": 276,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/clock/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1260,
+          "y": 321,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "clock.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/api/beds.go",
+          "to": "file:internal/store/beds.go",
+          "removed": false,
+          "path": "M1080 204L1240 204Q1248 204 1248 196L1248 150Q1248 144 1254 144L1253 144",
+          "arrow": {
+            "x": 1260,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1143,
+            "y": 195
+          }
+        },
+        {
+          "from": "file:internal/api/plants.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M1068 255L1068 328Q1068 336 1076 336L1253 336",
+          "arrow": {
+            "x": 1260,
+            "y": 336,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/api/plants.go",
+          "to": "file:internal/store/plants.go",
+          "removed": false,
+          "path": "M1056 255L1056 260Q1056 264 1060 264L1192 264Q1200 264 1200 256L1200 188Q1200 180 1208 180L1253 180",
+          "arrow": {
+            "x": 1260,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/api/plants.go",
+          "to": "file:internal/store/seeds.go",
+          "removed": false,
+          "path": "M1044 255L1044 268Q1044 276 1052 276L1204 276Q1212 276 1212 268L1212 224Q1212 216 1220 216L1253 216",
+          "arrow": {
+            "x": 1260,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/api/routes.go",
+          "to": "file:internal/api/beds.go",
+          "removed": false,
+          "path": "M852 159L852 182",
+          "arrow": {
+            "x": 852,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 860,
+            "y": 178
+          }
+        },
+        {
+          "from": "file:internal/api/routes.go",
+          "to": "file:internal/api/plants.go",
+          "removed": false,
+          "path": "M1080 144L1086 144Q1092 144 1092 150L1092 234Q1092 240 1086 240L1087 240",
+          "arrow": {
+            "x": 1080,
+            "y": 240,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 1054,
+            "y": 172
+          }
+        },
+        {
+          "from": "file:internal/api/routes.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M1068 129L1068 124Q1068 120 1072 120L1217 120",
+          "arrow": {
+            "x": 1224,
+            "y": 120,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "file:internal/api/routes.go",
+          "removed": false,
+          "path": "M468 144L605 144",
+          "arrow": {
+            "x": 612,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 525,
+            "y": 135
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/api",
+          "removed": false,
+          "path": "M456 159L456 164Q456 168 460 168L569 168",
+          "arrow": {
+            "x": 576,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "file:internal/server/routes.go",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/barrow",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/barrow · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/barrow",
+          "text": "internal/barrow",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/barrow/barrow.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "barrow.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/barrow/barrow.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/bucket",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/bucket · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/bucket",
+          "text": "internal/bucket",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/bucket/bucket.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "bucket.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/bucket/bucket.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/clock",
+      "width": 852,
+      "height": 723,
+      "rowCount": 1,
+      "frame": {
+        "x": 480,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 504,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/clock · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 475.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/clock",
+          "text": "internal/clock",
+          "x": 681.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M757.1 58V84",
+      "boxes": [
+        {
+          "part": "dir:internal",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/",
+          "text": "5 more packages use it"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/server/",
+          "text": "2 files use it"
+        },
+        {
+          "part": "go-package:internal/api",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/api/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/barrow",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/barrow/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/bucket",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/bucket/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/dibber",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/dibber/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/fork",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 345,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/fork/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/gloves",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 381,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/gloves/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/hoe",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 417,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/hoe/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/hose",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 453,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/hose/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/knife",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 489,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/knife/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/label",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 525,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/label/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/ladder",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 561,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/ladder/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/net",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 597,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/net/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/pot",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 633,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/pot/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "go-package:internal/rake",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 669,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "internal/rake/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "clock.go"
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:internal",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:internal/api",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M372 216L532 216Q540 216 540 208L540 166",
+          "arrow": {
+            "x": 540,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/barrow",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 252L544 252Q552 252 552 244L552 199",
+          "arrow": {
+            "x": 552,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/bucket",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 288L556 288Q564 288 564 280L564 199",
+          "arrow": {
+            "x": 564,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/dibber",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 324L568 324Q576 324 576 316L576 199",
+          "arrow": {
+            "x": 576,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/fork",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 360L580 360Q588 360 588 352L588 199",
+          "arrow": {
+            "x": 588,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/gloves",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 396L592 396Q600 396 600 388L600 199",
+          "arrow": {
+            "x": 600,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/hoe",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 432L604 432Q612 432 612 424L612 199",
+          "arrow": {
+            "x": 612,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/hose",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 468L616 468Q624 468 624 460L624 199",
+          "arrow": {
+            "x": 624,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/knife",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 504L628 504Q636 504 636 496L636 199",
+          "arrow": {
+            "x": 636,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/label",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 540L640 540Q648 540 648 532L648 199",
+          "arrow": {
+            "x": 648,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/ladder",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 576L652 576Q660 576 660 568L660 199",
+          "arrow": {
+            "x": 660,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/net",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 612L664 612Q672 612 672 604L672 199",
+          "arrow": {
+            "x": 672,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/pot",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 648L676 648Q684 648 684 640L684 199",
+          "arrow": {
+            "x": 684,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/rake",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 684L688 684Q696 684 696 676L696 199",
+          "arrow": {
+            "x": 696,
+            "y": 192,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/saw",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M372 180L520 180Q528 180 528 172L528 166",
+          "arrow": {
+            "x": 528,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M84 180L78 180Q72 180 72 174L72 128Q72 120 80 120L473 120",
+          "arrow": {
+            "x": 480,
+            "y": 120,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:internal/shears",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/sieve",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/spade",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/trowel",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/dibber",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/dibber · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/dibber",
+          "text": "internal/dibber",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/dibber/dibber.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "dibber.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/dibber/dibber.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/fork",
+      "width": 804,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 336,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 283,
+        "height": 28,
+        "text": "Go package internal/fork · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 77.2,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/fork",
+          "text": "internal/fork",
+          "x": 283.4,
+          "y": 24,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M355.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/fork/fork.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "fork.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/fork/fork.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M384 144L532 144Q540 144 540 136L540 118",
+          "arrow": {
+            "x": 540,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/gloves",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/gloves · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/gloves",
+          "text": "internal/gloves",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/gloves/gloves.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "gloves.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/gloves/gloves.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/hoe",
+      "width": 792,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "Go package internal/hoe · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.1,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/hoe",
+          "text": "internal/hoe",
+          "x": 281.3,
+          "y": 24,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M349.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/hoe/hoe.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "hoe.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/hoe/hoe.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 144L520 144Q528 144 528 136L528 118",
+          "arrow": {
+            "x": 528,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/hose",
+      "width": 804,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 336,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 283,
+        "height": 28,
+        "text": "Go package internal/hose · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 77.2,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/hose",
+          "text": "internal/hose",
+          "x": 283.4,
+          "y": 24,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M355.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/hose/hose.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "hose.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/hose/hose.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M384 144L532 144Q540 144 540 136L540 118",
+          "arrow": {
+            "x": 540,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/knife",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/knife · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 79.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/knife",
+          "text": "internal/knife",
+          "x": 285.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/knife/knife.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "knife.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/knife/knife.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/label",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/label · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 79.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/label",
+          "text": "internal/label",
+          "x": 285.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/label/label.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "label.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/label/label.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/ladder",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/ladder · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/ladder",
+          "text": "internal/ladder",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/ladder/ladder.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "ladder.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/ladder/ladder.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/mail",
+      "width": 444,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 336,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 283,
+        "height": 28,
+        "text": "Go package internal/mail · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 77.2,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/mail",
+          "text": "internal/mail",
+          "x": 283.4,
+          "y": 24,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M355.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/mail/mail.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "mail.go"
+        }
+      ],
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/net",
+      "width": 792,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "Go package internal/net · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.1,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/net",
+          "text": "internal/net",
+          "x": 281.3,
+          "y": 24,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M349.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/net/net.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "net.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/net/net.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 144L520 144Q528 144 528 136L528 118",
+          "arrow": {
+            "x": 528,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/pot",
+      "width": 792,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "Go package internal/pot · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.1,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/pot",
+          "text": "internal/pot",
+          "x": 281.3,
+          "y": 24,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M349.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/pot/pot.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "pot.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/pot/pot.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 144L520 144Q528 144 528 136L528 118",
+          "arrow": {
+            "x": 528,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/rake",
+      "width": 804,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 336,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 283,
+        "height": 28,
+        "text": "Go package internal/rake · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 77.2,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/rake",
+          "text": "internal/rake",
+          "x": 283.4,
+          "y": 24,
+          "width": 143.4,
+          "height": 34
+        }
+      ],
+      "contains": "M355.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/rake/rake.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "rake.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/rake/rake.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M384 144L532 144Q540 144 540 136L540 118",
+          "arrow": {
+            "x": 540,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/saw",
+      "width": 792,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "Go package internal/saw · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.1,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/saw",
+          "text": "internal/saw",
+          "x": 281.3,
+          "y": 24,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M349.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/saw/saw.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "saw.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/saw/saw.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M372 144L520 144Q528 144 528 136L528 118",
+          "arrow": {
+            "x": 528,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/server",
+      "width": 1644,
+      "height": 780,
+      "rowCount": 2,
+      "frame": {
+        "x": 504,
+        "y": 84,
+        "width": 564,
+        "height": 264,
+        "heightNow": 264
+      },
+      "head": {
+        "x": 528,
+        "y": 94,
+        "width": 516,
+        "height": 28,
+        "text": "Go package internal/server · 3 URLs, some can be missing · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 603.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/server",
+          "text": "internal/server",
+          "x": 809.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M889.1 58V84",
+      "boxes": [
+        {
+          "part": "go-package:cmd/garden",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 168,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "cmd/garden/",
+          "text": "1 of 1 use it"
+        },
+        {
+          "part": "file:cmd/garden/main.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "main.go",
+          "text": "uses server/"
+        },
+        {
+          "part": "file:internal/server/routes.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 129,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "5 URLs in 2 files"
+        },
+        {
+          "part": "file:internal/server/health.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 189,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "health.go",
+          "text": "answers 2 URLs"
+        },
+        {
+          "part": "file:internal/server/limits.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 225,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "limits.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/server/servertest",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 261,
+          "width": 492,
+          "height": 54,
+          "look": "small",
+          "name": "servertest/",
+          "text": "1 file",
+          "aside": "Package servertest runs a server for the tests."
+        },
+        {
+          "part": "go-package:internal/store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 84,
+          "width": 444,
+          "height": 300,
+          "look": "frame",
+          "name": "internal/store/",
+          "text": "9 of 12 used here"
+        },
+        {
+          "part": "file:internal/store/db/mysql/mysql.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 129,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "db/mysql/mysql.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "file:internal/store/db/postgres/postgres.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 165,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "db/postgres/postgres.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "file:internal/store/db/sqlite/sqlite.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 201,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "db/sqlite/sqlite.go",
+          "text": "package asks SQLite"
+        },
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 237,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/harvests.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 273,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "harvests.go",
+          "text": "reads harvests"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 309,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "go-package:internal/admin",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 405,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "internal/admin/",
+          "text": "has 3 files"
+        },
+        {
+          "part": "go-package:internal/api",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 441,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "internal/api/",
+          "text": "has 2 URLs"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 504,
+          "width": 444,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/clock/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "file:internal/clock/clock.go",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 549,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "clock.go"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 936,
+          "y": 660,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1176,
+          "y": 660,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1416,
+          "y": 660,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:cmd/garden/main.go",
+          "to": "go-package:internal/server",
+          "removed": false,
+          "path": "M360 228L497 228",
+          "arrow": {
+            "x": 504,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/clock/clock.go",
+          "removed": false,
+          "path": "M1032 204L1048 204Q1056 204 1056 212L1056 556Q1056 564 1064 564L1205 564",
+          "arrow": {
+            "x": 1212,
+            "y": 564,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/beds.go",
+          "removed": false,
+          "path": "M1008 189L1008 176Q1008 168 1016 168L1192 168Q1200 168 1200 176L1200 246Q1200 252 1206 252L1205 252",
+          "arrow": {
+            "x": 1212,
+            "y": 252,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1107,
+            "y": 159
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M540 204L534 204Q528 204 528 198L528 128Q528 120 536 120L1220 120Q1224 120 1224 124L1224 122",
+          "arrow": {
+            "x": 1224,
+            "y": 129,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M552 189L552 184Q552 180 548 180L524 180Q516 180 516 188L516 316Q516 324 524 324L1096 324Q1104 324 1104 316L1104 188Q1104 180 1112 180L1205 180",
+          "arrow": {
+            "x": 1212,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M564 189L564 176Q564 168 556 168L488 168Q480 168 480 176L480 364Q480 372 488 372L1108 372Q1116 372 1116 364L1116 224Q1116 216 1124 216L1205 216",
+          "arrow": {
+            "x": 1212,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/harvests.go",
+          "removed": false,
+          "path": "M1032 204L1120 204Q1128 204 1128 212L1128 280Q1128 288 1136 288L1205 288",
+          "arrow": {
+            "x": 1212,
+            "y": 288,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/plants.go",
+          "removed": false,
+          "path": "M540 204L534 204Q528 204 528 210L528 376Q528 384 536 384L1120 384Q1128 384 1128 376L1128 332Q1128 324 1136 324L1205 324",
+          "arrow": {
+            "x": 1212,
+            "y": 324,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M1032 204L1038 204Q1044 204 1044 198L1044 198Q1044 192 1050 192L1169 192",
+          "arrow": {
+            "x": 1176,
+            "y": 192,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/limits.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M1032 240L1072 240Q1080 240 1080 248L1080 532Q1080 540 1088 540L1169 540",
+          "arrow": {
+            "x": 1176,
+            "y": 540,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "file:internal/server/health.go",
+          "removed": false,
+          "path": "M792 159L792 182",
+          "arrow": {
+            "x": 792,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 800,
+            "y": 178
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/admin",
+          "removed": false,
+          "path": "M1032 144L1084 144Q1092 144 1092 152L1092 412Q1092 420 1100 420L1169 420",
+          "arrow": {
+            "x": 1176,
+            "y": 420,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/api",
+          "removed": false,
+          "path": "M1020 159L1020 172Q1020 180 1028 180L1036 180Q1044 180 1044 188L1044 448Q1044 456 1052 456L1169 456",
+          "arrow": {
+            "x": 1176,
+            "y": 456,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 1006,
+            "y": 412
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M1032 144L1038 144Q1044 144 1044 138L1044 138Q1044 132 1050 132L1169 132",
+          "arrow": {
+            "x": 1176,
+            "y": 132,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/db/mysql/mysql.go",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1584 144L1636 144Q1644 144 1644 152L1644 616Q1644 624 1636 624L1136 624Q1128 624 1128 632L1128 653",
+          "arrow": {
+            "x": 1128,
+            "y": 660,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/db/postgres/postgres.go",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1584 180L1624 180Q1632 180 1632 188L1632 628Q1632 636 1624 636L1376 636Q1368 636 1368 644L1368 653",
+          "arrow": {
+            "x": 1368,
+            "y": 660,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/db/sqlite/sqlite.go",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M1584 216L1590 216Q1596 216 1596 222L1596 388Q1596 396 1588 396L1160 396Q1152 396 1152 404L1152 640Q1152 648 1160 648L1422 648Q1428 648 1428 654L1428 653",
+          "arrow": {
+            "x": 1428,
+            "y": 660,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:cmd/garden",
+          "to": "go-package:internal/server",
+          "removed": false,
+          "path": "M396 216L497 216",
+          "arrow": {
+            "x": 504,
+            "y": 216,
+            "direction": "right"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "go-package:internal/store",
+          "text": "+3 more",
+          "more": true,
+          "x": 1212,
+          "y": 348,
+          "width": 372
+        }
+      ],
+      "request": {
+        "part": "file:internal/server/routes.go",
+        "path": "M12 144L533 144",
+        "arrow": {
+          "x": 540,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/server/servertest",
+      "width": 900,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 432,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 380,
+        "height": 28,
+        "text": "Go package internal/server/servertest · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 74.5,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/server/servertest",
+          "text": "internal/server/servertest",
+          "x": 280.7,
+          "y": 24,
+          "width": 244.8,
+          "height": 34
+        }
+      ],
+      "contains": "M403.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/server/servertest/server.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "server.go",
+          "text": "uses mail/"
+        },
+        {
+          "part": "go-package:internal/mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/mail/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/server/servertest/server.go",
+          "to": "go-package:internal/mail",
+          "removed": false,
+          "path": "M480 144L628 144Q636 144 636 136L636 118",
+          "arrow": {
+            "x": 636,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/shears",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/shears · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/shears",
+          "text": "internal/shears",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/shears/shears.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "shears.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/shears/shears.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/sieve",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/sieve · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 79.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/sieve",
+          "text": "internal/sieve",
+          "x": 285.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/sieve/sieve.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "sieve.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/sieve/sieve.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/spade",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Go package internal/spade · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 79.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/spade",
+          "text": "internal/spade",
+          "x": 285.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/spade/spade.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "spade.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/spade/spade.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/store",
+      "width": 996,
+      "height": 864,
+      "rowCount": 2,
+      "frame": {
+        "x": 552,
+        "y": 84,
+        "width": 420,
+        "height": 600,
+        "heightNow": 600
+      },
+      "head": {
+        "x": 576,
+        "y": 94,
+        "width": 372,
+        "height": 28,
+        "text": "Go package internal/store · 6 tables · 8 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 583.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/store",
+          "text": "internal/store",
+          "x": 789.5,
+          "y": 24,
+          "width": 151.2,
+          "height": 34
+        }
+      ],
+      "contains": "M865.1 58V84",
+      "boxes": [
+        {
+          "part": "go-package:internal/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 360,
+          "height": 168,
+          "look": "frame",
+          "name": "internal/admin/",
+          "text": "3 of 3 use it"
+        },
+        {
+          "part": "file:internal/admin/beds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "uses store/"
+        },
+        {
+          "part": "file:internal/admin/plants.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "uses store/"
+        },
+        {
+          "part": "file:internal/admin/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "URLs are not read"
+        },
+        {
+          "part": "go-package:internal/api",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 324,
+          "width": 360,
+          "height": 168,
+          "look": "frame",
+          "name": "internal/api/",
+          "text": "3 of 3 use it"
+        },
+        {
+          "part": "file:internal/api/beds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 369,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "/api/beds/{id}"
+        },
+        {
+          "part": "file:internal/api/plants.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 405,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "/api/plants"
+        },
+        {
+          "part": "file:internal/api/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 441,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "2 URLs in 2 files"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 516,
+          "width": 360,
+          "height": 132,
+          "look": "frame",
+          "name": "internal/server/",
+          "text": "2 of 4 use it"
+        },
+        {
+          "part": "file:internal/server/health.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 561,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "health.go",
+          "text": "answers 2 URLs"
+        },
+        {
+          "part": "file:internal/server/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 597,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "5 URLs in 2 files"
+        },
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/waterings.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 189,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "waterings.go",
+          "text": "writes waterings"
+        },
+        {
+          "part": "file:internal/store/driver.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 225,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "driver.go"
+        },
+        {
+          "part": "file:internal/store/harvests.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 261,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "harvests.go",
+          "text": "reads harvests"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 321,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "file:internal/store/seeds.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 357,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "seeds.go",
+          "text": "writes plants"
+        },
+        {
+          "part": "file:internal/store/sowing.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 417,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "sowing.go",
+          "text": "writes sowings"
+        },
+        {
+          "part": "go-package:internal/store/db",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 480,
+          "width": 348,
+          "height": 180,
+          "look": "frame",
+          "name": "db/"
+        },
+        {
+          "part": "file:internal/store/db/db.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 525,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "db.go",
+          "text": "uses 4 files"
+        },
+        {
+          "part": "go-package:internal/store/db/mysql",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 585,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "mysql/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 288,
+          "y": 744,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 528,
+          "y": 744,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 768,
+          "y": 744,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/admin/beds.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M408 192L545 192",
+          "arrow": {
+            "x": 552,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/admin/plants.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M408 228L545 228",
+          "arrow": {
+            "x": 552,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/admin/routes.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M408 264L545 264",
+          "arrow": {
+            "x": 552,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/api/beds.go",
+          "to": "file:internal/store/beds.go",
+          "removed": false,
+          "path": "M408 384L568 384Q576 384 576 376L576 150Q576 144 582 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 584,
+            "y": 172
+          }
+        },
+        {
+          "from": "file:internal/api/plants.go",
+          "to": "file:internal/store/plants.go",
+          "removed": false,
+          "path": "M408 420L520 420Q528 420 528 412L528 344Q528 336 536 336L581 336",
+          "arrow": {
+            "x": 588,
+            "y": 336,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/api/plants.go",
+          "to": "file:internal/store/seeds.go",
+          "removed": false,
+          "path": "M120 420L114 420Q108 420 108 414L108 368Q108 360 116 360L414 360Q420 360 420 366L420 366Q420 372 426 372L581 372",
+          "arrow": {
+            "x": 588,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/api/routes.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M408 456L545 456",
+          "arrow": {
+            "x": 552,
+            "y": 456,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/beds.go",
+          "removed": false,
+          "path": "M396 561L396 556Q396 552 400 552L568 552Q576 552 576 544L576 150Q576 144 582 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/harvests.go",
+          "removed": false,
+          "path": "M408 576L414 576Q420 576 420 570L420 570Q420 564 426 564L556 564Q564 564 564 556L564 284Q564 276 572 276L581 276",
+          "arrow": {
+            "x": 588,
+            "y": 276,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/plants.go",
+          "removed": false,
+          "path": "M408 576L414 576Q420 576 420 582L420 582Q420 588 426 588L520 588Q528 588 528 580L528 344Q528 336 536 336L581 336",
+          "arrow": {
+            "x": 588,
+            "y": 336,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/sowing.go",
+          "removed": false,
+          "path": "M120 576L80 576Q72 576 72 568L72 512Q72 504 80 504L592 504Q600 504 600 496L600 454",
+          "arrow": {
+            "x": 600,
+            "y": 447,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/waterings.go",
+          "removed": false,
+          "path": "M132 561L132 556Q132 552 128 552L104 552Q96 552 96 544L96 320Q96 312 104 312L532 312Q540 312 540 304L540 284Q540 276 548 276L556 276Q564 276 564 268L564 212Q564 204 572 204L581 204",
+          "arrow": {
+            "x": 588,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M408 576L545 576",
+          "arrow": {
+            "x": 552,
+            "y": 576,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M408 576L414 576Q420 576 420 582L420 592Q420 600 428 600L581 600",
+          "arrow": {
+            "x": 588,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M408 576L424 576Q432 576 432 584L432 616Q432 624 440 624L604 624Q612 624 612 616L612 606Q612 600 618 600L617 600",
+          "arrow": {
+            "x": 624,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M408 612L581 612",
+          "arrow": {
+            "x": 588,
+            "y": 612,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "file:internal/store/waterings.go",
+          "removed": false,
+          "path": "M768 159L768 182",
+          "arrow": {
+            "x": 768,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 178
+          }
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M936 144L942 144Q948 144 948 150L948 510Q948 516 942 516L943 516",
+          "arrow": {
+            "x": 936,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M924 159L924 172Q924 180 932 180L952 180Q960 180 960 188L960 580Q960 588 952 588L918 588Q912 588 912 594L912 594Q912 600 906 600L907 600",
+          "arrow": {
+            "x": 900,
+            "y": 600,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M768 555L768 578",
+          "arrow": {
+            "x": 768,
+            "y": 585,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M936 276L942 276Q948 276 948 282L948 510Q948 516 942 516L943 516",
+          "arrow": {
+            "x": 936,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M924 291L924 304Q924 312 932 312L952 312Q960 312 960 320L960 580Q960 588 952 588L918 588Q912 588 912 594L912 594Q912 600 906 600L907 600",
+          "arrow": {
+            "x": 900,
+            "y": 600,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "file:internal/store/harvests.go",
+          "removed": false,
+          "path": "M768 321L768 298",
+          "arrow": {
+            "x": 768,
+            "y": 291,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 310
+          }
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M936 336L942 336Q948 336 948 342L948 510Q948 516 942 516L943 516",
+          "arrow": {
+            "x": 936,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M924 321L924 316Q924 312 928 312L952 312Q960 312 960 320L960 580Q960 588 952 588L918 588Q912 588 912 594L912 594Q912 600 906 600L907 600",
+          "arrow": {
+            "x": 900,
+            "y": 600,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "file:internal/store/sowing.go",
+          "removed": false,
+          "path": "M768 387L768 410",
+          "arrow": {
+            "x": 768,
+            "y": 417,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 406
+          }
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M936 372L942 372Q948 372 948 378L948 510Q948 516 942 516L943 516",
+          "arrow": {
+            "x": 936,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M924 387L924 400Q924 408 932 408L952 408Q960 408 960 416L960 592Q960 600 952 600L907 600",
+          "arrow": {
+            "x": 900,
+            "y": 600,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M756 447L756 473",
+          "arrow": {
+            "x": 756,
+            "y": 480,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M924 447L924 568Q924 576 916 576L892 576Q888 576 888 580L888 578",
+          "arrow": {
+            "x": 888,
+            "y": 585,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M936 204L942 204Q948 204 948 210L948 510Q948 516 942 516L943 516",
+          "arrow": {
+            "x": 936,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M924 189L924 184Q924 180 928 180L952 180Q960 180 960 188L960 580Q960 588 952 588L918 588Q912 588 912 594L912 594Q912 600 906 600L907 600",
+          "arrow": {
+            "x": 900,
+            "y": 600,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "go-package:internal/admin",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M444 216L545 216",
+          "arrow": {
+            "x": 552,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:internal/api",
+          "to": "go-package:internal/store",
+          "removed": false,
+          "path": "M444 408L545 408",
+          "arrow": {
+            "x": 552,
+            "y": 408,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:internal/store",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M780 684L780 737",
+          "arrow": {
+            "x": 780,
+            "y": 744,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:internal/store/db",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M588 648L488 648Q480 648 480 656L480 737",
+          "arrow": {
+            "x": 480,
+            "y": 744,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "go-package:internal/store/db",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M720 660L720 737",
+          "arrow": {
+            "x": 720,
+            "y": 744,
+            "direction": "down"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "go-package:internal/store/db",
+          "text": "+2 more",
+          "more": true,
+          "x": 624,
+          "y": 624,
+          "width": 276
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/store/db",
+      "width": 1032,
+      "height": 684,
+      "rowCount": 2,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 420,
+        "height": 408,
+        "heightNow": 408
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 313,
+        "height": 28,
+        "text": "Go package internal/store/db · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 607.6,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/store/db",
+          "text": "internal/store/db",
+          "x": 813.8,
+          "y": 24,
+          "width": 174.6,
+          "height": 34
+        }
+      ],
+      "contains": "M901.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/harvests.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/harvests.go",
+          "text": "reads harvests"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "file:internal/store/seeds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/seeds.go",
+          "text": "writes plants"
+        },
+        {
+          "part": "file:internal/store/sowing.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/sowing.go",
+          "text": "writes sowings"
+        },
+        {
+          "part": "file:internal/store/waterings.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/waterings.go",
+          "text": "writes waterings"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 372,
+          "width": 396,
+          "height": 132,
+          "look": "frame",
+          "name": "internal/server/",
+          "text": "2 of 4 use it"
+        },
+        {
+          "part": "file:internal/server/health.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 417,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "health.go",
+          "text": "answers 2 URLs"
+        },
+        {
+          "part": "file:internal/server/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 453,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "5 URLs in 2 files"
+        },
+        {
+          "part": "file:internal/store/db/db.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "db.go",
+          "text": "uses 4 files"
+        },
+        {
+          "part": "go-package:internal/store/db/mysql",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 192,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "mysql/"
+        },
+        {
+          "part": "file:internal/store/db/mysql/mysql.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 660,
+          "y": 237,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "mysql.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "go-package:internal/store/db/postgres",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 312,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "postgres/"
+        },
+        {
+          "part": "file:internal/store/db/postgres/postgres.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 660,
+          "y": 357,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "postgres.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "go-package:internal/store/db/sqlite",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 429,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "sqlite/",
+          "text": "2 files"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 324,
+          "y": 564,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 564,
+          "y": 564,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 804,
+          "y": 564,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M444 432L450 432Q456 432 456 438L456 460Q456 468 464 468L604 468Q612 468 612 460L612 260Q612 252 620 252L653 252",
+          "arrow": {
+            "x": 660,
+            "y": 252,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 519,
+            "y": 485
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M432 417L432 412Q432 408 436 408L508 408Q516 408 516 400L516 380Q516 372 524 372L653 372",
+          "arrow": {
+            "x": 660,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M444 432L568 432Q576 432 576 424L576 308Q576 300 584 300L654 300Q660 300 660 294L660 295",
+          "arrow": {
+            "x": 660,
+            "y": 288,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M444 432L450 432Q456 432 456 426L456 426Q456 420 462 420L520 420Q528 420 528 412L528 404Q528 396 536 396L617 396",
+          "arrow": {
+            "x": 624,
+            "y": 396,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/health.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M120 432L114 432Q108 432 108 438L108 520Q108 528 116 528L628 528Q636 528 636 520L636 466",
+          "arrow": {
+            "x": 636,
+            "y": 459,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M432 483L432 508Q432 516 440 516L592 516Q600 516 600 508L600 499",
+          "arrow": {
+            "x": 600,
+            "y": 492,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M468 129L468 124Q468 120 472 120L604 120Q612 120 612 128L612 196Q612 204 620 204L628 204Q636 204 636 212L636 220Q636 228 644 228L668 228Q672 228 672 232L672 230",
+          "arrow": {
+            "x": 672,
+            "y": 237,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M456 129L456 116Q456 108 464 108L568 108Q576 108 576 116L576 220Q576 228 584 228L628 228Q636 228 636 236L636 340Q636 348 644 348L668 348Q672 348 672 352L672 350",
+          "arrow": {
+            "x": 672,
+            "y": 357,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M444 129L444 104Q444 96 452 96L556 96Q564 96 564 104L564 196Q564 204 572 204L604 204Q612 204 612 212L612 234Q612 240 618 240L617 240",
+          "arrow": {
+            "x": 624,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M432 129L432 92Q432 84 440 84L544 84Q552 84 552 92L552 244Q552 252 560 252L570 252Q576 252 576 258L576 258Q576 264 582 264L640 264Q648 264 648 272L648 305",
+          "arrow": {
+            "x": 648,
+            "y": 312,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 144L496 144Q504 144 504 152L504 436Q504 444 512 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M792 159L792 185",
+          "arrow": {
+            "x": 792,
+            "y": 192,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M972 144L978 144Q984 144 984 150L984 342Q984 348 978 348L979 348",
+          "arrow": {
+            "x": 972,
+            "y": 348,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M624 144L608 144Q600 144 600 152L600 436Q600 444 608 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/mysql/mysql.go",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M936 252L1024 252Q1032 252 1032 260L1032 532Q1032 540 1024 540L524 540Q516 540 516 548L516 557",
+          "arrow": {
+            "x": 516,
+            "y": 564,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/db/postgres/postgres.go",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M936 372L976 372Q984 372 984 380L984 544Q984 552 976 552L762 552Q756 552 756 558L756 557",
+          "arrow": {
+            "x": 756,
+            "y": 564,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 180L532 180Q540 180 540 188L540 232Q540 240 548 240L606 240Q612 240 612 246L612 246Q612 252 618 252L653 252",
+          "arrow": {
+            "x": 660,
+            "y": 252,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 180L486 180Q492 180 492 174L492 174Q492 168 498 168L520 168Q528 168 528 176L528 352Q528 360 536 360L642 360Q648 360 648 366L648 366Q648 372 654 372L653 372",
+          "arrow": {
+            "x": 660,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M480 180L486 180Q492 180 492 186L492 186Q492 192 498 192L510 192Q516 192 516 198L516 198Q516 204 522 204L604 204Q612 204 612 212L612 234Q612 240 618 240L617 240",
+          "arrow": {
+            "x": 624,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M84 180L78 180Q72 180 72 186L72 340Q72 348 80 348L617 348",
+          "arrow": {
+            "x": 624,
+            "y": 348,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 180L486 180Q492 180 492 186L492 436Q492 444 500 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 216L486 216Q492 216 492 222L492 222Q492 228 498 228L510 228Q516 228 516 234L516 234Q516 240 522 240L606 240Q612 240 612 246L612 246Q612 252 618 252L653 252",
+          "arrow": {
+            "x": 660,
+            "y": 252,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M84 216L68 216Q60 216 60 224L60 352Q60 360 68 360L642 360Q648 360 648 366L648 366Q648 372 654 372L653 372",
+          "arrow": {
+            "x": 660,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M480 216L486 216Q492 216 492 210L492 210Q492 204 498 204L604 204Q612 204 612 212L612 234Q612 240 618 240L617 240",
+          "arrow": {
+            "x": 624,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M84 216L78 216Q72 216 72 222L72 340Q72 348 80 348L617 348",
+          "arrow": {
+            "x": 624,
+            "y": 348,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 216L556 216Q564 216 564 224L564 436Q564 444 572 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 252L486 252Q492 252 492 246L492 246Q492 240 498 240L606 240Q612 240 612 246L612 246Q612 252 618 252L653 252",
+          "arrow": {
+            "x": 660,
+            "y": 252,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 252L486 252Q492 252 492 258L492 258Q492 264 498 264L508 264Q516 264 516 272L516 352Q516 360 524 360L642 360Q648 360 648 366L648 366Q648 372 654 372L653 372",
+          "arrow": {
+            "x": 660,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M84 252L56 252Q48 252 48 244L48 128Q48 120 56 120L412 120Q420 120 420 112L420 104Q420 96 428 96L556 96Q564 96 564 104L564 196Q564 204 572 204L604 204Q612 204 612 212L612 234Q612 240 618 240L617 240",
+          "arrow": {
+            "x": 624,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M84 252L78 252Q72 252 72 258L72 340Q72 348 80 348L617 348",
+          "arrow": {
+            "x": 624,
+            "y": 348,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 252L544 252Q552 252 552 260L552 436Q552 444 560 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 288L486 288Q492 288 492 282L492 282Q492 276 498 276L668 276Q672 276 672 272L672 274",
+          "arrow": {
+            "x": 672,
+            "y": 267,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 288L486 288Q492 288 492 294L492 294Q492 300 498 300L508 300Q516 300 516 308L516 352Q516 360 524 360L642 360Q648 360 648 366L648 366Q648 372 654 372L653 372",
+          "arrow": {
+            "x": 660,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M84 288L44 288Q36 288 36 280L36 128Q36 120 44 120L412 120Q420 120 420 112L420 104Q420 96 428 96L556 96Q564 96 564 104L564 196Q564 204 572 204L604 204Q612 204 612 212L612 234Q612 240 618 240L617 240",
+          "arrow": {
+            "x": 624,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M84 288L78 288Q72 288 72 294L72 340Q72 348 80 348L617 348",
+          "arrow": {
+            "x": 624,
+            "y": 348,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 288L532 288Q540 288 540 296L540 436Q540 444 548 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M468 339L468 376Q468 384 476 384L604 384Q612 384 612 376L612 284Q612 276 620 276L668 276Q672 276 672 272L672 274",
+          "arrow": {
+            "x": 672,
+            "y": 267,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M456 339L456 352Q456 360 464 360L510 360Q516 360 516 366L516 366Q516 372 522 372L653 372",
+          "arrow": {
+            "x": 660,
+            "y": 372,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M480 324L568 324Q576 324 576 316L576 308Q576 300 584 300L654 300Q660 300 660 294L660 295",
+          "arrow": {
+            "x": 660,
+            "y": 288,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M444 339L444 344Q444 348 448 348L617 348",
+          "arrow": {
+            "x": 624,
+            "y": 348,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 324L496 324Q504 324 504 332L504 436Q504 444 512 444L617 444",
+          "arrow": {
+            "x": 624,
+            "y": 444,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:internal/server",
+          "to": "go-package:internal/store/db",
+          "removed": false,
+          "path": "M480 456L581 456",
+          "arrow": {
+            "x": 588,
+            "y": 456,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "go-package:internal/store/db",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M816 492L816 557",
+          "arrow": {
+            "x": 816,
+            "y": 564,
+            "direction": "down"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/store/db/mysql",
+      "width": 1020,
+      "height": 684,
+      "rowCount": 2,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 408,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 357,
+        "height": 28,
+        "text": "Go package internal/store/db/mysql · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 578.2,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/store/db/mysql",
+          "text": "internal/store/db/mysql",
+          "x": 784.4,
+          "y": 24,
+          "width": 221.4,
+          "height": 34
+        }
+      ],
+      "contains": "M895.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/db/db.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/db/db.go",
+          "text": "uses 4 files"
+        },
+        {
+          "part": "file:internal/store/harvests.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/harvests.go",
+          "text": "reads harvests"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "file:internal/store/seeds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/seeds.go",
+          "text": "writes plants"
+        },
+        {
+          "part": "file:internal/store/sowing.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/sowing.go",
+          "text": "writes sowings"
+        },
+        {
+          "part": "file:internal/store/waterings.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 345,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/waterings.go",
+          "text": "writes waterings"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 408,
+          "width": 396,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/server/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "file:internal/server/health.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 453,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "health.go",
+          "text": "answers 2 URLs"
+        },
+        {
+          "part": "file:internal/store/db/mysql/mysql.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "mysql.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 684,
+          "y": 564,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M444 468L688 468Q696 468 696 460L696 166",
+          "arrow": {
+            "x": 696,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 704,
+            "y": 401
+          }
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/mysql",
+          "removed": false,
+          "path": "M480 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/mysql/mysql.go",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M792 159L792 557",
+          "arrow": {
+            "x": 792,
+            "y": 564,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 216L628 216Q636 216 636 208L636 166",
+          "arrow": {
+            "x": 636,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 252L640 252Q648 252 648 244L648 166",
+          "arrow": {
+            "x": 648,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 288L652 288Q660 288 660 280L660 166",
+          "arrow": {
+            "x": 660,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 324L664 324Q672 324 672 316L672 166",
+          "arrow": {
+            "x": 672,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "file:internal/store/db/mysql/mysql.go",
+          "removed": false,
+          "path": "M480 360L676 360Q684 360 684 352L684 166",
+          "arrow": {
+            "x": 684,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/store/db/postgres",
+      "width": 1044,
+      "height": 684,
+      "rowCount": 2,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 432,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 380,
+        "height": 28,
+        "text": "Go package internal/store/db/postgres · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 578.5,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/store/db/postgres",
+          "text": "internal/store/db/postgres",
+          "x": 784.7,
+          "y": 24,
+          "width": 244.8,
+          "height": 34
+        }
+      ],
+      "contains": "M907.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/db/db.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/db/db.go",
+          "text": "uses 4 files"
+        },
+        {
+          "part": "file:internal/store/harvests.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/harvests.go",
+          "text": "reads harvests"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "file:internal/store/seeds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/seeds.go",
+          "text": "writes plants"
+        },
+        {
+          "part": "file:internal/store/sowing.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/sowing.go",
+          "text": "writes sowings"
+        },
+        {
+          "part": "file:internal/store/waterings.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 345,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/waterings.go",
+          "text": "writes waterings"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 408,
+          "width": 396,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/server/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "file:internal/server/health.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 453,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "health.go",
+          "text": "answers 2 URLs"
+        },
+        {
+          "part": "file:internal/store/db/postgres/postgres.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "postgres.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 696,
+          "y": 564,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M444 468L688 468Q696 468 696 460L696 166",
+          "arrow": {
+            "x": 696,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 704,
+            "y": 401
+          }
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 144L617 144",
+          "arrow": {
+            "x": 624,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/postgres",
+          "removed": false,
+          "path": "M480 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/postgres/postgres.go",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M804 159L804 557",
+          "arrow": {
+            "x": 804,
+            "y": 564,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 216L628 216Q636 216 636 208L636 166",
+          "arrow": {
+            "x": 636,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 252L640 252Q648 252 648 244L648 166",
+          "arrow": {
+            "x": 648,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 288L652 288Q660 288 660 280L660 166",
+          "arrow": {
+            "x": 660,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 324L664 324Q672 324 672 316L672 166",
+          "arrow": {
+            "x": 672,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "file:internal/store/db/postgres/postgres.go",
+          "removed": false,
+          "path": "M480 360L676 360Q684 360 684 352L684 166",
+          "arrow": {
+            "x": 684,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/store/db/sqlite",
+      "width": 1022,
+      "height": 684,
+      "rowCount": 2,
+      "frame": {
+        "x": 588,
+        "y": 84,
+        "width": 408,
+        "height": 144,
+        "heightNow": 144
+      },
+      "head": {
+        "x": 612,
+        "y": 94,
+        "width": 360,
+        "height": 28,
+        "text": "Go package internal/store/db/sqlite · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 574.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/store/db/sqlite",
+          "text": "internal/store/db/sqlite",
+          "x": 780.5,
+          "y": 24,
+          "width": 229.2,
+          "height": 34
+        }
+      ],
+      "contains": "M895.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/store/beds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/beds.go",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "file:internal/store/db/db.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/db/db.go",
+          "text": "uses 4 files"
+        },
+        {
+          "part": "file:internal/store/harvests.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/harvests.go",
+          "text": "reads harvests"
+        },
+        {
+          "part": "file:internal/store/plants.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/plants.go",
+          "text": "reads plants"
+        },
+        {
+          "part": "file:internal/store/seeds.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/seeds.go",
+          "text": "writes plants"
+        },
+        {
+          "part": "file:internal/store/sowing.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/sowing.go",
+          "text": "writes sowings"
+        },
+        {
+          "part": "file:internal/store/waterings.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 345,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "internal/store/waterings.go",
+          "text": "writes waterings"
+        },
+        {
+          "part": "go-package:internal/server",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 408,
+          "width": 396,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/server/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "file:internal/server/health.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 453,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "health.go",
+          "text": "answers 2 URLs"
+        },
+        {
+          "part": "file:internal/store/db/sqlite/functions.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "functions.go",
+          "text": "asks the database"
+        },
+        {
+          "part": "file:internal/store/db/sqlite/sqlite.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 165,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "sqlite.go"
+        },
+        {
+          "part": "database:sqlite",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 684,
+          "y": 564,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/server/health.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M444 468L688 468Q696 468 696 460L696 202",
+          "arrow": {
+            "x": 696,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/beds.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M480 144L604 144Q612 144 612 152L612 174Q612 180 618 180L617 180",
+          "arrow": {
+            "x": 624,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/db.go",
+          "to": "go-package:internal/store/db/sqlite",
+          "removed": false,
+          "path": "M480 180L581 180",
+          "arrow": {
+            "x": 588,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "file:internal/store/db/sqlite/functions.go",
+          "to": "database:sqlite",
+          "removed": false,
+          "path": "M960 144L966 144Q972 144 972 150L972 568Q972 576 964 576L895 576",
+          "arrow": {
+            "x": 888,
+            "y": 576,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "file:internal/store/harvests.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M480 216L628 216Q636 216 636 208L636 202",
+          "arrow": {
+            "x": 636,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/plants.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M480 252L640 252Q648 252 648 244L648 202",
+          "arrow": {
+            "x": 648,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/seeds.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M480 288L652 288Q660 288 660 280L660 202",
+          "arrow": {
+            "x": 660,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/sowing.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M480 324L664 324Q672 324 672 316L672 202",
+          "arrow": {
+            "x": 672,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "file:internal/store/waterings.go",
+          "to": "file:internal/store/db/sqlite/sqlite.go",
+          "removed": false,
+          "path": "M480 360L676 360Q684 360 684 352L684 202",
+          "arrow": {
+            "x": 684,
+            "y": 195,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/trowel",
+      "width": 816,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Go package internal/trowel · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 75.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/trowel",
+          "text": "internal/trowel",
+          "x": 281.6,
+          "y": 24,
+          "width": 159,
+          "height": 34
+        }
+      ],
+      "contains": "M361.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/trowel/trowel.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "trowel.go",
+          "text": "uses clock/"
+        },
+        {
+          "part": "go-package:internal/clock",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "internal/clock/",
+          "text": "has 1 file"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/trowel/trowel.go",
+          "to": "go-package:internal/clock",
+          "removed": false,
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
+          "arrow": {
+            "x": 552,
+            "y": 111,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "go-package:internal/web",
+      "width": 1128,
+      "height": 312,
+      "rowCount": 1,
+      "frame": {
+        "x": 576,
+        "y": 84,
+        "width": 528,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 600,
+        "y": 94,
+        "width": 480,
+        "height": 28,
+        "text": "Go package internal/web · 1 URL, some can be missing · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "go-request-packages",
+          "x": 669.1,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "go-package:internal/web",
+          "text": "internal/web",
+          "x": 875.3,
+          "y": 24,
+          "width": 135.6,
+          "height": 34
+        }
+      ],
+      "contains": "M943.1 58V84",
+      "boxes": [
+        {
+          "part": "file:internal/server/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "internal/server/routes.go",
+          "text": "5 URLs in 2 files"
+        },
+        {
+          "part": "go-package:internal/admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 192,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "internal/admin/",
+          "text": "1 of 3 use it"
+        },
+        {
+          "part": "file:internal/admin/routes.go",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 237,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "routes.go",
+          "text": "URLs are not read"
+        },
+        {
+          "part": "file:internal/web/router.go",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 456,
+          "height": 30,
+          "look": "small",
+          "name": "router.go",
+          "text": "/admin/*"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:internal/admin/routes.go",
+          "to": "go-package:internal/web",
+          "removed": false,
+          "path": "M432 252L484 252Q492 252 492 244L492 188Q492 180 500 180L569 180",
+          "arrow": {
+            "x": 576,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:internal/server/routes.go",
+          "to": "file:internal/web/router.go",
+          "removed": false,
+          "path": "M468 144L605 144",
+          "arrow": {
+            "x": 612,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 525,
+            "y": 135
+          }
+        },
+        {
+          "from": "go-package:internal/admin",
+          "to": "go-package:internal/web",
+          "removed": false,
+          "path": "M456 192L456 176Q456 168 464 168L569 168",
+          "arrow": {
+            "x": 576,
+            "y": 168,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:internal/server/routes.go",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    }
+  ],
+  "compared": null
+}

@@ -11,6 +11,7 @@ fn a_word_is_not_beside_another_line() {
     let other = vec![(0, 144), (240, 144)];
     let word = |routes: &[Vec<(i32, i32)>]| -> Option<Rect> {
         let taken = Taken {
+            no_heads: false,
             rects: &[],
             routes,
             frames: &[],
@@ -36,6 +37,7 @@ fn a_word_that_the_edge_would_cut_goes_to_another_place() {
     // outside the picture.
     let own = vec![(228, 0), (228, 240)];
     let taken = Taken {
+        no_heads: false,
         rects: &[],
         routes: std::slice::from_ref(&own),
         frames: &[],
@@ -49,4 +51,33 @@ fn a_word_that_the_edge_would_cut_goes_to_another_place() {
     // A picture with no room for the word at all has no word.
     let narrow = Taken { width: 60, ..taken };
     assert!(place("sends e-mails", &[(30, 0), (30, 240)], &narrow).is_none());
+}
+
+/// A word over a box reads as the name of the box: only a line that ends
+/// there can have its word there.
+#[test]
+fn no_word_is_the_head_of_a_box_of_another_line() {
+    let boxed = Rect {
+        x: 0,
+        y: 60,
+        width: 200,
+        height: 30,
+    };
+    let route = [(60, 40), (60, 58), (90, 58)];
+    let taken = |no_heads| Taken {
+        no_heads,
+        rects: std::slice::from_ref(&boxed),
+        routes: &[],
+        frames: &[],
+        width: 400,
+    };
+    let is_over = |rect: &Rect| rect.bottom() <= boxed.y && boxed.y - rect.bottom() < 12;
+    let free = place("runs", &[(60, 0), (60, 58)], &taken(false));
+    assert!(free.is_some());
+    // The line ends at the box.
+    assert!(place("runs", &route, &taken(true)).is_some());
+    // The line passes over the box to a place far from it.
+    let far = [(400, 50), (20, 50)];
+    let rect = place("runs", &far, &taken(true));
+    assert!(rect.is_none_or(|rect| !is_over(&rect)));
 }

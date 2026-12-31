@@ -251,6 +251,7 @@ impl<'a> Drawing<'a> {
                         rects: &taken,
                         routes: &lines,
                         frames: &frames,
+                        no_heads: self.request.inside.as_ref().is_some_and(|own| own.is_go),
                         width,
                     },
                 );

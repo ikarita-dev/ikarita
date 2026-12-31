@@ -31,7 +31,8 @@ impl Files<'_> {
             let has_urls = self
                 .files_below(at)
                 .iter()
-                .any(|&at| !urls(self.part(at)).is_empty());
+                .any(|&at| !urls(self.part(at)).is_empty())
+                || self.has_unread(at);
             let asking = Reverse(self.asking(at));
             let used = match self.is_crate && self.is_folder(at) {
                 true => self.used(at),

@@ -11,7 +11,7 @@ use ikarita_model::Reader;
 use super::harness::map_of;
 
 /// The levels of an example, with their places.
-fn pictures(name: &str) -> Vec<(Level, LevelPlaces)> {
+pub(super) fn pictures(name: &str) -> Vec<(Level, LevelPlaces)> {
     let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
     let readers = ikarita::readers::readers();
     let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
@@ -21,17 +21,17 @@ fn pictures(name: &str) -> Vec<(Level, LevelPlaces)> {
     views.levels.into_iter().zip(places).collect()
 }
 
-fn of<'l>(all: &'l [(Level, LevelPlaces)], open: &str) -> &'l (Level, LevelPlaces) {
+pub(super) fn of<'l>(all: &'l [(Level, LevelPlaces)], open: &str) -> &'l (Level, LevelPlaces) {
     let mut all = all.iter();
     let found = all.find(|(level, _)| level.open.as_ref().is_some_and(|own| own.as_str() == open));
     found.expect("the level")
 }
 
-fn head(places: &LevelPlaces) -> &str {
+pub(super) fn head(places: &LevelPlaces) -> &str {
     places.head.as_ref().map_or("", |head| head.text.as_str())
 }
 
-fn rows(items: &[Item]) -> Vec<String> {
+pub(super) fn rows(items: &[Item]) -> Vec<String> {
     let row = |item: &Item| format!("{} | {}", item.name, item.text.as_deref().unwrap_or(""));
     items.iter().map(row).collect()
 }

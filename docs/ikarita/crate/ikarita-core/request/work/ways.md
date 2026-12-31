@@ -28,7 +28,7 @@ None.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request::work::made`](made.md) · approximate · `use` line, path in the code · [`crates/core/src/request/work/made.rs:8`](../../../../../../crates/core/src/request/work/made.rs#L8)
 
 ## Neighbours
 
@@ -36,8 +36,10 @@ None.
 flowchart TB
   crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__flow["module flow"]:::outside
+  crate__ikarita_core__request__work__made["module made"]
   crate__ikarita_core__request__work__ways["module ways"]:::this
   crate__ikarita_core__run["module run"]:::outside
+  crate__ikarita_core__request__work__made -.-> crate__ikarita_core__request__work__ways
   crate__ikarita_core__request__work__ways -.-> crate__ikarita_model
   crate__ikarita_core__request__work__ways -.-> crate__ikarita_core__flow
   crate__ikarita_core__request__work__ways -.-> crate__ikarita_core__run

@@ -144,6 +144,7 @@ impl<'a> Files<'a> {
         numbers
             .into_iter()
             .filter_map(|number| self.numbered(number))
+            .filter(|own| !self.is_for_tests(own.from) && !self.is_for_tests(own.to))
             .collect()
     }
 

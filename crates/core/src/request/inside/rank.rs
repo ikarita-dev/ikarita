@@ -101,6 +101,12 @@ impl Files<'_> {
 
     /// `14 files use it`: for a row of a full folder with nothing else to say.
     pub(super) fn used_by(&self, at: usize) -> Option<String> {
+        // An import names the Go package, and not which file of it: the number
+        // would be too small.
+        let package = self.index.chains[at].iter().rev().nth(1);
+        if self.is_go() && package.is_some_and(|&own| self.users(own) > 0) {
+            return None;
+        }
         match self.users(at) {
             0 => None,
             1 => Some("1 file uses it".to_owned()),

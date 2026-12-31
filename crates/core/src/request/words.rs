@@ -15,6 +15,9 @@ pub(super) struct Taken<'a> {
     pub rects: &'a [Rect],
     pub routes: &'a [Vec<(i32, i32)>],
     pub frames: &'a [Rect],
+    /// True when no word stands beside a box that its line does not reach, or
+    /// on a border: the line has no word then.
+    pub no_heads: bool,
     /// A word outside the picture would be cut.
     pub width: i32,
 }
@@ -32,6 +35,22 @@ impl Taken<'_> {
         !others
             .flat_map(|route| route.windows(2))
             .any(|pair| wide.is_crossed(pair[0], pair[1]))
+    }
+
+    /// The word does not touch the top or the bottom of a box that its line
+    /// does not reach.
+    fn is_no_head(&self, rect: &Rect, own: &[(i32, i32)]) -> bool {
+        let ends = [own.first(), own.last()];
+        !self.no_heads
+            || !self.rects.iter().any(|other| {
+                let space = (other.y - rect.bottom()).max(rect.y - other.bottom());
+                let is_over = rect.x < other.right() && other.x < rect.right();
+                let is_end = ends.iter().flatten().any(|end| {
+                    (other.x - GRID..=other.right() + GRID).contains(&end.0)
+                        && (other.y - GRID..=other.bottom() + GRID).contains(&end.1)
+                });
+                is_over && (0..GRID).contains(&space) && !is_end
+            })
     }
 
     fn is_free(&self, rect: &Rect, borders: bool) -> bool {
@@ -73,7 +92,10 @@ pub(super) fn place(word: &str, route: &[(i32, i32)], taken: &Taken) -> Option<R
         route.windows(2).map(|pair| (pair[0], pair[1])).collect();
     // The longest segment first; a stable sort keeps the order of the route.
     segments.sort_by_key(|(a, b)| std::cmp::Reverse((a.0 - b.0).abs() + (a.1 - b.1).abs()));
-    for (borders, alone) in [(true, 2 * GRID), (true, GRID), (true, 0), (false, 0)] {
+    let tries = [(true, 2 * GRID), (true, GRID), (true, 0), (false, 0)];
+    // Such a word is not on the border of a frame either.
+    let tries = &tries[..if taken.no_heads { 3 } else { 4 }];
+    for &(borders, alone) in tries {
         for &(a, b) in &segments {
             let middle = ((a.0 + b.0) / 2, (a.1 + b.1) / 2);
             let half = ((a.0 - b.0).abs() + (a.1 - b.1).abs()) / 2;
@@ -94,7 +116,10 @@ pub(super) fn place(word: &str, route: &[(i32, i32)], taken: &Taken) -> Option<R
                             width,
                             height: HEIGHT,
                         };
-                        if taken.is_free(&rect, borders) && taken.is_alone(&rect, route, alone) {
+                        if taken.is_free(&rect, borders)
+                            && taken.is_alone(&rect, route, alone)
+                            && taken.is_no_head(&rect, route)
+                        {
                             return Some(rect);
                         }
                     }

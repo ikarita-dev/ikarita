@@ -1,0 +1,1626 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "database:mysql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "MySQL database",
+      "label": "MySQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/go-sql-driver/mysql v1.8.1 in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/mysql/mysql.go",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "github.com/lib/pq v1.10.9 in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/postgres/postgres.go",
+        "line": 6
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:sqlite",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "SQLite database",
+      "label": "SQLite",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "modernc.org/sqlite v1.33.1 in go.mod"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/sqlite/functions.go",
+        "line": 3
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "go-module:.",
+      "kind": "go-module",
+      "role": "app",
+      "form": "cut",
+      "word": "Go module",
+      "label": "example.com/garden",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "go.mod",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "go.mod"
+      ]
+    },
+    {
+      "name": "go-package:cmd/garden",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "cmd/garden",
+      "parent": "go-module:.",
+      "outputs": [
+        "binary"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "cmd/garden/main.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "cmd/garden/main.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/admin",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/admin",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/admin/beds.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/admin/beds.go",
+        "internal/admin/plants.go",
+        "internal/admin/routes.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/api",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/api",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/beds/{id}",
+          "pattern": "chi-route",
+          "place": {
+            "path": "internal/api/routes.go",
+            "line": 18
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/plants",
+          "pattern": "chi-route",
+          "place": {
+            "path": "internal/api/routes.go",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/plants",
+          "pattern": "chi-route",
+          "place": {
+            "path": "internal/api/routes.go",
+            "line": 17
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "internal/api/beds.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/api/beds.go",
+        "internal/api/plants.go",
+        "internal/api/routes.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/barrow",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/barrow",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/barrow/barrow.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/barrow/barrow.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/bucket",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/bucket",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/bucket/bucket.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/bucket/bucket.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/clock",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/clock",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/clock/clock.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/clock/clock.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/dibber",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/dibber",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/dibber/dibber.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/dibber/dibber.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/fork",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/fork",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/fork/fork.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/fork/fork.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/gloves",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/gloves",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/gloves/gloves.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/gloves/gloves.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/hoe",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/hoe",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/hoe/hoe.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/hoe/hoe.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/hose",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/hose",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/hose/hose.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/hose/hose.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/knife",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/knife",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/knife/knife.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/knife/knife.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/label",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/label",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/label/label.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/label/label.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/ladder",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/ladder",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/ladder/ladder.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/ladder/ladder.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/mail",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/mail",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/mail/mail.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/mail/mail.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/net",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/net",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/net/net.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/net/net.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/pot",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/pot",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/pot/pot.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/pot/pot.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/rake",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/rake",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/rake/rake.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/rake/rake.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/saw",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/saw",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/saw/saw.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/saw/saw.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/server",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/server",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /admin/*",
+          "pattern": "chi-route",
+          "place": {
+            "path": "internal/server/routes.go",
+            "line": 19
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /health",
+          "pattern": "chi-route",
+          "place": {
+            "path": "internal/server/routes.go",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /ready",
+          "pattern": "chi-route",
+          "place": {
+            "path": "internal/server/routes.go",
+            "line": 17
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "internal/server/health.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/server/health.go",
+        "internal/server/limits.go",
+        "internal/server/routes.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/server/servertest",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/server/servertest",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": {
+        "summary": "Package servertest runs a server for the tests.",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "Package servertest runs a server for the tests.",
+          "place": {
+            "path": "internal/server/servertest/server.go",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": null
+      },
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/server/servertest/server.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/server/servertest/server.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/shears",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/shears",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/shears/shears.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/shears/shears.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/sieve",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/sieve",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/sieve/sieve.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/sieve/sieve.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/spade",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/spade",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/spade/spade.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/spade/spade.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/store",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/store",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/beds.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/store/beds.go",
+        "internal/store/driver.go",
+        "internal/store/harvests.go",
+        "internal/store/plants.go",
+        "internal/store/seeds.go",
+        "internal/store/sowing.go",
+        "internal/store/waterings.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/store/db",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/store/db",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/db.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/store/db/db.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/store/db/mysql",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/store/db/mysql",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "mysql"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/mysql/mysql.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/store/db/mysql/mysql.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/store/db/postgres",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/store/db/postgres",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "pq"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/postgres/postgres.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/store/db/postgres/postgres.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/store/db/sqlite",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/store/db/sqlite",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "sqlite"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/store/db/sqlite/functions.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/store/db/sqlite/functions.go",
+        "internal/store/db/sqlite/sqlite.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/trowel",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/trowel",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/trowel/trowel.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/trowel/trowel.go"
+      ]
+    },
+    {
+      "name": "go-package:internal/web",
+      "kind": "go-package",
+      "role": "inside",
+      "form": "cut",
+      "word": "Go package",
+      "label": "internal/web",
+      "parent": "go-module:.",
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "chi"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "internal/web/router.go",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "internal/web/router.go"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "go-package:cmd/garden",
+      "to": "go-package:internal/server",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "cmd/garden/main.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/admin",
+      "to": "go-package:internal/store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/admin/beds.go",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/admin/plants.go",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/admin/routes.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/admin",
+      "to": "go-package:internal/web",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/admin/routes.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/api",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/api/plants.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/api",
+      "to": "go-package:internal/store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/api/beds.go",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/api/plants.go",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/api/routes.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/barrow",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/barrow/barrow.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/bucket",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/bucket/bucket.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/dibber",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/dibber/dibber.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/fork",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/fork/fork.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/gloves",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/gloves/gloves.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/hoe",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/hoe/hoe.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/hose",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/hose/hose.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/knife",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/knife/knife.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/label",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/label/label.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/ladder",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/ladder/ladder.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/net",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/net/net.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/pot",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/pot/pot.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/rake",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/rake/rake.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/saw",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/saw/saw.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/server",
+      "to": "go-package:internal/admin",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/routes.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/server",
+      "to": "go-package:internal/api",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/routes.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/server",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/health.go",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/limits.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/server",
+      "to": "go-package:internal/store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/health.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/server",
+      "to": "go-package:internal/store/db",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/routes.go",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/server/servertest",
+      "to": "go-package:internal/mail",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/server/servertest/server.go",
+            "line": 9
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/shears",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/shears/shears.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/sieve",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/sieve/sieve.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/spade",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/spade/spade.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db",
+      "to": "go-package:internal/store",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/store/db/db.go",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db",
+      "to": "go-package:internal/store/db/mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/store/db/db.go",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db",
+      "to": "go-package:internal/store/db/postgres",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/store/db/db.go",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db",
+      "to": "go-package:internal/store/db/sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/store/db/db.go",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db/mysql",
+      "to": "database:mysql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "internal/store/db/mysql/mysql.go",
+            "line": 6
+          },
+          "name": "github.com/go-sql-driver/mysql"
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db/postgres",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "internal/store/db/postgres/postgres.go",
+            "line": 6
+          },
+          "name": "github.com/lib/pq"
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/store/db/sqlite",
+      "to": "database:sqlite",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "internal/store/db/sqlite/functions.go",
+            "line": 3
+          },
+          "name": "modernc.org/sqlite"
+        }
+      ]
+    },
+    {
+      "from": "go-package:internal/trowel",
+      "to": "go-package:internal/clock",
+      "exact": true,
+      "found": [
+        {
+          "fact": "go-import",
+          "place": {
+            "path": "internal/trowel/trowel.go",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Go code that build constraints exclude for linux/amd64",
+      "place": null
+    },
+    {
+      "text": "Go imports that a replace directive sends to a different module",
+      "place": null
+    },
+    {
+      "text": "Go routes on a router type of the app",
+      "place": {
+        "path": "internal/admin/routes.go",
+        "line": null
+      }
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "chi route patterns that the map cannot read",
+      "place": {
+        "path": "internal/web/router.go",
+        "line": 22
+      }
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Go code in a library other than net/http, Gin, Echo and Fiber",
+      "place": null
+    },
+    {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}
