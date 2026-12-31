@@ -223,9 +223,13 @@ function afterFit() {
       if (x > 0.5 && y > 0.5) problems.push(`6: after a fit, box ${box.dataset.part} is under ${what}`);
     }
   }
+  // The head stays in the stage, but never past the right side of its frame
+  // (12b): a wide box outside that is selected can push the frame out.
   const head = document.querySelector('#map .frame-head .text');
+  const place = head && head.closest('.frame-head');
+  const atEnd = place && Number(place.dataset.at.split(' ')[2]) <= Number(/translate\(([-\d.]+)/.exec(place.getAttribute('transform'))[1]) + 0.01;
   const stage = document.getElementById('stage').getBoundingClientRect();
-  if (head && head.getBoundingClientRect().left < stage.left - 0.5) problems.push('6: after a fit, the head of the frame is cut at the left side of the stage');
+  if (head && !atEnd && head.getBoundingClientRect().left < stage.left - 0.5) problems.push('6: after a fit, the head of the frame is cut at the left side of the stage');
   return problems;
 }
 

@@ -11,9 +11,9 @@ const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
 const card = (page) => page.locator('.card');
 const address = (page, label) => card(page).getByRole('button', { name: `Follow ${label.replace(/^ANY /, '')}`, exact: true });
 const field = (page) => card(page).getByRole('textbox', { name: 'Paste or type a URL' });
-const follows = async (page, label) => {
+const follows = async (page, label, folder = '') => {
   await expect(page.locator('#map.follows')).toHaveCount(1);
-  expect(await page.evaluate(() => window.location.hash)).toBe(`#follow=${encode(label)}`);
+  expect(await page.evaluate(() => window.location.hash)).toBe(`#${folder}follow=${encode(label)}`);
 };
 
 test('the card of the App: one click on an address follows it, and its place stays a place', async ({ page }) => {
@@ -67,10 +67,11 @@ test('Enter on an address of the card follows it', async ({ page }) => {
 });
 
 test('a controller and its folder: one click on an address follows it', async ({ page }) => {
-  for (const position of [`sel=${CONTROLLERS}`, `open=${CONTROLLERS}&sel=php-file:src/Controller/RepairsController.php`]) {
+  // An open folder that has the way stays open (33i).
+  for (const [position, folder] of [[`sel=${CONTROLLERS}`, ''], [`open=${CONTROLLERS}&sel=php-file:src/Controller/RepairsController.php`, `open=${CONTROLLERS}&`]]) {
     await open(page, pages().workshop, position);
     await address(page, 'ANY /repairs/add').click();
-    await follows(page, 'ANY /repairs/add');
+    await follows(page, 'ANY /repairs/add', folder);
   }
 });
 
