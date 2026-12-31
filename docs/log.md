@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- On `feat/inside-rust`: an open folder of a Rust app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1177 to D1179). A click on some boxes beside a folder stopped the page in this work; a test now clicks each box of five Rust examples, and another test looks at each line of each example of all stacks. Nothing is published.
 - On `feat/inside-cakephp`: an open folder of a CakePHP app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1175). The owner uses CakePHP at work, so it comes before Rust. Nothing is published.
 - On `release/0.1.0-alpha.63`: `Model/` of a CakePHP app said wrong things, and it is repaired before the release (D1176, [33i](/spec/33i-inside-a-folder.md)). An entity asks nothing, the folder with the tables is first and open, and a parent of table classes is no table. Nothing is published.
 - A click that gave the note a second line could leave the chosen box a little under its card ([12b](/spec/12b-page-map.md)). A test found it, and it is repaired. The style and the script of the page have now 6 bytes free, and not 23.

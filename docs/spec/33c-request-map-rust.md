@@ -4,7 +4,7 @@ title: "ikarita spec 33c — the path of a request in a Rust app: what the reade
 description: "The picture of 33a for a web app in Rust with no fixed folder names: src/ open one time with three columns (the way in and the helpers, the folders that answer, the folders that are asked for data), the templates, the static folder and the store; the rule of the helpers, the words on the lines and on the cards, what \"can\" means, and what the map says when it did not look."
 tags: [ikarita, spec, page, layout, rust]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:01:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T15:06:17+09:00" }
 ---
 
 This file says what a person sees. [33d](/spec/33d-request-map-rust-work.md)
@@ -183,6 +183,9 @@ the frame has the one line** (D833). So a picture at rest has:
 | one line | the templates | the static folder | `loads scripts` |
 | one line for each store | the frame `src/` | the store | `reads and writes`, `reads` or `writes` |
 | one line for each service | the box that calls it | the service | the word of the service |
+
+A box whose code only names a type or an error of a library calls no service, so
+it has no such line (D1178).
 
 The word of a service comes from its kind: `takes payments`, `signs in`,
 `sends messages`, `sends e-mails`, `keeps files`, `asks` (AI). Each other

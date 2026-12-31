@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T13:02:45+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T15:06:17+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -12,8 +12,8 @@ it opened a picture that said almost nothing: large boxes, `lib/` as one closed
 box, the database as a name, and lines with no word. This picture now answers
 the same questions as the first one, for one folder.
 
-**The stacks with this picture: Next.js, Rails** (an app and an engine) **and
-CakePHP**. Each other stack keeps the picture that it had, until the order of
+**The stacks with this picture: Next.js, Rails** (an app and an engine)**,
+CakePHP and Rust**. Each other stack keeps the picture that it had, until the order of
 work below reaches it.
 
 # What the reader sees
@@ -119,6 +119,40 @@ These rules are for each stack after Rails. Next.js and Rails keep their
 pictures.
 
 A folder of templates whose number the map does not know says no number.
+
+# Rust
+
+A Rust app has this picture for each folder of a crate that a request passes,
+with the rules for joined lines (D1175). The routes are where the code has them,
+so the picture starts there:
+
+- **The way in is at the left** when the routes are in a file outside:
+  `lib.rs`, `12 URLs in 11 files`. When the folder has its routes in its own
+  files, the arrow `request` goes to these rows. When the first row has the
+  arrow, the column at the left starts one row lower, so the arrow is straight.
+- **The own file of a folder is a row**: `mod.rs`, or `store.rs` beside `store/`.
+  Its card and its place in Impact are the ones of a file.
+- **Another crate of the workspace** is one row at the right: `passcode/`,
+  `crate · 1 file`. With more than 8 of them, the folder that holds them is one
+  box with the 6 crates that the most rows use, and `+N more`.
+- **A type or an error that the code only names asks nothing** (D1176, D1178):
+  `sqlx::Error`, `lapin::Error`. A pool or a connection alone asks nothing too.
+  This rule is also in the first picture. The card keeps the relation.
+- **The numbers of the head** (D1179). An address with two methods counts one
+  time. The head says no number of tables when the box of the database is in the
+  picture: that box also counts the tables that the folder asks through other
+  files. When the map does not read all routes of the app, the head says it:
+  `3 URLs, some can be missing`. The map does not know in which folder they are.
+- **The two sides leave the folder large** (D1177). When the column at the right
+  makes the picture smaller than about 65 %, its folders become one row each, the
+  last one first, and the first one stays open. When the column at the left is
+  higher than the rest needs, all its folders become one row, the one with the
+  most files first: `bikes/`, `3 files use it`. With more than 4 closed folders
+  that use several rows, each one has one line, to the open folder.
+
+**What keeps the old picture:** a folder that only holds crates, such as
+`crates/` (it is no code of one app, and its boxes are the crates), and a library
+that no request passes.
 
 # A full folder
 
@@ -250,7 +284,7 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 
 # What the first version does not do yet
 
-- The other stacks: Rust, Go, Laravel, Python (Django, FastAPI) and plain
+- The other stacks: Go, Laravel, Python (Django, FastAPI) and plain
   TypeScript, in this order. Sinatra and other Ruby programs keep the old
   picture too.
 - The file of the routes of a CakePHP plugin (`plugins/Admin/config/routes.php`)
@@ -258,6 +292,9 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   A repository that has only plugins keeps the old picture.
 - In a folder with many files that ask each other, some lines still cross, for
   example between the services of a large app.
+- A file of a Rust app that has only `diesel::prelude::*`, in an app with
+  `diesel-async`, does not say that it asks the database: a file of models has
+  the same line and asks nothing.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
@@ -273,5 +310,11 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   a plugin.
 - The browser for CakePHP: the folder of the controllers in the three views,
   `Follow`, the tables on the card, and the arrow `request`.
-- The examples of a Next.js app, of a Rails app and of the CakePHP apps have the
-  new places.
+- The examples for Rust: one crate with many folders that use each other, and one
+  that uses 9 crates: the rows and the lines at the left, the head, the box for
+  the crates, and the errors in the first picture.
+- The browser for Rust: a click on each box of each picture of five examples, in
+  Structure and in Impact, stops no page.
+- All examples of all stacks: each end of each line has a box or a name.
+- The examples of a Next.js app, of a Rails app, of the CakePHP apps and of the
+  Rust apps have the new places.

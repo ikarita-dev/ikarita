@@ -3,7 +3,7 @@ type: Decision Log
 title: Initiatives of the lead
 description: "What the lead chose to build with no question to the owner, why it helps a person to understand their app, and how to take it back."
 tags: [ikarita, initiatives]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T11:43:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T15:06:17+09:00" }
 ---
 
 # Initiatives of the lead
@@ -80,3 +80,4 @@ The lead still asks the owner before it raises a limit that the owner set
 | later | 2026-12-31 | **In a Rails app, the open folder `config/` has the arrow `request` at `routes.rb`.** A CakePHP app has it at `routes.php` ([33i](/spec/33i-inside-a-folder.md)). | Question 1: the person sees that the request enters there. | not started. Rails keeps its picture in `0.1.0-alpha.63` | none |
 | later | 2026-12-31 | **The file of the routes of a CakePHP plugin is on the map.** `plugins/Admin/config/routes.php` is in no part, so the arrow `request` goes to the frame of the plugin and not to this file. A repository that has only plugins keeps the old picture of a folder. | Questions 1 and 2: the person sees which file sends an address to the code. | not started: the reader has to give the file as a part, and this changes each map with such a plugin. Seen in foodcoopshop and passbolt | none |
 | later | 2026-12-31 | **A folder of templates in a folder of a plugin says how many files it has.** In some plugins its card says `Files: 0`, but it has files. | Question 2: a false number. | not started. Seen in cakephp-sandbox and passbolt, and in the example `php-cakephp-routes`. The picture of an open folder no longer shows the zero | none |
+| later | 2026-12-31 | **A file with only the prelude of Diesel says that it asks the database.** In an app with `diesel-async`, a file that has only `use diesel::prelude::*` and calls `load` says nothing in its row. | Question 2: the row of this file is not complete. | not started. A file of models has the same line, also with the name of its table, and asks nothing: the reader must read the call and not the `use`. Seen in one file of crates.io | none |
