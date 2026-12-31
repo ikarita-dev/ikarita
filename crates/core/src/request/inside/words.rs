@@ -37,7 +37,10 @@ impl Files<'_> {
             words.extend(more);
             return Some(words.join(" · "));
         }
+        // `40 URLs in 9 files` says more than the first address.
+        let joins = self.is_go() && self.joined_urls(at).is_some();
         let mut words: Vec<String> = match own.as_slice() {
+            _ if joins => Vec::new(),
             [] => Vec::new(),
             [only] => vec![only.clone()],
             [_, more @ ..] => {
@@ -52,6 +55,7 @@ impl Files<'_> {
             }
         };
         words.extend(self.names_urls(at).or_else(|| self.has_routes(at)));
+        words.extend(self.answers_urls(at));
         let actions = self.actions(at);
         match actions.as_slice() {
             [] => {}

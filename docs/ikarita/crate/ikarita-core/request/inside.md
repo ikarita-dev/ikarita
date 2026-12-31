@@ -38,7 +38,7 @@ None.
 - [module `ikarita-core::places`](../places.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:11`](../../../../../crates/core/src/request/inside/layout.rs#L11)
 - [module `ikarita-core::reach`](../reach.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../../crates/core/src/request/inside/asks.rs#L10)
 - [module `ikarita-core::request::changed`](changed.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/core/src/request/inside.rs:9`](../../../../../crates/core/src/request/inside.rs#L9)
-- [module `ikarita-core::request::folders`](folders.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/inside/lines.rs:12`](../../../../../crates/core/src/request/inside/lines.rs#L12)
+- [module `ikarita-core::request::folders`](folders.md) · approximate · 6 relations of parts inside · [`crates/core/src/request/inside/lines.rs:12`](../../../../../crates/core/src/request/inside/lines.rs#L12)
 - [module `ikarita-core::request::items`](items.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/files.rs:13`](../../../../../crates/core/src/request/inside/files.rs#L13)
 - [module `ikarita-core::request::layout`](layout.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:12`](../../../../../crates/core/src/request/inside/layout.rs#L12)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/inside.rs:10`](../../../../../crates/core/src/request/inside.rs#L10)
@@ -63,7 +63,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 18 parts inside, 15 related parts outside and 96 relations.
+This part has 18 parts inside, 15 related parts outside and 97 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -86,7 +86,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 3
 
 - [module `ikarita-core::request::inside::files`](inside/files.md) · Knows which files are in the open folder and which relations go in and out of it. · uses 7, used by 14
-- [module `ikarita-core::request::inside::ways`](inside/ways.md) · Where a request comes in for an open folder of an App whose folders have no fixed names (33i, "Rust"), and the parts of such an App: a module can be a file and a folder. · uses 6, used by 2
+- [module `ikarita-core::request::inside::ways`](inside/ways.md) · Where a request comes in for an open folder of an App whose folders have no fixed names (33i, "Rust"), and the parts of such an App: a module can be a file and a folder. · uses 7, used by 2
 
 ### Row 4
 

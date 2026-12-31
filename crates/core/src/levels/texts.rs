@@ -49,7 +49,7 @@ impl PictureTexts<'_> {
     /// <n> inside` on a part, with no label when the kind word ends with
     /// it (`Rails models · 3 inside`, D430).
     pub(super) fn head(&self, level: &Level) -> String {
-        let count = level.parts.len();
+        let count = level.facts.parts;
         let inside = level.request.as_ref().and_then(|own| own.inside.as_ref());
         let urls = inside.map_or_else(String::new, |own| own.numbers());
         match (&level.open, level.path.len().checked_sub(1)) {

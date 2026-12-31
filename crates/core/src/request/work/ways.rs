@@ -15,6 +15,10 @@ pub struct Requests {
     pub ways: BTreeMap<String, BTreeMap<String, BTreeSet<String>>>,
     /// The files with the routes that each of these files joins.
     pub places: BTreeMap<String, BTreeSet<String>>,
+    /// The same with the file that has each address between the two, for a
+    /// language where it often is neither: `routes.go` runs `api.go`, which
+    /// runs `feed_handlers.go` (33i, "Go").
+    pub by_place: BTreeMap<String, BTreeMap<String, BTreeSet<String>>>,
     /// The files that a request passes, or can pass.
     pub passed: BTreeSet<String>,
 }
@@ -32,6 +36,14 @@ pub(super) fn requests(all: &[ReaderFacts]) -> Requests {
             let ways = found.ways.entry(start.way_in.clone()).or_default();
             let urls = ways.entry(answer.clone()).or_default();
             urls.insert(path_of(&start.label).to_owned());
+            let place = &start.place.path;
+            for (from, to) in [(&start.way_in, place), (place, answer)] {
+                if from != to {
+                    let ways = found.by_place.entry(from.clone()).or_default();
+                    let urls = ways.entry(to.clone()).or_default();
+                    urls.insert(path_of(&start.label).to_owned());
+                }
+            }
             let places = found.places.entry(start.way_in.clone()).or_default();
             places.insert(start.place.path.clone());
             found.passed.insert(start.way_in.clone());

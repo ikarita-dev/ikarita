@@ -9,6 +9,7 @@ use super::layout::fitting;
 use super::lines::{Drawn, Lines, add};
 use super::row;
 use super::words::REQUESTS;
+use crate::request::folders::urls;
 use crate::request::numbers::count;
 use crate::request::{Item, LineLook, Work};
 
@@ -100,7 +101,9 @@ impl Files<'_> {
     /// The files that join routes, with the ones that answer them.
     fn ways(&self) -> &Ways {
         static NONE: Ways = Ways::new();
-        if self.is_crate {
+        if self.is_go() {
+            &self.work.requests.by_place
+        } else if self.is_crate {
             &self.work.requests.ways
         } else {
             &NONE
@@ -114,10 +117,29 @@ impl Files<'_> {
         answers.keys().any(|answer| answer != path).then(|| {
             let urls: BTreeSet<&String> = answers.values().flatten().collect();
             // The words of the first picture.
-            let places = &self.work.requests.places[path];
-            let files = count(places.len(), "file", "files");
+            let places = self.work.requests.places.get(path);
+            let places = places.filter(|_| !self.is_go());
+            let places = places.map_or(answers.len(), BTreeSet::len);
+            let files = count(places, "file", "files");
             format!("{} in {files}", count(urls.len(), "URL", "URLs"))
         })
+    }
+
+    /// True for an App of Go: a part is a folder with all of its files.
+    pub(super) fn is_go(&self) -> bool {
+        self.part(self.app).name.is_go_module()
+    }
+
+    /// `answers 7 URLs`: the code of these addresses is in this file, and
+    /// another file has them.
+    pub(super) fn answers_urls(&self, at: usize) -> Option<String> {
+        let path = self.file(at).filter(|_| self.is_go())?;
+        if !urls(self.part(at)).is_empty() {
+            return None;
+        }
+        let ways = self.ways().values();
+        let found: BTreeSet<&String> = ways.filter_map(|own| own.get(path)).flatten().collect();
+        (!found.is_empty()).then(|| format!("answers {}", count(found.len(), "URL", "URLs")))
     }
 
     /// True when the first file joins the route that the second one answers.
@@ -184,7 +206,7 @@ impl Files<'_> {
             }
             let own = |name: &StableName| self.is_own(name);
             let rows: BTreeSet<_> = ends.iter().map(|(_, to, _)| to.clone()).collect();
-            let is_one = rows.len() > REQUESTS && rows.iter().all(own);
+            let is_one = !self.own.contains(&from) && rows.len() > REQUESTS && rows.iter().all(own);
             for (from, to, numbers) in ends {
                 let open = self.index.name(self.open);
                 let to = if is_one { open.clone() } else { to };

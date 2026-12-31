@@ -229,6 +229,11 @@ impl<'a> Files<'a> {
     /// or the schema of a table. Never said for a file that the reader does
     /// not follow.
     pub(super) fn only_names(&self, own: &Use) -> bool {
+        if self.part(own.to).name.is_go_package() {
+            // The import has no file at its end when no request goes into the
+            // package. A file with no step at all is not known.
+            return self.work.steps.contains_key(&self.part(own.from).code.path);
+        }
         let mut found = own.relation.found.iter();
         let is_module = is_module(self.part(own.from)) && is_module(self.part(own.to));
         if !is_module && !found.all(|found| found.fact == FactKind::Import) {
