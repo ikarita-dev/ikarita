@@ -20,6 +20,27 @@ function strings(value, out = []) {
   return out;
 }
 
+// The strings of the snapshot that are an absolute path. One field can start
+// with a `/`: the words of a row in the picture of a folder, `/orders +1`
+// (33i). They are a URL only when the part of this row has a route with
+// exactly this path in the same snapshot. `raw` has each part of a level as
+// it is in the file, `data` has the levels complete.
+function absolutePaths(raw, data) {
+  const isAbsolute = (text) => /^(\/|[A-Za-z]:[\\/])/.test(text);
+  const routes = new Map(data.now.parts.map((part) => [part.name,
+    (part.entryPoints || []).map((point) => point.label.replace(/^[A-Z]+ /, ''))]));
+  const isUrl = ({ part, text }) => (routes.get(part) || []).includes(text.replace(/ \+\d+$/, ''));
+  const withoutUrls = (levels) => levels.map((level, at) => ({
+    ...level,
+    boxes: level.boxes.map((box, place) => {
+      const own = data.levels[at].boxes[place];
+      return typeof box.text === 'string' && box.text === own.text && isUrl(own) ? { ...box, text: null } : box;
+    }),
+  }));
+  return [{ ...raw, levels: withoutUrls(raw.levels) }, withoutUrls(data.levels)]
+    .flatMap((value) => strings(value)).filter(isAbsolute);
+}
+
 // The texts that must never be in a page (14a, "What a snapshot must
 // never hold", 2 to 7).
 function forbidden() {
@@ -39,11 +60,33 @@ for (const key of ['shop', 'fleet', 'shopGithub', 'shopUntracked']) {
     // Also a name that the levels hold only as a number (14a, "The levels").
     const levels = strings(complete(file).levels);
     for (const text of forbidden()) expect(levels.some((own) => own.includes(text)), `a level holds ${text}`).toBe(false);
-    for (const text of strings(snapshot(file)).concat(levels)) {
-      expect(/^(\/|[A-Za-z]:[\\/])/.test(text), `an absolute path: ${text}`).toBe(false);
-    }
+    expect(absolutePaths(snapshot(file), complete(file)), 'an absolute path').toEqual([]);
   });
 }
+
+test('only a URL of the part of a row can start with a slash (14a, 1; 33i)', () => {
+  const file = pages().shop;
+  // The strings that the check finds after a change of the box with the URL,
+  // in the file and in the complete levels.
+  const found = (change) => {
+    const all = [snapshot(file), complete(file)];
+    const boxes = complete(file).levels.map((level) => level.boxes);
+    const level = boxes.findIndex((own) => own.some((box) => box.text === '/orders +1'));
+    const place = boxes[level].findIndex((box) => box.text === '/orders +1');
+    for (const data of all) change(data.levels[level].boxes, place, data);
+    return absolutePaths(...all);
+  };
+  expect(found(() => {})).toEqual([]);
+  // A path in this field, also with the number of a row.
+  for (const text of ['/Users/x/y', '/Users/x/y +1', '/etc/passwd', '/etc/passwd +1', 'C:\\x\\y', '/orders/x', '/orders +1 /etc/passwd']) {
+    expect(found((boxes, at) => { boxes[at].text = text; }), text).toEqual([text, text]);
+  }
+  // The URL of another part, and the URL in another field.
+  expect(found((boxes, at) => { boxes[at].text = '/products'; })).toEqual(['/products', '/products']);
+  expect(found((boxes, at) => { boxes[at].label = '/orders +1'; })).toEqual(['/orders +1', '/orders +1']);
+  // A part that is a path of the computer.
+  expect(found((boxes, at, data) => { data.now.parts[0].code.path = '/etc/passwd'; })).toEqual(['/etc/passwd']);
+});
 
 test('with a remote of GitHub, only the form of codeLinks names it (14a, 1)', () => {
   const data = snapshot(pages().shopGithub);
