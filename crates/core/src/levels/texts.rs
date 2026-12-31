@@ -51,11 +51,14 @@ impl PictureTexts<'_> {
     pub(super) fn head(&self, level: &Level) -> String {
         let count = level.parts.len();
         let inside = level.request.as_ref().and_then(|own| own.inside.as_ref());
-        let urls = match inside.map_or(0, |own| own.urls) {
+        let number = |number: usize, one: &str| match number {
             0 => String::new(),
-            1 => "1 URL · ".to_owned(),
-            many => format!("{many} URLs · "),
+            1 => format!("1 {one} · "),
+            many => format!("{many} {one}s · "),
         };
+        let urls = inside.map_or_else(String::new, |own| {
+            number(own.urls, "URL") + &number(own.tables, "table")
+        });
         match (&level.open, level.path.len().checked_sub(1)) {
             (Some(open), Some(last)) if is_folder(open) => {
                 format!("{} · {count} inside", folder_label(&level.path, last))

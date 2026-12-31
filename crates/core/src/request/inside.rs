@@ -44,6 +44,8 @@ pub struct Inside {
     pub right: Vec<Item>,
     /// How many URLs the files of the folder answer.
     pub urls: usize,
+    /// How many tables the files of the folder of a Rust app ask.
+    pub tables: usize,
     /// How many of the items the short picture has too, in the picture with
     /// each file; else 0.
     pub first: usize,
@@ -109,6 +111,7 @@ fn make(
         left: around.left,
         right: around.right,
         urls: files.url_count(),
+        tables: files.table_count(),
         first,
     };
     let (mut found, mut old_pairs) = (Lines::default(), BTreeSet::new());

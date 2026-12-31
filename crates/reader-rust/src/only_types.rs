@@ -85,10 +85,14 @@ fn names(package: &str) -> Option<&'static [&'static str]> {
 /// True when a path of a file asks the database or opens it. `path` has the
 /// names after the one of the library. `is_async` is true in a crate that
 /// runs the queries of `diesel` with `diesel-async`: there the prelude alone
-/// runs none. Each path of a library that this file does not know asks.
+/// runs none. Each path of a library that this file does not know asks, but
+/// not its error.
 pub(crate) fn asks(package: &str, path: &[String], is_async: bool) -> bool {
     let Some(names) = names(package) else {
-        return true;
+        // The error of any library is a type: `redis::RedisError`.
+        return !path
+            .iter()
+            .any(|name| name == "error" || name.ends_with("Error"));
     };
     let is_prelude = package == "diesel" && path.last().is_some_and(|name| name == "prelude");
     let mut path = path.iter().map(String::as_str);
@@ -116,6 +120,8 @@ mod tests {
             ("diesel", "prelude"),
             ("rusqlite", "Error::QueryReturnedNoRows"),
             ("sea-orm", "sea_query::ColumnType"),
+            ("redis", "RedisError"),
+            ("lapin", "Error"),
         ] {
             assert!(!is_asked(package, path), "{package} {path}");
         }

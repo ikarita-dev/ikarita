@@ -1,6 +1,6 @@
 //! The files of an open folder and the relations with an end in it.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{FactKind, Part, Relation, Role, StableName};
 
@@ -227,22 +227,39 @@ impl<'a> Files<'a> {
     }
 
     pub(super) fn url_count(&self) -> usize {
-        self.count_urls(&self.files_below(self.open))
+        self.count_urls(self.open)
     }
 
-    /// The URLs of these files. Two files of a crate can answer one address
+    /// The URLs below a part. Two files of a crate can answer one address
     /// with two methods: it counts one time, as in the first picture.
-    pub(super) fn count_urls(&self, files: &[usize]) -> usize {
-        let all = files.iter().map(|&at| urls(self.part(at)));
+    pub(super) fn count_urls(&self, at: usize) -> usize {
         if !self.is_crate {
-            return all.map(|own| own.len()).sum();
+            let files = self.files_below(at);
+            return files.iter().map(|&at| urls(self.part(at)).len()).sum();
         }
-        let all: Vec<String> = all.flatten().collect();
-        let paths: BTreeSet<&str> = all
-            .iter()
-            .filter_map(|own| own.split(' ').next_back())
-            .collect();
-        paths.len()
+        let mut found: BTreeSet<String> = BTreeSet::new();
+        // Also the ones of `mod admin { … }` in a file.
+        let mut next = vec![at];
+        while let Some(at) = next.pop() {
+            if !self.index.is_folder(at) {
+                let own = urls(self.part(at)).into_iter();
+                found.extend(own.filter_map(|own| Some(own.split(' ').next_back()?.to_owned())));
+            }
+            next.extend(&self.index.children[at]);
+        }
+        found.len()
+    }
+
+    /// How many tables the files of the open folder of a crate ask: the
+    /// boxes beside it can ask other ones.
+    pub(super) fn table_count(&self) -> usize {
+        if !self.is_crate {
+            return 0;
+        }
+        let files = self.files_below(self.open);
+        let tables = files.iter().filter_map(|&at| self.tables(at));
+        let names: BTreeSet<&String> = tables.flat_map(BTreeMap::keys).collect();
+        names.len()
     }
 
     /// True for an import with no call behind it: the code only names a type

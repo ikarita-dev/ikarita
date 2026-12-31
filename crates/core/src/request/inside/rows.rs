@@ -252,7 +252,7 @@ impl Files<'_> {
         let files = self.files_below(at);
         let pages = files.iter().flat_map(|&at| &self.part(at).pages);
         let pages = pages.filter(|page| page.label.starts_with('/')).count();
-        let all = self.count_urls(&files);
+        let all = self.count_urls(at);
         // The page of the folder itself, as in the first picture.
         let own = self.index.children[at]
             .iter()
