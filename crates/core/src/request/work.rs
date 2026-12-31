@@ -87,11 +87,19 @@ impl Access {
     }
 }
 
+/// The stacks that had the picture of 33i first: their pictures stay as they
+/// are.
+const FIRST_STACKS: [&str; 3] = ["Next.js app", "Rails app", "Rails engine"];
+
 impl Work {
     /// True for an App whose folders have the picture of 33i.
     pub(super) fn opens(&self, app: &Part) -> bool {
-        let stacks = ["Next.js app", "Rails app", "Rails engine"];
-        stacks.contains(&app.word.as_str())
+        FIRST_STACKS.contains(&app.word.as_str()) || app.word == "CakePHP app"
+    }
+
+    /// True for an App whose large folders have joined lines and short words.
+    pub(super) fn joins(&self, app: &Part) -> bool {
+        self.opens(app) && !FIRST_STACKS.contains(&app.word.as_str())
     }
 
     /// True when no request goes from one file to the other: the code only

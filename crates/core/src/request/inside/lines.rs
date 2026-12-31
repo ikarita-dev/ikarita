@@ -70,21 +70,29 @@ impl Files<'_> {
     pub(super) fn lines(&self, drawn: &Drawn, found: &mut Lines) {
         self.add_lines(drawn, found, false);
         let shown = found.pairs.values().filter(|line| !line.look.quiet);
-        if shown.count() > MOST_SHOWN {
+        let is_busy = shown.count() > MOST_SHOWN;
+        if is_busy {
             *found = Lines::default();
             self.add_lines(drawn, found, true);
         }
-        self.settle(found);
+        self.settle(found, is_busy && self.joins);
     }
 
     fn add_lines(&self, drawn: &Drawn, found: &mut Lines, to_frames: bool) {
         let in_picture = |own: &Use| {
-            let from = self.drawn(own.from, drawn)?;
+            let mut from = self.drawn(own.from, drawn)?;
             let mut to = self.drawn(own.to, drawn)?;
-            if to_frames && self.own.contains(&own.from) && self.part(own.to).role == Role::Inside {
-                let group = self.index.name(self.group(own.to));
-                if !self.own.contains(&own.to) && drawn.contains_key(group) {
-                    to.0 = group.clone();
+            // The settings that the code of the routes uses: one line.
+            if to_frames || self.joins && own.to == self.open {
+                let ends = [(own.to, own.from, &mut to), (own.from, own.to, &mut from)];
+                for (at, other, end) in ends.into_iter().take(1 + usize::from(self.joins)) {
+                    let is_out = self.own.contains(&other) && !self.own.contains(&at);
+                    let group = self.index.name(self.group(at));
+                    // The file of the routes stays a box of its own.
+                    let is_in = drawn.get(group) == Some(&true);
+                    if is_out && is_in && self.part(at).role == Role::Inside {
+                        end.0 = group.clone();
+                    }
                 }
             }
             let above = |a: &StableName, b: &StableName| {
@@ -111,20 +119,26 @@ impl Files<'_> {
         for (at, _) in self.runs_above() {
             self.run_all(at, drawn, found);
         }
-        self.join_callers(drawn, found);
+        let to_frames = to_frames && self.joins;
+        self.join_callers(drawn, found, to_frames);
         self.join_routes(drawn, found);
-        self.add_asks(drawn, found);
+        self.add_asks(drawn, found, if to_frames { REQUESTS } else { ROWS });
     }
 
     /// A box outside that uses many rows has one line, to the folder: a closed
     /// folder says how many files use it, and the code before the routes runs
-    /// for each URL. The same for a closed box that many rows use.
-    fn join_callers(&self, drawn: &Drawn, found: &mut Lines) {
-        let closed = drawn.iter().filter(|(_, is_frame)| !**is_frame);
+    /// for each URL. The same for a closed box that many rows use, and for a
+    /// frame that has the lines of its files.
+    fn join_callers(&self, drawn: &Drawn, found: &mut Lines, to_frames: bool) {
+        let closed = drawn
+            .iter()
+            .filter(|(_, is_frame)| to_frames || !**is_frame);
         let closed = closed.map(|(name, _)| name);
         for name in closed.filter(|name| !self.is_own(name)) {
             let open = self.index.name(self.open);
-            for (is_caller, most) in [(true, REQUESTS), (false, ROWS)] {
+            // The arrows to a frame of files stay beside its rows (33i).
+            let uses = if to_frames { REQUESTS } else { ROWS };
+            for (is_caller, most) in [(true, REQUESTS), (false, uses)] {
                 let is_shown = |(pair, line): (&(StableName, StableName), &Line)| {
                     let (outside, row) = match is_caller {
                         true => (&pair.0, &pair.1),
@@ -227,20 +241,31 @@ impl Files<'_> {
             .is_some_and(|at| self.own.contains(&at))
     }
 
-    /// Each word one time for the lines of a row into one folder, and at
+    /// Each word one time for the lines of a row into one folder, or, in a
+    /// picture with many lines, for all lines between the two folders; and at
     /// least one line for each box outside.
-    fn settle(&self, found: &mut Lines) {
+    fn settle(&self, found: &mut Lines, is_busy: bool) {
         let group = |name: &StableName| {
             let at = self.index.find(name)?;
             (!self.own.contains(&at)).then(|| self.group(at))
         };
+        let is_code = |at: usize| self.part(at).role == Role::Inside;
         let mut said: BTreeSet<(StableName, Option<usize>, String)> = BTreeSet::new();
         let mut plain = 0;
-        for ((from, to), line) in &mut found.pairs {
+        // The lines of a full picture whose word another line says.
+        let mut same = BTreeSet::new();
+        for (pair, line) in &mut found.pairs {
+            let (from, to) = pair;
+            let is_inside = self.is_own(from) && self.is_own(to);
             let key = group(to).or_else(|| self.index.find(to));
             let (from, key) = match (self.is_own(from), self.is_own(to)) {
                 // The rows of the folder that ask one of its own files.
+                (true, true) if is_busy => (self.index.name(self.open).clone(), None),
                 (true, true) => (to.clone(), None),
+                (true, false) if is_busy && key.is_some_and(is_code) => {
+                    (self.index.name(self.open).clone(), key)
+                }
+                (false, true) if is_busy => (self.index.name(self.open).clone(), Some(self.open)),
                 // One box outside that asks many rows.
                 (false, true) => (from.clone(), Some(self.open)),
                 _ => (from.clone(), key),
@@ -249,16 +274,23 @@ impl Files<'_> {
                 && !said.insert((from, key, word.clone()))
             {
                 line.look.word = None;
+                if is_busy && !is_inside {
+                    same.insert(pair.clone());
+                }
             }
-            plain += usize::from(!line.look.quiet && line.look.word.is_none());
+            let is_plain = !line.look.quiet && line.look.word.is_none();
+            plain += usize::from(is_plain && !same.contains(pair));
         }
         if plain > MOST {
-            for line in found
-                .pairs
-                .values_mut()
-                .filter(|line| line.look.word.is_none())
-            {
-                line.look.quiet = true;
+            for (pair, line) in &mut found.pairs {
+                // One line of many between the rows says nothing of the others.
+                let is_inside = is_busy && self.is_own(&pair.0) && self.is_own(&pair.1);
+                if is_inside || line.look.word.is_none() && !same.contains(pair) {
+                    line.look = LineLook {
+                        word: None,
+                        quiet: true,
+                    };
+                }
             }
         }
         // The two ends outside the folder with no line that shows.

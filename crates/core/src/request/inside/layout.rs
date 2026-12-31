@@ -55,6 +55,17 @@ fn need(item: &Item, with_about: bool) -> i32 {
     on_grid(head.max(if item.items.is_empty() { 0 } else { inside }))
 }
 
+/// The words of a row that have room beside its name: the first ones when
+/// all of them have none. The page shows no word that has no room.
+pub(super) fn fitting(name: &str, text: Option<String>) -> Option<String> {
+    let has_room = |text: &str| text_width(name, NAME) + text_width(text, TEXT) + ROOM <= MOST;
+    let text = text?;
+    let parts = [Some(text.as_str())].into_iter();
+    let parts = parts.chain(text.split(" · ").map(Some)).flatten();
+    let own = parts.into_iter().find(|text| has_room(text));
+    Some(own.map_or_else(|| text.clone(), str::to_owned))
+}
+
 pub(super) struct Column<'a> {
     layout: Layout<'a>,
     joined: Joined<'a>,

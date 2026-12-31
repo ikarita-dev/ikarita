@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::FactName;
 
 use super::files::Files;
+use super::layout::fitting;
 use super::row;
 use crate::request::changed::{Choice, More, choose};
 use crate::request::folders::urls;
@@ -157,12 +158,21 @@ impl Files<'_> {
     fn row(&self, at: usize) -> Item {
         let end = if self.is_folder(at) { "/" } else { "" };
         let name = format!("{}{end}", self.label(at));
-        let mut item = row(self.index.name(at), name, self.does(at));
+        let mut item = self.small(at, name, self.does(at));
         if !self.index.is_folder(at) {
             let description = self.part(at).description.as_ref();
             item.about = description.map(|own| own.summary.clone());
         }
         item
+    }
+
+    /// A row with the words that have room beside its name.
+    pub(super) fn small(&self, at: usize, name: String, text: Option<String>) -> Item {
+        let text = match self.joins {
+            true => fitting(&name, text),
+            false => text,
+        };
+        row(self.index.name(at), name, text)
     }
 
     /// The words of a closed folder: `2 pages, 1 URL`, or its files.
@@ -189,8 +199,7 @@ impl Files<'_> {
         let tables: BTreeSet<&String> = match all {
             0 => files
                 .iter()
-                .filter(|&&at| self.is_model(at))
-                .filter_map(|&at| self.tables(at))
+                .filter_map(|&at| self.own_tables(at))
                 .flat_map(BTreeMap::keys)
                 .collect(),
             _ => BTreeSet::new(),

@@ -36,10 +36,14 @@ impl Files<'_> {
             [] => Vec::new(),
             [only] => vec![only.clone()],
             [_, more @ ..] => {
-                // The shortest address: `/comments +23`.
+                // The shortest address that the map knows completely:
+                // `/comments +23`.
                 let paths = own.iter().filter_map(|own| own.split(' ').next_back());
-                let first = paths.min_by_key(|path| (path.len(), *path));
-                vec![format!("{} +{}", first.unwrap_or_default(), more.len())]
+                let paths = paths.filter(|path| !self.joins || !path.contains('…'));
+                match paths.min_by_key(|path| (path.len(), *path)) {
+                    Some(first) => vec![format!("{first} +{}", more.len())],
+                    None => vec![count(own.len(), "URL", "URLs")],
+                }
             }
         };
         words.extend(self.names_urls(at));
@@ -65,7 +69,14 @@ impl Files<'_> {
                 words.push(word);
             }
         }
-        words.extend(self.tables(at).and_then(|own| tables::asks(own, true)));
+        let table = self.own_tables(at);
+        let asked = self.tables(at).filter(|_| !self.is_model(at));
+        // `reads and writes rooms` says the table too.
+        let is_same = asked
+            .zip(table)
+            .is_some_and(|(all, own)| all.keys().eq(own.keys()));
+        words.extend(self.own_table(at).filter(|_| !is_same));
+        words.extend(asked.and_then(|own| tables::asks(own, true)));
         match runs_in {
             Some("browser") if own.is_empty() => words.push("runs in the browser".to_owned()),
             Some("browser") => words.push("browser".to_owned()),
@@ -94,7 +105,13 @@ impl Files<'_> {
     /// description.
     pub(super) fn does_outside(&self, at: usize) -> Option<String> {
         if let Some(urls) = self.names_urls(at) {
-            return Some(urls);
+            // Its groups are on its card: the box beside the folder is small.
+            let short = urls.split_once(',').filter(|_| self.joins);
+            return Some(short.map_or(urls.as_str(), |own| own.0).to_owned());
+        }
+        // A model outside stands for its table; what it asks is on its card.
+        if let Some(table) = self.own_table(at).filter(|_| self.joins) {
+            return Some(table);
         }
         let mut found = self.from(at).flat_map(|own| &own.relation.found);
         if found.any(|found| found.fact == FactKind::RunsRoute) {

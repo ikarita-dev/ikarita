@@ -32,9 +32,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/outside.rs:6`](../../../../../../crates/core/src/request/inside/outside.rs#L6)
-- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:10`](../../../../../../crates/core/src/request/inside/outside.rs#L10)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:9`](../../../../../../crates/core/src/request/inside/outside.rs#L9)
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:8`](../../../../../../crates/core/src/request/inside/outside.rs#L8)
-- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:11`](../../../../../../crates/core/src/request/inside/outside.rs#L11)
+- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:10`](../../../../../../crates/core/src/request/inside/outside.rs#L10)
 
 Indirect: 7 more parts, through the parts above.
 

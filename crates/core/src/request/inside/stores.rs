@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{Role, StableName};
 
 use super::files::Files;
-use super::lines::{Drawn, Lines, ROWS, add};
+use super::lines::{Drawn, Lines, add};
 use super::tables;
 use super::words::REQUESTS;
 use crate::flow::service_word;
@@ -44,7 +44,7 @@ impl Files<'_> {
     }
 
     /// The lines to the tables and to the services (33i).
-    pub(super) fn add_asks(&self, drawn: &Drawn, found: &mut Lines) {
+    pub(super) fn add_asks(&self, drawn: &Drawn, found: &mut Lines, most: usize) {
         let mut tables: BTreeMap<(StableName, StableName), Asked> = BTreeMap::new();
         for (&at, own) in &self.asks.tables {
             let Some((store, number)) = self.store(at) else {
@@ -68,7 +68,14 @@ impl Files<'_> {
             all.is_near |= is_near;
             all.add(own);
         }
-        for (pair, asked) in self.join_rows(tables) {
+        let rows: Vec<(StableName, StableName)> = tables.keys().cloned().collect();
+        let joined = self.join_rows(tables, most);
+        // The line of the folder says it for these rows.
+        let is_said = |pair: &&_| self.joins && !joined.contains_key(*pair);
+        for pair in rows.iter().filter(is_said) {
+            found.pairs.remove(pair);
+        }
+        for (pair, asked) in joined {
             let line = found.pairs.entry(pair).or_default();
             if line.behind.is_empty() {
                 line.behind.push(asked.number);
@@ -110,7 +117,11 @@ impl Files<'_> {
         let known: BTreeSet<StableName> = found.pairs.keys().map(|pair| pair.1.clone()).collect();
         let used = self.uses().into_iter().filter(|own| {
             let is_out = self.own.contains(&own.from) && !self.own.contains(&own.to);
-            is_out && self.part(own.to).role == Role::Inside && !self.only_names(own)
+            // What the code behind a route asks is not about the routes.
+            is_out
+                && self.part(own.to).role == Role::Inside
+                && !(self.joins && self.word(own) == Some("runs"))
+                && !self.only_names(own)
         });
         let used: BTreeSet<usize> = used.map(|own| own.to).collect();
         for own in used.into_iter().flat_map(|at| self.from(at)) {
@@ -126,11 +137,11 @@ impl Files<'_> {
 
     /// Many rows of one folder have one line to a database, from the folder:
     /// each row says what it reads.
-    fn join_rows(&self, all: Lined) -> Lined {
+    fn join_rows(&self, all: Lined, most: usize) -> Lined {
         let frame = |(from, to): &(StableName, StableName)| {
             let at = self.index.find(from)?;
             let (folder, most) = match self.own.contains(&at) || at == self.open {
-                true => (self.open, ROWS),
+                true => (self.open, most),
                 false => (self.group(at), REQUESTS),
             };
             Some(((self.index.name(folder).clone(), to.clone()), most))

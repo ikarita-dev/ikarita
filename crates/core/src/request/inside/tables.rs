@@ -91,6 +91,20 @@ impl Files<'_> {
         !self.work.asked.contains_key(path) && self.tables(at).is_some()
     }
 
+    /// The tables that the class of a model stands for, also when the map
+    /// knows what its code asks.
+    pub(super) fn own_tables(&self, at: usize) -> Option<&BTreeMap<String, Access>> {
+        if self.is_folder(at) || !self.has_models() || !self.joins && !self.is_model(at) {
+            return None;
+        }
+        self.work.models.get(&self.part(at).code.path)
+    }
+
+    /// `table stories`, for the class of a model.
+    pub(super) fn own_table(&self, at: usize) -> Option<String> {
+        asks(self.own_tables(at)?, true)
+    }
+
     /// The only SQL database of the App, with a relation that says it: the one
     /// of the App itself first.
     fn sql_store(&self) -> Option<(usize, usize)> {
@@ -132,6 +146,10 @@ impl Files<'_> {
         let mut found: Vec<(usize, usize)> = direct.collect();
         if found.is_empty() {
             found = near.collect();
+        }
+        if found.is_empty() && self.has_models() && self.joins {
+            // The code names its tables and not the database.
+            return self.sql_store();
         }
         let stores: BTreeSet<usize> = found.iter().map(|own| own.0).collect();
         found.first().copied().filter(|_| stores.len() == 1)

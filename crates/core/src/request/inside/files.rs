@@ -28,6 +28,8 @@ pub(super) struct Files<'a> {
     pub helpers: Helpers,
     pub asks: Asks,
     pub changed: Option<&'a Changed<'a>>,
+    /// True when the lines of a large folder are joined, and its words short.
+    pub joins: bool,
 }
 
 /// One relation over the border of a folder, or in it.
@@ -72,6 +74,7 @@ impl<'a> Files<'a> {
             helpers: Helpers::new(),
             asks: Asks::default(),
             changed,
+            joins: work.joins(index.part(app)),
         };
         files.helpers = files.find_helpers();
         files.asks = files.find_asks();

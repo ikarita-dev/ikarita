@@ -41,6 +41,7 @@ None.
 
 - [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:55`](../../../../../../crates/core/src/request/drawing.rs#L55)
 - [module `ikarita-core::request::inside::columns`](columns.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:5`](../../../../../../crates/core/src/request/inside/columns.rs#L5)
+- [module `ikarita-core::request::inside::rows`](rows.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:9`](../../../../../../crates/core/src/request/inside/rows.rs#L9)
 
 ## Neighbours
 
@@ -51,6 +52,7 @@ flowchart TB
   crate__ikarita_core__request__drawing["module drawing"]:::outside
   crate__ikarita_core__request__inside__columns["module columns"]
   crate__ikarita_core__request__inside__layout["module layout"]:::this
+  crate__ikarita_core__request__inside__rows["module rows"]
   crate__ikarita_core__request__layout["module layout"]:::outside
   crate__ikarita_core__request__outside["module outside"]:::outside
   crate__ikarita_core__request__shapes["module shapes"]:::outside
@@ -61,6 +63,7 @@ flowchart TB
   crate__ikarita_core__request__inside__layout -.-> crate__ikarita_core__request__layout
   crate__ikarita_core__request__inside__layout -.-> crate__ikarita_core__request__outside
   crate__ikarita_core__request__inside__layout -.-> crate__ikarita_core__request__shapes
+  crate__ikarita_core__request__inside__rows -.-> crate__ikarita_core__request__inside__layout
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3
 ```
