@@ -321,7 +321,17 @@
         "lines": [
           {
             "from": "laravel-schedule:MeasureTowns",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:MeasureTowns",
             "to": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:closure at line 16",
+            "to": "php-app:.",
             "mark": "used-by-direct"
           },
           {
@@ -331,7 +341,17 @@
           },
           {
             "from": "laravel-schedule:node",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:node",
             "to": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:prune old measures",
+            "to": "php-app:.",
             "mark": "used-by-direct"
           },
           {
@@ -341,7 +361,17 @@
           },
           {
             "from": "laravel-schedule:storms:warn",
+            "to": "php-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:storms:warn",
             "to": "php-folder:app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "laravel-schedule:towns:count",
+            "to": "php-app:.",
             "mark": "used-by-direct"
           },
           {

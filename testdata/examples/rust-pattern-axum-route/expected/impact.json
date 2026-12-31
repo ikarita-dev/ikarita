@@ -73,29 +73,8 @@
       },
       {
         "part": "module:api::routes",
-        "boxes": [
-          {
-            "part": "file:crates/api/src/routes/mod.rs",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "file:crates/api/src/routes/mod.rs",
-            "to": "module:api::routes::admin",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "file:crates/api/src/routes/mod.rs",
-            "to": "module:api::routes::orders",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "file:crates/api/src/routes/mod.rs",
-            "to": "module:api::routes::products",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "module:api::routes::admin",

@@ -150,15 +150,16 @@ function flowBox(place, part, look) {
 // The folders of the pictures that are no part, each with its row of the
 // list: the quiet ones, and the open one around the parts (D839). The list
 // of a very large repository counts its files with no part: such a file has
-// no row, and its box is still there.
+// no row, and its box is still there. The last one says which folder holds
+// it: never a picture with the box beside its open folder.
 function quietParts(levels, model) {
   const rowOf = ({ part, name }) => model.nodes.get(part) || (part[0] === '/' && { label: name, why: '', title: '', sign: '', children: [], keys: [part] });
-  const isFolder = (place) => place.look === 'frame' || /^(dir:|\/)/.test(place.part);
   return levels.flatMap((level) => picturesOf(level)
-    .flatMap((places) => [...quietPlaces(places, model), ...places.boxes.filter(isFolder)])
-    .map((place) => ({ part: place.part, row: rowOf(place) }))
-    .filter(({ row }) => row && !row.part)
-    .map(({ part, row }) => folderPart(part, row.label, level.open, part.startsWith('dir:') ? `${part.slice(4)}/` : part.slice(1), { quiet: row })));
+    .flatMap((places) => [...quietPlaces(places, model), ...places.boxes.filter(({ look, part }) => look === 'frame' || /^(dir:|\/)/.test(part))])
+    .map((place) => [/level$/.test(place.band), place.part, level.open, rowOf(place)]))
+    .filter(([, , , row]) => row && !row.part)
+    .sort(([a], [b]) => b - a)
+    .map(([, part, open, row]) => folderPart(part, row.label, open, part[0] === '/' ? part.slice(1) : `${part.slice(4)}/`, { quiet: row }));
 }
 
 // The levels after the first picture (12g): complete, with their folders in

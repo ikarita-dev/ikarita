@@ -8,7 +8,7 @@ use std::collections::{HashMap, HashSet};
 use ikarita_model::StableName;
 
 use crate::flow::folder_box;
-use crate::levels::Level;
+use crate::levels::{Band, Level, PictureBox};
 use crate::neighbours::Graph;
 use crate::request::Request;
 
@@ -114,11 +114,17 @@ pub fn impact_of(level: &Level, selected: &StableName) -> Impact {
         // The parts of now of the level: the bands code and store. In a flow,
         // also the files of the App with no part, and the open folder (33c).
         let flow = level.flow.iter().flat_map(|flow| &flow.boxes);
+        // A row can be the own file of the open part, `mod.rs` (33i).
+        let is_row = |own: &&PictureBox| level.request.is_some() && own.band == Band::Code;
+        let rows = level.boxes_of_now().filter(is_row).map(|own| &own.part);
         level
             .parts
             .iter()
             .chain(flow.filter(|own| !own.removed).map(|own| &own.part))
             .chain(folder.as_ref())
+            // A line can end at the frame of the open part (33i, "Rust").
+            .chain([selected])
+            .chain(rows)
             .filter_map(|part| graph.number.get(part).copied())
             .collect()
     } else {

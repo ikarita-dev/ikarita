@@ -51,19 +51,8 @@
       },
       {
         "part": "js-folder:app/javascript",
-        "boxes": [
-          {
-            "part": "js-file:app/javascript/controllers/editor_controller.js",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/javascript/application.js",
-            "to": "js-file:app/javascript/controllers/editor_controller.js",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-folder:app/javascript/controllers",
@@ -197,19 +186,8 @@
       },
       {
         "part": "ruby-folder:app",
-        "boxes": [
-          {
-            "part": "ruby-file:app/controllers/notes_controller.rb",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-file:app/controllers/notes_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:app/channels",

@@ -408,6 +408,16 @@
         ],
         "lines": [
           {
+            "from": "ruby-file:admin/app/services/export.rb",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:admin/app/services/export.rb",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:admin/app/services",
             "to": "service:s3",
             "mark": "uses-direct"
@@ -729,6 +739,21 @@
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:api/app/jobs/receipt_job.rb",
+            "to": "database:redis",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:api/app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-file:api/app/models/application_record.rb",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-folder:api/app/jobs",
             "to": "database:redis",

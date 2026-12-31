@@ -403,79 +403,8 @@
       },
       {
         "part": "php-app:.",
-        "boxes": [
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Mailer",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:config/routes.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Admin",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:templates/GardenBeds",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:templates/layout",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-folder:assets",
-            "to": "php-folder:src/Controller",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "template-folder:templates/layout",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Admin",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/GardenBeds",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Mailer",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "route-file:config/routes.php",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Admin",
-            "to": "template-folder:templates/layout",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "template-folder:templates/GardenBeds",
-            "to": "template-folder:templates/layout",
-            "mark": "uses-indirect"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "php-file:src/Application.php",
@@ -935,6 +864,11 @@
             "from": "php-folder:plugins/Seeds",
             "to": "template-folder:templates/layout",
             "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1089,6 +1023,11 @@
         "lines": [
           {
             "from": "template-folder:plugins/Seeds/templates",
+            "to": "template-folder:templates/layout",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "template-folder:plugins/Seeds/templates/Packets",
             "to": "template-folder:templates/layout",
             "mark": "uses-direct"
           }
@@ -1349,10 +1288,6 @@
         "part": "php-folder:plugins/Seeds/src",
         "boxes": [
           {
-            "part": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
-            "mark": "uses-direct"
-          },
-          {
             "part": "template-folder:plugins/Seeds/templates/Packets",
             "mark": "uses-direct"
           }
@@ -1361,11 +1296,6 @@
           {
             "from": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
             "to": "template-folder:plugins/Seeds/templates/Packets",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:plugins/Seeds/src/SeedsPlugin.php",
-            "to": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
             "mark": "uses-direct"
           },
           {
@@ -1711,8 +1641,23 @@
         "lines": [
           {
             "from": "js-file:assets/beds.js",
+            "to": "php-file:src/Controller/GardenBedsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:assets/beds.js",
             "to": "php-folder:src/Controller",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:assets/beds.js",
+            "to": "php-folder:src/Controller/Api",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/GardenBedsController.php",
+            "to": "template-folder:templates/GardenBeds",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Controller",
@@ -1722,6 +1667,11 @@
           {
             "from": "php-folder:src/Controller",
             "to": "template-folder:templates/GardenBeds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller/Admin",
+            "to": "template-folder:templates/Admin/Dashboard",
             "mark": "uses-direct"
           },
           {
@@ -1736,7 +1686,27 @@
           },
           {
             "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/GardenBedsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Api",
             "mark": "used-by-direct"
           }
         ]
@@ -2322,6 +2292,11 @@
         "lines": [
           {
             "from": "js-file:assets/beds.js",
+            "to": "php-file:src/Controller/Api/HarvestsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-file:assets/beds.js",
             "to": "php-file:src/Controller/GardenBedsController.php",
             "mark": "used-by-direct"
           },
@@ -2329,6 +2304,11 @@
             "from": "js-file:assets/beds.js",
             "to": "php-folder:src/Controller/Api",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/Admin/DashboardController.php",
+            "to": "template-folder:templates/Admin/Dashboard",
+            "mark": "uses-direct"
           },
           {
             "from": "php-file:src/Controller/GardenBedsController.php",
@@ -2339,6 +2319,21 @@
             "from": "php-folder:src/Controller/Admin",
             "to": "template-folder:templates/Admin/Dashboard",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller/Admin/Logs",
+            "to": "template-folder:templates/Admin/Dashboard",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admin/DashboardController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Api/HarvestsController.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
@@ -2352,7 +2347,17 @@
           },
           {
             "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admin/Logs",
             "mark": "used-by-direct"
           },
           {
@@ -2709,6 +2714,11 @@
             "mark": "uses-direct"
           },
           {
+            "from": "php-file:src/Controller/Admin/Logs/EntriesController.php",
+            "to": "template-folder:templates/Admin/Dashboard",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-folder:src/Controller/Admin/Logs",
             "to": "template-folder:templates/Admin/Dashboard",
             "mark": "uses-direct"
@@ -2716,6 +2726,11 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/Admin/DashboardController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admin/Logs/EntriesController.php",
             "mark": "used-by-direct"
           },
           {
@@ -3376,10 +3391,6 @@
           {
             "part": "template-folder:plugins/Seeds/templates/Packets",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "template-folder:templates/Admin/Dashboard",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -3391,7 +3402,7 @@
           {
             "from": "php-file:src/Controller/Admin/DashboardController.php",
             "to": "template-folder:templates/Admin/Dashboard",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Controller/Admin/Logs/EntriesController.php",
@@ -3401,7 +3412,7 @@
           {
             "from": "php-file:src/Controller/Admin/Logs/EntriesController.php",
             "to": "template-folder:templates/Admin/Dashboard",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Controller/GardenBedsController.php",
@@ -3415,11 +3426,6 @@
           },
           {
             "from": "template-folder:plugins/Seeds/templates/Packets",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "template-folder:templates/Admin/Dashboard",
             "to": "template-folder:templates/layout",
             "mark": "used-by-direct"
           }

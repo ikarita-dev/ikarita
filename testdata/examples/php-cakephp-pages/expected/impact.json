@@ -48,7 +48,7 @@
           },
           {
             "part": "php-file:src/Controller/BooksController.php",
-            "mark": "uses-direct"
+            "mark": "used-by-direct"
           },
           {
             "part": "php-file:src/Controller/MembersController.php",
@@ -63,7 +63,12 @@
           {
             "from": "php-file:src/Controller/BooksController.php",
             "to": "config-folder:config",
-            "mark": "uses-indirect"
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "config-folder:config",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
@@ -332,80 +337,20 @@
         "part": "php-app:.",
         "boxes": [
           {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:config/routes.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Books",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Members",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Notes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/layout",
-            "mark": "used-by-direct"
+            "part": "database:mysql",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src/Controller",
-            "to": "config-folder:config",
-            "mark": "used-by-direct"
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Books",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Members",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Notes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "route-file:config/routes.php",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Books",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Members",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Notes",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/layout",
-            "to": "static-folder:webroot",
-            "mark": "used-by-direct"
+            "from": "php-folder:src/Service",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1618,18 +1563,6 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-file:src/Controller/MembersController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Controller/Admin",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           },
@@ -1653,18 +1586,28 @@
         "lines": [
           {
             "from": "php-file:src/Controller/BooksController.php",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
+            "to": "config-folder:config",
+            "mark": "uses-direct"
           },
           {
             "from": "php-file:src/Controller/BooksController.php",
-            "to": "php-folder:src/Service",
-            "mark": "used-by-direct"
+            "to": "template-folder:templates/Books",
+            "mark": "uses-direct"
           },
           {
             "from": "php-file:src/Controller/MembersController.php",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
+            "to": "template-folder:templates/Members",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/NotesController.php",
+            "to": "template-folder:templates/Notes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Controller",
@@ -1693,8 +1636,8 @@
           },
           {
             "from": "php-folder:src/Controller/Admin",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
+            "to": "template-folder:templates/Admin/Reports",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model",
@@ -1709,12 +1652,17 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/MembersController.php",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/NotesController.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
@@ -1724,7 +1672,7 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admin",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -2948,6 +2896,21 @@
         ],
         "lines": [
           {
+            "from": "php-file:src/Controller/Admin/ReportsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/Admin/ReportsController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/Admin/ReportsController.php",
+            "to": "template-folder:templates/Admin/Reports",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-file:src/Controller/BooksController.php",
             "to": "config-folder:config",
             "mark": "uses-direct"
@@ -3016,6 +2979,11 @@
             "from": "php-folder:src/Controller/Admin",
             "to": "template-folder:templates/Admin/Reports",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admin/ReportsController.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
@@ -4289,7 +4257,22 @@
         "lines": [
           {
             "from": "php-file:src/Controller/Admin/ReportsController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/Admin/ReportsController.php",
             "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
           },
           {
@@ -4299,13 +4282,48 @@
           },
           {
             "from": "php-file:src/Controller/MembersController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/MembersController.php",
+            "to": "php-file:src/Model/Table/MembersTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/MembersController.php",
             "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/MembersTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Service/Lender.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Service/Lender.php",
             "to": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model/Table",
@@ -5023,6 +5041,11 @@
             "from": "php-file:src/Service/Lender.php",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -5479,6 +5502,11 @@
           {
             "from": "php-file:src/Controller/Admin/ReportsController.php",
             "to": "template-folder:templates/Admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/Admin/ReportsController.php",
+            "to": "template-folder:templates/Admin/Reports",
             "mark": "used-by-direct"
           },
           {

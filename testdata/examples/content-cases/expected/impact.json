@@ -279,6 +279,11 @@
             "from": "js-folder:apps/guide/app",
             "to": "content-folder:apps/guide/docs",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/guide/app/docs",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -359,18 +364,9 @@
           {
             "part": "content-folder:apps/lessons/content",
             "mark": "uses-direct"
-          },
-          {
-            "part": "js-folder:apps/lessons/app/learn",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
-          {
-            "from": "js-folder:apps/lessons/app/learn",
-            "to": "js-folder:apps/lessons/lib",
-            "mark": "used-by-direct"
-          },
           {
             "from": "js-folder:apps/lessons/lib",
             "to": "content-folder:apps/lessons/content",
@@ -586,72 +582,9 @@
           {
             "part": "content-folder:apps/pages/posts",
             "mark": "uses-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/a",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/b",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/c",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/d",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/e",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/f",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "js-folder:apps/pages/app/g",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
-          {
-            "from": "js-folder:apps/pages/app/a",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:apps/pages/app/b",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:apps/pages/app/c",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:apps/pages/app/d",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:apps/pages/app/e",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:apps/pages/app/f",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-folder:apps/pages/app/g",
-            "to": "js-folder:apps/pages/lib",
-            "mark": "used-by-direct"
-          },
           {
             "from": "js-folder:apps/pages/lib",
             "to": "content-folder:apps/pages/posts",
@@ -992,18 +925,9 @@
           {
             "part": "content-folder:apps/paths/data",
             "mark": "uses-direct"
-          },
-          {
-            "part": "js-file:apps/paths/app/page.tsx",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
-          {
-            "from": "js-file:apps/paths/app/page.tsx",
-            "to": "js-folder:apps/paths/src",
-            "mark": "used-by-direct"
-          },
           {
             "from": "js-folder:apps/paths/src",
             "to": "content-folder:apps/paths/data",
@@ -1106,21 +1030,12 @@
           {
             "part": "js-app:apps/web",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "js-file:apps/shop/app/page.tsx",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:apps/web",
             "to": "static-folder:apps/shop/public",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "js-file:apps/shop/app/page.tsx",
-            "to": "js-folder:apps/shop/lib",
             "mark": "used-by-direct"
           }
         ]
@@ -1366,18 +1281,9 @@
           {
             "part": "content-folder:apps/walk/notes",
             "mark": "uses-direct"
-          },
-          {
-            "part": "js-folder:apps/walk/app/far",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
-          {
-            "from": "js-folder:apps/walk/app/far",
-            "to": "js-folder:apps/walk/lib",
-            "mark": "used-by-direct"
-          },
           {
             "from": "js-folder:apps/walk/lib",
             "to": "content-folder:apps/walk/notes",
@@ -1514,18 +1420,9 @@
           {
             "part": "js-app:apps/shop",
             "mark": "uses-direct"
-          },
-          {
-            "part": "js-file:apps/web/app/page.tsx",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
-          {
-            "from": "js-file:apps/web/app/page.tsx",
-            "to": "js-folder:apps/web/lib",
-            "mark": "used-by-direct"
-          },
           {
             "from": "js-folder:apps/web/lib",
             "to": "js-app:apps/shop",
@@ -1668,6 +1565,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/guide/app/docs/page.tsx",
+            "to": "content-folder:apps/guide/docs",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-folder:apps/guide/app/docs",
             "to": "content-folder:apps/guide/docs",
@@ -1847,6 +1749,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/lessons/app/learn/page.tsx",
+            "to": "js-file:apps/lessons/lib/content.ts",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-file:apps/lessons/lib/content.ts",
             "to": "content-folder:apps/lessons/content",
@@ -2346,9 +2253,19 @@
         ],
         "lines": [
           {
+            "from": "js-file:apps/pages/app/a/page.tsx",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
+          },
+          {
             "from": "js-file:apps/pages/lib/posts.ts",
             "to": "content-folder:apps/pages/posts",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "js-folder:apps/pages/app",
+            "to": "js-file:apps/pages/lib/posts.ts",
+            "mark": "uses-direct"
           },
           {
             "from": "js-folder:apps/pages/app/a",
@@ -3763,6 +3680,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "js-file:apps/walk/app/far/page.tsx",
+            "to": "js-file:apps/walk/lib/s6.ts",
+            "mark": "uses-direct"
+          },
           {
             "from": "js-folder:apps/walk/app/far",
             "to": "js-file:apps/walk/lib/s6.ts",

@@ -88,8 +88,18 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-folder:apps/web/app/api/cron/daily",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "vercel-cron:/api/cron/weekly",
             "to": "js-folder:apps/web/app",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-folder:apps/web/app/api/cron/weekly",
             "mark": "used-by-direct"
           }
         ]
@@ -235,8 +245,18 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-folder:apps/web/app/api/cron",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "vercel-cron:/api/cron/weekly",
             "to": "js-folder:apps/web/app/api",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-folder:apps/web/app/api/cron",
             "mark": "used-by-direct"
           }
         ]
@@ -367,8 +387,18 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-folder:apps/web/app/api/cron/daily",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "vercel-cron:/api/cron/weekly",
             "to": "js-folder:apps/web/app/api/cron",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-folder:apps/web/app/api/cron/weekly",
             "mark": "used-by-direct"
           }
         ]
@@ -534,7 +564,17 @@
         "lines": [
           {
             "from": "vercel-cron:/api/cron/daily@apps/web",
+            "to": "js-file:apps/web/app/api/cron/daily/route.ts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/cron/daily@apps/web",
             "to": "js-folder:apps/web/app/api/cron/daily",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "vercel-cron:/api/cron/weekly",
+            "to": "js-file:apps/web/app/api/cron/weekly/route.ts",
             "mark": "used-by-direct"
           },
           {

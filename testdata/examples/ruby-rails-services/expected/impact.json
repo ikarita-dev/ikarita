@@ -170,9 +170,27 @@
           {
             "part": "ruby-file:app/controllers/concerts_controller.rb",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:google-sign-in",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:s3",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "service:google-sign-in",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "config-folder:config",
+            "to": "service:s3",
+            "mark": "uses-direct"
+          },
           {
             "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/concerts_controller.rb",
@@ -372,11 +390,19 @@
         "part": "ruby-app:.",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "service:google-sign-in",
             "mark": "uses-direct"
           },
           {
             "part": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
             "mark": "uses-direct"
           }
         ],
@@ -389,6 +415,16 @@
           {
             "from": "config-folder:config",
             "to": "service:s3",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
             "mark": "uses-direct"
           }
         ]
@@ -874,10 +910,6 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-file:app/controllers/concerts_controller.rb",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "service:stripe",
             "mark": "uses-direct"
           }
@@ -886,7 +918,7 @@
           {
             "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/concerts_controller.rb",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.rb",
@@ -894,14 +926,14 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "ruby-file:app/controllers/concerts_controller.rb",
-            "to": "ruby-folder:app/models",
-            "mark": "used-by-direct"
+            "from": "ruby-file:app/services/sell_ticket.rb",
+            "to": "service:stripe",
+            "mark": "uses-direct"
           },
           {
-            "from": "ruby-file:app/controllers/concerts_controller.rb",
-            "to": "template-folder:app/views",
-            "mark": "used-by-direct"
+            "from": "ruby-folder:app",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           },
           {
             "from": "ruby-folder:app/models",
@@ -1511,6 +1543,11 @@
           },
           {
             "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "database:postgresql",
             "mark": "uses-direct"
           }

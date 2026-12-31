@@ -202,6 +202,11 @@
         ],
         "lines": [
           {
+            "from": "ruby-file:app-host/app/controllers/sessions_controller.rb",
+            "to": "ruby-app:gems/accounts",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app-host/app/controllers",
             "to": "ruby-app:gems/accounts",
             "mark": "uses-direct"
@@ -320,6 +325,11 @@
           {
             "from": "ruby-app:app-host",
             "to": "ruby-folder:gems/accounts/app/services",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-app:app-host",
+            "to": "ruby-folder:gems/accounts/app/services/accounts",
             "mark": "used-by-direct"
           }
         ]
@@ -472,6 +482,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+            "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+            "mark": "uses-direct"
+          },
           {
             "from": "ruby-folder:gems/accounts/app/controllers/accounts",
             "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
@@ -640,7 +655,17 @@
         "lines": [
           {
             "from": "ruby-app:app-host",
+            "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-app:app-host",
             "to": "ruby-folder:gems/accounts/app/services/accounts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:gems/accounts/app/controllers/accounts/sessions_controller.rb",
+            "to": "ruby-file:gems/accounts/app/services/accounts/magic_link.rb",
             "mark": "used-by-direct"
           },
           {
@@ -845,24 +870,8 @@
       },
       {
         "part": "ruby-folder:gems/accounts/lib",
-        "boxes": [
-          {
-            "part": "ruby-file:gems/accounts/lib/accounts/engine.rb",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "ruby-file:gems/accounts/lib/accounts.rb",
-            "to": "ruby-file:gems/accounts/lib/accounts/engine.rb",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "ruby-file:gems/accounts/lib/accounts/engine.rb",
-            "to": "ruby-file:gems/accounts/lib/accounts.rb",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "ruby-folder:gems/accounts/lib/accounts",

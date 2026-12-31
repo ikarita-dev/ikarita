@@ -242,6 +242,11 @@
         ],
         "lines": [
           {
+            "from": "ruby-file:app/models/order.rb",
+            "to": "ruby-file:lib/tax_table.rb",
+            "mark": "uses-direct"
+          },
+          {
             "from": "ruby-folder:app/models",
             "to": "ruby-file:lib/tax_table.rb",
             "mark": "uses-direct"
@@ -361,20 +366,11 @@
         "part": "ruby-folder:app/models",
         "boxes": [
           {
-            "part": "ruby-file:app/models/concerns/priceable.rb",
-            "mark": "uses-direct"
-          },
-          {
             "part": "ruby-file:lib/tax_table.rb",
             "mark": "uses-direct"
           }
         ],
         "lines": [
-          {
-            "from": "ruby-file:app/models/order.rb",
-            "to": "ruby-file:app/models/concerns/priceable.rb",
-            "mark": "uses-direct"
-          },
           {
             "from": "ruby-file:app/models/order.rb",
             "to": "ruby-file:lib/tax_table.rb",

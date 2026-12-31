@@ -88,50 +88,18 @@
         "boxes": [
           {
             "part": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views/beds",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views/beds",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Models",
             "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
           }
         ]

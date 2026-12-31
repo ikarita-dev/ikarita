@@ -417,7 +417,37 @@
         "lines": [
           {
             "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PricesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admins",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Market",
             "mark": "used-by-direct"
           }
         ]
@@ -663,6 +693,16 @@
         "lines": [
           {
             "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/HealthController.php",
             "mark": "used-by-direct"
           },
@@ -674,6 +714,11 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PricesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
             "mark": "used-by-direct"
           },
           {

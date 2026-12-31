@@ -161,7 +161,7 @@ test('a path box above the open part goes to its picture, and the last path box 
   await expect(page.locator('#map .path-box .label')).toHaveText(['repo', 'crates/', 'shop-api', 'routes']);
   await expect(page.locator('#map .path-box.open-part')).toHaveAttribute('data-part', 'module:shop-api::routes');
   await expect(page.locator('#map .path-box.crumb')).toHaveCount(3);
-  await expect(page.locator('#map .frame-head')).toHaveText('module routes · 3 inside');
+  await expect(page.locator('#map .frame-head')).toHaveText('module routes · 4 URLs · 3 inside');
   await expect(page.locator('#map path.contains')).toHaveCount(4);
   expect(await page.title()).toBe(`${NAME} — repo › crates/ › shop-api › routes`);
   await page.locator('#map .path-box.crumb').nth(2).click();

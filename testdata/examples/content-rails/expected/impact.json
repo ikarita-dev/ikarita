@@ -167,8 +167,19 @@
       },
       {
         "part": "ruby-app:.",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:app/models",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:app",
@@ -419,8 +430,18 @@
         "lines": [
           {
             "from": "route-file:config/routes.rb",
+            "to": "ruby-file:app/controllers/faqs_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
             "to": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:app/models/faq.rb",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
           },
           {
             "from": "ruby-folder:app/models",

@@ -194,9 +194,18 @@
           {
             "part": "ruby-file:app/controllers/sessions_controller.rb",
             "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "config-folder:config",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
           {
             "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/bikes_controller.rb",
@@ -552,15 +561,11 @@
         "part": "js-folder:app/javascript",
         "boxes": [
           {
-            "part": "js-file:app/javascript/controllers/application.js",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "js-file:app/javascript/controllers/index.js",
-            "mark": "uses-direct"
-          },
-          {
             "part": "template-folder:app/views/customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:app/views/layouts",
             "mark": "used-by-direct"
           },
           {
@@ -570,18 +575,13 @@
         ],
         "lines": [
           {
-            "from": "js-file:app/javascript/application.js",
-            "to": "js-file:app/javascript/controllers/index.js",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "js-file:app/javascript/controllers/index.js",
-            "to": "js-file:app/javascript/controllers/application.js",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "template-folder:app/views/customers",
             "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:app/views/layouts",
+            "to": "js-folder:app/javascript",
             "mark": "used-by-direct"
           },
           {
@@ -769,12 +769,30 @@
           {
             "part": "js-file:app/javascript/application.js",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:app/views/customers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:app/views/repairs",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-file:app/javascript/application.js",
             "to": "js-file:app/javascript/controllers/index.js",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:app/views/customers",
+            "to": "js-folder:app/javascript/controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "template-folder:app/views/repairs",
+            "to": "js-folder:app/javascript/controllers",
             "mark": "used-by-direct"
           }
         ]
@@ -1207,32 +1225,20 @@
         "part": "ruby-app:.",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "recurring-task:collection_reminder",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
-            "part": "route-file:config/routes.rb",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "ruby-folder:app/controllers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "ruby-folder:app/jobs",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "ruby-folder:app/mailers",
-            "mark": "used-by-indirect"
+            "part": "service:smtp",
+            "mark": "uses-direct"
           },
           {
             "part": "service:stripe",
             "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:app/views",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -1244,37 +1250,22 @@
           {
             "from": "recurring-task:collection_reminder",
             "to": "ruby-folder:app/jobs",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "route-file:config/routes.rb",
-            "to": "ruby-folder:app/controllers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "ruby-folder:app/controllers",
-            "to": "ruby-folder:app/mailers",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "ruby-folder:app/controllers",
-            "to": "template-folder:app/views",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "ruby-folder:app/jobs",
-            "to": "ruby-folder:app/mailers",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           },
           {
             "from": "ruby-folder:app/mailers",
-            "to": "template-folder:app/views",
-            "mark": "used-by-indirect"
+            "to": "service:smtp",
+            "mark": "uses-direct"
           },
           {
-            "from": "template-folder:app/views",
-            "to": "static-folder:public",
-            "mark": "used-by-direct"
+            "from": "ruby-folder:app/models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/services",
+            "to": "service:stripe",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -2575,10 +2566,6 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "ruby-file:app/helpers/application_helper.rb",
-            "mark": "uses-direct"
-          },
-          {
             "part": "service:smtp",
             "mark": "uses-direct"
           },
@@ -2603,8 +2590,8 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "ruby-folder:app/mailers",
-            "to": "ruby-file:app/helpers/application_helper.rb",
+            "from": "ruby-folder:app",
+            "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
@@ -4224,6 +4211,11 @@
           {
             "from": "route-file:config/routes.rb",
             "to": "ruby-file:app/controllers/sessions_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.rb",
+            "to": "ruby-folder:app/controllers",
             "mark": "used-by-direct"
           },
           {
@@ -6221,6 +6213,10 @@
           {
             "part": "ruby-file:app/jobs/collection_reminder_job.rb",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
@@ -6231,6 +6227,16 @@
           },
           {
             "from": "ruby-file:app/models/application_record.rb",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "ruby-folder:app/models",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/models",
             "to": "database:postgresql",
             "mark": "uses-direct"
           }
@@ -6997,6 +7003,10 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "ruby-folder:app/controllers",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "static-folder:app/assets",
             "mark": "uses-direct"
           },
@@ -7014,6 +7024,11 @@
           {
             "from": "ruby-file:app/mailers/repair_mailer.rb",
             "to": "template-folder:app/views/repair_mailer",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-folder:app/controllers",
+            "to": "template-folder:app/views",
             "mark": "used-by-direct"
           },
           {

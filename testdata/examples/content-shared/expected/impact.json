@@ -297,6 +297,11 @@
             "from": "js-folder:apps/web/app",
             "to": "js-app:packages/lessons",
             "mark": "uses-direct"
+          },
+          {
+            "from": "js-folder:apps/web/app/learn",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -566,6 +571,11 @@
             "mark": "uses-indirect"
           },
           {
+            "from": "js-file:apps/web/app/learn/page.tsx",
+            "to": "js-app:packages/lessons",
+            "mark": "uses-direct"
+          },
+          {
             "from": "js-folder:apps/web/app/learn",
             "to": "js-app:packages/lessons",
             "mark": "uses-direct"
@@ -787,8 +797,19 @@
       },
       {
         "part": "ruby-app:apps/help",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "ruby-folder:apps/help/app/models",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          }
+        ]
       },
       {
         "part": "ruby-folder:apps/help/app",
@@ -1029,8 +1050,18 @@
         "lines": [
           {
             "from": "route-file:apps/help/config/routes.rb",
+            "to": "ruby-file:apps/help/app/controllers/faqs_controller.rb",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:apps/help/config/routes.rb",
             "to": "ruby-folder:apps/help/app/controllers",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "ruby-file:apps/help/app/models/faq.rb",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
           },
           {
             "from": "ruby-folder:apps/help/app/models",

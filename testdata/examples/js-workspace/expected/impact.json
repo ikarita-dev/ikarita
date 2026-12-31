@@ -74,6 +74,11 @@
         ],
         "lines": [
           {
+            "from": "js-file:apps/web/app/page.tsx",
+            "to": "js-app:packages/money",
+            "mark": "uses-direct"
+          },
+          {
             "from": "js-folder:apps/web/app",
             "to": "js-app:packages/money",
             "mark": "uses-direct"

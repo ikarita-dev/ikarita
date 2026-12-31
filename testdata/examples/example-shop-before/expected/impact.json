@@ -917,8 +917,46 @@
       },
       {
         "part": "crate:shop-core",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "crate:shop-admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-api",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-cli",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "crate:shop-store",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "crate:shop-admin",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-api",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-cli",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:shop-store",
+            "to": "crate:shop-core",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "crate:shop-store",
@@ -1876,25 +1914,11 @@
             "mark": "uses-direct"
           },
           {
-            "part": "file:crates/shop-api/src/routes/mod.rs",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "r2:shop-files",
             "mark": "uses-direct"
           }
         ],
         "lines": [
-          {
-            "from": "file:crates/shop-api/src/routes/mod.rs",
-            "to": "module:shop-api::routes::orders",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "file:crates/shop-api/src/routes/mod.rs",
-            "to": "module:shop-api::routes::products",
-            "mark": "used-by-direct"
-          },
           {
             "from": "module:shop-api::routes::orders",
             "to": "crate:shop-core",

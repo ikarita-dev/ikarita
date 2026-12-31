@@ -116,87 +116,18 @@
         "boxes": [
           {
             "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-file:app/helpers.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Actions",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views/shows",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views/tickets",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-file:app/helpers.php",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Actions",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "php-folder:app/Http/Controllers",
             "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-file:app/helpers.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Actions",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views/shows",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views/tickets",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Models",
             "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
           }
         ]

@@ -256,75 +256,20 @@
         "part": "php-app:.",
         "boxes": [
           {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:config/routes.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Bikes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Desk",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/Repairs",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "template-folder:templates/layout",
-            "mark": "used-by-direct"
+            "part": "database:mysql",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Bikes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Desk",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates/Repairs",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "route-file:config/routes.php",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Bikes",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Desk",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/Repairs",
-            "to": "template-folder:templates/layout",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "template-folder:templates/layout",
-            "to": "static-folder:webroot",
-            "mark": "used-by-direct"
+            "from": "php-folder:src/Service",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1328,18 +1273,6 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-file:src/Controller/AppController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-file:src/Controller/BikesController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-file:src/Controller/RepairsController.php",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           },
@@ -1358,24 +1291,24 @@
         ],
         "lines": [
           {
-            "from": "php-file:src/Controller/AppController.php",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
-          },
-          {
             "from": "php-file:src/Controller/BikesController.php",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
+            "to": "template-folder:templates/Bikes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/DeskController.php",
+            "to": "template-folder:templates/Desk",
+            "mark": "uses-direct"
           },
           {
             "from": "php-file:src/Controller/RepairsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
+            "to": "template-folder:templates/Repairs",
+            "mark": "uses-direct"
           },
           {
-            "from": "php-file:src/Controller/RepairsController.php",
-            "to": "php-folder:src/Service",
-            "mark": "used-by-direct"
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Controller",
@@ -1405,12 +1338,22 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/BikesController.php",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/DeskController.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/RepairsController.php",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ReportsController.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:config/routes.php",
@@ -2287,7 +2230,7 @@
         "boxes": [
           {
             "part": "database:mysql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "php-file:src/Model/Table/BikesTable.php",
@@ -2377,6 +2320,11 @@
             "from": "php-file:src/Service/RepairClose.php",
             "to": "database:mysql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "route-file:config/routes.php",
@@ -3128,7 +3076,17 @@
         "lines": [
           {
             "from": "php-file:src/Controller/AppController.php",
+            "to": "php-file:src/Model/Table/MembersTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/AppController.php",
             "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BikesController.php",
+            "to": "php-file:src/Model/Table/BikesTable.php",
             "mark": "used-by-direct"
           },
           {
@@ -3138,13 +3096,48 @@
           },
           {
             "from": "php-file:src/Controller/RepairsController.php",
+            "to": "php-file:src/Model/Table/RepairsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/RepairsController.php",
             "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BikesTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/MembersTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/PartsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/RepairsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Service/RepairClose.php",
+            "to": "php-file:src/Model/Table/RepairsTable.php",
             "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Service/RepairClose.php",
             "to": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model/Table",
@@ -3794,6 +3787,11 @@
             "from": "php-file:src/Service/RepairClose.php",
             "to": "php-file:src/Model/Table/RepairsTable.php",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           }
         ]
       }

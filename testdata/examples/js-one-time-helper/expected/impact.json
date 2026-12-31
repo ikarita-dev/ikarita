@@ -14,19 +14,8 @@
     "selected": [
       {
         "part": "js-app:.",
-        "boxes": [
-          {
-            "part": "js-file:app/page.tsx",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-file:app/page.tsx",
-            "to": "js-folder:lib",
-            "mark": "used-by-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "js-file:app/page.tsx",

@@ -107,6 +107,11 @@
         "lines": [
           {
             "from": "crate:library-desk",
+            "to": "crate:ledger",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "crate:library-desk",
             "to": "module:ledger::change",
             "mark": "used-by-direct"
           },
@@ -2846,10 +2851,14 @@
         "boxes": [
           {
             "part": "database:postgresql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "module:library-desk::clock",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:library-desk::paths",
             "mark": "uses-direct"
           },
           {
@@ -2870,6 +2879,21 @@
           }
         ],
         "lines": [
+          {
+            "from": "module:library-desk::books",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::books",
+            "to": "module:library-desk::paths",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::books",
+            "to": "module:library-desk::state",
+            "mark": "uses-direct"
+          },
           {
             "from": "module:library-desk::books::pages",
             "to": "module:library-desk::clock",
@@ -2894,6 +2918,11 @@
             "from": "module:library-desk::books::search",
             "to": "module:library-desk::state",
             "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::routes",
+            "to": "module:library-desk::books",
+            "mark": "used-by-direct"
           },
           {
             "from": "module:library-desk::routes",
@@ -3424,13 +3453,79 @@
           {
             "part": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "part": "module:library-desk::clock",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:library-desk::notify",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:library-desk::routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "module:library-desk::state",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "file:src/members/mod.rs",
+            "to": "module:library-desk::clock",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:src/members/mod.rs",
+            "to": "module:library-desk::state",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::clock",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::members",
+            "to": "module:library-desk::state",
+            "mark": "uses-direct"
+          },
+          {
             "from": "module:library-desk::members::store",
             "to": "database:postgresql",
             "mark": "uses-direct"
+          },
+          {
+            "from": "module:library-desk::notify",
+            "to": "file:src/members/mod.rs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::notify",
+            "to": "module:library-desk::members",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::routes",
+            "to": "file:src/members/mod.rs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::routes",
+            "to": "module:library-desk::members",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::state",
+            "to": "file:src/members/mod.rs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "module:library-desk::state",
+            "to": "module:library-desk::members",
+            "mark": "used-by-direct"
           }
         ]
       },
