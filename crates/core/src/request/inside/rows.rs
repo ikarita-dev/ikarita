@@ -82,13 +82,15 @@ impl Files<'_> {
     /// the data: `Entity/` beside `Table/`. The names of templates say what
     /// a person sees.
     fn says_nothing(&self, at: usize, all: &[usize]) -> bool {
-        self.joins
-            && !self.is_templates(at)
-            && all.iter().any(|&other| self.asking(other) > 0)
-            && self
-                .files_below(at)
-                .iter()
-                .all(|&at| self.does(at).is_none())
+        // The code of the tests is no part of what the app does.
+        self.is_helper(at)
+            || self.joins
+                && !self.is_templates(at)
+                && all.iter().any(|&other| self.asking(other) > 0)
+                && self
+                    .files_below(at)
+                    .iter()
+                    .all(|&at| self.does(at).is_none())
     }
 
     fn is_templates(&self, at: usize) -> bool {
@@ -226,7 +228,13 @@ impl Files<'_> {
         let end = if self.is_folder(at) { "/" } else { "" };
         let start = if self.is_inline(at) { "mod " } else { "" };
         let name = format!("{start}{}{end}", self.label(at));
-        let mut item = self.small(at, name, self.does(at));
+        let mut text = self.does(at);
+        if self.is_go() && !self.is_folder(at) {
+            // Eight names with no word say nothing.
+            text = text.or_else(|| self.uses_words(at));
+            text = text.or_else(|| self.used_by(at));
+        }
+        let mut item = self.small(at, name, text);
         if !self.index.is_folder(at) {
             let description = self.part(at).description.as_ref();
             item.about = description.map(|own| own.summary.clone());

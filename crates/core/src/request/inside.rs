@@ -29,6 +29,7 @@ mod sides;
 mod stores;
 mod tables;
 mod totals;
+mod used;
 mod ways;
 mod words;
 
@@ -56,6 +57,8 @@ pub struct Inside {
     pub is_crate: bool,
     /// True when the App has routes that the reader does not read.
     pub can_miss_urls: bool,
+    /// True when a file of the folder has a route that its reader does not read.
+    pub has_unread: bool,
     /// How many of the items the short picture has too, in the picture with
     /// each file; else 0.
     pub first: usize,
@@ -127,6 +130,7 @@ fn make(
         tables: 0,
         is_crate: files.is_crate,
         can_miss_urls: files.can_miss_urls(),
+        has_unread: files.has_unread(files.open),
         first,
     };
     let (mut found, mut old_pairs) = (Lines::default(), BTreeSet::new());

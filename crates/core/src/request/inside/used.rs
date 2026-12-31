@@ -1,0 +1,115 @@
+//! What a folder outside of an open Go package gives it (33i): which of its
+//! files come first, and how many of them the package uses.
+
+use std::collections::BTreeSet;
+
+use ikarita_model::Role;
+
+use super::files::{Files, Use};
+use crate::request::numbers::count;
+
+impl Files<'_> {
+    /// What a closed folder outside has, where the numbers beside it say what
+    /// the open folder uses: `has 42 files`.
+    pub(super) fn holds_in_all(&self, at: usize) -> Option<String> {
+        let own = self.holds(at)?;
+        let is_total = self.is_go() && own.starts_with(|first: char| first.is_ascii_digit());
+        Some(if is_total { format!("has {own}") } else { own })
+    }
+
+    /// The databases that the files at or below a part ask.
+    fn databases(&self, at: usize) -> BTreeSet<usize> {
+        let ask = |at: usize| {
+            let own = self.stores_of(at).map(|own| own.to);
+            own.collect::<Vec<_>>()
+        };
+        let files = self.files_below(at).into_iter();
+        let own: BTreeSet<usize> = files.flat_map(ask).collect();
+        if !own.is_empty() || self.is_folder(at) {
+            return own;
+        }
+        self.beside(at).flat_map(ask).collect()
+    }
+
+    fn stores_of(&self, at: usize) -> impl Iterator<Item = Use<'_>> {
+        self.from(at).filter(|own| {
+            let part = self.part(own.to);
+            part.role == Role::Data && !part.is_folder_part()
+        })
+    }
+
+    /// The database of a Go file that names none, when another file of its
+    /// package imports the driver of the only one.
+    pub(super) fn package_store(&self, at: usize) -> Option<Use<'_>> {
+        if !self.is_go() || self.is_folder(at) || self.stores_of(at).next().is_some() {
+            return None;
+        }
+        let all: Vec<Use> = self
+            .beside(at)
+            .flat_map(|at| self.stores_of(at).collect::<Vec<_>>())
+            .collect();
+        let stores: BTreeSet<usize> = all.iter().map(|own| own.to).collect();
+        all.into_iter().next().filter(|_| stores.len() == 1)
+    }
+
+    /// The code files of the package of a Go file: one of them opens the
+    /// database for all of them.
+    pub(super) fn beside(&self, at: usize) -> impl Iterator<Item = usize> {
+        let package = self.index.chains[at].iter().rev().nth(1);
+        let files = package.map_or(&[][..], |&own| &self.index.children[own]);
+        files.iter().copied().filter(|&at| self.has_code(at))
+    }
+
+    /// True for a package that only helps the tests.
+    pub(super) fn is_helper(&self, at: usize) -> bool {
+        let part = (!self.index.is_folder(at)).then(|| self.part(at));
+        part.is_some_and(|part| self.work.test_helpers.contains(&part.name))
+    }
+
+    /// The files that ask a database first, one for each database before a
+    /// second one for the same; a package that the code only imports says less
+    /// than a file.
+    pub(super) fn askers_first(&self, files: &mut [(usize, usize)]) {
+        let mut seen: BTreeSet<usize> = BTreeSet::new();
+        let mut order: Vec<(usize, (usize, usize))> = Vec::new();
+        for &own in &*files {
+            if self.is_helper(own.1) {
+                order.push((4, own));
+                continue;
+            }
+            let asked = self.databases(own.1);
+            let place = match (asked.is_subset(&seen), asked.is_empty()) {
+                (false, _) => 0,
+                (true, false) => 1,
+                (true, true) if self.asks(own.1) || self.asking(own.1) > 0 => 1,
+                _ if self.is_folder(own.1) => 3,
+                _ => 2,
+            };
+            seen.extend(asked);
+            order.push((place, own));
+        }
+        order.sort_by_key(|(place, _)| *place);
+        for (to, (_, own)) in files.iter_mut().zip(order) {
+            *to = own;
+        }
+    }
+
+    /// `83 packages used here`: the number of what the lines reach, and not of
+    /// all the files of the folder.
+    pub(super) fn packages_used<'f>(
+        &self,
+        files: impl Iterator<Item = &'f usize>,
+        is_left: bool,
+    ) -> String {
+        let files: Vec<usize> = files.copied().collect();
+        let many = files.len();
+        let packages = files.iter().filter(|at| self.is_folder(**at)).count();
+        match (is_left, packages == many) {
+            (true, true) if many == 1 => "1 package uses it".to_owned(),
+            (true, true) => format!("{many} packages use it"),
+            (true, false) => format!("{many} use it"),
+            (false, true) => format!("{} used here", count(many, "package", "packages")),
+            (false, false) => format!("{many} used here"),
+        }
+    }
+}

@@ -262,15 +262,14 @@ impl Files<'_> {
             .then(|| self.file_row(at))
             .flatten();
         if files.is_empty() {
-            return self.small(at, self.path(at), self.holds(at));
+            return self.small(at, self.path(at), self.holds_in_all(at));
         }
         // With too many of them, the ones that ask the most.
         if files.len() > most.min(*room) {
             files.sort_by_cached_key(|&(_, at)| (self.rank(at), at));
         }
         if self.is_go() {
-            // A package that the code only imports says less than a file.
-            files.sort_by_key(|&(_, at)| self.is_folder(at));
+            self.askers_first(&mut files);
         }
         let all = files.len();
         let mut item = self.small(at, self.path(at), None);
@@ -289,6 +288,7 @@ impl Files<'_> {
             return item;
         }
         let files: Vec<usize> = files.into_iter().map(|(_, at)| at).collect();
+        let used = self.packages_used(files.iter().chain(&group.named), is_left);
         let (files, more) = self.choose(&files, most.min(*room));
         *room -= files.len();
         let folder = self.path(at);
@@ -313,10 +313,7 @@ impl Files<'_> {
         // The files of a folder of templates are no parts: it says how many.
         let is_whole = files.iter().chain(named).any(|&own| self.is_folder(own));
         item.text = match (is_whole, is_left) {
-            // It is there for its code, and not for a URL that it has.
-            (true, _) if self.is_go() && self.count_urls(at) > 0 => {
-                Some(count(below, "file", "files"))
-            }
+            (true, _) if self.is_go() => Some(used),
             (true, _) => self.holds(at),
             (_, true) => Some(format!("{all} of {below} use it")),
             _ => Some(format!("{} of {below} used here", all + group.named.len())),

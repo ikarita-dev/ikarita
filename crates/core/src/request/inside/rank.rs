@@ -73,6 +73,8 @@ impl Files<'_> {
         let users = Reverse(self.used(at));
         let kind = if files.iter().any(|&at| !urls(self.part(at)).is_empty()) {
             return (1, usize::from(self.is_folder(at)), Reverse(0), Reverse(0));
+        } else if !self.is_folder(at) && self.has_unread(at) {
+            return (1, 0, Reverse(0), Reverse(0));
         } else if self.is_crate && self.asking(at) > 0 {
             // A folder of handlers is no less than one file of them.
             let asking = Reverse(self.asking(at));

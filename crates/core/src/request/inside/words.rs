@@ -14,6 +14,9 @@ use crate::request::{Item, Look, all_items};
 /// The most rows with a line of the request of their own.
 pub(super) const REQUESTS: usize = 4;
 
+/// The words of a file with a route that its reader sees and does not read.
+pub(super) const NOT_READ: &str = "URLs are not read";
+
 impl Files<'_> {
     /// The words beside the name of a file or a closed folder.
     pub(super) fn does(&self, at: usize) -> Option<String> {
@@ -56,6 +59,9 @@ impl Files<'_> {
         };
         words.extend(self.names_urls(at).or_else(|| self.has_routes(at)));
         words.extend(self.answers_urls(at));
+        if words.is_empty() && self.has_unread(at) {
+            words.push(NOT_READ.to_owned());
+        }
         let actions = self.actions(at);
         match actions.as_slice() {
             [] => {}
@@ -129,7 +135,8 @@ impl Files<'_> {
     /// description.
     pub(super) fn does_outside(&self, at: usize) -> Option<String> {
         match self.own_file(at) {
-            Some(_) => self.holds(at),
+            Some(_) => self.holds_in_all(at),
+            None if self.is_go() && self.is_folder(at) => self.holds_in_all(at),
             None => self.does_outside_itself(at),
         }
     }
@@ -153,22 +160,29 @@ impl Files<'_> {
             Some(_) => self.does_itself(at),
             None => self.does(at),
         };
-        does.or_else(|| {
-            let used: Vec<usize> = self
-                .from(at)
-                .filter(|own| self.part(own.to).role == Role::Inside && !self.only_names(own))
-                .map(|own| own.to)
-                .collect();
-            match used.as_slice() {
-                [] => None,
-                [only] => {
-                    let end = if self.is_folder(*only) { "/" } else { "" };
-                    let start = if self.is_inline(*only) { "mod " } else { "" };
-                    Some(format!("uses {start}{}{end}", self.label(*only)))
-                }
-                more => Some(format!("uses {}", count(more.len(), "file", "files"))),
+        let store = || {
+            let own = self.package_store(at)?;
+            Some(format!("package asks {}", self.label(own.to)))
+        };
+        does.or_else(store).or_else(|| self.uses_words(at))
+    }
+
+    /// `uses 3 files`: for a file with nothing else to say.
+    pub(super) fn uses_words(&self, at: usize) -> Option<String> {
+        let used: Vec<usize> = self
+            .from(at)
+            .filter(|own| self.part(own.to).role == Role::Inside && !self.only_names(own))
+            .map(|own| own.to)
+            .collect();
+        match used.as_slice() {
+            [] => None,
+            [only] => {
+                let end = if self.is_folder(*only) { "/" } else { "" };
+                let start = if self.is_inline(*only) { "mod " } else { "" };
+                Some(format!("uses {start}{}{end}", self.label(*only)))
             }
-        })
+            more => Some(format!("uses {}", count(more.len(), "file", "files"))),
+        }
     }
 
     /// True for a file that names a database or a service itself.

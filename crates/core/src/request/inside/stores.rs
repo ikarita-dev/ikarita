@@ -203,6 +203,22 @@ impl Files<'_> {
                 && !self.only_names(own)
         });
         let used: BTreeSet<usize> = used.map(|own| own.to).collect();
+        for &at in &used {
+            let row = self
+                .drawn(at, drawn)
+                .filter(|own| own.0 == *self.index.name(at));
+            if let (Some((from, is_box)), Some(own)) = (row, self.package_store(at))
+                && !known.contains(self.index.name(own.to))
+            {
+                let look = self.look(&own, is_box);
+                add(
+                    found,
+                    (from, self.index.name(own.to).clone()),
+                    own.number,
+                    look,
+                );
+            }
+        }
         for own in used.into_iter().flat_map(|at| self.from(at)) {
             let to = self.part(own.to);
             if to.role != Role::Data || !to.is_folder_part() && known.contains(&to.name) {

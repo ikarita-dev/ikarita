@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::Inside;
 use super::files::Files;
+use super::words::NOT_READ;
 use crate::levels::{Band, PictureBox};
 use crate::request::folders::urls;
 use crate::request::numbers::count;
@@ -61,6 +62,14 @@ impl Files<'_> {
         }
     }
 
+    /// True when a file at or below a part has a route that its reader does not
+    /// read.
+    pub(super) fn has_unread(&self, at: usize) -> bool {
+        let unread = &self.work.unread_routes;
+        let mut files = self.files_below(at).into_iter();
+        !unread.is_empty() && files.any(|at| unread.contains(&self.part(at).code.path))
+    }
+
     /// True when the crate has routes that its reader does not read: some of
     /// them can be in this folder.
     pub(super) fn can_miss_urls(&self) -> bool {
@@ -80,6 +89,8 @@ impl Inside {
                 ""
             };
             words.push(format!("{}{missing} · ", count(self.urls, "URL", "URLs")));
+        } else if self.has_unread {
+            words.push(format!("{NOT_READ} · "));
         }
         if self.tables > 0 {
             words.push(format!("{} · ", count(self.tables, "table", "tables")));

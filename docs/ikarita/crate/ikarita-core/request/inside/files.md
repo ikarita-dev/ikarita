@@ -55,6 +55,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:8`](../../../../../../crates/core/src/request/inside/stores.rs#L8)
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:9`](../../../../../../crates/core/src/request/inside/tables.rs#L9)
 - [module `ikarita-core::request::inside::totals`](totals.md) · approximate · `use` line · [`crates/core/src/request/inside/totals.rs:6`](../../../../../../crates/core/src/request/inside/totals.rs#L6)
+- [module `ikarita-core::request::inside::used`](used.md) · approximate · `use` line · [`crates/core/src/request/inside/used.rs:8`](../../../../../../crates/core/src/request/inside/used.rs#L8)
 - [module `ikarita-core::request::inside::ways`](ways.md) · approximate · `use` line · [`crates/core/src/request/inside/ways.rs:7`](../../../../../../crates/core/src/request/inside/ways.rs#L7)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/words.rs:6`](../../../../../../crates/core/src/request/inside/words.rs#L6)
 
