@@ -23,9 +23,10 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::places::checks::request`](request.md) · approximate · `use` line · [`crates/core/src/places/checks/groups.rs:6`](../../../../../../crates/core/src/places/checks/groups.rs#L6)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/places/checks/groups.rs:4`](../../../../../../crates/core/src/places/checks/groups.rs#L4)
+- [module `ikarita-core::places::checks::request`](request.md) · approximate · `use` line · [`crates/core/src/places/checks/groups.rs:8`](../../../../../../crates/core/src/places/checks/groups.rs#L8)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 2 more parts, through the parts above.
 
 ## Used by
 
@@ -35,9 +36,12 @@ Indirect: 3 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__places__checks__groups["module groups"]:::this
   crate__ikarita_core__places__checks__request["module request"]
+  crate__ikarita_core__places__checks__groups -.-> crate__ikarita_model
   crate__ikarita_core__places__checks__groups -.-> crate__ikarita_core__places__checks__request
   crate__ikarita_core__places__checks__request -.-> crate__ikarita_core__places__checks__groups
   classDef this stroke-width:3px
+  classDef outside stroke-dasharray:4 3
 ```

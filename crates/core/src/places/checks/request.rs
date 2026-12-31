@@ -296,19 +296,9 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
             if frame.part == item.part || item.look.is_none() {
                 continue;
             }
-            let is_module = |name: &ikarita_model::StableName| name.as_str().starts_with("module:");
-            let between = if is_module(&frame.part) { "::" } else { "/" };
-            let below = format!("{}{between}", frame.part.key());
-            // The name of a crate has no path, and the one of the own file of
-            // a module has the path of the file.
-            let has_path = is_module(&frame.part) == is_module(&item.part)
-                && !item.part.as_str().starts_with("crate:");
-            // The name of a part of `src/` (33c) or of a crate (33j) has no
-            // path: the examples compare its file with the frame.
-            let belongs = if placed.flow.is_some() || placed.open.is_none() || !has_path {
-                inside(rect, Rect::of(frame))
-            } else {
-                item.part.key().starts_with(&below)
+            let belongs = match groups::is_below(&item.part, &frame.part) {
+                Some(below) if placed.flow.is_none() && placed.open.is_some() => below,
+                _ => inside(rect, Rect::of(frame)),
             };
             if belongs != inside(rect, Rect::of(frame)) {
                 problems.push(format!(

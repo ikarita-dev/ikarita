@@ -21,6 +21,8 @@
 // - `stock`: the Go module with an app for each of the five libraries.
 // - `stored`: the same module after a change of one file of a package; the
 //   map has another file of it as the place of the package.
+// - `club`: one crate with many folders that use each other (33i).
+// - `parcel`: a folder that uses more crates than a picture has room for.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -186,6 +188,10 @@ function rustPages(scratch, out) {
   stock.commitAll();
   pages.stored = out(scratch, 'stored.html');
   stock.run(['open', '--out', pages.stored, '--since', 'HEAD~1']);
+  for (const [name, example] of [['club', 'rust-request-modules'], ['parcel', 'rust-request-crates']]) {
+    pages[name] = out(scratch, `${name}.html`);
+    ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
+  }
   return pages;
 }
 
