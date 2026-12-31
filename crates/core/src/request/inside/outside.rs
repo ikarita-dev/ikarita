@@ -26,6 +26,14 @@ const CALLERS: usize = 4;
 pub(super) struct Around {
     pub left: Vec<Item>,
     pub right: Vec<Item>,
+    /// For each item at the left: a request comes in there, and how many files
+    /// use the open folder.
+    pub callers: Vec<(bool, usize)>,
+}
+
+/// `4 files use it`.
+pub(super) fn files_use_it(files: usize) -> String {
+    format!("{} it", count(files, "file uses", "files use"))
 }
 
 /// One folder outside, with the files of the lines between the two.
@@ -115,7 +123,10 @@ impl Files<'_> {
             let is_left = is_way || group.callers.len() > group.used.len() && !group.runs;
             let item = self.outside(at, &group, is_left, (most, &mut room));
             match is_left {
-                true => around.left.push(item),
+                true => {
+                    around.left.push(item);
+                    around.callers.push((group.first, group.callers.len()));
+                }
                 false => around.right.push(item),
             }
         }
@@ -239,8 +250,7 @@ impl Files<'_> {
         }
         if is_left && (all > CALLERS || group.first) || *room == 0 {
             item.text = Some(match (all, is_left) {
-                (1, true) => "1 file uses it".to_owned(),
-                (many, true) => format!("{many} files use it"),
+                (many, true) => files_use_it(many),
                 (many, false) => format!("{} used here", count(many, "file", "files")),
             });
             return item;

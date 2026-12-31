@@ -50,6 +50,7 @@ Indirect: 13 more parts, through the parts above.
 - [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:9`](../../../../../../crates/core/src/request/inside/outside.rs#L9)
 - [module `ikarita-core::request::inside::rank`](rank.md) · approximate · `use` line · [`crates/core/src/request/inside/rank.rs:9`](../../../../../../crates/core/src/request/inside/rank.rs#L9)
 - [module `ikarita-core::request::inside::rows`](rows.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:9`](../../../../../../crates/core/src/request/inside/rows.rs#L9)
+- [module `ikarita-core::request::inside::sides`](sides.md) · approximate · `use` line · [`crates/core/src/request/inside/sides.rs:4`](../../../../../../crates/core/src/request/inside/sides.rs#L4)
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:8`](../../../../../../crates/core/src/request/inside/stores.rs#L8)
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:9`](../../../../../../crates/core/src/request/inside/tables.rs#L9)
 - [module `ikarita-core::request::inside::totals`](totals.md) · approximate · `use` line · [`crates/core/src/request/inside/totals.rs:6`](../../../../../../crates/core/src/request/inside/totals.rs#L6)

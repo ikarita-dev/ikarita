@@ -90,6 +90,15 @@ pub(super) struct Column<'a> {
 }
 
 impl<'a> Column<'a> {
+    /// The height of a column with only these items.
+    pub(super) fn height(items: &[Item]) -> i32 {
+        let column = Column {
+            layout: Layout::default(),
+            joined: Joined::new(),
+        };
+        column.heights(items).iter().sum()
+    }
+
     /// The height that each item takes below the one before it.
     pub(super) fn heights(&self, items: &'a [Item]) -> Vec<i32> {
         let mut found = Vec::new();
@@ -184,6 +193,13 @@ pub(super) fn width_of(items: &[Item], with_about: bool) -> i32 {
         _ => need(item, with_about).min(MOST),
     });
     widths.max().unwrap_or(0).max(LEAST)
+}
+
+/// The width of a picture with these rows and sides.
+pub(super) fn wide_of(left: &[Item], items: &[Item], right: &[Item]) -> i32 {
+    let sides = [left, right].into_iter().filter(|side| !side.is_empty());
+    let sides: i32 = sides.map(|side| width_of(side, true) + COLUMN_GAP).sum();
+    LEFT + sides + width_of(items, true) + 2 * PAD
 }
 
 /// The width of the rows that gives room for the head of a folder of a crate:

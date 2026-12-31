@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::Role;
 
 use super::files::{Files, Use};
+use super::outside::files_use_it;
 use super::row;
 use crate::request::changed::More;
 use crate::request::numbers::count;
@@ -42,7 +43,7 @@ impl Files<'_> {
     /// The row of another crate, beside the folder.
     pub(super) fn crate_row(&self, at: usize, callers: Option<usize>) -> Item {
         let text = match callers {
-            Some(files) => Some(format!("{} it", count(files, "file uses", "files use"))),
+            Some(files) => Some(files_use_it(files)),
             None => self.holds(at),
         };
         let name = self.crate_name(at);

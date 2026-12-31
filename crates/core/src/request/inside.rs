@@ -22,6 +22,7 @@ mod lines;
 mod outside;
 mod rank;
 mod rows;
+mod sides;
 mod stores;
 mod tables;
 mod totals;
@@ -109,7 +110,10 @@ fn make(
     if let Some(old) = &old {
         rows::add_removed(&mut items, &files, old);
     }
-    let around = files.around(&items);
+    let mut around = files.around(&items);
+    // The picture with each file has the same sides as the short one.
+    let short = if first > 0 { first } else { items.len() };
+    files.fit(&mut around, &items[..short]);
     let mut inside = Inside {
         left: around.left,
         right: around.right,

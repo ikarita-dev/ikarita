@@ -44,6 +44,7 @@ None.
 - [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:55`](../../../../../../crates/core/src/request/drawing.rs#L55)
 - [module `ikarita-core::request::inside::columns`](columns.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:5`](../../../../../../crates/core/src/request/inside/columns.rs#L5)
 - [module `ikarita-core::request::inside::rows`](rows.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:10`](../../../../../../crates/core/src/request/inside/rows.rs#L10)
+- [module `ikarita-core::request::inside::sides`](sides.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:5`](../../../../../../crates/core/src/request/inside/sides.rs#L5)
 - [module `ikarita-core::request::inside::ways`](ways.md) · approximate · `use` line · [`crates/core/src/request/inside/ways.rs:8`](../../../../../../crates/core/src/request/inside/ways.rs#L8)
 
 Indirect: 13 more parts, through the parts above.
