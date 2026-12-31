@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:34:46+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T19:40:15+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -333,6 +333,9 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   routes is not the first row, lines cross in a package with many files that use
   each other, and the lines to three databases are near each other.
 - CakePHP and Rust do not have the words `has 7 files` and `used here` yet.
+- The words `read` and `written` come from the code that a request reaches. A
+  write that only another command does, for example a program that fills the
+  database, does not show there.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
