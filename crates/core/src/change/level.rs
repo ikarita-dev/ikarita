@@ -76,8 +76,10 @@ pub(crate) fn level_change(
     // place in the list (33j).
     let is_one = |line: &&LevelLine| {
         let own = level.request.as_ref();
-        own.is_some_and(|own| own.repository.is_some())
-            && (is_folder(&line.from) || is_folder(&line.to) || is_group(&line.to))
+        let is_first = own.is_some_and(|own| own.repository.is_some());
+        is_first && (is_folder(&line.from) || is_folder(&line.to))
+            || is_group(&line.from)
+            || is_group(&line.to)
     };
     for line in level.lines.iter().filter(|line| !is_one(line)) {
         if changed(&line.to) && !changed(&line.from) {

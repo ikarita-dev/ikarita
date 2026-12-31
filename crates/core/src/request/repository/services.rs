@@ -45,9 +45,14 @@ pub(super) fn group_name() -> StableName {
     StableName::from_text(NAME)
 }
 
+/// The same for the jobs of one kind in the picture of a folder (33i).
+pub(crate) fn kind_group(word: &str) -> StableName {
+    StableName::from_text(&format!("{word}s outside"))
+}
+
 /// True for the end of a joined line that is no part.
 pub(crate) fn is_group(name: &StableName) -> bool {
-    name.as_str() == NAME
+    !name.as_str().contains(':') && name.as_str().ends_with(" outside")
 }
 
 impl Apps<'_> {

@@ -5,7 +5,8 @@
 .item-line { display: flex; flex-wrap: wrap; width: 100%; height: 100%; overflow: hidden; }
 .item-head { gap: 7px; min-width: 0; max-width: 100%; height: 100%; margin-right: 7px; }
 .item-line > :not(.item-head) { display: flex; align-items: center; height: 100%; margin-left: auto; }
-.item .label { flex-shrink: 1; min-width: 0; margin: 0; font-size: 12px; }
+:is(.path-box, .outside, .item) .label { flex-shrink: 1; min-width: 0; }
+.item .label { margin: 0; font-size: 12px; }
 .open-folder .label { font-size: 14px; }
 /* A row with the first sentence of its description (33i). */
 .small .text:has(.says) { flex-direction: column; align-items: stretch; gap: 0; }

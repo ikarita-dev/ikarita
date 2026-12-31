@@ -6,10 +6,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::StableName;
 
 use super::Inside;
+use super::jobs::is_frame;
 use super::sides::low;
 use crate::levels::{LevelPicture, PictureBox};
 use crate::places::{QUIET_HEIGHT, QUIET_STEP};
-use crate::request::layout::{HEAD, Layout, Placed, PlacedRow, TEXT};
+use crate::request::layout::{HEAD, Layout, Placed, TEXT};
 use crate::request::numbers::count;
 use crate::request::outside::{self, LEFT, Notes, TOP};
 use crate::request::shapes::{GRID, Rect, on_grid, text_width};
@@ -21,14 +22,13 @@ const ROOM: i32 = 62;
 const LEAST: i32 = 252;
 const MOST: i32 = 540;
 /// The room at the two sides of the rows: the lines pass there.
-const PAD: i32 = 36;
+pub(super) const PAD: i32 = 36;
 const LOW: i32 = 30;
 const TALL: i32 = 54;
 /// The space between two rows with a line between them.
 const LINE_GAP: i32 = 24;
 const COLUMN_GAP: i32 = 108;
 const FRAME_GAP: i32 = 24;
-const MORE: i32 = 24;
 
 type Joined<'a> = BTreeSet<(&'a StableName, &'a StableName)>;
 
@@ -85,18 +85,18 @@ pub(super) fn fitting(name: &str, text: Option<String>, short_urls: bool) -> Opt
     Some(own.unwrap_or_else(|| text.clone()))
 }
 
+#[derive(Default)]
 pub(super) struct Column<'a> {
-    layout: Layout<'a>,
+    pub layout: Layout<'a>,
     joined: Joined<'a>,
+    /// The open folder: it has the jobs that a frame of them hides.
+    pub open: Option<&'a StableName>,
 }
 
 impl<'a> Column<'a> {
     /// The height of a column with only these items.
     pub(super) fn height(items: &[Item]) -> i32 {
-        let column = Column {
-            layout: Layout::default(),
-            joined: Joined::new(),
-        };
+        let column = Column::default();
         column.heights(items).iter().sum()
     }
 
@@ -106,8 +106,8 @@ impl<'a> Column<'a> {
         let mut before = 0;
         let mut last: Option<&Item> = None;
         let mut scratch = Column {
-            layout: Layout::default(),
             joined: self.joined.clone(),
+            ..Column::default()
         };
         for item in items {
             let mut next = before;
@@ -161,6 +161,9 @@ impl<'a> Column<'a> {
             self.layout.boxes.push(Placed { item, rect });
             return y + on_grid(rect.height);
         }
+        if is_frame(item) {
+            return self.group(item, x, y, width);
+        }
         rect.y = y;
         self.layout.boxes.push(Placed { item, rect });
         let mut next = self.place(&item.items, x + PAD, y + HEAD, width - 2 * PAD);
@@ -169,22 +172,6 @@ impl<'a> Column<'a> {
         }
         self.layout.boxes[at].rect.height = next + GRID - y;
         next + GRID
-    }
-
-    fn more(&mut self, holder: &'a StableName, name: String, x: i32, y: i32, width: i32) -> i32 {
-        self.layout.rows.push(PlacedRow {
-            holder,
-            name,
-            note: None,
-            more: true,
-            rect: Rect {
-                x,
-                y,
-                width,
-                height: MORE,
-            },
-        });
-        y + MORE
     }
 }
 
@@ -231,8 +218,9 @@ pub(in crate::request) fn layout<'a>(
     let lines = picture.lines.iter().zip(&request.lines);
     let shown = lines.filter(|(_, look)| !look.quiet);
     let mut column = Column {
-        layout: Layout::default(),
         joined: shown.map(|(line, _)| (&line.from, &line.to)).collect(),
+        open: Some(open),
+        ..Column::default()
     };
     let mut x = LEFT;
     if !inside.left.is_empty() {

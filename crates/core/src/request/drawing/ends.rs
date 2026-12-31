@@ -78,9 +78,14 @@ impl<'a> Drawing<'a> {
         // The App itself, for a box that no part of it uses (D1085).
         let app = self.picture.open.iter();
         let app = app.map(|app| (app, self.layout.frame, true));
+        // The frame of the jobs at the left of a folder (33i).
+        let groups = self.layout.groups.iter();
+        let groups = groups.filter(|_| self.request.inside.is_some());
+        let groups = groups.map(|own| (&own.end, own.rect, true));
         inside
             .chain(outside)
             .chain(app)
+            .chain(groups)
             .enumerate()
             .map(|(number, (name, rect, frame))| {
                 (

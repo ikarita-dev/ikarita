@@ -23,7 +23,7 @@ use apps::Apps;
 pub(super) use items::LIBRARIES;
 pub(super) use layout::{MIDDLES, layout, outside_boxes};
 use services::Services;
-pub(crate) use services::is_group;
+pub(crate) use services::{is_group, kind_group};
 
 /// What the first picture has besides its boxes and its lines.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

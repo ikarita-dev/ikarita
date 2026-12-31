@@ -24,10 +24,12 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::request::inside::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:5`](../../../../../../crates/core/src/request/inside/columns.rs#L5)
-- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:7`](../../../../../../crates/core/src/request/inside/columns.rs#L7)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:5`](../../../../../../crates/core/src/request/inside/columns.rs#L5)
+- [module `ikarita-core::request::inside::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:7`](../../../../../../crates/core/src/request/inside/columns.rs#L7)
+- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:9`](../../../../../../crates/core/src/request/inside/columns.rs#L9)
+- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:10`](../../../../../../crates/core/src/request/inside/columns.rs#L10)
 
-Indirect: 22 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Used by
 
@@ -37,10 +39,14 @@ None.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_core__request__inside__columns["module columns"]:::this
   crate__ikarita_core__request__inside__layout["module layout"]
+  crate__ikarita_core__request__layout["module layout"]:::outside
   crate__ikarita_core__request__shapes["module shapes"]:::outside
+  crate__ikarita_core__request__inside__columns -.-> crate__ikarita_model
   crate__ikarita_core__request__inside__columns -.-> crate__ikarita_core__request__inside__layout
+  crate__ikarita_core__request__inside__columns -.-> crate__ikarita_core__request__layout
   crate__ikarita_core__request__inside__columns -.-> crate__ikarita_core__request__shapes
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

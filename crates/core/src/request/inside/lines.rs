@@ -92,6 +92,7 @@ impl Files<'_> {
         let asking = self.asking_rows(found);
         self.settle(found, is_busy && self.joins);
         self.ask_as_one(asking, found);
+        self.job_lines(drawn, found);
     }
 
     fn add_lines(&self, drawn: &Drawn, found: &mut Lines, to_frames: bool) {
@@ -133,7 +134,7 @@ impl Files<'_> {
             let is_nested = above(&from.0, &to.0) || above(&to.0, &from.0);
             (is_caller || !is_nested).then_some((from, to))
         };
-        for own in self.uses() {
+        for own in self.uses().into_iter().filter(|own| !self.is_job(own.from)) {
             let Some(((from, a), (to, b))) = in_picture(&own) else {
                 continue;
             };

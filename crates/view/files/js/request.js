@@ -23,7 +23,7 @@ function itemGroup(place, part, look) {
   const frame = place.look === 'frame';
   const quiet = place.height === QUIET_HEIGHT;
   const label = partName(part);
-  const head = [part.role === 'outside' ? [kindNodes(part), span('label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && span('chip', 'outside')];
+  const head = [/^[jo]/.test(part.role) ? [kindNodes(part).slice(0, part.role === 'job' || 2), span('label', part.label)] : pathName(place.name, 'label', frame).slice(!quiet && part.role === 'app'), frame && look.outside && span('chip', 'outside')];
   const end = frame && !place.text ? insideButton(look)
     : place.text && span(`item-text${place.text[0] === '/' ? ' address' : ''}`, withCode(place.text));
   return svgNode('g', boxAttributes(place, `box item ${frame ? 'open-folder' : 'small'}${quiet ? ' quiet-box' : ''}`, label, part.name), [

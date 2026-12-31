@@ -17,6 +17,7 @@ mod cards;
 mod columns;
 mod crates;
 mod files;
+mod jobs;
 mod joins;
 mod layout;
 mod lines;
@@ -87,7 +88,13 @@ pub(super) fn with_inside(
             .chain([request.more])
             .any(|more| more.count > 0)
     });
-    let has_more = best.request.as_ref().is_some_and(|own| own.more.count > 0);
+    let has_more = best.request.as_ref().is_some_and(|own| {
+        let left = own.inside.iter().flat_map(|own| &own.left);
+        own.more.count > 0
+            || left
+                .filter(|item| jobs::is_frame(item))
+                .any(|item| item.more.count > 0)
+    });
     if has_more
         && best
             .request
@@ -126,6 +133,7 @@ fn make(
     // The picture with each file has the same sides as the short one.
     let short = if first > 0 { first } else { items.len() };
     files.fit(&mut around, &items[..short]);
+    around.left.extend(files.job_items(in_full));
     let mut inside = Inside {
         left: around.left,
         right: around.right,
@@ -184,7 +192,11 @@ fn make(
     let (lines, looks): (Vec<LevelLine>, Vec<LineLook>) = lines.into_values().unzip();
     let mut facts = level.facts;
     facts.relations = shown_lines(&lines, &looks);
-    facts.outside = inside.left.len()
+    let asks = |item: &Item| match jobs::is_frame(item) {
+        true => item.items.len() + item.more.count,
+        false => 1,
+    };
+    facts.outside = inside.left.iter().map(asks).sum::<usize>()
         + inside.right.len()
         + boxes
             .iter()
@@ -226,7 +238,10 @@ fn boxes(
         (&inside.right, Band::UsedByLevel),
     ];
     for (list, band) in bands {
-        for item in all_items(list) {
+        for item in all_items(list)
+            .into_iter()
+            .filter(|item| !jobs::is_frame(item))
+        {
             found.insert(
                 item.part.clone(),
                 PictureBox {

@@ -2,14 +2,19 @@
 //! of the short picture keep their places, and the others come below them and
 //! in more columns.
 
-use super::layout::{Column, width_of};
+use ikarita_model::StableName;
+
+use super::layout::{Column, PAD, width_of};
 use crate::request::Item;
-use crate::request::shapes::GRID;
+use crate::request::layout::{Group, HEAD, PlacedRow};
+use crate::request::shapes::{GRID, Rect};
 
 /// The most columns: with more of them, the rows are far from their lines.
 pub(in crate::request) const COLUMNS: usize = 8;
 /// The space between two columns: the lines of the rows pass there.
 const BETWEEN: i32 = 36;
+/// The row `+N more`.
+const MORE: i32 = 24;
 
 /// Where each column ends in the list of the items. The removed ones are the
 /// last of the list and of the last column, so no other row moves for them.
@@ -49,6 +54,50 @@ fn ends(tall: &[i32], first: usize, removed: usize, columns: usize) -> Vec<usize
 }
 
 impl<'a> Column<'a> {
+    pub(super) fn more(
+        &mut self,
+        holder: &'a StableName,
+        name: String,
+        x: i32,
+        y: i32,
+        width: i32,
+    ) -> i32 {
+        self.layout.rows.push(PlacedRow {
+            holder,
+            name,
+            note: None,
+            more: true,
+            rect: Rect {
+                x,
+                y,
+                width,
+                height: MORE,
+            },
+        });
+        y + MORE
+    }
+
+    /// The frame of many jobs: a quiet one, for it is no folder.
+    pub(super) fn group(&mut self, item: &'a Item, x: i32, y: i32, width: i32) -> i32 {
+        let mut next = self.place(&item.items, x + PAD, y + HEAD, width - 2 * PAD);
+        if let Some(open) = self.open.filter(|_| item.more.count > 0) {
+            next = self.more(open, item.more.text(), x + PAD, next, width - 2 * PAD);
+        }
+        let words = [Some(item.name.as_str()), item.text.as_deref()];
+        let words: Vec<&str> = words.into_iter().flatten().collect();
+        self.layout.groups.push(Group {
+            end: item.part.clone(),
+            text: words.join(" · "),
+            rect: Rect {
+                x,
+                y,
+                width,
+                height: next + GRID - y,
+            },
+        });
+        next + GRID
+    }
+
     /// Places the items in so many columns, from `x` and `y`; gives the width
     /// of all of them and the y below the last row.
     pub(super) fn in_columns(

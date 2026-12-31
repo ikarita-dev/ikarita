@@ -27,7 +27,7 @@ None.
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/used.rs:8`](../../../../../../crates/core/src/request/inside/used.rs#L8)
 - [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/used.rs:9`](../../../../../../crates/core/src/request/inside/used.rs#L9)
 
-Indirect: 21 more parts, through the parts above.
+Indirect: 22 more parts, through the parts above.
 
 ## Used by
 

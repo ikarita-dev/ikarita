@@ -50,7 +50,7 @@ pub(crate) use lines::JOBS;
 pub(crate) use numbers::files as kinds_of_files;
 pub(crate) use places::{decimal, path_of as drawn, places};
 pub use repository::Repository;
-pub(crate) use repository::{is_group, with_repository};
+pub(crate) use repository::{is_group, kind_group, with_repository};
 pub(crate) use shapes::{Rect, on_grid, text_width};
 pub(crate) use urls::{Declared, add_urls, paths_by_app, urls_of_files};
 pub use work::Work;

@@ -37,11 +37,12 @@ None.
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:8`](../../../../../../crates/core/src/request/inside/lines.rs#L8)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:9`](../../../../../../crates/core/src/request/inside/lines.rs#L9)
 
-Indirect: 18 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::inside::cards`](cards.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/cards.rs:10`](../../../../../../crates/core/src/request/inside/cards.rs#L10)
+- [module `ikarita-core::request::inside::jobs`](jobs.md) · approximate · `use` line · [`crates/core/src/request/inside/jobs.rs:10`](../../../../../../crates/core/src/request/inside/jobs.rs#L10)
 - [module `ikarita-core::request::inside::joins`](joins.md) · approximate · `use` line · [`crates/core/src/request/inside/joins.rs:10`](../../../../../../crates/core/src/request/inside/joins.rs#L10)
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:9`](../../../../../../crates/core/src/request/inside/stores.rs#L9)
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:10`](../../../../../../crates/core/src/request/inside/tables.rs#L10)

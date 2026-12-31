@@ -21,7 +21,7 @@
 .path-box .text { padding: 8px 10px 0; font-size: 12.5px; font-weight: 600; }
 .path-box .l1 { flex-wrap: nowrap; height: 18px; justify-content: center; }
 .path-box .stale-word { display: none; }
-.path-box .label { flex-shrink: 1; min-width: 0; font-size: 12.5px; line-height: 16px; white-space: nowrap; }
+.path-box .label { font-size: 12.5px; line-height: 16px; }
 
 /* The text of a box, in a foreignObject of the size of the box. The
    words of a mark are in the text, so inside the box (12c). */
@@ -42,7 +42,7 @@
 .chip { padding: 0 5px; font-size: 10px; font-weight: 600; line-height: 12px; }
 .chip.outside-word { border-style: dashed; border-color: var(--faint); font-weight: 500; color: var(--quiet); }
 .label { margin-top: 1px; font-size: 13.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
-.outside .label { font-size: 12.5px; min-width: 0; }
+.outside .label { font-size: 12.5px; }
 .outside .l2 { display: flex; align-items: center; gap: 6px; margin-top: 1px; }
 /* A long label has two tighter lines, and the description one that never
    shrinks (D432, D450). */
