@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T15:07:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T17:28:07+09:00" }
 ---
 
 # Changelog
@@ -38,6 +38,13 @@ database. In a folder with many files that ask each other, some lines still cros
 TypeScript keep the picture that they had.
 
 **The page of a Rust app is larger,** because each open folder now says more: 2 % to 7 % in six public apps.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. In a Rust app that uses the package
+`diesel-async`, the pages now name it, so a file that asks the database only through it has this relation too. The pages of the
+other apps that we compared do not change. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the
+comment, commit its job file too. Then each person of the team needs `0.1.0-alpha.64`. Your descriptions stay.
 
 ## `0.1.0-alpha.63`
 

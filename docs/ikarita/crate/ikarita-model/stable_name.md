@@ -25,7 +25,7 @@ None.
 ## Uses
 
 - [module `ikarita-model::kind`](kind.md) · approximate · `use` line · [`crates/model/src/stable_name.rs:9`](../../../../crates/model/src/stable_name.rs#L9)
-- [module `ikarita-model::path`](path.md) · approximate · path in the code · [`crates/model/src/stable_name.rs:230`](../../../../crates/model/src/stable_name.rs#L230)
+- [module `ikarita-model::path`](path.md) · approximate · path in the code · [`crates/model/src/stable_name.rs:243`](../../../../crates/model/src/stable_name.rs#L243)
 - [module `ikarita-model::values`](values.md) · approximate · `use` line, path in the code · [`crates/model/src/stable_name.rs:10`](../../../../crates/model/src/stable_name.rs#L10)
 
 ## Used by
