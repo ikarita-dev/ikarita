@@ -75,6 +75,19 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
             own.entry(&fact.table).or_default().insert(&part.name);
         }
     }
+    // A table with no class in the code, for example one of a package: the
+    // pictures of the folders name it, so each number counts it.
+    for fact in all.iter().flat_map(|reader| &reader.facts.tables) {
+        let part = parts.get(fact.from.path.as_str());
+        let app = part.and_then(|part| app_of(map, &part.name));
+        if let Some(app) = app.filter(|app| app.word == "CakePHP app") {
+            found
+                .entry(&app.name)
+                .or_default()
+                .entry(&fact.table)
+                .or_default();
+        }
+    }
     let in_order = |own: BTreeMap<&str, BTreeSet<&StableName>>| {
         let mut own: Vec<(&str, BTreeSet<&StableName>)> = own.into_iter().collect();
         let count = |models: &BTreeSet<&StableName>| -> usize {

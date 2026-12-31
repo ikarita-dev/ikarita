@@ -60,3 +60,61 @@ fn a_table_class_of_cakephp_has_its_table_and_an_entity_has_none() {
     // The table of a model is no use of a request.
     assert!(facts.tables.iter().all(|fact| fact.from.member.is_some()));
 }
+
+/// A garden whose table classes have a parent with this start of its class,
+/// and one more file.
+fn garden(parent: &str, more: (&'static str, &str)) -> Facts {
+    let parent = format!(
+        "<?php namespace App\\Model\\Table; {parent} class BaseTable extends \\Cake\\ORM\\Table {{
+            function initialize(array $config): void {{ $this->addBehavior('Timestamp'); }}
+            function newest() {{ return $this->find()->orderBy(['created' => 'DESC'])->first(); }}
+            function keep($row) {{ return $this->saveOrFail($row); }} }}"
+    );
+    facts_of(&[
+        ("composer.json", CAKE),
+        ("bin/cake.php", "<?php"),
+        ("src/Model/Table/BaseTable.php", &parent),
+        (
+            "src/Model/Table/BedsTable.php",
+            "<?php namespace App\\Model\\Table; class BedsTable extends BaseTable {
+                function initialize(array $config): void { parent::initialize($config); $this->hasMany('Plants'); }
+                function wide() { return $this->newest(); } }",
+        ),
+        (
+            "src/Model/Table/PlantsTable.php",
+            "<?php namespace App\\Model\\Table; class PlantsTable extends BaseTable {}",
+        ),
+        more,
+    ])
+}
+
+#[test]
+fn a_parent_of_table_classes_with_no_name_of_a_table_is_no_table() {
+    let desk = |table: &str| {
+        format!(
+            "<?php namespace App\\Controller; class DeskController extends \\Cake\\Controller\\Controller {{
+                function index() {{ $this->fetchTable('{table}')->find()->all(); }} }}"
+        )
+    };
+    let beds = desk("Beds");
+    for parent in ["abstract", ""] {
+        let facts = garden(parent, ("src/Controller/DeskController.php", &beds));
+        // The methods of the parent ask the tables of the classes below it.
+        let mut own = facts.tables.iter();
+        assert!(
+            own.all(|fact| ["beds", "plants"].contains(&fact.table.as_str())),
+            "{parent}"
+        );
+        assert_eq!(
+            models(&facts),
+            [
+                ("src/Model/Table/BedsTable.php", "beds"),
+                ("src/Model/Table/PlantsTable.php", "plants"),
+            ]
+        );
+    }
+    // A table that the code asks by its name stays one.
+    let base = desk("Base");
+    let facts = garden("", ("src/Controller/DeskController.php", &base));
+    assert_eq!(models(&facts)[0], ("src/Model/Table/BaseTable.php", "base"));
+}

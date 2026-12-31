@@ -31,24 +31,8 @@ None.
 - [module `ikarita-reader-php::request::data::joins`](joins.md) · approximate · `use` line · [`crates/reader-php/src/request/data/joins.rs:4`](../../../../../../crates/reader-php/src/request/data/joins.rs#L4)
 - [module `ikarita-reader-php::request::data::laravel`](laravel.md) · approximate · `use` line · [`crates/reader-php/src/request/data/laravel.rs:5`](../../../../../../crates/reader-php/src/request/data/laravel.rs#L5)
 - [module `ikarita-reader-php::request::data::lookup`](lookup.md) · approximate · `use` line · [`crates/reader-php/src/request/data/lookup.rs:8`](../../../../../../crates/reader-php/src/request/data/lookup.rs#L8)
+- [module `ikarita-reader-php::request::data::models`](models.md) · approximate · `use` line · [`crates/reader-php/src/request/data/models.rs:8`](../../../../../../crates/reader-php/src/request/data/models.rs#L8)
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_reader_php__cake["module cake"]:::outside
-  crate__ikarita_reader_php__request__data__cake["module cake"]
-  crate__ikarita_reader_php__request__data__follow["module follow"]
-  crate__ikarita_reader_php__request__data__joins["module joins"]
-  crate__ikarita_reader_php__request__data__laravel["module laravel"]
-  crate__ikarita_reader_php__request__data__lookup["module lookup"]
-  crate__ikarita_reader_php__request__data__names["module names"]:::this
-  crate__ikarita_reader_php__request__data__cake -.-> crate__ikarita_reader_php__request__data__names
-  crate__ikarita_reader_php__request__data__follow -.-> crate__ikarita_reader_php__request__data__names
-  crate__ikarita_reader_php__request__data__joins -.-> crate__ikarita_reader_php__request__data__names
-  crate__ikarita_reader_php__request__data__laravel -.-> crate__ikarita_reader_php__request__data__names
-  crate__ikarita_reader_php__request__data__lookup -.-> crate__ikarita_reader_php__request__data__names
-  crate__ikarita_reader_php__request__data__names -.-> crate__ikarita_reader_php__cake
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

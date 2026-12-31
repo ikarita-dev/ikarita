@@ -132,9 +132,12 @@ pub(super) fn is_model(files: &PhpFiles, classes: &Classes<'_>, at: usize, path:
         if MODELS.contains(&class.as_str()) {
             return true;
         }
-        base = classes
-            .file(at, &class)
-            .and_then(|path| files.code(&path)?.decls.first()?.extends.first().cloned());
+        let file = classes.file(at, &class);
+        // The table class of a package, which the repository does not have.
+        if file.is_none() && class.ends_with("\\Model\\Table\\Table") {
+            return true;
+        }
+        base = file.and_then(|path| files.code(&path)?.decls.first()?.extends.first().cloned());
     }
     false
 }

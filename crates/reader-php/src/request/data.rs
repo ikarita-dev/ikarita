@@ -112,6 +112,8 @@ pub(super) struct Tables<'c> {
     /// The files of the classes below each base class, and the traits.
     below: BTreeMap<String, Vec<String>>,
     mixins: BTreeSet<String>,
+    /// The parents of table classes that have no table (33f).
+    parents: BTreeSet<String>,
 }
 
 impl<'c> Tables<'c> {
@@ -129,6 +131,7 @@ impl<'c> Tables<'c> {
             user: None,
             below: BTreeMap::new(),
             mixins: BTreeSet::new(),
+            parents: BTreeSet::new(),
         };
         tables.user = tables.signs_in();
         for path in &context.kept[at] {
@@ -141,6 +144,7 @@ impl<'c> Tables<'c> {
             let traits = traits.filter_map(|name| context.classes.file(at, name));
             tables.mixins.extend(traits);
         }
+        tables.parents = tables.with_no_table();
         tables
     }
 

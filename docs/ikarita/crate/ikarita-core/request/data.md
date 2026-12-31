@@ -29,8 +29,8 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:13`](../../../../../crates/core/src/request/data.rs#L13)
 - [module `ikarita-core::request::alone`](alone.md) · approximate · `use` line, path in the code · [`crates/core/src/request/data.rs:11`](../../../../../crates/core/src/request/data.rs#L11)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/data.rs:10`](../../../../../crates/core/src/request/data.rs#L10)
-- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:155`](../../../../../crates/core/src/request/data.rs#L155)
-- [module `ikarita-core::request::work`](work.md) · approximate · path in the code · [`crates/core/src/request/data.rs:191`](../../../../../crates/core/src/request/data.rs#L191)
+- [module `ikarita-core::request::numbers`](numbers.md) · approximate · path in the code · [`crates/core/src/request/data.rs:168`](../../../../../crates/core/src/request/data.rs#L168)
+- [module `ikarita-core::request::work`](work.md) · approximate · path in the code · [`crates/core/src/request/data.rs:204`](../../../../../crates/core/src/request/data.rs#L204)
 - [module `ikarita-core::run`](../run.md) · approximate · `use` line · [`crates/core/src/request/data.rs:14`](../../../../../crates/core/src/request/data.rs#L14)
 - [module `ikarita-core::served`](../served.md) · approximate · `use` line · [`crates/core/src/request/data.rs:15`](../../../../../crates/core/src/request/data.rs#L15)
 

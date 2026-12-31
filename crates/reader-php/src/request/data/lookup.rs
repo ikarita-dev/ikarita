@@ -46,6 +46,7 @@ impl<'c> Tables<'c> {
         let file = own.line[0].1;
         let is_abstract = file.decls.first().is_some_and(|decl| decl.is_abstract);
         own.model
+            && !self.parents.contains(own.path())
             && (!is_abstract || file.inside.table.is_some())
             && (!self.cake || short(&own.name).ends_with("Table"))
     }
