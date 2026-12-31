@@ -32,7 +32,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
 - [module `ikarita-core::flow`](../flow.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/lines.rs:10`](../../../../../crates/core/src/request/inside/lines.rs#L10)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/request/inside.rs:12`](../../../../../crates/core/src/request/inside.rs#L12)
 - [module `ikarita-core::places`](../places.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:11`](../../../../../crates/core/src/request/inside/layout.rs#L11)
@@ -63,7 +63,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 17 parts inside, 15 related parts outside and 93 relations.
+This part has 18 parts inside, 15 related parts outside and 94 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,14 +72,15 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::request::inside::asks`](inside/asks.md) · Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes. · uses 4, used by 2
+- [module `ikarita-core::request::inside::by_file`](inside/by_file.md) · The map with each file of a Go package as a part (33i, "Go"). · uses 1, used by 0
 - [module `ikarita-core::request::inside::cards`](inside/cards.md) · Keeps each relation of the files of an open folder that its picture does not draw, so the card names it and Impact counts it. · uses 3, used by 0
 - [module `ikarita-core::request::inside::columns`](inside/columns.md) · The columns of the picture with each file of a full folder (33i): the rows of the short picture keep their places, and the others come below them and in more columns. · uses 2, used by 0
 - [module `ikarita-core::request::inside::joins`](inside/joins.md) · The lines of an open folder that become one line to or from the folder (33i): the ones of a box that uses many rows, or that many rows use, and the ones of a file with the routes of many files. · uses 4, used by 0
 - [module `ikarita-core::request::inside::rows`](inside/rows.md) · Puts the files of an open folder in the order of the flow, with the ones of the folders in it while there is room. · uses 6, used by 0
-- [module `ikarita-core::request::inside::stores`](inside/stores.md) · Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder. · uses 7, used by 0
 
 ### Row 2
 
+- [module `ikarita-core::request::inside::stores`](inside/stores.md) · Draws the lines from an open folder to its tables, services and content, and joins the lines of many rows of one folder. · uses 7, used by 0
 - [module `ikarita-core::request::inside::totals`](inside/totals.md) · The numbers in the head of an open folder (33i): its URLs and its tables. · uses 5, used by 0
 
 ### Row 3

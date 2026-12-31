@@ -12,6 +12,8 @@ use super::{Item, LineLook, Look, Request, all_items};
 use crate::levels::{Band, Level, LevelLine, MapLevels, PictureBox};
 
 mod asks;
+#[allow(dead_code)] // The first piece of the pictures of Go.
+mod by_file;
 mod cards;
 mod columns;
 mod crates;
