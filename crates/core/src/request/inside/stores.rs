@@ -132,8 +132,9 @@ impl Files<'_> {
     /// and the line needs no word; else the line starts at the folder.
     pub(super) fn start_at_folder(&self, found: &mut Lines) {
         let to_ends = |(pair, line): (&(StableName, StableName), &Line)| {
-            let at = self.index.find(&pair.0).filter(|at| *at != self.open)?;
-            let to = self.part(self.index.find(&pair.1)?);
+            let at = self.node(&pair.0).filter(|at| *at != self.open)?;
+            let to = self.node(&pair.1).filter(|at| !self.index.is_folder(*at));
+            let to = self.part(to?);
             let is_store = to.role == Role::Data && !to.is_folder_part();
             let is_end = is_store || to.role == Role::Outside;
             if !is_end || !self.own.contains(&at) || line.look.quiet {

@@ -241,7 +241,9 @@ impl Files<'_> {
             // The rows say what they ask of a database.
             let is_store = self.joins
                 && self.is_own(from)
-                && (self.node(to)).is_some_and(|at| self.part(at).role == Role::Data);
+                && self.node(to).is_some_and(|at| {
+                    !self.index.is_folder(at) && self.part(at).role == Role::Data
+                });
             let key = group(to).or_else(|| self.node(to));
             let (from, key) = match (self.is_own(from), self.is_own(to)) {
                 // The rows of the folder that ask one of its own files.
