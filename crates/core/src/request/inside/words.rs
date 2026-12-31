@@ -159,7 +159,8 @@ impl Files<'_> {
                 [] => None,
                 [only] => {
                     let end = if self.is_folder(*only) { "/" } else { "" };
-                    Some(format!("uses {}{end}", self.label(*only)))
+                    let start = if self.is_inline(*only) { "mod " } else { "" };
+                    Some(format!("uses {start}{}{end}", self.label(*only)))
                 }
                 more => Some(format!("uses {}", count(more.len(), "file", "files"))),
             }

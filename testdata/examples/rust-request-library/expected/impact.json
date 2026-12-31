@@ -135,10 +135,6 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "file:crates/ledger/src/lib.rs",
-            "mark": "uses-direct"
-          },
-          {
             "part": "module:ledger::change",
             "mark": "uses-direct"
           },
@@ -149,18 +145,8 @@
         ],
         "lines": [
           {
-            "from": "crate:ledger",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
             "from": "crate:library-desk",
             "to": "crate:ledger",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "crate:library-desk",
-            "to": "file:crates/ledger/src/lib.rs",
             "mark": "uses-direct"
           },
           {
@@ -172,11 +158,6 @@
             "from": "crate:library-desk",
             "to": "module:ledger::late",
             "mark": "uses-direct"
-          },
-          {
-            "from": "file:crates/ledger/src/lib.rs",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
           },
           {
             "from": "module:ledger::change",
@@ -198,10 +179,6 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "file:crates/ledger/src/lib.rs",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "module:ledger::change",
             "mark": "used-by-direct"
           },
@@ -211,21 +188,6 @@
           }
         ],
         "lines": [
-          {
-            "from": "crate:ledger",
-            "to": "database:postgresql",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "crate:library-desk",
-            "to": "crate:ledger",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "crate:library-desk",
-            "to": "file:crates/ledger/src/lib.rs",
-            "mark": "used-by-indirect"
-          },
           {
             "from": "crate:library-desk",
             "to": "module:ledger::change",
@@ -237,11 +199,6 @@
             "mark": "used-by-indirect"
           },
           {
-            "from": "file:crates/ledger/src/lib.rs",
-            "to": "database:postgresql",
-            "mark": "used-by-direct"
-          },
-          {
             "from": "module:ledger::change",
             "to": "database:postgresql",
             "mark": "used-by-direct"
@@ -250,31 +207,6 @@
             "from": "module:ledger::late",
             "to": "database:postgresql",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "file:crates/ledger/src/lib.rs",
-        "boxes": [
-          {
-            "part": "crate:library-desk",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "database:postgresql",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "crate:library-desk",
-            "to": "file:crates/ledger/src/lib.rs",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "file:crates/ledger/src/lib.rs",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
           }
         ]
       },

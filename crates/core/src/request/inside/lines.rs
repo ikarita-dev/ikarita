@@ -224,7 +224,7 @@ impl Files<'_> {
             is_busy && (self.index.is_folder(at) || self.part(at).role == Role::Inside)
                 || self.joins
         };
-        if self.joins {
+        if self.is_crate {
             self.one_verb(found);
         }
         let mut said: BTreeSet<(StableName, Option<usize>, String)> = BTreeSet::new();
