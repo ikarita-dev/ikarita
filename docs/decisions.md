@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:53:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:25:43+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -1016,6 +1016,9 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1185 | 2026-12-31 | **A file that a part names stays in this part, also when the reader of another language leaves it out** ([02b](/spec/02b-part-content.md)). In a repository with two languages, the files of a Go package in `tests/`, or of a folder of a CakePHP plugin, were on no page, and a change in them marked nothing. The rule is for all languages. Proposed by the lead; the owner has not confirmed it. |
 | D1186 | 2026-12-31 | **On a phone, an open folder starts at the left side of its own frame** ([12h](/spec/12h-page-narrow.md)). The start was at who asks the folder, so the files of the folder were at the right end of the screen or outside. The end of the arrows shows that something is at the left. The first picture keeps its rule (D1174). No limit goes up: the style and the script of a phone say some rules in fewer words. Proposed by the lead; the owner has not confirmed it. |
 | D1187 | 2026-12-31 | **A reader looks for each value one time, also when values need each other in a circle** ([16b](/spec/16b-tests-release.md)). A property of a form can come from the other ones, and these from the first one. The reader went on each way between them, and an app with a form of ten such fields got no map at all. A limit of time or of depth is no repair: the number of ways doubles with each value. A result that needs one that is not ready waits for it, and the search that is open uses it again (`Once` in `ikarita-model`). The limits of depth that stay only protect the stack. A test makes a circle for each stack and stops after 90 seconds. Proposed by the lead; the owner has not confirmed it. |
+| D1188 | 2026-12-31 | **An open folder of a Laravel app tells its part of the way** ([33i](/spec/33i-inside-a-folder.md)), with the rules of CakePHP. A person saw the files and lines with no order. The tables of a model come also from `#[Table]`, and a file that only names a model asks nothing. The cost: the page of a large app grows, in four of five public apps by 15 to 22 %, and in the fifth it is 3 % smaller. No limit goes up. Proposed by the lead; the owner has not confirmed it. |
+| D1189 | 2026-12-31 | **The folder of the Livewire components answers a request, beside the controllers** ([33b](/spec/33b-request-map-work.md)), when a route runs one or a page shows one. In a private app these classes do most of the work, and their folder had no arrow in the first picture. The line from the pages says `shows`. Proposed by the lead; the owner has not confirmed it. |
+| D1190 | 2026-12-31 | **In an open folder, a database with most of its lines from the right stands at the right end of its row, and a closed folder says `has 31 files`** ([33i](/spec/33i-inside-a-folder.md)), in each stack after Rails. We compared nine public apps: the place changes in some folders of four of them, and no picture is worse. A first rule also moved a database that stands alone; it made lines longer, so it is not used. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

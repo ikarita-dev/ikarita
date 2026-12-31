@@ -4,7 +4,7 @@ title: "ikarita spec 33b — the map follows the folder tree and the path of a r
 description: "What the map data, the core, the readers, the page, the committed map and a share need for the picture of 33a, the layout of frames in the core, the size of the page, the releases, the test that a person finds the parts, the decisions that change and the answers of the owner."
 tags: [ikarita, spec, page, layout, tree, work]
 status: stable
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-27T03:02:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:25:43+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-24T17:16:40+09:00" }
 ---
 
@@ -271,6 +271,13 @@ when a person uses the page: its files are `approximate`, and it is not on the w
 **Not followed:** the PHP code in a Blade file, a name that the code makes, the layout of a
 component, and other folders in `config/livewire.php`. One sentence at the end of
 `Addresses to check` says it, only in an app with Livewire.
+
+**The folder of the components is a station** (D1189): it answers a request, as the
+controllers do, when a route runs a component or a page shows one. It is
+`app/Livewire` or `app/Http/Livewire`. When the routes run only components, this
+folder is the only code that answers, and not the folder in it with the most of
+them. With no route and no page that names one, it has no station: the map does not
+guess.
 
 # Out of scope
 

@@ -4,7 +4,7 @@ title: "ikarita spec 31b — the PHP reader: the parts inside an App and their d
 description: "How the PHP reader makes the folder and file parts of a PHP App, the words of the known folders of Laravel, Symfony and CakePHP, what it keeps (the folders that Composer loads) and what it leaves out (tests, migrations, views, configuration, generated code, vendor), the static folder, where a description comes from (the PHPDoc block above the class, but not a block that only repeats the name), and how the hash of the code of a PHP part leaves out the comments. The second of seven files on the PHP reader; the owner accepted the plan on 2026-12-23."
 tags: [ikarita, spec, php, issue-9]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-24T20:54:26+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:25:43+09:00" }
 ---
 
 This file is the second of seven files on the PHP reader (release A).
@@ -53,7 +53,7 @@ those of the documentation of each framework (31g, "The sources").
 | `app/Providers` | `service providers` | | | `src/View/Cell` | `view cells` |
 | `app/Console/Commands` | `Artisan commands` | | | `plugins` | `CakePHP plugins` |
 | `app/View/Components` | `Blade components` | | | | |
-| `app/Livewire` | `Livewire components` | | | | |
+| `app/Livewire`, `app/Http/Livewire` | `Livewire components` | | | | |
 
 A folder with the word `queued jobs` holds code files. It is not a job of
 the map (role `job`): that needs a declared schedule (31f, D206).

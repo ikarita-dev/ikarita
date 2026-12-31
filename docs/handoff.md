@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-31"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:57:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:26:16+09:00" }
 ---
 
 # Handoff — the state of 2026-12-31
@@ -49,8 +49,8 @@ and the newest entries of the [log](/log.md).
   phone (D1174).
 - **The inside of a folder for the other stacks** ([33i](/spec/33i-inside-a-folder.md)): CakePHP has it since `0.1.0-alpha.63` (D1175,
   D1176) and Rust since `0.1.0-alpha.64` (D1177 to D1179). Go is ready for `0.1.0-alpha.65` (D1180 to D1185), with the repair of apps
-  that got no map (D1187). Laravel is next, then Python. The lead decided D1175 to D1187, and the owner has not confirmed them. Plain
-  TypeScript has no date.
+  that got no map (D1187). Laravel is ready for `0.1.0-alpha.66` (D1188 to D1190), with the phone repair (D1186). Python is next, and
+  the last one. The lead decided D1175 to D1190, and the owner has not confirmed them. Plain TypeScript has no date.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
   to a file with the button `Share` has 21 free. The files
   of the phone have 3 bytes free of 12 000. Make space

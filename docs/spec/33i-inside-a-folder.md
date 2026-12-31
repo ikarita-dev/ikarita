@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T19:40:15+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:25:43+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -13,8 +13,8 @@ box, the database as a name, and lines with no word. This picture now answers
 the same questions as the first one, for one folder.
 
 **The stacks with this picture: Next.js, Rails** (an app and an engine)**,
-CakePHP and Rust**. Each other stack keeps the picture that it had, until the order of
-work below reaches it.
+CakePHP, Rust, Go and Laravel**. Each other stack keeps the picture that it had,
+until the order of work below reaches it.
 
 # What the reader sees
 
@@ -188,6 +188,37 @@ the package names packages.
 **What keeps the old picture:** a Go module with no route that the map reads,
 and a folder that only holds packages.
 
+# Laravel
+
+A Laravel app has this picture with the rules of CakePHP: the joined lines
+(D1175), a file that asks the database (D1176), and what the code reads and
+writes. These facts are different (D1188):
+
+- `routes/` has its own box at the left: `58 URLs`, `201 URLs, 189 of them under
+  /api`.
+- **The folder of the Eloquent models is first and open.** The row of a model says
+  `table articles`, also when `#[Table('…')]` or `$table` gives the name. A cast,
+  an enum or an interface that only names a model asks nothing.
+- **The components of Livewire answer beside the controllers** (D1189): their
+  folder has the line `runs` from the routes that name one, the line `shows` from
+  the pages that hold one, and `asks` to the models. The row of a component says
+  its URL, and what it reads and writes, also when only a page shows it.
+- A file with nothing else to say has the page that it shows (`shows
+  likes.blade.php`), the name of its command, or how many files use or extend it.
+- Two methods of one address in two controllers are one URL, as in `routes/`. It
+  is the same in CakePHP.
+
+# The place of the database, and the number of a folder
+
+These two rules are for each stack after Rails (D1190):
+
+- **A database with most of its lines from the boxes at the right** stands at the
+  right end of its row. Before, these lines passed through the open folder, and
+  their words looked like words of its files. A database with no box beside it
+  keeps its place.
+- **A closed folder outside says what it has**: `config/`, `has 31 files`. The
+  number that the open folder uses is `6 files used here` or `3 of 5 used here`.
+
 # A full folder
 
 A person who opens a folder with 81 files finds the rows of the first picture
@@ -318,7 +349,7 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 
 # What the first version does not do yet
 
-- The other stacks: Laravel, Python (Django, FastAPI) and plain
+- The other stacks: Python (Django, FastAPI), Symfony and plain
   TypeScript, in this order. Sinatra and other Ruby programs keep the old
   picture too.
 - The file of the routes of a CakePHP plugin (`plugins/Admin/config/routes.php`)
@@ -332,10 +363,16 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 - In a Go app, the line `request` can go around the rows when the file with the
   routes is not the first row, lines cross in a package with many files that use
   each other, and the lines to three databases are near each other.
-- CakePHP and Rust do not have the words `has 7 files` and `used here` yet.
 - The words `read` and `written` come from the code that a request reaches. A
   write that only another command does, for example a program that fills the
   database, does not show there.
+- For Laravel, the same is true for an artisan command, a job of the queue and a
+  program that fills the database.
+- The components of Livewire have the way only in `app/Livewire` and
+  `app/Http/Livewire`. The map does not read another folder in
+  `config/livewire.php`.
+- In a folder of a large Laravel app that uses 15 or more folders, many lines
+  cross.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
@@ -360,6 +397,11 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   the app, a helper of the tests, and a package that 20 others use.
 - The browser for Go: the databases in the three views, the words for the routes
   that are not read, and a click on each box of each picture of two examples.
+- The example for Laravel with Livewire: the lines `runs`, `shows` and `asks` of
+  the components in the first picture, and the tables of a component that only a
+  page shows.
+- The browser for Laravel: the folder of the controllers in the three views,
+  `Follow`, the tables on the card, and the components in both pictures.
 - All examples of all stacks: each end of each line has a box or a name.
 - The examples of a Next.js app, of a Rails app, of the CakePHP apps, of the
-  Rust apps and of the Go apps have the new places.
+  Rust apps, of the Go apps and of the Laravel apps have the new places.
