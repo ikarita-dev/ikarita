@@ -39,7 +39,7 @@ None.
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/words.rs:8`](../../../../../../crates/core/src/request/inside/words.rs#L8)
 - [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/words.rs:11`](../../../../../../crates/core/src/request/inside/words.rs#L11)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
@@ -48,7 +48,7 @@ Indirect: 13 more parts, through the parts above.
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:11`](../../../../../../crates/core/src/request/inside/stores.rs#L11)
 - [module `ikarita-core::request::inside::ways`](ways.md) · approximate · `use` line · [`crates/core/src/request/inside/ways.rs:11`](../../../../../../crates/core/src/request/inside/ways.rs#L11)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Neighbours
 

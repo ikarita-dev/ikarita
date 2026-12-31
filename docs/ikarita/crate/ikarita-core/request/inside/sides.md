@@ -23,16 +23,18 @@ None.
 
 ## Uses
 
-- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:7`](../../../../../../crates/core/src/request/inside/sides.rs#L7)
-- [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/sides.rs:4`](../../../../../../crates/core/src/request/inside/sides.rs#L4)
-- [module `ikarita-core::request::inside::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:5`](../../../../../../crates/core/src/request/inside/sides.rs#L5)
-- [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/sides.rs:6`](../../../../../../crates/core/src/request/inside/sides.rs#L6)
+- [module `ikarita-core::request::changed`](../changed.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:8`](../../../../../../crates/core/src/request/inside/sides.rs#L8)
+- [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/sides.rs:5`](../../../../../../crates/core/src/request/inside/sides.rs#L5)
+- [module `ikarita-core::request::inside::layout`](layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:6`](../../../../../../crates/core/src/request/inside/sides.rs#L6)
+- [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/sides.rs:7`](../../../../../../crates/core/src/request/inside/sides.rs#L7)
 
 Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
-None.
+- [module `ikarita-core::request::inside::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:9`](../../../../../../crates/core/src/request/inside/layout.rs#L9)
+
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 
@@ -43,6 +45,7 @@ flowchart TB
   crate__ikarita_core__request__inside__layout["module layout"]
   crate__ikarita_core__request__inside__outside["module outside"]
   crate__ikarita_core__request__inside__sides["module sides"]:::this
+  crate__ikarita_core__request__inside__layout -.-> crate__ikarita_core__request__inside__sides
   crate__ikarita_core__request__inside__sides -.-> crate__ikarita_core__request__changed
   crate__ikarita_core__request__inside__sides -.-> crate__ikarita_core__request__inside__files
   crate__ikarita_core__request__inside__sides -.-> crate__ikarita_core__request__inside__layout

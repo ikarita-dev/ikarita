@@ -32,19 +32,22 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:6`](../../../../../../crates/core/src/request/inside/layout.rs#L6)
-- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:9`](../../../../../../crates/core/src/request/inside/layout.rs#L9)
-- [module `ikarita-core::places`](../../places.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:10`](../../../../../../crates/core/src/request/inside/layout.rs#L10)
-- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/layout.rs:11`](../../../../../../crates/core/src/request/inside/layout.rs#L11)
-- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:12`](../../../../../../crates/core/src/request/inside/layout.rs#L12)
-- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/layout.rs:13`](../../../../../../crates/core/src/request/inside/layout.rs#L13)
-- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:14`](../../../../../../crates/core/src/request/inside/layout.rs#L14)
+- [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:10`](../../../../../../crates/core/src/request/inside/layout.rs#L10)
+- [module `ikarita-core::places`](../../places.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:11`](../../../../../../crates/core/src/request/inside/layout.rs#L11)
+- [module `ikarita-core::request::inside::sides`](sides.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:9`](../../../../../../crates/core/src/request/inside/layout.rs#L9)
+- [module `ikarita-core::request::layout`](../layout.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/layout.rs:12`](../../../../../../crates/core/src/request/inside/layout.rs#L12)
+- [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:13`](../../../../../../crates/core/src/request/inside/layout.rs#L13)
+- [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/layout.rs:14`](../../../../../../crates/core/src/request/inside/layout.rs#L14)
+- [module `ikarita-core::request::shapes`](../shapes.md) · approximate · `use` line · [`crates/core/src/request/inside/layout.rs:15`](../../../../../../crates/core/src/request/inside/layout.rs#L15)
+
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::drawing`](../drawing.md) · approximate · path in the code · [`crates/core/src/request/drawing.rs:55`](../../../../../../crates/core/src/request/drawing.rs#L55)
 - [module `ikarita-core::request::inside::columns`](columns.md) · approximate · `use` line · [`crates/core/src/request/inside/columns.rs:5`](../../../../../../crates/core/src/request/inside/columns.rs#L5)
 - [module `ikarita-core::request::inside::rows`](rows.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:10`](../../../../../../crates/core/src/request/inside/rows.rs#L10)
-- [module `ikarita-core::request::inside::sides`](sides.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:5`](../../../../../../crates/core/src/request/inside/sides.rs#L5)
+- [module `ikarita-core::request::inside::sides`](sides.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/sides.rs:6`](../../../../../../crates/core/src/request/inside/sides.rs#L6)
 - [module `ikarita-core::request::inside::ways`](ways.md) · approximate · `use` line · [`crates/core/src/request/inside/ways.rs:8`](../../../../../../crates/core/src/request/inside/ways.rs#L8)
 
 Indirect: 13 more parts, through the parts above.

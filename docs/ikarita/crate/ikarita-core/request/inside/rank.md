@@ -36,13 +36,13 @@ None.
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/rank.rs:9`](../../../../../../crates/core/src/request/inside/rank.rs#L9)
 - [module `ikarita-core::request::work`](../work.md) · approximate · `use` line · [`crates/core/src/request/inside/rank.rs:11`](../../../../../../crates/core/src/request/inside/rank.rs#L11)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/files.rs:8`](../../../../../../crates/core/src/request/inside/files.rs#L8)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

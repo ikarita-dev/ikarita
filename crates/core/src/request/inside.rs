@@ -48,6 +48,8 @@ pub struct Inside {
     pub urls: usize,
     /// How many tables the files of the folder of a Rust app ask.
     pub tables: usize,
+    /// True for a folder of a crate.
+    pub is_crate: bool,
     /// True when the App has routes that the reader does not read.
     pub can_miss_urls: bool,
     /// How many of the items the short picture has too, in the picture with
@@ -119,6 +121,7 @@ fn make(
         right: around.right,
         urls: files.url_count(),
         tables: 0,
+        is_crate: files.is_crate,
         can_miss_urls: files.can_miss_urls(),
         first,
     };

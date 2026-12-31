@@ -28,13 +28,13 @@ None.
 - [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/crates.rs:8`](../../../../../../crates/core/src/request/inside/crates.rs#L8)
 - [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/crates.rs:11`](../../../../../../crates/core/src/request/inside/crates.rs#L11)
 
-Indirect: 17 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/outside.rs:8`](../../../../../../crates/core/src/request/inside/outside.rs#L8)
 
-Indirect: 1 more part, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Neighbours
 

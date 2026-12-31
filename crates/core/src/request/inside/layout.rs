@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::StableName;
 
 use super::Inside;
+use super::sides::low;
 use crate::levels::{LevelPicture, PictureBox};
 use crate::places::{QUIET_HEIGHT, QUIET_STEP};
 use crate::request::layout::{HEAD, Layout, Placed, PlacedRow, TEXT};
@@ -235,7 +236,7 @@ pub(in crate::request) fn layout<'a>(
     let mut x = LEFT;
     if !inside.left.is_empty() {
         let width = width_of(&inside.left, true);
-        column.place(&inside.left, x, TOP + HEAD, width);
+        column.place(&inside.left, x, TOP + HEAD + low(items, inside), width);
         x += width + COLUMN_GAP;
     }
     let start = (x + PAD, TOP + HEAD);

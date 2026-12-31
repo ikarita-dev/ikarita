@@ -1,6 +1,7 @@
 //! The height of the two sides of an open folder of a crate (33i): many
 //! folders beside it do not make the folder too small to read.
 
+use super::Inside;
 use super::files::Files;
 use super::layout::{Column, high_of, wide_of};
 use super::outside::{Around, files_use_it};
@@ -43,6 +44,17 @@ impl Files<'_> {
             around.left.push(item);
         }
     }
+}
+
+/// How far the column at the left starts below the first row of the folder: a
+/// request that comes in at this row passes above who uses it.
+pub(super) fn low(items: &[Item], inside: &Inside) -> i32 {
+    let comes_in = |item: Option<&Item>| item.is_some_and(|item| item.declares);
+    let is_free = !inside.is_crate || comes_in(inside.left.first());
+    if is_free || !comes_in(items.first()) {
+        return 0;
+    }
+    Column::height(&items[..1])
 }
 
 /// One row for a folder that shows its files. True when it was open.

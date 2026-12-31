@@ -40,14 +40,14 @@ None.
 - [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:13`](../../../../../../crates/core/src/request/inside/tables.rs#L13)
 - [module `ikarita-core::request::work`](../work.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/tables.rs:14`](../../../../../../crates/core/src/request/inside/tables.rs#L14)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/stores.rs:10`](../../../../../../crates/core/src/request/inside/stores.rs#L10)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/words.rs:8`](../../../../../../crates/core/src/request/inside/words.rs#L8)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

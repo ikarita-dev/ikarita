@@ -37,14 +37,14 @@ None.
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/asks.rs:9`](../../../../../../crates/core/src/request/inside/asks.rs#L9)
 - [module `ikarita-core::request::work`](../work.md) · approximate · `use` line · [`crates/core/src/request/inside/asks.rs:11`](../../../../../../crates/core/src/request/inside/asks.rs#L11)
 
-Indirect: 16 more parts, through the parts above.
+Indirect: 19 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/files.rs:7`](../../../../../../crates/core/src/request/inside/files.rs#L7)
 - [module `ikarita-core::request::repository`](../repository.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/repository/tables.rs:12`](../../../../../../crates/core/src/request/repository/tables.rs#L12)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Neighbours
 

@@ -38,7 +38,7 @@ None.
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:11`](../../../../../../crates/core/src/request/inside/stores.rs#L11)
 - [module `ikarita-core::request::work`](../work.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:14`](../../../../../../crates/core/src/request/inside/stores.rs#L14)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

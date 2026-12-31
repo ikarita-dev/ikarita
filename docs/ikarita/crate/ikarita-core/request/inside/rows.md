@@ -38,7 +38,7 @@ None.
 - [module `ikarita-core::request::inside::layout`](layout.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:10`](../../../../../../crates/core/src/request/inside/rows.rs#L10)
 - [module `ikarita-core::request::numbers`](../numbers.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:14`](../../../../../../crates/core/src/request/inside/rows.rs#L14)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 18 more parts, through the parts above.
 
 ## Used by
 
