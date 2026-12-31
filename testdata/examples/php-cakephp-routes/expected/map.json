@@ -142,7 +142,9 @@
         "line": null
       },
       "span": null,
-      "files": []
+      "files": [
+        "plugins/Seeds/src/Command/SortCommand.php"
+      ]
     },
     {
       "name": "php-file:plugins/Seeds/src/Controller/PacketsController.php",
@@ -188,7 +190,9 @@
         "line": null
       },
       "span": null,
-      "files": []
+      "files": [
+        "plugins/Seeds/src/Controller/PacketsController.php"
+      ]
     },
     {
       "name": "php-file:plugins/Seeds/src/SeedsPlugin.php",
@@ -209,7 +213,9 @@
         "line": null
       },
       "span": null,
-      "files": []
+      "files": [
+        "plugins/Seeds/src/SeedsPlugin.php"
+      ]
     },
     {
       "name": "php-file:src/Application.php",
