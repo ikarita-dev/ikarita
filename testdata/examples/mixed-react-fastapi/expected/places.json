@@ -512,230 +512,134 @@
     },
     {
       "open": "python-folder:backend/market",
-      "width": 582,
-      "height": 586,
-      "rowCount": 5,
+      "width": 900,
+      "height": 552,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 504,
+        "height": 420,
+        "heightNow": 420
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 192.8,
+        "x": 108,
+        "y": 94,
+        "width": 269,
         "height": 28,
-        "text": "folder market · 3 inside"
+        "text": "folder market · 4 URLs · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "mixed-react-fastapi",
-          "x": 75.5,
-          "y": 30,
+          "x": 120.5,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "python-app:backend",
           "text": "market-api",
-          "x": 281.7,
-          "y": 30,
+          "x": 326.7,
+          "y": 24,
           "width": 102,
           "height": 34
         },
         {
           "name": "python-folder:backend/market",
           "text": "market",
-          "x": 417.7,
-          "y": 30,
+          "x": 462.7,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M462.1 64C462.1 87 394 87 394 110L394 180C394 207 140.4 207 140.4 234L140.4 250L140.4 256",
+      "contains": "M507.1 58V84",
       "boxes": [
-        {
-          "part": "js-app:frontend",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
         {
           "part": "python-file:backend/market/main.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "main.py",
+          "text": "GET /{rest:path} · 4 URLs in 3 files",
+          "aside": "Starts the API and serves the pages."
         },
         {
           "part": "python-file:backend/market/config.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "config.py",
+          "text": "1 file uses it",
+          "aside": "The settings of the API."
         },
         {
           "part": "python-folder:backend/market/routers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-app:frontend",
-          "to": "python-folder:backend/market/routers",
-          "removed": false,
-          "path": "M291 172C291 203 331.5 203 331.5 234L331.5 250L331.5 248L331.5 292C331.5 297 410 297 410 302L410 414C410 433.5 448.8 433.5 448.8 453",
-          "arrow": {
-            "x": 448.8,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-file:backend/market/main.py",
-          "to": "python-file:backend/market/config.py",
-          "removed": false,
-          "path": "M252.2 406C252.2 429.5 172 429.5 172 453",
-          "arrow": {
-            "x": 172,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-file:backend/market/main.py",
-          "to": "python-folder:backend/market/routers",
-          "removed": false,
-          "path": "M329.8 406C329.8 429.5 371.2 429.5 371.2 453",
-          "arrow": {
-            "x": 371.2,
-            "y": 460,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "python-folder:backend/market/routers",
-      "width": 605,
-      "height": 436,
-      "rowCount": 4,
-      "frame": {
-        "x": 41.4,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 55.4,
-        "y": 256,
-        "width": 200,
-        "height": 28,
-        "text": "folder routers · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "mixed-react-fastapi",
-          "x": 30,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:backend",
-          "text": "market-api",
-          "x": 236.2,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
-          "name": "python-folder:backend/market",
-          "text": "market",
-          "x": 372.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "python-folder:backend/market/routers",
-          "text": "routers",
-          "x": 478.2,
-          "y": 30,
-          "width": 96.6,
-          "height": 34
-        }
-      ],
-      "contains": "M526.5 64C526.5 87 302.4 87 302.4 110L302.4 180C302.4 207 155.4 207 155.4 234L155.4 250L155.4 256",
-      "boxes": [
-        {
-          "part": "js-app:frontend",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 113.4,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "python-file:backend/market/main.py",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 319.4,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 120,
+          "y": 300,
+          "width": 432,
+          "height": 180,
+          "look": "frame",
+          "name": "routers/"
         },
         {
           "part": "python-file:backend/market/routers/carts.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 81.4,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 345,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "carts.py",
+          "text": "POST /api/v1/carts/{cart_id}/items",
+          "aside": "Keeps the cart of a visitor."
         },
         {
           "part": "python-file:backend/market/routers/stalls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 319.4,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 405,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "stalls.py",
+          "text": "/api/v1/stalls/ +1",
+          "aside": "Lists the stalls of the market."
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 696,
+          "y": 84,
+          "width": 180,
+          "height": 54
         }
       ],
       "lines": [
@@ -743,21 +647,49 @@
           "from": "js-app:frontend",
           "to": "python-file:backend/market/routers/carts.py",
           "removed": false,
-          "path": "M166.7 172C166.7 203 270.8 203 270.8 234L270.8 250L270.8 248L270.8 292C270.8 297.5 144.6 297.5 144.6 303",
+          "path": "M696 132L620 132Q612 132 612 140L612 364Q612 372 604 372L523 372",
           "arrow": {
-            "x": 144.6,
-            "y": 310,
-            "direction": "down"
+            "x": 516,
+            "y": 372,
+            "direction": "left"
+          },
+          "word": {
+            "text": "requests",
+            "x": 600,
+            "y": 123
           }
         },
         {
           "from": "js-app:frontend",
           "to": "python-file:backend/market/routers/stalls.py",
           "removed": false,
-          "path": "M232.1 172C232.1 203 357.1 203 357.1 234L357.1 250L357.1 248L357.1 292C357.1 297.5 382.6 297.5 382.6 303",
+          "path": "M696 120L690 120Q684 120 684 126L684 412Q684 420 676 420L523 420",
           "arrow": {
-            "x": 382.6,
-            "y": 310,
+            "x": 516,
+            "y": 420,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "js-app:frontend",
+          "to": "python-folder:backend/market/routers",
+          "removed": false,
+          "path": "M696 108L680 108Q672 108 672 116L672 376Q672 384 664 384L559 384",
+          "arrow": {
+            "x": 552,
+            "y": 384,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/market/main.py",
+          "to": "python-file:backend/market/config.py",
+          "removed": false,
+          "path": "M336 183L336 206",
+          "arrow": {
+            "x": 336,
+            "y": 213,
             "direction": "down"
           }
         },
@@ -765,25 +697,243 @@
           "from": "python-file:backend/market/main.py",
           "to": "python-file:backend/market/routers/carts.py",
           "removed": false,
-          "path": "M372.7 172C372.7 203 274 203 274 234L274 250L274 248L274 292C274 297.5 222.2 297.5 222.2 303",
+          "path": "M552 168L558 168Q564 168 564 174L564 352Q564 360 556 360L523 360",
           "arrow": {
-            "x": 222.2,
-            "y": 310,
-            "direction": "down"
+            "x": 516,
+            "y": 360,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 526,
+            "y": 280
           }
         },
         {
           "from": "python-file:backend/market/main.py",
           "to": "python-file:backend/market/routers/stalls.py",
           "removed": false,
-          "path": "M438.1 172C438.1 203 416.8 203 416.8 234L416.8 250L416.8 248L416.8 292C416.8 297.5 460.2 297.5 460.2 303",
+          "path": "M120 168L114 168Q108 168 108 174L108 412Q108 420 116 420L149 420",
           "arrow": {
-            "x": 460.2,
-            "y": 310,
-            "direction": "down"
+            "x": 156,
+            "y": 420,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 116,
+            "y": 292
+          }
+        },
+        {
+          "from": "python-file:backend/market/main.py",
+          "to": "python-folder:backend/market/routers",
+          "removed": false,
+          "path": "M552 156L568 156Q576 156 576 164L576 328Q576 336 568 336L559 336",
+          "arrow": {
+            "x": 552,
+            "y": 336,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "python-file:backend/market/main.py",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
+    },
+    {
+      "open": "python-folder:backend/market/routers",
+      "width": 993,
+      "height": 414,
+      "rowCount": 2,
+      "frame": {
+        "x": 492,
+        "y": 84,
+        "width": 432,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 516,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "folder routers · 3 URLs · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "mixed-react-fastapi",
+          "x": 435.6,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:backend",
+          "text": "market-api",
+          "x": 641.8,
+          "y": 24,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "python-folder:backend/market",
+          "text": "market",
+          "x": 777.8,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:backend/market/routers",
+          "text": "routers",
+          "x": 883.8,
+          "y": 24,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M932.1 58V70H900V84",
+      "boxes": [
+        {
+          "part": "python-file:backend/market/main.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "market/main.py",
+          "text": "4 URLs in 3 files"
+        },
+        {
+          "part": "python-file:backend/market/routers/carts.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "carts.py",
+          "text": "POST /api/v1/carts/{cart_id}/items",
+          "aside": "Keeps the cart of a visitor."
+        },
+        {
+          "part": "python-file:backend/market/routers/stalls.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 189,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "stalls.py",
+          "text": "/api/v1/stalls/ +1",
+          "aside": "Lists the stalls of the market."
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 612,
+          "y": 336,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:frontend",
+          "to": "python-file:backend/market/routers/carts.py",
+          "removed": false,
+          "path": "M792 348L892 348Q900 348 900 340L900 174Q900 168 894 168L895 168",
+          "arrow": {
+            "x": 888,
+            "y": 168,
+            "direction": "left"
+          },
+          "word": {
+            "text": "requests",
+            "x": 832,
+            "y": 262
+          }
+        },
+        {
+          "from": "js-app:frontend",
+          "to": "python-file:backend/market/routers/stalls.py",
+          "removed": false,
+          "path": "M708 336L708 250",
+          "arrow": {
+            "x": 708,
+            "y": 243,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "python-file:backend/market/main.py",
+          "to": "python-file:backend/market/routers/carts.py",
+          "removed": false,
+          "path": "M384 144L521 144",
+          "arrow": {
+            "x": 528,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 441,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-file:backend/market/main.py",
+          "to": "python-file:backend/market/routers/stalls.py",
+          "removed": false,
+          "path": "M372 159L372 196Q372 204 380 204L521 204",
+          "arrow": {
+            "x": 528,
+            "y": 204,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:backend/market/main.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     }
   ],
   "compared": null

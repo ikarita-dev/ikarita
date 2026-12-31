@@ -435,129 +435,145 @@
     },
     {
       "open": "python-folder:herbarium",
-      "width": 921,
-      "height": 630,
-      "rowCount": 5,
+      "width": 960,
+      "height": 558,
+      "rowCount": 2,
       "frame": {
-        "x": 80.3,
-        "y": 134,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 540,
+        "height": 336,
+        "heightNow": 336
       },
       "head": {
-        "x": 94.3,
-        "y": 148,
-        "width": 214.4,
+        "x": 108,
+        "y": 94,
+        "width": 291,
         "height": 28,
-        "text": "folder herbarium · 4 inside"
+        "text": "folder herbarium · 2 URLs · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "content-python",
-          "x": 320.6,
-          "y": 30,
+          "x": 214.3,
+          "y": 24,
           "width": 133.2,
           "height": 34
         },
         {
           "name": "python-folder:herbarium",
           "text": "herbarium",
-          "x": 487.8,
-          "y": 30,
+          "x": 381.5,
+          "y": 24,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M543.9 64C543.9 95 201.5 95 201.5 126L201.5 142L201.5 148",
+      "contains": "M437.6 58V84",
       "boxes": [
         {
           "part": "python-file:herbarium/main.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 358.3,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:herbarium/names.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 120.3,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "main.py",
+          "text": "/plants +1",
+          "aside": "Answers the questions about the plants."
         },
         {
           "part": "python-file:herbarium/config.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 358.3,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "config.py",
+          "text": "1 file uses it",
+          "aside": "Says where the files are."
+        },
+        {
+          "part": "python-file:herbarium/names.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 273,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "names.py",
+          "text": "uses config.py",
+          "aside": "Names a plant with the trained model."
         },
         {
           "part": "python-file:herbarium/stories.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 596.3,
-          "y": 352,
+          "row": 0,
+          "x": 120,
+          "y": 333,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "stories.py",
+          "text": "asks OpenAI",
+          "aside": "Writes the story of a plant with a prompt from the folder prompts."
+        },
+        {
+          "part": "content-folder:data",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 84,
           "width": 204,
           "height": 96
         },
         {
-          "part": "content-folder:data",
-          "band": "used-by-level",
+          "part": "content-folder:herbarium/prompts",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 732,
+          "y": 216,
+          "width": 204,
+          "height": 96
         },
         {
           "part": "content-folder:models",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 236,
-          "y": 546,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "content-folder:herbarium/prompts",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 442,
-          "y": 546,
-          "width": 242.6,
-          "height": 54
+          "row": 1,
+          "x": 732,
+          "y": 348,
+          "width": 204,
+          "height": 96
         },
         {
           "part": "service:openai",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 718.6,
-          "y": 546,
-          "width": 172,
+          "row": 1,
+          "x": 732,
+          "y": 480,
+          "width": 180,
           "height": 54
         }
       ],
@@ -566,80 +582,99 @@
           "from": "python-file:herbarium/main.py",
           "to": "python-file:herbarium/names.py",
           "removed": false,
-          "path": "M421.5 298C421.5 321.5 222.3 321.5 222.3 345",
+          "path": "M588 168L594 168Q600 168 600 174L600 282Q600 288 594 288L595 288",
           "arrow": {
-            "x": 222.3,
-            "y": 352,
-            "direction": "down"
+            "x": 588,
+            "y": 288,
+            "direction": "left"
           }
         },
         {
           "from": "python-file:herbarium/main.py",
           "to": "python-file:herbarium/stories.py",
           "removed": false,
-          "path": "M499.1 298C499.1 321.5 698.3 321.5 698.3 345",
+          "path": "M120 168L114 168Q108 168 108 174L108 342Q108 348 114 348L113 348",
           "arrow": {
-            "x": 698.3,
-            "y": 352,
-            "direction": "down"
+            "x": 120,
+            "y": 348,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 116,
+            "y": 262
           }
         },
         {
           "from": "python-file:herbarium/names.py",
           "to": "content-folder:data",
           "removed": false,
-          "path": "M183.5 448L183.5 468L183.5 484C183.5 511.5 116 511.5 116 539",
+          "path": "M588 300L640 300Q648 300 648 292L648 176Q648 168 656 168L725 168",
           "arrow": {
-            "x": 116,
-            "y": 546,
-            "direction": "down"
+            "x": 732,
+            "y": 168,
+            "direction": "right"
           }
         },
         {
           "from": "python-file:herbarium/names.py",
           "to": "content-folder:models",
           "removed": false,
-          "path": "M261.1 448L261.1 468L261.1 484C261.1 511.5 322 511.5 322 539",
+          "path": "M588 312L640 312Q648 312 648 320L648 352Q648 360 656 360L725 360",
           "arrow": {
-            "x": 322,
-            "y": 546,
-            "direction": "down"
+            "x": 732,
+            "y": 360,
+            "direction": "right"
           }
         },
         {
           "from": "python-file:herbarium/names.py",
           "to": "python-file:herbarium/config.py",
           "removed": false,
-          "path": "M324.3 400L351.3 400",
+          "path": "M360 273L360 250",
           "arrow": {
-            "x": 358.3,
-            "y": 400,
-            "direction": "right"
+            "x": 360,
+            "y": 243,
+            "direction": "up"
           }
         },
         {
           "from": "python-file:herbarium/stories.py",
           "to": "content-folder:herbarium/prompts",
           "removed": false,
-          "path": "M659.5 448L659.5 468L659.5 484C659.5 511.5 563.3 511.5 563.3 539",
+          "path": "M588 348L652 348Q660 348 660 340L660 308Q660 300 668 300L725 300",
           "arrow": {
-            "x": 563.3,
-            "y": 546,
-            "direction": "down"
+            "x": 732,
+            "y": 300,
+            "direction": "right"
           }
         },
         {
           "from": "python-file:herbarium/stories.py",
           "to": "service:openai",
           "removed": false,
-          "path": "M737.1 448L737.1 468L737.1 484C737.1 511.5 804.6 511.5 804.6 539",
+          "path": "M588 372L640 372Q648 372 648 380L648 484Q648 492 656 492L725 492",
           "arrow": {
-            "x": 804.6,
-            "y": 546,
-            "direction": "down"
+            "x": 732,
+            "y": 492,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:herbarium/main.py",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     }
   ],
   "compared": null

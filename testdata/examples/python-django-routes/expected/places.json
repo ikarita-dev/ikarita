@@ -214,97 +214,116 @@
     },
     {
       "open": "python-folder:boats",
-      "width": 582,
-      "height": 586,
-      "rowCount": 5,
+      "width": 972,
+      "height": 420,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 480,
+        "y": 84,
+        "width": 468,
+        "height": 312,
+        "heightNow": 312
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 214.4,
+        "x": 504,
+        "y": 94,
+        "width": 372,
         "height": 28,
-        "text": "Django app boats · 4 inside"
+        "text": "Django app boats · 8 URLs · 2 tables · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-django-routes",
-          "x": 143.5,
-          "y": 30,
+          "x": 566.5,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "python-folder:boats",
           "text": "boats",
-          "x": 357.5,
-          "y": 30,
+          "x": 780.5,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M398 64C398 87 394 87 394 110L394 180C394 207 151.2 207 151.2 234L151.2 250L151.2 256",
+      "contains": "M821 58V84",
       "boxes": [
         {
-          "part": "python-folder:ferry",
+          "part": "python-file:ferry/urls.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "python-file:boats/api.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "ferry/urls.py",
+          "text": "18 URLs in 4 files"
         },
         {
           "part": "python-file:boats/urls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 129,
+          "width": 396,
+          "height": 54,
+          "look": "small",
+          "name": "urls.py",
+          "text": "/boats/<slug:name>/",
+          "aside": "The addresses of the boats."
         },
         {
-          "part": "python-file:boats/models.py",
+          "part": "python-file:boats/api.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 189,
+          "width": 396,
+          "height": 54,
+          "look": "small",
+          "name": "api.py",
+          "text": "/api/boats/ +6 · reads and writes 2 tables",
+          "aside": "The API of the boats and the trips."
         },
         {
           "part": "python-file:boats/views.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 249,
+          "width": 396,
+          "height": 54,
+          "look": "small",
+          "name": "views.py",
+          "text": "GET PATCH /boats/<slug:name>/",
+          "aside": "Shows one boat."
+        },
+        {
+          "part": "python-file:boats/models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 309,
+          "width": 396,
+          "height": 54,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables",
+          "aside": "The boats and their trips."
         }
       ],
       "lines": [
@@ -312,130 +331,229 @@
           "from": "python-file:boats/api.py",
           "to": "python-file:boats/models.py",
           "removed": false,
-          "path": "M172 406L172 453",
+          "path": "M516 228L510 228Q504 228 504 234L504 318Q504 324 510 324L509 324",
           "arrow": {
-            "x": 172,
-            "y": 460,
-            "direction": "down"
+            "x": 516,
+            "y": 324,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 466,
+            "y": 280
           }
         },
         {
           "from": "python-file:boats/urls.py",
           "to": "python-file:boats/views.py",
           "removed": false,
-          "path": "M410 406L410 453",
+          "path": "M912 168L918 168Q924 168 924 174L924 258Q924 264 918 264L919 264",
           "arrow": {
-            "x": 410,
-            "y": 460,
-            "direction": "down"
+            "x": 912,
+            "y": 264,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 932,
+            "y": 220
           }
         },
         {
-          "from": "python-folder:ferry",
+          "from": "python-file:ferry/urls.py",
           "to": "python-file:boats/api.py",
           "removed": false,
-          "path": "M258.3 172C258.3 203 275.4 203 275.4 234L275.4 250L275.4 248L275.4 292C275.4 297.5 172 297.5 172 303",
+          "path": "M360 159L360 196Q360 204 368 204L509 204",
           "arrow": {
-            "x": 172,
-            "y": 310,
-            "direction": "down"
+            "x": 516,
+            "y": 204,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 423,
+            "y": 195
           }
         },
         {
-          "from": "python-folder:ferry",
+          "from": "python-file:ferry/urls.py",
           "to": "python-file:boats/urls.py",
           "removed": false,
-          "path": "M323.7 172C323.7 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M372 144L509 144",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 516,
+            "y": 144,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:ferry/urls.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "python-folder:ferry",
-      "width": 438,
-      "height": 630,
-      "rowCount": 5,
+      "width": 1092,
+      "height": 396,
+      "rowCount": 1,
       "frame": {
-        "x": 59.2,
-        "y": 134,
-        "width": 319.6,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 408,
+        "height": 216,
+        "heightNow": 216
       },
       "head": {
-        "x": 73.2,
-        "y": 148,
-        "width": 185.6,
+        "x": 108,
+        "y": 94,
+        "width": 261,
         "height": 28,
-        "text": "folder ferry · 2 inside"
+        "text": "folder ferry · 3 URLs · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-django-routes",
-          "x": 71.5,
-          "y": 30,
+          "x": 140.5,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "python-folder:ferry",
           "text": "ferry",
-          "x": 285.5,
-          "y": 30,
+          "x": 354.5,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M326 64C326 95 166 95 166 126L166 142L166 148",
+      "contains": "M395 58V84",
       "boxes": [
-        {
-          "part": "python-file:ferry/settings.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 117,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "python-file:ferry/urls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 117,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "urls.py",
+          "text": "/about/ +2 · 18 URLs in 4 files",
+          "aside": "Gives each part of the site its address."
+        },
+        {
+          "part": "python-file:ferry/settings.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "settings.py",
+          "text": "uses urls.py",
+          "aside": "The settings of the site."
         },
         {
           "part": "python-folder:boats",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 600,
+          "y": 84,
+          "width": 468,
+          "height": 132,
+          "look": "frame",
+          "name": "boats/",
+          "text": "2 of 4 used here"
+        },
+        {
+          "part": "python-file:boats/api.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "api.py",
+          "text": "/api/boats/ +6 · reads and writes 2 tables"
+        },
+        {
+          "part": "python-file:boats/urls.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 165,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "/boats/<slug:name>/"
         },
         {
           "part": "python-folder:tickets",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 236,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 600,
+          "y": 240,
+          "width": 468,
+          "height": 132,
+          "look": "frame",
+          "name": "tickets/",
+          "text": "2 of 3 used here"
+        },
+        {
+          "part": "python-file:tickets/urls.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 285,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "4 URLs in 1 file"
+        },
+        {
+          "part": "python-file:tickets/views.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 636,
+          "y": 321,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "views.py",
+          "text": "/ +6 · reads and writes 2 tables"
         }
       ],
       "lines": [
@@ -443,167 +561,257 @@
           "from": "python-file:ferry/settings.py",
           "to": "python-file:ferry/urls.py",
           "removed": false,
-          "path": "M219 298L219 345",
+          "path": "M288 213L288 190",
           "arrow": {
-            "x": 219,
-            "y": 352,
-            "direction": "down"
+            "x": 288,
+            "y": 183,
+            "direction": "up"
           }
         },
         {
           "from": "python-file:ferry/urls.py",
-          "to": "python-folder:boats",
+          "to": "python-file:boats/api.py",
           "removed": false,
-          "path": "M180.2 448L180.2 468L180.2 484C180.2 511.5 116 511.5 116 539",
+          "path": "M456 144L629 144",
           "arrow": {
-            "x": 116,
-            "y": 546,
-            "direction": "down"
+            "x": 636,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 531,
+            "y": 135
           }
         },
         {
           "from": "python-file:ferry/urls.py",
-          "to": "python-folder:tickets",
+          "to": "python-file:boats/urls.py",
           "removed": false,
-          "path": "M257.8 448L257.8 468L257.8 484C257.8 511.5 322 511.5 322 539",
+          "path": "M456 168L462 168Q468 168 468 174L468 174Q468 180 474 180L629 180",
           "arrow": {
-            "x": 322,
-            "y": 546,
-            "direction": "down"
+            "x": 636,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:ferry/urls.py",
+          "to": "python-file:tickets/urls.py",
+          "removed": false,
+          "path": "M456 156L568 156Q576 156 576 164L576 292Q576 300 584 300L629 300",
+          "arrow": {
+            "x": 636,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 584,
+            "y": 232
+          }
+        },
+        {
+          "from": "python-file:ferry/urls.py",
+          "to": "python-file:tickets/views.py",
+          "removed": false,
+          "path": "M444 183L444 196Q444 204 452 204L508 204Q516 204 516 212L516 328Q516 336 524 336L629 336",
+          "arrow": {
+            "x": 636,
+            "y": 336,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:ferry/urls.py",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
       "open": "python-folder:tickets",
-      "width": 582,
-      "height": 586,
-      "rowCount": 5,
+      "width": 924,
+      "height": 408,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 480,
+        "y": 84,
+        "width": 420,
+        "height": 300,
+        "heightNow": 300
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 228.8,
+        "x": 504,
+        "y": 94,
+        "width": 372,
         "height": 28,
-        "text": "Django app tickets · 3 inside"
+        "text": "Django app tickets · 7 URLs · 2 tables · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-django-routes",
-          "x": 135.7,
-          "y": 30,
+          "x": 534.7,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "python-folder:tickets",
           "text": "tickets",
-          "x": 349.7,
-          "y": 30,
+          "x": 748.7,
+          "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M398 64C398 87 394 87 394 110L394 180C394 207 158.4 207 158.4 234L158.4 250L158.4 256",
+      "contains": "M797 58V84",
       "boxes": [
         {
-          "part": "python-folder:ferry",
+          "part": "python-file:ferry/urls.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "ferry/urls.py",
+          "text": "18 URLs in 4 files"
         },
         {
           "part": "python-file:tickets/urls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 129,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "urls.py",
+          "text": "4 URLs in 1 file",
+          "aside": "The addresses of the tickets."
         },
         {
           "part": "python-file:tickets/views.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 213,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "views.py",
+          "text": "/ +6 · reads and writes 2 tables",
+          "aside": "Shows, sells and cancels the tickets."
         },
         {
           "part": "python-file:tickets/models.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 297,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "models.py",
+          "text": "table tickets_ticket",
+          "aside": "The tickets."
         }
       ],
       "lines": [
         {
+          "from": "python-file:ferry/urls.py",
+          "to": "python-file:tickets/urls.py",
+          "removed": false,
+          "path": "M372 144L509 144",
+          "arrow": {
+            "x": 516,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 429,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-file:ferry/urls.py",
+          "to": "python-file:tickets/views.py",
+          "removed": false,
+          "path": "M360 159L360 220Q360 228 368 228L509 228",
+          "arrow": {
+            "x": 516,
+            "y": 228,
+            "direction": "right"
+          }
+        },
+        {
           "from": "python-file:tickets/urls.py",
           "to": "python-file:tickets/views.py",
           "removed": false,
-          "path": "M291 406C291 429.5 210.8 429.5 210.8 453",
+          "path": "M696 183L696 206",
           "arrow": {
-            "x": 210.8,
-            "y": 460,
+            "x": 696,
+            "y": 213,
             "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 704,
+            "y": 202
           }
         },
         {
           "from": "python-file:tickets/views.py",
           "to": "python-file:tickets/models.py",
           "removed": false,
-          "path": "M274 508L301 508",
+          "path": "M696 267L696 290",
           "arrow": {
-            "x": 308,
-            "y": 508,
-            "direction": "right"
-          }
-        },
-        {
-          "from": "python-folder:ferry",
-          "to": "python-file:tickets/urls.py",
-          "removed": false,
-          "path": "M323.7 172C323.7 203 291 203 291 234L291 250L291 248L291 292L291 303",
-          "arrow": {
-            "x": 291,
-            "y": 310,
+            "x": 696,
+            "y": 297,
             "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:ferry",
-          "to": "python-file:tickets/views.py",
-          "removed": false,
-          "path": "M258.3 172C258.3 203 289.8 203 289.8 234L289.8 250L289.8 248L289.8 292C289.8 297 172 297 172 302L172 414C172 433.5 133.2 433.5 133.2 453",
-          "arrow": {
-            "x": 133.2,
-            "y": 460,
-            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 704,
+            "y": 286
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:ferry/urls.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     }
   ],
   "compared": null

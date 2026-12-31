@@ -1301,6 +1301,11 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "python-folder:library",
+            "to": "database:sqlite",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "python-folder:library/api",
             "to": "python-file:library/notices.py",
             "mark": "used-by-indirect"
@@ -1951,6 +1956,11 @@
             "mark": "uses-direct"
           },
           {
+            "from": "python-folder:library",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-folder:library/old",
             "to": "database:sqlite",
             "mark": "uses-direct"
@@ -2213,31 +2223,11 @@
             "from": "python-file:library/routes.py",
             "to": "python-file:library/old/models.py",
             "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
-        "part": "python-file:library/base.py",
-        "boxes": [
-          {
-            "part": "python-file:library/old/models.py",
-            "mark": "used-by-direct"
           },
           {
-            "part": "python-file:library/routes.py",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "python-file:library/old/models.py",
-            "to": "python-file:library/base.py",
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "python-file:library/routes.py",
-            "to": "python-file:library/old/models.py",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -2249,10 +2239,6 @@
             "mark": "uses-direct"
           },
           {
-            "part": "python-file:library/base.py",
-            "mark": "uses-direct"
-          },
-          {
             "part": "python-file:library/routes.py",
             "mark": "used-by-direct"
           }
@@ -2261,11 +2247,6 @@
           {
             "from": "python-file:library/old/models.py",
             "to": "database:sqlite",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-file:library/old/models.py",
-            "to": "python-file:library/base.py",
             "mark": "uses-direct"
           },
           {
@@ -2283,10 +2264,6 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "python-file:library/base.py",
-            "mark": "uses-indirect"
-          },
-          {
             "part": "python-file:library/old/models.py",
             "mark": "uses-direct"
           }
@@ -2295,11 +2272,6 @@
           {
             "from": "python-file:library/old/models.py",
             "to": "database:sqlite",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-file:library/old/models.py",
-            "to": "python-file:library/base.py",
             "mark": "uses-indirect"
           },
           {
@@ -2317,10 +2289,6 @@
             "mark": "uses-direct"
           },
           {
-            "part": "python-file:library/base.py",
-            "mark": "uses-direct"
-          },
-          {
             "part": "python-file:library/routes.py",
             "mark": "used-by-direct"
           }
@@ -2332,14 +2300,14 @@
             "mark": "uses-direct"
           },
           {
-            "from": "python-file:library/old/models.py",
-            "to": "python-file:library/base.py",
-            "mark": "uses-direct"
-          },
-          {
             "from": "python-file:library/routes.py",
             "to": "python-file:library/old/models.py",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:library/old",
+            "to": "database:sqlite",
+            "mark": "uses-direct"
           }
         ]
       }

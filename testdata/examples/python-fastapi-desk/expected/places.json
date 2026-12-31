@@ -662,583 +662,625 @@
     },
     {
       "open": "python-folder:backend/app",
-      "width": 820,
-      "height": 888,
-      "rowCount": 7,
+      "width": 804,
+      "height": 660,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 760,
-        "height": 492,
-        "heightNow": 492
+        "x": 84,
+        "y": 84,
+        "width": 384,
+        "height": 528,
+        "heightNow": 528
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 246,
         "height": 28,
-        "text": "folder app · 6 inside"
+        "text": "folder app · 2 URLs · 6 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-fastapi-desk",
-          "x": 214.6,
-          "y": 30,
+          "x": 80.6,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "python-app:backend",
           "text": "backend",
-          "x": 420.8,
-          "y": 30,
+          "x": 286.8,
+          "y": 24,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "python-folder:backend/app",
           "text": "app",
-          "x": 533.4,
-          "y": 30,
+          "x": 399.4,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M569.4 64C569.4 87 306.8 87 306.8 110L306.8 180C306.8 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M435.4 58V84",
       "boxes": [
-        {
-          "part": "js-app:frontend",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 323.8,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
-        },
         {
           "part": "python-file:backend/app/main.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 312,
+          "height": 54,
+          "look": "small",
+          "name": "main.py",
+          "text": "2 URLs in 2 files",
+          "aside": "The API of the help desk."
         },
         {
-          "part": "static-folder:backend/app/static",
+          "part": "python-file:backend/app/crud.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 427,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "crud.py",
+          "text": "reads ticket"
+        },
+        {
+          "part": "python-file:backend/app/models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 312,
+          "height": 54,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables",
+          "aside": "The tables of the desk: agents and tickets."
         },
         {
           "part": "python-folder:backend/app/api",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:backend/app/crud.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 70,
-          "y": 610,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-folder:backend/app/core",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 308,
-          "y": 610,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:backend/app/models.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 610,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:postgresql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 6,
-          "x": 309.8,
-          "y": 804,
-          "width": 200.4,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "js-app:frontend",
-          "to": "python-folder:backend/app/api",
-          "removed": false,
-          "path": "M410 172L410 234L410 250L410 248L410 292L410 302L410 414C410 433.5 448.8 433.5 448.8 453",
-          "arrow": {
-            "x": 448.8,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-file:backend/app/crud.py",
-          "to": "python-file:backend/app/models.py",
-          "removed": false,
-          "path": "M210.8 610C210.8 584 609.2 577 609.2 603",
-          "arrow": {
-            "x": 609.2,
-            "y": 610,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-file:backend/app/main.py",
-          "to": "python-folder:backend/app/api",
-          "removed": false,
-          "path": "M329.8 406C329.8 429.5 371.2 429.5 371.2 453",
-          "arrow": {
-            "x": 371.2,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-file:backend/app/main.py",
-          "to": "python-folder:backend/app/core",
-          "removed": false,
-          "path": "M252.2 406C252.2 429 291 429 291 452L291 564C291 583.5 371.2 583.5 371.2 603",
-          "arrow": {
-            "x": 371.2,
-            "y": 610,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-file:backend/app/models.py",
-          "to": "database:postgresql",
-          "removed": false,
-          "path": "M648 706L648 726L648 742C648 769.5 448.1 769.5 448.1 797",
-          "arrow": {
-            "x": 448.1,
-            "y": 804,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:backend/app/api",
-          "to": "python-file:backend/app/crud.py",
-          "removed": false,
-          "path": "M358.3 556C358.3 579.5 133.2 579.5 133.2 603",
-          "arrow": {
-            "x": 133.2,
-            "y": 610,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:backend/app/api",
-          "to": "python-file:backend/app/models.py",
-          "removed": false,
-          "path": "M461.7 556C461.7 579.5 686.8 579.5 686.8 603",
-          "arrow": {
-            "x": 686.8,
-            "y": 610,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:backend/app/api",
-          "to": "python-folder:backend/app/core",
-          "removed": false,
-          "path": "M410 556C410 579.5 448.8 579.5 448.8 603",
-          "arrow": {
-            "x": 448.8,
-            "y": 610,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:backend/app/core",
-          "to": "database:postgresql",
-          "removed": false,
-          "path": "M410 706L410 726L410 742C410 769.5 371.9 769.5 371.9 797",
-          "arrow": {
-            "x": 371.9,
-            "y": 804,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "python-folder:backend/app/api",
-      "width": 653,
-      "height": 738,
-      "rowCount": 6,
-      "frame": {
-        "x": 173.5,
-        "y": 242,
-        "width": 305.2,
-        "height": 342,
-        "heightNow": 342
-      },
-      "head": {
-        "x": 187.5,
-        "y": 256,
-        "width": 171.2,
-        "height": 28,
-        "text": "folder api · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "python-fastapi-desk",
-          "x": 77.7,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "python-app:backend",
-          "text": "backend",
-          "x": 283.9,
-          "y": 30,
-          "width": 78.6,
-          "height": 34
-        },
-        {
-          "name": "python-folder:backend/app",
-          "text": "app",
-          "x": 396.5,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "python-folder:backend/app/api",
-          "text": "api",
-          "x": 502.5,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        }
-      ],
-      "contains": "M538.5 64C538.5 87 326.3 87 326.3 110L326.3 180C326.3 207 273.1 207 273.1 234L273.1 250L273.1 256",
-      "boxes": [
-        {
-          "part": "js-app:frontend",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 136.9,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
-        },
-        {
-          "part": "python-file:backend/app/main.py",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 343.3,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 120,
+          "y": 336,
+          "width": 312,
+          "height": 156,
+          "look": "frame",
+          "name": "api/"
         },
         {
           "part": "python-file:backend/app/api/main.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 224.1,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 381,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "main.py",
+          "text": "2 URLs in 2 files"
         },
         {
           "part": "python-folder:backend/app/api/routes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 224.1,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:backend/app/crud.py",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 30,
-          "y": 654,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "python-file:backend/app/models.py",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 236,
-          "y": 654,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 156,
+          "y": 441,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "2 URLs"
         },
         {
           "part": "python-folder:backend/app/core",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 513,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "core/",
+          "text": "2 files"
+        },
+        {
+          "part": "static-folder:backend/app/static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 549,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "static/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 576,
+          "y": 84,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 2 tables\nticket · read"
+        },
+        {
+          "part": "js-app:frontend",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 450.2,
-          "y": 654,
-          "width": 172,
+          "row": 1,
+          "x": 576,
+          "y": 240,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
           "from": "js-app:frontend",
+          "to": "python-folder:backend/app/api",
+          "removed": false,
+          "path": "M576 276L500 276Q492 276 492 284L492 400Q492 408 484 408L439 408",
+          "arrow": {
+            "x": 432,
+            "y": 408,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "js-app:frontend",
           "to": "python-folder:backend/app/api/routes",
           "removed": false,
-          "path": "M223.1 172C223.1 203 374.1 203 374.1 234L374.1 250L374.1 248L374.1 292C374.1 297 207.1 297 207.1 302L207.1 414C207.1 433.5 287.3 433.5 287.3 453",
+          "path": "M576 288L570 288Q564 288 564 294L564 448Q564 456 556 456L403 456",
           "arrow": {
-            "x": 287.3,
-            "y": 460,
-            "direction": "down"
+            "x": 396,
+            "y": 456,
+            "direction": "left"
+          },
+          "word": {
+            "text": "requests",
+            "x": 572,
+            "y": 376
           }
         },
         {
           "from": "python-file:backend/app/api/main.py",
           "to": "python-folder:backend/app/api/routes",
           "removed": false,
-          "path": "M326.1 406C326.1 429.5 364.9 429.5 364.9 453",
+          "path": "M276 411L276 434",
           "arrow": {
-            "x": 364.9,
-            "y": 460,
+            "x": 276,
+            "y": 441,
             "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 284,
+            "y": 430
+          }
+        },
+        {
+          "from": "python-file:backend/app/crud.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M432 204L558 204Q564 204 564 198L564 198Q564 192 570 192L569 192",
+          "arrow": {
+            "x": 576,
+            "y": 192,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:backend/app/crud.py",
+          "to": "python-file:backend/app/models.py",
+          "removed": false,
+          "path": "M276 219L276 242",
+          "arrow": {
+            "x": 276,
+            "y": 249,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 284,
+            "y": 238
           }
         },
         {
           "from": "python-file:backend/app/main.py",
           "to": "python-file:backend/app/api/main.py",
           "removed": false,
-          "path": "M429.3 172C429.3 203 377.3 203 377.3 234L377.3 250L377.3 248L377.3 292C377.3 297.5 326.1 297.5 326.1 303",
+          "path": "M432 168L438 168Q444 168 444 174L444 388Q444 396 436 396L403 396",
           "arrow": {
-            "x": 326.1,
-            "y": 310,
-            "direction": "down"
+            "x": 396,
+            "y": 396,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 406,
+            "y": 316
           }
+        },
+        {
+          "from": "python-file:backend/app/main.py",
+          "to": "python-folder:backend/app/api",
+          "removed": false,
+          "path": "M432 156L448 156Q456 156 456 164L456 400Q456 408 448 408L439 408",
+          "arrow": {
+            "x": 432,
+            "y": 408,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/app/main.py",
+          "to": "python-folder:backend/app/core",
+          "removed": false,
+          "path": "M120 168L114 168Q108 168 108 174L108 522Q108 528 114 528L113 528",
+          "arrow": {
+            "x": 120,
+            "y": 528,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:backend/app/models.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M432 264L556 264Q564 264 564 256L564 198Q564 192 570 192L569 192",
+          "arrow": {
+            "x": 576,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:backend/app",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M468 180L569 180",
+          "arrow": {
+            "x": 576,
+            "y": 180,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 457,
+            "y": 171
+          }
+        },
+        {
+          "from": "python-folder:backend/app/api",
+          "to": "python-file:backend/app/crud.py",
+          "removed": false,
+          "path": "M132 336L132 320Q132 312 124 312L104 312Q96 312 96 304L96 212Q96 204 104 204L113 204",
+          "arrow": {
+            "x": 120,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:backend/app/api",
+          "to": "python-file:backend/app/models.py",
+          "removed": false,
+          "path": "M276 336L276 310",
+          "arrow": {
+            "x": 276,
+            "y": 303,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:backend/app/api",
+          "to": "python-folder:backend/app/core",
+          "removed": false,
+          "path": "M264 492L264 506",
+          "arrow": {
+            "x": 264,
+            "y": 513,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:backend/app/api/routes",
           "to": "python-file:backend/app/crud.py",
           "removed": false,
-          "path": "M274.4 556L274.4 576L274.4 592C274.4 619.5 116 619.5 116 647",
+          "path": "M156 456L104 456Q96 456 96 448L96 212Q96 204 104 204L113 204",
           "arrow": {
-            "x": 116,
-            "y": 654,
-            "direction": "down"
+            "x": 120,
+            "y": 204,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 58,
+            "y": 334
           }
         },
         {
           "from": "python-folder:backend/app/api/routes",
           "to": "python-file:backend/app/models.py",
           "removed": false,
-          "path": "M326.1 556L326.1 576L326.1 592L326.1 647",
+          "path": "M384 441L384 428Q384 420 392 420L412 420Q420 420 420 412L420 332Q420 324 412 324L404 324Q396 324 396 316L396 310",
           "arrow": {
-            "x": 326.1,
-            "y": 654,
-            "direction": "down"
-          }
+            "x": 396,
+            "y": 303,
+            "direction": "up"
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:backend/app/api/routes",
           "to": "python-folder:backend/app/core",
           "removed": false,
-          "path": "M377.8 556L377.8 576L377.8 592C377.8 619.5 536.2 619.5 536.2 647",
+          "path": "M276 471L276 506",
           "arrow": {
-            "x": 536.2,
-            "y": 654,
+            "x": 276,
+            "y": 513,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 284,
+            "y": 484
           }
+        },
+        {
+          "from": "python-folder:backend/app/core",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M432 528L568 528Q576 528 576 520L576 392Q576 384 584 384L760 384Q768 384 768 376L768 212Q768 204 776 204L786 204Q792 204 792 198L792 198Q792 192 786 192L787 192",
+          "arrow": {
+            "x": 780,
+            "y": 192,
+            "direction": "left"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:backend/app/main.py",
+        "path": "M12 156L113 156",
+        "arrow": {
+          "x": 120,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      }
     },
     {
-      "open": "python-folder:backend/app/api/routes",
-      "width": 680,
-      "height": 588,
-      "rowCount": 5,
+      "open": "python-folder:backend/app/api",
+      "width": 1428,
+      "height": 568,
+      "rowCount": 2,
       "frame": {
-        "x": 78.8,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 468,
+        "y": 84,
+        "width": 504,
+        "height": 288,
+        "heightNow": 288
       },
       "head": {
-        "x": 92.8,
-        "y": 256,
-        "width": 192.8,
+        "x": 492,
+        "y": 94,
+        "width": 246,
         "height": 28,
-        "text": "folder routes · 2 inside"
+        "text": "folder api · 2 URLs · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-fastapi-desk",
-          "x": 30,
-          "y": 30,
+          "x": 471.6,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "python-app:backend",
           "text": "backend",
-          "x": 236.2,
-          "y": 30,
+          "x": 677.8,
+          "y": 24,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "python-folder:backend/app",
           "text": "app",
-          "x": 348.8,
-          "y": 30,
+          "x": 790.4,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "python-folder:backend/app/api",
           "text": "api",
-          "x": 454.8,
-          "y": 30,
+          "x": 896.4,
+          "y": 24,
           "width": 72,
-          "height": 34
-        },
-        {
-          "name": "python-folder:backend/app/api/routes",
-          "text": "routes",
-          "x": 560.8,
-          "y": 30,
-          "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M605.2 64C605.2 87 339.6 87 339.6 110L339.6 180C339.6 207 189.2 207 189.2 234L189.2 250L189.2 256",
+      "contains": "M932.4 58V84",
       "boxes": [
         {
-          "part": "python-file:backend/app/api/main.py",
+          "part": "python-file:backend/app/main.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 150.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "app/main.py",
+          "text": "2 URLs in 2 files"
         },
         {
-          "part": "js-app:frontend",
-          "band": "uses-level",
+          "part": "python-file:backend/app/api/main.py",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 356.6,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 504,
+          "y": 129,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "main.py",
+          "text": "2 URLs in 2 files"
+        },
+        {
+          "part": "python-folder:backend/app/api/routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 504,
+          "y": 192,
+          "width": 432,
+          "height": 156,
+          "look": "frame",
+          "name": "routes/"
         },
         {
           "part": "python-file:backend/app/api/routes/agents.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 118.8,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 540,
+          "y": 237,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "agents.py",
+          "text": "GET /api/v1/agents/"
         },
         {
           "part": "python-file:backend/app/api/routes/tickets.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 356.8,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 540,
+          "y": 273,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "tickets.py",
+          "text": "GET /api/v1/tickets/{ticket_id}",
+          "aside": "Opens, reads and closes the tickets."
         },
         {
           "part": "python-file:backend/app/crud.py",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 43.7,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "python-file:backend/app/models.py",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 249.7,
-          "y": 504,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 1080,
+          "y": 81,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "app/crud.py",
+          "text": "reads ticket"
         },
         {
           "part": "python-folder:backend/app/core",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 463.9,
-          "y": 504,
-          "width": 172,
+          "row": 0,
+          "x": 1080,
+          "y": 144,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "app/core/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "python-file:backend/app/core/db.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 189,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "db.py",
+          "text": "asks the database"
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 768,
+          "y": 432,
+          "width": 180,
           "height": 54
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 984,
+          "y": 432,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 2 tables\nticket · read",
+          "aside": "ticket · read · through app/crud.py"
         }
       ],
       "lines": [
@@ -1246,108 +1288,557 @@
           "from": "js-app:frontend",
           "to": "python-file:backend/app/api/routes/tickets.py",
           "removed": false,
-          "path": "M442.8 172C442.8 203 454.2 203 454.2 234L454.2 250L454.2 248L454.2 292C454.2 297.5 497.6 297.5 497.6 303",
+          "path": "M852 432L852 334",
           "arrow": {
-            "x": 497.6,
-            "y": 310,
-            "direction": "down"
+            "x": 852,
+            "y": 327,
+            "direction": "up"
+          },
+          "word": {
+            "text": "requests",
+            "x": 860,
+            "y": 389
           }
+        },
+        {
+          "from": "js-app:frontend",
+          "to": "python-folder:backend/app/api/routes",
+          "removed": false,
+          "path": "M840 432L840 355",
+          "arrow": {
+            "x": 840,
+            "y": 348,
+            "direction": "up"
+          },
+          "quiet": true
         },
         {
           "from": "python-file:backend/app/api/main.py",
           "to": "python-file:backend/app/api/routes/agents.py",
           "removed": false,
-          "path": "M203.9 172C203.9 203 302.6 203 302.6 234L302.6 250L302.6 248L302.6 292C302.6 297.5 220.8 297.5 220.8 303",
+          "path": "M516 159L516 244Q516 252 524 252L533 252",
           "arrow": {
-            "x": 220.8,
-            "y": 310,
-            "direction": "down"
+            "x": 540,
+            "y": 252,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 524,
+            "y": 185
           }
         },
         {
           "from": "python-file:backend/app/api/main.py",
           "to": "python-file:backend/app/api/routes/tickets.py",
           "removed": false,
-          "path": "M269.3 172C269.3 203 394.4 203 394.4 234L394.4 250L394.4 248L394.4 292C394.4 297.5 420 297.5 420 303",
+          "path": "M924 159L924 280Q924 288 916 288L907 288",
           "arrow": {
-            "x": 420,
-            "y": 310,
-            "direction": "down"
+            "x": 900,
+            "y": 288,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 932,
+            "y": 185
           }
+        },
+        {
+          "from": "python-file:backend/app/api/main.py",
+          "to": "python-folder:backend/app/api/routes",
+          "removed": false,
+          "path": "M720 159L720 185",
+          "arrow": {
+            "x": 720,
+            "y": 192,
+            "direction": "down"
+          },
+          "quiet": true
         },
         {
           "from": "python-file:backend/app/api/routes/agents.py",
           "to": "python-file:backend/app/crud.py",
           "removed": false,
-          "path": "M182 406L182 426L182 442C182 469.5 97 469.5 97 497",
+          "path": "M900 252L988 252Q996 252 996 244L996 104Q996 96 1004 96L1073 96",
           "arrow": {
-            "x": 97,
-            "y": 504,
-            "direction": "down"
+            "x": 1080,
+            "y": 96,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 981,
+            "y": 269
           }
         },
         {
           "from": "python-file:backend/app/api/routes/agents.py",
           "to": "python-file:backend/app/models.py",
           "removed": false,
-          "path": "M259.6 406L259.6 426L259.6 442C259.6 469.5 305.6 469.5 305.6 497",
+          "path": "",
           "arrow": {
-            "x": 305.6,
-            "y": 504,
+            "x": 0,
+            "y": 0,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/app/api/routes/tickets.py",
+          "to": "python-file:backend/app/core/db.py",
+          "removed": false,
+          "path": "M900 300L1120 300Q1128 300 1128 292L1128 226",
+          "arrow": {
+            "x": 1128,
+            "y": 219,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1083,
+            "y": 291
           }
         },
         {
           "from": "python-file:backend/app/api/routes/tickets.py",
           "to": "python-file:backend/app/crud.py",
           "removed": false,
-          "path": "M407.1 406L407.1 426L407.1 442C407.1 469.5 162.4 469.5 162.4 497",
+          "path": "M900 312L1048 312Q1056 312 1056 304L1056 104Q1056 96 1064 96L1073 96",
           "arrow": {
-            "x": 162.4,
-            "y": 504,
-            "direction": "down"
+            "x": 1080,
+            "y": 96,
+            "direction": "right"
           }
         },
         {
           "from": "python-file:backend/app/api/routes/tickets.py",
           "to": "python-file:backend/app/models.py",
           "removed": false,
-          "path": "M458.8 406L458.8 426L458.8 442C458.8 469.5 374 469.5 374 497",
+          "path": "",
           "arrow": {
-            "x": 374,
-            "y": 504,
+            "x": 0,
+            "y": 0,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/app/crud.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1404 96L1420 96Q1428 96 1428 104L1428 436Q1428 444 1420 444L1195 444",
+          "arrow": {
+            "x": 1188,
+            "y": 444,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1383,
+            "y": 274
+          }
+        },
+        {
+          "from": "python-file:backend/app/main.py",
+          "to": "python-file:backend/app/api/main.py",
+          "removed": false,
+          "path": "M360 144L497 144",
+          "arrow": {
+            "x": 504,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 417,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-folder:backend/app/api/routes",
+          "to": "python-file:backend/app/core/db.py",
+          "removed": false,
+          "path": "M936 324L1132 324Q1140 324 1140 316L1140 226",
+          "arrow": {
+            "x": 1140,
+            "y": 219,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:backend/app/api/routes",
+          "to": "python-file:backend/app/crud.py",
+          "removed": false,
+          "path": "M936 228L1036 228Q1044 228 1044 220L1044 104Q1044 96 1052 96L1073 96",
+          "arrow": {
+            "x": 1080,
+            "y": 96,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:backend/app/api/routes",
+          "to": "python-file:backend/app/models.py",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "python-file:backend/app/main.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "python-folder:backend/app/api/routes",
+      "width": 1380,
+      "height": 448,
+      "rowCount": 2,
+      "frame": {
+        "x": 492,
+        "y": 84,
+        "width": 432,
+        "height": 168,
+        "heightNow": 168
+      },
+      "head": {
+        "x": 516,
+        "y": 94,
+        "width": 269,
+        "height": 28,
+        "text": "folder routes · 2 URLs · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-fastapi-desk",
+          "x": 398.2,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "python-app:backend",
+          "text": "backend",
+          "x": 604.4,
+          "y": 24,
+          "width": 78.6,
+          "height": 34
+        },
+        {
+          "name": "python-folder:backend/app",
+          "text": "app",
+          "x": 717,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:backend/app/api",
+          "text": "api",
+          "x": 823,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:backend/app/api/routes",
+          "text": "routes",
+          "x": 929,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M973.4 58V70H900V84",
+      "boxes": [
+        {
+          "part": "python-file:backend/app/api/main.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "app/api/main.py",
+          "text": "2 URLs in 2 files"
+        },
+        {
+          "part": "python-file:backend/app/api/routes/agents.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "agents.py",
+          "text": "GET /api/v1/agents/"
+        },
+        {
+          "part": "python-file:backend/app/api/routes/tickets.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 165,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "tickets.py",
+          "text": "GET /api/v1/tickets/{ticket_id}",
+          "aside": "Opens, reads and closes the tickets."
+        },
+        {
+          "part": "python-file:backend/app/crud.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1032,
+          "y": 81,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "app/crud.py",
+          "text": "reads ticket"
+        },
+        {
+          "part": "python-folder:backend/app/core",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1032,
+          "y": 144,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "app/core/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "python-file:backend/app/core/db.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1068,
+          "y": 189,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "db.py",
+          "text": "asks the database"
+        },
+        {
+          "part": "js-app:frontend",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 312,
+          "width": 180,
+          "height": 54
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 948,
+          "y": 312,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 2 tables\nticket · read",
+          "aside": "ticket · read · through app/crud.py"
+        }
+      ],
+      "lines": [
+        {
+          "from": "js-app:frontend",
+          "to": "python-file:backend/app/api/routes/tickets.py",
+          "removed": false,
+          "path": "M816 312L816 226",
+          "arrow": {
+            "x": 816,
+            "y": 219,
+            "direction": "up"
+          },
+          "word": {
+            "text": "requests",
+            "x": 824,
+            "y": 269
+          }
+        },
+        {
+          "from": "python-file:backend/app/api/main.py",
+          "to": "python-file:backend/app/api/routes/agents.py",
+          "removed": false,
+          "path": "M384 144L521 144",
+          "arrow": {
+            "x": 528,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 441,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-file:backend/app/api/main.py",
+          "to": "python-file:backend/app/api/routes/tickets.py",
+          "removed": false,
+          "path": "M372 159L372 172Q372 180 380 180L521 180",
+          "arrow": {
+            "x": 528,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:backend/app/api/routes/agents.py",
+          "to": "python-file:backend/app/crud.py",
+          "removed": false,
+          "path": "M888 144L940 144Q948 144 948 136L948 104Q948 96 956 96L1025 96",
+          "arrow": {
+            "x": 1032,
+            "y": 96,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 975,
+            "y": 87
+          }
+        },
+        {
+          "from": "python-file:backend/app/api/routes/agents.py",
+          "to": "python-file:backend/app/models.py",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/app/api/routes/tickets.py",
+          "to": "python-file:backend/app/core/db.py",
+          "removed": false,
+          "path": "M888 204L1061 204",
+          "arrow": {
+            "x": 1068,
+            "y": 204,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 951,
+            "y": 221
           }
         },
         {
           "from": "python-file:backend/app/api/routes/tickets.py",
-          "to": "python-folder:backend/app/core",
+          "to": "python-file:backend/app/crud.py",
           "removed": false,
-          "path": "M510.5 406L510.5 426L510.5 442C510.5 469.5 549.9 469.5 549.9 497",
+          "path": "M888 180L940 180Q948 180 948 172L948 104Q948 96 956 96L1025 96",
           "arrow": {
-            "x": 549.9,
-            "y": 504,
+            "x": 1032,
+            "y": 96,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:backend/app/api/routes/tickets.py",
+          "to": "python-file:backend/app/models.py",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:backend/app/crud.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1044 111L1044 116Q1044 120 1040 120L1016 120Q1008 120 1008 128L1008 305",
+          "arrow": {
+            "x": 1008,
+            "y": 312,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 963,
+            "y": 244
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:backend/app/api/main.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "python-folder:backend/app/core",
-      "width": 558,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1137,
+      "height": 468,
+      "rowCount": 2,
       "frame": {
-        "x": 122.8,
-        "y": 242,
-        "width": 312.4,
-        "height": 342,
-        "heightNow": 342
+        "x": 672,
+        "y": 84,
+        "width": 408,
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
-        "x": 136.8,
-        "y": 256,
-        "width": 178.4,
+        "x": 696,
+        "y": 94,
+        "width": 187,
         "height": 28,
         "text": "folder core · 2 inside"
       },
@@ -1355,103 +1846,147 @@
         {
           "name": null,
           "text": "python-fastapi-desk",
-          "x": 30,
-          "y": 30,
+          "x": 627,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "python-app:backend",
           "text": "backend",
-          "x": 236.2,
-          "y": 30,
+          "x": 833.2,
+          "y": 24,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "python-folder:backend/app",
           "text": "app",
-          "x": 348.8,
-          "y": 30,
+          "x": 945.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "python-folder:backend/app/core",
           "text": "core",
-          "x": 454.8,
-          "y": 30,
+          "x": 1051.8,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M491.4 64C491.4 87 279 87 279 110L279 180C279 207 226 207 226 234L226 250L226 256",
+      "contains": "M1088.4 58V70H1056V84",
       "boxes": [
         {
           "part": "python-file:backend/app/main.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 90,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "app/main.py",
+          "text": "2 URLs in 2 files"
         },
         {
           "part": "python-folder:backend/app/api",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 296,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 192,
+          "width": 480,
+          "height": 96,
+          "look": "frame",
+          "name": "app/api/",
+          "text": "1 of 3 use it"
         },
         {
-          "part": "python-file:backend/app/core/db.py",
-          "band": "code",
+          "part": "python-file:backend/app/api/routes/tickets.py",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 177,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 237,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "routes/tickets.py",
+          "text": "GET /api/v1/tickets/{ticket_id}"
         },
         {
           "part": "python-file:backend/app/core/config.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 177,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 708,
+          "y": 129,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "config.py",
+          "text": "2 files use it",
+          "aside": "The settings of the desk, from the environment."
+        },
+        {
+          "part": "python-file:backend/app/core/db.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 708,
+          "y": 213,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "db.py",
+          "text": "asks the database"
         },
         {
           "part": "database:postgresql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 178.8,
-          "y": 654,
-          "width": 200.4,
-          "height": 54
+          "row": 1,
+          "x": 768,
+          "y": 348,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `backend/app/core/config.py`"
         }
       ],
       "lines": [
         {
+          "from": "python-file:backend/app/api/routes/tickets.py",
+          "to": "python-file:backend/app/core/db.py",
+          "removed": false,
+          "path": "M528 252L716 252Q720 252 720 248L720 250",
+          "arrow": {
+            "x": 720,
+            "y": 243,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 609,
+            "y": 243
+          }
+        },
+        {
           "from": "python-file:backend/app/core/db.py",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M240.2 406C240.2 429 160 429 160 452L160 564L160 576L160 592C160 619.5 279 619.5 279 647",
+          "path": "M876 243L876 341",
           "arrow": {
-            "x": 279,
-            "y": 654,
+            "x": 876,
+            "y": 348,
             "direction": "down"
           }
         },
@@ -1459,36 +1994,38 @@
           "from": "python-file:backend/app/core/db.py",
           "to": "python-file:backend/app/core/config.py",
           "removed": false,
-          "path": "M317.8 406L317.8 453",
+          "path": "M876 213L876 190",
           "arrow": {
-            "x": 317.8,
-            "y": 460,
-            "direction": "down"
+            "x": 876,
+            "y": 183,
+            "direction": "up"
           }
         },
         {
           "from": "python-file:backend/app/main.py",
           "to": "python-file:backend/app/core/config.py",
           "removed": false,
-          "path": "M176 172C176 203 330.6 203 330.6 234L330.6 250L330.6 248L330.6 292C330.6 297 160 297 160 302L160 414C160 433.5 240.2 433.5 240.2 453",
+          "path": "M564 144L701 144",
           "arrow": {
-            "x": 240.2,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "python-folder:backend/app/api",
-          "to": "python-file:backend/app/core/db.py",
-          "removed": false,
-          "path": "M382 172C382 203 333.8 203 333.8 234L333.8 250L333.8 248L333.8 292C333.8 297.5 279 297.5 279 303",
-          "arrow": {
-            "x": 279,
-            "y": 310,
-            "direction": "down"
+            "x": 708,
+            "y": 144,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

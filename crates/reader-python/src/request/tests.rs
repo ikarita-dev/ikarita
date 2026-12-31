@@ -11,6 +11,7 @@ mod django_guards;
 mod django_tags;
 mod django_views;
 mod limits;
+mod names;
 mod orm;
 mod print;
 mod unread;

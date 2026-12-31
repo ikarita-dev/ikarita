@@ -762,8 +762,12 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "python-file:backend/app/crud.py",
+            "part": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "used-by-direct"
           },
           {
             "part": "python-file:backend/app/main.py",
@@ -774,7 +778,7 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "python-folder:backend/app/api",
+            "part": "python-folder:backend/app/api/routes",
             "mark": "used-by-indirect"
           },
           {
@@ -785,8 +789,18 @@
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api",
+            "to": "python-folder:backend/app/api/routes",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
           },
           {
             "from": "python-file:backend/app/crud.py",
@@ -795,7 +809,7 @@
           },
           {
             "from": "python-file:backend/app/main.py",
-            "to": "python-folder:backend/app/api",
+            "to": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
           },
           {
@@ -809,17 +823,22 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
             "mark": "used-by-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/models.py",
             "mark": "used-by-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-folder:backend/app/core",
             "mark": "used-by-indirect"
           },
@@ -846,7 +865,7 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "python-folder:backend/app/api",
+            "part": "python-folder:backend/app/api/routes",
             "mark": "uses-direct"
           },
           {
@@ -861,6 +880,16 @@
             "mark": "uses-direct"
           },
           {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "python-file:backend/app/crud.py",
             "to": "python-file:backend/app/models.py",
             "mark": "uses-indirect"
@@ -871,17 +900,93 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
             "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/models.py",
             "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-folder:backend/app/core",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/core",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/api/main.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:backend/app/api/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:backend/app/core",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "python-file:backend/app/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-folder:backend/app/core",
             "mark": "uses-indirect"
           },
@@ -897,10 +1002,14 @@
         "boxes": [
           {
             "part": "database:postgresql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
             "part": "js-app:frontend",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
           },
           {
@@ -912,15 +1021,25 @@
             "mark": "uses-direct"
           },
           {
-            "part": "python-folder:backend/app/api",
+            "part": "python-folder:backend/app/api/routes",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api",
+            "to": "python-folder:backend/app/api/routes",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           },
           {
             "from": "python-file:backend/app/crud.py",
@@ -929,7 +1048,7 @@
           },
           {
             "from": "python-file:backend/app/main.py",
-            "to": "python-folder:backend/app/api",
+            "to": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
           },
           {
@@ -939,6 +1058,11 @@
           },
           {
             "from": "python-folder:backend/app/api",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
             "mark": "used-by-direct"
           }
@@ -952,6 +1076,10 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "uses-direct"
+          },
+          {
             "part": "python-file:backend/app/crud.py",
             "mark": "uses-indirect"
           },
@@ -960,8 +1088,8 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "python-folder:backend/app/api",
-            "mark": "uses-direct"
+            "part": "python-folder:backend/app/api/routes",
+            "mark": "uses-indirect"
           },
           {
             "part": "python-folder:backend/app/core",
@@ -970,9 +1098,24 @@
         ],
         "lines": [
           {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "python-file:backend/app/crud.py",
             "to": "python-file:backend/app/models.py",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "uses-direct"
           },
           {
             "from": "python-file:backend/app/main.py",
@@ -990,17 +1133,17 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
             "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/models.py",
             "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-folder:backend/app/core",
             "mark": "uses-indirect"
           },
@@ -1023,6 +1166,10 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "python-file:backend/app/crud.py",
             "mark": "used-by-direct"
           },
@@ -1031,14 +1178,19 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "python-folder:backend/app/api",
+            "part": "python-folder:backend/app/api/routes",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
             "mark": "used-by-indirect"
           },
           {
@@ -1048,7 +1200,7 @@
           },
           {
             "from": "python-file:backend/app/main.py",
-            "to": "python-folder:backend/app/api",
+            "to": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
           },
           {
@@ -1058,11 +1210,16 @@
           },
           {
             "from": "python-folder:backend/app/api",
+            "to": "python-file:backend/app/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
             "mark": "used-by-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/models.py",
             "mark": "used-by-direct"
           }
@@ -1087,7 +1244,22 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-file:backend/app/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app",
             "to": "database:postgresql",
             "mark": "uses-direct"
           },
@@ -1133,9 +1305,24 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "python-file:backend/app/crud.py",
             "to": "python-file:backend/app/models.py",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-direct"
           },
           {
             "from": "python-file:backend/app/main.py",
@@ -1163,6 +1350,106 @@
             "mark": "uses-direct"
           },
           {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-folder:backend/app/core",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app/core",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:backend/app/api/routes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:backend/app/core",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "python-file:backend/app/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-folder:backend/app/core",
+            "mark": "uses-direct"
+          },
+          {
             "from": "python-folder:backend/app/core",
             "to": "database:postgresql",
             "mark": "uses-indirect"
@@ -1181,23 +1468,32 @@
             "mark": "used-by-indirect"
           },
           {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "python-file:backend/app/main.py",
             "mark": "used-by-direct"
           },
           {
-            "part": "python-folder:backend/app/api",
+            "part": "python-folder:backend/app/api/routes",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
             "mark": "used-by-indirect"
           },
           {
             "from": "python-file:backend/app/main.py",
-            "to": "python-folder:backend/app/api",
+            "to": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
           },
           {
@@ -1207,6 +1503,11 @@
           },
           {
             "from": "python-folder:backend/app/api",
+            "to": "python-folder:backend/app/core",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-folder:backend/app/core",
             "mark": "used-by-direct"
           },
@@ -1228,102 +1529,7 @@
     "open": "python-folder:backend/app/api",
     "selected": [
       {
-        "part": "js-app:frontend",
-        "boxes": [
-          {
-            "part": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/api/routes",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-folder:backend/app/core",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api/routes",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-folder:backend/app/core",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "python-file:backend/app/api/main.py",
-        "boxes": [
-          {
-            "part": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/main.py",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/api/routes",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-folder:backend/app/core",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "python-file:backend/app/api/main.py",
-            "to": "python-folder:backend/app/api/routes",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-file:backend/app/main.py",
-            "to": "python-file:backend/app/api/main.py",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-folder:backend/app/core",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "python-file:backend/app/crud.py",
+        "part": "database:postgresql",
         "boxes": [
           {
             "part": "js-app:frontend",
@@ -1334,24 +1540,389 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "python-file:backend/app/main.py",
+            "part": "python-file:backend/app/api/routes/agents.py",
             "mark": "used-by-indirect"
           },
           {
-            "part": "python-folder:backend/app/api/routes",
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/api/routes/tickets.py",
             "mark": "used-by-indirect"
           },
           {
             "from": "python-file:backend/app/api/main.py",
-            "to": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/api/routes/agents.py",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "js-app:frontend",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "js-app:frontend",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/api/main.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/agents.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/agents.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-folder:backend/app/api/routes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/api/routes/agents.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/agents.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/api/routes/tickets.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/core/db.py",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/main.py",
+            "to": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/crud.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/agents.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/main.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/agents.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           },
           {
             "from": "python-file:backend/app/main.py",
@@ -1369,94 +1940,65 @@
         "part": "python-file:backend/app/main.py",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "python-file:backend/app/api/main.py",
             "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/agents.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
           },
           {
             "part": "python-file:backend/app/crud.py",
             "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/api/routes",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/core",
-            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
             "from": "python-file:backend/app/api/main.py",
-            "to": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/api/routes/agents.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
             "mark": "uses-indirect"
           },
           {
             "from": "python-file:backend/app/main.py",
             "to": "python-file:backend/app/api/main.py",
             "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-folder:backend/app/core",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "python-file:backend/app/models.py",
-        "boxes": [
-          {
-            "part": "js-app:frontend",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/api/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/api/routes",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api/routes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/main.py",
-            "to": "python-folder:backend/app/api/routes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/main.py",
-            "to": "python-file:backend/app/api/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/models.py",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -1464,8 +2006,16 @@
         "part": "python-folder:backend/app/api",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:frontend",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
           },
           {
             "part": "python-file:backend/app/crud.py",
@@ -1474,21 +2024,38 @@
           {
             "part": "python-file:backend/app/main.py",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-folder:backend/app/core",
-            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:frontend",
             "to": "python-folder:backend/app/api/routes",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
           },
           {
             "from": "python-file:backend/app/main.py",
@@ -1497,17 +2064,12 @@
           },
           {
             "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-folder:backend/app/core",
             "mark": "uses-direct"
           }
         ]
@@ -1516,12 +2078,20 @@
         "part": "python-folder:backend/app/api/routes",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:frontend",
             "mark": "used-by-direct"
           },
           {
             "part": "python-file:backend/app/api/main.py",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
           },
           {
             "part": "python-file:backend/app/crud.py",
@@ -1530,20 +2100,27 @@
           {
             "part": "python-file:backend/app/main.py",
             "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-folder:backend/app/core",
-            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "js-app:frontend",
             "to": "python-folder:backend/app/api/routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/agents.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
             "mark": "used-by-direct"
           },
           {
@@ -1552,67 +2129,39 @@
             "mark": "used-by-direct"
           },
           {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "python-file:backend/app/main.py",
             "to": "python-file:backend/app/api/main.py",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:backend/app/api/routes",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
           },
           {
             "from": "python-folder:backend/app/api/routes",
             "to": "python-file:backend/app/crud.py",
             "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-folder:backend/app/core",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "python-folder:backend/app/core",
-        "boxes": [
-          {
-            "part": "js-app:frontend",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/api/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/api/routes",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:frontend",
-            "to": "python-folder:backend/app/api/routes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/main.py",
-            "to": "python-folder:backend/app/api/routes",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/main.py",
-            "to": "python-file:backend/app/api/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api/routes",
-            "to": "python-folder:backend/app/core",
-            "mark": "used-by-direct"
           }
         ]
       }
@@ -1622,22 +2171,79 @@
     "open": "python-folder:backend/app/api/routes",
     "selected": [
       {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/agents.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/crud.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/agents.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/agents.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/crud.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
         "part": "js-app:frontend",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "part": "python-file:backend/app/api/routes/tickets.py",
             "mark": "uses-direct"
           },
           {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/core",
             "mark": "uses-indirect"
           }
         ],
@@ -1649,17 +2255,17 @@
           },
           {
             "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
             "to": "python-file:backend/app/crud.py",
             "mark": "uses-indirect"
           },
           {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-folder:backend/app/core",
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
             "mark": "uses-indirect"
           }
         ]
@@ -1668,6 +2274,10 @@
         "part": "python-file:backend/app/api/main.py",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "python-file:backend/app/api/routes/agents.py",
             "mark": "uses-direct"
           },
@@ -1676,15 +2286,11 @@
             "mark": "uses-direct"
           },
           {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "python-file:backend/app/crud.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-folder:backend/app/core",
             "mark": "uses-indirect"
           }
         ],
@@ -1705,8 +2311,8 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "python-file:backend/app/api/routes/agents.py",
-            "to": "python-file:backend/app/models.py",
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
             "mark": "uses-indirect"
           },
           {
@@ -1715,13 +2321,8 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-folder:backend/app/core",
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
             "mark": "uses-indirect"
           }
         ]
@@ -1730,15 +2331,15 @@
         "part": "python-file:backend/app/api/routes/agents.py",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "python-file:backend/app/api/main.py",
             "mark": "used-by-direct"
           },
           {
             "part": "python-file:backend/app/crud.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
             "mark": "uses-direct"
           }
         ],
@@ -1754,9 +2355,9 @@
             "mark": "uses-direct"
           },
           {
-            "from": "python-file:backend/app/api/routes/agents.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -1764,6 +2365,10 @@
         "part": "python-file:backend/app/api/routes/tickets.py",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:frontend",
             "mark": "used-by-direct"
           },
@@ -1772,15 +2377,11 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
             "part": "python-file:backend/app/crud.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-folder:backend/app/core",
             "mark": "uses-direct"
           }
         ],
@@ -1797,18 +2398,52 @@
           },
           {
             "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
             "to": "python-file:backend/app/crud.py",
             "mark": "uses-direct"
           },
           {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/core/db.py",
+        "boxes": [
+          {
+            "part": "js-app:frontend",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/main.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "js-app:frontend",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:backend/app/api/main.py",
+            "to": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
           },
           {
             "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-folder:backend/app/core",
-            "mark": "uses-direct"
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1816,6 +2451,10 @@
         "part": "python-file:backend/app/crud.py",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "js-app:frontend",
             "mark": "used-by-indirect"
           },
@@ -1857,54 +2496,11 @@
             "from": "python-file:backend/app/api/routes/tickets.py",
             "to": "python-file:backend/app/crud.py",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "python-file:backend/app/models.py",
-        "boxes": [
-          {
-            "part": "js-app:frontend",
-            "mark": "used-by-indirect"
           },
           {
-            "part": "python-file:backend/app/api/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/api/routes/agents.py",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "python-file:backend/app/api/routes/tickets.py",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:frontend",
-            "to": "python-file:backend/app/api/routes/tickets.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/main.py",
-            "to": "python-file:backend/app/api/routes/agents.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/main.py",
-            "to": "python-file:backend/app/api/routes/tickets.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/routes/agents.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "used-by-direct"
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1912,6 +2508,10 @@
         "part": "python-folder:backend/app/api/routes",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "js-app:frontend",
             "mark": "used-by-direct"
           },
@@ -1920,15 +2520,11 @@
             "mark": "used-by-direct"
           },
           {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          },
+          {
             "part": "python-file:backend/app/crud.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "python-folder:backend/app/core",
             "mark": "uses-direct"
           }
         ],
@@ -1954,8 +2550,8 @@
             "mark": "uses-direct"
           },
           {
-            "from": "python-file:backend/app/api/routes/agents.py",
-            "to": "python-file:backend/app/models.py",
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
             "mark": "uses-direct"
           },
           {
@@ -1964,48 +2560,9 @@
             "mark": "uses-direct"
           },
           {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-file:backend/app/models.py",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-folder:backend/app/core",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "python-folder:backend/app/core",
-        "boxes": [
-          {
-            "part": "js-app:frontend",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/api/main.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "python-file:backend/app/api/routes/tickets.py",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "js-app:frontend",
-            "to": "python-file:backend/app/api/routes/tickets.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/main.py",
-            "to": "python-file:backend/app/api/routes/tickets.py",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "python-file:backend/app/api/routes/tickets.py",
-            "to": "python-folder:backend/app/core",
-            "mark": "used-by-direct"
+            "from": "python-file:backend/app/crud.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
           }
         ]
       }
@@ -2018,24 +2575,58 @@
         "part": "database:postgresql",
         "boxes": [
           {
-            "part": "python-file:backend/app/core/db.py",
-            "mark": "used-by-direct"
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
           },
           {
-            "part": "python-folder:backend/app/api",
-            "mark": "used-by-indirect"
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "python-file:backend/app/core/db.py",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:backend/app/api/routes/tickets.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
           },
           {
-            "from": "python-folder:backend/app/api",
+            "part": "python-file:backend/app/core/config.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:backend/app/core/db.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
             "to": "python-file:backend/app/core/db.py",
-            "mark": "used-by-indirect"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:backend/app/core/db.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:backend/app/core/db.py",
+            "to": "python-file:backend/app/core/config.py",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -2043,19 +2634,24 @@
         "part": "python-file:backend/app/core/config.py",
         "boxes": [
           {
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "python-file:backend/app/core/db.py",
             "mark": "used-by-direct"
           },
           {
             "part": "python-file:backend/app/main.py",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "python-folder:backend/app/api",
-            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "python-file:backend/app/core/db.py",
             "to": "python-file:backend/app/core/config.py",
@@ -2065,11 +2661,6 @@
             "from": "python-file:backend/app/main.py",
             "to": "python-file:backend/app/core/config.py",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api",
-            "to": "python-file:backend/app/core/db.py",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -2081,15 +2672,20 @@
             "mark": "uses-direct"
           },
           {
-            "part": "python-file:backend/app/core/config.py",
-            "mark": "uses-direct"
+            "part": "python-file:backend/app/api/routes/tickets.py",
+            "mark": "used-by-direct"
           },
           {
-            "part": "python-folder:backend/app/api",
-            "mark": "used-by-direct"
+            "part": "python-file:backend/app/core/config.py",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-direct"
+          },
           {
             "from": "python-file:backend/app/core/db.py",
             "to": "database:postgresql",
@@ -2099,11 +2695,6 @@
             "from": "python-file:backend/app/core/db.py",
             "to": "python-file:backend/app/core/config.py",
             "mark": "uses-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api",
-            "to": "python-file:backend/app/core/db.py",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -2124,40 +2715,6 @@
         ]
       },
       {
-        "part": "python-folder:backend/app/api",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/core/config.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "python-file:backend/app/core/db.py",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "python-file:backend/app/core/db.py",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-file:backend/app/core/db.py",
-            "to": "python-file:backend/app/core/config.py",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "python-folder:backend/app/api",
-            "to": "python-file:backend/app/core/db.py",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
         "part": "python-folder:backend/app/core",
         "boxes": [
           {
@@ -2165,15 +2722,20 @@
             "mark": "uses-direct"
           },
           {
-            "part": "python-file:backend/app/main.py",
+            "part": "python-file:backend/app/api/routes/tickets.py",
             "mark": "used-by-direct"
           },
           {
-            "part": "python-folder:backend/app/api",
+            "part": "python-file:backend/app/main.py",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "python-file:backend/app/api/routes/tickets.py",
+            "to": "python-file:backend/app/core/db.py",
+            "mark": "used-by-direct"
+          },
           {
             "from": "python-file:backend/app/core/db.py",
             "to": "database:postgresql",
@@ -2182,11 +2744,6 @@
           {
             "from": "python-file:backend/app/main.py",
             "to": "python-file:backend/app/core/config.py",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "python-folder:backend/app/api",
-            "to": "python-file:backend/app/core/db.py",
             "mark": "used-by-direct"
           }
         ]

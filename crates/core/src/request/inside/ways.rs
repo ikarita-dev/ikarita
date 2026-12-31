@@ -247,12 +247,20 @@ impl Files<'_> {
         found.any(|found| found.fact == FactKind::RunsRoute) || self.answers(own.from, own.to)
     }
 
+    /// True for a file outside that this folder runs: it is after the folder,
+    /// also when a view of its addresses is here.
+    pub(super) fn is_run_here(&self, at: usize) -> bool {
+        let mut own = self.own.iter();
+        self.is_python() && !self.is_way_in(at) && own.any(|&own| self.answers(own, at))
+    }
+
     /// The files outside that join the routes of this folder.
     pub(super) fn ways_in(&self) -> BTreeSet<usize> {
         let own: BTreeSet<&str> = self.own.iter().filter_map(|&at| self.file(at)).collect();
         let ways = self.ways().iter();
         let ways = ways.filter(|(_, answers)| answers.keys().any(|path| own.contains(&**path)));
         ways.filter_map(|(path, _)| self.at(path))
+            .filter(|&at| !self.is_run_here(at))
             .filter(|at| !self.own.contains(at) && self.index.chains[*at].contains(&self.app))
             .collect()
     }

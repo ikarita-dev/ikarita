@@ -114,20 +114,20 @@
     },
     {
       "open": "js-folder:assets",
-      "width": 430,
-      "height": 328,
-      "rowCount": 3,
+      "width": 432,
+      "height": 216,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 370,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 236,
+        "x": 108,
+        "y": 94,
+        "width": 246,
         "height": 28,
         "text": "browser code assets · 1 inside"
       },
@@ -135,35 +135,50 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 71.4,
-          "y": 30,
+          "x": 102.4,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "js-folder:assets",
           "text": "assets",
-          "x": 269.8,
-          "y": 30,
+          "x": 300.8,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M314.2 64C314.2 95 162 95 162 126L162 142L162 148",
+      "contains": "M345.2 58V84",
       "boxes": [
         {
           "part": "js-file:assets/cart.js",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 113,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "cart.js"
         }
       ],
-      "lines": []
+      "lines": [],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "python-app:.",
@@ -492,162 +507,288 @@
     },
     {
       "open": "python-folder:config",
-      "width": 582,
-      "height": 630,
-      "rowCount": 5,
+      "width": 972,
+      "height": 480,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 456,
+        "height": 372,
+        "heightNow": 372
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 192.8,
+        "x": 108,
+        "y": 94,
+        "width": 261,
         "height": 28,
-        "text": "folder config · 3 inside"
+        "text": "folder config · 1 URL · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 147.4,
-          "y": 30,
+          "x": 168.4,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:config",
           "text": "config",
-          "x": 345.8,
-          "y": 30,
+          "x": 366.8,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M390.2 64C390.2 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M411.2 58V84",
       "boxes": [
         {
-          "part": "python-folder:config/settings",
+          "part": "python-file:config/urls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 189,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "/admin/* · 3 URLs in 2 files"
         },
         {
           "part": "python-file:config/middleware.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 165,
+          "width": 384,
+          "height": 54,
+          "look": "small",
+          "name": "middleware.py",
+          "text": "1 file uses it",
+          "aside": "Puts the seller of the address on each request."
         },
         {
-          "part": "python-file:config/urls.py",
+          "part": "python-folder:config/settings",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 252,
+          "width": 384,
+          "height": 180,
+          "look": "frame",
+          "name": "settings/"
+        },
+        {
+          "part": "python-file:config/settings/base.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 297,
+          "width": 312,
+          "height": 54,
+          "look": "small",
+          "name": "base.py",
+          "text": "uses 2 files",
+          "aside": "The settings that each environment shares."
+        },
+        {
+          "part": "python-file:config/settings/dev.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 381,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "dev.py",
+          "text": "uses base.py"
         },
         {
           "part": "python-folder:docs",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 102,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 648,
+          "y": 84,
+          "width": 300,
+          "height": 96,
+          "look": "frame",
+          "name": "docs/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "python-file:docs/urls.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 684,
+          "y": 129,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "uses views.py"
         },
         {
           "part": "python-folder:orders",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 648,
+          "y": 204,
+          "width": 300,
+          "height": 96,
+          "look": "frame",
+          "name": "orders/",
+          "text": "1 of 9 used here"
+        },
+        {
+          "part": "python-file:orders/urls.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 684,
+          "y": 249,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "2 URLs in 1 file"
         }
       ],
       "lines": [
         {
-          "from": "python-file:config/urls.py",
-          "to": "python-folder:docs",
+          "from": "python-file:config/settings/base.py",
+          "to": "python-file:config/middleware.py",
           "removed": false,
-          "path": "M371.2 448L371.2 468L371.2 484C371.2 511.5 188 511.5 188 539",
+          "path": "M468 312L484 312Q492 312 492 304L492 226",
           "arrow": {
-            "x": 188,
-            "y": 546,
-            "direction": "down"
+            "x": 492,
+            "y": 219,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "python-file:config/settings/base.py",
+          "to": "python-file:config/urls.py",
+          "removed": false,
+          "path": "M156 312L116 312Q108 312 108 304L108 150Q108 144 114 144L113 144",
+          "arrow": {
+            "x": 120,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:config/settings/dev.py",
+          "to": "python-file:config/settings/base.py",
+          "removed": false,
+          "path": "M312 381L312 358",
+          "arrow": {
+            "x": 312,
+            "y": 351,
+            "direction": "up"
           }
         },
         {
           "from": "python-file:config/urls.py",
-          "to": "python-folder:orders",
+          "to": "python-file:docs/urls.py",
           "removed": false,
-          "path": "M448.8 448L448.8 468L448.8 484C448.8 511.5 394 511.5 394 539",
+          "path": "M504 144L677 144",
           "arrow": {
-            "x": 394,
-            "y": 546,
-            "direction": "down"
+            "x": 684,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:config/urls.py",
+          "to": "python-file:orders/urls.py",
+          "removed": false,
+          "path": "M492 129L492 124Q492 120 496 120L616 120Q624 120 624 128L624 256Q624 264 632 264L677 264",
+          "arrow": {
+            "x": 684,
+            "y": 264,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 632,
+            "y": 196
           }
         },
         {
           "from": "python-folder:config/settings",
           "to": "python-file:config/middleware.py",
           "removed": false,
-          "path": "M252.2 298C252.2 321.5 172 321.5 172 345",
+          "path": "M312 252L312 226",
           "arrow": {
-            "x": 172,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 312,
+            "y": 219,
+            "direction": "up"
+          },
+          "quiet": true
         },
         {
           "from": "python-folder:config/settings",
           "to": "python-file:config/urls.py",
           "removed": false,
-          "path": "M329.8 298C329.8 321.5 410 321.5 410 345",
+          "path": "M132 252L132 236Q132 228 124 228L116 228Q108 228 108 220L108 150Q108 144 114 144L113 144",
           "arrow": {
-            "x": 410,
-            "y": 352,
-            "direction": "down"
-          }
+            "x": 120,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:config/urls.py",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "python-folder:config/settings",
-      "width": 478,
-      "height": 630,
-      "rowCount": 5,
+      "width": 924,
+      "height": 300,
+      "rowCount": 1,
       "frame": {
-        "x": 68.1,
-        "y": 134,
-        "width": 341.2,
-        "height": 342,
-        "heightNow": 342
+        "x": 84,
+        "y": 84,
+        "width": 384,
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
-        "x": 82.1,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "Django settings · 2 inside"
       },
@@ -655,73 +796,86 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 34.3,
-          "y": 30,
+          "x": 71.6,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:config",
           "text": "config",
-          "x": 232.7,
-          "y": 30,
+          "x": 270,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "python-folder:config/settings",
           "text": "settings",
-          "x": 338.7,
-          "y": 30,
+          "x": 376,
+          "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M390.9 64C390.9 95 185.7 95 185.7 126L185.7 142L185.7 148",
+      "contains": "M428.2 58V84",
       "boxes": [
-        {
-          "part": "python-file:config/settings/dev.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 136.7,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
         {
           "part": "python-file:config/settings/base.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 136.7,
-          "y": 352,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 312,
+          "height": 54,
+          "look": "small",
+          "name": "base.py",
+          "text": "uses 2 files",
+          "aside": "The settings that each environment shares."
+        },
+        {
+          "part": "python-file:config/settings/dev.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "dev.py",
+          "text": "uses base.py"
         },
         {
           "part": "python-file:config/middleware.py",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 546,
-          "width": 211.4,
-          "height": 54
+          "row": 0,
+          "x": 576,
+          "y": 81,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "config/middleware.py",
+          "text": "1 file uses it"
         },
         {
           "part": "python-file:config/urls.py",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 275.4,
-          "y": 546,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 576,
+          "y": 117,
+          "width": 324,
+          "height": 30,
+          "look": "small",
+          "name": "config/urls.py",
+          "text": "3 URLs in 2 files"
         }
       ],
       "lines": [
@@ -729,53 +883,66 @@
           "from": "python-file:config/settings/base.py",
           "to": "python-file:config/middleware.py",
           "removed": false,
-          "path": "M199.9 448L199.9 468L199.9 484C199.9 511.5 135.7 511.5 135.7 539",
+          "path": "M432 144L484 144Q492 144 492 136L492 104Q492 96 500 96L569 96",
           "arrow": {
-            "x": 135.7,
-            "y": 546,
-            "direction": "down"
+            "x": 576,
+            "y": 96,
+            "direction": "right"
           }
         },
         {
           "from": "python-file:config/settings/base.py",
           "to": "python-file:config/urls.py",
           "removed": false,
-          "path": "M277.5 448L277.5 468L277.5 484C277.5 511.5 361.4 511.5 361.4 539",
+          "path": "M432 156L584 156Q588 156 588 152L588 154",
           "arrow": {
-            "x": 361.4,
-            "y": 546,
-            "direction": "down"
+            "x": 588,
+            "y": 147,
+            "direction": "up"
           }
         },
         {
           "from": "python-file:config/settings/dev.py",
           "to": "python-file:config/settings/base.py",
           "removed": false,
-          "path": "M238.7 298L238.7 345",
+          "path": "M276 213L276 190",
           "arrow": {
-            "x": 238.7,
-            "y": 352,
-            "direction": "down"
+            "x": 276,
+            "y": 183,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "python-folder:customers",
-      "width": 438,
-      "height": 588,
-      "rowCount": 5,
+      "width": 828,
+      "height": 440,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 377.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 480,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 243.2,
+        "x": 504,
+        "y": 94,
+        "width": 254,
         "height": 28,
         "text": "Django app customers · 1 inside"
       },
@@ -783,54 +950,75 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 63.3,
-          "y": 30,
+          "x": 486.7,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:customers",
           "text": "customers",
-          "x": 261.7,
-          "y": 30,
+          "x": 685.1,
+          "y": 24,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M317.8 64C317.8 87 321.6 87 321.6 110L321.6 180C321.6 207 165.6 207 165.6 234L165.6 250L165.6 256",
+      "contains": "M741.2 58V84",
       "boxes": [
         {
           "part": "python-folder:orders",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 132.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 288,
+          "height": 96,
+          "look": "frame",
+          "name": "orders/",
+          "text": "1 of 9 use it"
+        },
+        {
+          "part": "python-file:orders/models.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 216,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables"
         },
         {
           "part": "python-file:customers/models.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 116.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables"
         },
         {
           "part": "database:postgresql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 118.4,
-          "y": 504,
-          "width": 200.4,
-          "height": 54
+          "row": 1,
+          "x": 336,
+          "y": 288,
+          "width": 204,
+          "height": 128,
+          "text": "2 of 6 tables\ncustomers_customer\ncustomers_seller"
         }
       ],
       "lines": [
@@ -838,42 +1026,77 @@
           "from": "python-file:customers/models.py",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M218.6 406L218.6 426L218.6 442L218.6 497",
+          "path": "M528 159L528 281",
           "arrow": {
-            "x": 218.6,
-            "y": 504,
+            "x": 528,
+            "y": 288,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:orders/models.py",
+          "to": "python-file:customers/models.py",
+          "removed": false,
+          "path": "M336 192L388 192Q396 192 396 184L396 152Q396 144 404 144L509 144",
+          "arrow": {
+            "x": 516,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 441,
+            "y": 135
           }
         },
         {
-          "from": "python-folder:orders",
-          "to": "python-file:customers/models.py",
+          "from": "python-folder:customers",
+          "to": "database:postgresql",
           "removed": false,
-          "path": "M218.6 172C218.6 203 304.2 203 304.2 234L304.2 250L304.2 248L304.2 292C304.2 297.5 218.6 297.5 218.6 303",
+          "path": "M528 192L528 281",
           "arrow": {
-            "x": 218.6,
-            "y": 310,
+            "x": 528,
+            "y": 288,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 536,
+            "y": 244
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "python-folder:docs",
-      "width": 402,
-      "height": 586,
-      "rowCount": 5,
+      "width": 840,
+      "height": 300,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 341.2,
-        "height": 342,
-        "heightNow": 342
+        "x": 492,
+        "y": 84,
+        "width": 324,
+        "height": 192,
+        "heightNow": 192
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 207.2,
+        "x": 516,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "Django app docs · 2 inside"
       },
@@ -881,339 +1104,442 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 64.8,
-          "y": 30,
+          "x": 518.2,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:docs",
           "text": "docs",
-          "x": 263.2,
-          "y": 30,
+          "x": 716.6,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M299.8 64C299.8 87 303.6 87 303.6 110L303.6 180C303.6 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M753.2 58V84",
       "boxes": [
         {
-          "part": "python-folder:config",
+          "part": "python-file:config/urls.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 114.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "config/urls.py",
+          "text": "3 URLs in 2 files"
         },
         {
           "part": "python-file:docs/urls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 98.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "uses views.py"
         },
         {
           "part": "python-file:docs/views.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 98.6,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 189,
+          "width": 252,
+          "height": 54,
+          "look": "small",
+          "name": "views.py",
+          "text": "1 file uses it",
+          "aside": "Shows the help pages."
         }
       ],
       "lines": [
         {
-          "from": "python-file:docs/urls.py",
-          "to": "python-file:docs/views.py",
+          "from": "python-file:config/urls.py",
+          "to": "python-file:docs/urls.py",
           "removed": false,
-          "path": "M200.6 406L200.6 453",
+          "path": "M384 144L521 144",
           "arrow": {
-            "x": 200.6,
-            "y": 460,
-            "direction": "down"
+            "x": 528,
+            "y": 144,
+            "direction": "right"
           }
         },
         {
-          "from": "python-folder:config",
-          "to": "python-file:docs/urls.py",
+          "from": "python-file:docs/urls.py",
+          "to": "python-file:docs/views.py",
           "removed": false,
-          "path": "M200.6 172C200.6 203 268.2 203 268.2 234L268.2 250L268.2 248L268.2 292C268.2 297.5 200.6 297.5 200.6 303",
+          "path": "M660 159L660 182",
           "arrow": {
-            "x": 200.6,
-            "y": 310,
+            "x": 660,
+            "y": 189,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "python-folder:orders",
-      "width": 1534,
-      "height": 888,
-      "rowCount": 7,
+      "width": 1368,
+      "height": 856,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 1474,
-        "height": 492,
-        "heightNow": 492
+        "x": 492,
+        "y": 84,
+        "width": 420,
+        "height": 576,
+        "heightNow": 576
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 228.8,
+        "x": 516,
+        "y": 94,
+        "width": 306,
         "height": 28,
-        "text": "Django app orders · 10 inside"
+        "text": "Django app orders · 2 URLs · 10 inside"
       },
       "path": [
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 623.4,
-          "y": 30,
+          "x": 558.4,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 821.8,
-          "y": 30,
+          "x": 756.8,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M866.2 64C866.2 87 567.6 87 567.6 110L567.6 180C567.6 207 158.4 207 158.4 234L158.4 250L158.4 256",
+      "contains": "M801.2 58V84",
       "boxes": [
         {
-          "part": "python-folder:config",
+          "part": "python-file:config/urls.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 681,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "python-file:orders/apps.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "config/urls.py",
+          "text": "3 URLs in 2 files"
         },
         {
           "part": "python-file:orders/urls.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:orders/admin.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:orders/serializers.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-folder:orders/management",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 1022,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "static-folder:orders/static",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 1260,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "2 URLs in 1 file"
         },
         {
           "part": "python-file:orders/views.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 189,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "views.py",
+          "text": "/orders/ +1 · reads orders_order"
         },
         {
-          "part": "python-folder:orders/services",
+          "part": "python-file:orders/admin.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 784,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "python-file:orders/tasks.py",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 610,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 225,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "admin.py",
+          "text": "uses models.py"
         },
         {
           "part": "python-file:orders/models.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 784,
-          "y": 610,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 528,
+          "y": 285,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables",
+          "aside": "The orders of a seller, with their lines."
         },
         {
-          "part": "database:redis",
-          "band": "used-by-level",
+          "part": "python-file:orders/apps.py",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 353.7,
-          "y": 804,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 528,
+          "y": 345,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "apps.py"
         },
         {
-          "part": "database:postgresql",
-          "band": "used-by-level",
+          "part": "python-file:orders/serializers.py",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 559.7,
-          "y": 804,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 528,
+          "y": 381,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "serializers.py",
+          "text": "uses models.py",
+          "aside": "The JSON form of an order."
+        },
+        {
+          "part": "python-file:orders/tasks.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 441,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "tasks.py",
+          "text": "asks the database"
+        },
+        {
+          "part": "python-folder:orders/services",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 501,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "services/",
+          "text": "1 file",
+          "aside": "What a seller can do with an order."
+        },
+        {
+          "part": "python-folder:orders/management",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 561,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "management/",
+          "text": "1 file"
+        },
+        {
+          "part": "static-folder:orders/static",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 597,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "static/",
+          "text": "1 file"
         },
         {
           "part": "python-folder:customers",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 794.1,
-          "y": 804,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 1020,
+          "y": 84,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "customers/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "python-file:customers/models.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1056,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 372,
+          "y": 720,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 6 tables\norders_order · read"
+        },
+        {
+          "part": "database:redis",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 612,
+          "y": 720,
+          "width": 204,
+          "height": 96
         },
         {
           "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 1008.3,
-          "y": 804,
-          "width": 172,
+          "row": 1,
+          "x": 852,
+          "y": 720,
+          "width": 180,
           "height": 54
         }
       ],
       "lines": [
         {
+          "from": "python-file:config/urls.py",
+          "to": "python-file:orders/urls.py",
+          "removed": false,
+          "path": "M384 144L521 144",
+          "arrow": {
+            "x": 528,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 441,
+            "y": 135
+          }
+        },
+        {
           "from": "python-file:orders/admin.py",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M648 406C648 429 765.4 429 765.4 452L765.4 564C765.4 583.5 866.6 583.5 866.6 603",
+          "path": "M708 255L708 278",
           "arrow": {
-            "x": 866.6,
-            "y": 610,
+            "x": 708,
+            "y": 285,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 716,
+            "y": 274
           }
         },
         {
           "from": "python-file:orders/models.py",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M847.2 706L847.2 726L847.2 742C847.2 769.5 659.9 769.5 659.9 797",
+          "path": "M528 312L476 312Q468 312 468 320L468 713",
           "arrow": {
-            "x": 659.9,
-            "y": 804,
+            "x": 468,
+            "y": 720,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "python-file:orders/models.py",
-          "to": "python-folder:customers",
+          "to": "python-file:customers/models.py",
           "removed": false,
-          "path": "M924.8 706L924.8 726L924.8 742C924.8 769.5 884.2 769.5 884.2 797",
+          "path": "M876 300L1060 300Q1068 300 1068 292L1068 166",
           "arrow": {
-            "x": 884.2,
-            "y": 804,
-            "direction": "down"
+            "x": 1068,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 957,
+            "y": 291
           }
         },
         {
           "from": "python-file:orders/serializers.py",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M886 406C886 429 768.6 429 768.6 452L768.6 564C768.6 583.5 905.4 583.5 905.4 603",
+          "path": "M528 396L512 396Q504 396 504 388L504 332Q504 324 512 324L521 324",
           "arrow": {
-            "x": 905.4,
-            "y": 610,
-            "direction": "down"
+            "x": 528,
+            "y": 324,
+            "direction": "right"
           }
         },
         {
           "from": "python-file:orders/tasks.py",
           "to": "database:redis",
           "removed": false,
-          "path": "M648 706L648 726L648 742C648 769.5 439.7 769.5 439.7 797",
+          "path": "M876 456L928 456Q936 456 936 464L936 676Q936 684 928 684L812 684Q804 684 804 692L804 713",
           "arrow": {
-            "x": 439.7,
-            "y": 804,
+            "x": 804,
+            "y": 720,
             "direction": "down"
           }
         },
@@ -1221,10 +1547,10 @@
           "from": "python-file:orders/tasks.py",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M750 658L777 658",
+          "path": "M528 456L512 456Q504 456 504 448L504 332Q504 324 512 324L521 324",
           "arrow": {
-            "x": 784,
-            "y": 658,
+            "x": 528,
+            "y": 324,
             "direction": "right"
           }
         },
@@ -1232,10 +1558,26 @@
           "from": "python-file:orders/urls.py",
           "to": "python-file:orders/views.py",
           "removed": false,
-          "path": "M410 406C410 429.5 648 429.5 648 453",
+          "path": "M708 159L708 182",
           "arrow": {
-            "x": 648,
-            "y": 460,
+            "x": 708,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 716,
+            "y": 178
+          }
+        },
+        {
+          "from": "python-file:orders/views.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M528 204L522 204Q516 204 516 210L516 713",
+          "arrow": {
+            "x": 516,
+            "y": 720,
             "direction": "down"
           }
         },
@@ -1243,86 +1585,121 @@
           "from": "python-file:orders/views.py",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M648 556C648 579.5 827.9 579.5 827.9 603",
+          "path": "M540 189L540 184Q540 180 536 180L512 180Q504 180 504 188L504 316Q504 324 512 324L521 324",
           "arrow": {
-            "x": 827.9,
-            "y": 610,
-            "direction": "down"
-          }
+            "x": 528,
+            "y": 324,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "python-file:orders/views.py",
           "to": "python-folder:orders/services",
           "removed": false,
-          "path": "M750 508L777 508",
+          "path": "M876 204L882 204Q888 204 888 210L888 510Q888 516 882 516L883 516",
           "arrow": {
-            "x": 784,
-            "y": 508,
-            "direction": "right"
+            "x": 876,
+            "y": 516,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 850,
+            "y": 268
           }
         },
         {
-          "from": "python-folder:config",
-          "to": "python-file:orders/urls.py",
+          "from": "python-folder:orders",
+          "to": "database:postgresql",
           "removed": false,
-          "path": "M767 172C767 203 513.5 203 513.5 234L513.5 250L513.5 248L513.5 292C513.5 297.5 410 297.5 410 303",
+          "path": "M564 660L564 713",
           "arrow": {
-            "x": 410,
-            "y": 310,
+            "x": 564,
+            "y": 720,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 572,
+            "y": 694
           }
         },
         {
           "from": "python-folder:orders/management",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M1124 406C1124 429 1005 429 1005 452L1005 564C1005 583.5 944.1 583.5 944.1 603",
+          "path": "M528 576L512 576Q504 576 504 568L504 332Q504 324 512 324L521 324",
           "arrow": {
-            "x": 944.1,
-            "y": 610,
-            "direction": "down"
+            "x": 528,
+            "y": 324,
+            "direction": "right"
           }
         },
         {
           "from": "python-folder:orders/services",
           "to": "python-file:orders/tasks.py",
           "removed": false,
-          "path": "M847.2 556C847.2 579.5 648 579.5 648 603",
+          "path": "M708 501L708 478",
           "arrow": {
-            "x": 648,
-            "y": 610,
-            "direction": "down"
+            "x": 708,
+            "y": 471,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 716,
+            "y": 490
           }
         },
         {
           "from": "python-folder:orders/services",
           "to": "service:stripe",
           "removed": false,
-          "path": "M924.8 556C924.8 579 1005 579 1005 602L1005 714L1005 726L1005 742C1005 769.5 1094.3 769.5 1094.3 797",
+          "path": "M876 540L882 540Q888 540 888 546L888 713",
           "arrow": {
-            "x": 1094.3,
-            "y": 804,
+            "x": 888,
+            "y": 720,
             "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 776,
+            "y": 640
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "python-file:config/urls.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "python-folder:orders/management",
-      "width": 485,
-      "height": 480,
-      "rowCount": 4,
+      "width": 948,
+      "height": 456,
+      "rowCount": 2,
       "frame": {
-        "x": 64.4,
-        "y": 134,
-        "width": 355.6,
+        "x": 84,
+        "y": 84,
+        "width": 480,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 78.4,
-        "y": 148,
-        "width": 221.6,
+        "x": 108,
+        "y": 94,
+        "width": 232,
         "height": 28,
         "text": "folder management · 1 inside"
       },
@@ -1330,143 +1707,83 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 30,
-          "y": 30,
+          "x": 111.8,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 228.4,
-          "y": 30,
+          "x": 310.2,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "python-folder:orders/management",
           "text": "management",
-          "x": 334.4,
-          "y": 30,
+          "x": 416.2,
+          "y": 24,
           "width": 120,
           "height": 34
         }
       ],
-      "contains": "M394.4 64C394.4 95 189.2 95 189.2 126L189.2 142L189.2 148",
+      "contains": "M476.2 58V84",
       "boxes": [
         {
           "part": "python-folder:orders/management/commands",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 140.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 408,
+          "height": 120,
+          "look": "frame",
+          "name": "commands/"
         },
-        {
-          "part": "python-file:orders/models.py",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 152.1,
-          "y": 396,
-          "width": 180.2,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "python-folder:orders/management/commands",
-          "to": "python-file:orders/models.py",
-          "removed": false,
-          "path": "M242.2 298L242.2 318L242.2 334L242.2 389",
-          "arrow": {
-            "x": 242.2,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "python-folder:orders/management/commands",
-      "width": 605,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 131.8,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 145.8,
-        "y": 148,
-        "width": 207.2,
-        "height": 28,
-        "text": "Django commands · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "python-django-shop",
-          "x": 30,
-          "y": 30,
-          "width": 164.4,
-          "height": 34
-        },
-        {
-          "name": "python-folder:orders",
-          "text": "orders",
-          "x": 228.4,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "python-folder:orders/management",
-          "text": "management",
-          "x": 334.4,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
-          "name": "python-folder:orders/management/commands",
-          "text": "commands",
-          "x": 470.4,
-          "y": 30,
-          "width": 104.4,
-          "height": 34
-        }
-      ],
-      "contains": "M522.6 64C522.6 95 249.4 95 249.4 126L249.4 142L249.4 148",
-      "boxes": [
         {
           "part": "python-file:orders/management/commands/close_orders.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 200.4,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "close_orders.py",
+          "text": "manage.py close_orders",
+          "aside": "Closes the orders that nobody paid."
         },
         {
           "part": "python-file:orders/models.py",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 212.3,
-          "y": 396,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 672,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "orders/models.py",
+          "text": "2 tables"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 696,
+          "y": 336,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `config/settings/base.py`"
         }
       ],
       "lines": [
@@ -1474,31 +1791,212 @@
           "from": "python-file:orders/management/commands/close_orders.py",
           "to": "python-file:orders/models.py",
           "removed": false,
-          "path": "M302.4 298L302.4 318L302.4 334L302.4 389",
+          "path": "M492 192L676 192Q684 192 684 184L684 118",
           "arrow": {
-            "x": 302.4,
-            "y": 396,
+            "x": 684,
+            "y": 111,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 573,
+            "y": 183
+          }
+        },
+        {
+          "from": "python-file:orders/models.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M804 111L804 329",
+          "arrow": {
+            "x": 804,
+            "y": 336,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-folder:orders/management/commands",
+          "to": "python-file:orders/models.py",
+          "removed": false,
+          "path": "M528 204L688 204Q696 204 696 196L696 118",
+          "arrow": {
+            "x": 696,
+            "y": 111,
+            "direction": "up"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "python-folder:orders/management/commands",
+      "width": 876,
+      "height": 396,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 408,
+        "height": 132,
+        "heightNow": 132
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 217,
+        "height": 28,
+        "text": "Django commands · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-django-shop",
+          "x": 15.6,
+          "y": 24,
+          "width": 164.4,
+          "height": 34
+        },
+        {
+          "name": "python-folder:orders",
+          "text": "orders",
+          "x": 214,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:orders/management",
+          "text": "management",
+          "x": 320,
+          "y": 24,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "python-folder:orders/management/commands",
+          "text": "commands",
+          "x": 456,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M508.2 58V70H468V84",
+      "boxes": [
+        {
+          "part": "python-file:orders/management/commands/close_orders.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "close_orders.py",
+          "text": "manage.py close_orders",
+          "aside": "Closes the orders that nobody paid."
+        },
+        {
+          "part": "python-file:orders/models.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 600,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "orders/models.py",
+          "text": "2 tables"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 624,
+          "y": 276,
+          "width": 204,
+          "height": 96,
+          "text": "chosen in `config/settings/base.py`"
+        }
+      ],
+      "lines": [
+        {
+          "from": "python-file:orders/management/commands/close_orders.py",
+          "to": "python-file:orders/models.py",
+          "removed": false,
+          "path": "M456 144L604 144Q612 144 612 136L612 118",
+          "arrow": {
+            "x": 612,
+            "y": 111,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 519,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-file:orders/models.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 111L732 269",
+          "arrow": {
+            "x": 732,
+            "y": 276,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "python-folder:orders/services",
-      "width": 469,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1452,
+      "height": 396,
+      "rowCount": 2,
       "frame": {
-        "x": 63.8,
-        "y": 242,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 600,
+        "y": 84,
+        "width": 420,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 77.8,
-        "y": 256,
-        "width": 207.2,
+        "x": 624,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "folder services · 1 inside"
       },
@@ -1506,73 +2004,94 @@
         {
           "name": null,
           "text": "python-django-shop",
-          "x": 30,
-          "y": 30,
+          "x": 605.6,
+          "y": 24,
           "width": 164.4,
           "height": 34
         },
         {
           "name": "python-folder:orders",
           "text": "orders",
-          "x": 228.4,
-          "y": 30,
+          "x": 804,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "python-folder:orders/services",
           "text": "services",
-          "x": 334.4,
-          "y": 30,
+          "x": 910,
+          "y": 24,
           "width": 104.4,
           "height": 34
         }
       ],
-      "contains": "M386.6 64C386.6 87 337.6 87 337.6 110L337.6 180C337.6 207 181.4 207 181.4 234L181.4 250L181.4 256",
+      "contains": "M962.2 58V84",
       "boxes": [
         {
           "part": "python-file:orders/views.py",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 148.2,
-          "y": 118,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "orders/views.py",
+          "text": "/orders/ +1 · reads orders_order"
         },
         {
           "part": "python-file:orders/services/refunds.py",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 132.4,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 636,
+          "y": 129,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "refunds.py",
+          "text": "takes payments",
+          "aside": "Gives the money of an order back to the customer."
         },
         {
           "part": "python-file:orders/tasks.py",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 45.2,
-          "y": 504,
-          "width": 172.4,
-          "height": 54
+          "row": 0,
+          "x": 1128,
+          "y": 81,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "orders/tasks.py",
+          "text": "asks the database"
         },
         {
           "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 251.6,
-          "y": 504,
-          "width": 172,
+          "row": 1,
+          "x": 828,
+          "y": 276,
+          "width": 180,
           "height": 54
+        },
+        {
+          "part": "database:redis",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1044,
+          "y": 276,
+          "width": 204,
+          "height": 96
         }
       ],
       "lines": [
@@ -1580,21 +2099,42 @@
           "from": "python-file:orders/services/refunds.py",
           "to": "python-file:orders/tasks.py",
           "removed": false,
-          "path": "M195.6 406L195.6 426L195.6 442C195.6 469.5 131.4 469.5 131.4 497",
+          "path": "M984 144L1132 144Q1140 144 1140 136L1140 118",
           "arrow": {
-            "x": 131.4,
-            "y": 504,
-            "direction": "down"
+            "x": 1140,
+            "y": 111,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1047,
+            "y": 135
           }
         },
         {
           "from": "python-file:orders/services/refunds.py",
           "to": "service:stripe",
           "removed": false,
-          "path": "M273.2 406L273.2 426L273.2 442C273.2 469.5 337.6 469.5 337.6 497",
+          "path": "M840 183L840 269",
           "arrow": {
-            "x": 337.6,
-            "y": 504,
+            "x": 840,
+            "y": 276,
+            "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 848,
+            "y": 233
+          }
+        },
+        {
+          "from": "python-file:orders/tasks.py",
+          "to": "database:redis",
+          "removed": false,
+          "path": "M1236 111L1236 269",
+          "arrow": {
+            "x": 1236,
+            "y": 276,
             "direction": "down"
           }
         },
@@ -1602,14 +2142,32 @@
           "from": "python-file:orders/views.py",
           "to": "python-file:orders/services/refunds.py",
           "removed": false,
-          "path": "M234.4 172C234.4 203 302 203 302 234L302 250L302 248L302 292C302 297.5 234.4 297.5 234.4 303",
+          "path": "M492 144L629 144",
           "arrow": {
-            "x": 234.4,
-            "y": 310,
-            "direction": "down"
+            "x": 636,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 549,
+            "y": 135
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

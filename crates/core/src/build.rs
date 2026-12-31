@@ -182,6 +182,11 @@ pub fn build_map(
         .iter()
         .map(|(app, own)| (app.clone(), own.len()))
         .collect();
+    // An App of Python has the number of the first picture.
+    let python = flows.iter().filter(|own| own.app.is_python_app());
+    let python = python.filter(|own| own.all_tables > 0);
+    work.counts
+        .extend(python.map(|own| (own.app.clone(), own.all_tables)));
     let unread = crate::unread::unread(tree, &all);
     Ok(CoreMap {
         map,

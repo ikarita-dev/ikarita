@@ -89,7 +89,8 @@ impl Files<'_> {
             }
             let mut group = self.group(other);
             // A Go file with routes can also use a package that answers none.
-            let is_way = !self.is_go() || ways.contains(&other);
+            let is_run = self.is_run_here(other);
+            let is_way = (!self.is_go() || ways.contains(&other)) && !is_run;
             let has_urls = || self.names_urls(other).is_some();
             if self.joins && to && is_way && has_urls() && !self.is_folder(other) {
                 // The file of the routes is where the request comes in, also
@@ -100,7 +101,7 @@ impl Files<'_> {
             let runs = self.runs(&own);
             group.runs |= self.joins && from && runs;
             if to {
-                group.first |= runs;
+                group.first |= runs && !is_run;
                 group.callers.insert(other);
             } else if self.only_names(&own) {
                 group.named.insert(other);
