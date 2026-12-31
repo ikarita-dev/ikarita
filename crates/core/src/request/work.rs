@@ -17,6 +17,7 @@ mod access;
 mod below;
 mod files;
 mod routes;
+mod ways;
 mod words;
 
 pub use access::Access;
@@ -50,10 +51,14 @@ pub struct Work {
     /// The lines where a file only names a type of the database code: it asks
     /// nothing.
     pub only_types: BTreeSet<(String, Option<u32>)>,
+    /// The files with a query whose table the code does not name.
+    pub open: BTreeSet<String>,
     /// The number of the tables of each App.
     pub counts: BTreeMap<StableName, usize>,
     /// What each file asks through the ones after it (33i).
     pub onward: Onward,
+    /// Where the requests come in, and the files that they pass (33c).
+    pub requests: ways::Requests,
 }
 
 /// The stacks that had the picture of 33i first: their pictures stay as they
@@ -68,7 +73,7 @@ impl Work {
 
     /// True for an App whose large folders have joined lines and short words.
     pub(super) fn joins(&self, app: &Part) -> bool {
-        self.opens(app) && !FIRST_STACKS.contains(&app.word.as_str())
+        !FIRST_STACKS.contains(&app.word.as_str())
     }
 
     /// True for a relation to a database whose code only names a type of it,
@@ -99,6 +104,8 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
             own.insert(to.clone());
         }
     }
+    let open = all.iter().flat_map(|own| &own.facts.open_queries);
+    found.open = open.map(|own| own.from.path.clone()).collect();
     let types = all.iter().flat_map(|own| &own.facts.only_types);
     found.only_types = types.map(|own| (own.path.clone(), own.line)).collect();
     // The file of a schema has the tables, and it asks none of them.
@@ -140,6 +147,7 @@ pub(crate) fn work(all: &[ReaderFacts]) -> Work {
             .flat_map(|own| &own.sign_ins)
             .map(|own| own.path.clone())
             .collect(),
+        requests: ways::requests(all),
         ..Work::default()
     };
     files(&mut found, all);

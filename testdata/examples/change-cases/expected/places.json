@@ -707,20 +707,20 @@
     },
     {
       "open": "module:app::jobs",
-      "width": 504,
-      "height": 480,
-      "rowCount": 4,
+      "width": 816,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
-        "x": 95.5,
-        "y": 134,
-        "width": 312.4,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 109.5,
-        "y": 148,
-        "width": 178.4,
+        "x": 108,
+        "y": 94,
+        "width": 187,
         "height": 28,
         "text": "module jobs · 1 inside"
       },
@@ -728,59 +728,65 @@
         {
           "name": null,
           "text": "change-cases",
-          "x": 30,
-          "y": 30,
+          "x": 36.3,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 181.6,
-          "y": 30,
+          "x": 187.9,
+          "y": 24,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:app",
           "text": "app",
-          "x": 294.2,
-          "y": 30,
+          "x": 300.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "module:app::jobs",
           "text": "jobs",
-          "x": 400.2,
-          "y": 30,
+          "x": 406.5,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M436.8 64C436.8 95 198.7 95 198.7 126L198.7 142L198.7 148",
+      "contains": "M443.1 58V70H408V84",
       "boxes": [
         {
           "part": "module:app::jobs::sweep",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 149.7,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "sweep.rs",
+          "aside": "Removes the sessions that are too old."
         },
         {
           "part": "crate:data",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 165.7,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "data/",
+          "text": "crate · 3 files"
         }
       ],
       "lines": [
@@ -788,14 +794,27 @@
           "from": "module:app::jobs::sweep",
           "to": "crate:data",
           "removed": false,
-          "path": "M251.7 298L251.7 318L251.7 334L251.7 389",
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
           "arrow": {
-            "x": 251.7,
-            "y": 396,
-            "direction": "down"
+            "x": 552,
+            "y": 111,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "module:data::store",
@@ -2068,20 +2087,20 @@
     },
     {
       "open": "module:app::jobs",
-      "width": 504,
-      "height": 480,
-      "rowCount": 4,
+      "width": 816,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
-        "x": 95.5,
-        "y": 134,
-        "width": 312.4,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 109.5,
-        "y": 148,
-        "width": 178.4,
+        "x": 108,
+        "y": 94,
+        "width": 187,
         "height": 28,
         "text": "module jobs · 1 inside"
       },
@@ -2089,74 +2108,226 @@
         {
           "name": null,
           "text": "change-cases",
-          "x": 30,
-          "y": 30,
+          "x": 36.3,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "dir:crates",
           "text": "crates/",
-          "x": 181.6,
-          "y": 30,
+          "x": 187.9,
+          "y": 24,
           "width": 78.6,
           "height": 34
         },
         {
           "name": "crate:app",
           "text": "app",
-          "x": 294.2,
-          "y": 30,
+          "x": 300.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "module:app::jobs",
           "text": "jobs",
-          "x": 400.2,
-          "y": 30,
+          "x": 406.5,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M436.8 64C436.8 95 198.7 95 198.7 126L198.7 142L198.7 148",
+      "contains": "M443.1 58V70H408V84",
       "boxes": [
         {
           "part": "module:app::jobs::sweep",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 149.7,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "sweep.rs",
+          "aside": "Removes the sessions that are too old."
         },
         {
           "part": "crate:data",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 165.7,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 540,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "data/",
+          "text": "crate · 3 files"
         }
       ],
       "lines": [
         {
+          "from": "module:app::jobs",
+          "to": "crate:data",
+          "removed": true,
+          "path": "M432 156L556 156Q564 156 564 148L564 118",
+          "arrow": {
+            "x": 564,
+            "y": 111,
+            "direction": "up"
+          }
+        },
+        {
           "from": "module:app::jobs::sweep",
           "to": "crate:data",
           "removed": false,
-          "path": "M251.7 298L251.7 318L251.7 334L251.7 389",
+          "path": "M396 144L544 144Q552 144 552 136L552 118",
           "arrow": {
-            "x": 251.7,
-            "y": 396,
-            "direction": "down"
+            "x": 552,
+            "y": 111,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      },
+      "now": {
+        "open": "module:app::jobs",
+        "width": 816,
+        "height": 240,
+        "rowCount": 1,
+        "frame": {
+          "x": 84,
+          "y": 84,
+          "width": 348,
+          "height": 132,
+          "heightNow": 132
+        },
+        "head": {
+          "x": 108,
+          "y": 94,
+          "width": 187,
+          "height": 28,
+          "text": "module jobs · 1 inside"
+        },
+        "path": [
+          {
+            "name": null,
+            "text": "change-cases",
+            "x": 36.3,
+            "y": 24,
+            "width": 117.6,
+            "height": 34
+          },
+          {
+            "name": "dir:crates",
+            "text": "crates/",
+            "x": 187.9,
+            "y": 24,
+            "width": 78.6,
+            "height": 34
+          },
+          {
+            "name": "crate:app",
+            "text": "app",
+            "x": 300.5,
+            "y": 24,
+            "width": 72,
+            "height": 34
+          },
+          {
+            "name": "module:app::jobs",
+            "text": "jobs",
+            "x": 406.5,
+            "y": 24,
+            "width": 73.2,
+            "height": 34
+          }
+        ],
+        "contains": "M443.1 58V70H408V84",
+        "boxes": [
+          {
+            "part": "module:app::jobs::sweep",
+            "band": "code",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 120,
+            "y": 129,
+            "width": 276,
+            "height": 54,
+            "look": "small",
+            "name": "sweep.rs",
+            "aside": "Removes the sessions that are too old."
+          },
+          {
+            "part": "crate:data",
+            "band": "used-by-level",
+            "removed": false,
+            "changeOnly": false,
+            "row": 0,
+            "x": 540,
+            "y": 81,
+            "width": 252,
+            "height": 30,
+            "look": "small",
+            "name": "data/",
+            "text": "crate · 3 files"
+          }
+        ],
+        "lines": [
+          {
+            "from": "module:app::jobs",
+            "to": "crate:data",
+            "removed": true,
+            "path": "M432 156L556 156Q564 156 564 148L564 118",
+            "arrow": {
+              "x": 564,
+              "y": 111,
+              "direction": "up"
+            }
+          },
+          {
+            "from": "module:app::jobs::sweep",
+            "to": "crate:data",
+            "removed": false,
+            "path": "M396 144L544 144Q552 144 552 136L552 118",
+            "arrow": {
+              "x": 552,
+              "y": 111,
+              "direction": "up"
+            }
+          }
+        ],
+        "request": {
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "word": {
+            "text": "",
+            "x": 0,
+            "y": -4
+          }
+        }
+      }
     },
     {
       "open": "module:data::store",

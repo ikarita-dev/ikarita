@@ -193,7 +193,7 @@ impl Files<'_> {
     /// each row says what it reads.
     fn join_rows(&self, all: Lined, most: usize) -> Lined {
         let frame = |(from, to): &(StableName, StableName)| {
-            let at = self.index.find(from)?;
+            let at = self.node(from)?;
             let (folder, most) = match self.own.contains(&at) || at == self.open {
                 true => (self.open, most),
                 false => (self.group(at), REQUESTS),

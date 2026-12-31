@@ -37,7 +37,7 @@ None.
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:8`](../../../../../../crates/core/src/request/inside/lines.rs#L8)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:9`](../../../../../../crates/core/src/request/inside/lines.rs#L9)
 
-Indirect: 10 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 
@@ -45,32 +45,11 @@ Indirect: 10 more parts, through the parts above.
 - [module `ikarita-core::request::inside::joins`](joins.md) · approximate · `use` line · [`crates/core/src/request/inside/joins.rs:10`](../../../../../../crates/core/src/request/inside/joins.rs#L10)
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line · [`crates/core/src/request/inside/stores.rs:9`](../../../../../../crates/core/src/request/inside/stores.rs#L9)
 - [module `ikarita-core::request::inside::tables`](tables.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:10`](../../../../../../crates/core/src/request/inside/tables.rs#L10)
+- [module `ikarita-core::request::inside::ways`](ways.md) · approximate · `use` line · [`crates/core/src/request/inside/ways.rs:9`](../../../../../../crates/core/src/request/inside/ways.rs#L9)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/words.rs:7`](../../../../../../crates/core/src/request/inside/words.rs#L7)
+
+Indirect: 7 more parts, through the parts above.
 
 ## Neighbours
 
-```mermaid
-flowchart TB
-  crate__ikarita_model("crate ikarita-model · library"):::outside
-  crate__ikarita_core__flow["module flow"]:::outside
-  crate__ikarita_core__request__folders["module folders"]:::outside
-  crate__ikarita_core__request__inside__cards["module cards"]
-  crate__ikarita_core__request__inside__files["module files"]
-  crate__ikarita_core__request__inside__joins["module joins"]
-  crate__ikarita_core__request__inside__lines["module lines"]:::this
-  crate__ikarita_core__request__inside__stores["module stores"]
-  crate__ikarita_core__request__inside__tables["module tables"]
-  crate__ikarita_core__request__inside__words["module words"]
-  crate__ikarita_core__request__inside__cards -.-> crate__ikarita_core__request__inside__lines
-  crate__ikarita_core__request__inside__joins -.-> crate__ikarita_core__request__inside__lines
-  crate__ikarita_core__request__inside__lines -.-> crate__ikarita_model
-  crate__ikarita_core__request__inside__lines -.-> crate__ikarita_core__flow
-  crate__ikarita_core__request__inside__lines -.-> crate__ikarita_core__request__folders
-  crate__ikarita_core__request__inside__lines -.-> crate__ikarita_core__request__inside__files
-  crate__ikarita_core__request__inside__lines -.-> crate__ikarita_core__request__inside__words
-  crate__ikarita_core__request__inside__stores -.-> crate__ikarita_core__request__inside__lines
-  crate__ikarita_core__request__inside__tables -.-> crate__ikarita_core__request__inside__lines
-  crate__ikarita_core__request__inside__words -.-> crate__ikarita_core__request__inside__lines
-  classDef this stroke-width:3px
-  classDef outside stroke-dasharray:4 3
-```
+This part has too many neighbours for a picture on this page. Run `ikarita open` to see them in the interactive page.

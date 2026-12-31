@@ -6,6 +6,7 @@ use ikarita_model::{FactKind, Part, Relation, Role, StableName};
 
 use super::asks::Asks;
 use super::rank::Helpers;
+use super::ways::is_module;
 use crate::levels::{Index, MapLevels};
 use crate::request::Work;
 use crate::request::changed::Changed;
@@ -30,6 +31,11 @@ pub(super) struct Files<'a> {
     pub changed: Option<&'a Changed<'a>>,
     /// True when the lines of a large folder are joined, and its words short.
     pub joins: bool,
+    /// True for a crate: it has no folders with fixed names, so the ways of
+    /// its requests say where they come in.
+    pub is_crate: bool,
+    /// True when the map knows a table that a file of the App asks.
+    pub knows_tables: bool,
 }
 
 /// One relation over the border of a folder, or in it.
@@ -50,12 +56,12 @@ impl<'a> Files<'a> {
     ) -> Option<Self> {
         let index = &levels.index;
         let open = index.find(open?)?;
-        if index.is_folder(open) || index.part(open).role != Role::Inside {
+        if index.is_folder(open) || !index.part(open).role.is_code() {
             return None;
         }
         let mut chain = index.chains[open].iter().copied();
         let app = chain.find(|&at| !index.is_folder(at) && index.part(at).role == Role::App)?;
-        if !work.opens(index.part(app)) {
+        if !opens(index, work, app, open) {
             return None;
         }
         let mut own = BTreeSet::from([open]);
@@ -75,7 +81,13 @@ impl<'a> Files<'a> {
             asks: Asks::default(),
             changed,
             joins: work.joins(index.part(app)),
+            is_crate: index.part(app).word == "crate",
+            knows_tables: false,
         };
+        files.knows_tables = files
+            .files_below(app)
+            .iter()
+            .any(|&at| files.tables(at).is_some());
         files.helpers = files.find_helpers();
         files.asks = files.find_asks();
         Some(files)
@@ -86,7 +98,16 @@ impl<'a> Files<'a> {
     }
 
     pub(super) fn is_folder(&self, at: usize) -> bool {
-        self.index.is_folder(at) || is_folder(self.part(at))
+        if self.index.is_folder(at) {
+            return true;
+        }
+        match is_module(self.part(at)) {
+            true => {
+                let mut inside = self.index.children[at].iter();
+                inside.any(|&at| !self.is_inline(at))
+            }
+            false => is_folder(self.part(at)),
+        }
     }
 
     /// The name of a part in the folder that holds it.
@@ -94,6 +115,14 @@ impl<'a> Files<'a> {
         if self.index.is_folder(at) {
             let key = self.index.name(at).key();
             return key.rsplit('/').next().unwrap_or(key);
+        }
+        if is_module(self.part(at)) && !self.is_inline(at) {
+            let path = self.path_of(at);
+            let path = path.strip_suffix('/').unwrap_or(path);
+            // Each folder has a `mod.rs`: the folder says which one it is.
+            let (end, own) = (path.strip_suffix("/mod.rs"), path.rfind('/'));
+            let start = end.map_or(own, |folder| folder.rfind('/'));
+            return start.map_or(path, |at| &path[at + 1..]);
         }
         &self.part(at).label
     }
@@ -103,7 +132,7 @@ impl<'a> Files<'a> {
         let mut found = Vec::new();
         let mut next = vec![at];
         while let Some(at) = next.pop() {
-            if !self.is_folder(at) {
+            if self.has_code(at) {
                 found.push(at);
             }
             next.extend(&self.index.children[at]);
@@ -148,6 +177,9 @@ impl<'a> Files<'a> {
     /// The box outside the folder that holds a part: the highest one that
     /// does not hold the open folder too.
     pub(super) fn group(&self, at: usize) -> usize {
+        if let Some(other) = self.other_crate(at) {
+            return other;
+        }
         let open = &self.index.chains[self.open];
         let mut chain = self.index.chains[at].iter().copied();
         chain.find(|own| !open.contains(own)).unwrap_or(at)
@@ -156,6 +188,18 @@ impl<'a> Files<'a> {
     /// The path of a part from the folder of the App, with a final `/` for a
     /// folder.
     pub(super) fn path(&self, at: usize) -> String {
+        let is_binary = || self.part(self.app).word == "crate" && !self.is_folder(at);
+        if !self.index.is_folder(at) && (is_module(self.part(at)) || is_binary()) {
+            let app = &self.part(self.app).code.path;
+            let source = app.rfind('/').map_or("", |end| &app[..=end]);
+            let own = self.path_of(at);
+            let own = own.strip_prefix(source).unwrap_or(own);
+            if self.is_inline(at) {
+                return format!("{own} mod {}", self.part(at).label);
+            }
+            let is_whole = own.ends_with('/') || !self.is_folder(at);
+            return format!("{own}{}", if is_whole { "" } else { "/" });
+        }
         let app = self.part(self.app).name.key();
         let key = if self.is_folder(at) {
             self.index.name(at).key()
@@ -167,6 +211,17 @@ impl<'a> Files<'a> {
             .and_then(|rest| rest.strip_prefix('/'));
         let end = if self.is_folder(at) { "/" } else { "" };
         format!("{}{end}", own.unwrap_or(key))
+    }
+
+    /// The file of a module, or its folder when it has other ones in it.
+    fn path_of(&self, at: usize) -> &'a str {
+        let path = &self.part(at).code.path;
+        if !self.is_folder(at) {
+            return path;
+        }
+        path.strip_suffix("mod.rs")
+            .or_else(|| path.strip_suffix(".rs"))
+            .unwrap_or(path)
     }
 
     pub(super) fn url_count(&self) -> usize {
@@ -181,8 +236,12 @@ impl<'a> Files<'a> {
     /// not follow.
     pub(super) fn only_names(&self, own: &Use) -> bool {
         let mut found = own.relation.found.iter();
-        if !found.all(|found| found.fact == FactKind::Import) {
+        let is_module = is_module(self.part(own.from)) && is_module(self.part(own.to));
+        if !is_module && !found.all(|found| found.fact == FactKind::Import) {
             return false;
+        }
+        if let Some(names) = self.only_names_crate(own) {
+            return names;
         }
         let connects = self.tables(own.from).is_some() && self.only_connects(own.to);
         if connects || self.only_schemas(own.to, SCHEMAS) {
@@ -219,4 +278,26 @@ impl<'a> Files<'a> {
         }
         to_store && !others && self.tables(at).is_none()
     }
+}
+
+/// True for a folder with this picture. A crate has it when a request passes
+/// it: a library that no request reaches has no way to show. The crate itself
+/// has it when it has no first picture of its own.
+fn opens(index: &Index, work: &Work, app: usize, open: usize) -> bool {
+    if work.opens(index.part(app)) {
+        return open != app;
+    }
+    if index.part(app).word != "crate" {
+        return false;
+    }
+    let mut paths = Vec::new();
+    let mut next = vec![app];
+    while let Some(at) = next.pop() {
+        if !index.is_folder(at) {
+            paths.push(index.part(at).code.path.as_str());
+        }
+        next.extend(&index.children[at]);
+    }
+    let paths = || paths.iter().copied();
+    work.passes(paths()) && (open != app || !work.answers(paths()))
 }

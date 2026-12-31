@@ -38,24 +38,112 @@
     "open": "module:api::routes",
     "selected": [
       {
+        "part": "file:crates/api/src/routes/mod.rs",
+        "boxes": [
+          {
+            "part": "module:api::routes::admin",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:api::routes::orders",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "module:api::routes::products",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::admin",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::orders",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::products",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "module:api::routes",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "file:crates/api/src/routes/mod.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::admin",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::orders",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::products",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "module:api::routes::admin",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "file:crates/api/src/routes/mod.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::admin",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "module:api::routes::orders",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "file:crates/api/src/routes/mod.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::orders",
+            "mark": "used-by-direct"
+          }
+        ]
       },
       {
         "part": "module:api::routes::products",
-        "boxes": [],
-        "lines": []
+        "boxes": [
+          {
+            "part": "file:crates/api/src/routes/mod.rs",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "file:crates/api/src/routes/mod.rs",
+            "to": "module:api::routes::products",
+            "mark": "used-by-direct"
+          }
+        ]
       }
     ]
   }

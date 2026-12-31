@@ -36,7 +36,7 @@ Indirect: 25 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-core::request::folders`](folders.md) · approximate · `use` line · [`crates/core/src/request/folders.rs:8`](../../../../../crates/core/src/request/folders.rs#L8)
-- [module `ikarita-core::request::inside`](inside.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/files.rs:13`](../../../../../crates/core/src/request/inside/files.rs#L13)
+- [module `ikarita-core::request::inside`](inside.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/files.rs:14`](../../../../../crates/core/src/request/inside/files.rs#L14)
 - [module `ikarita-core::request::level`](level.md) · approximate · `use` line · [`crates/core/src/request/level.rs:11`](../../../../../crates/core/src/request/level.rs#L11)
 - [module `ikarita-core::request::work`](work.md) · approximate · `use` line · [`crates/core/src/request/work.rs:9`](../../../../../crates/core/src/request/work.rs#L9)
 

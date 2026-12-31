@@ -59,7 +59,7 @@ pub(crate) fn with_request(
         shown: shown(index.map),
     };
     if !builder.has_request(at) {
-        return level;
+        return with_inside(now, before, changed, work, level);
     }
     let mut all = builder.items(at);
     folders::show_callers(&mut all, index);
@@ -316,7 +316,8 @@ pub(super) fn line(
         from: from.clone(),
         to: to.clone(),
         removed,
-        exact: relations.iter().any(|relation| relation.exact),
+        // A line with no relation comes from the steps of the requests.
+        exact: relations.is_empty() || relations.iter().any(|relation| relation.exact),
         inside_count: relations.len() - usize::from(direct.is_some()),
         direct,
         behind: relations

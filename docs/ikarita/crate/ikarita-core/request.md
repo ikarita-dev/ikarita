@@ -25,16 +25,16 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 44 relations of parts inside · [`crates/core/src/request.rs:35`](../../../../crates/core/src/request.rs#L35)
+- [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, and 47 relations of parts inside · [`crates/core/src/request.rs:35`](../../../../crates/core/src/request.rs#L35)
 - [module `ikarita-core::addresses`](addresses.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/level.rs:17`](../../../../crates/core/src/request/level.rs#L17)
 - [module `ikarita-core::build`](build.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/repository.rs:12`](../../../../crates/core/src/request/repository.rs#L12)
 - [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
-- [module `ikarita-core::flow`](flow.md) · approximate · 9 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
+- [module `ikarita-core::flow`](flow.md) · approximate · 10 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
 - [module `ikarita-core::levels`](levels.md) · approximate · `use` line, path in the code, and 28 relations of parts inside · [`crates/core/src/request.rs:37`](../../../../crates/core/src/request.rs#L37)
 - [module `ikarita-core::merge`](merge.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:11`](../../../../crates/core/src/request/join.rs#L11)
-- [module `ikarita-core::places`](places.md) · approximate · 6 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
+- [module `ikarita-core::places`](places.md) · approximate · 7 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 - [module `ikarita-core::reach`](reach.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../crates/core/src/request/inside/asks.rs#L10)
-- [module `ikarita-core::run`](run.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/data.rs:14`](../../../../crates/core/src/request/data.rs#L14)
+- [module `ikarita-core::run`](run.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/data.rs:14`](../../../../crates/core/src/request/data.rs#L14)
 - [module `ikarita-core::served`](served.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/data.rs:15`](../../../../crates/core/src/request/data.rs#L15)
 - [module `ikarita-core::tree`](tree.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/deeper.rs:11`](../../../../crates/core/src/request/deeper.rs#L11)
 
@@ -62,7 +62,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 24 parts inside, 12 related parts outside and 139 relations.
+This part has 24 parts inside, 12 related parts outside and 140 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -83,7 +83,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 3
 
-- [module `ikarita-core::request::inside`](request/inside.md) · Makes the picture of an open folder: who asks it, its files as rows, only the files outside that it uses, its tables and its services. · uses 13, used by 3
+- [module `ikarita-core::request::inside`](request/inside.md) · Makes the picture of an open folder: who asks it, its files as rows, only the files outside that it uses, its tables and its services. · uses 14, used by 3
 - [module `ikarita-core::request::work`](request/work.md) · The open folder of the helpers in an App whose folders are its routes: when a closed folder such as `lib/` hides the way from the sign-in to a service, its frame shows the files of that way, then the files that ask a service. · uses 14, used by 6
 
 ### Row 4

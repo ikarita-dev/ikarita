@@ -74,7 +74,7 @@ impl Files<'_> {
     pub(super) fn join_routes(&self, drawn: &Drawn, found: &mut Lines) {
         let mut groups: BTreeMap<(StableName, StableName), Vec<StableName>> = BTreeMap::new();
         for ((from, to), line) in &found.pairs {
-            let Some(at) = self.index.find(to).filter(|at| !self.own.contains(at)) else {
+            let Some(at) = self.node(to).filter(|at| !self.own.contains(at)) else {
                 continue;
             };
             let group = self.index.name(self.group(at));

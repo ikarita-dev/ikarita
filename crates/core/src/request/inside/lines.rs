@@ -39,9 +39,18 @@ pub(super) struct Line {
 impl Files<'_> {
     /// The box of a part, and whether it is the box of the part itself.
     pub(super) fn drawn(&self, at: usize, drawn: &Drawn) -> Option<(StableName, bool)> {
+        if let Some(own) = self.own_file(at).filter(|own| drawn.contains_key(own)) {
+            return Some((own, true));
+        }
         let chain = &self.index.chains[at];
         let mut near = chain.iter().rev().enumerate();
-        let found = near.find(|(_, own)| drawn.contains_key(self.index.name(**own)));
+        let found = near.find(|(_, own)| {
+            // A folder that holds the open one can have a box for the crates
+            // beside it: it is no box of the open one.
+            let is_above = !self.own.contains(own) && self.index.chains[self.open].contains(own);
+            let is_beside = self.other_crate(at).is_some();
+            drawn.contains_key(self.index.name(**own)) && (!is_above || is_beside)
+        });
         if let Some((far, own)) = found {
             // A closed folder is the box of each file in it.
             let name = self.index.name(*own);
@@ -99,7 +108,7 @@ impl Files<'_> {
                 }
             }
             let above = |a: &StableName, b: &StableName| {
-                let b = self.index.find(b);
+                let b = self.node(b);
                 b.is_some_and(|b| {
                     self.index.chains[b]
                         .iter()
@@ -112,7 +121,7 @@ impl Files<'_> {
             let Some(((from, a), (to, b))) = in_picture(&own) else {
                 continue;
             };
-            if own.to == self.open && self.word(&own) == Some("runs") {
+            if own.to == self.open && self.word(&own) == Some("runs") || self.is_way(&own) {
                 continue;
             }
             let look = self.look(&own, a && b);
@@ -123,9 +132,36 @@ impl Files<'_> {
             self.run_all(at, drawn, found);
         }
         let to_frames = to_frames && self.joins;
+        self.add_ways(drawn, found);
+        if self.joins {
+            self.drop_whole(found);
+        }
         self.join_callers(drawn, found, to_frames);
         self.join_routes(drawn, found);
         self.add_asks(drawn, found, if to_frames { REQUESTS } else { ROWS });
+    }
+
+    /// The relation of a crate as a whole says nothing more than the lines of
+    /// its files; the same for the file with the routes and the open folder.
+    fn drop_whole(&self, found: &mut Lines) {
+        let open = self.index.name(self.open);
+        let is_app = self.open == self.app;
+        let own = |name: &StableName| name != open && self.is_own(name);
+        let pairs = found.pairs.iter();
+        let ends = pairs.filter_map(|((from, to), line)| {
+            let runs = line.look.word.as_deref() == Some("runs");
+            match (own(from), own(to)) {
+                (true, false) if is_app => Some((true, to.clone())),
+                (false, true) if is_app || runs => Some((false, from.clone())),
+                _ => None,
+            }
+        });
+        let ends: BTreeSet<(bool, StableName)> = ends.collect();
+        found.pairs.retain(|(from, to), line| {
+            let runs = line.look.word.as_deref() == Some("runs");
+            runs || !(from == open && ends.contains(&(true, to.clone()))
+                || to == open && ends.contains(&(false, from.clone())))
+        });
     }
 
     /// The lines "runs" to each row with a URL; with many of them, one line
@@ -133,7 +169,7 @@ impl Files<'_> {
     fn run_all(&self, at: usize, drawn: &Drawn, found: &mut Lines) {
         let chain = &self.index.chains[self.open];
         let number = self.levels.near[at].iter().find(|&&number| {
-            let to = self.index.find(&self.index.map.relations[number].to);
+            let to = self.node(&self.index.map.relations[number].to);
             to.is_some_and(|to| chain.contains(&to))
         });
         let Some(&number) = number else { return };
@@ -143,7 +179,7 @@ impl Files<'_> {
         };
         let name = self.index.name(at);
         let rows = self.own.iter().filter_map(|&at| {
-            let has_urls = !self.is_folder(at) && !urls(self.part(at)).is_empty();
+            let has_urls = self.has_code(at) && !urls(self.part(at)).is_empty();
             self.drawn(at, drawn)
                 .filter(|own| has_urls && drawn.contains_key(&own.0))
         });
@@ -164,7 +200,10 @@ impl Files<'_> {
             Role::Outside => service_word(&to.word),
             _ => self.word(own),
         };
-        let quiet = !both && word != Some("runs") || self.only_names(own);
+        let quiet = !both && word != Some("runs")
+            || self.only_names(own)
+            || self.asks_nothing(own)
+            || self.goes_back(own);
         LineLook {
             word: word.filter(|_| !quiet).map(str::to_owned),
             quiet,
@@ -172,9 +211,7 @@ impl Files<'_> {
     }
 
     pub(super) fn is_own(&self, name: &StableName) -> bool {
-        self.index
-            .find(name)
-            .is_some_and(|at| self.own.contains(&at))
+        self.node(name).is_some_and(|at| self.own.contains(&at))
     }
 
     /// Each word one time for the lines of a row into one folder, or, in a
@@ -182,11 +219,14 @@ impl Files<'_> {
     /// least one line for each box outside.
     fn settle(&self, found: &mut Lines, is_busy: bool) {
         let group = |name: &StableName| {
-            let at = self.index.find(name)?;
+            let at = self.node(name)?;
             (!self.own.contains(&at)).then(|| self.group(at))
         };
         // One word is enough for the lines that run together to one box.
-        let is_one = |at: usize| self.joins || is_busy && self.part(at).role == Role::Inside;
+        let is_one = |at: usize| {
+            is_busy && (self.index.is_folder(at) || self.part(at).role == Role::Inside)
+                || self.joins
+        };
         let mut said: BTreeSet<(StableName, Option<usize>, String)> = BTreeSet::new();
         let mut plain = 0;
         // The lines of a full picture whose word another line says.
@@ -201,8 +241,8 @@ impl Files<'_> {
             // The rows say what they ask of a database.
             let is_store = self.joins
                 && self.is_own(from)
-                && (self.index.find(to)).is_some_and(|at| self.part(at).role == Role::Data);
-            let key = group(to).or_else(|| self.index.find(to));
+                && (self.node(to)).is_some_and(|at| self.part(at).role == Role::Data);
+            let key = group(to).or_else(|| self.node(to));
             let (from, key) = match (self.is_own(from), self.is_own(to)) {
                 // The rows of the folder that ask one of its own files.
                 (true, true) if is_busy => (self.index.name(self.open).clone(), None),

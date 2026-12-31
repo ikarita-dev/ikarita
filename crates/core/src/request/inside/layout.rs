@@ -7,7 +7,9 @@ use ikarita_model::StableName;
 
 use super::Inside;
 use crate::levels::{LevelPicture, PictureBox};
+use crate::places::{QUIET_HEIGHT, QUIET_STEP};
 use crate::request::layout::{HEAD, Layout, Placed, PlacedRow, TEXT};
+use crate::request::numbers::count;
 use crate::request::outside::{self, LEFT, Notes, TOP};
 use crate::request::shapes::{GRID, Rect, on_grid, text_width};
 use crate::request::{Item, Look, Request};
@@ -57,13 +59,26 @@ fn need(item: &Item, with_about: bool) -> i32 {
 
 /// The words of a row that have room beside its name: the first ones when
 /// all of them have none. The page shows no word that has no room.
-pub(super) fn fitting(name: &str, text: Option<String>) -> Option<String> {
+pub(super) fn fitting(name: &str, text: Option<String>, short_urls: bool) -> Option<String> {
     let has_room = |text: &str| text_width(name, NAME) + text_width(text, TEXT) + ROOM <= MOST;
     let text = text?;
     let parts = [Some(text.as_str())].into_iter();
     let parts = parts.chain(text.split(" · ").map(Some)).flatten();
-    let own = parts.into_iter().find(|text| has_room(text));
-    Some(own.map_or_else(|| text.clone(), str::to_owned))
+    let mut parts = parts.into_iter();
+    let whole = parts.next().filter(|text| has_room(text));
+    // `2 URLs · reads 3 tables` says more than one of the two addresses.
+    let short = || {
+        let (urls, other) = text.split_once(" · ")?;
+        let more = urls
+            .rsplit_once(" +")
+            .map_or(Some(0), |own| own.1.parse().ok())?;
+        let is_url = urls.split(' ').any(|word| word.starts_with('/'));
+        let text = format!("{} · {other}", count(more + 1, "URL", "URLs"));
+        (short_urls && is_url && has_room(&text)).then_some(text)
+    };
+    let whole = whole.map(str::to_owned).or_else(short);
+    let own = whole.or_else(|| parts.find(|text| has_room(text)).map(str::to_owned));
+    Some(own.unwrap_or_else(|| text.clone()))
 }
 
 pub(super) struct Column<'a> {
@@ -202,6 +217,19 @@ pub(in crate::request) fn layout<'a>(
     if request.more.count > 0 {
         let text = request.more.text();
         bottom = column.more(open, text, x + PAD, bottom, width - 2 * PAD);
+    }
+    // The top folders of a crate with no part, below its rows (33a, D759).
+    let last = bottom + GRID;
+    for (at, folder) in (0_i32..).zip(&picture.quiet) {
+        let wide = (width - 2 * PAD - GRID) / 2;
+        let rect = Rect {
+            x: x + PAD + at % 2 * (wide + GRID),
+            y: last + at / 2 * QUIET_STEP,
+            width: wide,
+            height: QUIET_HEIGHT,
+        };
+        bottom = rect.y + QUIET_STEP;
+        column.layout.quiet.push((folder, rect));
     }
     column.layout.frame = Rect {
         x,

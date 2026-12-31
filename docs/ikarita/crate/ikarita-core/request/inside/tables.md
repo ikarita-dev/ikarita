@@ -32,7 +32,7 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/tables.rs:7`](../../../../../../crates/core/src/request/inside/tables.rs#L7)
-- [module `ikarita-core::flow`](../../flow.md) · approximate · path in the code · [`crates/core/src/request/inside/tables.rs:120`](../../../../../../crates/core/src/request/inside/tables.rs#L120)
+- [module `ikarita-core::flow`](../../flow.md) · approximate · path in the code · [`crates/core/src/request/inside/tables.rs:134`](../../../../../../crates/core/src/request/inside/tables.rs#L134)
 - [module `ikarita-core::levels`](../../levels.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:11`](../../../../../../crates/core/src/request/inside/tables.rs#L11)
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:9`](../../../../../../crates/core/src/request/inside/tables.rs#L9)
 - [module `ikarita-core::request::inside::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:10`](../../../../../../crates/core/src/request/inside/tables.rs#L10)
@@ -40,14 +40,14 @@ None.
 - [module `ikarita-core::request::outside`](../outside.md) · approximate · `use` line · [`crates/core/src/request/inside/tables.rs:13`](../../../../../../crates/core/src/request/inside/tables.rs#L13)
 - [module `ikarita-core::request::work`](../work.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/tables.rs:14`](../../../../../../crates/core/src/request/inside/tables.rs#L14)
 
-Indirect: 7 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Used by
 
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/stores.rs:10`](../../../../../../crates/core/src/request/inside/stores.rs#L10)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/words.rs:8`](../../../../../../crates/core/src/request/inside/words.rs#L8)
 
-Indirect: 3 more parts, through the parts above.
+Indirect: 11 more parts, through the parts above.
 
 ## Neighbours
 

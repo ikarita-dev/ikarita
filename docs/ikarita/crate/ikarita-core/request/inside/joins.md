@@ -29,7 +29,7 @@ None.
 - [module `ikarita-core::request::inside::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/inside/joins.rs:10`](../../../../../../crates/core/src/request/inside/joins.rs#L10)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line · [`crates/core/src/request/inside/joins.rs:11`](../../../../../../crates/core/src/request/inside/joins.rs#L11)
 
-Indirect: 12 more parts, through the parts above.
+Indirect: 17 more parts, through the parts above.
 
 ## Used by
 

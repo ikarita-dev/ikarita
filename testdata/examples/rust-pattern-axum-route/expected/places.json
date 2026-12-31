@@ -156,86 +156,175 @@
     },
     {
       "open": "module:api::routes",
-      "width": 820,
-      "height": 328,
-      "rowCount": 3,
+      "width": 487,
+      "height": 420,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 760,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 312,
+        "heightNow": 312
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 192.8,
+        "x": 108,
+        "y": 94,
+        "width": 269,
         "height": 28,
-        "text": "module routes · 3 inside"
+        "text": "module routes · 5 URLs · 3 inside"
       },
       "path": [
         {
           "name": null,
           "text": "rust-pattern-axum-route",
-          "x": 193.9,
-          "y": 30,
+          "x": 41.9,
+          "y": 24,
           "width": 203.4,
           "height": 34
         },
         {
           "name": "crate:api",
           "text": "api",
-          "x": 431.3,
-          "y": 30,
+          "x": 279.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "module:api::routes",
           "text": "routes",
-          "x": 537.3,
-          "y": 30,
+          "x": 385.3,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M581.7 64C581.7 95 140.4 95 140.4 126L140.4 142L140.4 148",
+      "contains": "M429.7 58V70H408V84",
       "boxes": [
+        {
+          "part": "file:crates/api/src/routes/mod.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "mod.rs",
+          "text": "5 URLs in 2 files"
+        },
         {
           "part": "module:api::routes::admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 70,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "admin.rs",
+          "text": "/admin/users +2",
+          "aside": "The routes of the staff of the shop."
         },
         {
           "part": "module:api::routes::orders",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 308,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "orders.rs",
+          "text": "GET /orders/{id}",
+          "aside": "The handlers of the orders."
         },
         {
           "part": "module:api::routes::products",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 546,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 309,
+          "width": 276,
+          "height": 54,
+          "look": "small",
+          "name": "products.rs",
+          "text": "GET POST /products",
+          "aside": "The handlers of the product list."
         }
       ],
-      "lines": []
+      "lines": [
+        {
+          "from": "file:crates/api/src/routes/mod.rs",
+          "to": "module:api::routes::admin",
+          "removed": false,
+          "path": "M264 159L264 182",
+          "arrow": {
+            "x": 264,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 272,
+            "y": 178
+          }
+        },
+        {
+          "from": "file:crates/api/src/routes/mod.rs",
+          "to": "module:api::routes::orders",
+          "removed": false,
+          "path": "M396 144L402 144Q408 144 408 150L408 258Q408 264 402 264L403 264",
+          "arrow": {
+            "x": 396,
+            "y": 264,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 370,
+            "y": 184
+          }
+        },
+        {
+          "from": "file:crates/api/src/routes/mod.rs",
+          "to": "module:api::routes::products",
+          "removed": false,
+          "path": "M132 159L132 164Q132 168 128 168L116 168Q108 168 108 176L108 318Q108 324 114 324L113 324",
+          "arrow": {
+            "x": 120,
+            "y": 324,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 116,
+            "y": 184
+          }
+        }
+      ],
+      "request": {
+        "part": "file:crates/api/src/routes/mod.rs",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     }
   ],
   "compared": null

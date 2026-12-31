@@ -482,6 +482,11 @@
       ],
       "lines": [
         {
+          "from": "module:app::jobs",
+          "to": "crate:data",
+          "change": "removed"
+        },
+        {
           "from": "module:app::jobs::sweep",
           "to": "crate:data",
           "change": "new"

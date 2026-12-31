@@ -328,6 +328,26 @@
       "open": "crate:shop-core",
       "boxes": [
         {
+          "part": "crate:shop-admin",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-api",
+          "mark": "changed"
+        },
+        {
+          "part": "crate:shop-cli",
+          "mark": "may-be-affected"
+        },
+        {
+          "part": "crate:shop-notify",
+          "mark": "new"
+        },
+        {
+          "part": "crate:shop-store",
+          "mark": "changed"
+        },
+        {
           "part": "module:shop-core::order",
           "mark": "changed"
         },
@@ -336,12 +356,18 @@
           "mark": "changed"
         }
       ],
-      "lines": [],
+      "lines": [
+        {
+          "from": "crate:shop-notify",
+          "to": "crate:shop-core",
+          "change": "new"
+        }
+      ],
       "counts": {
-        "new": 0,
-        "changed": 2,
+        "new": 1,
+        "changed": 4,
         "removed": 0,
-        "mayBeAffected": 0
+        "mayBeAffected": 2
       }
     },
     {
@@ -471,6 +497,10 @@
           "mark": "new"
         },
         {
+          "part": "file:crates/shop-api/src/routes/mod.rs",
+          "mark": "may-be-affected"
+        },
+        {
           "part": "module:shop-api::routes::orders",
           "mark": "changed"
         },
@@ -484,6 +514,11 @@
         }
       ],
       "lines": [
+        {
+          "from": "file:crates/shop-api/src/routes/mod.rs",
+          "to": "module:shop-api::routes::refunds",
+          "change": "new"
+        },
         {
           "from": "module:shop-api::routes::orders",
           "to": "crate:shop-notify",
@@ -524,7 +559,7 @@
         "new": 2,
         "changed": 2,
         "removed": 0,
-        "mayBeAffected": 1
+        "mayBeAffected": 2
       }
     }
   ],

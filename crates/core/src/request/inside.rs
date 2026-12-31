@@ -14,6 +14,7 @@ use crate::levels::{Band, Level, LevelLine, MapLevels, PictureBox};
 mod asks;
 mod cards;
 mod columns;
+mod crates;
 mod files;
 mod joins;
 mod layout;
@@ -23,6 +24,7 @@ mod rank;
 mod rows;
 mod stores;
 mod tables;
+mod ways;
 mod words;
 
 pub(super) use columns::COLUMNS;
@@ -140,7 +142,9 @@ fn make(
     };
     let ends = found.pairs.keys().chain(removed.pairs.keys()).cloned();
     let ends: Vec<(StableName, StableName)> = ends.collect();
-    let boxes = boxes(now, before, &items, &inside, &ends);
+    let mut boxes = boxes(now, before, &items, &inside, &ends);
+    // A line can start at the frame of an open crate: it is no box beside it.
+    boxes.retain(|item| Some(&item.part) != open);
     for (own, cards, levels, gone) in [
         (found, cards, Some(now), false),
         (removed, old_cards, before, true),
@@ -209,7 +213,7 @@ fn boxes(
     for name in lines.iter().flat_map(|(from, to)| [from, to]) {
         let part = |levels: &MapLevels| {
             let at = levels.index.find(name)?;
-            Some(levels.index.part(at).role)
+            (!levels.index.is_folder(at)).then(|| levels.index.part(at).role)
         };
         let is_now = part(now);
         let Some(role) = is_now.or_else(|| before.and_then(part)) else {

@@ -102,26 +102,30 @@ impl Files<'_> {
         let is_full = self.index.children[self.open].len() > MOST;
         if !is_full {
             let all = self.in_flow(self.open);
-            let mut room = MOST - all.len();
+            let own = self.file_row(self.open);
+            let mut room = (MOST - all.len()).saturating_sub(usize::from(own.is_some()));
             let first = all.first().copied().unwrap_or(self.open);
             let items = all.iter().map(|&at| {
                 let inside = self.index.children[at].len();
+                let head = HEAD + usize::from(self.file_row(at).is_some());
                 let mut rows = inside.min(MOST_BELOW);
                 // The folder with the tables is open, with fewer rows.
                 if self.asking(at) > 0 && at == first {
-                    rows = rows.min(room.saturating_sub(HEAD));
+                    rows = rows.min(room.saturating_sub(head));
                 }
-                let fits = rows > 0 && rows + HEAD <= room;
+                let fits = rows > 0 && rows + head <= room;
                 if self.is_folder(at) && fits && !self.says_nothing(at, &all) {
-                    room -= rows + HEAD;
+                    room -= rows + head;
                     return self.frame(at, self.inside(at), rows);
                 }
                 self.row(at)
             });
+            let items = own.into_iter().chain(items);
             return (items.collect(), More::default(), 0);
         }
         let all = self.by_rank(self.open);
-        let mut room = MOST;
+        let own = self.file_row(self.open);
+        let mut room = MOST - usize::from(own.is_some());
         let fits = |at: &&usize| {
             let rows = self.first_rows(**at);
             let needs = if rows > 0 { rows + HEAD } else { 1 };
@@ -149,8 +153,12 @@ impl Files<'_> {
             }
             item
         });
-        let items = items.collect();
-        (items, more, if in_full { first } else { 0 })
+        let first = if in_full {
+            first + usize::from(own.is_some())
+        } else {
+            0
+        };
+        (own.into_iter().chain(items).collect(), more, first)
     }
 
     /// How many rows a folder in a full folder needs: the ones of the first
@@ -174,7 +182,9 @@ impl Files<'_> {
         item.about = None;
         let (shown, more) = self.choose(&inside, rows);
         item.more = more;
-        item.items = shown.into_iter().map(|at| self.row(at)).collect();
+        let own = self.file_row(at);
+        let shown = shown.into_iter().map(|at| self.row(at));
+        item.items = own.into_iter().chain(shown).collect();
         item
     }
 
@@ -201,7 +211,8 @@ impl Files<'_> {
 
     pub(super) fn row(&self, at: usize) -> Item {
         let end = if self.is_folder(at) { "/" } else { "" };
-        let name = format!("{}{end}", self.label(at));
+        let start = if self.is_inline(at) { "mod " } else { "" };
+        let name = format!("{start}{}{end}", self.label(at));
         let mut item = self.small(at, name, self.does(at));
         if !self.index.is_folder(at) {
             let description = self.part(at).description.as_ref();
@@ -213,7 +224,7 @@ impl Files<'_> {
     /// A row with the words that have room beside its name.
     pub(super) fn small(&self, at: usize, name: String, text: Option<String>) -> Item {
         let text = match self.joins {
-            true => fitting(&name, text),
+            true => fitting(&name, text, self.is_crate),
             false => text,
         };
         row(self.index.name(at), name, text)
@@ -243,7 +254,10 @@ impl Files<'_> {
         let tables: BTreeSet<&String> = match all {
             0 => files
                 .iter()
-                .filter_map(|&at| self.own_tables(at))
+                .filter_map(|&at| match self.has_models() {
+                    true => self.own_tables(at),
+                    false => self.tables(at).filter(|_| self.joins),
+                })
                 .flat_map(BTreeMap::keys)
                 .collect(),
             _ => BTreeSet::new(),
@@ -270,7 +284,6 @@ impl Files<'_> {
     /// The files of a folder, also the ones with no part: a folder of
     /// templates says how many of each kind it has.
     fn file_count(&self, at: usize) -> usize {
-        let is_folder = self.is_folder(at);
         let kinds = (!self.index.is_folder(at)).then(|| self.part(at));
         let kinds = kinds.into_iter().flat_map(|part| &part.facts);
         let kinds = kinds.filter(|fact| fact.name == FactName::Files);
@@ -279,7 +292,7 @@ impl Files<'_> {
         let own: usize = kinds.filter_map(number).sum();
         let below = self.index.children[at].iter();
         let below: usize = below.map(|&at| self.file_count(at)).sum();
-        own + below + usize::from(!is_folder)
+        own + below + usize::from(self.has_code(at))
     }
 }
 

@@ -117,6 +117,17 @@ impl LevelPicture {
             })
             .cloned()
             .collect();
+        // The rows of an open crate are the files of its `src/`.
+        let inside = self.request.as_ref().and_then(|own| own.inside.as_ref());
+        if let Some(app) = self
+            .open
+            .as_ref()
+            .and_then(find)
+            .filter(|_| inside.is_some())
+        {
+            self.quiet
+                .retain(|folder| !is_below(folder, &app.code.path));
+        }
         if let Some(flow) = &self.flow {
             flow.name_tops(folder, &mut self.quiet);
         } else if self.request.is_none() {
@@ -141,6 +152,7 @@ impl LevelPicture {
         }
         if (self.request.is_some() || self.flow.is_some())
             && !is_repository
+            && self.request.as_ref().is_none_or(|own| own.inside.is_none())
             && !top.files.is_empty()
             && let Some(head) = &mut self.head
             && let Some(at) = head.rfind(" · ")

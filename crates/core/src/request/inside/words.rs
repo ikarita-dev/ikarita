@@ -4,7 +4,7 @@
 use ikarita_model::{FactKind, FactName, Role, StableName};
 
 use super::files::{Files, Use};
-use super::lines::Lines;
+use super::lines::{Lines, ROWS};
 use super::{Inside, tables};
 use crate::flow::service_word;
 use crate::request::folders::urls;
@@ -20,6 +20,11 @@ impl Files<'_> {
         if self.is_folder(at) {
             return self.holds(at);
         }
+        self.does_itself(at)
+    }
+
+    /// The same for the code of a part that has other ones in it.
+    pub(super) fn does_itself(&self, at: usize) -> Option<String> {
         let part = self.part(at);
         let runs_in = part.facts.iter().find(|fact| fact.name == FactName::RunsIn);
         let runs_in = runs_in.map(|fact| fact.value.as_str());
@@ -102,6 +107,9 @@ impl Files<'_> {
         let part = (!self.index.is_folder(at)).then(|| self.part(at))?;
         let mut facts = part.facts.iter();
         let names = facts.any(|fact| fact.name == FactName::Urls);
+        if !names {
+            return self.joined_urls(at);
+        }
         names.then(|| line_of(part, &[])).flatten()
     }
 
@@ -116,6 +124,13 @@ impl Files<'_> {
     /// The same for a file outside the folder: it has no line for its
     /// description.
     pub(super) fn does_outside(&self, at: usize) -> Option<String> {
+        match self.own_file(at) {
+            Some(_) => self.holds(at),
+            None => self.does_outside_itself(at),
+        }
+    }
+
+    pub(super) fn does_outside_itself(&self, at: usize) -> Option<String> {
         if let Some(urls) = self.names_urls(at) {
             // Its groups are on its card: the box beside the folder is small.
             let short = urls.split_once(',').filter(|_| self.joins);
@@ -125,13 +140,16 @@ impl Files<'_> {
         if let Some(table) = self.own_table(at).filter(|_| self.joins) {
             return Some(table);
         }
-        let mut found = self.from(at).flat_map(|own| &own.relation.found);
-        if found.any(|found| found.fact == FactKind::RunsRoute) {
+        if self.from(at).any(|own| self.runs(&own)) {
             return self
                 .has_routes(at)
                 .or_else(|| Some("runs before the routes".to_owned()));
         }
-        self.does(at).or_else(|| {
+        let does = match self.own_file(at) {
+            Some(_) => self.does_itself(at),
+            None => self.does(at),
+        };
+        does.or_else(|| {
             let used: Vec<usize> = self
                 .from(at)
                 .filter(|own| self.part(own.to).role == Role::Inside && !self.only_names(own))
@@ -141,7 +159,7 @@ impl Files<'_> {
                 [] => None,
                 [only] => {
                     let end = if self.is_folder(*only) { "/" } else { "" };
-                    Some(format!("uses {}{end}", self.part(*only).label))
+                    Some(format!("uses {}{end}", self.label(*only)))
                 }
                 more => Some(format!("uses {}", count(more.len(), "file", "files"))),
             }
@@ -156,7 +174,8 @@ impl Files<'_> {
         self.tables(at).is_some()
             || self.from(at).any(|own| {
                 let to = self.part(own.to);
-                to.role == Role::Outside || to.role == Role::Data && !to.is_folder_part()
+                let is_store = to.role == Role::Data && !to.is_folder_part();
+                to.role == Role::Outside || is_store && !self.asks_nothing(&own)
             })
     }
 
@@ -180,7 +199,7 @@ impl Files<'_> {
         let any = |fact: FactKind| own.relation.found.iter().any(|found| found.fact == fact);
         if own.relation.found.iter().any(|found| found.fact.is_call()) {
             Some("requests")
-        } else if any(FactKind::RunsRoute) {
+        } else if self.runs(own) {
             Some("runs")
         } else if any(FactKind::ShowsPage) {
             Some("shows")
@@ -208,8 +227,8 @@ pub(super) fn requests(files: &Files, items: &mut [Item], inside: &mut Inside, l
     }
     // The file of the routes in the folder comes before the code that answers.
     let is_way = |item: &Item| {
-        let at = files.index.find(&item.part).filter(|_| files.joins);
-        let below = at.map(|at| files.files_below(at)).unwrap_or_default();
+        let at = files.node(&item.part).filter(|_| files.joins);
+        let below = at.map(|at| files.files_of(at, item)).unwrap_or_default();
         let has = |at: usize| files.names_urls(at).or_else(|| files.has_routes(at));
         item.look == Look::Small && below.iter().any(|&at| has(at).is_some())
     };
@@ -217,18 +236,30 @@ pub(super) fn requests(files: &Files, items: &mut [Item], inside: &mut Inside, l
         mark(items, &is_way);
         return;
     }
-    let has_urls = |item: &Item| item.text.as_deref().is_some_and(|own| own.contains('/'));
-    let with = all_items(items)
-        .into_iter()
-        .filter(|item| has_urls(item))
-        .count();
-    if !is_first || with > REQUESTS {
+    // The short words of a row can have the number of its URLs, and a closed
+    // folder answers the ones of its files.
+    let answers = |item: &Item| {
+        files.node(&item.part).filter(|_| files.joins).map(|at| {
+            let all = files.files_of(at, item);
+            all.iter().any(|&at| !urls(files.part(at)).is_empty())
+        })
+    };
+    let text = |item: &Item| item.text.as_deref().unwrap_or_default().to_owned();
+    let has_urls = |item: &Item| match answers(item) {
+        Some(own) => own && item.look == Look::Small,
+        None => text(item).contains('/'),
+    };
+    let all = all_items(items);
+    let with = all.into_iter().filter(|item| has_urls(item)).count();
+    let most = if files.joins { ROWS } else { REQUESTS };
+    if !is_first || with > most {
         return;
     }
-    mark(items, &|item| {
-        let text = item.text.as_deref().unwrap_or_default();
-        item.look == Look::Small && text.split(' ').any(|word| word.starts_with('/'))
-    });
+    let is_way = |item: &Item| {
+        let own = || text(item).split(' ').any(|word| word.starts_with('/'));
+        item.look == Look::Small && answers(item).unwrap_or_else(own)
+    };
+    mark(items, &is_way);
 }
 
 /// Gives a line of the request to each item that has one.

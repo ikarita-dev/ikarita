@@ -43,10 +43,10 @@ impl Files<'_> {
                 }
             }
         }
-        let own = self.own.iter().filter(|at| !self.is_folder(**at));
+        let own = self.own.iter().filter(|at| self.has_code(**at));
         let paths = own.map(|&at| self.part(at).code.path.as_str());
         for (path, ask) in self.work.onward.asks(paths) {
-            let Some(&at) = self.levels.files.get(path) else {
+            let Some(at) = self.at(path) else {
                 continue;
             };
             match ask {

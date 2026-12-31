@@ -1,0 +1,224 @@
+//! Where a request comes in for an open folder of an App whose folders have no fixed names (33i, "Rust"), and the parts of such an App: a module can be a file and a folder.
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use ikarita_model::{FactKind, Part, StableName};
+
+use super::files::{Files, Use};
+use super::layout::fitting;
+use super::lines::{Drawn, Lines, add};
+use super::row;
+use super::words::REQUESTS;
+use crate::request::numbers::count;
+use crate::request::{Item, LineLook, Work};
+
+type Ways = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
+
+/// True for a part whose place is its own file, also when it has parts in it.
+pub(super) fn is_module(part: &Part) -> bool {
+    part.name.as_str().starts_with("module:")
+}
+
+impl Files<'_> {
+    /// True for a file, and for a module with other ones in it: both have
+    /// code of their own.
+    pub(super) fn has_code(&self, at: usize) -> bool {
+        !self.index.is_folder(at)
+            && !self.is_inline(at)
+            && (is_module(self.part(at)) || !self.is_folder(at))
+    }
+
+    /// The name of the own file of a part that has other ones in it, for its
+    /// row: `mod.rs`, or `lib.rs` of a crate.
+    pub(super) fn own_file(&self, at: usize) -> Option<StableName> {
+        if self.index.is_folder(at) || self.index.children[at].is_empty() {
+            return None;
+        }
+        let part = self.part(at);
+        let is_crate = part.word == "crate";
+        if !is_crate && !self.is_folder(at) && at != self.open {
+            return None;
+        }
+        let is_file = is_module(part) || is_crate;
+        is_file.then(|| StableName::from_text(&format!("file:{}", part.code.path)))
+    }
+
+    /// The part of a box.
+    pub(super) fn node(&self, name: &StableName) -> Option<usize> {
+        let path = name.as_str().strip_prefix("file:");
+        self.index.find(name).or_else(|| self.at(path?))
+    }
+
+    /// The files of a row: the own file of a part alone, or all in a folder.
+    pub(super) fn files_of(&self, at: usize, item: &Item) -> Vec<usize> {
+        match self.own_file(at).as_ref() == Some(&item.part) {
+            true => vec![at],
+            false => self.files_below(at),
+        }
+    }
+
+    /// The row of the own file of a part, when its code does something.
+    pub(super) fn file_row(&self, at: usize) -> Option<Item> {
+        let path = self.file(at)?;
+        let text = self.does_itself(at);
+        if text.is_none() && !self.work.steps.contains_key(path) {
+            return None;
+        }
+        let name = path.rsplit('/').next().unwrap_or(path);
+        self.file_item(at, name, text)
+    }
+
+    pub(super) fn file_item(&self, at: usize, name: &str, text: Option<String>) -> Option<Item> {
+        let part = self.own_file(at)?;
+        Some(row(&part, name.to_owned(), fitting(name, text, true)))
+    }
+
+    /// The path of the own file of a part, from the folder with the code.
+    pub(super) fn file_path(&self, at: usize) -> &str {
+        let app = &self.part(self.app).code.path;
+        let source = app.rfind('/').map_or("", |end| &app[..=end]);
+        let own = &self.part(at).code.path;
+        own.strip_prefix(source).unwrap_or(own)
+    }
+
+    /// True for `mod read { … }`: its code is in the file of another module.
+    pub(super) fn is_inline(&self, at: usize) -> bool {
+        !self.index.is_folder(at) && is_module(self.part(at)) && self.part(at).span.is_some()
+    }
+
+    /// The module whose file has the code of a part.
+    pub(super) fn file_of(&self, at: usize) -> usize {
+        let mut chain = self.index.chains[at].iter().rev().copied();
+        let file = chain.find(|&own| !self.is_inline(own));
+        file.filter(|_| self.is_inline(at)).unwrap_or(at)
+    }
+
+    fn file(&self, at: usize) -> Option<&str> {
+        self.has_code(at).then(|| self.part(at).code.path.as_str())
+    }
+
+    /// The files that join routes, with the ones that answer them.
+    fn ways(&self) -> &Ways {
+        static NONE: Ways = Ways::new();
+        if self.is_crate {
+            &self.work.requests.ways
+        } else {
+            &NONE
+        }
+    }
+
+    /// How many addresses a file joins that other files answer.
+    pub(super) fn joined_urls(&self, at: usize) -> Option<String> {
+        let path = self.file(at)?;
+        let answers = self.ways().get(path)?;
+        answers.keys().any(|answer| answer != path).then(|| {
+            let urls: BTreeSet<&String> = answers.values().flatten().collect();
+            // The words of the first picture.
+            let places = &self.work.requests.places[path];
+            let files = count(places.len(), "file", "files");
+            format!("{} in {files}", count(urls.len(), "URL", "URLs"))
+        })
+    }
+
+    /// True when the first file joins the route that the second one answers.
+    fn answers(&self, from: usize, to: usize) -> bool {
+        let ends = self.file(from).zip(self.file(to));
+        ends.is_some_and(|(from, to)| {
+            let ways = self.ways().get(from);
+            from != to && ways.is_some_and(|own| own.contains_key(to))
+        })
+    }
+
+    /// True for a relation with a line of the way in.
+    pub(super) fn is_way(&self, own: &Use) -> bool {
+        self.joins && self.answers(own.from, own.to)
+    }
+
+    /// True when the code that answers names the file that joins its routes:
+    /// the request goes the other way.
+    pub(super) fn goes_back(&self, own: &Use) -> bool {
+        self.joins && self.answers(own.to, own.from)
+    }
+
+    /// True when the first file of a relation runs the code of the other one
+    /// for a request.
+    pub(super) fn runs(&self, own: &Use) -> bool {
+        let mut found = own.relation.found.iter();
+        found.any(|found| found.fact == FactKind::RunsRoute) || self.answers(own.from, own.to)
+    }
+
+    /// The files outside that join the routes of this folder.
+    pub(super) fn ways_in(&self) -> BTreeSet<usize> {
+        let own: BTreeSet<&str> = self.own.iter().filter_map(|&at| self.file(at)).collect();
+        let ways = self.ways().iter();
+        let ways = ways.filter(|(_, answers)| answers.keys().any(|path| own.contains(&**path)));
+        ways.filter_map(|(path, _)| self.at(path))
+            .filter(|at| !self.own.contains(at) && self.index.chains[*at].contains(&self.app))
+            .collect()
+    }
+
+    /// The part of a file.
+    pub(super) fn at(&self, path: &str) -> Option<usize> {
+        let modules = self.levels.modules.get(path);
+        modules.or_else(|| self.levels.files.get(path)).copied()
+    }
+
+    /// The lines `runs` from each file that joins routes to the ones that
+    /// answer them, when an end is in the folder. The routes can pass other
+    /// files between the two, so the map can have no relation for a pair.
+    pub(super) fn add_ways(&self, drawn: &Drawn, found: &mut Lines) {
+        for (path, answers) in self.ways() {
+            let Some(from) = self.at(path) else {
+                continue;
+            };
+            let mut ends = BTreeSet::new();
+            for to in answers.keys().filter_map(|path| self.at(path)) {
+                if from == to || !self.own.contains(&from) && !self.own.contains(&to) {
+                    continue;
+                }
+                if let Some(pair) = self.drawn(from, drawn).zip(self.drawn(to, drawn)) {
+                    let numbers = self.from(from).filter(|own| own.to == to);
+                    let numbers: Vec<usize> = numbers.map(|own| own.number).collect();
+                    ends.insert((pair.0.0, pair.1.0, numbers));
+                }
+            }
+            let own = |name: &StableName| self.is_own(name);
+            let rows: BTreeSet<_> = ends.iter().map(|(_, to, _)| to.clone()).collect();
+            let is_one = rows.len() > REQUESTS && rows.iter().all(own);
+            for (from, to, numbers) in ends {
+                let open = self.index.name(self.open);
+                let to = if is_one { open.clone() } else { to };
+                if from == to || from == *open {
+                    continue;
+                }
+                let look = LineLook {
+                    word: Some("runs".to_owned()),
+                    quiet: false,
+                };
+                let pair = (from, to);
+                let line = found.pairs.entry(pair.clone()).or_default();
+                line.look = look.clone();
+                for number in numbers {
+                    add(found, pair.clone(), number, look.clone());
+                }
+            }
+        }
+    }
+}
+
+impl Work {
+    /// True for a crate that a request passes: only then its folders say how.
+    pub(super) fn passes<'a>(&self, mut paths: impl Iterator<Item = &'a str>) -> bool {
+        paths.any(|path| self.requests.passed.contains(path))
+    }
+
+    /// True for a crate with the first picture of a request.
+    pub(super) fn answers<'a>(&self, mut paths: impl Iterator<Item = &'a str>) -> bool {
+        paths.any(|path| {
+            self.requests
+                .ways
+                .values()
+                .any(|own| own.contains_key(path))
+        })
+    }
+}

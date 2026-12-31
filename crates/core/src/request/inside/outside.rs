@@ -5,7 +5,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{FactKind, Role};
 
+use super::crates;
 use super::files::Files;
+use super::ways::is_module;
 use crate::request::changed::More;
 use crate::request::numbers::count;
 use crate::request::{Item, Look, all_items};
@@ -52,12 +54,13 @@ impl Files<'_> {
         let mut groups: BTreeMap<usize, Group> = BTreeMap::new();
         for own in self.uses() {
             let (from, to) = (self.own.contains(&own.from), self.own.contains(&own.to));
-            let other = if from { own.to } else { own.from };
-            if from && to || self.part(other).role != Role::Inside || !self.is_near(other) {
+            let other = self.file_of(if from { own.to } else { own.from });
+            let is_code = self.part(other).role == Role::Inside && self.is_near(other);
+            if from && to || !is_code && self.other_crate(other).is_none() {
                 continue;
             }
             // The code of a folder that holds this one is no other place.
-            if self.index.chains[self.open].contains(&other) {
+            if self.index.chains[self.open].contains(&other) && self.own_file(other).is_none() {
                 continue;
             }
             let mut group = self.group(other);
@@ -67,8 +70,7 @@ impl Files<'_> {
                 group = other;
             }
             let group = groups.entry(group).or_default();
-            let mut found = own.relation.found.iter();
-            let runs = found.any(|found| found.fact == FactKind::RunsRoute);
+            let runs = self.runs(&own);
             group.runs |= self.joins && from && runs;
             if to {
                 group.first |= runs;
@@ -80,12 +82,18 @@ impl Files<'_> {
                 group.used.entry(other).or_default().insert(by);
             }
         }
+        for at in self.ways_in() {
+            let group = groups.entry(at).or_default();
+            group.first = true;
+            group.callers.insert(at);
+        }
         // The code before the routes of a folder above runs for this one too.
         for (at, found) in self.runs_above() {
             let group = groups.entry(at).or_default();
             group.first = found;
             group.callers.insert(at);
         }
+        self.join_crates(&mut groups);
         let mut around = Around::default();
         let mut order: Vec<(usize, Group)> = groups.into_iter().collect();
         let place = |group: &Group| {
@@ -103,7 +111,8 @@ impl Files<'_> {
             }
             // The request goes to the right, also when the code that it runs
             // uses the settings beside the routes.
-            let is_left = group.callers.len() > group.used.len() && !group.runs;
+            let is_way = self.joins && group.first;
+            let is_left = is_way || group.callers.len() > group.used.len() && !group.runs;
             let item = self.outside(at, &group, is_left, (most, &mut room));
             match is_left {
                 true => around.left.push(item),
@@ -111,6 +120,26 @@ impl Files<'_> {
             }
         }
         around
+    }
+
+    /// Many crates are in one box: the folder that holds them.
+    fn join_crates(&self, groups: &mut BTreeMap<usize, Group>) {
+        let crates = groups.iter().filter(|(at, group)| {
+            self.other_crate(**at) == Some(**at) && !group.used.is_empty() && !group.first
+        });
+        let crates: Vec<usize> = crates.map(|(at, _)| *at).collect();
+        if crates.len() <= crates::MOST {
+            return;
+        }
+        for at in crates {
+            if let Some(holder) = self.crate_holder(at)
+                && let Some(own) = groups.remove(&at)
+            {
+                let by = own.used.into_values().flatten();
+                let all = groups.entry(holder).or_default();
+                all.used.entry(at).or_default().extend(by);
+            }
+        }
     }
 
     /// True for a part of the same App.
@@ -160,7 +189,23 @@ impl Files<'_> {
         is_left: bool,
         (most, room): (usize, &mut usize),
     ) -> Item {
-        if !self.is_folder(at) && self.index.children[at].is_empty() {
+        if self.joins && self.index.is_folder(at) && self.other_crate(at).is_none() {
+            let mut crates = group.used.keys();
+            if crates.any(|&own| self.other_crate(own) == Some(own)) {
+                return self.crates_frame(at, &group.used);
+            }
+        }
+        if self.other_crate(at) == Some(at) {
+            return self.crate_row(at, is_left.then_some(group.callers.len()));
+        }
+        let is_above = self.index.chains[self.open].contains(&at);
+        if let Some(item) = is_above
+            .then(|| self.file_item(at, self.file_path(at), self.does_outside_itself(at)))
+            .flatten()
+        {
+            return item;
+        }
+        if !self.is_folder(at) && (is_module(self.part(at)) || self.index.children[at].is_empty()) {
             return self.small(at, self.path(at), self.does_outside(at));
         }
         let mut files: Vec<(usize, usize)> = match is_left {
@@ -172,7 +217,11 @@ impl Files<'_> {
         };
         files.sort_unstable();
         // A folder with no part for its files is no row in its own frame.
+        let count_all = files.len();
         files.retain(|&(_, own)| own != at);
+        let own = (files.len() < count_all && self.own_file(at).is_some())
+            .then(|| self.file_row(at))
+            .flatten();
         if files.is_empty() {
             return self.small(at, self.path(at), self.holds(at));
         }
@@ -201,14 +250,12 @@ impl Files<'_> {
         *room -= files.len();
         let folder = self.path(at);
         item.look = Look::Frame;
-        item.items = files
-            .iter()
-            .map(|&own| {
-                let path = self.path(own);
-                let name = path.strip_prefix(&folder).unwrap_or(&self.part(own).label);
-                self.small(own, name.to_owned(), self.does_outside(own))
-            })
-            .collect();
+        let shown = files.iter().map(|&own| {
+            let path = self.path(own);
+            let name = path.strip_prefix(&folder).unwrap_or(&self.part(own).label);
+            self.small(own, name.to_owned(), self.does_outside(own))
+        });
+        item.items = own.into_iter().chain(shown).collect();
         let named = if is_left {
             &BTreeSet::new()
         } else {

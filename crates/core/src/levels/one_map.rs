@@ -23,6 +23,8 @@ pub(crate) struct MapLevels<'a> {
     pub ends: Vec<Option<(usize, usize)>>,
     /// The part of each file, by its path; none with no folders.
     pub files: HashMap<&'a str, usize>,
+    /// The same for the modules of Rust, which can have other ones in them.
+    pub modules: HashMap<&'a str, usize>,
 }
 
 /// No line: the lines of a level that has none.
@@ -46,10 +48,14 @@ impl<'a> MapLevels<'a> {
             }
             ends.push(both[0].zip(both[1]));
         }
-        let mut files = HashMap::new();
+        let (mut files, mut modules) = (HashMap::new(), HashMap::new());
         for (at, part) in map.parts.iter().enumerate().filter(|_| folders.is_some()) {
             if part.role == Role::Inside && !is_folder(part) {
                 files.entry(part.code.path.as_str()).or_insert(at);
+            }
+            let is_module = part.name.as_str().starts_with("module:") || part.word == "crate";
+            if part.span.is_none() && is_module {
+                modules.entry(part.code.path.as_str()).or_insert(at);
             }
         }
         MapLevels {
@@ -58,6 +64,7 @@ impl<'a> MapLevels<'a> {
             near,
             ends,
             files,
+            modules,
         }
     }
 
