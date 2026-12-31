@@ -21,6 +21,7 @@ mod joins;
 mod layout;
 mod lines;
 mod outside;
+mod package_tree;
 mod rank;
 mod rows;
 mod sides;

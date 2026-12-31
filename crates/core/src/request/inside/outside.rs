@@ -1,6 +1,7 @@
 //! What is around an open folder (33i): who asks it at the left, and at the
 //! right the files that it uses, each one in its folder.
 
+use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{FactKind, Role};
@@ -108,7 +109,10 @@ impl Files<'_> {
             let by = group.used.values().flatten().copied();
             by.min().unwrap_or(usize::MAX)
         };
-        order.sort_by_key(|(at, group)| (!group.first, place(group), *at));
+        // In a Go app each handler uses many packages: the one that asks the
+        // most is first, and open.
+        let asks = |at: usize| Reverse(if self.is_go() { self.asking(at) } else { 0 });
+        order.sort_by_key(|(at, group)| (!group.first, asks(*at), place(group), *at));
         let folders = order.iter().filter(|(_, group)| !group.used.is_empty());
         let mut room = MOST_ROWS.saturating_sub(folders.count());
         room = room.clamp(MOST, MOST_IN_ALL);

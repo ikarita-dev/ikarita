@@ -11,6 +11,13 @@ use crate::request::outside::Notes;
 
 impl Files<'_> {
     pub(super) fn url_count(&self) -> usize {
+        if self.is_go() {
+            // The first picture counts the files of the package only.
+            let files = self.own_files().into_iter();
+            let urls = files.flat_map(|at| urls(self.part(at)));
+            let paths = urls.filter_map(|own| Some(own.split(' ').next_back()?.to_owned()));
+            return paths.collect::<BTreeSet<String>>().len();
+        }
         self.count_urls(self.open)
     }
 
@@ -34,13 +41,21 @@ impl Files<'_> {
         found.len()
     }
 
+    /// The files that the head counts: a Go package has only the ones that are
+    /// directly in its folder.
+    fn own_files(&self) -> Vec<usize> {
+        let mut files = self.files_below(self.open);
+        files.retain(|&at| !self.is_go() || self.index.children[self.open].contains(&at));
+        files
+    }
+
     /// How many tables the files of the open folder of a crate ask: the
     /// boxes beside it can ask other ones.
     pub(super) fn table_count(&self) -> usize {
         if !self.is_crate {
             return 0;
         }
-        let files = self.files_below(self.open);
+        let files = self.own_files();
         let tables = files.iter().filter_map(|&at| self.tables(at));
         let names: BTreeSet<&String> = tables.flat_map(BTreeMap::keys).collect();
         names.len()

@@ -38,7 +38,7 @@ impl Files<'_> {
             return Some(words.join(" · "));
         }
         // `40 URLs in 9 files` says more than the first address.
-        let joins = self.is_go() && self.joined_urls(at).is_some();
+        let joins = self.is_go() && self.joins_many(at);
         let mut words: Vec<String> = match own.as_slice() {
             _ if joins => Vec::new(),
             [] => Vec::new(),

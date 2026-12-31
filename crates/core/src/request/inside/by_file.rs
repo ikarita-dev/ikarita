@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{Found, Map, Part, Relation, StableName};
 
+use super::package_tree;
 use crate::levels::{Folders, Level, LevelLine, MapLevels, RelationKey, one_level};
 use crate::request::changed::Changed;
 use crate::request::{Work, with_request};
@@ -74,6 +75,13 @@ fn of_packages(mut level: Level, now: &Map, old: Option<&Map>) -> Level {
     level.lines.iter_mut().for_each(of_line);
     // Only a package can have a description, not each of its files.
     level.facts.no_description = 0;
+    // The folders between the App and the package are no levels of the page.
+    let app = level.path.iter().position(StableName::is_go_module);
+    let last = level.path.len().saturating_sub(1);
+    let mut at = 0..;
+    level
+        .path
+        .retain(|_| at.next().is_some_and(|at| Some(at) <= app || at == last));
     // The files are no parts of the map data: the page would look for them.
     level.parts.clear();
     level
@@ -107,6 +115,7 @@ pub(crate) fn by_file(map: &Map, work: &Work) -> Option<Map> {
         .iter()
         .filter_map(|(path, home)| Some(row(path, packages.get(home)?)));
     made.parts.extend(rows);
+    package_tree::grow(&mut made.parts);
     made.parts.sort_by(|a, b| a.name.cmp(&b.name));
     Some(made)
 }

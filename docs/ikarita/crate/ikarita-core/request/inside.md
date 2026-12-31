@@ -32,7 +32,7 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 16 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
 - [module `ikarita-core::flow`](../flow.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/lines.rs:10`](../../../../../crates/core/src/request/inside/lines.rs#L10)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/request/inside.rs:12`](../../../../../crates/core/src/request/inside.rs#L12)
 - [module `ikarita-core::places`](../places.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:11`](../../../../../crates/core/src/request/inside/layout.rs#L11)
@@ -63,7 +63,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 18 parts inside, 15 related parts outside and 97 relations.
+This part has 19 parts inside, 15 related parts outside and 99 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,7 +72,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::request::inside::asks`](inside/asks.md) · Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes. · uses 4, used by 2
-- [module `ikarita-core::request::inside::by_file`](inside/by_file.md) · The map with each file of a Go package as a part (33i, "Go"). · uses 3, used by 0
+- [module `ikarita-core::request::inside::by_file`](inside/by_file.md) · The map with each file of a Go package as a part (33i, "Go"). · uses 4, used by 0
 - [module `ikarita-core::request::inside::cards`](inside/cards.md) · Keeps each relation of the files of an open folder that its picture does not draw, so the card names it and Impact counts it. · uses 3, used by 0
 - [module `ikarita-core::request::inside::columns`](inside/columns.md) · The columns of the picture with each file of a full folder (33i): the rows of the short picture keep their places, and the others come below them and in more columns. · uses 2, used by 0
 - [module `ikarita-core::request::inside::joins`](inside/joins.md) · The lines of an open folder that become one line to or from the folder (33i): the ones of a box that uses many rows, or that many rows use, and the ones of a file with the routes of many files. · uses 4, used by 0
@@ -98,6 +98,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 - [module `ikarita-core::request::inside::crates`](inside/crates.md) · The other crates of a workspace beside an open folder (33i, "Rust"): each one is a row, and many of them are rows of the folder that holds them. · uses 5, used by 1
 - [module `ikarita-core::request::inside::outside`](inside/outside.md) · Finds who asks an open folder and which files outside it uses, and gives each one its folder. · uses 6, used by 2
+- [module `ikarita-core::request::inside::package_tree`](inside/package_tree.md) · The packages of a Go app in the tree of their folders (33i, "Go"). · uses 1, used by 1
 - [module `ikarita-core::request::inside::rank`](inside/rank.md) · Orders the rows of a full folder: the rows of the first picture, then URLs, then the files that ask the most, and last the ones with no word. · uses 4, used by 1
 - [module `ikarita-core::request::inside::tables`](inside/tables.md) · Names on the box of a database only the tables that the files of the picture ask. · uses 8, used by 2
 - [module `ikarita-core::request::inside::words`](inside/words.md) · Says in a few words what each file of a folder does: its URL, its server action, its tables, its services. · uses 7, used by 4

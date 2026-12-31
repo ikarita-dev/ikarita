@@ -47,7 +47,7 @@ Indirect: 16 more parts, through the parts above.
 - [module `ikarita-core::request::inside::crates`](crates.md) · approximate · `use` line · [`crates/core/src/request/inside/crates.rs:7`](../../../../../../crates/core/src/request/inside/crates.rs#L7)
 - [module `ikarita-core::request::inside::joins`](joins.md) · approximate · `use` line · [`crates/core/src/request/inside/joins.rs:9`](../../../../../../crates/core/src/request/inside/joins.rs#L9)
 - [module `ikarita-core::request::inside::lines`](lines.md) · approximate · `use` line · [`crates/core/src/request/inside/lines.rs:8`](../../../../../../crates/core/src/request/inside/lines.rs#L8)
-- [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:9`](../../../../../../crates/core/src/request/inside/outside.rs#L9)
+- [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:10`](../../../../../../crates/core/src/request/inside/outside.rs#L10)
 - [module `ikarita-core::request::inside::rank`](rank.md) · approximate · `use` line · [`crates/core/src/request/inside/rank.rs:9`](../../../../../../crates/core/src/request/inside/rank.rs#L9)
 - [module `ikarita-core::request::inside::rows`](rows.md) · approximate · `use` line · [`crates/core/src/request/inside/rows.rs:9`](../../../../../../crates/core/src/request/inside/rows.rs#L9)
 - [module `ikarita-core::request::inside::sides`](sides.md) · approximate · `use` line · [`crates/core/src/request/inside/sides.rs:5`](../../../../../../crates/core/src/request/inside/sides.rs#L5)

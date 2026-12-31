@@ -207,11 +207,12 @@ pub(super) fn wide_of(left: &[Item], items: &[Item], right: &[Item]) -> i32 {
 /// `module webhook_receiver · 3 URLs · 5 tables · 3 inside`.
 fn head_width(open: &StableName, inside: &Inside) -> i32 {
     let name = open.as_str();
-    if !open.is_module() && !open.is_crate() {
+    if !open.is_module() && !open.is_crate() && !open.is_go_package() {
         return 0;
     }
     let label = open.key().rsplit("::").next().unwrap_or(name);
-    let words = "module  · 10 inside".len() + label.chars().count();
+    let word = if open.is_go_package() { 10 } else { 6 };
+    let words = word + "  · 10 inside".len() + label.chars().count();
     let words = words + inside.numbers().chars().count();
     let words = i32::try_from(words).unwrap_or(i32::MAX / HEAD_LETTER);
     on_grid(words * HEAD_LETTER).min(MOST)

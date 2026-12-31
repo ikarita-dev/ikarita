@@ -118,7 +118,8 @@ impl Files<'_> {
             let urls: BTreeSet<&String> = answers.values().flatten().collect();
             // The words of the first picture.
             let places = self.work.requests.places.get(path);
-            let places = places.filter(|_| !self.is_go());
+            // A Go file with routes of its own only: the files that answer.
+            let places = places.filter(|own| !self.is_go() || own.len() > 1);
             let places = places.map_or(answers.len(), BTreeSet::len);
             let files = count(places, "file", "files");
             format!("{} in {files}", count(urls.len(), "URL", "URLs"))
@@ -128,6 +129,12 @@ impl Files<'_> {
     /// True for an App of Go: a part is a folder with all of its files.
     pub(super) fn is_go(&self) -> bool {
         self.part(self.app).name.is_go_module()
+    }
+
+    /// True for a file whose addresses go to two or more other files.
+    pub(super) fn joins_many(&self, at: usize) -> bool {
+        let answers = self.file(at).and_then(|path| self.ways().get(path));
+        answers.is_some_and(|own| own.len() > 1)
     }
 
     /// `answers 7 URLs`: the code of these addresses is in this file, and
