@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:53:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:26:17+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,51 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.66`
+
+New since `0.1.0-alpha.65`: **in a Laravel app, an open folder tells its part of the way.** Before, it was a list of files and lines with
+no order. Next.js, Rails, CakePHP, Rust and Go had this picture already.
+
+- **At the left is who asks the folder.** `routes/` is first, for example `58 URLs`, with the arrow `request`.
+- **In the middle, each file says what it does,** for example `/debug +5 · reads and writes 9 tables`, `table articles` or
+  `shows likes.blade.php`. Click `+23 more` to see the other files.
+- **At the right are only the files that the folder uses,** with the models first, and below them the tables and the services.
+
+**The components of Livewire are on the way of a request.** Their folder was a small box with no arrow, also when these classes read
+and write most of the data. When a route runs a component or a page shows one, the folder now stands beside the controllers: the routes
+have a line `runs` to it, the pages a line `shows`, and it has a line `asks` to the models. This is for `app/Livewire`, and for
+`app/Http/Livewire` of Livewire 2.
+
+**Some words were false, and they are repaired:**
+
+- A Laravel model with `#[Table('…')]` had the name of a table that does not exist.
+- A cast, an enum or an interface that only names a model said `asks the database`.
+- Two methods of one address in two controllers were two URLs in the folder and one in `routes/`. This was in CakePHP too.
+
+**In CakePHP, Rust and Go, open folders change a little too.** A database with most of its lines from the right stands at the right end
+of its row, so that these lines do not pass through the open folder. In CakePHP and Rust, a closed folder says what it has, for example
+`has 31 files`, because `31 files` looked like the number that the open folder uses.
+
+**On a phone, an open folder starts at its own files.** Before, the screen showed first who asks the folder, and its files were at the
+right end or outside. The arrows that end at the left border say that something is there.
+
+**What it does not have yet.** The words `read` and `written` come from the code that a request reaches. A write that only another
+command does, for example a program that fills the database, does not show there. In a Laravel app this is also true for an artisan
+command and a job of the queue that no request starts. The map does not read another folder of the components in `config/livewire.php`.
+In a folder of a large app that uses 15 or more folders, many lines cross. Symfony, Django, FastAPI and plain TypeScript keep the
+picture that they had.
+
+**The page of a Laravel app is larger,** because each folder has more words and lines. We measured five public apps, in million bytes:
+Laravel.io 0.74 to 0.87, BookStack 2.6 to 3.0, Pterodactyl Panel 3.4 to 4.1, Firefly III 5.5 to 6.7, and Monica 8.7 to 8.4. The first
+picture is ready in 35 to 100 ms, 2 to 14 ms later than before.
+
+The commands do not change.
+
+**When you update,** `ikarita check` can fail until you run `ikarita map`, or commit, one time. In a Laravel app with Livewire, the first
+page of the map names the folder of the components as code that answers. We compared eleven public apps: only this line of Laravel.io
+changes. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each
+person of the team needs `0.1.0-alpha.66`. Your descriptions stay.
 
 ## `0.1.0-alpha.65`
 

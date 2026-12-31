@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ikarita 0.1.0-alpha.65 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
+<!-- ikarita 0.1.0-alpha.66 (https://github.com/ikarita-dev/ikarita): the site of ikarita. Its text, its script and its style have the licence MIT OR Apache-2.0; its two fonts have the licence OFL-1.1 (/site/fonts/). -->
 <html lang="en">
 <head>
 <title>PHP: Laravel, CakePHP and Symfony: the docs of ikarita</title>
@@ -10,8 +10,8 @@
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="icon" href="/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.65">
-<script src="/site/site.js?v=0.1.0-alpha.65"></script>
+<link rel="stylesheet" href="/site/site.css?v=0.1.0-alpha.66">
+<script src="/site/site.js?v=0.1.0-alpha.66"></script>
 <meta property="og:site_name" content="ikarita">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikarita.dev/site/img/preview.png">
@@ -187,7 +187,8 @@
 <section aria-labelledby="livewire">
 <h2 id="livewire"><a href="#livewire">Livewire in Laravel</a></h2>
 <p>A changed Blade view gives the addresses that show it, also through a layout or an <code>@include</code>. The class and the view of a Livewire component give them too, when a page or a route names the component: <code>&lt;livewire:like-article /&gt;</code>, <code>@livewire('like-article')</code> or <code>Route::livewire</code>. What a person starts on the page, for example a click, is <code>approximate</code>.</p>
-<p>An address can be missing: the map does not read the PHP code in a Blade file, a component name that the code makes, or the layout of a component. When a class and a Blade file both have the code of one component, its route has no page: the map does not guess which one runs. We checked two public apps with Livewire 4, and only test examples for Livewire 2 and 3.</p>
+<p>The folder <code>app/Livewire</code>, or <code>app/Http/Livewire</code> of Livewire 2, stands beside the controllers in the first picture when a route or a page names a component. The map does not read another folder in <code>config/livewire.php</code>.</p>
+<p>An address can be missing: the map does not read the PHP code in a Blade file, a component name that the code makes, or the layout of a component. When a class and a Blade file both have the code of one component, its route has no page: the map does not guess which one runs. We checked two public apps with Livewire 4, one private app with Livewire 2, and only test examples for Livewire 3.</p>
 </section>
 <section aria-labelledby="limits">
 <h2 id="limits"><a href="#limits">What it does not show</a></h2>
