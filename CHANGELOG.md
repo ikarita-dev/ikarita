@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:37:39+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:53:00+09:00" }
 ---
 
 # Changelog
@@ -34,6 +34,12 @@ picture of some apps has fewer URLs than before: Gitea had 7 and has 6. In Minif
 **The map names the Go files whose routes it does not read.** An app can make its own router type around a library, as Gitea does. Its
 addresses are still not on the map. Now the picture says `URLs are not read`, and the list of what the map did not look for has these
 files.
+
+**The map of some apps never came, and now it does.** `ikarita` worked without an end when many values of an app follow each other in a
+circle. In a form of Livewire or in a controller of CakePHP, a property can come from the other properties, and these from the first one.
+The reader went on each way between them, and their number doubles with each property. It now reads each one a limited number of times.
+Laravel, CakePHP, Rails and FastAPI had this fault, and Symfony had it for route files that load each other. We tested Django, Next.js, Go
+and Rust with circles too, and they had none. The maps of the 20 public apps that we compared are the same as before.
 
 **A file no longer loses its part because of another language.** In a repository with two languages, the reader of one language could
 leave out a folder that has code of the other one, for example `tests/` with Go packages, or a folder of a CakePHP plugin. These files

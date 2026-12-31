@@ -8,6 +8,7 @@
 /// The modules of this test, in the folder `tests/examples/`.
 mod examples {
     pub mod by_hand;
+    mod circles;
     pub mod committed;
     pub mod extra;
     pub mod fleet;
@@ -32,6 +33,7 @@ mod examples {
     pub mod shop_pages;
     pub mod texts;
     pub mod tree_list;
+    pub mod watch;
     pub mod way_js;
 }
 

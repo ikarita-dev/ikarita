@@ -5,7 +5,7 @@ use ikarita_model::Stop;
 
 use super::super::callbacks::running;
 use super::super::classes::Role;
-use super::{Follow, Form, Here, Out, Value};
+use super::{Follow, Form, Given, Here, Key, Out, Value};
 use crate::parse::{Link, Member};
 use crate::paths::{at_or_below, in_folder};
 
@@ -104,13 +104,28 @@ impl<'f> Follow<'f> {
     /// What a name holds in a method, in its class, or for a view in the
     /// controller that shows it.
     pub(super) fn held(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
-        let key = (std::ptr::from_ref(here.member) as usize, name.to_owned());
-        if !self.open.borrow_mut().insert(key.clone()) {
+        let member = std::ptr::from_ref(here.member) as usize;
+        if self.once.is_open(&Key::Set(member, name.to_owned())) {
             return None;
         }
-        let value = self.held_in(here, name);
-        self.open.borrow_mut().remove(&key);
-        value.or_else(|| self.by_name(name))
+        let find = || self.held_in(here, name).or_else(|| self.by_name(name));
+        self.kept(Key::Held(member, name.to_owned()), false, find)
+    }
+
+    /// The value of a search: for `keeps`, its first value is the last word.
+    pub(super) fn kept(
+        &self,
+        key: Key<'f>,
+        keeps: bool,
+        find: impl FnOnce() -> Option<Value<'f>>,
+    ) -> Option<Value<'f>> {
+        let find = || find().map(Given::of);
+        let given = if keeps {
+            self.once.first(key, find)
+        } else {
+            self.once.get(key, find)
+        };
+        given?.value
     }
 
     pub(super) fn held_in(&self, here: &Here<'_>, name: &str) -> Option<Value<'f>> {
@@ -140,22 +155,19 @@ impl<'f> Follow<'f> {
         if class.role != Role::Controller || action.is_empty() {
             return None;
         }
-        let key = (format!("{}#{action}", here.path), name.to_owned());
-        if let Some(known) = self.held.borrow().get(&key) {
-            return *known;
-        }
-        let run = running(self.classes, here.path, action);
+        let key = Key::Class(format!("{}#{action}", here.path), name.to_owned());
+        self.kept(key, true, || self.set_before(here.path, action, name))
+    }
+
+    fn set_before(&self, path: &str, action: &str, name: &str) -> Option<Value<'f>> {
+        let run = running(self.classes, path, action);
         // The last callback that sets the name wins.
-        let run = run.iter().rev().filter(|(own, _)| own != action);
+        let run = run.iter().rev().filter(|(own, _)| *own != action);
         let members: Vec<_> = run
-            .filter_map(|(own, _)| self.classes.method(here.path, own))
+            .filter_map(|(own, _)| self.classes.method(path, own))
             .filter(|(_, own)| own.sets.iter().any(|(own, _)| own == name))
             .collect();
-        let value = self.of_members(&members, name);
-        if self.open.borrow().is_empty() || value.is_some() {
-            self.held.borrow_mut().insert(key, value);
-        }
-        value
+        self.of_members(&members, name)
     }
 
     /// What the methods give to `@name`.
@@ -171,10 +183,10 @@ impl<'f> Follow<'f> {
                 nestings: &class.file.inside.nestings,
                 view: false,
             };
-            let open = (std::ptr::from_ref(*member) as usize, name.to_owned());
-            if self.open.borrow_mut().insert(open.clone()) {
-                values.extend(self.of_sets(&here, name));
-                self.open.borrow_mut().remove(&open);
+            let member = std::ptr::from_ref(*member) as usize;
+            if !self.once.is_open(&Key::Held(member, name.to_owned())) {
+                let key = Key::Set(member, name.to_owned());
+                values.extend(self.kept(key, false, || self.of_sets(&here, name)));
             }
         }
         one_of(&values)
@@ -190,10 +202,11 @@ impl<'f> Follow<'f> {
 
     /// What `@name` holds in the methods of a class.
     pub(super) fn of_class(&self, path: &str, name: &str) -> Option<Value<'f>> {
-        let key = (path.to_owned(), name.to_owned());
-        if let Some(known) = self.held.borrow().get(&key) {
-            return *known;
-        }
+        let key = Key::Class(path.to_owned(), name.to_owned());
+        self.kept(key, true, || self.set_in(path, name))
+    }
+
+    fn set_in(&self, path: &str, name: &str) -> Option<Value<'f>> {
         let line = self.classes.line(path);
         let files = line
             .iter()
@@ -205,11 +218,7 @@ impl<'f> Follow<'f> {
         let members: Vec<_> = members
             .filter(|(_, own)| own.sets.iter().any(|(own, _)| own == name))
             .collect();
-        let value = self.of_members(&members, name);
-        if self.open.borrow().is_empty() || value.is_some() {
-            self.held.borrow_mut().insert(key, value);
-        }
-        value
+        self.of_members(&members, name)
     }
 
     /// The model that a name suggests: `repair` and `@repairs`. The code does

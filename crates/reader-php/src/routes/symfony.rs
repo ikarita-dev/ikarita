@@ -17,6 +17,8 @@ mod config;
 pub(crate) const ROUTE: &str = "symfony-route";
 /// The largest route file.
 const LIMIT: usize = 4 << 20;
+/// The bytes of a route file that are one step of the budget.
+const STEP: usize = 16;
 /// The controllers of Symfony itself that answer with no code of the app.
 const FRAMEWORK: &str = "Symfony\\Bundle\\FrameworkBundle\\Controller\\";
 
@@ -36,6 +38,8 @@ struct Symfony<'a> {
     resources: Vec<Resource>,
     /// The route files that are read, in each scope one time.
     read: BTreeSet<String>,
+    /// The route files that the reader is in: two can load each other.
+    open: Vec<String>,
     /// True when a route file cannot be read, or loads a path that is not
     /// fixed.
     dynamic: bool,
@@ -59,6 +63,7 @@ pub(crate) fn draw(
         files,
         resources: Vec::new(),
         read: BTreeSet::new(),
+        open: Vec::new(),
         dynamic: false,
         out: Drawn::default(),
     };
@@ -100,14 +105,20 @@ impl Symfony<'_> {
     /// The routes of one route file, below each of the prefixes.
     fn file(&mut self, path: &str, prefixes: &[String]) -> Result<(), ReaderError> {
         let path = path.to_owned();
-        // A file that two others load is read two times; not more.
-        let open = self.read.len() < 1_000 && self.out.budget.steps(1);
-        if self.repo.binary_search(&path).is_err() || !open {
+        let is_new = !self.open.contains(&path) && self.read.len() < 1_000;
+        if !is_new || self.repo.binary_search(&path).is_err() || !self.out.budget.steps(1) {
             return Ok(());
         }
         if !self.read.insert(path.clone()) && prefixes == [String::new()] {
             return Ok(());
         }
+        self.open.push(path.clone());
+        let read = self.routes_of(path, prefixes);
+        self.open.pop();
+        read
+    }
+
+    fn routes_of(&mut self, path: String, prefixes: &[String]) -> Result<(), ReaderError> {
         if path.ends_with(".php") {
             let Some(script) = self.files.script(&path)?.cloned() else {
                 self.dynamic = true;
@@ -120,6 +131,10 @@ impl Symfony<'_> {
             return self.script(&path, &script, prefixes);
         }
         let bytes = self.files.bytes(&path, LIMIT)?;
+        // Each load of a file reads its text again.
+        if !self.out.budget.steps(bytes.len() / STEP) {
+            return Ok(());
+        }
         let top = std::str::from_utf8(&bytes)
             .ok()
             .filter(|_| bytes.len() <= LIMIT)

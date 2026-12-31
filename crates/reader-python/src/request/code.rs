@@ -4,6 +4,9 @@
 
 use std::cell::{OnceCell, RefCell};
 use std::collections::HashMap;
+use std::rc::Rc;
+
+use ikarita_model::Once;
 
 use super::outline::{Bind, Call, Class, Ex, Function, Outline};
 use crate::look::Look;
@@ -56,6 +59,9 @@ pub(super) enum Value<'r> {
     Parameter(Id, usize),
 }
 
+/// Texts by the place of their expression, its function and its depth.
+type Texts = Fast<(usize, Id, usize), Rc<Vec<String>>>;
+
 /// The outlines of the kept files.
 pub(super) struct Code<'r> {
     pub look: &'r Look<'r>,
@@ -69,6 +75,14 @@ pub(super) struct Code<'r> {
     /// What each name of a function is: the code of a base class is read again
     /// for each class below it.
     names: RefCell<Fast<(Id, &'r str), Option<Value<'r>>>>,
+    /// Each class with its bases.
+    lines: RefCell<Fast<Id, Rc<Vec<Id>>>>,
+    /// The class of the object that each function gives.
+    gives: Once<Id, Id>,
+    /// What each expression can be, by its place.
+    items: Once<(usize, Id), Rc<items::Items<'r>>>,
+    /// The texts of each expression, by its place and its depth in the search.
+    pub(super) texts: RefCell<Texts>,
 }
 
 impl<'r> Code<'r> {
@@ -91,7 +105,21 @@ impl<'r> Code<'r> {
             imports: RefCell::default(),
             tops,
             names: RefCell::default(),
+            lines: RefCell::default(),
+            gives: Once::default(),
+            items: Once::default(),
+            texts: RefCell::default(),
         }
+    }
+
+    /// True when a value goes through too many names: what needs it is not
+    /// the last word.
+    fn is_deep(&self, depth: usize) -> bool {
+        let is_deep = depth > STEPS;
+        if is_deep {
+            self.gives.stop();
+        }
+        is_deep
     }
 
     pub(super) fn file(&self, path: &str) -> Option<usize> {
@@ -217,7 +245,7 @@ impl<'r> Code<'r> {
     /// A name at the top of a file: its own one, else the one that a star
     /// import or a module inside a package gives.
     pub(super) fn of_file(&self, file: usize, name: &str, depth: usize) -> Option<Value<'r>> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
         let top = Id { file, at: 0 };
@@ -242,7 +270,7 @@ impl<'r> Code<'r> {
 
     /// The first value of a name.
     pub(super) fn name(&self, name: &str, scope: Id, depth: usize) -> Option<Value<'r>> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
         if matches!(name, "self" | "cls")
@@ -266,13 +294,14 @@ impl<'r> Code<'r> {
     }
 
     /// The same as `name`, and the answer is kept. An answer from far down can
-    /// miss a part: it is not kept.
+    /// miss a part: it is not kept. The same is true inside a search for what a
+    /// function gives.
     fn kept_name(&self, name: &'r str, scope: Id, depth: usize) -> Option<Value<'r>> {
         if let Some(known) = self.names.borrow().get(&(scope, name)) {
             return known.clone();
         }
         let found = self.name(name, scope, depth);
-        if depth < STEPS / 4 {
+        if depth < STEPS / 4 && self.gives.is_idle() {
             let mut names = self.names.borrow_mut();
             names.insert((scope, name), found.clone());
         }
@@ -297,7 +326,7 @@ impl<'r> Code<'r> {
 
     /// What an expression names.
     pub(super) fn value(&self, ex: &'r Ex, scope: Id, depth: usize) -> Option<Value<'r>> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
         match ex {

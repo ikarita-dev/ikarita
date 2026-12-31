@@ -24,14 +24,14 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:8`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L8)
+- [crate `ikarita-model`](../../../ikarita-model.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:9`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L9)
 - [module `ikarita-reader-ruby::index`](../../~69ndex.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:8`](../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L8)
-- [module `ikarita-reader-ruby::parse`](../../parse.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:13`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L13)
-- [module `ikarita-reader-ruby::paths`](../../paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow.rs:14`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L14)
+- [module `ikarita-reader-ruby::parse`](../../parse.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:14`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L14)
+- [module `ikarita-reader-ruby::paths`](../../paths.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow.rs:15`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L15)
 - [module `ikarita-reader-ruby::request::steps::callbacks`](callbacks.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow/held.rs:6`](../../../../../../crates/reader-ruby/src/request/steps/follow/held.rs#L6)
-- [module `ikarita-reader-ruby::request::steps::classes`](classes.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:10`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L10)
-- [module `ikarita-reader-ruby::request::steps::names`](names.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow/calls.rs:7`](../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L7)
-- [module `ikarita-reader-ruby::request::steps::overridden`](overridden.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow.rs:11`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L11)
+- [module `ikarita-reader-ruby::request::steps::classes`](classes.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow.rs:11`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L11)
+- [module `ikarita-reader-ruby::request::steps::names`](names.md) · approximate · 2 relations of parts inside · [`crates/reader-ruby/src/request/steps/follow/calls.rs:9`](../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L9)
+- [module `ikarita-reader-ruby::request::steps::overridden`](overridden.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow.rs:12`](../../../../../../crates/reader-ruby/src/request/steps/follow.rs#L12)
 - [module `ikarita-reader-ruby::request::views`](../views.md) · approximate · 1 relation of a part inside · [`crates/reader-ruby/src/request/steps/follow/by_rule.rs:10`](../../../../../../crates/reader-ruby/src/request/steps/follow/by_rule.rs#L10)
 
 ## Used by

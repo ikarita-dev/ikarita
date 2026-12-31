@@ -100,37 +100,9 @@ impl Tables<'_> {
     /// The result of a method that the class has.
     pub(super) fn given(&self, own: &Own<'_>, method: &str, depth: usize) -> Option<Of> {
         let (path, member) = own.method(method)?;
-        self.once((own.name.clone(), method.to_owned()), || {
+        self.given.first((own.name.clone(), method.to_owned()), || {
             self.gives(own, (path, member), depth)
         })
-    }
-
-    /// A result that the reader looks for one time.
-    pub(super) fn once(
-        &self,
-        key: (String, String),
-        find: impl FnOnce() -> Option<Of>,
-    ) -> Option<Of> {
-        if let Some(known) = self.given.borrow().get(&key) {
-            return known.clone();
-        }
-        let depth = self.open.borrow().len();
-        let same = self.open.borrow().get(&key).copied();
-        if let Some(above) = same {
-            self.cut.set(self.cut.get().min(above));
-            return None;
-        }
-        self.open.borrow_mut().insert(key.clone(), depth);
-        let before = self.cut.replace(usize::MAX);
-        let found = find();
-        self.open.borrow_mut().remove(&key);
-        // A result that needed one that is not ready yet is not the last word.
-        let cut = Some(self.cut.get()).filter(|above| *above < depth);
-        self.cut.set(before.min(cut.unwrap_or(usize::MAX)));
-        if found.is_some() || cut.is_none() {
-            self.given.borrow_mut().insert(key, found.clone());
-        }
-        found
     }
 
     fn gives(&self, own: &Own<'_>, of: (&str, &Member), depth: usize) -> Option<Of> {
@@ -160,6 +132,10 @@ impl Tables<'_> {
                 gives
                     .find_map(|at| values.get(*at as usize).cloned().flatten())
                     .or(result)
+            }
+            None | Some(Of::Open) => {
+                self.given.stop();
+                result
             }
             result => result,
         }

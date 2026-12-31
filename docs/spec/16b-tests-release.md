@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the repository of ikarita: the tests, the CI and the
 description: "Collects the tests of each spec file into one plan: the suites, where they live, the tools that each needs, what the CI of the repository of ikarita runs on each push, and the steps of a release in their order."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T12:57:52+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:55:00+09:00" }
 ---
 
 This file is the second of four files on the repository of ikarita. It
@@ -122,6 +122,11 @@ the spec files add: the byte rules and the links of the committed map
 of `example-fleet` (below). The reference walk of `07d` is in the core
 crate and only the tests use it; the test of the page compares the
 marks of the script with `expected/impact.json`.
+
+An example that gives no map after 90 seconds stops the tests and says its
+name (D1187). The folder `tests/examples/circles/` writes code for each
+stack in which ten members each need all the others: properties, methods,
+texts, routes, templates and types. Each of them must give a map too.
 
 `ikarita map --dry-run` on `example-fleet` must end in less than 60
 seconds. This is only a guard against a hang (D801); the speed tests

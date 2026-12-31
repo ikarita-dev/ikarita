@@ -177,7 +177,7 @@ impl<'c> Tables<'c> {
 
     fn held(&self, own: &Own<'_>, name: &str, depth: usize) -> Option<Of> {
         let key = (own.name.clone(), format!("${name}"));
-        self.once(key, || self.found(own, name, depth))
+        self.given.first(key, || self.found(own, name, depth))
     }
 
     fn found(&self, own: &Own<'_>, name: &str, depth: usize) -> Option<Of> {
@@ -222,7 +222,11 @@ impl<'c> Tables<'c> {
                 let mut sets = member.sets.iter();
                 sets.any(|(own, _)| own == name)
             });
-            for member in sets.filter(|_| depth < super::DEPTH) {
+            for member in sets {
+                if depth >= super::DEPTH {
+                    self.given.stop();
+                    break;
+                }
                 let mut here = Here {
                     path,
                     member: &member.name,

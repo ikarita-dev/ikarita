@@ -1,6 +1,8 @@
 //! The fixed texts of the code (33k): each text that an expression can give,
 //! with a hole for each part that only the running program knows.
 
+use std::rc::Rc;
+
 use ikarita_model::HOLE;
 
 use super::code::{Bound, Code, Id, Value};
@@ -24,10 +26,26 @@ impl<'r> Code<'r> {
         self.texts_in(ex, scope, 0)
     }
 
+    /// Reads an expression one time for each depth: functions can give what
+    /// the others give, and the ways between them double at each step.
     fn texts_in(&self, ex: &'r Ex, scope: Id, depth: usize) -> Vec<String> {
         if depth > DEEPEST {
             return hole();
         }
+        if let Ex::Text(text, _) = ex {
+            return vec![text.clone()];
+        }
+        let key = (std::ptr::from_ref(ex) as usize, scope, depth);
+        if let Some(known) = self.texts.borrow().get(&key) {
+            return known.to_vec();
+        }
+        let found = self.read_texts(ex, scope, depth);
+        let mut texts = self.texts.borrow_mut();
+        texts.insert(key, Rc::new(found.clone()));
+        found
+    }
+
+    fn read_texts(&self, ex: &'r Ex, scope: Id, depth: usize) -> Vec<String> {
         let deep = depth + 1;
         match ex {
             Ex::Text(text, _) => vec![text.clone()],
@@ -82,7 +100,7 @@ impl<'r> Code<'r> {
     /// The texts of `for x in list`, when each item is a text.
     fn of_list(&self, ex: &'r Ex, scope: Id) -> Vec<String> {
         let mut found = Vec::new();
-        for (own, _) in self.items(ex, scope) {
+        for (own, _) in self.items(ex, scope).iter() {
             match own {
                 Ex::List(all) => found.extend(all.iter()),
                 _ => return hole(),
@@ -93,8 +111,8 @@ impl<'r> Code<'r> {
 
     /// The texts of an item of a list or of a dictionary.
     fn of_items(&self, ex: &'r Ex, scope: Id) -> Vec<String> {
-        let all = self.items(ex, scope).into_iter();
-        fixed(&all.map(|own| own.0).collect::<Vec<_>>())
+        let all = self.items(ex, scope);
+        fixed(&all.iter().map(|own| own.0).collect::<Vec<_>>())
     }
 
     fn of_call(&self, call: &'r Call, scope: Id, depth: usize) -> Vec<String> {

@@ -5,8 +5,8 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    FunctionLines, NotFollowed, NotLookedFor, OpenQuery, Place, RouteStart, StableName, StepFact,
-    TableFact, TableMade, WayInFact, WayLimits, sql,
+    FunctionLines, NotFollowed, NotLookedFor, Once, OpenQuery, Place, RouteStart, StableName,
+    StepFact, TableFact, TableMade, WayInFact, WayLimits, sql,
 };
 
 mod answers;
@@ -116,6 +116,7 @@ pub(crate) fn request_facts<'r>(
             .filter(|((_, pattern), _)| *pattern == FASTAPI)
             .map(|((app, _), only)| (app, only))
             .collect(),
+        chains: Once::default(),
     };
     let orm = Tables::new(&code);
     let base = Base::new(&code);

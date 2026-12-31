@@ -1,7 +1,7 @@
 //! The functions that a value runs, and the ones that `Depends(…)` gives
 //! (33k).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet, VecDeque};
 
 use super::super::code::{Bound, Id, Value};
 use super::super::depends;
@@ -18,31 +18,42 @@ impl<'r> Reach<'_, 'r> {
 
     /// The functions that a value runs: the one of a call, or one that a call
     /// gives to another function (D1141).
-    pub(super) fn runs(
+    pub(super) fn runs(&self, ex: &'r Ex, scope: Id, is_called: bool, own: &mut BTreeSet<Id>) {
+        // Each value one time: two names can stand for each other.
+        let mut seen = HashSet::new();
+        let mut front = VecDeque::from([(ex, scope, is_called, 0)]);
+        while let Some((ex, scope, is_called, depth)) = front.pop_front() {
+            if depth <= 6 && seen.insert((std::ptr::from_ref(ex), scope, is_called)) {
+                let mut look = |ex: &'r Ex, scope: Id, is_called: bool| {
+                    front.push_back((ex, scope, is_called, depth + 1));
+                };
+                self.runs_here(ex, scope, is_called, &mut look, own);
+            }
+        }
+    }
+
+    fn runs_here(
         &self,
         ex: &'r Ex,
         scope: Id,
         is_called: bool,
-        depth: usize,
+        look: &mut dyn FnMut(&'r Ex, Id, bool),
         own: &mut BTreeSet<Id>,
     ) {
-        if depth > 6 {
-            return;
-        }
         let values = match ex {
             Ex::Name(name) => self.code.all_of(name, scope),
             Ex::Field(..) => self.code.value(ex, scope, 0).into_iter().collect(),
             Ex::Either(all) => {
                 for ex in all {
-                    self.runs(ex, scope, is_called, depth + 1, own);
+                    look(ex, scope, is_called);
                 }
                 return;
             }
             // `HANDLERS[kind](…)`: each item that the code can call.
             Ex::Index(..) if is_called => {
-                for (item, at) in self.code.items(ex, scope) {
+                for (item, at) in self.code.items(ex, scope).iter() {
                     if !matches!(item, Ex::Index(..)) {
-                        self.runs(item, at, true, depth + 1, own);
+                        look(item, *at, true);
                     }
                 }
                 return;
@@ -65,13 +76,13 @@ impl<'r> Reach<'_, 'r> {
                     ..
                 }) => match ex {
                     Ex::Name(_) | Ex::Field(..) | Ex::Either(_) | Ex::Index(..) if !each => {
-                        self.runs(ex, scope, is_called, depth + 1, own);
+                        look(ex, scope, is_called);
                     }
                     // `for step in (load, save): step(conn)`.
                     ex if each && is_called => {
-                        for (list, at) in self.code.items(ex, scope) {
+                        for (list, at) in self.code.items(ex, scope).iter() {
                             for item in list.inner() {
-                                self.runs(item, at, true, depth + 1, own);
+                                look(item, *at, true);
                             }
                         }
                     }
@@ -144,16 +155,16 @@ impl<'r> Reach<'_, 'r> {
                 of => of,
             };
             if let Some(of) = of {
-                self.runs(of, scope, true, 0, &mut own.functions);
+                self.runs(of, scope, true, &mut own.functions);
             }
             return;
         };
-        self.runs(ex, scope, true, 0, &mut own.functions);
+        self.runs(ex, scope, true, &mut own.functions);
         // `Depends(get_repository(Users))`: the function that it gives.
         if let Ex::Call(call) = ex {
-            self.runs(&call.callee, scope, true, 0, &mut own.functions);
+            self.runs(&call.callee, scope, true, &mut own.functions);
             for arg in &call.args {
-                self.runs(arg, scope, false, 0, &mut own.functions);
+                self.runs(arg, scope, false, &mut own.functions);
             }
             if let Some(value) = self.code.value(ex, scope, 0) {
                 own.functions.extend(self.call_of(&value));

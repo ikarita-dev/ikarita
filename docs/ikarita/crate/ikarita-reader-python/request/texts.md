@@ -23,9 +23,9 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/request/texts.rs:4`](../../../../../crates/reader-python/src/request/texts.rs#L4)
-- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/texts.rs:6`](../../../../../crates/reader-python/src/request/texts.rs#L6)
-- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/texts.rs:7`](../../../../../crates/reader-python/src/request/texts.rs#L7)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/request/texts.rs:6`](../../../../../crates/reader-python/src/request/texts.rs#L6)
+- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/texts.rs:8`](../../../../../crates/reader-python/src/request/texts.rs#L8)
+- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/texts.rs:9`](../../../../../crates/reader-python/src/request/texts.rs#L9)
 
 Indirect: 4 more parts, through the parts above.
 

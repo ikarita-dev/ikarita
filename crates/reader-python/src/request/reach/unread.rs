@@ -204,7 +204,7 @@ impl<'r> Reach<'_, 'r> {
     ) {
         let calls = calls.iter().map(|(from, call)| {
             let mut to = BTreeSet::new();
-            self.runs(&call.callee, *from, true, 0, &mut to);
+            self.runs(&call.callee, *from, true, &mut to);
             (*from, *call, to)
         });
         let calls: Vec<_> = calls.filter(|own| !own.2.is_empty()).collect();

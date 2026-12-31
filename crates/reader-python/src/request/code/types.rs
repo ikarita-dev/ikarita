@@ -1,6 +1,6 @@
 //! The class of an object, from a written type, a call or `__init__`.
 
-use super::{Bound, Code, Id, STEPS, Value};
+use super::{Bound, Code, Id, Value};
 use crate::request::outline::Ex;
 
 /// A type of the code.
@@ -38,7 +38,7 @@ fn of_text(text: &str) -> Option<Ex> {
 impl<'r> Code<'r> {
     /// The type that an expression writes.
     pub(in crate::request) fn type_of(&self, ex: &Ex, scope: Id, depth: usize) -> Option<Type> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
         match ex {
@@ -89,7 +89,7 @@ impl<'r> Code<'r> {
 
     /// The class of the repository whose object a value is.
     pub(in crate::request) fn object(&self, own: &Value<'r>, depth: usize) -> Option<Id> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
         let of = |ex: Option<&Ex>, scope: Id| match self.type_of(ex?, scope, depth + 1)? {
@@ -132,9 +132,12 @@ impl<'r> Code<'r> {
                 match written {
                     Some(Type::Class(id)) => Some(id),
                     Some(Type::Lib(_)) => None,
-                    None => own.gives.iter().find_map(|ex| {
-                        let own = self.value(ex, *id, depth + 1)?;
-                        self.object(&own, depth + 1)
+                    // Two functions can give what the other one gives.
+                    None => self.gives.get(*id, || {
+                        own.gives.iter().find_map(|ex| {
+                            let own = self.value(ex, *id, depth + 1)?;
+                            self.object(&own, depth + 1)
+                        })
                     }),
                 }
             }

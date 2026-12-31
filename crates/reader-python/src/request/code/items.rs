@@ -1,11 +1,18 @@
 //! The items of a list, of a dictionary and of their rows: `for name, run in
 //! STEPS`, `HANDLERS[kind]`.
 
+use std::collections::HashSet;
+use std::rc::Rc;
+
 use super::{Bound, Code, Id, Value};
 use crate::request::outline::Ex;
 
-/// The deepest value that the search goes through.
-const DEEPEST: usize = 8;
+/// Expressions, each with the function of its code.
+pub(super) type Items<'r> = Vec<(&'r Ex, Id)>;
+
+/// The deepest value that the search goes through: it keeps the stack of the
+/// thread small. A circle ends at `Once`.
+const DEEPEST: usize = 1000;
 
 /// The place of an item that the outline wrote: `value[at]`.
 fn place(keys: &[Ex]) -> Option<usize> {
@@ -16,46 +23,35 @@ fn place(keys: &[Ex]) -> Option<usize> {
 impl<'r> Code<'r> {
     /// Each expression that a value can be, with the function of its code: an
     /// item of a list gives each one of the list.
-    pub(in crate::request) fn items(&self, ex: &'r Ex, scope: Id) -> Vec<(&'r Ex, Id)> {
-        let mut found = Vec::new();
-        self.items_in(ex, scope, &mut Vec::new(), &mut found);
-        found
+    pub(in crate::request) fn items(&self, ex: &'r Ex, scope: Id) -> Rc<Items<'r>> {
+        self.items_in(ex, scope, 0)
     }
 
-    /// `way` is the values that the search is in: `rows = rows[1:]` gives no
-    /// item that the other values of `rows` do not give. Without it, a name with
-    /// many such lines needs seconds.
-    fn items_in(
-        &self,
-        ex: &'r Ex,
-        scope: Id,
-        way: &mut Vec<(&'r Ex, Id)>,
-        found: &mut Vec<(&'r Ex, Id)>,
-    ) {
-        if way.len() > DEEPEST || way.contains(&(ex, scope)) {
-            return;
-        }
-        way.push((ex, scope));
-        self.items_of(ex, scope, way, found);
-        way.pop();
+    /// Each value one time: `rows = rows[1:]` gives no item that the other
+    /// values of `rows` do not give. Without it, a name with many such lines
+    /// needs seconds.
+    fn items_in(&self, ex: &'r Ex, scope: Id, depth: usize) -> Rc<Items<'r>> {
+        let key = (std::ptr::from_ref(ex) as usize, scope);
+        let found = self.items.get(key, || {
+            if depth > DEEPEST {
+                self.items.stop();
+                return None;
+            }
+            let mut found = Vec::new();
+            self.items_of(ex, scope, depth + 1, &mut found);
+            let mut seen = HashSet::new();
+            found.retain(|(ex, scope)| seen.insert((std::ptr::from_ref(*ex), *scope)));
+            Some(Rc::new(found))
+        });
+        found.unwrap_or_default()
     }
 
-    fn items_of(
-        &self,
-        ex: &'r Ex,
-        scope: Id,
-        way: &mut Vec<(&'r Ex, Id)>,
-        found: &mut Vec<(&'r Ex, Id)>,
-    ) {
-        let mut deep = |ex: &'r Ex, scope: Id| {
-            let mut all = Vec::new();
-            self.items_in(ex, scope, way, &mut all);
-            all
-        };
+    fn items_of(&self, ex: &'r Ex, scope: Id, depth: usize, found: &mut Items<'r>) {
+        let deep = |ex: &'r Ex, scope: Id| self.items_in(ex, scope, depth);
         match ex {
             Ex::Index(on, keys) => {
                 let at = place(keys);
-                for (list, scope) in deep(on, scope) {
+                for (list, scope) in deep(on, scope).iter() {
                     let Ex::List(all) = list else {
                         continue;
                     };
@@ -63,7 +59,9 @@ impl<'r> Code<'r> {
                         Some(at) => all.get(at..=at).unwrap_or_default(),
                         None => all.as_slice(),
                     };
-                    found.extend(own.iter().flat_map(|ex| deep(ex, scope)));
+                    for ex in own {
+                        found.extend(deep(ex, *scope).iter());
+                    }
                 }
             }
             Ex::Name(_) | Ex::Field(..) => {
@@ -80,12 +78,12 @@ impl<'r> Code<'r> {
                         ..
                     }) = value
                     {
-                        for (own, scope) in deep(ex, scope) {
+                        for (own, scope) in deep(ex, scope).iter() {
                             match own {
                                 Ex::List(all) if each => {
-                                    found.extend(all.iter().map(|own| (own, scope)));
+                                    found.extend(all.iter().map(|own| (own, *scope)));
                                 }
-                                own if !each => found.push((own, scope)),
+                                own if !each => found.push((own, *scope)),
                                 _ => {}
                             }
                         }
@@ -95,7 +93,11 @@ impl<'r> Code<'r> {
                     found.push((ex, scope));
                 }
             }
-            Ex::Either(all) => found.extend(all.iter().flat_map(|ex| deep(ex, scope))),
+            Ex::Either(all) => {
+                for ex in all {
+                    found.extend(deep(ex, scope).iter());
+                }
+            }
             ex => found.push((ex, scope)),
         }
     }

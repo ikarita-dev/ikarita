@@ -3,9 +3,10 @@
 //! associations. A class that only a name suggests is approximate.
 
 use std::cell::{Cell, RefCell};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
+use std::rc::Rc;
 
-use ikarita_model::Stop;
+use ikarita_model::{Once, Stop};
 
 use super::classes::{Classes, Role};
 use super::overridden::Overridden;
@@ -21,8 +22,9 @@ mod events;
 mod held;
 mod shared;
 
-/// The most calls inside a call that the reader follows.
-const DEPTH: usize = 40;
+/// The most calls inside a call that the reader follows: it keeps the stack
+/// of the thread small. A circle ends at `Once`.
+const DEPTH: usize = 1000;
 
 /// What a value is.
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -33,7 +35,7 @@ pub(super) enum Form {
 }
 
 /// A value of a class of the repository.
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub(super) struct Value<'f> {
     pub path: &'f str,
     pub form: Form,
@@ -62,6 +64,37 @@ impl<'h> Here<'h> {
     }
 }
 
+/// What the reader looks for one time.
+#[derive(Clone, PartialEq, Eq, Hash)]
+enum Key<'f> {
+    /// A name in a method, by the place of the method.
+    Held(usize, String),
+    /// The same, only from what this method sets.
+    Set(usize, String),
+    /// `@name` in the methods of a class, or before an action of it.
+    Class(String, String),
+    /// What a method of a file gives.
+    Method(&'f str, &'f str),
+    /// What `delegate :name` gives for a value.
+    Delegated(Value<'f>, String),
+}
+
+/// What a search gives, and the stops on its way.
+#[derive(Clone)]
+struct Given<'f> {
+    value: Option<Value<'f>>,
+    stops: Rc<Vec<(Stop, bool)>>,
+}
+
+impl<'f> Given<'f> {
+    fn of(value: Value<'f>) -> Self {
+        Given {
+            value: Some(value),
+            stops: Rc::default(),
+        }
+    }
+}
+
 /// What takes each stop that a chain reaches.
 type Out<'o> = &'o mut dyn FnMut(Stop, bool);
 
@@ -73,10 +106,7 @@ pub(super) struct Follow<'f> {
     /// The methods of the helpers, and the ones that a controller shares
     /// with its views.
     helpers: HashMap<&'f str, Vec<&'f str>>,
-    /// The values of the methods that are known, and the ones that are open.
-    known: RefCell<HashMap<(&'f str, &'f str), Option<Value<'f>>>>,
-    held: RefCell<HashMap<(String, String), Option<Value<'f>>>>,
-    open: RefCell<HashSet<(usize, String)>>,
+    once: Once<Key<'f>, Given<'f>>,
     /// The model that each name suggests.
     suggested: RefCell<HashMap<String, Option<Value<'f>>>>,
     depth: Cell<usize>,
@@ -127,9 +157,7 @@ impl<'f> Follow<'f> {
             context,
             at,
             helpers,
-            known: RefCell::default(),
-            held: RefCell::default(),
-            open: RefCell::default(),
+            once: Once::default(),
             suggested: RefCell::default(),
             depth: Cell::new(0),
             overridden: Overridden::new(classes),
@@ -195,6 +223,7 @@ impl<'f> Follow<'f> {
     fn value(&self, here: &Here<'_>, chain: &Chain, out: Out<'_>) -> Option<Value<'f>> {
         // Two delegations can name each other.
         if self.depth.get() > DEPTH {
+            self.once.stop();
             return None;
         }
         self.depth.set(self.depth.get() + 1);

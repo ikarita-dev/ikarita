@@ -1,0 +1,14 @@
+{
+    "name": "example/harbour-tours",
+    "description": "A small shop for boat tours, with forms of Livewire 2.",
+    "require": {
+        "php": "^8.0",
+        "laravel/framework": "^9.0",
+        "livewire/livewire": "^2.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}

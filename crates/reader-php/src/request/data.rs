@@ -1,10 +1,10 @@
 //! The tables that each method of a CakePHP app and of a Laravel app can read or write, and the methods of the objects that it calls (35a): the types come from the text of the code only.
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
-use ikarita_model::TableFact;
+use ikarita_model::{Once, TableFact};
 
 use super::layouts::{HOOKS, bases};
 use super::steps::{Context, Steps};
@@ -23,8 +23,9 @@ mod names;
 pub(crate) use here::Found;
 use here::Here;
 
-/// The most methods inside each other whose result the reader follows.
-const DEPTH: usize = 24;
+/// The most methods inside each other whose result the reader follows: it
+/// keeps the stack of the thread small. A circle ends at `Once`.
+const DEPTH: usize = 1000;
 
 /// One table: the class of its rows or of itself, and its name.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -99,12 +100,8 @@ pub(super) struct Tables<'c> {
     at: usize,
     cake: bool,
     known: RefCell<Known<'c>>,
-    /// The results of the methods, by class and method.
-    given: RefCell<HashMap<(String, String), Option<Of>>>,
-    /// The results that the reader looks for now, with their depth, and the
-    /// least depth of the ones that a result below them needed.
-    open: RefCell<HashMap<(String, String), usize>>,
-    cut: Cell<usize>,
+    /// The results of the methods and of the properties, by class and name.
+    given: Once<(String, String), Of>,
     names: RefCell<HashMap<String, String>>,
     needs: RefCell<Needs<'c>>,
     /// The one model of Laravel that can sign in.
@@ -123,9 +120,7 @@ impl<'c> Tables<'c> {
             at,
             cake: context.run.apps.list[at].source == Source::Cake,
             known: RefCell::default(),
-            given: RefCell::default(),
-            open: RefCell::default(),
-            cut: Cell::new(usize::MAX),
+            given: Once::default(),
             names: RefCell::default(),
             needs: RefCell::default(),
             user: None,

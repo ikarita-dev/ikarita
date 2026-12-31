@@ -23,10 +23,11 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::look`](../look.md) · approximate · `use` line · [`crates/reader-python/src/request/ways.rs:8`](../../../../../crates/reader-python/src/request/ways.rs#L8)
-- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/ways.rs:6`](../../../../../crates/reader-python/src/request/ways.rs#L6)
-- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/ways.rs:7`](../../../../../crates/reader-python/src/request/ways.rs#L7)
-- [module `ikarita-reader-python::routes`](../routes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/request/ways.rs:10`](../../../../../crates/reader-python/src/request/ways.rs#L10)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line · [`crates/reader-python/src/request/ways.rs:6`](../../../../../crates/reader-python/src/request/ways.rs#L6)
+- [module `ikarita-reader-python::look`](../look.md) · approximate · `use` line · [`crates/reader-python/src/request/ways.rs:10`](../../../../../crates/reader-python/src/request/ways.rs#L10)
+- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/ways.rs:8`](../../../../../crates/reader-python/src/request/ways.rs#L8)
+- [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/ways.rs:9`](../../../../../crates/reader-python/src/request/ways.rs#L9)
+- [module `ikarita-reader-python::routes`](../routes.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-python/src/request/ways.rs:12`](../../../../../crates/reader-python/src/request/ways.rs#L12)
 
 Indirect: 3 more parts, through the parts above.
 
@@ -39,6 +40,7 @@ Indirect: 3 more parts, through the parts above.
 
 ```mermaid
 flowchart TB
+  crate__ikarita_model("crate ikarita-model · library"):::outside
   crate__ikarita_reader_python__look["module look"]:::outside
   crate__ikarita_reader_python__request__answers["module answers"]
   crate__ikarita_reader_python__request__code["module code"]
@@ -48,6 +50,7 @@ flowchart TB
   crate__ikarita_reader_python__routes["module routes"]:::outside
   crate__ikarita_reader_python__request__answers -.-> crate__ikarita_reader_python__request__ways
   crate__ikarita_reader_python__request__programs -.-> crate__ikarita_reader_python__request__ways
+  crate__ikarita_reader_python__request__ways -.-> crate__ikarita_model
   crate__ikarita_reader_python__request__ways -.-> crate__ikarita_reader_python__look
   crate__ikarita_reader_python__request__ways -.-> crate__ikarita_reader_python__request__code
   crate__ikarita_reader_python__request__ways -.-> crate__ikarita_reader_python__request__outline

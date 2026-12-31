@@ -31,7 +31,7 @@ None.
 
 - [module `ikarita-reader-python::parse`](../parse.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/parse/walk.rs:5`](../../../../../crates/reader-python/src/parse/walk.rs#L5)
 - [module `ikarita-reader-python::request::answers`](answers.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/answers.rs:8`](../../../../../crates/reader-python/src/request/answers.rs#L8)
-- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/request/code.rs:8`](../../../../../crates/reader-python/src/request/code.rs#L8)
+- [module `ikarita-reader-python::request::code`](code.md) · approximate · `use` line, path in the code, and 3 relations of parts inside · [`crates/reader-python/src/request/code.rs:11`](../../../../../crates/reader-python/src/request/code.rs#L11)
 - [module `ikarita-reader-python::request::depends`](depends.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/depends.rs:3`](../../../../../crates/reader-python/src/request/depends.rs#L3)
 - [module `ikarita-reader-python::request::django`](django.md) · approximate · `use` line, and 23 relations of parts inside · [`crates/reader-python/src/request/django.rs:11`](../../../../../crates/reader-python/src/request/django.rs#L11)
 - [module `ikarita-reader-python::request::limits`](limits.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/limits.rs:11`](../../../../../crates/reader-python/src/request/limits.rs#L11)
@@ -39,8 +39,8 @@ None.
 - [module `ikarita-reader-python::request::programs`](programs.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/programs.rs:6`](../../../../../crates/reader-python/src/request/programs.rs#L6)
 - [module `ikarita-reader-python::request::reach`](reach.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-python/src/request/reach.rs:13`](../../../../../crates/reader-python/src/request/reach.rs#L13)
 - [module `ikarita-reader-python::request::schema`](schema.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/schema.rs:12`](../../../../../crates/reader-python/src/request/schema.rs#L12)
-- [module `ikarita-reader-python::request::texts`](texts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/texts.rs:7`](../../../../../crates/reader-python/src/request/texts.rs#L7)
-- [module `ikarita-reader-python::request::ways`](ways.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/ways.rs:7`](../../../../../crates/reader-python/src/request/ways.rs#L7)
+- [module `ikarita-reader-python::request::texts`](texts.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/texts.rs:9`](../../../../../crates/reader-python/src/request/texts.rs#L9)
+- [module `ikarita-reader-python::request::ways`](ways.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/ways.rs:9`](../../../../../crates/reader-python/src/request/ways.rs#L9)
 
 ## Neighbours
 

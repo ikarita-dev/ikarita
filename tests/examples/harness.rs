@@ -87,7 +87,10 @@ pub fn check_folder(folder: &Path, run: &Run) -> Vec<String> {
     examples.retain(|example| !example.join("expected/messages.txt").exists());
     examples
         .iter()
-        .filter_map(|example| check_example(example, run).err())
+        .filter_map(|example| {
+            let name = example.display().to_string();
+            super::watch::ends(&name, || check_example(example, run)).err()
+        })
         .collect()
 }
 
@@ -289,7 +292,7 @@ pub fn difference(expected: &str, actual: &str) -> String {
     text
 }
 
-mod repo_copy;
+pub mod repo_copy;
 #[cfg(test)]
 mod tests;
 

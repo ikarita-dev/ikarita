@@ -23,10 +23,10 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:4`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L4)
-- [module `ikarita-reader-ruby::parse`](../../../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:10`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L10)
-- [module `ikarita-reader-ruby::request::steps::classes`](../classes.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:6`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L6)
-- [module `ikarita-reader-ruby::request::steps::names`](../names.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:7`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L7)
+- [crate `ikarita-model`](../../../../ikarita-model.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:6`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L6)
+- [module `ikarita-reader-ruby::parse`](../../../parse.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:12`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L12)
+- [module `ikarita-reader-ruby::request::steps::classes`](../classes.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:8`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L8)
+- [module `ikarita-reader-ruby::request::steps::names`](../names.md) · approximate · `use` line, path in the code · [`crates/reader-ruby/src/request/steps/follow/calls.rs:9`](../../../../../../../crates/reader-ruby/src/request/steps/follow/calls.rs#L9)
 
 ## Used by
 

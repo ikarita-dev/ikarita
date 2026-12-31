@@ -1,12 +1,14 @@
 //! What a call does on a value (33h): the method that runs, the events of a
 //! record, and the value that the call gives.
 
+use std::rc::Rc;
+
 use ikarita_model::Stop;
 
 use super::super::classes::Role;
 use super::super::names::{self, Gives};
 use super::DEPTH;
-use super::{Follow, Form, Here, Out, Value};
+use super::{Follow, Form, Given, Here, Key, Out, Value};
 use crate::parse::{Link, Member};
 
 impl<'f> Follow<'f> {
@@ -124,25 +126,17 @@ impl<'f> Follow<'f> {
                 ..on
             });
         }
-        let key = (owner, member.name.as_str());
-        let known = self.known.borrow().get(&key).copied();
-        let value = match known {
-            Some(value) => value,
-            None => {
-                self.known.borrow_mut().insert(key, None);
-                let inside = &self.classes.get(owner)?.file.inside;
-                let here = Here {
-                    path: owner,
-                    member,
-                    nestings: &inside.nestings,
-                    view: false,
-                };
-                let chain = member.result.as_ref();
-                let value = chain.and_then(|chain| self.value(&here, chain, &mut |_, _| {}));
-                self.known.borrow_mut().insert(key, value);
-                value
-            }
-        }?;
+        let key = Key::Method(owner, &member.name);
+        let value = self.kept(key, false, || {
+            let inside = &self.classes.get(owner)?.file.inside;
+            let here = Here {
+                path: owner,
+                member,
+                nestings: &inside.nestings,
+                view: false,
+            };
+            self.value(&here, member.result.as_ref()?, &mut |_, _| {})
+        })?;
         // A method of a module or of a class above gives the class itself.
         let path = if value.path == owner {
             on.path
@@ -173,6 +167,7 @@ impl<'f> Follow<'f> {
     /// (`delegate :customer, to: :bike`).
     pub(super) fn association(&self, on: Value<'f>, name: &str, out: Out<'_>) -> Option<Value<'f>> {
         if self.depth.get() > DEPTH {
+            self.once.stop();
             return None;
         }
         self.depth.set(self.depth.get() + 1);
@@ -232,10 +227,30 @@ impl<'f> Follow<'f> {
                     form: Form::One,
                     ..on
                 };
-                let next = self.apply(this, &Link::named(to), out).1?;
-                return self.apply(next, &Link::named(name), out).1;
+                let key = Key::Delegated(this, name.to_owned());
+                let given = self.once.get(key, || self.delegated(this, to, name))?;
+                for (stop, sure) in given.stops.iter() {
+                    out(stop.clone(), *sure);
+                }
+                return given.value;
             }
         }
         None
+    }
+
+    /// What `delegate :name, to: :to` gives.
+    fn delegated(&self, on: Value<'f>, to: &str, name: &str) -> Option<Given<'f>> {
+        let mut stops = Vec::new();
+        let mut out = |stop: Stop, sure: bool| {
+            if !stops.contains(&(stop.clone(), sure)) {
+                stops.push((stop, sure));
+            }
+        };
+        let next = self.apply(on, &Link::named(to), &mut out).1;
+        let value = next.and_then(|next| self.apply(next, &Link::named(name), &mut out).1);
+        (value.is_some() || !stops.is_empty()).then(|| Given {
+            value,
+            stops: Rc::new(stops),
+        })
     }
 }

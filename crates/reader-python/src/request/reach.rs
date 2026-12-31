@@ -191,7 +191,7 @@ impl<'r> Reach<'_, 'r> {
         // `return wrapper`: the caller runs the function that is inside.
         for ex in &function.gives {
             let mut given = BTreeSet::new();
-            self.runs(ex, id, false, 0, &mut given);
+            self.runs(ex, id, false, &mut given);
             let is_inside = |to: &Id| to.file == id.file && code.function(*to).around == id.at;
             own.functions.extend(given.into_iter().filter(is_inside));
         }
@@ -243,12 +243,12 @@ impl<'r> Reach<'_, 'r> {
                     let is_other = matches!(&call.callee, Ex::Field(on, name)
                         if self.django.is_other_below(id, on, name));
                     if !is_other {
-                        self.runs(&call.callee, id, true, 0, &mut own.functions);
+                        self.runs(&call.callee, id, true, &mut own.functions);
                     }
                     let named = call.named.iter().map(|own| &own.1);
                     let mut given = BTreeSet::new();
                     for arg in call.args.iter().chain(named.clone()) {
-                        self.runs(arg, id, false, 0, &mut given);
+                        self.runs(arg, id, false, &mut given);
                     }
                     // `reverse(add_complete)` names the address of a view, and
                     // does not run it.

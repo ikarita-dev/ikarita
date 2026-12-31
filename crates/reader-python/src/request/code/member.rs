@@ -1,11 +1,13 @@
 //! The member of a value: `store.save`, `self.db.write`.
 
-use super::{Bound, Code, Id, STEPS, Value};
+use std::rc::Rc;
+
+use super::{Bound, Code, Id, Value};
 use crate::request::outline::Bind;
 
 impl<'r> Code<'r> {
     pub(super) fn member(&self, on: &Value<'r>, name: &str, depth: usize) -> Option<Value<'r>> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
         match on {
@@ -37,9 +39,47 @@ impl<'r> Code<'r> {
         name: &str,
         depth: usize,
     ) -> Option<Value<'r>> {
-        if depth > STEPS {
+        if self.is_deep(depth) {
             return None;
         }
+        let line = self.line(class);
+        line.iter()
+            .find_map(|class| self.own_member(*class, name, depth))
+    }
+
+    /// A class and its bases, each one time: in a file that is not right,
+    /// two classes can be the base of each other.
+    fn line(&self, class: Id) -> Rc<Vec<Id>> {
+        if let Some(known) = self.lines.borrow().get(&class) {
+            return Rc::clone(known);
+        }
+        // A base that needs this class to be known is not known.
+        let only = Rc::new(vec![class]);
+        self.lines.borrow_mut().insert(class, only);
+        let mut line = Vec::new();
+        let mut front = vec![class];
+        while let Some(class) = front.pop() {
+            if line.contains(&class) {
+                continue;
+            }
+            line.push(class);
+            let own = self.class(class);
+            let around = Id {
+                file: class.file,
+                at: own.around,
+            };
+            let bases = own.bases.iter().rev();
+            front.extend(bases.filter_map(|base| match self.value(base, around, 0)? {
+                Value::Class(next) => Some(next),
+                _ => None,
+            }));
+        }
+        let line = Rc::new(line);
+        self.lines.borrow_mut().insert(class, Rc::clone(&line));
+        line
+    }
+
+    fn own_member(&self, class: Id, name: &str, depth: usize) -> Option<Value<'r>> {
         let own = self.class(class);
         let around = Id {
             file: class.file,
@@ -61,18 +101,11 @@ impl<'r> Code<'r> {
         if let Some((_, bind)) = field.filter(|_| set.is_none()) {
             return self.bound(bind, around, depth + 1);
         }
-        if let Some((_, method, bind)) = set {
-            let scope = Id {
-                file: class.file,
-                at: *method,
-            };
-            return self.bound(bind, scope, depth + 1);
-        }
-        own.bases
-            .iter()
-            .find_map(|base| match self.value(base, around, depth + 1)? {
-                Value::Class(next) if next != class => self.of_class(next, name, depth + 1),
-                _ => None,
-            })
+        let (_, method, bind) = set?;
+        let scope = Id {
+            file: class.file,
+            at: *method,
+        };
+        self.bound(bind, scope, depth + 1)
     }
 }

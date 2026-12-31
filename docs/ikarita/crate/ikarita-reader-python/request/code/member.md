@@ -22,7 +22,7 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-python::request::outline`](../outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/code/member.rs:4`](../../../../../../crates/reader-python/src/request/code/member.rs#L4)
+- [module `ikarita-reader-python::request::outline`](../outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/code/member.rs:6`](../../../../../../crates/reader-python/src/request/code/member.rs#L6)
 
 ## Used by
 

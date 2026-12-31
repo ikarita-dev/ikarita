@@ -1,7 +1,9 @@
 //! The ways in (33k, D1140): the file that puts an address in an app, and the
 //! programs of the repository that start this app.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
+
+use ikarita_model::Once;
 
 use super::code::{Bound, Code, Id, STEPS, Value};
 use super::outline::{Bind, Call, Ex};
@@ -67,6 +69,8 @@ pub(super) struct Ways<'c, 'r> {
     pub included: &'c [Included],
     /// The app of each App that has only one.
     pub only: HashMap<usize, Option<Object>>,
+    /// The files that each expression of an app goes through, by its place.
+    pub chains: Once<(usize, Id), Vec<usize>>,
 }
 
 /// True for the name of what makes an app.
@@ -88,23 +92,28 @@ pub(super) struct Way {
 impl<'r> Ways<'_, 'r> {
     pub(super) fn way(&self, added: &Added) -> Way {
         let mut way = Way::default();
-        self.climb(added, &mut Vec::new(), &mut way);
+        // Each call one time: two routers can hold each other, and many ways
+        // can go to one.
+        let mut seen: Vec<&Added> = Vec::new();
+        let mut front = vec![added];
+        while let Some(added) = front.pop() {
+            if !seen.contains(&added) {
+                seen.push(added);
+                let before = front.len();
+                front.extend(self.climb(added, &mut way));
+                front[before..].reverse();
+            }
+        }
         way
     }
 
-    fn climb<'a>(&'a self, added: &'a Added, seen: &mut Vec<&'a Added>, way: &mut Way) {
-        if seen.contains(&added) || seen.len() > STEPS {
-            return;
-        }
-        seen.push(added);
+    /// The calls that hold the router of a call, or else the way in.
+    fn climb<'a>(&'a self, added: &Added, way: &mut Way) -> Vec<&'a Added> {
         let files = [&added.path, &added.to.path];
         way.through.extend(files.map(String::clone));
-        let mut is_top = true;
-        for own in self.included.iter().filter(|own| own.router == added.to) {
-            is_top = false;
-            self.climb(&own.call, seen, way);
-        }
-        if is_top {
+        let holds = self.included.iter().filter(|own| own.router == added.to);
+        let holds: Vec<&Added> = holds.map(|own| &own.call).collect();
+        if holds.is_empty() {
             let holders = self.holders_at(added);
             if holders.is_empty() {
                 way.files.insert(added.to.path.clone());
@@ -125,7 +134,7 @@ impl<'r> Ways<'_, 'r> {
                 way.app = Some(app.clone());
             }
         }
-        seen.pop();
+        holds
     }
 
     /// The files that hold the app or the router of a call.
@@ -136,37 +145,43 @@ impl<'r> Ways<'_, 'r> {
             if let Ex::Field(on, _) = &call.callee
                 && full(on).as_deref() == Some(&added.name)
             {
-                self.holders(on, *scope, 0, &mut found);
+                self.holders(on, *scope, &mut found);
             }
         }
         found
     }
 
-    fn holders(&self, ex: &'r Ex, scope: Id, depth: usize, found: &mut BTreeSet<usize>) {
-        if depth > STEPS {
-            return;
-        }
-        match self.code.value(ex, scope, 0) {
-            Some(Value::Bound(Bound {
-                value: Some(ex),
-                scope,
-                ..
-            })) => match ex {
-                Ex::Name(_) | Ex::Field(..) => self.holders(ex, scope, depth + 1, found),
-                _ => {
+    fn holders(&self, ex: &'r Ex, scope: Id, found: &mut BTreeSet<usize>) {
+        // Each expression one time: functions can give the app to each other.
+        let mut seen = HashSet::new();
+        let mut front = vec![(ex, scope)];
+        while let Some((ex, scope)) = front.pop() {
+            if !seen.insert((std::ptr::from_ref(ex), scope)) {
+                continue;
+            }
+            match self.code.value(ex, scope, 0) {
+                Some(Value::Bound(Bound {
+                    value: Some(ex @ (Ex::Name(_) | Ex::Field(..))),
+                    scope,
+                    ..
+                })) => front.push((ex, scope)),
+                // The calls of the function say which app it gets.
+                Some(Value::Parameter(function, place)) => {
+                    let given = self.given(function, place).into_iter();
+                    front.extend(given.map(|(scope, arg)| (arg, scope)));
+                }
+                Some(Value::Bound(Bound {
+                    value: Some(_),
+                    scope,
+                    ..
+                })) => {
                     found.insert(scope.file);
                 }
-            },
-            // The calls of the function say which app it gets.
-            Some(Value::Parameter(function, place)) => {
-                for (scope, arg) in self.given(function, place) {
-                    self.holders(arg, scope, depth + 1, found);
+                Some(_) => {
+                    found.insert(scope.file);
                 }
+                None => {}
             }
-            Some(_) => {
-                found.insert(scope.file);
-            }
-            None => {}
         }
     }
 
@@ -188,8 +203,11 @@ impl<'r> Ways<'_, 'r> {
     /// The files that a value of an app goes through, from the program that
     /// starts it to the file that makes it; none for another value.
     pub(super) fn chain(&self, ex: &'r Ex, scope: Id, depth: usize) -> Option<Vec<usize>> {
-        let value = self.code.value(ex, scope, 0)?;
-        self.chain_of(&value, scope, depth)
+        let key = (std::ptr::from_ref(ex) as usize, scope);
+        self.chains.get(key, || {
+            let value = self.code.value(ex, scope, 0)?;
+            self.chain_of(&value, scope, depth)
+        })
     }
 
     pub(super) fn chain_of(
@@ -199,6 +217,7 @@ impl<'r> Ways<'_, 'r> {
         depth: usize,
     ) -> Option<Vec<usize>> {
         if depth > STEPS {
+            self.chains.stop();
             return None;
         }
         let deep = depth + 1;

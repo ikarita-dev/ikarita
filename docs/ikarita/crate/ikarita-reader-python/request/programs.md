@@ -29,7 +29,7 @@ None.
 - [module `ikarita-reader-python::request::outline`](outline.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/request/programs.rs:6`](../../../../../crates/reader-python/src/request/programs.rs#L6)
 - [module `ikarita-reader-python::request::ways`](ways.md) · approximate · `use` line · [`crates/reader-python/src/request/programs.rs:7`](../../../../../crates/reader-python/src/request/programs.rs#L7)
 
-Indirect: 5 more parts, through the parts above.
+Indirect: 6 more parts, through the parts above.
 
 ## Used by
 

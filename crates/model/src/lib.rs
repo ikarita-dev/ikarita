@@ -17,6 +17,7 @@ mod json;
 mod kind;
 mod map;
 mod name;
+mod once;
 mod package;
 pub mod page_files;
 mod parse;
@@ -66,6 +67,7 @@ pub use map::{
     Relation, Span,
 };
 pub use name::NAME;
+pub use once::Once;
 pub use package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 pub use parse::{
     CHILD_WORK, Give, ParseChannel, ParseServer, ParseStop, ParseUnit, SECONDS_FOR_EACH_FILE,
