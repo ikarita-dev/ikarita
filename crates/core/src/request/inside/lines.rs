@@ -167,7 +167,7 @@ impl Files<'_> {
                 let is_caller = at == 0;
                 // The few lines against the flow cross the other ones: one is
                 // enough, and the card has each.
-                let is_back = sizes[at] < sizes[1 - at];
+                let is_back = self.joins && sizes[at] < sizes[1 - at];
                 if pairs.len() <= if is_back { 1 } else { most } {
                     continue;
                 }

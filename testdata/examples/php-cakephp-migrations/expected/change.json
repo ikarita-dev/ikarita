@@ -59,6 +59,10 @@
       "open": "config-folder:config",
       "boxes": [
         {
+          "part": "php-file:src/Controller/ConcertsController.php",
+          "mark": "changed"
+        },
+        {
           "part": "php-folder:src",
           "mark": "changed"
         },
@@ -70,7 +74,7 @@
       "lines": [],
       "counts": {
         "new": 0,
-        "changed": 1,
+        "changed": 2,
         "removed": 0,
         "mayBeAffected": 1
       }
@@ -103,12 +107,20 @@
       "open": "php-folder:src",
       "boxes": [
         {
-          "part": "config-folder:config",
+          "part": "database:mysql",
           "mark": "may-be-affected"
+        },
+        {
+          "part": "php-file:src/Controller/ConcertsController.php",
+          "mark": "changed"
         },
         {
           "part": "php-folder:src/Controller",
           "mark": "changed"
+        },
+        {
+          "part": "route-file:config/routes.php",
+          "mark": "may-be-affected"
         }
       ],
       "lines": [],
@@ -116,41 +128,61 @@
         "new": 0,
         "changed": 1,
         "removed": 0,
-        "mayBeAffected": 1
+        "mayBeAffected": 2
       }
     },
     {
       "open": "php-folder:src/Controller",
       "boxes": [
         {
-          "part": "config-folder:config",
+          "part": "database:mysql",
           "mark": "may-be-affected"
         },
         {
           "part": "php-file:src/Controller/ConcertsController.php",
           "mark": "changed"
+        },
+        {
+          "part": "route-file:config/routes.php",
+          "mark": "may-be-affected"
         }
       ],
-      "lines": [],
+      "lines": [
+        {
+          "from": "php-file:src/Controller/ConcertsController.php",
+          "to": "php-file:src/Model/Table/SongsTable.php",
+          "change": "new"
+        }
+      ],
       "counts": {
         "new": 0,
         "changed": 1,
         "removed": 0,
-        "mayBeAffected": 1
+        "mayBeAffected": 2
       }
     },
     {
       "open": "php-folder:src/Model",
       "boxes": [
         {
+          "part": "php-file:src/Controller/ConcertsController.php",
+          "mark": "changed"
+        },
+        {
           "part": "php-folder:src/Controller",
           "mark": "changed"
         }
       ],
-      "lines": [],
+      "lines": [
+        {
+          "from": "php-file:src/Controller/ConcertsController.php",
+          "to": "php-file:src/Model/Table/SongsTable.php",
+          "change": "new"
+        }
+      ],
       "counts": {
         "new": 0,
-        "changed": 1,
+        "changed": 2,
         "removed": 0,
         "mayBeAffected": 0
       }
@@ -159,14 +191,24 @@
       "open": "php-folder:src/Model/Table",
       "boxes": [
         {
+          "part": "php-file:src/Controller/ConcertsController.php",
+          "mark": "changed"
+        },
+        {
           "part": "php-folder:src/Controller",
           "mark": "changed"
         }
       ],
-      "lines": [],
+      "lines": [
+        {
+          "from": "php-file:src/Controller/ConcertsController.php",
+          "to": "php-file:src/Model/Table/SongsTable.php",
+          "change": "new"
+        }
+      ],
       "counts": {
         "new": 0,
-        "changed": 1,
+        "changed": 2,
         "removed": 0,
         "mayBeAffected": 0
       }
@@ -175,6 +217,10 @@
       "open": "template-folder:templates",
       "boxes": [
         {
+          "part": "php-file:src/Controller/ConcertsController.php",
+          "mark": "changed"
+        },
+        {
           "part": "php-folder:src",
           "mark": "changed"
         }
@@ -182,7 +228,7 @@
       "lines": [],
       "counts": {
         "new": 0,
-        "changed": 1,
+        "changed": 2,
         "removed": 0,
         "mayBeAffected": 0
       }

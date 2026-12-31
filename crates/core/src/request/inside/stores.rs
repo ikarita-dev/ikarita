@@ -52,6 +52,11 @@ impl Files<'_> {
             let Some((store, number)) = self.store(at) else {
                 continue;
             };
+            if self.joins && self.is_model(at) && self.own.contains(&at) {
+                // The line of the folder says it for this row.
+                let to = self.part(store).name.clone();
+                found.pairs.remove(&(self.asker(at, drawn).0, to));
+            }
             let is_near = self.own.contains(&at) || self.drawn(at, drawn).is_some();
             let from = match self.is_model(at) {
                 // Each model says its table: the line is for all of them.
@@ -78,15 +83,22 @@ impl Files<'_> {
             found.pairs.remove(pair);
         }
         for (pair, asked) in joined {
+            // The class of a table alone does not say who reads or writes it.
+            let from = self.index.find(&pair.0);
+            let is_file = from.is_some_and(|at| !self.is_folder(at));
+            let word = match self.joins {
+                true => {
+                    let unknown = if is_file { "asks" } else { "reads and writes" };
+                    tables::verb(&asked.tables).or_else(|| Some(unknown.to_owned()))
+                }
+                false => tables::asks(&asked.tables, false),
+            };
             let line = found.pairs.entry(pair).or_default();
             if line.behind.is_empty() {
                 line.behind.push(asked.number);
             }
             line.look = LineLook {
-                word: match self.joins {
-                    true => tables::verb(&asked.tables),
-                    false => tables::asks(&asked.tables, false),
-                },
+                word,
                 quiet: !asked.is_near,
             };
         }

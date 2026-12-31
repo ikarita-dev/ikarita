@@ -27,6 +27,16 @@ impl Files<'_> {
             if let Some(own) = self.tables(at) {
                 found.tables.insert(at, own.clone());
             }
+            // The class of a table stands for it, also when the map knows what
+            // its code asks.
+            if self.joins
+                && let Some(own) = self.own_tables(at)
+            {
+                let tables = found.tables.entry(at).or_default();
+                for table in own.keys() {
+                    tables.entry(table.clone()).or_default();
+                }
+            }
             for own in self.from(at) {
                 if self.part(own.to).role == Role::Outside {
                     found.services.entry(own.to).or_default().insert(at);
@@ -60,6 +70,10 @@ impl Files<'_> {
         // not say that this one asks the table of the other one.
         for own in self.uses() {
             if !self.own.contains(&own.from) || self.own.contains(&own.to) || !self.has_models() {
+                continue;
+            }
+            // The place of a database can be the file of a model.
+            if self.part(own.to).role != Role::Inside {
                 continue;
             }
             let path = &self.part(own.to).code.path;

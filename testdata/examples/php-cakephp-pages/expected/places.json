@@ -70,20 +70,20 @@
     },
     {
       "open": "config-folder:config",
-      "width": 402,
-      "height": 480,
-      "rowCount": 4,
+      "width": 1224,
+      "height": 312,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 420,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "settings config · 1 inside"
       },
@@ -91,58 +91,195 @@
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 60.9,
-          "y": 30,
+          "x": 154.3,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "config-folder:config",
           "text": "config",
-          "x": 251.5,
-          "y": 30,
+          "x": 344.9,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M295.9 64C295.9 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M389.3 58V84",
       "boxes": [
         {
           "part": "route-file:config/routes.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 98.6,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "routes.php",
+          "text": "9 URLs, 4 of them under `/books`"
         },
         {
           "part": "php-folder:src",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 114.6,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 612,
+          "y": 84,
+          "width": 588,
+          "height": 204,
+          "look": "frame",
+          "name": "src/",
+          "text": "4 of 10 used here"
+        },
+        {
+          "part": "php-file:src/Controller/Admin/ReportsController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 129,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/Admin/ReportsController.php",
+          "text": "/admin/reports"
+        },
+        {
+          "part": "php-file:src/Controller/BooksController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 165,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/BooksController.php",
+          "text": "/ +4 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/MembersController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 201,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/MembersController.php",
+          "text": "/members +1 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/NotesController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 237,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/NotesController.php",
+          "text": "/notes"
         }
       ],
       "lines": [
         {
-          "from": "route-file:config/routes.php",
-          "to": "php-folder:src",
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "config-folder:config",
           "removed": false,
-          "path": "M200.6 298L200.6 318L200.6 334L200.6 389",
+          "path": "M1164 180L1170 180Q1176 180 1176 174L1176 128Q1176 120 1168 120L511 120",
           "arrow": {
-            "x": 200.6,
-            "y": 396,
-            "direction": "down"
+            "x": 504,
+            "y": 120,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src",
+          "to": "config-folder:config",
+          "removed": false,
+          "path": "M612 168L511 168",
+          "arrow": {
+            "x": 504,
+            "y": 168,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/Admin/ReportsController.php",
+          "removed": false,
+          "path": "M468 144L641 144",
+          "arrow": {
+            "x": 648,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 543,
+            "y": 135
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/BooksController.php",
+          "removed": false,
+          "path": "M456 159L456 172Q456 180 464 180L641 180",
+          "arrow": {
+            "x": 648,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/MembersController.php",
+          "removed": false,
+          "path": "M444 159L444 208Q444 216 452 216L641 216",
+          "arrow": {
+            "x": 648,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/NotesController.php",
+          "removed": false,
+          "path": "M432 159L432 244Q432 252 440 252L641 252",
+          "arrow": {
+            "x": 648,
+            "y": 252,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "php-app:.",
@@ -679,657 +816,1499 @@
     },
     {
       "open": "php-folder:src",
-      "width": 582,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1440,
+      "height": 876,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 444,
+        "y": 84,
+        "width": 564,
+        "height": 564,
+        "heightNow": 564
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
+        "x": 468,
+        "y": 94,
+        "width": 246,
         "height": 28,
-        "text": "folder src · 4 inside"
+        "text": "folder src · 9 URLs · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 159.7,
-          "y": 30,
+          "x": 594.7,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 350.3,
-          "y": 30,
+          "x": 785.3,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M386.3 64C386.3 87 188 87 188 110L188 180C188 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M821.3 58V84",
       "boxes": [
         {
-          "part": "config-folder:config",
+          "part": "route-file:config/routes.php",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.php",
+          "text": "9 URLs"
         },
         {
           "part": "php-file:src/Application.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Application.php"
         },
         {
           "part": "php-folder:src/Controller",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:src/Service",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:src/Model",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 97.9,
-          "y": 654,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:templates",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 303.9,
-          "y": 654,
-          "width": 180.2,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "config-folder:config",
-          "to": "php-folder:src/Controller",
-          "removed": false,
-          "path": "M258.3 172C258.3 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 371.2 297.5 371.2 303",
-          "arrow": {
-            "x": 371.2,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "config-folder:config",
-          "removed": false,
-          "path": "M323.7 179C323.7 206.5 375.5 206.5 375.5 234L375.5 250L375.5 248L375.5 292C375.5 301 448.8 301 448.8 310",
-          "arrow": {
-            "x": 323.7,
-            "y": 172,
-            "direction": "up"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-folder:src/Model",
-          "removed": false,
-          "path": "M461.7 406C461.7 429.5 410 429.5 410 453",
-          "arrow": {
-            "x": 410,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-folder:src/Service",
-          "removed": false,
-          "path": "M358.3 406C358.3 429.5 172 429.5 172 453",
-          "arrow": {
-            "x": 172,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "template-folder:templates",
-          "removed": false,
-          "path": "M410 406C410 429 291 429 291 452L291 564L291 576L291 592C291 619.5 394 619.5 394 647",
-          "arrow": {
-            "x": 394,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Model",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M410 556L410 576L410 592C410 619.5 216.6 619.5 216.6 647",
-          "arrow": {
-            "x": 216.6,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M172 556L172 576L172 592C172 619.5 151.2 619.5 151.2 647",
-          "arrow": {
-            "x": 151.2,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "php-folder:src/Model",
-          "removed": false,
-          "path": "M274 508L301 508",
-          "arrow": {
-            "x": 308,
-            "y": 508,
-            "direction": "right"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:src/Controller",
-      "width": 1058,
-      "height": 738,
-      "rowCount": 6,
-      "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 998,
-        "height": 342,
-        "heightNow": 342
-      },
-      "head": {
-        "x": 44,
-        "y": 256,
-        "width": 308,
-        "height": 28,
-        "text": "CakePHP controllers Controller · 5 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-cakephp-pages",
-          "x": 320.7,
-          "y": 30,
-          "width": 156.6,
-          "height": 34
-        },
-        {
-          "name": "php-folder:src",
-          "text": "src",
-          "x": 511.3,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:src/Controller",
-          "text": "Controller",
-          "x": 617.3,
-          "y": 30,
-          "width": 120,
-          "height": 34
-        }
-      ],
-      "contains": "M677.3 64C677.3 87 426 87 426 110L426 180C426 207 198 207 198 234L198 250L198 256",
-      "boxes": [
-        {
-          "part": "config-folder:config",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 443,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:src/Controller/AppController.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 480,
+          "y": 192,
+          "width": 492,
+          "height": 312,
+          "look": "frame",
+          "name": "Controller/"
         },
         {
           "part": "php-file:src/Controller/BooksController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 237,
+          "width": 420,
+          "height": 54,
+          "look": "small",
+          "name": "BooksController.php",
+          "text": "/ +4 · reads 2 tables",
+          "aside": "Shows the books and lends them."
         },
         {
           "part": "php-file:src/Controller/MembersController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 297,
+          "width": 420,
+          "height": 54,
+          "look": "small",
+          "name": "MembersController.php",
+          "text": "/members +1 · reads 2 tables",
+          "aside": "Shows the members of the reading room."
         },
         {
           "part": "php-file:src/Controller/NotesController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 357,
+          "width": 420,
+          "height": 54,
+          "look": "small",
+          "name": "NotesController.php",
+          "text": "/notes",
+          "aside": "Shows the notes of the team."
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 417,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "name": "AppController.php"
         },
         {
           "part": "php-folder:src/Controller/Admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:src/Service",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 232.9,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 516,
+          "y": 453,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "name": "Admin/",
+          "text": "/admin/reports"
         },
         {
           "part": "php-folder:src/Model",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 525,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Model/",
+          "text": "3 tables"
+        },
+        {
+          "part": "php-folder:src/Service",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 585,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "Service/",
+          "text": "1 file"
+        },
+        {
+          "part": "config-folder:config",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 438.9,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1116,
+          "y": 81,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "config/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:templates",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 644.9,
-          "y": 654,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 1116,
+          "y": 144,
+          "width": 300,
+          "height": 204,
+          "look": "frame",
+          "name": "templates/",
+          "text": "24 files"
+        },
+        {
+          "part": "template-folder:templates/Books",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 189,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "Books/",
+          "text": "3 files"
+        },
+        {
+          "part": "template-folder:templates/Members",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 225,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "Members/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:templates/Notes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 261,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "Notes/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:templates/Admin/Reports",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 297,
+          "width": 228,
+          "height": 30,
+          "look": "small",
+          "name": "Admin/Reports/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 636,
+          "y": 708,
+          "width": 228,
+          "height": 144,
+          "text": "3 of 3 tables\nbooks · read\nloans · read and written\nmembers · read"
         }
       ],
       "lines": [
         {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/BooksController.php",
-          "removed": false,
-          "path": "M476.7 172C476.7 203 444.5 203 444.5 234L444.5 250L444.5 248L444.5 292C444.5 297.5 371.2 297.5 371.2 303",
-          "arrow": {
-            "x": 371.2,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/MembersController.php",
-          "removed": false,
-          "path": "M555.1 172C555.1 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
-          "arrow": {
-            "x": 648,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/NotesController.php",
-          "removed": false,
-          "path": "M581.3 172C581.3 203 782.5 203 782.5 234L782.5 250L782.5 248L782.5 292C782.5 297.5 886 297.5 886 303",
-          "arrow": {
-            "x": 886,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "config-folder:config",
-          "to": "php-folder:src/Controller/Admin",
-          "removed": false,
-          "path": "M529 172L529 234L529 250L529 248L529 292L529 302L529 414L529 453",
-          "arrow": {
-            "x": 529,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
           "from": "php-file:src/Controller/BooksController.php",
           "to": "config-folder:config",
           "removed": false,
-          "path": "M502.9 179C502.9 206.5 444.5 206.5 444.5 234L444.5 250L444.5 248L444.5 292C444.5 301 448.8 301 448.8 310",
+          "path": "M936 252L1024 252Q1032 252 1032 244L1032 104Q1032 96 1040 96L1109 96",
           "arrow": {
-            "x": 502.9,
-            "y": 172,
-            "direction": "up"
+            "x": 1116,
+            "y": 96,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M410 406L410 452L410 564L410 576L410 592C410 619.5 481.3 619.5 481.3 647",
+          "path": "M936 276L942 276Q948 276 948 282L948 518",
           "arrow": {
-            "x": 481.3,
-            "y": 654,
+            "x": 948,
+            "y": 525,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 910,
+            "y": 518
           }
         },
         {
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-folder:src/Service",
           "removed": false,
-          "path": "M358.3 406C358.3 429 372.5 429 372.5 452L372.5 564L372.5 576L372.5 592C372.5 619.5 318.9 619.5 318.9 647",
+          "path": "M936 264L976 264Q984 264 984 272L984 594Q984 600 978 600L979 600",
           "arrow": {
-            "x": 318.9,
-            "y": 654,
-            "direction": "down"
+            "x": 972,
+            "y": 600,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 946,
+            "y": 568
           }
         },
         {
           "from": "php-file:src/Controller/BooksController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Books",
           "removed": false,
-          "path": "M461.7 406C461.7 429 646.4 429 646.4 452L646.4 564L646.4 576L646.4 592C646.4 619.5 717.9 619.5 717.9 647",
+          "path": "M924 237L924 232Q924 228 928 228L1132 228Q1140 228 1140 220L1140 210Q1140 204 1146 204L1145 204",
           "arrow": {
-            "x": 717.9,
-            "y": 654,
-            "direction": "down"
+            "x": 1152,
+            "y": 204,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1056,
+            "y": 219
           }
         },
         {
           "from": "php-file:src/Controller/MembersController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M609.2 406C609.2 429 649.6 429 649.6 452L649.6 564L649.6 576L649.6 592C649.6 619.5 568.5 619.5 568.5 647",
+          "path": "M516 336L510 336Q504 336 504 342L504 518",
           "arrow": {
-            "x": 568.5,
-            "y": 654,
+            "x": 504,
+            "y": 525,
             "direction": "down"
           }
         },
         {
           "from": "php-file:src/Controller/MembersController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Members",
           "removed": false,
-          "path": "M686.8 406C686.8 429 683.8 429 683.8 452L683.8 564L683.8 576L683.8 592C683.8 619.5 752.1 619.5 752.1 647",
+          "path": "M936 312L1132 312Q1140 312 1140 304L1140 246Q1140 240 1146 240L1145 240",
           "arrow": {
-            "x": 752.1,
-            "y": 654,
-            "direction": "down"
+            "x": 1152,
+            "y": 240,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:src/Controller/NotesController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Notes",
           "removed": false,
-          "path": "M886 406C886 429 823.9 429 823.9 452L823.9 564L823.9 576L823.9 592C823.9 619.5 786.4 619.5 786.4 647",
+          "path": "M936 372L1084 372Q1092 372 1092 364L1092 284Q1092 276 1100 276L1145 276",
           "arrow": {
-            "x": 786.4,
-            "y": 654,
-            "direction": "down"
+            "x": 1152,
+            "y": 276,
+            "direction": "right"
           }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M732 648L732 701",
+          "arrow": {
+            "x": 732,
+            "y": 708,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 740,
+            "y": 682
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "config-folder:config",
+          "removed": false,
+          "path": "M960 192L960 176Q960 168 968 168L1096 168Q1104 168 1104 160L1104 102Q1104 96 1110 96L1109 96",
+          "arrow": {
+            "x": 1116,
+            "y": 96,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M732 504L732 518",
+          "arrow": {
+            "x": 732,
+            "y": 525,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Service",
+          "removed": false,
+          "path": "M480 492L474 492Q468 492 468 498L468 594Q468 600 474 600L473 600",
+          "arrow": {
+            "x": 480,
+            "y": 600,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Admin/Reports",
+          "removed": false,
+          "path": "M972 324L1134 324Q1140 324 1140 318L1140 318Q1140 312 1146 312L1145 312",
+          "arrow": {
+            "x": 1152,
+            "y": 312,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Books",
+          "removed": false,
+          "path": "M972 228L1036 228Q1044 228 1044 220L1044 212Q1044 204 1052 204L1145 204",
+          "arrow": {
+            "x": 1152,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Members",
+          "removed": false,
+          "path": "M972 240L1145 240",
+          "arrow": {
+            "x": 1152,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Notes",
+          "removed": false,
+          "path": "M972 276L1145 276",
+          "arrow": {
+            "x": 1152,
+            "y": 276,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "php-folder:src/Controller/Admin",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M490.2 556L490.2 576L490.2 592C490.2 619.5 524.9 619.5 524.9 647",
+          "path": "M720 483L720 518",
           "arrow": {
-            "x": 524.9,
-            "y": 654,
+            "x": 720,
+            "y": 525,
             "direction": "down"
           }
         },
         {
           "from": "php-folder:src/Controller/Admin",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Admin/Reports",
           "removed": false,
-          "path": "M567.8 556L567.8 576L567.8 592C567.8 619.5 683.6 619.5 683.6 647",
+          "path": "M936 468L1156 468Q1164 468 1164 460L1164 334",
           "arrow": {
-            "x": 683.6,
-            "y": 654,
+            "x": 1164,
+            "y": 327,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M972 540L1012 540Q1020 540 1020 548L1020 700Q1020 708 1012 708L882 708Q876 708 876 714L876 714Q876 720 870 720L871 720",
+          "arrow": {
+            "x": 864,
+            "y": 720,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Service",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M720 615L720 701",
+          "arrow": {
+            "x": 720,
+            "y": 708,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Service",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M732 585L732 562",
+          "arrow": {
+            "x": 732,
+            "y": 555,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/BooksController.php",
+          "removed": false,
+          "path": "M324 159L324 244Q324 252 332 252L509 252",
+          "arrow": {
+            "x": 516,
+            "y": 252,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 405,
+            "y": 243
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/MembersController.php",
+          "removed": false,
+          "path": "M312 159L312 304Q312 312 320 312L509 312",
+          "arrow": {
+            "x": 516,
+            "y": 312,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/NotesController.php",
+          "removed": false,
+          "path": "M300 159L300 364Q300 372 308 372L509 372",
+          "arrow": {
+            "x": 516,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src/Controller",
+          "removed": false,
+          "path": "M336 144L460 144Q468 144 468 152L468 222Q468 228 474 228L473 228",
+          "arrow": {
+            "x": 480,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src/Controller/Admin",
+          "removed": false,
+          "path": "M288 159L288 460Q288 468 296 468L509 468",
+          "arrow": {
+            "x": 516,
+            "y": 468,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
-      "open": "php-folder:src/Controller/Admin",
-      "width": 574,
-      "height": 588,
-      "rowCount": 5,
+      "open": "php-folder:src/Controller",
+      "width": 1548,
+      "height": 888,
+      "rowCount": 2,
       "frame": {
-        "x": 127,
-        "y": 242,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
+        "x": 444,
+        "y": 84,
+        "width": 564,
+        "height": 432,
+        "heightNow": 432
       },
       "head": {
-        "x": 141,
-        "y": 256,
-        "width": 185.6,
+        "x": 468,
+        "y": 94,
+        "width": 394,
         "height": 28,
-        "text": "folder Admin · 1 inside"
+        "text": "CakePHP controllers Controller · 9 URLs · 5 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 30,
-          "y": 30,
+          "x": 517.7,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 220.6,
-          "y": 30,
+          "x": 708.3,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Controller",
           "text": "Controller",
-          "x": 326.6,
-          "y": 30,
-          "width": 102,
-          "height": 34
-        },
-        {
-          "name": "php-folder:src/Controller/Admin",
-          "text": "Admin",
-          "x": 462.6,
-          "y": 30,
-          "width": 81,
+          "x": 814.3,
+          "y": 24,
+          "width": 120,
           "height": 34
         }
       ],
-      "contains": "M503.1 64C503.1 87 389.5 87 389.5 110L389.5 180C389.5 207 233.8 207 233.8 234L233.8 250L233.8 256",
+      "contains": "M874.3 58V84",
       "boxes": [
         {
-          "part": "config-folder:config",
+          "part": "route-file:config/routes.php",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 200.8,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.php",
+          "text": "9 URLs"
+        },
+        {
+          "part": "php-file:src/Controller/BooksController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 492,
+          "height": 54,
+          "look": "small",
+          "name": "BooksController.php",
+          "text": "/ +4 · reads 2 tables",
+          "aside": "Shows the books and lends them."
+        },
+        {
+          "part": "php-file:src/Controller/MembersController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 492,
+          "height": 54,
+          "look": "small",
+          "name": "MembersController.php",
+          "text": "/members +1 · reads 2 tables",
+          "aside": "Shows the members of the reading room."
+        },
+        {
+          "part": "php-file:src/Controller/NotesController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 249,
+          "width": 492,
+          "height": 54,
+          "look": "small",
+          "name": "NotesController.php",
+          "text": "/notes",
+          "aside": "Shows the notes of the team."
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 309,
+          "width": 492,
+          "height": 30,
+          "look": "small",
+          "name": "AppController.php"
+        },
+        {
+          "part": "php-folder:src/Controller/Admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 372,
+          "width": 492,
+          "height": 120,
+          "look": "frame",
+          "name": "Admin/"
         },
         {
           "part": "php-file:src/Controller/Admin/ReportsController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 184.8,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 417,
+          "width": 420,
+          "height": 54,
+          "look": "small",
+          "name": "ReportsController.php",
+          "text": "/admin/reports · reads loans",
+          "aside": "Shows the numbers of the month to the staff."
+        },
+        {
+          "part": "config-folder:config",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 81,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "config/",
+          "text": "2 files"
         },
         {
           "part": "php-folder:src/Model",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 93.7,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1116,
+          "y": 144,
+          "width": 408,
+          "height": 168,
+          "look": "frame",
+          "name": "src/Model/",
+          "text": "3 of 3 used here"
+        },
+        {
+          "part": "php-file:src/Model/Table/BooksTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 189,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/BooksTable.php",
+          "text": "table books"
+        },
+        {
+          "part": "php-file:src/Model/Table/LoansTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 225,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/LoansTable.php",
+          "text": "table loans"
+        },
+        {
+          "part": "php-file:src/Model/Table/MembersTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 261,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/MembersTable.php",
+          "text": "table members"
+        },
+        {
+          "part": "php-folder:src/Service",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 336,
+          "width": 408,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Service/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "php-file:src/Service/Lender.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 381,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Lender.php",
+          "text": "writes loans"
         },
         {
           "part": "template-folder:templates",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 299.7,
-          "y": 504,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 1116,
+          "y": 456,
+          "width": 408,
+          "height": 204,
+          "look": "frame",
+          "name": "templates/",
+          "text": "24 files"
+        },
+        {
+          "part": "template-folder:templates/Books",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 501,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Books/",
+          "text": "3 files"
+        },
+        {
+          "part": "template-folder:templates/Members",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 537,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Members/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:templates/Notes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 573,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Notes/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:templates/Admin/Reports",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1152,
+          "y": 609,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Admin/Reports/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 840,
+          "y": 720,
+          "width": 228,
+          "height": 144,
+          "text": "3 of 3 tables\nbooks · read\nloans · read and written\nmembers · read"
         }
       ],
       "lines": [
         {
-          "from": "config-folder:config",
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M852 471L852 713",
+          "arrow": {
+            "x": 852,
+            "y": 720,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M936 432L1072 432Q1080 432 1080 424L1080 248Q1080 240 1088 240L1145 240",
+          "arrow": {
+            "x": 1152,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1047,
+            "y": 423
+          }
+        },
+        {
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "template-folder:templates/Admin/Reports",
+          "removed": false,
+          "path": "M924 471L924 616Q924 624 932 624L1145 624",
+          "arrow": {
+            "x": 1152,
+            "y": 624,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1056,
+            "y": 641
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "config-folder:config",
+          "removed": false,
+          "path": "M972 144L1024 144Q1032 144 1032 136L1032 104Q1032 96 1040 96L1109 96",
+          "arrow": {
+            "x": 1116,
+            "y": 96,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M972 168L1024 168Q1032 168 1032 176L1032 713",
+          "arrow": {
+            "x": 1032,
+            "y": 720,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Model/Table/BooksTable.php",
+          "removed": false,
+          "path": "M972 156L1036 156Q1044 156 1044 164L1044 196Q1044 204 1052 204L1145 204",
+          "arrow": {
+            "x": 1152,
+            "y": 204,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M960 129L960 124Q960 120 964 120L1084 120Q1092 120 1092 128L1092 232Q1092 240 1100 240L1145 240",
+          "arrow": {
+            "x": 1152,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Service/Lender.php",
+          "removed": false,
+          "path": "M480 168L474 168Q468 168 468 174L468 340Q468 348 476 348L1036 348Q1044 348 1044 356L1044 388Q1044 396 1052 396L1145 396",
+          "arrow": {
+            "x": 1152,
+            "y": 396,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 741,
+            "y": 365
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "template-folder:templates/Books",
+          "removed": false,
+          "path": "M480 156L428 156Q420 156 420 164L420 532Q420 540 428 540L1132 540Q1140 540 1140 532L1140 522Q1140 516 1146 516L1145 516",
+          "arrow": {
+            "x": 1152,
+            "y": 516,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M972 228L978 228Q984 228 984 234L984 713",
+          "arrow": {
+            "x": 984,
+            "y": 720,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M972 216L1036 216Q1044 216 1044 224L1044 232Q1044 240 1052 240L1145 240",
+          "arrow": {
+            "x": 1152,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M972 204L988 204Q996 204 996 212L996 268Q996 276 1004 276L1145 276",
+          "arrow": {
+            "x": 1152,
+            "y": 276,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "template-folder:templates/Members",
+          "removed": false,
+          "path": "M480 228L416 228Q408 228 408 236L408 544Q408 552 416 552L1145 552",
+          "arrow": {
+            "x": 1152,
+            "y": 552,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/NotesController.php",
+          "to": "template-folder:templates/Notes",
+          "removed": false,
+          "path": "M972 288L1084 288Q1092 288 1092 296L1092 580Q1092 588 1100 588L1145 588",
+          "arrow": {
+            "x": 1152,
+            "y": 588,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Service/Lender.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1488 396L1540 396Q1548 396 1548 404L1548 724Q1548 732 1540 732L1075 732",
+          "arrow": {
+            "x": 1068,
+            "y": 732,
+            "direction": "left"
+          },
+          "word": {
+            "text": "writes",
+            "x": 1286,
+            "y": 723
+          }
+        },
+        {
+          "from": "php-folder:src/Controller/Admin",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M972 432L1072 432Q1080 432 1080 424L1080 248Q1080 240 1088 240L1145 240",
+          "arrow": {
+            "x": 1152,
+            "y": 240,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller/Admin",
+          "to": "template-folder:templates/Admin/Reports",
+          "removed": false,
+          "path": "M972 480L1120 480Q1128 480 1128 488L1128 616Q1128 624 1136 624L1145 624",
+          "arrow": {
+            "x": 1152,
+            "y": 624,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1116 264L1040 264Q1032 264 1032 272L1032 713",
+          "arrow": {
+            "x": 1032,
+            "y": 720,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1040,
+            "y": 676
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
           "to": "php-file:src/Controller/Admin/ReportsController.php",
           "removed": false,
-          "path": "M286.8 172C286.8 203 343.6 203 343.6 234L343.6 250L343.6 248L343.6 292C343.6 297.5 286.8 297.5 286.8 303",
+          "path": "M324 159L324 424Q324 432 332 432L509 432",
           "arrow": {
-            "x": 286.8,
-            "y": 310,
+            "x": 516,
+            "y": 432,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 332,
+            "y": 305
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/BooksController.php",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/MembersController.php",
+          "removed": false,
+          "path": "M312 159L312 196Q312 204 320 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/NotesController.php",
+          "removed": false,
+          "path": "M300 159L300 256Q300 264 308 264L473 264",
+          "arrow": {
+            "x": 480,
+            "y": 264,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src/Controller/Admin",
+          "removed": false,
+          "path": "M288 159L288 364Q288 372 296 372L460 372Q468 372 468 380L468 402Q468 408 474 408L473 408",
+          "arrow": {
+            "x": 480,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:src/Controller/Admin",
+      "width": 1440,
+      "height": 496,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 492,
+        "height": 132,
+        "heightNow": 132
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "folder Admin · 1 URL · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-pages",
+          "x": 433.2,
+          "y": 24,
+          "width": 156.6,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 623.8,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 729.8,
+          "y": 24,
+          "width": 102,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller/Admin",
+          "text": "Admin",
+          "x": 865.8,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M906.3 58V84",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.php",
+          "text": "9 URLs"
+        },
+        {
+          "part": "php-file:src/Controller/Admin/ReportsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 420,
+          "height": 54,
+          "look": "small",
+          "name": "ReportsController.php",
+          "text": "/admin/reports · reads loans",
+          "aside": "Shows the numbers of the month to the staff."
+        },
+        {
+          "part": "php-folder:src/Model",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 84,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Model/",
+          "text": "1 of 3 used here"
+        },
+        {
+          "part": "php-file:src/Model/Table/LoansTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1080,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "Table/LoansTable.php",
+          "text": "table loans"
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 204,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "templates/",
+          "text": "24 files"
+        },
+        {
+          "part": "template-folder:templates/Admin/Reports",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1080,
+          "y": 249,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "Admin/Reports/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 852,
+          "y": 360,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 3 tables\nloans · read"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M864 183L864 353",
+          "arrow": {
+            "x": 864,
+            "y": 360,
             "direction": "down"
           }
         },
         {
           "from": "php-file:src/Controller/Admin/ReportsController.php",
-          "to": "php-folder:src/Model",
+          "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M248 406L248 426L248 442C248 469.5 179.7 469.5 179.7 497",
+          "path": "M900 144L1073 144",
           "arrow": {
-            "x": 179.7,
-            "y": 504,
-            "direction": "down"
+            "x": 1080,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 975,
+            "y": 135
           }
         },
         {
           "from": "php-file:src/Controller/Admin/ReportsController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Admin/Reports",
           "removed": false,
-          "path": "M325.6 406L325.6 426L325.6 442C325.6 469.5 389.8 469.5 389.8 497",
+          "path": "M888 183L888 256Q888 264 896 264L1073 264",
           "arrow": {
-            "x": 389.8,
-            "y": 504,
+            "x": 1080,
+            "y": 264,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 954,
+            "y": 255
+          }
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1044 168L1028 168Q1020 168 1020 176L1020 353",
+          "arrow": {
+            "x": 1020,
+            "y": 360,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 893,
+            "y": 304
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/Admin/ReportsController.php",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "php-folder:src/Model",
-      "width": 467,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1200,
+      "height": 672,
+      "rowCount": 2,
       "frame": {
-        "x": 73.4,
-        "y": 242,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
+        "x": 744,
+        "y": 84,
+        "width": 432,
+        "height": 360,
+        "heightNow": 360
       },
       "head": {
-        "x": 87.4,
-        "y": 256,
-        "width": 185.6,
+        "x": 768,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "folder Model · 1 inside"
       },
@@ -1337,127 +2316,443 @@
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 44.4,
-          "y": 30,
+          "x": 771.2,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 235,
-          "y": 30,
+          "x": 961.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 341,
-          "y": 30,
+          "x": 1067.8,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M381.5 64C381.5 87 247.4 87 247.4 110L247.4 180C247.4 207 180.2 207 180.2 234L180.2 250L180.2 256",
+      "contains": "M1108.3 58V84",
       "boxes": [
         {
           "part": "php-folder:src/Controller",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 118,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 552,
+          "height": 168,
+          "look": "frame",
+          "name": "src/Controller/",
+          "text": "3 of 5 use it"
+        },
+        {
+          "part": "php-file:src/Controller/Admin/ReportsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Admin/ReportsController.php",
+          "text": "/admin/reports · reads loans"
+        },
+        {
+          "part": "php-file:src/Controller/BooksController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "BooksController.php",
+          "text": "/ +4 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/MembersController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "MembersController.php",
+          "text": "/members +1 · reads 2 tables"
         },
         {
           "part": "php-folder:src/Service",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 264.4,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 324,
+          "width": 552,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Service/",
+          "text": "1 of 1 use it"
+        },
+        {
+          "part": "php-file:src/Service/Lender.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 369,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Lender.php",
+          "text": "writes loans"
         },
         {
           "part": "php-folder:src/Model/Table",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 131.2,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 132,
+          "width": 360,
+          "height": 288,
+          "look": "frame",
+          "name": "Table/"
+        },
+        {
+          "part": "php-file:src/Model/Table/BooksTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 816,
+          "y": 177,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "BooksTable.php",
+          "text": "table books",
+          "aside": "The table of the books."
+        },
+        {
+          "part": "php-file:src/Model/Table/LoansTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 816,
+          "y": 261,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "LoansTable.php",
+          "text": "table loans",
+          "aside": "The table of the loans."
+        },
+        {
+          "part": "php-file:src/Model/Table/MembersTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 816,
+          "y": 345,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "MembersTable.php",
+          "text": "table members",
+          "aside": "The table of the members."
         },
         {
           "part": "database:mysql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 147.2,
+          "row": 1,
+          "x": 528,
           "y": 504,
-          "width": 172,
-          "height": 54
+          "width": 204,
+          "height": 144,
+          "text": "3 of 3 tables\nbooks\nloans\nmembers"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:src/Controller",
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 192L796 192Q804 192 804 200L804 270Q804 276 810 276L809 276",
+          "arrow": {
+            "x": 816,
+            "y": 276,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 687,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M130.2 172C130.2 203 288.4 203 288.4 234L288.4 250L288.4 248L288.4 292C288.4 297.5 194.4 297.5 194.4 303",
+          "path": "M600 192L606 192Q612 192 612 186L612 186Q612 180 618 180L676 180Q684 180 684 188L684 196Q684 204 692 204L773 204",
           "arrow": {
-            "x": 194.4,
-            "y": 310,
+            "x": 780,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Model/Table/BooksTable.php",
+          "removed": false,
+          "path": "M600 228L606 228Q612 228 612 222L612 222Q612 216 618 216L809 216",
+          "arrow": {
+            "x": 816,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M120 228L114 228Q108 228 108 222L108 176Q108 168 116 168L796 168Q804 168 804 176L804 270Q804 276 810 276L809 276",
+          "arrow": {
+            "x": 816,
+            "y": 276,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M600 228L773 228",
+          "arrow": {
+            "x": 780,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 264L606 264Q612 264 612 270L612 270Q612 276 618 276L809 276",
+          "arrow": {
+            "x": 816,
+            "y": 276,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M588 279L588 284Q588 288 592 288L796 288Q804 288 804 296L804 354Q804 360 810 360L809 360",
+          "arrow": {
+            "x": 816,
+            "y": 360,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M576 279L576 304Q576 312 584 312L773 312",
+          "arrow": {
+            "x": 780,
+            "y": 312,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/BooksTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M828 231L828 244Q828 252 820 252L728 252Q720 252 720 260L720 497",
+          "arrow": {
+            "x": 720,
+            "y": 504,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/BooksTable.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M960 231L960 254",
+          "arrow": {
+            "x": 960,
+            "y": 261,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 922,
+            "y": 250
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/LoansTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M828 315L828 328Q828 336 820 336L728 336Q720 336 720 344L720 497",
+          "arrow": {
+            "x": 720,
+            "y": 504,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/LoansTable.php",
+          "to": "php-file:src/Model/Table/BooksTable.php",
+          "removed": false,
+          "path": "M972 261L972 238",
+          "arrow": {
+            "x": 972,
+            "y": 231,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 980,
+            "y": 250
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M864 399L864 520Q864 528 856 528L739 528",
+          "arrow": {
+            "x": 732,
+            "y": 528,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M960 345L960 322",
+          "arrow": {
+            "x": 960,
+            "y": 315,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-file:src/Service/Lender.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 384L652 384Q660 384 660 376L660 308Q660 300 668 300L809 300",
+          "arrow": {
+            "x": 816,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Service/Lender.php",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M588 399L588 404Q588 408 592 408L773 408",
+          "arrow": {
+            "x": 780,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M744 432L728 432Q720 432 720 440L720 497",
+          "arrow": {
+            "x": 720,
+            "y": 504,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 728,
+            "y": 472
           }
         },
         {
           "from": "php-folder:src/Model/Table",
           "to": "database:mysql",
           "removed": false,
-          "path": "M233.2 406L233.2 426L233.2 442L233.2 497",
+          "path": "M852 420L852 508Q852 516 844 516L739 516",
           "arrow": {
-            "x": 233.2,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "php-folder:src/Model/Table",
-          "removed": false,
-          "path": "M350.4 172C350.4 203 291.6 203 291.6 234L291.6 250L291.6 248L291.6 292C291.6 297.5 272 297.5 272 303",
-          "arrow": {
-            "x": 272,
-            "y": 310,
-            "direction": "down"
-          }
+            "x": 732,
+            "y": 516,
+            "direction": "left"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-folder:src/Model/Table",
-      "width": 582,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1178,
+      "height": 648,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 744,
+        "y": 84,
+        "width": 360,
+        "height": 300,
+        "heightNow": 300
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 243.2,
+        "x": 768,
+        "y": 94,
+        "width": 254,
         "height": 28,
         "text": "CakePHP tables Table · 3 inside"
       },
@@ -1465,234 +2760,378 @@
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 49.2,
-          "y": 30,
+          "x": 682.2,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 239.8,
-          "y": 30,
+          "x": 872.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 345.8,
-          "y": 30,
+          "x": 978.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Model/Table",
           "text": "Table",
-          "x": 451.8,
-          "y": 30,
+          "x": 1084.8,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M492.3 64C492.3 87 305.2 87 305.2 110L305.2 180C305.2 207 165.6 207 165.6 234L165.6 250L165.6 256",
+      "contains": "M1125.3 58V70H1080V84",
       "boxes": [
         {
           "part": "php-folder:src/Controller",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 87.8,
-          "y": 118,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 552,
+          "height": 168,
+          "look": "frame",
+          "name": "src/Controller/",
+          "text": "3 of 5 use it"
+        },
+        {
+          "part": "php-file:src/Controller/Admin/ReportsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Admin/ReportsController.php",
+          "text": "/admin/reports · reads loans"
+        },
+        {
+          "part": "php-file:src/Controller/BooksController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "BooksController.php",
+          "text": "/ +4 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/MembersController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "MembersController.php",
+          "text": "/members +1 · reads 2 tables"
         },
         {
           "part": "php-folder:src/Service",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 322.2,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 324,
+          "width": 552,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Service/",
+          "text": "1 of 1 use it"
         },
         {
-          "part": "php-file:src/Model/Table/MembersTable.php",
-          "band": "code",
+          "part": "php-file:src/Service/Lender.php",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 369,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Lender.php",
+          "text": "writes loans"
         },
         {
           "part": "php-file:src/Model/Table/BooksTable.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 129,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "BooksTable.php",
+          "text": "table books",
+          "aside": "The table of the books."
         },
         {
           "part": "php-file:src/Model/Table/LoansTable.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 189,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 213,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "LoansTable.php",
+          "text": "table loans",
+          "aside": "The table of the loans."
+        },
+        {
+          "part": "php-file:src/Model/Table/MembersTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 780,
+          "y": 297,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "MembersTable.php",
+          "text": "table members",
+          "aside": "The table of the members."
         },
         {
           "part": "database:mysql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 205,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 492,
+          "y": 480,
+          "width": 204,
+          "height": 144,
+          "text": "3 of 3 tables\nbooks\nloans\nmembers"
         }
       ],
       "lines": [
         {
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 192L784 192Q792 192 792 200L792 206",
+          "arrow": {
+            "x": 792,
+            "y": 213,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 681,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Model/Table/BooksTable.php",
+          "removed": false,
+          "path": "M600 228L760 228Q768 228 768 220L768 174Q768 168 774 168L773 168",
+          "arrow": {
+            "x": 780,
+            "y": 168,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 228L606 228Q612 228 612 234L612 234Q612 240 618 240L773 240",
+          "arrow": {
+            "x": 780,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 264L606 264Q612 264 612 258L612 258Q612 252 618 252L773 252",
+          "arrow": {
+            "x": 780,
+            "y": 252,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/MembersController.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M588 279L588 304Q588 312 596 312L773 312",
+          "arrow": {
+            "x": 780,
+            "y": 312,
+            "direction": "right"
+          }
+        },
+        {
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M461.7 406C461.7 429 410 429 410 452L410 564L410 576L410 592C410 619.5 334.6 619.5 334.6 647",
+          "path": "M780 156L680 156Q672 156 672 164L672 473",
           "arrow": {
-            "x": 334.6,
-            "y": 654,
+            "x": 672,
+            "y": 480,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M358.3 406C358.3 429.5 322 429.5 322 453",
+          "path": "M924 183L924 206",
           "arrow": {
-            "x": 322,
-            "y": 460,
+            "x": 924,
+            "y": 213,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 886,
+            "y": 202
           }
         },
         {
           "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M291 556L291 576L291 592L291 647",
+          "path": "M792 267L792 280Q792 288 784 288L704 288Q696 288 696 296L696 462Q696 468 690 468L690 468Q684 468 684 474L684 473",
           "arrow": {
-            "x": 291,
-            "y": 654,
+            "x": 684,
+            "y": 480,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "php-file:src/Model/Table/BooksTable.php",
           "removed": false,
-          "path": "M410 413C410 436.5 353 436.5 353 460",
+          "path": "M936 213L936 190",
           "arrow": {
-            "x": 410,
-            "y": 406,
+            "x": 936,
+            "y": 183,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 944,
+            "y": 202
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M888 351L888 496Q888 504 880 504L703 504",
+          "arrow": {
+            "x": 696,
+            "y": 504,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M924 297L924 274",
+          "arrow": {
+            "x": 924,
+            "y": 267,
             "direction": "up"
           }
         },
         {
-          "from": "php-file:src/Model/Table/MembersTable.php",
+          "from": "php-file:src/Service/Lender.php",
+          "to": "php-file:src/Model/Table/LoansTable.php",
+          "removed": false,
+          "path": "M600 384L712 384Q720 384 720 376L720 260Q720 252 728 252L773 252",
+          "arrow": {
+            "x": 780,
+            "y": 252,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-folder:src/Model/Table",
           "to": "database:mysql",
           "removed": false,
-          "path": "M133.2 406C133.2 429 172 429 172 452L172 564L172 576L172 592C172 619.5 247.4 619.5 247.4 647",
+          "path": "M756 384L756 484Q756 492 748 492L703 492",
           "arrow": {
-            "x": 247.4,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-file:src/Model/Table/MembersTable.php",
-          "to": "php-file:src/Model/Table/LoansTable.php",
-          "removed": false,
-          "path": "M210.8 406C210.8 429.5 229 429.5 229 453",
-          "arrow": {
-            "x": 229,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Model/Table/BooksTable.php",
-          "removed": false,
-          "path": "M238.8 172C238.8 203 345.7 203 345.7 234L345.7 250L345.7 248L345.7 292C345.7 297.5 410 297.5 410 303",
-          "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Model/Table/LoansTable.php",
-          "removed": false,
-          "path": "M137.2 172C137.2 203 305.8 203 305.8 234L305.8 250L305.8 248L305.8 292C305.8 297 289.4 297 289.4 302L289.4 414C289.4 433.5 260 433.5 260 453",
-          "arrow": {
-            "x": 260,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Model/Table/MembersTable.php",
-          "removed": false,
-          "path": "M188 172C188 203 302.6 203 302.6 234L302.6 250L302.6 248L302.6 292C302.6 297.5 172 297.5 172 303",
-          "arrow": {
-            "x": 172,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "php-file:src/Model/Table/LoansTable.php",
-          "removed": false,
-          "path": "M408.2 172C408.2 203 368.3 203 368.3 234L368.3 250L368.3 248L368.3 292C368.3 297 292.6 297 292.6 302L292.6 414C292.6 433.5 291 433.5 291 453",
-          "arrow": {
-            "x": 291,
-            "y": 460,
-            "direction": "down"
+            "x": 696,
+            "y": 492,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 764,
+            "y": 442
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-folder:src/Service",
-      "width": 454,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1548,
+      "height": 424,
+      "rowCount": 2,
       "frame": {
-        "x": 59.6,
-        "y": 242,
-        "width": 334,
-        "height": 192,
-        "heightNow": 192
+        "x": 624,
+        "y": 84,
+        "width": 420,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 73.6,
-        "y": 256,
-        "width": 200,
+        "x": 648,
+        "y": 94,
+        "width": 209,
         "height": 28,
         "text": "folder Service · 1 inside"
       },
@@ -1700,127 +3139,205 @@
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 30,
-          "y": 30,
+          "x": 637.4,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 220.6,
-          "y": 30,
+          "x": 828,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Service",
           "text": "Service",
-          "x": 326.6,
-          "y": 30,
+          "x": 934,
+          "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M374.9 64C374.9 87 343.8 87 343.8 110L343.8 180C343.8 207 173.6 207 173.6 234L173.6 250L173.6 256",
+      "contains": "M982.3 58V84",
       "boxes": [
         {
           "part": "php-folder:src/Controller",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 126.4,
-          "y": 118,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 432,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Controller/",
+          "text": "1 of 5 use it"
+        },
+        {
+          "part": "php-file:src/Controller/BooksController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "BooksController.php",
+          "text": "/ +4 · reads 2 tables"
         },
         {
           "part": "php-file:src/Service/Lender.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 124.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 37.6,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 660,
+          "y": 129,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "Lender.php",
+          "text": "writes loans",
+          "aside": "Lends one book to one member and writes the loan."
         },
         {
           "part": "php-folder:src/Model",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 243.6,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1152,
+          "y": 84,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Model/",
+          "text": "1 of 3 used here"
+        },
+        {
+          "part": "php-file:src/Model/Table/LoansTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1188,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "Table/LoansTable.php",
+          "text": "table loans"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 984,
+          "y": 288,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 3 tables\nloans · written"
         }
       ],
       "lines": [
         {
+          "from": "php-file:src/Controller/BooksController.php",
+          "to": "php-file:src/Service/Lender.php",
+          "removed": false,
+          "path": "M480 192L668 192Q672 192 672 188L672 190",
+          "arrow": {
+            "x": 672,
+            "y": 183,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 561,
+            "y": 183
+          }
+        },
+        {
           "from": "php-file:src/Service/Lender.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M187.8 406L187.8 426L187.8 442C187.8 469.5 123.6 469.5 123.6 497",
+          "path": "M996 183L996 281",
           "arrow": {
-            "x": 123.6,
-            "y": 504,
+            "x": 996,
+            "y": 288,
             "direction": "down"
           }
         },
         {
           "from": "php-file:src/Service/Lender.php",
-          "to": "php-folder:src/Model",
+          "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M265.4 406L265.4 426L265.4 442C265.4 469.5 329.6 469.5 329.6 497",
+          "path": "M1008 144L1181 144",
           "arrow": {
-            "x": 329.6,
-            "y": 504,
-            "direction": "down"
+            "x": 1188,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1083,
+            "y": 135
           }
         },
         {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Service/Lender.php",
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
           "removed": false,
-          "path": "M226.6 172C226.6 203 290.6 203 290.6 234L290.6 250L290.6 248L290.6 292C290.6 297.5 226.6 297.5 226.6 303",
+          "path": "M1176 180L1176 281",
           "arrow": {
-            "x": 226.6,
-            "y": 310,
+            "x": 1176,
+            "y": 288,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1184,
+            "y": 238
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:templates",
-      "width": 1058,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1488,
+      "height": 540,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 998,
-        "height": 342,
-        "heightNow": 342
+        "x": 780,
+        "y": 84,
+        "width": 324,
+        "height": 432,
+        "heightNow": 432
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 164,
+        "x": 804,
+        "y": 94,
+        "width": 172,
         "height": 28,
         "text": "templates · 6 inside"
       },
@@ -1828,153 +3345,288 @@
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 377.6,
-          "y": 30,
+          "x": 790.6,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "template-folder:templates",
           "text": "templates",
-          "x": 568.2,
-          "y": 30,
+          "x": 981.2,
+          "y": 24,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M624.3 64C624.3 87 414.1 87 414.1 110L414.1 180C414.1 207 126 207 126 234L126 250L126 256",
+      "contains": "M1037.3 58V84",
       "boxes": [
         {
           "part": "php-folder:src",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 443,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 588,
+          "height": 204,
+          "look": "frame",
+          "name": "src/",
+          "text": "4 of 10 use it"
+        },
+        {
+          "part": "php-file:src/Controller/Admin/ReportsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/Admin/ReportsController.php",
+          "text": "/admin/reports"
+        },
+        {
+          "part": "php-file:src/Controller/BooksController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/BooksController.php",
+          "text": "/ +4 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/MembersController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/MembersController.php",
+          "text": "/members +1 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/NotesController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 285,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/NotesController.php",
+          "text": "/notes"
         },
         {
           "part": "template-folder:templates/Admin",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 816,
+          "y": 132,
+          "width": 252,
+          "height": 156,
+          "look": "frame",
+          "name": "Admin/"
+        },
+        {
+          "part": "template-folder:templates/Admin/Reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 852,
+          "y": 177,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "Reports/",
+          "text": "1 file"
+        },
+        {
+          "part": "template-folder:templates/Admin/layout",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 852,
+          "y": 237,
+          "width": 180,
+          "height": 30,
+          "look": "small",
+          "name": "layout/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:templates/Books",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 816,
+          "y": 309,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Books/",
+          "text": "3 files"
         },
         {
           "part": "template-folder:templates/Members",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 816,
+          "y": 345,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Members/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:templates/Notes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 816,
+          "y": 381,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Notes/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:templates/element",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 816,
+          "y": 417,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "element/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:templates/layout",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 816,
+          "y": 453,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "layout/",
+          "text": "1 file"
         },
         {
           "part": "static-folder:webroot",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 443,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1212,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "webroot/",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
           "to": "template-folder:templates/Admin",
           "removed": false,
-          "path": "M480 172C480 203 275.5 203 275.5 234L275.5 250L275.5 248L275.5 292C275.5 297.5 172 297.5 172 303",
+          "path": "M624 177L624 172Q624 168 628 168L809 168",
           "arrow": {
-            "x": 172,
-            "y": 310,
-            "direction": "down"
+            "x": 816,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
+          "to": "template-folder:templates/Admin/Reports",
+          "removed": false,
+          "path": "M636 192L845 192",
+          "arrow": {
+            "x": 852,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 726,
+            "y": 183
           }
         },
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/BooksController.php",
           "to": "template-folder:templates/Books",
           "removed": false,
-          "path": "M512.7 172C512.7 203 444.5 203 444.5 234L444.5 250L444.5 248L444.5 292C444.5 297.5 410 297.5 410 303",
+          "path": "M636 228L688 228Q696 228 696 236L696 316Q696 324 704 324L809 324",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 816,
+            "y": 324,
+            "direction": "right"
           }
         },
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/MembersController.php",
           "to": "template-folder:templates/Members",
           "removed": false,
-          "path": "M545.3 172C545.3 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
+          "path": "M636 264L642 264Q648 264 648 270L648 352Q648 360 656 360L809 360",
           "arrow": {
-            "x": 648,
-            "y": 310,
-            "direction": "down"
+            "x": 816,
+            "y": 360,
+            "direction": "right"
           }
         },
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/NotesController.php",
           "to": "template-folder:templates/Notes",
           "removed": false,
-          "path": "M578 172C578 203 782.5 203 782.5 234L782.5 250L782.5 248L782.5 292C782.5 297.5 886 297.5 886 303",
+          "path": "M624 315L624 388Q624 396 632 396L809 396",
           "arrow": {
-            "x": 886,
-            "y": 310,
+            "x": 816,
+            "y": 396,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "template-folder:templates/Admin/Reports",
+          "to": "template-folder:templates/Admin/layout",
+          "removed": false,
+          "path": "M948 207L948 230",
+          "arrow": {
+            "x": 948,
+            "y": 237,
             "direction": "down"
           }
         },
@@ -1982,86 +3634,99 @@
           "from": "template-folder:templates/Books",
           "to": "template-folder:templates/element",
           "removed": false,
-          "path": "M371.2 406L371.2 453",
+          "path": "M1068 324L1074 324Q1080 324 1080 330L1080 426Q1080 432 1074 432L1075 432",
           "arrow": {
-            "x": 371.2,
-            "y": 460,
-            "direction": "down"
+            "x": 1068,
+            "y": 432,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/Books",
           "to": "template-folder:templates/layout",
           "removed": false,
-          "path": "M448.8 406C448.8 429.5 596.3 429.5 596.3 453",
+          "path": "M1056 309L1056 304Q1056 300 1060 300L1084 300Q1092 300 1092 308L1092 460Q1092 468 1084 468L1075 468",
           "arrow": {
-            "x": 596.3,
-            "y": 460,
-            "direction": "down"
+            "x": 1068,
+            "y": 468,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/Members",
           "to": "template-folder:templates/element",
           "removed": false,
-          "path": "M609.2 406C609.2 429.5 448.8 429.5 448.8 453",
+          "path": "M1068 360L1074 360Q1080 360 1080 366L1080 426Q1080 432 1074 432L1075 432",
           "arrow": {
-            "x": 448.8,
-            "y": 460,
-            "direction": "down"
+            "x": 1068,
+            "y": 432,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/Members",
           "to": "template-folder:templates/layout",
           "removed": false,
-          "path": "M686.8 406C686.8 429.5 648 429.5 648 453",
+          "path": "M816 360L810 360Q804 360 804 366L804 462Q804 468 810 468L809 468",
           "arrow": {
-            "x": 648,
-            "y": 460,
-            "direction": "down"
+            "x": 816,
+            "y": 468,
+            "direction": "right"
           }
         },
         {
           "from": "template-folder:templates/Notes",
           "to": "template-folder:templates/layout",
           "removed": false,
-          "path": "M886 406C886 429.5 699.7 429.5 699.7 453",
+          "path": "M1068 396L1084 396Q1092 396 1092 404L1092 460Q1092 468 1084 468L1075 468",
           "arrow": {
-            "x": 699.7,
-            "y": 460,
-            "direction": "down"
+            "x": 1068,
+            "y": 468,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/layout",
           "to": "static-folder:webroot",
           "removed": false,
-          "path": "M648 556L648 576L648 592C648 619.5 529 619.5 529 647",
+          "path": "M1056 483L1056 488Q1056 492 1060 492L1216 492Q1224 492 1224 484L1224 118",
           "arrow": {
-            "x": 529,
-            "y": 654,
-            "direction": "down"
+            "x": 1224,
+            "y": 111,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:templates/Admin",
-      "width": 460,
-      "height": 586,
-      "rowCount": 5,
+      "width": 1106,
+      "height": 276,
+      "rowCount": 1,
       "frame": {
-        "x": 59.3,
-        "y": 242,
-        "width": 341.2,
-        "height": 342,
-        "heightNow": 342
+        "x": 732,
+        "y": 84,
+        "width": 324,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 73.3,
-        "y": 256,
-        "width": 207.2,
+        "x": 756,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "templates Admin · 2 inside"
       },
@@ -2069,88 +3734,129 @@
         {
           "name": null,
           "text": "php-cakephp-pages",
-          "x": 30,
-          "y": 30,
+          "x": 694.1,
+          "y": 24,
           "width": 156.6,
           "height": 34
         },
         {
           "name": "template-folder:templates",
           "text": "templates",
-          "x": 220.6,
-          "y": 30,
+          "x": 884.7,
+          "y": 24,
           "width": 94.2,
           "height": 34
         },
         {
           "name": "template-folder:templates/Admin",
           "text": "Admin",
-          "x": 348.8,
-          "y": 30,
+          "x": 1012.9,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M389.3 64C389.3 87 332.9 87 332.9 110L332.9 180C332.9 207 176.9 207 176.9 234L176.9 250L176.9 256",
+      "contains": "M1053.4 58V70H1032V84",
       "boxes": [
         {
           "part": "php-folder:src",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 143.9,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 540,
+          "height": 96,
+          "look": "frame",
+          "name": "src/",
+          "text": "1 of 10 use it"
+        },
+        {
+          "part": "php-file:src/Controller/Admin/ReportsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/Admin/ReportsController.php",
+          "text": "/admin/reports"
         },
         {
           "part": "template-folder:templates/Admin/Reports",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 127.9,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 768,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Reports/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:templates/Admin/layout",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 127.9,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 768,
+          "y": 189,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "layout/",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/Admin/ReportsController.php",
           "to": "template-folder:templates/Admin/Reports",
           "removed": false,
-          "path": "M229.9 172C229.9 203 297.5 203 297.5 234L297.5 250L297.5 248L297.5 292C297.5 297.5 229.9 297.5 229.9 303",
+          "path": "M588 192L748 192Q756 192 756 184L756 150Q756 144 762 144L761 144",
           "arrow": {
-            "x": 229.9,
-            "y": 310,
-            "direction": "down"
+            "x": 768,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 654,
+            "y": 183
           }
         },
         {
           "from": "template-folder:templates/Admin/Reports",
           "to": "template-folder:templates/Admin/layout",
           "removed": false,
-          "path": "M229.9 406L229.9 453",
+          "path": "M900 159L900 182",
           "arrow": {
-            "x": 229.9,
-            "y": 460,
+            "x": 900,
+            "y": 189,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

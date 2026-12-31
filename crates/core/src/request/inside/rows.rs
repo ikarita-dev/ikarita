@@ -176,10 +176,10 @@ impl Files<'_> {
     }
 
     /// The words of a closed folder: `2 pages, 1 URL`, or its files.
-    pub(super) fn holds(&self, at: usize) -> String {
+    pub(super) fn holds(&self, at: usize) -> Option<String> {
         // A folder of route files has no other part in it.
         if let Some(urls) = self.names_urls(at) {
-            return urls;
+            return Some(urls);
         }
         let files = self.files_below(at);
         let pages = files.iter().flat_map(|&at| &self.part(at).pages);
@@ -191,10 +191,10 @@ impl Files<'_> {
             .filter(|at| !self.is_folder(**at));
         let own: Vec<String> = own.flat_map(|&at| urls(self.part(at))).collect();
         if let [own] = own.as_slice() {
-            return match all - 1 {
+            return Some(match all - 1 {
                 0 => own.clone(),
                 more => format!("{own} · +{more} below"),
-            };
+            });
         }
         let tables: BTreeSet<&String> = match all {
             0 => files
@@ -214,10 +214,13 @@ impl Files<'_> {
             .filter(|(number, _, _)| *number > 0)
             .map(|(number, one, many)| count(*number, one, many))
             .collect();
-        match words.is_empty() {
-            true => count(self.file_count(at), "file", "files"),
-            false => words.join(", "),
+        if !words.is_empty() {
+            return Some(words.join(", "));
         }
+        let files = self.file_count(at);
+        // Each folder of the map has a file: a zero says that the map does
+        // not know the number.
+        (files > 0 || !self.joins).then(|| count(files, "file", "files"))
     }
 
     /// The files of a folder, also the ones with no part: a folder of

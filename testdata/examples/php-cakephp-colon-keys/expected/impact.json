@@ -16,15 +16,161 @@
         "part": "config-folder:config",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/HealthController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/PagesController.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Admins/StallsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Admins/TradersController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/HealthController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Market/BasketsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Market/FruitsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/PagesController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -39,6 +185,36 @@
         "lines": [
           {
             "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src",
             "mark": "used-by-direct"
           }
@@ -48,11 +224,61 @@
         "part": "route-file:config/routes.php",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/HealthController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/PagesController.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "uses-direct"
+          },
           {
             "from": "route-file:config/routes.php",
             "to": "php-folder:src",
@@ -123,37 +349,79 @@
     "open": "php-folder:src",
     "selected": [
       {
-        "part": "config-folder:config",
-        "boxes": [
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
         "part": "php-file:src/Application.php",
         "boxes": [],
         "lines": []
       },
       {
-        "part": "php-folder:src",
+        "part": "php-file:src/Controller/AppController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/HealthController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/OldExportsController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/PagesController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/PricesController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PricesController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
             "mark": "used-by-direct"
           }
@@ -163,25 +431,56 @@
         "part": "php-folder:src/Controller",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PricesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admins",
             "mark": "used-by-direct"
           }
         ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:src/Controller",
-    "selected": [
+      },
       {
-        "part": "config-folder:config",
+        "part": "php-folder:src/Controller/Admins",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admins",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.php",
         "boxes": [
           {
             "part": "php-file:src/Controller/HealthController.php",
@@ -198,37 +497,75 @@
           {
             "part": "php-folder:src/Controller/Admins",
             "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src/Controller/Market",
-            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/HealthController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PagesController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PricesController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller/Admins",
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller/Market",
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admins",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller",
+    "selected": [
+      {
+        "part": "php-file:src/Controller/Admins/StallsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Admins/TradersController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -241,13 +578,13 @@
         "part": "php-file:src/Controller/HealthController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/HealthController.php",
             "mark": "used-by-direct"
           }
@@ -262,13 +599,13 @@
         "part": "php-file:src/Controller/PagesController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PagesController.php",
             "mark": "used-by-direct"
           }
@@ -278,13 +615,13 @@
         "part": "php-file:src/Controller/PricesController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PricesController.php",
             "mark": "used-by-direct"
           }
@@ -294,33 +631,33 @@
         "part": "php-folder:src/Controller",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/HealthController.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PagesController.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/PricesController.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admins",
             "mark": "used-by-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Market",
             "mark": "used-by-direct"
           }
@@ -330,13 +667,23 @@
         "part": "php-folder:src/Controller/Admins",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admins",
             "mark": "used-by-direct"
           }
@@ -346,15 +693,86 @@
         "part": "php-folder:src/Controller/Market",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Market",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/HealthController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/PagesController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/PricesController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Controller/Market",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/HealthController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PagesController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/PricesController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Admins",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Market",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -364,7 +782,60 @@
     "open": "php-folder:src/Controller/Admins",
     "selected": [
       {
-        "part": "config-folder:config",
+        "part": "php-file:src/Controller/Admins/StallsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Admins/TradersController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller/Admins",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/StallsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Admins/TradersController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.php",
         "boxes": [
           {
             "part": "php-file:src/Controller/Admins/StallsController.php",
@@ -377,67 +848,14 @@
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/Admins/StallsController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/Admins/TradersController.php",
             "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-file:src/Controller/Admins/StallsController.php",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Admins/StallsController.php",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-file:src/Controller/Admins/TradersController.php",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Admins/TradersController.php",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Controller/Admins",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Admins/StallsController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Admins/TradersController.php",
-            "mark": "used-by-direct"
           }
         ]
       }
@@ -447,7 +865,60 @@
     "open": "php-folder:src/Controller/Market",
     "selected": [
       {
-        "part": "config-folder:config",
+        "part": "php-file:src/Controller/Market/BasketsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/Market/FruitsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller/Market",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/BasketsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/Market/FruitsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.php",
         "boxes": [
           {
             "part": "php-file:src/Controller/Market/BasketsController.php",
@@ -460,67 +931,14 @@
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/Market/BasketsController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/Market/FruitsController.php",
             "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-file:src/Controller/Market/BasketsController.php",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Market/BasketsController.php",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-file:src/Controller/Market/FruitsController.php",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Market/FruitsController.php",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Controller/Market",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Market/BasketsController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/Market/FruitsController.php",
-            "mark": "used-by-direct"
           }
         ]
       }

@@ -43,20 +43,20 @@
         "part": "config-folder:config",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.php",
-            "to": "php-folder:src",
+            "to": "php-file:src/Controller/BooksController.php",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "php-folder:src",
+        "part": "php-file:src/Controller/BooksController.php",
         "boxes": [
           {
             "part": "route-file:config/routes.php",
@@ -66,7 +66,7 @@
         "lines": [
           {
             "from": "route-file:config/routes.php",
-            "to": "php-folder:src",
+            "to": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-direct"
           }
         ]
@@ -75,14 +75,14 @@
         "part": "route-file:config/routes.php",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.php",
-            "to": "php-folder:src",
+            "to": "php-file:src/Controller/BooksController.php",
             "mark": "uses-direct"
           }
         ]
@@ -530,7 +530,47 @@
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "php-folder:plugins/Fines",
+            "part": "php-folder:plugins/Fines/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src",
             "mark": "used-by-direct"
           },
           {
@@ -541,17 +581,17 @@
         "lines": [
           {
             "from": "php-folder:plugins/Fines",
-            "to": "database:mysql",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:plugins/Fines",
-            "to": "php-folder:src",
-            "mark": "used-by-indirect"
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines",
+            "to": "php-folder:plugins/Fines/src",
             "mark": "used-by-indirect"
           }
         ]
@@ -564,8 +604,8 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -576,13 +616,8 @@
           },
           {
             "from": "php-folder:plugins/Fines",
-            "to": "php-folder:src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -594,8 +629,8 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -606,12 +641,61 @@
           },
           {
             "from": "php-folder:plugins/Fines",
-            "to": "php-folder:src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines",
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "template-folder:plugins/Fines/templates",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src",
             "mark": "used-by-direct"
           }
         ]
@@ -621,28 +705,72 @@
         "boxes": [
           {
             "part": "database:mysql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
-            "part": "php-folder:plugins/Fines",
+            "part": "php-folder:plugins/Fines/src",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates",
+            "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
             "from": "php-folder:plugins/Fines",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
             "to": "database:mysql",
             "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:plugins/Fines",
-            "to": "php-folder:src",
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "template-folder:plugins/Fines/templates",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:plugins/Fines/templates",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "template-folder:plugins/Fines/templates",
             "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines",
-            "mark": "uses-direct"
+            "to": "php-folder:plugins/Fines/src",
+            "mark": "used-by-indirect"
           }
         ]
       }
@@ -655,29 +783,69 @@
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "php-folder:plugins/Fines/src",
+            "part": "php-folder:plugins/Fines/src/Controller",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:plugins/Fines/src/Model",
             "mark": "used-by-direct"
           },
           {
             "part": "php-folder:src",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-folder:plugins/Fines",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-folder:plugins/Fines/src",
             "to": "database:mysql",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:plugins/Fines/src",
-            "to": "php-folder:src",
-            "mark": "used-by-indirect"
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model",
             "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -689,8 +857,8 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
@@ -701,13 +869,8 @@
           },
           {
             "from": "php-folder:plugins/Fines/src",
-            "to": "php-folder:src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -719,11 +882,11 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
           },
           {
-            "part": "template-folder:plugins/Fines/templates",
+            "part": "template-folder:plugins/Fines/templates/Fines",
             "mark": "uses-direct"
           }
         ],
@@ -735,7 +898,7 @@
           },
           {
             "from": "php-folder:plugins/Fines/src",
-            "to": "php-folder:src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "uses-direct"
           },
           {
@@ -744,8 +907,87 @@
             "mark": "uses-direct"
           },
           {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src",
+            "to": "php-folder:plugins/Fines/src/Model",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Controller",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "php-folder:plugins/Fines/src/Model",
             "mark": "used-by-direct"
           }
         ]
@@ -755,36 +997,41 @@
         "boxes": [
           {
             "part": "database:mysql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
-            "part": "php-folder:plugins/Fines/src",
+            "part": "php-folder:plugins/Fines/src/Controller",
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:plugins/Fines/templates",
-            "mark": "uses-indirect"
+            "part": "php-folder:plugins/Fines/src/Model",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-folder:plugins/Fines/src",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
             "to": "database:mysql",
             "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:plugins/Fines/src",
-            "to": "php-folder:src",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "uses-indirect"
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src",
+            "to": "php-folder:plugins/Fines/src/Model",
             "mark": "uses-direct"
           }
         ]
@@ -793,29 +1040,36 @@
         "part": "template-folder:plugins/Fines/templates",
         "boxes": [
           {
-            "part": "php-folder:plugins/Fines/src",
+            "part": "php-folder:plugins/Fines/src/Controller",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src",
-            "mark": "used-by-indirect"
           }
         ],
         "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src",
-            "to": "php-folder:src",
-            "mark": "used-by-indirect"
-          },
           {
             "from": "php-folder:plugins/Fines/src",
             "to": "template-folder:plugins/Fines/templates",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src",
-            "mark": "used-by-indirect"
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:plugins/Fines/templates/Fines",
+        "boxes": [
+          {
+            "part": "php-folder:plugins/Fines/src/Controller",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "used-by-direct"
           }
         ]
       }
@@ -828,309 +1082,41 @@
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "php-folder:plugins/Fines/src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:plugins/Fines/src/Model",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "php-folder:src",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Model",
-            "to": "database:mysql",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src/Model",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:plugins/Fines/src",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Model",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src/Model",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:plugins/Fines/src/Controller",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:plugins/Fines/src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Model",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src/Model",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:plugins/Fines/src/Model",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:plugins/Fines/src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "php-folder:src",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Model",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src/Model",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:plugins/Fines/src/Controller",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:plugins/Fines/src/Model",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "php-folder:src",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:plugins/Fines/src/Model",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-folder:plugins/Fines/src/Model",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "template-folder:plugins/Fines/templates",
-        "boxes": [
-          {
-            "part": "php-folder:plugins/Fines/src/Controller",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:plugins/Fines/src/Controller",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:plugins/Fines/src/Controller",
-    "selected": [
-      {
-        "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
-        "boxes": [
-          {
-            "part": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "to": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:plugins/Fines/src/Controller",
-        "boxes": [
-          {
-            "part": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "to": "php-folder:src",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src",
-        "boxes": [
-          {
             "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
             "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "to": "php-folder:src",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "template-folder:plugins/Fines/templates",
-        "boxes": [
-          {
-            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
-            "to": "template-folder:plugins/Fines/templates",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:plugins/Fines/src/Model",
-    "selected": [
-      {
-        "part": "database:mysql",
-        "boxes": [
+          },
           {
             "part": "php-folder:plugins/Fines/src/Model/Table",
             "mark": "used-by-direct"
           },
           {
             "part": "php-folder:src",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:plugins/Fines/src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
             "to": "database:mysql",
             "mark": "used-by-direct"
           },
@@ -1142,6 +1128,139 @@
         ]
       },
       {
+        "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Controller",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
         "part": "php-folder:plugins/Fines/src/Model",
         "boxes": [
           {
@@ -1154,6 +1273,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:plugins/Fines/src/Model/Table",
             "to": "database:mysql",
@@ -1196,7 +1320,11 @@
         "boxes": [
           {
             "part": "database:mysql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
           },
           {
             "part": "php-folder:plugins/Fines/src/Model/Table",
@@ -1205,13 +1333,359 @@
         ],
         "lines": [
           {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:plugins/Fines/src/Model/Table",
             "to": "database:mysql",
             "mark": "uses-indirect"
           },
           {
             "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src",
             "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:plugins/Fines/templates/Fines",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Controller",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines/src/Controller",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Controller",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:plugins/Fines/templates/Fines",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
+            "to": "template-folder:plugins/Fines/templates/Fines",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:plugins/Fines/src/Model",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/BooksTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model/Table",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-folder:plugins/Fines/src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model/Table",
+            "to": "database:mysql",
             "mark": "uses-direct"
           }
         ]
@@ -1229,7 +1703,7 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Model/Table/BooksTable.php",
             "mark": "used-by-indirect"
           }
         ],
@@ -1240,9 +1714,14 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins/Fines/src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1254,7 +1733,7 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Model/Table/BooksTable.php",
             "mark": "used-by-direct"
           }
         ],
@@ -1265,39 +1744,14 @@
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "used-by-direct"
           }
         ]
       },
       {
-        "part": "php-folder:plugins/Fines/src/Model/Table",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src",
-            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src",
+        "part": "php-file:src/Model/Table/BooksTable.php",
         "boxes": [
           {
             "part": "database:mysql",
@@ -1315,9 +1769,34 @@
             "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins/Fines/src/Model/Table",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
           }
         ]
       }
@@ -1327,67 +1806,77 @@
     "open": "php-folder:src",
     "selected": [
       {
-        "part": "config-folder:config",
+        "part": "database:mysql",
         "boxes": [
           {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
           },
           {
             "part": "php-folder:plugins",
-            "mark": "uses-indirect"
+            "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:src/Controller",
-            "mark": "uses-direct"
+            "part": "php-folder:src/Model/Entity",
+            "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:src/Model",
-            "mark": "uses-indirect"
+            "part": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:templates",
-            "mark": "uses-indirect"
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "uses-direct"
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:plugins",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-indirect"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "uses-indirect"
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src/Model",
             "to": "database:mysql",
-            "mark": "uses-indirect"
+            "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src/Model",
-            "to": "php-folder:plugins",
-            "mark": "uses-indirect"
+            "from": "php-folder:src/Model/Entity",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
       {
-        "part": "database:mysql",
+        "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
         "boxes": [
           {
-            "part": "config-folder:config",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-indirect"
           },
           {
@@ -1395,38 +1884,38 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
+            "part": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:src/Model",
-            "mark": "used-by-direct"
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
             "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:plugins",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
+            "to": "php-folder:src/Model/Table",
             "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:src/Model",
-            "to": "database:mysql",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src/Model",
-            "to": "php-folder:plugins",
+            "from": "php-folder:src/Model/Table",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-indirect"
           }
         ]
@@ -1437,271 +1926,6 @@
         "lines": []
       },
       {
-        "part": "php-folder:plugins",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Model",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "php-folder:plugins",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:plugins",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "template-folder:templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "php-folder:plugins",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Controller",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:plugins",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "php-folder:plugins",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Model",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:plugins",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "php-folder:plugins",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "template-folder:templates",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:src/Controller",
-    "selected": [
-      {
-        "part": "config-folder:config",
-        "boxes": [
-          {
-            "part": "php-file:src/Controller/BooksController.php",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:templates",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/BooksController.php",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
         "part": "php-file:src/Controller/AppController.php",
         "boxes": [],
         "lines": []
@@ -1710,170 +1934,56 @@
         "part": "php-file:src/Controller/BooksController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
+            "part": "database:mysql",
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Controller",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "template-folder:templates",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Model",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "php-folder:src/Model",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "template-folder:templates",
-        "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/BooksController.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-file:src/Controller/BooksController.php",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:src/Model",
-    "selected": [
-      {
-        "part": "database:mysql",
-        "boxes": [
-          {
-            "part": "php-folder:plugins",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Model/Entity",
-            "mark": "used-by-direct"
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
           },
           {
             "part": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:plugins",
-            "to": "php-folder:src/Model/Table",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model/Table",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Model/Entity",
+            "from": "php-file:src/Controller/BooksController.php",
             "to": "database:mysql",
-            "mark": "used-by-direct"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model/Table",
             "to": "database:mysql",
-            "mark": "used-by-direct"
+            "mark": "uses-indirect"
           },
           {
             "from": "php-folder:src/Model/Table",
-            "to": "php-folder:plugins",
-            "mark": "used-by-indirect"
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1885,24 +1995,33 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-indirect"
           },
           {
             "part": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-folder:plugins",
             "to": "php-folder:src/Model/Table",
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model/Table",
-            "mark": "used-by-indirect"
+            "from": "php-folder:src/Model",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src/Model/Table",
@@ -1911,7 +2030,55 @@
           },
           {
             "from": "php-folder:src/Model/Table",
-            "to": "php-folder:plugins",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
             "mark": "used-by-direct"
           }
         ]
@@ -1921,26 +2088,49 @@
         "boxes": [
           {
             "part": "database:mysql",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
           },
           {
-            "part": "php-folder:plugins",
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-indirect"
           },
           {
             "part": "php-folder:src/Model/Table",
             "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:plugins",
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
             "to": "php-folder:src/Model/Table",
-            "mark": "uses-indirect"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model/Table",
+            "to": "php-folder:src/Model",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Books",
             "mark": "uses-direct"
           },
           {
@@ -1950,8 +2140,18 @@
           },
           {
             "from": "php-folder:src/Model/Table",
-            "to": "php-folder:plugins",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -1963,15 +2163,24 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:plugins",
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-folder:plugins",
             "to": "php-folder:src/Model/Table",
@@ -1979,8 +2188,18 @@
           },
           {
             "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model/Table",
+            "to": "php-folder:src/Model",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model/Entity",
@@ -1994,8 +2213,13 @@
           },
           {
             "from": "php-folder:src/Model/Table",
-            "to": "php-folder:plugins",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -2023,22 +2247,26 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:plugins",
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:plugins",
+            "from": "php-file:src/Controller/BooksController.php",
             "to": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src/Controller",
+            "from": "php-folder:plugins",
             "to": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
           },
@@ -2049,7 +2277,1092 @@
           },
           {
             "from": "php-folder:src/Model/Table",
-            "to": "php-folder:plugins",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Model/Table",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/Books",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Books",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/AppController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/BooksController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/BooksTable.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:config/routes.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/Books",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/Books",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "template-folder:templates/Books",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Model",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Entity/Book.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Entity/Book.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Entity",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/BooksController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Entity/Book.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Entity/Book.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/AuthorsTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:plugins",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/BooksTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/LoansTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:plugins",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Entity",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model/Entity",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Model/Entity/Book.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Entity",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Model/Table",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-direct"
           }
         ]
@@ -2116,6 +3429,10 @@
         "part": "database:mysql",
         "boxes": [
           {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-file:src/Model/Table/AuthorsTable.php",
             "mark": "used-by-direct"
           },
@@ -2130,13 +3447,19 @@
           {
             "part": "php-folder:plugins",
             "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
             "to": "database:mysql",
@@ -2158,11 +3481,6 @@
             "mark": "used-by-indirect"
           },
           {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
-            "mark": "used-by-indirect"
-          },
-          {
             "from": "php-file:src/Model/Table/LoansTable.php",
             "to": "database:mysql",
             "mark": "used-by-direct"
@@ -2178,23 +3496,18 @@
             "mark": "used-by-indirect"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-indirect"
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
-        "part": "php-file:src/Model/Table/AuthorsTable.php",
+        "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
         "boxes": [
           {
-            "part": "database:mysql",
-            "mark": "uses-direct"
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
           },
           {
             "part": "php-file:src/Model/Table/BooksTable.php",
@@ -2207,13 +3520,148 @@
           {
             "part": "php-folder:plugins",
             "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:plugins",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/BooksController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/AuthorsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/AuthorsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/LoansTable.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/AuthorsTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-folder:plugins",
             "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
             "to": "database:mysql",
@@ -2230,27 +3678,12 @@
             "mark": "used-by-indirect"
           },
           {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
-            "mark": "used-by-indirect"
-          },
-          {
             "from": "php-file:src/Model/Table/LoansTable.php",
             "to": "php-file:src/Model/Table/BooksTable.php",
             "mark": "used-by-indirect"
           },
           {
             "from": "php-folder:plugins",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-indirect"
           }
@@ -2264,23 +3697,33 @@
             "mark": "uses-direct"
           },
           {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "php-file:src/Model/Table/AuthorsTable.php",
             "mark": "uses-direct"
           },
           {
             "part": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:plugins",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
             "to": "database:mysql",
@@ -2289,6 +3732,11 @@
           {
             "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-direct"
           },
           {
@@ -2302,11 +3750,6 @@
             "mark": "uses-direct"
           },
           {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
-            "mark": "uses-direct"
-          },
-          {
             "from": "php-file:src/Model/Table/LoansTable.php",
             "to": "database:mysql",
             "mark": "uses-indirect"
@@ -2315,21 +3758,6 @@
             "from": "php-file:src/Model/Table/LoansTable.php",
             "to": "php-file:src/Model/Table/BooksTable.php",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -2341,23 +3769,33 @@
             "mark": "uses-direct"
           },
           {
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "php-file:src/Model/Table/AuthorsTable.php",
             "mark": "uses-indirect"
           },
           {
             "part": "php-file:src/Model/Table/BooksTable.php",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:plugins",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
             "to": "database:mysql",
@@ -2366,6 +3804,11 @@
           {
             "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-indirect"
           },
           {
@@ -2379,11 +3822,6 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
-            "mark": "used-by-indirect"
-          },
-          {
             "from": "php-file:src/Model/Table/LoansTable.php",
             "to": "database:mysql",
             "mark": "uses-direct"
@@ -2395,16 +3833,6 @@
           },
           {
             "from": "php-folder:plugins",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
           }
@@ -2418,6 +3846,10 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "php-file:src/Controller/BooksController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-file:src/Model/Table/AuthorsTable.php",
             "mark": "uses-indirect"
           },
@@ -2428,13 +3860,19 @@
           {
             "part": "php-file:src/Model/Table/LoansTable.php",
             "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
             "to": "database:mysql",
@@ -2447,6 +3885,11 @@
           },
           {
             "from": "php-file:src/Model/Table/BooksTable.php",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "php-file:src/Model/Table/AuthorsTable.php",
             "mark": "uses-indirect"
           },
@@ -2454,11 +3897,6 @@
             "from": "php-file:src/Model/Table/BooksTable.php",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
-            "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Model/Table/LoansTable.php",
@@ -2472,93 +3910,6 @@
           },
           {
             "from": "php-folder:plugins",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Controller",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-file:src/Model/Table/AuthorsTable.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:plugins",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Table/AuthorsTable.php",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-file:src/Model/Table/AuthorsTable.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/LoansTable.php",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Table/LoansTable.php",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:plugins",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "uses-direct"
           }
@@ -2572,15 +3923,25 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:plugins",
-            "mark": "used-by-direct"
+            "part": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
+            "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/BooksTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/BooksController.php",
+            "to": "php-file:src/Model/Table/LoansTable.php",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
             "to": "database:mysql",
@@ -2593,7 +3954,7 @@
           },
           {
             "from": "php-file:src/Model/Table/BooksTable.php",
-            "to": "php-folder:plugins",
+            "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
             "mark": "uses-direct"
           },
           {
@@ -2605,16 +3966,6 @@
             "from": "php-folder:plugins",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/BooksTable.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/LoansTable.php",
-            "mark": "used-by-direct"
           }
         ]
       }
@@ -2624,7 +3975,7 @@
     "open": "template-folder:plugins/Fines/templates",
     "selected": [
       {
-        "part": "php-folder:plugins/Fines/src",
+        "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
         "boxes": [
           {
             "part": "template-folder:plugins/Fines/templates/Fines",
@@ -2633,7 +3984,7 @@
         ],
         "lines": [
           {
-            "from": "php-folder:plugins/Fines/src",
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
             "to": "template-folder:plugins/Fines/templates/Fines",
             "mark": "uses-direct"
           }
@@ -2643,13 +3994,13 @@
         "part": "template-folder:plugins/Fines/templates",
         "boxes": [
           {
-            "part": "php-folder:plugins/Fines/src",
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:plugins/Fines/src",
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
             "to": "template-folder:plugins/Fines/templates/Fines",
             "mark": "used-by-direct"
           }
@@ -2659,13 +4010,13 @@
         "part": "template-folder:plugins/Fines/templates/Fines",
         "boxes": [
           {
-            "part": "php-folder:plugins/Fines/src",
+            "part": "php-file:plugins/Fines/src/Controller/FinesController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:plugins/Fines/src",
+            "from": "php-file:plugins/Fines/src/Controller/FinesController.php",
             "to": "template-folder:plugins/Fines/templates/Fines",
             "mark": "used-by-direct"
           }
@@ -2677,7 +4028,7 @@
     "open": "template-folder:templates",
     "selected": [
       {
-        "part": "php-folder:src",
+        "part": "php-file:src/Controller/BooksController.php",
         "boxes": [
           {
             "part": "template-folder:templates/Books",
@@ -2686,7 +4037,7 @@
         ],
         "lines": [
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/BooksController.php",
             "to": "template-folder:templates/Books",
             "mark": "uses-direct"
           }
@@ -2696,13 +4047,13 @@
         "part": "template-folder:templates",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/BooksController.php",
             "to": "template-folder:templates/Books",
             "mark": "used-by-direct"
           }
@@ -2712,13 +4063,13 @@
         "part": "template-folder:templates/Books",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/BooksController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/BooksController.php",
             "to": "template-folder:templates/Books",
             "mark": "used-by-direct"
           }

@@ -174,7 +174,7 @@ impl Files<'_> {
         // A folder with no part for its files is no row in its own frame.
         files.retain(|&(_, own)| own != at);
         if files.is_empty() {
-            return self.small(at, self.path(at), Some(self.holds(at)));
+            return self.small(at, self.path(at), self.holds(at));
         }
         // With too many of them, the ones that ask the most.
         if files.len() > most.min(*room) {
@@ -222,11 +222,11 @@ impl Files<'_> {
         let below = self.files_below(at).len();
         // The files of a folder of templates are no parts: it says how many.
         let is_whole = files.iter().chain(named).any(|&own| self.is_folder(own));
-        item.text = Some(match (is_whole, is_left) {
+        item.text = match (is_whole, is_left) {
             (true, _) => self.holds(at),
-            (_, true) => format!("{all} of {below} use it"),
-            _ => format!("{} of {below} used here", all + group.named.len()),
-        });
+            (_, true) => Some(format!("{all} of {below} use it")),
+            _ => Some(format!("{} of {below} used here", all + group.named.len())),
+        };
         item
     }
 

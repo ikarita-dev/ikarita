@@ -43,20 +43,29 @@
         "part": "config-folder:config",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.php",
-            "to": "php-folder:src",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
             "mark": "uses-direct"
           }
         ]
       },
       {
-        "part": "php-folder:src",
+        "part": "php-file:src/Controller/ConcertsController.php",
         "boxes": [
           {
             "part": "route-file:config/routes.php",
@@ -66,7 +75,23 @@
         "lines": [
           {
             "from": "route-file:config/routes.php",
-            "to": "php-folder:src",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/SongsController.php",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ]
@@ -75,14 +100,23 @@
         "part": "route-file:config/routes.php",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "route-file:config/routes.php",
-            "to": "php-folder:src",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
             "mark": "uses-direct"
           }
         ]
@@ -403,79 +437,70 @@
     "open": "php-folder:src",
     "selected": [
       {
-        "part": "config-folder:config",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:templates",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
-          },
-          {
-            "part": "php-folder:src/Model",
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
             "mark": "used-by-indirect"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model",
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:src",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src/Model",
             "to": "database:mysql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -485,36 +510,146 @@
         "lines": []
       },
       {
-        "part": "php-folder:src",
+        "part": "php-file:src/Controller/AppController.php",
+        "boxes": [],
+        "lines": []
+      },
+      {
+        "part": "php-file:src/Controller/ConcertsController.php",
         "boxes": [
-          {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
           {
             "part": "database:mysql",
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:templates",
+            "part": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Concerts",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/SongsController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
             "mark": "used-by-direct"
           },
           {
+            "part": "template-folder:templates/Songs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/Songs",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
             "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Songs",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model",
             "to": "database:mysql",
             "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -522,27 +657,56 @@
         "part": "php-folder:src/Controller",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:src/Model",
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:templates",
+            "part": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/Songs",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-direct"
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Controller",
@@ -551,13 +715,33 @@
           },
           {
             "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
+            "to": "template-folder:templates/Concerts",
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src/Model",
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
             "to": "database:mysql",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -565,23 +749,32 @@
         "part": "php-folder:src/Model",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
-          },
-          {
             "part": "database:mysql",
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src/Controller",
@@ -592,42 +785,79 @@
             "from": "php-folder:src/Model",
             "to": "database:mysql",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
       {
-        "part": "template-folder:templates",
+        "part": "php-folder:src/Model/Table",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
+            "part": "database:mysql",
+            "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-indirect"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "template-folder:templates",
-            "mark": "used-by-direct"
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:src/Controller",
-    "selected": [
+      },
       {
-        "part": "config-folder:config",
+        "part": "route-file:config/routes.php",
         "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
           {
             "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "uses-direct"
@@ -637,44 +867,181 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Model",
+            "part": "php-folder:src/Model/Table",
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:templates",
+            "part": "template-folder:templates/Concerts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/Songs",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/ConcertsController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/SongsController.php",
             "mark": "uses-direct"
           },
           {
-            "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/Concerts",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
           },
           {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
             "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-indirect"
+            "to": "template-folder:templates/Concerts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Concerts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/Songs",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Controller",
+            "to": "template-folder:templates/Songs",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:src/Controller",
+    "selected": [
+      {
+        "part": "database:mysql",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:src/Model",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Controller/SongsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-indirect"
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           },
           {
-            "from": "php-file:src/Controller/SongsController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-indirect"
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -687,33 +1054,42 @@
         "part": "php-file:src/Controller/ConcertsController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
+            "part": "database:mysql",
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:templates",
+            "part": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Concerts",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -721,33 +1097,92 @@
         "part": "php-file:src/Controller/SongsController.php",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
+            "part": "database:mysql",
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:templates",
+            "part": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Songs",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/ConcertsTable.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-file:src/Controller/SongsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-direct"
           },
           {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/SongsTable.php",
+        "boxes": [
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
             "from": "php-file:src/Controller/SongsController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -755,48 +1190,70 @@
         "part": "php-folder:src/Controller",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Model",
+            "part": "database:mysql",
             "mark": "uses-direct"
           },
           {
-            "part": "template-folder:templates",
+            "part": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "template-folder:templates/Songs",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
           },
           {
-            "from": "config-folder:config",
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/SongsController.php",
-            "to": "php-folder:src/Model",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-file:src/Controller/SongsController.php",
-            "to": "template-folder:templates",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -804,8 +1261,8 @@
         "part": "php-folder:src/Model",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
+            "part": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "part": "php-file:src/Controller/ConcertsController.php",
@@ -814,67 +1271,162 @@
           {
             "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/ConcertsController.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/SongsController.php",
-            "mark": "used-by-indirect"
-          },
-          {
             "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "php-folder:src/Model",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
             "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Controller/SongsController.php",
-            "to": "php-folder:src/Model",
+            "to": "php-file:src/Model/Table/SongsTable.php",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
       {
-        "part": "template-folder:templates",
+        "part": "route-file:config/routes.php",
         "boxes": [
           {
-            "part": "config-folder:config",
-            "mark": "used-by-indirect"
+            "part": "database:mysql",
+            "mark": "uses-indirect"
           },
+          {
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/Concerts",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:templates/Songs",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "template-folder:templates/Songs",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/ConcertsController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/Concerts",
+        "boxes": [
           {
             "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
           },
           {
-            "part": "php-file:src/Controller/SongsController.php",
-            "mark": "used-by-direct"
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
           }
         ],
         "lines": [
           {
-            "from": "config-folder:config",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
             "to": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-indirect"
-          },
+          }
+        ]
+      },
+      {
+        "part": "template-folder:templates/Songs",
+        "boxes": [
           {
-            "from": "config-folder:config",
-            "to": "php-file:src/Controller/SongsController.php",
-            "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-file:src/Controller/ConcertsController.php",
-            "to": "template-folder:templates",
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           },
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
           {
             "from": "php-file:src/Controller/SongsController.php",
-            "to": "template-folder:templates",
+            "to": "template-folder:templates/Songs",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
           }
         ]
       }
@@ -887,19 +1439,47 @@
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:src/Model/Table",
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Model/Table/SongsTable.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src/Controller",
-            "to": "php-folder:src/Model/Table",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
             "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Model/Table/ConcertsTable.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/SongsTable.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:src/Model",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
           },
           {
             "from": "php-folder:src/Model/Table",
@@ -909,27 +1489,112 @@
         ]
       },
       {
-        "part": "php-folder:src/Controller",
+        "part": "php-file:src/Controller/ConcertsController.php",
         "boxes": [
           {
             "part": "database:mysql",
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:src/Model/Table",
+            "part": "php-file:src/Model/Table/ConcertsTable.php",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
             "to": "php-folder:src/Model/Table",
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src/Model/Table",
+            "from": "php-file:src/Model/Table/ConcertsTable.php",
             "to": "database:mysql",
             "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/SongsController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/SongsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/ConcertsTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/ConcertsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Model/Table/SongsTable.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/SongsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -941,13 +1606,22 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
             "to": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
           },
@@ -966,15 +1640,44 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
             "to": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-folder:src/Model/Table",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/ConcertsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/SongsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           },
           {
             "from": "php-folder:src/Model/Table",
@@ -992,19 +1695,33 @@
         "part": "database:mysql",
         "boxes": [
           {
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-file:src/Model/Table/ConcertsTable.php",
             "mark": "used-by-direct"
           },
           {
             "part": "php-file:src/Model/Table/SongsTable.php",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:src/Controller",
-            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-file:src/Model/Table/ConcertsTable.php",
             "to": "database:mysql",
@@ -1016,14 +1733,59 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/ConcertsTable.php",
-            "mark": "used-by-indirect"
+            "from": "php-folder:src/Model/Table",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/ConcertsController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:src/Controller",
+            "part": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/ConcertsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/SongsController.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/SongsController.php",
             "to": "php-file:src/Model/Table/SongsTable.php",
-            "mark": "used-by-indirect"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:src/Model/Table/SongsTable.php",
+            "to": "database:mysql",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -1035,20 +1797,20 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-file:src/Model/Table/ConcertsTable.php",
             "to": "database:mysql",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/ConcertsTable.php",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -1060,58 +1822,19 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-file:src/Model/Table/SongsTable.php",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
+            "from": "php-file:src/Controller/SongsController.php",
             "to": "php-file:src/Model/Table/SongsTable.php",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:src/Controller",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-file:src/Model/Table/ConcertsTable.php",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-file:src/Model/Table/SongsTable.php",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Table/ConcertsTable.php",
-            "to": "database:mysql",
-            "mark": "uses-indirect"
           },
           {
             "from": "php-file:src/Model/Table/SongsTable.php",
             "to": "database:mysql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/ConcertsTable.php",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/SongsTable.php",
             "mark": "uses-direct"
           }
         ]
@@ -1124,11 +1847,25 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:src/Controller",
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "php-file:src/Model/Table/ConcertsTable.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:src/Controller/SongsController.php",
+            "to": "php-file:src/Model/Table/SongsTable.php",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-file:src/Model/Table/ConcertsTable.php",
             "to": "database:mysql",
@@ -1138,16 +1875,6 @@
             "from": "php-file:src/Model/Table/SongsTable.php",
             "to": "database:mysql",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/ConcertsTable.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Controller",
-            "to": "php-file:src/Model/Table/SongsTable.php",
-            "mark": "used-by-direct"
           }
         ]
       }
@@ -1157,12 +1884,24 @@
     "open": "template-folder:templates",
     "selected": [
       {
-        "part": "php-folder:src",
+        "part": "php-file:src/Controller/ConcertsController.php",
         "boxes": [
           {
             "part": "template-folder:templates/Concerts",
             "mark": "uses-direct"
-          },
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:src/Controller/ConcertsController.php",
+            "to": "template-folder:templates/Concerts",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:src/Controller/SongsController.php",
+        "boxes": [
           {
             "part": "template-folder:templates/Songs",
             "mark": "uses-direct"
@@ -1170,12 +1909,7 @@
         ],
         "lines": [
           {
-            "from": "php-folder:src",
-            "to": "template-folder:templates/Concerts",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/SongsController.php",
             "to": "template-folder:templates/Songs",
             "mark": "uses-direct"
           }
@@ -1185,18 +1919,22 @@
         "part": "template-folder:templates",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/ConcertsController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/ConcertsController.php",
             "to": "template-folder:templates/Concerts",
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/SongsController.php",
             "to": "template-folder:templates/Songs",
             "mark": "used-by-direct"
           }
@@ -1206,13 +1944,13 @@
         "part": "template-folder:templates/Concerts",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/ConcertsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/ConcertsController.php",
             "to": "template-folder:templates/Concerts",
             "mark": "used-by-direct"
           }
@@ -1222,13 +1960,13 @@
         "part": "template-folder:templates/Songs",
         "boxes": [
           {
-            "part": "php-folder:src",
+            "part": "php-file:src/Controller/SongsController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:src",
+            "from": "php-file:src/Controller/SongsController.php",
             "to": "template-folder:templates/Songs",
             "mark": "used-by-direct"
           }

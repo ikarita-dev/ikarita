@@ -70,20 +70,20 @@
     },
     {
       "open": "config-folder:config",
-      "width": 402,
-      "height": 480,
-      "rowCount": 4,
+      "width": 1212,
+      "height": 312,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 444,
+        "height": 108,
+        "heightNow": 108
       },
       "head": {
-        "x": 44,
-        "y": 148,
-        "width": 207.2,
+        "x": 108,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "settings config · 1 inside"
       },
@@ -91,58 +91,172 @@
         {
           "name": null,
           "text": "php-cakephp-workshop",
-          "x": 49.2,
-          "y": 30,
+          "x": 154.6,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "config-folder:config",
           "text": "config",
-          "x": 263.2,
-          "y": 30,
+          "x": 368.6,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M307.6 64C307.6 95 147.6 95 147.6 126L147.6 142L147.6 148",
+      "contains": "M413 58V84",
       "boxes": [
         {
           "part": "route-file:config/routes.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 98.6,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "routes.php",
+          "text": "13 URLs, 5 of them under `/repairs`"
         },
         {
           "part": "php-folder:src",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 114.6,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 636,
+          "y": 84,
+          "width": 552,
+          "height": 204,
+          "look": "frame",
+          "name": "src/",
+          "text": "4 of 12 used here"
+        },
+        {
+          "part": "php-file:src/Controller/BikesController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 129,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/BikesController.php",
+          "text": "/bikes +1 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/DeskController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 165,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/DeskController.php",
+          "text": "/ +2 · reads repairs"
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 201,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/RepairsController.php",
+          "text": "/repairs +4"
+        },
+        {
+          "part": "php-file:src/Controller/ReportsController.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 237,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/ReportsController.php",
+          "text": "/reports/month +2"
         }
       ],
       "lines": [
         {
           "from": "route-file:config/routes.php",
-          "to": "php-folder:src",
+          "to": "php-file:src/Controller/BikesController.php",
           "removed": false,
-          "path": "M200.6 298L200.6 318L200.6 334L200.6 389",
+          "path": "M492 144L665 144",
           "arrow": {
-            "x": 200.6,
-            "y": 396,
-            "direction": "down"
+            "x": 672,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 567,
+            "y": 135
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/DeskController.php",
+          "removed": false,
+          "path": "M480 159L480 172Q480 180 488 180L665 180",
+          "arrow": {
+            "x": 672,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/RepairsController.php",
+          "removed": false,
+          "path": "M468 159L468 208Q468 216 476 216L665 216",
+          "arrow": {
+            "x": 672,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/ReportsController.php",
+          "removed": false,
+          "path": "M456 159L456 244Q456 252 464 252L665 252",
+          "arrow": {
+            "x": 672,
+            "y": 252,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "php-app:.",
@@ -629,445 +743,318 @@
     },
     {
       "open": "php-folder:src",
-      "width": 582,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1500,
+      "height": 996,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 342,
-        "heightNow": 342
+        "x": 444,
+        "y": 84,
+        "width": 648,
+        "height": 588,
+        "heightNow": 588
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
+        "x": 468,
+        "y": 94,
+        "width": 254,
         "height": 28,
-        "text": "folder src · 4 inside"
+        "text": "folder src · 13 URLs · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-cakephp-workshop",
-          "x": 148,
-          "y": 30,
+          "x": 625,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 362,
-          "y": 30,
+          "x": 839,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M398 64C398 87 188 87 188 110L188 180C188 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M875 58V84",
       "boxes": [
         {
-          "part": "config-folder:config",
+          "part": "route-file:config/routes.php",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.php",
+          "text": "13 URLs"
         },
         {
           "part": "php-file:src/Application.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 576,
+          "height": 30,
+          "look": "small",
+          "name": "Application.php"
         },
         {
           "part": "php-folder:src/Controller",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:src/Service",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:src/Model",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 97.9,
-          "y": 654,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:templates",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 303.9,
-          "y": 654,
-          "width": 180.2,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "config-folder:config",
-          "to": "php-folder:src/Controller",
-          "removed": false,
-          "path": "M291 172C291 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
-          "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-folder:src/Model",
-          "removed": false,
-          "path": "M461.7 406C461.7 429.5 410 429.5 410 453",
-          "arrow": {
-            "x": 410,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-folder:src/Service",
-          "removed": false,
-          "path": "M358.3 406C358.3 429.5 172 429.5 172 453",
-          "arrow": {
-            "x": 172,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "template-folder:templates",
-          "removed": false,
-          "path": "M410 406C410 429 291 429 291 452L291 564L291 576L291 592C291 619.5 394 619.5 394 647",
-          "arrow": {
-            "x": 394,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Model",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M410 556L410 576L410 592C410 619.5 216.6 619.5 216.6 647",
-          "arrow": {
-            "x": 216.6,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M172 556L172 576L172 592C172 619.5 151.2 619.5 151.2 647",
-          "arrow": {
-            "x": 151.2,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "php-folder:src/Model",
-          "removed": false,
-          "path": "M274 508L301 508",
-          "arrow": {
-            "x": 308,
-            "y": 508,
-            "direction": "right"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:src/Controller",
-      "width": 1058,
-      "height": 738,
-      "rowCount": 6,
-      "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 998,
-        "height": 342,
-        "heightNow": 342
-      },
-      "head": {
-        "x": 44,
-        "y": 256,
-        "width": 308,
-        "height": 28,
-        "text": "CakePHP controllers Controller · 5 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-cakephp-workshop",
-          "x": 309,
-          "y": 30,
-          "width": 180,
-          "height": 34
-        },
-        {
-          "name": "php-folder:src",
-          "text": "src",
-          "x": 523,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:src/Controller",
-          "text": "Controller",
-          "x": 629,
-          "y": 30,
-          "width": 120,
-          "height": 34
-        }
-      ],
-      "contains": "M689 64C689 87 426 87 426 110L426 180C426 207 198 207 198 234L198 250L198 256",
-      "boxes": [
-        {
-          "part": "config-folder:config",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 443,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:src/Controller/AppController.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-file:src/Controller/RepairsController.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 480,
+          "y": 192,
+          "width": 576,
+          "height": 336,
+          "look": "frame",
+          "name": "Controller/"
         },
         {
           "part": "php-file:src/Controller/BikesController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 237,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "BikesController.php",
+          "text": "/bikes +1 · reads 2 tables",
+          "aside": "Finds a bike and shows it."
         },
         {
           "part": "php-file:src/Controller/DeskController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 297,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "DeskController.php",
+          "text": "/ +2 · reads repairs",
+          "aside": "Shows the work of today."
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 357,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "RepairsController.php",
+          "text": "/repairs +4 · reads and writes 4 tables",
+          "aside": "Takes a bike in, and gives it back."
         },
         {
           "part": "php-file:src/Controller/ReportsController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 417,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "ReportsController.php",
+          "text": "/reports/month +2 · reads 9 tables",
+          "aside": "Counts the work of a month."
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 477,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "AppController.php",
+          "text": "reads members"
         },
         {
           "part": "php-folder:src/Model",
-          "band": "used-by-level",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 232.9,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 480,
+          "y": 549,
+          "width": 576,
+          "height": 30,
+          "look": "small",
+          "name": "Model/",
+          "text": "4 tables"
         },
         {
           "part": "php-folder:src/Service",
-          "band": "used-by-level",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 438.9,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 480,
+          "y": 609,
+          "width": 576,
+          "height": 30,
+          "look": "small",
+          "name": "Service/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:templates",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 644.9,
-          "y": 654,
-          "width": 180.2,
-          "height": 54
+          "row": 0,
+          "x": 1200,
+          "y": 84,
+          "width": 276,
+          "height": 168,
+          "look": "frame",
+          "name": "templates/",
+          "text": "16 files"
+        },
+        {
+          "part": "template-folder:templates/Bikes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 129,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "Bikes/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:templates/Desk",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 165,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "Desk/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:templates/Repairs",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1236,
+          "y": 201,
+          "width": 204,
+          "height": 30,
+          "look": "small",
+          "name": "Repairs/",
+          "text": "2 files"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 648,
+          "y": 732,
+          "width": 264,
+          "height": 240,
+          "text": "10 tables\nbike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\nrepairs · read and written\nspare_parts · read and written\n+2 more",
+          "aside": "bike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\npart_shelves · read\nprices · read\nrepairs · read and written\nspare_parts · read and written"
         }
       ],
       "lines": [
         {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/BikesController.php",
-          "removed": false,
-          "path": "M545.3 172C545.3 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
-          "arrow": {
-            "x": 648,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/DeskController.php",
-          "removed": false,
-          "path": "M578 172C578 203 782.5 203 782.5 234L782.5 250L782.5 248L782.5 292C782.5 297.5 886 297.5 886 303",
-          "arrow": {
-            "x": 886,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/RepairsController.php",
-          "removed": false,
-          "path": "M480 172C480 203 444.5 203 444.5 234L444.5 250L444.5 248L444.5 292C444.5 297.5 410 297.5 410 303",
-          "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "config-folder:config",
-          "to": "php-file:src/Controller/ReportsController.php",
-          "removed": false,
-          "path": "M512.7 172C512.7 203 529 203 529 234L529 250L529 248L529 292L529 302L529 414L529 453",
-          "arrow": {
-            "x": 529,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
           "from": "php-file:src/Controller/AppController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M172 406C172 429 232.4 429 232.4 452L232.4 564L232.4 576L232.4 592C232.4 619.5 275.3 619.5 275.3 647",
+          "path": "M768 507L768 542",
           "arrow": {
-            "x": 275.3,
-            "y": 654,
+            "x": 768,
+            "y": 549,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 520
           }
         },
         {
           "from": "php-file:src/Controller/BikesController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M609.2 406C609.2 429 411.6 429 411.6 452L411.6 564L411.6 576L411.6 592C411.6 619.5 362.5 619.5 362.5 647",
+          "path": "M1020 276L1026 276Q1032 276 1032 282L1032 542",
           "arrow": {
-            "x": 362.5,
-            "y": 654,
+            "x": 1032,
+            "y": 549,
             "direction": "down"
           }
         },
         {
           "from": "php-file:src/Controller/BikesController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Bikes",
           "removed": false,
-          "path": "M686.8 406C686.8 429 683.8 429 683.8 452L683.8 564L683.8 576L683.8 592C683.8 619.5 735 619.5 735 647",
+          "path": "M1020 252L1108 252Q1116 252 1116 244L1116 152Q1116 144 1124 144L1229 144",
           "arrow": {
-            "x": 735,
-            "y": 654,
-            "direction": "down"
+            "x": 1236,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1158,
+            "y": 135
           }
         },
         {
           "from": "php-file:src/Controller/DeskController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Desk",
           "removed": false,
-          "path": "M886 406C886 429 823.9 429 823.9 452L823.9 564L823.9 576L823.9 592C823.9 619.5 780.7 619.5 780.7 647",
+          "path": "M1020 312L1216 312Q1224 312 1224 304L1224 186Q1224 180 1230 180L1229 180",
           "arrow": {
-            "x": 780.7,
-            "y": 654,
-            "direction": "down"
+            "x": 1236,
+            "y": 180,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:src/Controller/RepairsController.php",
           "to": "php-folder:src/Model",
           "removed": false,
-          "path": "M358.3 406C358.3 429 372.5 429 372.5 452L372.5 564L372.5 576L372.5 592C372.5 619.5 318.9 619.5 318.9 647",
+          "path": "M516 396L510 396Q504 396 504 402L504 542",
           "arrow": {
-            "x": 318.9,
-            "y": 654,
+            "x": 504,
+            "y": 549,
             "direction": "down"
           }
         },
@@ -1075,42 +1062,760 @@
           "from": "php-file:src/Controller/RepairsController.php",
           "to": "php-folder:src/Service",
           "removed": false,
-          "path": "M410 406C410 429 408.4 429 408.4 452L408.4 564L408.4 576L408.4 592C408.4 619.5 524.9 619.5 524.9 647",
+          "path": "M1020 396L1060 396Q1068 396 1068 404L1068 618Q1068 624 1062 624L1063 624",
           "arrow": {
-            "x": 524.9,
-            "y": 654,
-            "direction": "down"
+            "x": 1056,
+            "y": 624,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1030,
+            "y": 592
           }
         },
         {
           "from": "php-file:src/Controller/RepairsController.php",
-          "to": "template-folder:templates",
+          "to": "template-folder:templates/Repairs",
           "removed": false,
-          "path": "M461.7 406C461.7 429 648 429 648 452L648 564L648 576L648 592C648 619.5 689.3 619.5 689.3 647",
+          "path": "M1020 372L1240 372Q1248 372 1248 364L1248 238",
           "arrow": {
-            "x": 689.3,
-            "y": 654,
+            "x": 1248,
+            "y": 231,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:src",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M768 672L768 725",
+          "arrow": {
+            "x": 768,
+            "y": 732,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 776,
+            "y": 706
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M756 528L756 542",
+          "arrow": {
+            "x": 756,
+            "y": 549,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "php-folder:src/Service",
+          "removed": false,
+          "path": "M480 516L474 516Q468 516 468 522L468 618Q468 624 474 624L473 624",
+          "arrow": {
+            "x": 480,
+            "y": 624,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Bikes",
+          "removed": false,
+          "path": "M1044 192L1044 176Q1044 168 1052 168L1216 168Q1224 168 1224 160L1224 150Q1224 144 1230 144L1229 144",
+          "arrow": {
+            "x": 1236,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Desk",
+          "removed": false,
+          "path": "M1056 228L1204 228Q1212 228 1212 220L1212 188Q1212 180 1220 180L1229 180",
+          "arrow": {
+            "x": 1236,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "template-folder:templates/Repairs",
+          "removed": false,
+          "path": "M1056 240L1244 240Q1248 240 1248 236L1248 238",
+          "arrow": {
+            "x": 1248,
+            "y": 231,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1056 564L1096 564Q1104 564 1104 572L1104 724Q1104 732 1096 732L930 732Q924 732 924 738L924 738Q924 744 918 744L919 744",
+          "arrow": {
+            "x": 912,
+            "y": 744,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Service",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M756 639L756 725",
+          "arrow": {
+            "x": 756,
+            "y": 732,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Service",
+          "to": "php-folder:src/Model",
+          "removed": false,
+          "path": "M768 609L768 586",
+          "arrow": {
+            "x": 768,
+            "y": 579,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/BikesController.php",
+          "removed": false,
+          "path": "M324 159L324 244Q324 252 332 252L509 252",
+          "arrow": {
+            "x": 516,
+            "y": 252,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 405,
+            "y": 243
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/DeskController.php",
+          "removed": false,
+          "path": "M312 159L312 304Q312 312 320 312L509 312",
+          "arrow": {
+            "x": 516,
+            "y": 312,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/RepairsController.php",
+          "removed": false,
+          "path": "M300 159L300 364Q300 372 308 372L509 372",
+          "arrow": {
+            "x": 516,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/ReportsController.php",
+          "removed": false,
+          "path": "M288 159L288 424Q288 432 296 432L509 432",
+          "arrow": {
+            "x": 516,
+            "y": 432,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src/Controller",
+          "removed": false,
+          "path": "M336 144L460 144Q468 144 468 152L468 222Q468 228 474 228L473 228",
+          "arrow": {
+            "x": 480,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:src/Controller",
+      "width": 1560,
+      "height": 888,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 576,
+        "height": 348,
+        "heightNow": 348
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 402,
+        "height": 28,
+        "text": "CakePHP controllers Controller · 13 URLs · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-cakephp-workshop",
+          "x": 512,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src",
+          "text": "src",
+          "x": 726,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:src/Controller",
+          "text": "Controller",
+          "x": 832,
+          "y": 24,
+          "width": 120,
+          "height": 34
+        }
+      ],
+      "contains": "M892 58V84",
+      "boxes": [
+        {
+          "part": "route-file:config/routes.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/routes.php",
+          "text": "13 URLs"
+        },
+        {
+          "part": "php-file:src/Controller/BikesController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "BikesController.php",
+          "text": "/bikes +1 · reads 2 tables",
+          "aside": "Finds a bike and shows it."
+        },
+        {
+          "part": "php-file:src/Controller/DeskController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "DeskController.php",
+          "text": "/ +2 · reads repairs",
+          "aside": "Shows the work of today."
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 249,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "RepairsController.php",
+          "text": "/repairs +4 · reads and writes 4 tables",
+          "aside": "Takes a bike in, and gives it back."
+        },
+        {
+          "part": "php-file:src/Controller/ReportsController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 309,
+          "width": 504,
+          "height": 54,
+          "look": "small",
+          "name": "ReportsController.php",
+          "text": "/reports/month +2 · reads 9 tables",
+          "aside": "Counts the work of a month."
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 369,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "AppController.php",
+          "text": "reads members"
+        },
+        {
+          "part": "php-folder:src/Model",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1128,
+          "y": 84,
+          "width": 408,
+          "height": 168,
+          "look": "frame",
+          "name": "src/Model/",
+          "text": "3 of 5 used here"
+        },
+        {
+          "part": "php-file:src/Model/Table/BikesTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/BikesTable.php",
+          "text": "table bikes"
+        },
+        {
+          "part": "php-file:src/Model/Table/RepairsTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 165,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/RepairsTable.php",
+          "text": "table repairs"
+        },
+        {
+          "part": "php-file:src/Model/Table/MembersTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 201,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/MembersTable.php",
+          "text": "table members"
+        },
+        {
+          "part": "template-folder:templates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1128,
+          "y": 276,
+          "width": 408,
+          "height": 168,
+          "look": "frame",
+          "name": "templates/",
+          "text": "16 files"
+        },
+        {
+          "part": "template-folder:templates/Bikes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 321,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Bikes/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:templates/Desk",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 357,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Desk/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:templates/Repairs",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 393,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Repairs/",
+          "text": "2 files"
+        },
+        {
+          "part": "php-folder:src/Service",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1128,
+          "y": 468,
+          "width": 408,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Service/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "php-file:src/Service/RepairClose.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 513,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "RepairClose.php",
+          "text": "writes 2 tables"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1200,
+          "y": 624,
+          "width": 264,
+          "height": 240,
+          "text": "10 tables\nbike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\nrepairs · read and written\nspare_parts · read and written\n+2 more",
+          "aside": "bike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\npart_shelves · read\nprices · read\nrepairs · read and written\nspare_parts · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:src/Controller/AppController.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M984 384L1096 384Q1104 384 1104 376L1104 224Q1104 216 1112 216L1157 216",
+          "arrow": {
+            "x": 1164,
+            "y": 216,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1112,
+            "y": 268
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BikesController.php",
+          "to": "php-file:src/Model/Table/BikesTable.php",
+          "removed": false,
+          "path": "M984 144L1157 144",
+          "arrow": {
+            "x": 1164,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BikesController.php",
+          "to": "template-folder:templates/Bikes",
+          "removed": false,
+          "path": "M984 168L1036 168Q1044 168 1044 176L1044 328Q1044 336 1052 336L1157 336",
+          "arrow": {
+            "x": 1164,
+            "y": 336,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1052,
+            "y": 292
+          }
+        },
+        {
+          "from": "php-file:src/Controller/DeskController.php",
+          "to": "template-folder:templates/Desk",
+          "removed": false,
+          "path": "M984 228L990 228Q996 228 996 234L996 364Q996 372 1004 372L1157 372",
+          "arrow": {
+            "x": 1164,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "php-file:src/Model/Table/RepairsTable.php",
+          "removed": false,
+          "path": "M984 264L1048 264Q1056 264 1056 256L1056 188Q1056 180 1064 180L1157 180",
+          "arrow": {
+            "x": 1164,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "php-file:src/Service/RepairClose.php",
+          "removed": false,
+          "path": "M984 288L1000 288Q1008 288 1008 296L1008 520Q1008 528 1016 528L1157 528",
+          "arrow": {
+            "x": 1164,
+            "y": 528,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1071,
+            "y": 519
+          }
+        },
+        {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "template-folder:templates/Repairs",
+          "removed": false,
+          "path": "M984 276L1024 276Q1032 276 1032 284L1032 400Q1032 408 1040 408L1157 408",
+          "arrow": {
+            "x": 1164,
+            "y": 408,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/BikesTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1500 144L1552 144Q1560 144 1560 152L1560 628Q1560 636 1552 636L1471 636",
+          "arrow": {
+            "x": 1464,
+            "y": 636,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1494,
+            "y": 627
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1500 216L1552 216Q1560 216 1560 224L1560 652Q1560 660 1552 660L1471 660",
+          "arrow": {
+            "x": 1464,
+            "y": 660,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1497,
+            "y": 677
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/RepairsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1500 180L1552 180Q1560 180 1560 188L1560 640Q1560 648 1552 648L1471 648",
+          "arrow": {
+            "x": 1464,
+            "y": 648,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1433,
+            "y": 460
+          }
+        },
+        {
+          "from": "php-file:src/Service/RepairClose.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1332 543L1332 617",
+          "arrow": {
+            "x": 1332,
+            "y": 624,
+            "direction": "down"
+          },
+          "word": {
+            "text": "writes",
+            "x": 1340,
+            "y": 587
+          }
+        },
+        {
+          "from": "php-folder:src/Controller",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M996 432L996 628Q996 636 1004 636L1193 636",
+          "arrow": {
+            "x": 1200,
+            "y": 636,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1004,
+            "y": 568
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/BikesController.php",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/DeskController.php",
+          "removed": false,
+          "path": "M324 159L324 196Q324 204 332 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/RepairsController.php",
+          "removed": false,
+          "path": "M312 159L312 256Q312 264 320 264L473 264",
+          "arrow": {
+            "x": 480,
+            "y": 264,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-file:src/Controller/ReportsController.php",
+          "removed": false,
+          "path": "M300 159L300 316Q300 324 308 324L473 324",
+          "arrow": {
+            "x": 480,
+            "y": 324,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:config/routes.php",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "php-folder:src/Model",
-      "width": 467,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1404,
+      "height": 784,
+      "rowCount": 2,
       "frame": {
-        "x": 73.4,
-        "y": 242,
-        "width": 319.6,
-        "height": 192,
-        "heightNow": 192
+        "x": 768,
+        "y": 84,
+        "width": 612,
+        "height": 456,
+        "heightNow": 456
       },
       "head": {
-        "x": 87.4,
-        "y": 256,
-        "width": 185.6,
+        "x": 792,
+        "y": 94,
+        "width": 195,
         "height": 28,
         "text": "folder Model · 1 inside"
       },
@@ -1118,127 +1823,469 @@
         {
           "name": null,
           "text": "php-cakephp-workshop",
-          "x": 32.7,
-          "y": 30,
+          "x": 873.5,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 246.7,
-          "y": 30,
+          "x": 1087.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 352.7,
-          "y": 30,
+          "x": 1193.5,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M393.2 64C393.2 87 247.4 87 247.4 110L247.4 180C247.4 207 180.2 207 180.2 234L180.2 250L180.2 256",
+      "contains": "M1234 58V84",
       "boxes": [
         {
           "part": "php-folder:src/Controller",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 30,
-          "y": 118,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 576,
+          "height": 168,
+          "look": "frame",
+          "name": "src/Controller/",
+          "text": "3 of 5 use it"
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "AppController.php",
+          "text": "reads members"
+        },
+        {
+          "part": "php-file:src/Controller/BikesController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "BikesController.php",
+          "text": "/bikes +1 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "RepairsController.php",
+          "text": "/repairs +4 · reads and writes 4 tables"
         },
         {
           "part": "php-folder:src/Service",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 264.4,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 324,
+          "width": 576,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Service/",
+          "text": "1 of 1 use it"
+        },
+        {
+          "part": "php-file:src/Service/RepairClose.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 369,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "RepairClose.php",
+          "text": "writes 2 tables"
         },
         {
           "part": "php-folder:src/Model/Table",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 131.2,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 132,
+          "width": 540,
+          "height": 384,
+          "look": "frame",
+          "name": "Table/"
+        },
+        {
+          "part": "php-file:src/Model/Table/BikesTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 177,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "BikesTable.php",
+          "text": "reads bikes",
+          "aside": "The bikes that the workshop knows."
+        },
+        {
+          "part": "php-file:src/Model/Table/MembersTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 261,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "MembersTable.php",
+          "text": "reads members",
+          "aside": "The people who own a bike."
+        },
+        {
+          "part": "php-file:src/Model/Table/SearchTrait.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 345,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "SearchTrait.php"
+        },
+        {
+          "part": "php-file:src/Model/Table/RepairsTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 381,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "RepairsTable.php",
+          "text": "table repairs · reads and writes 2 tables",
+          "aside": "The repairs, open and closed."
+        },
+        {
+          "part": "php-file:src/Model/Table/PartsTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 840,
+          "y": 441,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "PartsTable.php",
+          "text": "table spare_parts",
+          "aside": "The parts that a repair used."
         },
         {
           "part": "database:mysql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 147.2,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 960,
+          "y": 600,
+          "width": 228,
+          "height": 160,
+          "text": "4 of 4 tables\nbikes · read and written\nmembers · read\nrepairs\nspare_parts · written"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:src/Controller",
+          "from": "php-file:src/Controller/AppController.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M624 192L820 192Q828 192 828 200L828 270Q828 276 834 276L833 276",
+          "arrow": {
+            "x": 840,
+            "y": 276,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 711,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:src/Controller/AppController.php",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M130.2 172C130.2 203 288.4 203 288.4 234L288.4 250L288.4 248L288.4 292C288.4 297.5 194.4 297.5 194.4 303",
+          "path": "M612 177L612 172Q612 168 616 168L797 168",
           "arrow": {
-            "x": 194.4,
-            "y": 310,
+            "x": 804,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Controller/BikesController.php",
+          "to": "php-file:src/Model/Table/BikesTable.php",
+          "removed": false,
+          "path": "M624 228L630 228Q636 228 636 222L636 222Q636 216 642 216L833 216",
+          "arrow": {
+            "x": 840,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BikesController.php",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M624 228L797 228",
+          "arrow": {
+            "x": 804,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "php-file:src/Model/Table/RepairsTable.php",
+          "removed": false,
+          "path": "M624 264L676 264Q684 264 684 272L684 388Q684 396 692 396L833 396",
+          "arrow": {
+            "x": 840,
+            "y": 396,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M612 279L612 284Q612 288 616 288L797 288",
+          "arrow": {
+            "x": 804,
+            "y": 288,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/BikesTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1308 216L1314 216Q1320 216 1320 222L1320 604Q1320 612 1312 612L1195 612",
+          "arrow": {
+            "x": 1188,
+            "y": 612,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/BikesTable.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M1080 231L1080 254",
+          "arrow": {
+            "x": 1080,
+            "y": 261,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1088,
+            "y": 250
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/BikesTable.php",
+          "to": "php-file:src/Model/Table/RepairsTable.php",
+          "removed": false,
+          "path": "M1308 204L1324 204Q1332 204 1332 212L1332 388Q1332 396 1324 396L1315 396",
+          "arrow": {
+            "x": 1308,
+            "y": 396,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1340,
+            "y": 304
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/BikesTable.php",
+          "to": "php-file:src/Model/Table/SearchTrait.php",
+          "removed": false,
+          "path": "M840 204L824 204Q816 204 816 212L816 352Q816 360 824 360L833 360",
+          "arrow": {
+            "x": 840,
+            "y": 360,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1308 300L1314 300Q1320 300 1320 306L1320 616Q1320 624 1312 624L1195 624",
+          "arrow": {
+            "x": 1188,
+            "y": 624,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/MembersTable.php",
+          "to": "php-file:src/Model/Table/SearchTrait.php",
+          "removed": false,
+          "path": "M1080 315L1080 338",
+          "arrow": {
+            "x": 1080,
+            "y": 345,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/PartsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1044 495L1044 593",
+          "arrow": {
+            "x": 1044,
+            "y": 600,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:src/Model/Table/RepairsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M840 420L834 420Q828 420 828 426L828 604Q828 612 836 612L953 612",
+          "arrow": {
+            "x": 960,
+            "y": 612,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Service/RepairClose.php",
+          "to": "php-file:src/Model/Table/RepairsTable.php",
+          "removed": false,
+          "path": "M624 384L630 384Q636 384 636 390L636 400Q636 408 644 408L833 408",
+          "arrow": {
+            "x": 840,
+            "y": 408,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Service/RepairClose.php",
+          "to": "php-folder:src/Model/Table",
+          "removed": false,
+          "path": "M612 369L612 364Q612 360 616 360L797 360",
+          "arrow": {
+            "x": 804,
+            "y": 360,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:src/Model",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1068 540L1068 593",
+          "arrow": {
+            "x": 1068,
+            "y": 600,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1076,
+            "y": 574
           }
         },
         {
           "from": "php-folder:src/Model/Table",
           "to": "database:mysql",
           "removed": false,
-          "path": "M233.2 406L233.2 426L233.2 442L233.2 497",
+          "path": "M1056 516L1056 593",
           "arrow": {
-            "x": 233.2,
-            "y": 504,
+            "x": 1056,
+            "y": 600,
             "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Service",
-          "to": "php-folder:src/Model/Table",
-          "removed": false,
-          "path": "M350.4 172C350.4 203 291.6 203 291.6 234L291.6 250L291.6 248L291.6 292C291.6 297.5 272 297.5 272 303",
-          "arrow": {
-            "x": 272,
-            "y": 310,
-            "direction": "down"
-          }
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-folder:src/Model/Table",
-      "width": 820,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1332,
+      "height": 724,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 768,
+        "y": 84,
+        "width": 540,
+        "height": 396,
+        "heightNow": 396
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 243.2,
+        "x": 792,
+        "y": 94,
+        "width": 254,
         "height": 28,
         "text": "CakePHP tables Table · 5 inside"
       },
@@ -1246,278 +2293,404 @@
         {
           "name": null,
           "text": "php-cakephp-workshop",
-          "x": 156.5,
-          "y": 30,
+          "x": 784.5,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 370.5,
-          "y": 30,
+          "x": 998.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Model",
           "text": "Model",
-          "x": 476.5,
-          "y": 30,
+          "x": 1104.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Model/Table",
           "text": "Table",
-          "x": 582.5,
-          "y": 30,
+          "x": 1210.5,
+          "y": 24,
           "width": 81,
           "height": 34
         }
       ],
-      "contains": "M623 64C623 87 424.2 87 424.2 110L424.2 180C424.2 207 165.6 207 165.6 234L165.6 250L165.6 256",
+      "contains": "M1251 58V84",
       "boxes": [
         {
           "part": "php-folder:src/Controller",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 206.8,
-          "y": 118,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 576,
+          "height": 168,
+          "look": "frame",
+          "name": "src/Controller/",
+          "text": "3 of 5 use it"
+        },
+        {
+          "part": "php-file:src/Controller/AppController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "AppController.php",
+          "text": "reads members"
+        },
+        {
+          "part": "php-file:src/Controller/BikesController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "BikesController.php",
+          "text": "/bikes +1 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "RepairsController.php",
+          "text": "/repairs +4 · reads and writes 4 tables"
         },
         {
           "part": "php-folder:src/Service",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 441.2,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 324,
+          "width": 576,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Service/",
+          "text": "1 of 1 use it"
+        },
+        {
+          "part": "php-file:src/Service/RepairClose.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 369,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "RepairClose.php",
+          "text": "writes 2 tables"
         },
         {
           "part": "php-file:src/Model/Table/BikesTable.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 189,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-file:src/Model/Table/PartsTable.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 427,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 129,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "BikesTable.php",
+          "text": "reads bikes",
+          "aside": "The bikes that the workshop knows."
         },
         {
           "part": "php-file:src/Model/Table/MembersTable.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 213,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "MembersTable.php",
+          "text": "reads members",
+          "aside": "The people who own a bike."
         },
         {
           "part": "php-file:src/Model/Table/SearchTrait.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 297,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "SearchTrait.php"
         },
         {
           "part": "php-file:src/Model/Table/RepairsTable.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 333,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "RepairsTable.php",
+          "text": "table repairs · reads and writes 2 tables",
+          "aside": "The repairs, open and closed."
+        },
+        {
+          "part": "php-file:src/Model/Table/PartsTable.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 804,
+          "y": 393,
+          "width": 468,
+          "height": 54,
+          "look": "small",
+          "name": "PartsTable.php",
+          "text": "table spare_parts",
+          "aside": "The parts that a repair used."
         },
         {
           "part": "database:mysql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 324,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 924,
+          "y": 540,
+          "width": 228,
+          "height": 160,
+          "text": "4 of 4 tables\nbikes · read and written\nmembers · read\nrepairs\nspare_parts · written"
         }
       ],
       "lines": [
         {
+          "from": "php-file:src/Controller/AppController.php",
+          "to": "php-file:src/Model/Table/MembersTable.php",
+          "removed": false,
+          "path": "M624 192L784 192Q792 192 792 200L792 222Q792 228 798 228L797 228",
+          "arrow": {
+            "x": 804,
+            "y": 228,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 687,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:src/Controller/BikesController.php",
+          "to": "php-file:src/Model/Table/BikesTable.php",
+          "removed": false,
+          "path": "M624 228L736 228Q744 228 744 220L744 176Q744 168 752 168L797 168",
+          "arrow": {
+            "x": 804,
+            "y": 168,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "php-file:src/Model/Table/RepairsTable.php",
+          "removed": false,
+          "path": "M624 264L784 264Q792 264 792 272L792 342Q792 348 798 348L797 348",
+          "arrow": {
+            "x": 804,
+            "y": 348,
+            "direction": "right"
+          }
+        },
+        {
           "from": "php-file:src/Model/Table/BikesTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M271.6 406C271.6 429 291 429 291 452L291 564L291 576L291 592C291 619.5 393.7 619.5 393.7 647",
+          "path": "M1272 168L1278 168Q1284 168 1284 174L1284 544Q1284 552 1276 552L1159 552",
           "arrow": {
-            "x": 393.7,
-            "y": 654,
-            "direction": "down"
+            "x": 1152,
+            "y": 552,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:src/Model/Table/BikesTable.php",
           "to": "php-file:src/Model/Table/MembersTable.php",
           "removed": false,
-          "path": "M232.9 406C232.9 429.5 210.8 429.5 210.8 453",
+          "path": "M1044 183L1044 206",
           "arrow": {
-            "x": 210.8,
-            "y": 460,
+            "x": 1044,
+            "y": 213,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1052,
+            "y": 202
           }
         },
         {
           "from": "php-file:src/Model/Table/BikesTable.php",
           "to": "php-file:src/Model/Table/RepairsTable.php",
           "removed": false,
-          "path": "M349.1 406C349.1 429.5 596.3 429.5 596.3 453",
+          "path": "M1272 156L1288 156Q1296 156 1296 164L1296 340Q1296 348 1288 348L1279 348",
           "arrow": {
-            "x": 596.3,
-            "y": 460,
-            "direction": "down"
+            "x": 1272,
+            "y": 348,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1275,
+            "y": 147
           }
         },
         {
           "from": "php-file:src/Model/Table/BikesTable.php",
           "to": "php-file:src/Model/Table/SearchTrait.php",
           "removed": false,
-          "path": "M310.4 406C310.4 429.5 410 429.5 410 453",
+          "path": "M804 156L788 156Q780 156 780 164L780 304Q780 312 788 312L797 312",
           "arrow": {
-            "x": 410,
-            "y": 460,
-            "direction": "down"
+            "x": 804,
+            "y": 312,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:src/Model/Table/MembersTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M172 556L172 576L172 592C172 619.5 361 619.5 361 647",
+          "path": "M1272 252L1278 252Q1284 252 1284 258L1284 556Q1284 564 1276 564L1159 564",
           "arrow": {
-            "x": 361,
-            "y": 654,
-            "direction": "down"
+            "x": 1152,
+            "y": 564,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:src/Model/Table/MembersTable.php",
           "to": "php-file:src/Model/Table/SearchTrait.php",
           "removed": false,
-          "path": "M274 508L301 508",
+          "path": "M1044 267L1044 290",
           "arrow": {
-            "x": 308,
-            "y": 508,
-            "direction": "right"
+            "x": 1044,
+            "y": 297,
+            "direction": "down"
           }
         },
         {
           "from": "php-file:src/Model/Table/PartsTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M529 406L529 452L529 564L529 576L529 592C529 619.5 426.3 619.5 426.3 647",
+          "path": "M1020 447L1020 533",
           "arrow": {
-            "x": 426.3,
-            "y": 654,
+            "x": 1020,
+            "y": 540,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "php-file:src/Model/Table/RepairsTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M648 556L648 576L648 592C648 619.5 459 619.5 459 647",
+          "path": "M804 360L798 360Q792 360 792 366L792 544Q792 552 800 552L917 552",
           "arrow": {
-            "x": 459,
-            "y": 654,
-            "direction": "down"
+            "x": 924,
+            "y": 552,
+            "direction": "right"
           }
         },
         {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Model/Table/BikesTable.php",
-          "removed": false,
-          "path": "M256.2 172C256.2 203 305.8 203 305.8 234L305.8 250L305.8 248L305.8 292C305.8 297.5 291 297.5 291 303",
-          "arrow": {
-            "x": 291,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Model/Table/MembersTable.php",
-          "removed": false,
-          "path": "M307 172C307 203 302.6 203 302.6 234L302.6 250L302.6 248L302.6 292C302.6 297 172 297 172 302L172 414C172 433.5 133.2 433.5 133.2 453",
-          "arrow": {
-            "x": 133.2,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
+          "from": "php-file:src/Service/RepairClose.php",
           "to": "php-file:src/Model/Table/RepairsTable.php",
           "removed": false,
-          "path": "M357.8 172C357.8 203 423 203 423 234L423 250L423 248L423 292C423 297 410 297 410 302L410 414C410 433.5 648 433.5 648 453",
+          "path": "M624 384L630 384Q636 384 636 378L636 378Q636 372 642 372L797 372",
           "arrow": {
-            "x": 648,
-            "y": 460,
-            "direction": "down"
+            "x": 804,
+            "y": 372,
+            "direction": "right"
           }
         },
         {
-          "from": "php-folder:src/Service",
-          "to": "php-file:src/Model/Table/RepairsTable.php",
+          "from": "php-folder:src/Model/Table",
+          "to": "database:mysql",
           "removed": false,
-          "path": "M527.2 172C527.2 203 568.3 203 568.3 234L568.3 250L568.3 248L568.3 292C568.3 297 648 297 648 302L648 414C648 433.5 699.7 433.5 699.7 453",
+          "path": "M1032 480L1032 533",
           "arrow": {
-            "x": 699.7,
-            "y": 460,
+            "x": 1032,
+            "y": 540,
             "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1040,
+            "y": 514
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-folder:src/Service",
-      "width": 477,
-      "height": 588,
-      "rowCount": 5,
+      "width": 1668,
+      "height": 456,
+      "rowCount": 2,
       "frame": {
-        "x": 71.3,
-        "y": 242,
-        "width": 334,
-        "height": 192,
-        "heightNow": 192
+        "x": 768,
+        "y": 84,
+        "width": 360,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 85.3,
-        "y": 256,
-        "width": 200,
+        "x": 792,
+        "y": 94,
+        "width": 209,
         "height": 28,
         "text": "folder Service · 1 inside"
       },
@@ -1525,127 +2698,206 @@
         {
           "name": null,
           "text": "php-cakephp-workshop",
-          "x": 30,
-          "y": 30,
+          "x": 739.7,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 244,
-          "y": 30,
+          "x": 953.7,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:src/Service",
           "text": "Service",
-          "x": 350,
-          "y": 30,
+          "x": 1059.7,
+          "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M398.3 64C398.3 87 355.5 87 355.5 110L355.5 180C355.5 207 185.3 207 185.3 234L185.3 250L185.3 256",
+      "contains": "M1108 58V70H1104V84",
       "boxes": [
         {
           "part": "php-folder:src/Controller",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 138.1,
-          "y": 118,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 576,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Controller/",
+          "text": "1 of 5 use it"
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "RepairsController.php",
+          "text": "/repairs +4 · reads and writes 4 tables"
         },
         {
           "part": "php-file:src/Service/RepairClose.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 136.3,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 49.3,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 804,
+          "y": 129,
+          "width": 288,
+          "height": 54,
+          "look": "small",
+          "name": "RepairClose.php",
+          "text": "writes 2 tables",
+          "aside": "Closes a repair and writes its bill."
         },
         {
           "part": "php-folder:src/Model",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 255.3,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1236,
+          "y": 84,
+          "width": 408,
+          "height": 96,
+          "look": "frame",
+          "name": "src/Model/",
+          "text": "1 of 5 used here"
+        },
+        {
+          "part": "php-file:src/Model/Table/RepairsTable.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1272,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Table/RepairsTable.php",
+          "text": "table repairs"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1092,
+          "y": 288,
+          "width": 204,
+          "height": 144,
+          "text": "3 of 4 tables\nbikes · written\nbills · written\nrepairs · written",
+          "aside": "bikes · written · through src/Model/Table/RepairsTable.php\nbills · written\nrepairs · written"
         }
       ],
       "lines": [
         {
+          "from": "php-file:src/Controller/RepairsController.php",
+          "to": "php-file:src/Service/RepairClose.php",
+          "removed": false,
+          "path": "M624 192L812 192Q816 192 816 188L816 190",
+          "arrow": {
+            "x": 816,
+            "y": 183,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 705,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:src/Model/Table/RepairsTable.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1284 159L1284 281",
+          "arrow": {
+            "x": 1284,
+            "y": 288,
+            "direction": "down"
+          },
+          "word": {
+            "text": "writes",
+            "x": 1292,
+            "y": 227
+          }
+        },
+        {
           "from": "php-file:src/Service/RepairClose.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M199.5 406L199.5 426L199.5 442C199.5 469.5 135.3 469.5 135.3 497",
+          "path": "M1092 168L1098 168Q1104 168 1104 174L1104 281",
           "arrow": {
-            "x": 135.3,
-            "y": 504,
+            "x": 1104,
+            "y": 288,
             "direction": "down"
           }
         },
         {
           "from": "php-file:src/Service/RepairClose.php",
-          "to": "php-folder:src/Model",
+          "to": "php-file:src/Model/Table/RepairsTable.php",
           "removed": false,
-          "path": "M277.1 406L277.1 426L277.1 442C277.1 469.5 341.3 469.5 341.3 497",
+          "path": "M1092 144L1265 144",
           "arrow": {
-            "x": 341.3,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:src/Controller",
-          "to": "php-file:src/Service/RepairClose.php",
-          "removed": false,
-          "path": "M238.3 172C238.3 203 302.3 203 302.3 234L302.3 250L302.3 248L302.3 292C302.3 297.5 238.3 297.5 238.3 303",
-          "arrow": {
-            "x": 238.3,
-            "y": 310,
-            "direction": "down"
+            "x": 1272,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1167,
+            "y": 135
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:templates",
-      "width": 820,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1452,
+      "height": 360,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 744,
+        "y": 84,
+        "width": 324,
+        "height": 252,
+        "heightNow": 252
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 164,
+        "x": 768,
+        "y": 94,
+        "width": 172,
         "height": 28,
         "text": "templates · 5 inside"
       },
@@ -1653,190 +2905,271 @@
         {
           "name": null,
           "text": "php-cakephp-workshop",
-          "x": 246.9,
-          "y": 30,
+          "x": 742.9,
+          "y": 24,
           "width": 180,
           "height": 34
         },
         {
           "name": "template-folder:templates",
           "text": "templates",
-          "x": 460.9,
-          "y": 30,
+          "x": 956.9,
+          "y": 24,
           "width": 112.2,
           "height": 34
         }
       ],
-      "contains": "M517 64C517 87 307 87 307 110L307 180C307 207 126 207 126 234L126 250L126 256",
+      "contains": "M1013 58V84",
       "boxes": [
         {
           "part": "php-folder:src",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 324,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 552,
+          "height": 168,
+          "look": "frame",
+          "name": "src/",
+          "text": "3 of 12 use it"
+        },
+        {
+          "part": "php-file:src/Controller/BikesController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/BikesController.php",
+          "text": "/bikes +1 · reads 2 tables"
+        },
+        {
+          "part": "php-file:src/Controller/DeskController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/DeskController.php",
+          "text": "/ +2 · reads repairs"
+        },
+        {
+          "part": "php-file:src/Controller/RepairsController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controller/RepairsController.php",
+          "text": "/repairs +4"
         },
         {
           "part": "template-folder:templates/Bikes",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Bikes/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:templates/Desk",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Desk/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:templates/Repairs",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 201,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Repairs/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:templates/element",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 189,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 237,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "element/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:templates/layout",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 780,
+          "y": 273,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "layout/",
+          "text": "1 file"
         },
         {
           "part": "static-folder:webroot",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 324,
-          "y": 654,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1176,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "webroot/",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/BikesController.php",
           "to": "template-folder:templates/Bikes",
           "removed": false,
-          "path": "M366.4 172C366.4 203 241 203 241 234L241 250L241 248L241 292C241 297.5 172 297.5 172 303",
+          "path": "M600 192L760 192Q768 192 768 184L768 150Q768 144 774 144L773 144",
           "arrow": {
-            "x": 172,
-            "y": 310,
-            "direction": "down"
+            "x": 780,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 654,
+            "y": 183
           }
         },
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/DeskController.php",
           "to": "template-folder:templates/Desk",
           "removed": false,
-          "path": "M410 172L410 234L410 250L410 248L410 292L410 303",
+          "path": "M600 228L712 228Q720 228 720 220L720 188Q720 180 728 180L773 180",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 780,
+            "y": 180,
+            "direction": "right"
           }
         },
         {
-          "from": "php-folder:src",
+          "from": "php-file:src/Controller/RepairsController.php",
           "to": "template-folder:templates/Repairs",
           "removed": false,
-          "path": "M453.6 172C453.6 203 579 203 579 234L579 250L579 248L579 292C579 297.5 648 297.5 648 303",
+          "path": "M600 264L760 264Q768 264 768 256L768 222Q768 216 774 216L773 216",
           "arrow": {
-            "x": 648,
-            "y": 310,
-            "direction": "down"
+            "x": 780,
+            "y": 216,
+            "direction": "right"
           }
         },
         {
           "from": "template-folder:templates/Bikes",
           "to": "template-folder:templates/element",
           "removed": false,
-          "path": "M133.2 406C133.2 429.5 291 429.5 291 453",
+          "path": "M1032 144L1038 144Q1044 144 1044 150L1044 246Q1044 252 1038 252L1039 252",
           "arrow": {
-            "x": 291,
-            "y": 460,
-            "direction": "down"
+            "x": 1032,
+            "y": 252,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/Bikes",
           "to": "template-folder:templates/layout",
           "removed": false,
-          "path": "M210.8 406C210.8 429.5 477.3 429.5 477.3 453",
+          "path": "M1020 129L1020 124Q1020 120 1024 120L1048 120Q1056 120 1056 128L1056 280Q1056 288 1048 288L1039 288",
           "arrow": {
-            "x": 477.3,
-            "y": 460,
-            "direction": "down"
+            "x": 1032,
+            "y": 288,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/Desk",
           "to": "template-folder:templates/layout",
           "removed": false,
-          "path": "M410 406C410 429.5 529 429.5 529 453",
+          "path": "M1032 180L1048 180Q1056 180 1056 188L1056 280Q1056 288 1048 288L1039 288",
           "arrow": {
-            "x": 529,
-            "y": 460,
-            "direction": "down"
+            "x": 1032,
+            "y": 288,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/Repairs",
           "to": "template-folder:templates/layout",
           "removed": false,
-          "path": "M648 406C648 429.5 580.7 429.5 580.7 453",
+          "path": "M1032 216L1048 216Q1056 216 1056 224L1056 280Q1056 288 1048 288L1039 288",
           "arrow": {
-            "x": 580.7,
-            "y": 460,
-            "direction": "down"
+            "x": 1032,
+            "y": 288,
+            "direction": "left"
           }
         },
         {
           "from": "template-folder:templates/layout",
           "to": "static-folder:webroot",
           "removed": false,
-          "path": "M529 556L529 576L529 592C529 619.5 410 619.5 410 647",
+          "path": "M1020 303L1020 308Q1020 312 1024 312L1180 312Q1188 312 1188 304L1188 118",
           "arrow": {
-            "x": 410,
-            "y": 654,
-            "direction": "down"
+            "x": 1188,
+            "y": 111,
+            "direction": "up"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

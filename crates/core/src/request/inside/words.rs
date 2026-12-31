@@ -18,7 +18,7 @@ impl Files<'_> {
     /// The words beside the name of a file or a closed folder.
     pub(super) fn does(&self, at: usize) -> Option<String> {
         if self.is_folder(at) {
-            return Some(self.holds(at));
+            return self.holds(at);
         }
         let part = self.part(at);
         let runs_in = part.facts.iter().find(|fact| fact.name == FactName::RunsIn);
@@ -46,7 +46,7 @@ impl Files<'_> {
                 }
             }
         };
-        words.extend(self.names_urls(at));
+        words.extend(self.names_urls(at).or_else(|| self.has_routes(at)));
         let actions = self.actions(at);
         match actions.as_slice() {
             [] => {}
@@ -105,6 +105,14 @@ impl Files<'_> {
         names.then(|| line_of(part, &[])).flatten()
     }
 
+    /// `has routes`: a file of code with routes, for example the class of a
+    /// CakePHP plugin. No reader says how many.
+    fn has_routes(&self, at: usize) -> Option<String> {
+        let mut found = self.from(at).flat_map(|own| &own.relation.found);
+        let runs = self.joins && found.any(|found| found.fact == FactKind::RunsRoute);
+        runs.then(|| "has routes".to_owned())
+    }
+
     /// The same for a file outside the folder: it has no line for its
     /// description.
     pub(super) fn does_outside(&self, at: usize) -> Option<String> {
@@ -119,7 +127,9 @@ impl Files<'_> {
         }
         let mut found = self.from(at).flat_map(|own| &own.relation.found);
         if found.any(|found| found.fact == FactKind::RunsRoute) {
-            return Some("runs before the routes".to_owned());
+            return self
+                .has_routes(at)
+                .or_else(|| Some("runs before the routes".to_owned()));
         }
         self.does(at).or_else(|| {
             let used: Vec<usize> = self
@@ -200,7 +210,8 @@ pub(super) fn requests(files: &Files, items: &mut [Item], inside: &mut Inside, l
     let is_way = |item: &Item| {
         let at = files.index.find(&item.part).filter(|_| files.joins);
         let below = at.map(|at| files.files_below(at)).unwrap_or_default();
-        item.look == Look::Small && below.iter().any(|&at| files.names_urls(at).is_some())
+        let has = |at: usize| files.names_urls(at).or_else(|| files.has_routes(at));
+        item.look == Look::Small && below.iter().any(|&at| has(at).is_some())
     };
     if is_first && all_items(items).into_iter().any(is_way) {
         mark(items, &is_way);
