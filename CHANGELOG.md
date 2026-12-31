@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T13:02:57+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T15:07:52+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,32 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.64`
+
+New since `0.1.0-alpha.63`: **in a Rust app, an open folder tells its part of the way.** Before, it was a set of boxes with lines that had no
+word. Next.js, Rails and CakePHP had this picture already.
+
+- **At the left is who asks the folder.** The file with the routes is first, for example `lib.rs`, `12 URLs in 11 files`. When the
+  folder has its routes in its own files, the arrow `request` goes to them.
+- **In the middle, each file says what it does,** for example `/api/user +2 · reads and writes user`. The own file of a folder,
+  `mod.rs`, is a row too. Click `+5 more` to see the other files.
+- **At the right are only the files and the crates that the folder uses,** and below them the tables and the services.
+- **A folder with many others beside it stays large enough to read.** The others become one row each, for example `bikes/`,
+  `3 files use it`. The card has each file.
+- **An incomplete number says so:** `3 URLs, some can be missing`, in an app with routes that the map does not read.
+
+**A named error asks nothing.** The first picture of a Rust app could say that its folder of errors asks a message broker, because the
+code names the error of the library. This was false, and it is gone. A type of a database library that is only named asks nothing too.
+
+**A route has each method one time.** When two branches of the code register one route, its row said `GET GET`.
+
+**What it does not have yet.** A folder that only holds crates, such as `crates/`, keeps the picture that it had, and so does a library
+that no request passes. A file with only `use diesel::prelude::*`, in an app with `diesel-async`, does not say that it asks the
+database. In a folder with many files that ask each other, some lines still cross. Go, Laravel, Symfony, Django, FastAPI and plain
+TypeScript keep the picture that they had.
+
+**The page of a Rust app is larger,** because each open folder now says more: 2 % to 7 % in six public apps.
 
 ## `0.1.0-alpha.63`
 
