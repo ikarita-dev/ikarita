@@ -292,7 +292,8 @@ fn opens(index: &Index, work: &Work, app: usize, open: usize) -> bool {
     if work.opens(index.part(app)) {
         return open != app;
     }
-    if !has_ways(index.part(app)) {
+    // A Go module with few routes keeps the picture of its packages.
+    if !has_ways(index.part(app)) || index.part(app).name.is_go_module() && open == app {
         return false;
     }
     let mut paths = Vec::new();
