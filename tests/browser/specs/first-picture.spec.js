@@ -68,6 +68,8 @@ for (const [name, [file, act]] of Object.entries(FIRST)) {
     // The first picture is complete without the rest of the work.
     expect(await whole(early.page)).toBe(first);
     for (const { page } of [early, late]) {
+      // Firefox gives a click in a page behind another one no focus.
+      await page.bringToFront();
       await act(page);
       if (name.includes('pointer')) await expect(page.locator('.row.lit')).toHaveCount(1);
     }
