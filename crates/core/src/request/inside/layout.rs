@@ -57,6 +57,9 @@ fn need(item: &Item, with_about: bool) -> i32 {
     on_grid(head.max(if item.items.is_empty() { 0 } else { inside }))
 }
 
+/// The width of a letter in the head of a folder.
+const HEAD_LETTER: i32 = 7;
+
 /// The words of a row that have room beside its name: the first ones when
 /// all of them have none. The page shows no word that has no room.
 pub(super) fn fitting(name: &str, text: Option<String>, short_urls: bool) -> Option<String> {
@@ -183,6 +186,24 @@ pub(super) fn width_of(items: &[Item], with_about: bool) -> i32 {
     widths.max().unwrap_or(0).max(LEAST)
 }
 
+/// The width of the rows that gives room for the head of a folder of a crate:
+/// `module webhook_receiver · 3 URLs · 5 tables · 3 inside`.
+fn head_width(open: &StableName, inside: &Inside) -> i32 {
+    let name = open.as_str();
+    if !name.starts_with("module:") && !name.starts_with("crate:") {
+        return 0;
+    }
+    let label = open.key().rsplit("::").next().unwrap_or(name);
+    let number = |number: usize, word: &str| match number {
+        0 => 0,
+        _ => format!("{number} {word} · ").chars().count(),
+    };
+    let words = "module  · 10 inside".len() + label.chars().count();
+    let words = words + number(inside.urls, "URLs") + number(inside.tables, "tables");
+    let words = i32::try_from(words).unwrap_or(i32::MAX / HEAD_LETTER);
+    on_grid(words * HEAD_LETTER).min(MOST)
+}
+
 /// The frame of the open folder with its rows, and the boxes at its sides. The
 /// rows of the picture with each file are in so many columns.
 pub(in crate::request) fn layout<'a>(
@@ -208,7 +229,7 @@ pub(in crate::request) fn layout<'a>(
     let start = (x + PAD, TOP + HEAD);
     let (width, mut bottom) = match columns {
         0 | 1 => {
-            let width = width_of(items, true);
+            let width = width_of(items, true).max(head_width(open, inside));
             (width, column.place(items, start.0, start.1, width))
         }
         _ => column.in_columns(items, inside.first, columns, start),
