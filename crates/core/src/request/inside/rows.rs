@@ -155,7 +155,7 @@ impl Files<'_> {
             .is_some_and(|own| own.part(self.index.name(at)))
     }
 
-    fn row(&self, at: usize) -> Item {
+    pub(super) fn row(&self, at: usize) -> Item {
         let end = if self.is_folder(at) { "/" } else { "" };
         let name = format!("{}{end}", self.label(at));
         let mut item = self.small(at, name, self.does(at));

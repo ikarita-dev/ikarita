@@ -123,7 +123,7 @@ fn make(
         let all = removed.pairs.keys().chain(old_cards.pairs.keys());
         old_pairs = all.cloned().collect();
     }
-    words::requests(&mut items, &mut inside, &found);
+    words::requests(&files, &mut items, &mut inside, &found);
     let more_outside = More {
         count: found.hidden,
         changed: 0,

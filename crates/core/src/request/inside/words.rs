@@ -9,7 +9,7 @@ use super::{Inside, tables};
 use crate::flow::service_word;
 use crate::request::folders::urls;
 use crate::request::numbers::{count, line_of};
-use crate::request::{Item, all_items};
+use crate::request::{Item, Look, all_items};
 
 /// The most rows with a line of the request of their own.
 pub(super) const REQUESTS: usize = 4;
@@ -86,7 +86,11 @@ impl Files<'_> {
         if let Some(tables) = self.work.schemas.get(&part.code.path) {
             words.push(count(*tables, "table", "tables"));
         }
-        if words.is_empty() && self.asks(at) {
+        let mut to = self.from(at).map(|own| self.part(own.to));
+        let is_store = to.any(|to| to.role == Role::Data && !to.is_folder_part());
+        // A row with a line to the database says it.
+        let is_unsaid = self.joins && is_store && self.tables(at).is_none();
+        if words.is_empty() && self.asks(at) || is_unsaid {
             words.push("asks the database".to_owned());
         }
         words.truncate(2);
@@ -182,7 +186,7 @@ impl Files<'_> {
 
 /// Where the request comes in: at the code before the routes, else at each
 /// file with a URL.
-pub(super) fn requests(items: &mut [Item], inside: &mut Inside, lines: &Lines) {
+pub(super) fn requests(files: &Files, items: &mut [Item], inside: &mut Inside, lines: &Lines) {
     let runs = |name: &StableName| {
         let mut all = lines.pairs.iter();
         all.any(|((from, _), line)| from == name && line.look.word.as_deref() == Some("runs"))
@@ -192,6 +196,16 @@ pub(super) fn requests(items: &mut [Item], inside: &mut Inside, lines: &Lines) {
         item.declares = is_first && runs(&item.part);
         is_first &= !item.declares;
     }
+    // The file of the routes in the folder comes before the code that answers.
+    let is_way = |item: &Item| {
+        let at = files.index.find(&item.part).filter(|_| files.joins);
+        let below = at.map(|at| files.files_below(at)).unwrap_or_default();
+        item.look == Look::Small && below.iter().any(|&at| files.names_urls(at).is_some())
+    };
+    if is_first && all_items(items).into_iter().any(is_way) {
+        mark(items, &is_way);
+        return;
+    }
     let has_urls = |item: &Item| item.text.as_deref().is_some_and(|own| own.contains('/'));
     let with = all_items(items)
         .into_iter()
@@ -200,14 +214,16 @@ pub(super) fn requests(items: &mut [Item], inside: &mut Inside, lines: &Lines) {
     if !is_first || with > REQUESTS {
         return;
     }
-    fn mark(items: &mut [Item]) {
-        for item in items {
-            let text = item.text.as_deref().unwrap_or_default();
-            let mut words = text.split([' ']);
-            item.declares =
-                item.look == crate::request::Look::Small && words.any(|word| word.starts_with('/'));
-            mark(&mut item.items);
-        }
+    mark(items, &|item| {
+        let text = item.text.as_deref().unwrap_or_default();
+        item.look == Look::Small && text.split(' ').any(|word| word.starts_with('/'))
+    });
+}
+
+/// Gives a line of the request to each item that has one.
+fn mark(items: &mut [Item], is_way: &impl Fn(&Item) -> bool) {
+    for item in items {
+        item.declares = is_way(item);
+        mark(&mut item.items, is_way);
     }
-    mark(items);
 }

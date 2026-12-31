@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use ikarita_model::{Role, StableName};
 
 use super::files::Files;
-use super::lines::{Drawn, Lines, add};
+use super::lines::{Drawn, Line, Lines, add};
 use super::tables;
 use super::words::REQUESTS;
 use crate::flow::service_word;
@@ -46,6 +46,8 @@ impl Files<'_> {
     /// The lines to the tables and to the services (33i).
     pub(super) fn add_asks(&self, drawn: &Drawn, found: &mut Lines, most: usize) {
         let mut tables: BTreeMap<(StableName, StableName), Asked> = BTreeMap::new();
+        // One line of the folder says more than one from each of many rows.
+        let most = if self.joins { most.min(REQUESTS) } else { most };
         for (&at, own) in &self.asks.tables {
             let Some((store, number)) = self.store(at) else {
                 continue;
@@ -81,7 +83,10 @@ impl Files<'_> {
                 line.behind.push(asked.number);
             }
             line.look = LineLook {
-                word: tables::asks(&asked.tables, false),
+                word: match self.joins {
+                    true => tables::verb(&asked.tables),
+                    false => tables::asks(&asked.tables, false),
+                },
                 quiet: !asked.is_near,
             };
         }
@@ -107,6 +112,43 @@ impl Files<'_> {
                     quiet: !is_box,
                 };
                 add(found, (from, self.part(to).name.clone()), number, look);
+            }
+        }
+    }
+
+    /// A line from a row to a database or a service: the row says what it asks,
+    /// and the line needs no word; else the line starts at the folder.
+    pub(super) fn start_at_folder(&self, found: &mut Lines) {
+        let to_ends = |(pair, line): (&(StableName, StableName), &Line)| {
+            let at = self.index.find(&pair.0).filter(|at| *at != self.open)?;
+            let to = self.part(self.index.find(&pair.1)?);
+            let is_store = to.role == Role::Data && !to.is_folder_part();
+            let is_end = is_store || to.role == Role::Outside;
+            if !is_end || !self.own.contains(&at) || line.look.quiet {
+                return None;
+            }
+            let says = |text: String| match is_store {
+                true => ["read", "write", "table", "database"]
+                    .iter()
+                    .any(|word| text.contains(word)),
+                false => text.contains(&to.label),
+            };
+            Some((pair.clone(), self.row(at).text.is_some_and(says)))
+        };
+        let pairs: Vec<_> = found.pairs.iter().filter_map(to_ends).collect();
+        for (pair, is_said) in pairs {
+            let Some(line) = found.pairs.get_mut(&pair) else {
+                continue;
+            };
+            if is_said {
+                line.look.word = None;
+            } else if line.look.word.is_none() {
+                let line = std::mem::take(line);
+                found.pairs.remove(&pair);
+                let open = (self.index.name(self.open).clone(), pair.1);
+                for number in line.behind {
+                    add(found, open.clone(), number, line.look.clone());
+                }
             }
         }
     }

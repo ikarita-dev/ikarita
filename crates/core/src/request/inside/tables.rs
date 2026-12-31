@@ -40,6 +40,14 @@ pub(in crate::request) fn asks(
     })
 }
 
+/// The verb alone: the row and the box of the database name the tables.
+pub(super) fn verb(tables: &BTreeMap<String, Access>) -> Option<String> {
+    let all = tables.values();
+    let all = all.fold(Access::default(), |all, own| all.and(*own));
+    let verb = all.verb().unwrap_or("reads and writes");
+    (!tables.is_empty()).then(|| verb.to_owned())
+}
+
 /// The lines on the box of a database: its number, then the tables that the
 /// most files ask, in the order of their names. And the line of each table.
 pub(in crate::request) fn table_lines(

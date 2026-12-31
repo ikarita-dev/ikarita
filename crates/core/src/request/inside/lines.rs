@@ -75,6 +75,9 @@ impl Files<'_> {
             *found = Lines::default();
             self.add_lines(drawn, found, true);
         }
+        if self.joins {
+            self.start_at_folder(found);
+        }
         self.settle(found, is_busy && self.joins);
     }
 
@@ -138,7 +141,7 @@ impl Files<'_> {
             let open = self.index.name(self.open);
             // The arrows to a frame of files stay beside its rows (33i).
             let uses = if to_frames { REQUESTS } else { ROWS };
-            for (is_caller, most) in [(true, REQUESTS), (false, uses)] {
+            let shown = |is_caller: bool| {
                 let is_shown = |(pair, line): (&(StableName, StableName), &Line)| {
                     let (outside, row) = match is_caller {
                         true => (&pair.0, &pair.1),
@@ -147,8 +150,25 @@ impl Files<'_> {
                     let is_one = outside == name && self.is_own(row) && !line.look.quiet;
                     is_one.then(|| pair.clone())
                 };
-                let pairs: Vec<_> = found.pairs.iter().filter_map(is_shown).collect();
-                if pairs.len() <= most {
+                found.pairs.iter().filter_map(is_shown).collect()
+            };
+            let both: [Vec<(StableName, StableName)>; 2] = [shown(true), shown(false)];
+            // The uses behind the lines of each way, also the ones of a card.
+            let size = |is_caller: bool| {
+                let ends = |(from, to): &(StableName, StableName)| match is_caller {
+                    true => from == name && self.is_own(to),
+                    false => to == name && self.is_own(from),
+                };
+                let own = found.pairs.iter().filter(|(pair, _)| ends(pair));
+                own.map(|(_, line)| line.behind.len()).sum::<usize>()
+            };
+            let sizes = [size(true), size(false)];
+            for ((at, pairs), most) in both.into_iter().enumerate().zip([REQUESTS, uses]) {
+                let is_caller = at == 0;
+                // The few lines against the flow cross the other ones: one is
+                // enough, and the card has each.
+                let is_back = sizes[at] < sizes[1 - at];
+                if pairs.len() <= if is_back { 1 } else { most } {
                     continue;
                 }
                 let joined = match is_caller {
@@ -249,32 +269,46 @@ impl Files<'_> {
             let at = self.index.find(name)?;
             (!self.own.contains(&at)).then(|| self.group(at))
         };
-        let is_code = |at: usize| self.part(at).role == Role::Inside;
+        // One word is enough for the lines that run together to one box.
+        let is_one = |at: usize| self.joins || is_busy && self.part(at).role == Role::Inside;
         let mut said: BTreeSet<(StableName, Option<usize>, String)> = BTreeSet::new();
         let mut plain = 0;
         // The lines of a full picture whose word another line says.
         let mut same = BTreeSet::new();
-        for (pair, line) in &mut found.pairs {
+        // The line of the folder itself says its word first.
+        let open = self.index.name(self.open);
+        let mut order: Vec<_> = found.pairs.iter_mut().collect();
+        order.sort_by_key(|(pair, _)| !self.joins || pair.0 != *open);
+        for (pair, line) in order {
             let (from, to) = pair;
             let is_inside = self.is_own(from) && self.is_own(to);
+            // The rows say what they ask of a database.
+            let is_store = self.joins
+                && self.is_own(from)
+                && (self.index.find(to)).is_some_and(|at| self.part(at).role == Role::Data);
             let key = group(to).or_else(|| self.index.find(to));
             let (from, key) = match (self.is_own(from), self.is_own(to)) {
                 // The rows of the folder that ask one of its own files.
                 (true, true) if is_busy => (self.index.name(self.open).clone(), None),
                 (true, true) => (to.clone(), None),
-                (true, false) if is_busy && key.is_some_and(is_code) => {
+                (true, false) if key.is_some_and(is_one) => {
                     (self.index.name(self.open).clone(), key)
                 }
-                (false, true) if is_busy => (self.index.name(self.open).clone(), Some(self.open)),
+                (false, true) if self.joins || is_busy => {
+                    (self.index.name(self.open).clone(), Some(self.open))
+                }
                 // One box outside that asks many rows.
                 (false, true) => (from.clone(), Some(self.open)),
+                (false, false) if self.joins => (to.clone(), key),
                 _ => (from.clone(), key),
             };
-            if let Some(word) = &line.look.word
-                && !said.insert((from, key, word.clone()))
+            let word = line.look.word.clone();
+            let word = word.map(|word| if is_store { String::new() } else { word });
+            if let Some(word) = word
+                && !said.insert((from, key, word))
             {
                 line.look.word = None;
-                if is_busy && !is_inside {
+                if (self.joins || is_busy) && !is_inside {
                     same.insert(pair.clone());
                 }
             }
