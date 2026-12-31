@@ -119,8 +119,9 @@ impl Files<'_> {
             // The box of the other callers holds the open package in the list,
             // and not in the picture: it has only the lines of the callers.
             let is_others = |name: &StableName| {
-                let is_box = self.is_go() && drawn.contains_key(name);
-                is_box && above(name, self.index.name(self.open))
+                let open = self.index.name(self.open);
+                let is_box = self.is_go() && name != open && drawn.contains_key(name);
+                is_box && above(name, open)
             };
             if is_others(&to.0) {
                 return None;

@@ -36,12 +36,27 @@ pub(crate) fn package_levels(
     let all = packages.filter_map(|part| {
         let level = one_level(&levels, before.as_ref(), Some(part.name.clone()));
         let level = with_request(&levels, before.as_ref(), changed, work, level);
-        level
-            .request
-            .is_some()
-            .then(|| of_packages(level, &made, old.as_ref()))
+        level.request.is_some().then(|| {
+            let mut level = of_packages(level, &made, old.as_ref());
+            // The folders between the App and the package are no levels
+            // of the page.
+            let steps = holders(now, part);
+            level.path.retain(|own| steps.contains(own));
+            level
+        })
     });
     all.collect()
+}
+
+/// A part and the parts of the map data that hold it.
+fn holders<'a>(map: &'a Map, part: &'a Part) -> BTreeSet<&'a StableName> {
+    let mut found = BTreeSet::from([&part.name]);
+    let mut next = part.parent.as_ref();
+    while let Some(name) = next.filter(|name| found.insert(name)) {
+        let own = map.parts.iter().find(|part| part.name == *name);
+        next = own.and_then(|part| part.parent.as_ref());
+    }
+    found
 }
 
 /// The level with the relations of the map data behind its lines: a relation
@@ -75,13 +90,6 @@ fn of_packages(mut level: Level, now: &Map, old: Option<&Map>) -> Level {
     level.lines.iter_mut().for_each(of_line);
     // Only a package can have a description, not each of its files.
     level.facts.no_description = 0;
-    // The folders between the App and the package are no levels of the page.
-    let app = level.path.iter().position(StableName::is_go_module);
-    let last = level.path.len().saturating_sub(1);
-    let mut at = 0..;
-    level
-        .path
-        .retain(|_| at.next().is_some_and(|at| Some(at) <= app || at == last));
     // The files are no parts of the map data: the page would look for them.
     level.parts.clear();
     level
