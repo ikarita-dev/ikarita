@@ -49,7 +49,8 @@ impl Files<'_> {
             // beside it: it is no box of the open one.
             let is_above = !self.own.contains(own) && self.index.chains[self.open].contains(own);
             // So it is for many callers of a Go package.
-            let is_beside = self.other_crate(at).is_some() || self.is_go();
+            let is_beside =
+                self.other_crate(at).is_some() || self.is_go() && !self.own.contains(&at);
             drawn.contains_key(self.index.name(**own)) && (!is_above || is_beside)
         });
         if let Some((far, own)) = found {
