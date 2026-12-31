@@ -45,7 +45,7 @@ pub(crate) struct Recurring {
 }
 
 /// The attributes whose arguments count, by their last word.
-const ATTRIBUTES: [&str; 8] = [
+const ATTRIBUTES: [&str; 9] = [
     "AsCronTask",
     "AsPeriodicTask",
     "AsSchedule",
@@ -54,6 +54,7 @@ const ATTRIBUTES: [&str; 8] = [
     "Template",
     "Signature",
     "ApiResource",
+    "Table",
 ];
 /// The attributes of this bundle are routes too, with their method as name.
 pub(crate) const REST_BUNDLE: &str = "FOS\\RestBundle\\Controller\\Annotations\\";

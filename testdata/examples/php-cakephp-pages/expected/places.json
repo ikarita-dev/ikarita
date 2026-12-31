@@ -949,7 +949,8 @@
           "width": 420,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "4 files extend it"
         },
         {
           "part": "php-folder:src/Controller/Admin",
@@ -1534,7 +1535,8 @@
           "width": 492,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "4 files extend it"
         },
         {
           "part": "php-folder:src/Controller/Admin",

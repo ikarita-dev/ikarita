@@ -258,7 +258,7 @@
           "y": 684,
           "width": 204,
           "height": 96,
-          "text": "8 tables"
+          "text": "11 tables"
         }
       ],
       "lines": [
@@ -463,302 +463,194 @@
     },
     {
       "open": "php-folder:app",
-      "width": 820,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1476,
+      "height": 840,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 760,
-        "height": 342,
-        "heightNow": 342
+        "x": 528,
+        "y": 84,
+        "width": 492,
+        "height": 432,
+        "heightNow": 432
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 171.2,
+        "x": 552,
+        "y": 94,
+        "width": 254,
         "height": 28,
-        "text": "folder app · 4 inside"
+        "text": "folder app · 11 URLs · 4 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 270.9,
-          "y": 30,
+          "x": 634.9,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 477.1,
-          "y": 30,
+          "x": 841.1,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M513.1 64C513.1 87 307 87 307 110L307 180C307 207 129.6 207 129.6 234L129.6 250L129.6 256",
+      "contains": "M877.1 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 324,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-folder:app/Http",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "11 URLs, 3 of them under `/report`"
         },
         {
           "part": "php-file:app/helpers.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 70,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 564,
+          "y": 129,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "name": "helpers.php",
+          "text": "reads settings"
+        },
+        {
+          "part": "php-folder:app/Http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 192,
+          "width": 420,
+          "height": 96,
+          "look": "frame",
+          "name": "Http/"
+        },
+        {
+          "part": "php-folder:app/Http/Controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 600,
+          "y": 237,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/",
+          "text": "11 URLs"
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 309,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "name": "Models/",
+          "text": "8 tables"
         },
         {
           "part": "php-folder:app/Actions",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 308,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 546,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 193.5,
-          "y": 654,
-          "width": 227,
-          "height": 54
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 454.5,
-          "y": 654,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-file:app/helpers.php",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M210.8 460C210.8 434 609.2 427 609.2 453",
-          "arrow": {
-            "x": 609.2,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Actions",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M512 508L539 508",
-          "arrow": {
-            "x": 546,
-            "y": 508,
-            "direction": "right"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M441 406C441 429 529 429 529 452L529 564L529 576L529 592C529 619.5 507.8 619.5 507.8 647",
-          "arrow": {
-            "x": 507.8,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/helpers.php",
-          "removed": false,
-          "path": "M348 406C348 429.5 133.2 429.5 133.2 453",
-          "arrow": {
-            "x": 133.2,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-folder:app/Actions",
-          "removed": false,
-          "path": "M410 406L410 453",
-          "arrow": {
-            "x": 410,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M472 406C472 429.5 686.8 429.5 686.8 453",
-          "arrow": {
-            "x": 686.8,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M379 406C379 429 291 429 291 452L291 564L291 576L291 592C291 619.5 307 619.5 307 647",
-          "arrow": {
-            "x": 307,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Models",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M648 556L648 576L648 592C648 619.5 573.2 619.5 573.2 647",
-          "arrow": {
-            "x": 573.2,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http",
-          "removed": false,
-          "path": "M410 172L410 234L410 250L410 248L410 292L410 303",
-          "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Actions",
-      "width": 469,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 67.4,
-        "y": 242,
-        "width": 334,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 81.4,
-        "y": 256,
-        "width": 200,
-        "height": 28,
-        "text": "folder Actions · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-theatre",
-          "x": 30,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 236.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Actions",
-          "text": "Actions",
-          "x": 342.2,
-          "y": 30,
-          "width": 96.6,
-          "height": 34
-        }
-      ],
-      "contains": "M390.5 64C390.5 87 337.4 87 337.4 110L337.4 180C337.4 207 181.4 207 181.4 234L181.4 250L181.4 256",
-      "boxes": [
-        {
-          "part": "php-folder:app/Http",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 148.4,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 564,
+          "y": 372,
+          "width": 420,
+          "height": 120,
+          "look": "frame",
+          "name": "Actions/"
         },
         {
           "part": "php-file:app/Actions/SellTicket.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 132.4,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 417,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "SellTicket.php",
+          "text": "reads and writes 2 tables",
+          "aside": "Sells one seat of a show to one person."
         },
         {
-          "part": "php-folder:app/Models",
+          "part": "template-folder:resources/views",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 148.4,
-          "y": 504,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1128,
+          "y": 84,
+          "width": 324,
+          "height": 132,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "5 files"
+        },
+        {
+          "part": "template-folder:resources/views/shows",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "shows/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:resources/views/tickets",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1164,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tickets/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 648,
+          "y": 576,
+          "width": 240,
+          "height": 240,
+          "text": "11 of 11 tables\nhalls · read\nlog_entries · written\nprices · read\nseats · read and written\nsettings · read\nshows · read and written\ntags · read\ntickets · read and written\n+3 more",
+          "aside": "halls · read\nlog_entries · written\nprices · read\nseats · read and written\nsettings · read\nshow_tag · read and written\nshows · read and written\ntags · read\nticket_sales · read\ntickets · read and written\nusers"
         }
       ],
       "lines": [
@@ -766,395 +658,886 @@
           "from": "php-file:app/Actions/SellTicket.php",
           "to": "php-folder:app/Models",
           "removed": false,
-          "path": "M234.4 406L234.4 426L234.4 442L234.4 497",
+          "path": "M600 432L584 432Q576 432 576 424L576 346",
           "arrow": {
-            "x": 234.4,
-            "y": 504,
+            "x": 576,
+            "y": 339,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 584,
+            "y": 365
+          }
+        },
+        {
+          "from": "php-file:app/helpers.php",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M984 144L990 144Q996 144 996 150L996 318Q996 324 990 324L991 324",
+          "arrow": {
+            "x": 984,
+            "y": 324,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "php-folder:app",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M768 516L768 569",
+          "arrow": {
+            "x": 768,
+            "y": 576,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 776,
+            "y": 550
+          }
+        },
+        {
+          "from": "php-folder:app/Actions",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M768 372L768 346",
+          "arrow": {
+            "x": 768,
+            "y": 339,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M564 276L558 276Q552 276 552 282L552 568Q552 576 560 576L630 576Q636 576 636 582L636 582Q636 588 642 588L641 588",
+          "arrow": {
+            "x": 648,
+            "y": 588,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M768 192L768 166",
+          "arrow": {
+            "x": 768,
+            "y": 159,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Actions",
+          "removed": false,
+          "path": "M564 264L548 264Q540 264 540 272L540 400Q540 408 548 408L557 408",
+          "arrow": {
+            "x": 564,
+            "y": 408,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M780 288L780 302",
+          "arrow": {
+            "x": 780,
+            "y": 309,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M984 228L1000 228Q1008 228 1008 220L1008 212Q1008 204 1016 204L1121 204",
+          "arrow": {
+            "x": 1128,
+            "y": 204,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views/shows",
+          "removed": false,
+          "path": "M972 192L972 176Q972 168 980 168L1132 168Q1140 168 1140 160L1140 152Q1140 144 1148 144L1157 144",
+          "arrow": {
+            "x": 1164,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views/tickets",
+          "removed": false,
+          "path": "M960 192L960 186Q960 180 966 180L1157 180",
+          "arrow": {
+            "x": 1164,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M612 267L612 292Q612 300 604 300L560 300Q552 300 552 308L552 568Q552 576 560 576L630 576Q636 576 636 582L636 582Q636 588 642 588L641 588",
+          "arrow": {
+            "x": 648,
+            "y": 588,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Actions/SellTicket.php",
+          "removed": false,
+          "path": "M948 252L1000 252Q1008 252 1008 260L1008 424Q1008 432 1000 432L955 432",
+          "arrow": {
+            "x": 948,
+            "y": 432,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 970,
+            "y": 364
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M612 237L612 232Q612 228 608 228L584 228Q576 228 576 220L576 166",
+          "arrow": {
+            "x": 576,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 584,
+            "y": 185
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M768 267L768 302",
+          "arrow": {
+            "x": 768,
+            "y": 309,
             "direction": "down"
           }
         },
         {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/Actions/SellTicket.php",
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M234.4 172C234.4 203 298.4 203 298.4 234L298.4 250L298.4 248L298.4 292C298.4 297.5 234.4 297.5 234.4 303",
+          "path": "M936 237L936 232Q936 228 940 228L1134 228Q1140 228 1140 222L1140 223",
           "arrow": {
-            "x": 234.4,
-            "y": 310,
-            "direction": "down"
+            "x": 1140,
+            "y": 216,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1026,
+            "y": 219
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/shows",
+          "removed": false,
+          "path": "M936 267L936 272Q936 276 940 276L1144 276Q1152 276 1152 268L1152 150Q1152 144 1158 144L1157 144",
+          "arrow": {
+            "x": 1164,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/tickets",
+          "removed": false,
+          "path": "M924 267L924 292Q924 300 932 300L1168 300Q1176 300 1176 292L1176 202",
+          "arrow": {
+            "x": 1176,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M564 324L558 324Q552 324 552 330L552 568Q552 576 560 576L630 576Q636 576 636 582L636 582Q636 588 642 588L641 588",
+          "arrow": {
+            "x": 648,
+            "y": 588,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http",
+          "removed": false,
+          "path": "M420 144L426 144Q432 144 432 150L432 220Q432 228 440 228L557 228",
+          "arrow": {
+            "x": 564,
+            "y": 228,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Controllers",
+          "removed": false,
+          "path": "M408 159L408 244Q408 252 416 252L593 252",
+          "arrow": {
+            "x": 600,
+            "y": 252,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 489,
+            "y": 243
           }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
-      "open": "php-folder:app/Http",
-      "width": 874,
-      "height": 696,
-      "rowCount": 6,
+      "open": "php-folder:app/Actions",
+      "width": 1620,
+      "height": 512,
+      "rowCount": 2,
       "frame": {
-        "x": 280.7,
-        "y": 242,
-        "width": 312.4,
-        "height": 192,
-        "heightNow": 192
+        "x": 732,
+        "y": 84,
+        "width": 420,
+        "height": 132,
+        "heightNow": 132
       },
       "head": {
-        "x": 294.7,
-        "y": 256,
-        "width": 178.4,
+        "x": 756,
+        "y": 94,
+        "width": 209,
         "height": 28,
-        "text": "folder Http · 1 inside"
+        "text": "folder Actions · 1 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 244.2,
-          "y": 30,
+          "x": 737.6,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 450.4,
-          "y": 30,
+          "x": 943.8,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Actions",
+          "text": "Actions",
+          "x": 1049.8,
+          "y": 24,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M1098.1 58V84",
+      "boxes": [
+        {
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 540,
+          "height": 96,
+          "look": "frame",
+          "name": "app/Http/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/TicketController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 468,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/TicketController.php",
+          "text": "/tickets/{ticket} +1"
+        },
+        {
+          "part": "php-file:app/Actions/SellTicket.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 768,
+          "y": 129,
+          "width": 348,
+          "height": 54,
+          "look": "small",
+          "name": "SellTicket.php",
+          "text": "reads and writes 2 tables",
+          "aside": "Sells one seat of a show to one person."
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1260,
+          "y": 84,
+          "width": 336,
+          "height": 168,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "3 of 9 used here"
+        },
+        {
+          "part": "php-file:app/Models/Show.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1296,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "Show.php",
+          "text": "table shows"
+        },
+        {
+          "part": "php-file:app/Models/Ticket.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1296,
+          "y": 165,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "Ticket.php",
+          "text": "table tickets"
+        },
+        {
+          "part": "php-file:app/Models/User.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1296,
+          "y": 201,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "User.php",
+          "text": "table users"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1188,
+          "y": 312,
+          "width": 228,
+          "height": 176,
+          "text": "5 of 11 tables\nlog_entries · written\nseats · read and written\nshows\ntickets · written\nusers",
+          "aside": "log_entries · written · through app/Models/Record.php\nseats · read and written\nshows · through app/Models/Show.php\ntickets · written\nusers · through app/Models/User.php"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1116 168L1192 168Q1200 168 1200 176L1200 305",
+          "arrow": {
+            "x": 1200,
+            "y": 312,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M1116 144L1289 144",
+          "arrow": {
+            "x": 1296,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1191,
+            "y": 135
+          }
+        },
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "php-file:app/Models/Ticket.php",
+          "removed": false,
+          "path": "M1116 156L1276 156Q1284 156 1284 164L1284 174Q1284 180 1290 180L1289 180",
+          "arrow": {
+            "x": 1296,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "php-file:app/Models/User.php",
+          "removed": false,
+          "path": "M1104 183L1104 188Q1104 192 1108 192L1276 192Q1284 192 1284 200L1284 210Q1284 216 1290 216L1289 216",
+          "arrow": {
+            "x": 1296,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Actions/SellTicket.php",
+          "removed": false,
+          "path": "M588 192L776 192Q780 192 780 188L780 190",
+          "arrow": {
+            "x": 780,
+            "y": 183,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 669,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:app/Models/Show.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1560 144L1566 144Q1572 144 1572 150L1572 316Q1572 324 1564 324L1423 324",
+          "arrow": {
+            "x": 1416,
+            "y": 324,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1479,
+            "y": 315
+          }
+        },
+        {
+          "from": "php-file:app/Models/Ticket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1560 180L1566 180Q1572 180 1572 186L1572 328Q1572 336 1564 336L1423 336",
+          "arrow": {
+            "x": 1416,
+            "y": 336,
+            "direction": "left"
+          },
+          "word": {
+            "text": "writes",
+            "x": 1472,
+            "y": 353
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1404 252L1404 305",
+          "arrow": {
+            "x": 1404,
+            "y": 312,
+            "direction": "down"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Http",
+      "width": 1656,
+      "height": 912,
+      "rowCount": 2,
+      "frame": {
+        "x": 528,
+        "y": 84,
+        "width": 576,
+        "height": 348,
+        "heightNow": 348
+      },
+      "head": {
+        "x": 552,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "folder Http · 11 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-theatre",
+          "x": 623.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 829.5,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:app/Http",
           "text": "Http",
-          "x": 556.4,
-          "y": 30,
+          "x": 935.5,
+          "y": 24,
           "width": 73.2,
           "height": 34
         }
       ],
-      "contains": "M593 64C593 87 539.9 87 539.9 110L539.9 180C539.9 207 383.9 207 383.9 234L383.9 250L383.9 256",
+      "contains": "M972.1 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 350.9,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "11 URLs, 3 of them under `/report`"
         },
         {
           "part": "php-folder:app/Http/Controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 334.9,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 30,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:app/helpers.php",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 236,
-          "y": 504,
-          "width": 195.8,
-          "height": 54
-        },
-        {
-          "part": "php-folder:app/Actions",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 465.8,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 671.8,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 323.4,
-          "y": 612,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M374.9 406L374.9 426L374.9 442C374.9 469.5 116 469.5 116 497",
-          "arrow": {
-            "x": 116,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "php-file:app/helpers.php",
-          "removed": false,
-          "path": "M405.9 406L405.9 426L405.9 442C405.9 469.5 333.9 469.5 333.9 497",
-          "arrow": {
-            "x": 333.9,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "php-folder:app/Actions",
-          "removed": false,
-          "path": "M436.9 406L436.9 426L436.9 442C436.9 469.5 551.8 469.5 551.8 497",
-          "arrow": {
-            "x": 551.8,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M467.9 406L467.9 426L467.9 442C467.9 469.5 757.8 469.5 757.8 497",
-          "arrow": {
-            "x": 757.8,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M498.9 406L498.9 426L498.9 442C498.9 469 448.8 469 448.8 496L448.8 566C448.8 585.5 436.9 585.5 436.9 605",
-          "arrow": {
-            "x": 436.9,
-            "y": 612,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http/Controllers",
-          "removed": false,
-          "path": "M436.9 172C436.9 203 490.1 203 490.1 234L490.1 250L490.1 248L490.1 292C490.1 297.5 436.9 297.5 436.9 303",
-          "arrow": {
-            "x": 436.9,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Http/Controllers",
-      "width": 1058,
-      "height": 698,
-      "rowCount": 6,
-      "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 998,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 44,
-        "y": 256,
-        "width": 236,
-        "height": 28,
-        "text": "Laravel controllers · 4 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-theatre",
-          "x": 256,
-          "y": 30,
-          "width": 172.2,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 462.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http",
-          "text": "Http",
-          "x": 568.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http/Controllers",
-          "text": "Controllers",
-          "x": 674.2,
-          "y": 30,
-          "width": 127.8,
-          "height": 34
-        }
-      ],
-      "contains": "M738.1 64C738.1 87 426 87 426 110L426 180C426 207 162 207 162 234L162 250L162 256",
-      "boxes": [
-        {
-          "part": "route-file:routes",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 443,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:app/Http/Controllers/Controller.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 564,
+          "y": 132,
+          "width": 504,
+          "height": 276,
+          "look": "frame",
+          "name": "Controllers/"
         },
         {
           "part": "php-file:app/Http/Controllers/AccountController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 177,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "AccountController.php",
+          "text": "/account +1 · reads tickets",
+          "aside": "Shows a person their tickets."
         },
         {
           "part": "php-file:app/Http/Controllers/ShowController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 546,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 237,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "ShowController.php",
+          "text": "/ +6 · reads and writes 8 tables",
+          "aside": "Shows the programme of the theatre."
         },
         {
           "part": "php-file:app/Http/Controllers/TicketController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 784,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 600,
+          "y": 297,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "TicketController.php",
+          "text": "/tickets/{ticket} +1",
+          "aside": "Sells a ticket and takes it back."
         },
         {
-          "part": "database:mysql",
-          "band": "used-by-level",
+          "part": "php-file:app/Http/Controllers/Controller.php",
+          "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 122.1,
-          "y": 506,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:app/helpers.php",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 328.1,
-          "y": 506,
-          "width": 195.8,
-          "height": 54
+          "row": 0,
+          "x": 600,
+          "y": 357,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Controller.php",
+          "text": "3 files extend it"
         },
         {
           "part": "php-folder:app/Models",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 557.9,
-          "y": 506,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1212,
+          "y": 84,
+          "width": 420,
+          "height": 168,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "3 of 9 used here"
+        },
+        {
+          "part": "php-file:app/Models/Seat.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1248,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Seat.php",
+          "text": "table seats"
+        },
+        {
+          "part": "php-file:app/Models/Show.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1248,
+          "y": 165,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Show.php",
+          "text": "table shows"
+        },
+        {
+          "part": "php-file:app/Models/Ticket.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1248,
+          "y": 201,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Ticket.php",
+          "text": "table tickets"
+        },
+        {
+          "part": "php-file:app/helpers.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1212,
+          "y": 273,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "name": "app/helpers.php",
+          "text": "reads settings"
         },
         {
           "part": "php-folder:app/Actions",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 763.9,
-          "y": 506,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 1212,
+          "y": 336,
+          "width": 420,
+          "height": 96,
+          "look": "frame",
+          "name": "app/Actions/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "php-file:app/Actions/SellTicket.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1248,
+          "y": 381,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "SellTicket.php",
+          "text": "reads and writes 2 tables"
         },
         {
           "part": "template-folder:resources/views",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 415.5,
-          "y": 614,
-          "width": 227,
-          "height": 54
+          "row": 0,
+          "x": 1212,
+          "y": 456,
+          "width": 420,
+          "height": 132,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "5 files"
+        },
+        {
+          "part": "template-folder:resources/views/shows",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1248,
+          "y": 501,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "shows/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:resources/views/tickets",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1248,
+          "y": 537,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "tickets/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1068,
+          "y": 648,
+          "width": 240,
+          "height": 240,
+          "text": "10 of 11 tables\nhalls · read\nlog_entries · written\nprices · read\nseats · read and written\nsettings · read\nshow_tag · read and written\nshows · read\ntickets · read and written\n+2 more",
+          "aside": "halls · read\nlog_entries · written · through app/Models/Record.php\nprices · read\nseats · read and written\nsettings · read · through app/helpers.php\nshow_tag · read and written\nshows · read\ntags · read\nticket_sales · read\ntickets · read and written"
         }
       ],
       "lines": [
         {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1260 411L1260 416Q1260 420 1256 420L1196 420Q1188 420 1188 428L1188 641",
+          "arrow": {
+            "x": 1188,
+            "y": 648,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1196,
+            "y": 604
+          }
+        },
+        {
           "from": "php-file:app/Http/Controllers/AccountController.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M371.2 406L371.2 426L371.2 442C371.2 470.5 175.4 470.5 175.4 499",
+          "path": "M1032 216L1120 216Q1128 216 1128 224L1128 641",
           "arrow": {
-            "x": 175.4,
-            "y": 506,
+            "x": 1128,
+            "y": 648,
             "direction": "down"
           }
         },
@@ -1162,87 +1545,318 @@
           "from": "php-file:app/Http/Controllers/AccountController.php",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M448.8 406L448.8 426L448.8 442C448.8 470 539.3 470 539.3 498L539.3 568C539.3 587.5 471.5 587.5 471.5 607",
+          "path": "M1032 204L1132 204Q1140 204 1140 212L1140 484Q1140 492 1148 492L1205 492",
           "arrow": {
-            "x": 471.5,
-            "y": 614,
-            "direction": "down"
+            "x": 1212,
+            "y": 492,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1148,
+            "y": 472
           }
         },
         {
           "from": "php-file:app/Http/Controllers/ShowController.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M589.9 406L589.9 426L589.9 442C589.9 470.5 240.8 470.5 240.8 499",
+          "path": "M1032 276L1038 276Q1044 276 1044 282L1044 652Q1044 660 1052 660L1061 660",
           "arrow": {
-            "x": 240.8,
-            "y": 506,
-            "direction": "down"
+            "x": 1068,
+            "y": 660,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/Models/Seat.php",
+          "removed": false,
+          "path": "M1032 252L1144 252Q1152 252 1152 244L1152 152Q1152 144 1160 144L1241 144",
+          "arrow": {
+            "x": 1248,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1160,
+            "y": 160
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M1032 264L1156 264Q1164 264 1164 256L1164 188Q1164 180 1172 180L1241 180",
+          "arrow": {
+            "x": 1248,
+            "y": 180,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:app/Http/Controllers/ShowController.php",
           "to": "php-file:app/helpers.php",
           "removed": false,
-          "path": "M628.6 406L628.6 426L628.6 442C628.6 470.5 426 470.5 426 499",
+          "path": "M1032 276L1194 276Q1200 276 1200 282L1200 282Q1200 288 1206 288L1205 288",
           "arrow": {
-            "x": 426,
-            "y": 506,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-file:app/Http/Controllers/ShowController.php",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M667.4 406L667.4 426L667.4 442C667.4 470.5 611.2 470.5 611.2 499",
-          "arrow": {
-            "x": 611.2,
-            "y": 506,
-            "direction": "down"
+            "x": 1212,
+            "y": 288,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1095,
+            "y": 293
           }
         },
         {
           "from": "php-file:app/Http/Controllers/ShowController.php",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M706.1 406L706.1 426L706.1 442C706.1 470 542.5 470 542.5 498L542.5 568C542.5 587.5 529 587.5 529 607",
+          "path": "M600 276L594 276Q588 276 588 282L588 496Q588 504 596 504L1205 504",
           "arrow": {
-            "x": 529,
-            "y": 614,
-            "direction": "down"
+            "x": 1212,
+            "y": 504,
+            "direction": "right"
           }
         },
         {
-          "from": "php-file:app/Http/Controllers/TicketController.php",
-          "to": "php-folder:app/Actions",
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "template-folder:resources/views/shows",
           "removed": false,
-          "path": "M834.3 406L834.3 426L834.3 442C834.3 470.5 849.9 470.5 849.9 499",
+          "path": "M600 264L584 264Q576 264 576 272L576 508Q576 516 584 516L1241 516",
           "arrow": {
-            "x": 849.9,
-            "y": 506,
-            "direction": "down"
+            "x": 1248,
+            "y": 516,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:app/Http/Controllers/TicketController.php",
-          "to": "php-folder:app/Models",
+          "to": "database:mysql",
           "removed": false,
-          "path": "M886 406L886 426L886 442C886 470.5 676.6 470.5 676.6 499",
+          "path": "M1032 336L1072 336Q1080 336 1080 344L1080 641",
           "arrow": {
-            "x": 676.6,
-            "y": 506,
+            "x": 1080,
+            "y": 648,
             "direction": "down"
           }
         },
         {
           "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Actions/SellTicket.php",
+          "removed": false,
+          "path": "M1032 324L1144 324Q1152 324 1152 332L1152 388Q1152 396 1160 396L1241 396",
+          "arrow": {
+            "x": 1248,
+            "y": 396,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1143,
+            "y": 413
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M1032 312L1156 312Q1164 312 1164 304L1164 188Q1164 180 1172 180L1241 180",
+          "arrow": {
+            "x": 1248,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Models/Ticket.php",
+          "removed": false,
+          "path": "M600 336L560 336Q552 336 552 344L552 448Q552 456 560 456L1168 456Q1176 456 1176 448L1176 224Q1176 216 1184 216L1241 216",
+          "arrow": {
+            "x": 1248,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "template-folder:resources/views/tickets",
+          "removed": false,
+          "path": "M600 324L512 324Q504 324 504 332L504 544Q504 552 512 552L1241 552",
+          "arrow": {
+            "x": 1248,
+            "y": 552,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Models/Show.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1596 180L1648 180Q1656 180 1656 188L1656 652Q1656 660 1648 660L1315 660",
+          "arrow": {
+            "x": 1308,
+            "y": 660,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1618,
+            "y": 448
+          }
+        },
+        {
+          "from": "php-file:app/Models/Ticket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1260 231L1260 236Q1260 240 1256 240L1196 240Q1188 240 1188 248L1188 641",
+          "arrow": {
+            "x": 1188,
+            "y": 648,
+            "direction": "down"
+          },
+          "word": {
+            "text": "writes",
+            "x": 1196,
+            "y": 448
+          }
+        },
+        {
+          "from": "php-file:app/helpers.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1224 303L1224 308Q1224 312 1220 312L1196 312Q1188 312 1188 320L1188 641",
+          "arrow": {
+            "x": 1188,
+            "y": 648,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1200,
+            "y": 329
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1056 408L1056 654Q1056 660 1062 660L1061 660",
+          "arrow": {
+            "x": 1068,
+            "y": 660,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Actions/SellTicket.php",
+          "removed": false,
+          "path": "M1068 396L1241 396",
+          "arrow": {
+            "x": 1248,
+            "y": 396,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Models/Seat.php",
+          "removed": false,
+          "path": "M1068 168L1132 168Q1140 168 1140 160L1140 152Q1140 144 1148 144L1241 144",
+          "arrow": {
+            "x": 1248,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M1068 180L1241 180",
+          "arrow": {
+            "x": 1248,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Models/Ticket.php",
+          "removed": false,
+          "path": "M1068 192L1168 192Q1176 192 1176 200L1176 208Q1176 216 1184 216L1241 216",
+          "arrow": {
+            "x": 1248,
+            "y": 216,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M1068 276L1194 276Q1200 276 1200 282L1200 282Q1200 288 1206 288L1205 288",
+          "arrow": {
+            "x": 1212,
+            "y": 288,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
           "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M937.7 406L937.7 426L937.7 442C937.7 470 746.9 470 746.9 498L746.9 568C746.9 587.5 586.5 587.5 586.5 607",
+          "path": "M1068 384L1108 384Q1116 384 1116 392L1116 484Q1116 492 1124 492L1205 492",
           "arrow": {
-            "x": 586.5,
-            "y": 614,
+            "x": 1212,
+            "y": 492,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/shows",
+          "removed": false,
+          "path": "M1032 408L1032 508Q1032 516 1040 516L1241 516",
+          "arrow": {
+            "x": 1248,
+            "y": 516,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/tickets",
+          "removed": false,
+          "path": "M1020 408L1020 532Q1020 540 1028 540L1230 540Q1236 540 1236 546L1236 546Q1236 552 1242 552L1241 552",
+          "arrow": {
+            "x": 1248,
+            "y": 552,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1212 132L1136 132Q1128 132 1128 140L1128 641",
+          "arrow": {
+            "x": 1128,
+            "y": 648,
             "direction": "down"
           }
         },
@@ -1250,53 +1864,664 @@
           "from": "route-file:routes",
           "to": "php-file:app/Http/Controllers/AccountController.php",
           "removed": false,
-          "path": "M485.4 172C485.4 203 444.5 203 444.5 234L444.5 250L444.5 248L444.5 292C444.5 297.5 410 297.5 410 303",
+          "path": "M408 159L408 184Q408 192 416 192L593 192",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 600,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 489,
+            "y": 183
           }
         },
         {
           "from": "route-file:routes",
           "to": "php-file:app/Http/Controllers/ShowController.php",
           "removed": false,
-          "path": "M529 172C529 203 613.5 203 613.5 234L613.5 250L613.5 248L613.5 292C613.5 297.5 648 297.5 648 303",
+          "path": "M396 159L396 244Q396 252 404 252L593 252",
           "arrow": {
-            "x": 648,
-            "y": 310,
-            "direction": "down"
+            "x": 600,
+            "y": 252,
+            "direction": "right"
           }
         },
         {
           "from": "route-file:routes",
           "to": "php-file:app/Http/Controllers/TicketController.php",
           "removed": false,
-          "path": "M572.6 172C572.6 203 782.5 203 782.5 234L782.5 250L782.5 248L782.5 292C782.5 297.5 886 297.5 886 303",
+          "path": "M384 159L384 304Q384 312 392 312L593 312",
           "arrow": {
-            "x": 886,
-            "y": 310,
+            "x": 600,
+            "y": 312,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Controllers",
+          "removed": false,
+          "path": "M420 144L426 144Q432 144 432 150L432 160Q432 168 440 168L557 168",
+          "arrow": {
+            "x": 564,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Http/Controllers",
+      "width": 1584,
+      "height": 912,
+      "rowCount": 2,
+      "frame": {
+        "x": 528,
+        "y": 84,
+        "width": 504,
+        "height": 288,
+        "heightNow": 288
+      },
+      "head": {
+        "x": 552,
+        "y": 94,
+        "width": 320,
+        "height": 28,
+        "text": "Laravel controllers · 11 URLs · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-theatre",
+          "x": 507,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 713.2,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 819.2,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Controllers",
+          "text": "Controllers",
+          "x": 925.2,
+          "y": 24,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M989.1 58V84",
+      "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "11 URLs, 3 of them under `/report`"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/AccountController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 129,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "AccountController.php",
+          "text": "/account +1 · reads tickets",
+          "aside": "Shows a person their tickets."
+        },
+        {
+          "part": "php-file:app/Http/Controllers/ShowController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 189,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "ShowController.php",
+          "text": "/ +6 · reads and writes 8 tables",
+          "aside": "Shows the programme of the theatre."
+        },
+        {
+          "part": "php-file:app/Http/Controllers/TicketController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 249,
+          "width": 432,
+          "height": 54,
+          "look": "small",
+          "name": "TicketController.php",
+          "text": "/tickets/{ticket} +1",
+          "aside": "Sells a ticket and takes it back."
+        },
+        {
+          "part": "php-file:app/Http/Controllers/Controller.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 564,
+          "y": 309,
+          "width": 432,
+          "height": 30,
+          "look": "small",
+          "name": "Controller.php",
+          "text": "3 files extend it"
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 84,
+          "width": 420,
+          "height": 168,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "3 of 9 used here"
+        },
+        {
+          "part": "php-file:app/Models/Seat.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 129,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Seat.php",
+          "text": "table seats"
+        },
+        {
+          "part": "php-file:app/Models/Show.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 165,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Show.php",
+          "text": "table shows"
+        },
+        {
+          "part": "php-file:app/Models/Ticket.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 201,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "Ticket.php",
+          "text": "table tickets"
+        },
+        {
+          "part": "php-file:app/helpers.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 273,
+          "width": 420,
+          "height": 30,
+          "look": "small",
+          "name": "app/helpers.php",
+          "text": "reads settings"
+        },
+        {
+          "part": "php-folder:app/Actions",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 336,
+          "width": 420,
+          "height": 96,
+          "look": "frame",
+          "name": "app/Actions/",
+          "text": "1 of 1 used here"
+        },
+        {
+          "part": "php-file:app/Actions/SellTicket.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 381,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "SellTicket.php",
+          "text": "reads and writes 2 tables"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1140,
+          "y": 456,
+          "width": 420,
+          "height": 132,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "5 files"
+        },
+        {
+          "part": "template-folder:resources/views/shows",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 501,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "shows/",
+          "text": "2 files"
+        },
+        {
+          "part": "template-folder:resources/views/tickets",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1176,
+          "y": 537,
+          "width": 348,
+          "height": 30,
+          "look": "small",
+          "name": "tickets/",
+          "text": "1 file"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 1008,
+          "y": 648,
+          "width": 240,
+          "height": 240,
+          "text": "10 of 11 tables\nhalls · read\nlog_entries · written\nprices · read\nseats · read and written\nsettings · read\nshow_tag · read and written\nshows · read\ntickets · read and written\n+2 more",
+          "aside": "halls · read\nlog_entries · written · through app/Models/Record.php\nprices · read\nseats · read and written\nsettings · read · through app/helpers.php\nshow_tag · read and written\nshows · read\ntags · read\nticket_sales · read\ntickets · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1188 411L1188 416Q1188 420 1184 420L1124 420Q1116 420 1116 428L1116 641",
+          "arrow": {
+            "x": 1116,
+            "y": 648,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1124,
+            "y": 604
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/AccountController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M996 168L1048 168Q1056 168 1056 176L1056 641",
+          "arrow": {
+            "x": 1056,
+            "y": 648,
             "direction": "down"
           }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/AccountController.php",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M996 156L1060 156Q1068 156 1068 164L1068 484Q1068 492 1076 492L1133 492",
+          "arrow": {
+            "x": 1140,
+            "y": 492,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1038,
+            "y": 147
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M996 228L1012 228Q1020 228 1020 236L1020 641",
+          "arrow": {
+            "x": 1020,
+            "y": 648,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/Models/Seat.php",
+          "removed": false,
+          "path": "M996 204L1156 204Q1164 204 1164 196L1164 150Q1164 144 1170 144L1169 144",
+          "arrow": {
+            "x": 1176,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1083,
+            "y": 195
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M996 216L1072 216Q1080 216 1080 208L1080 188Q1080 180 1088 180L1169 180",
+          "arrow": {
+            "x": 1176,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/helpers.php",
+          "removed": false,
+          "path": "M564 228L558 228Q552 228 552 234L552 340Q552 348 560 348L1072 348Q1080 348 1080 340L1080 296Q1080 288 1088 288L1133 288",
+          "arrow": {
+            "x": 1140,
+            "y": 288,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 801,
+            "y": 365
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M564 216L512 216Q504 216 504 224L504 496Q504 504 512 504L1133 504",
+          "arrow": {
+            "x": 1140,
+            "y": 504,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "template-folder:resources/views/shows",
+          "removed": false,
+          "path": "M996 228L1002 228Q1008 228 1008 234L1008 508Q1008 516 1016 516L1169 516",
+          "arrow": {
+            "x": 1176,
+            "y": 516,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M996 288L1012 288Q1020 288 1020 296L1020 641",
+          "arrow": {
+            "x": 1020,
+            "y": 648,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 893,
+            "y": 532
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Actions/SellTicket.php",
+          "removed": false,
+          "path": "M996 276L1084 276Q1092 276 1092 284L1092 388Q1092 396 1100 396L1169 396",
+          "arrow": {
+            "x": 1176,
+            "y": 396,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1023,
+            "y": 293
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M996 264L1072 264Q1080 264 1080 256L1080 188Q1080 180 1088 180L1169 180",
+          "arrow": {
+            "x": 1176,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Models/Ticket.php",
+          "removed": false,
+          "path": "M564 288L548 288Q540 288 540 296L540 400Q540 408 548 408L1108 408Q1116 408 1116 400L1116 224Q1116 216 1124 216L1169 216",
+          "arrow": {
+            "x": 1176,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "template-folder:resources/views/tickets",
+          "removed": false,
+          "path": "M564 276L500 276Q492 276 492 284L492 544Q492 552 500 552L1169 552",
+          "arrow": {
+            "x": 1176,
+            "y": 552,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Models/Show.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1524 180L1576 180Q1584 180 1584 188L1584 652Q1584 660 1576 660L1255 660",
+          "arrow": {
+            "x": 1248,
+            "y": 660,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1401,
+            "y": 651
+          }
+        },
+        {
+          "from": "php-file:app/Models/Ticket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1524 216L1576 216Q1584 216 1584 224L1584 664Q1584 672 1576 672L1255 672",
+          "arrow": {
+            "x": 1248,
+            "y": 672,
+            "direction": "left"
+          },
+          "word": {
+            "text": "writes",
+            "x": 1531,
+            "y": 448
+          }
+        },
+        {
+          "from": "php-file:app/helpers.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1560 288L1576 288Q1584 288 1584 296L1584 676Q1584 684 1576 684L1255 684",
+          "arrow": {
+            "x": 1248,
+            "y": 684,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1398,
+            "y": 701
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1140 168L1064 168Q1056 168 1056 176L1056 641",
+          "arrow": {
+            "x": 1056,
+            "y": 648,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/AccountController.php",
+          "removed": false,
+          "path": "M420 144L557 144",
+          "arrow": {
+            "x": 564,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 477,
+            "y": 135
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/ShowController.php",
+          "removed": false,
+          "path": "M408 159L408 196Q408 204 416 204L557 204",
+          "arrow": {
+            "x": 564,
+            "y": 204,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/TicketController.php",
+          "removed": false,
+          "path": "M396 159L396 256Q396 264 404 264L557 264",
+          "arrow": {
+            "x": 564,
+            "y": 264,
+            "direction": "right"
+          }
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
       "open": "php-folder:app/Models",
-      "width": 1296,
-      "height": 888,
-      "rowCount": 7,
+      "width": 1224,
+      "height": 956,
+      "rowCount": 2,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 1236,
-        "height": 492,
-        "heightNow": 492
+        "x": 792,
+        "y": 84,
+        "width": 408,
+        "height": 564,
+        "heightNow": 564
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 207.2,
+        "x": 816,
+        "y": 94,
+        "width": 217,
         "height": 28,
         "text": "Eloquent models · 9 inside"
       },
@@ -1304,446 +2529,636 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 447.5,
-          "y": 30,
+          "x": 795.5,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 653.7,
-          "y": 30,
+          "x": 1001.7,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:app/Models",
           "text": "Models",
-          "x": 759.7,
-          "y": 30,
+          "x": 1107.7,
+          "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M804.1 64C804.1 87 556.9 87 556.9 110L556.9 180C556.9 207 147.6 207 147.6 234L147.6 250L147.6 256",
+      "contains": "M1152.1 58V84",
       "boxes": [
         {
           "part": "php-file:app/helpers.php",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 344.1,
-          "y": 118,
-          "width": 195.8,
-          "height": 54
-        },
-        {
-          "part": "php-folder:app/Http",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 573.9,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 600,
+          "height": 30,
+          "look": "small",
+          "name": "app/helpers.php",
+          "text": "reads settings"
         },
         {
           "part": "php-folder:app/Actions",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 779.9,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 192,
+          "width": 600,
+          "height": 96,
+          "look": "frame",
+          "name": "app/Actions/",
+          "text": "1 of 1 use it"
         },
         {
-          "part": "php-file:app/Models/Setting.php",
-          "band": "code",
+          "part": "php-file:app/Actions/SellTicket.php",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 427,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 237,
+          "width": 528,
+          "height": 30,
+          "look": "small",
+          "name": "SellTicket.php",
+          "text": "reads and writes 2 tables"
         },
         {
-          "part": "php-file:app/Models/User.php",
-          "band": "code",
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 665,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 84,
+          "y": 312,
+          "width": 600,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Http/",
+          "text": "2 of 4 use it"
         },
         {
-          "part": "php-file:app/Models/Ticket.php",
-          "band": "code",
+          "part": "php-file:app/Http/Controllers/ShowController.php",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 427,
-          "y": 460,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 357,
+          "width": 528,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/ShowController.php",
+          "text": "/ +6 · reads and writes 8 tables"
         },
         {
-          "part": "php-file:app/Models/Show.php",
-          "band": "code",
+          "part": "php-file:app/Http/Controllers/TicketController.php",
+          "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 665,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-file:app/Models/Record.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 70,
-          "y": 610,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-file:app/Models/Seat.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 308,
-          "y": 610,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 393,
+          "width": 528,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/TicketController.php",
+          "text": "/tickets/{ticket} +1"
         },
         {
           "part": "php-file:app/Models/LogEntry.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 546,
-          "y": 610,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 828,
+          "y": 129,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "LogEntry.php",
+          "text": "table log_entries"
+        },
+        {
+          "part": "php-file:app/Models/Record.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 828,
+          "y": 189,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "Record.php",
+          "text": "writes log_entries",
+          "aside": "What each thing of the theatre has: a history."
+        },
+        {
+          "part": "php-file:app/Models/Seat.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 828,
+          "y": 249,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Seat.php",
+          "text": "table seats"
         },
         {
           "part": "php-file:app/Models/Stage.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 784,
-          "y": 610,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 828,
+          "y": 309,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Stage.php",
+          "text": "table halls"
+        },
+        {
+          "part": "php-file:app/Models/Setting.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 828,
+          "y": 345,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Setting.php",
+          "text": "table settings"
+        },
+        {
+          "part": "php-file:app/Models/Show.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 828,
+          "y": 381,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "Show.php",
+          "text": "writes shows",
+          "aside": "One show of the programme."
         },
         {
           "part": "php-file:app/Models/Tag.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 5,
-          "x": 1022,
-          "y": 610,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 828,
+          "y": 465,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "Tag.php",
+          "text": "table tags"
+        },
+        {
+          "part": "php-file:app/Models/Ticket.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 828,
+          "y": 501,
+          "width": 336,
+          "height": 54,
+          "look": "small",
+          "name": "Ticket.php",
+          "text": "writes tickets",
+          "aside": "One seat that a person paid for."
+        },
+        {
+          "part": "php-file:app/Models/User.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 828,
+          "y": 585,
+          "width": 336,
+          "height": 30,
+          "look": "small",
+          "name": "User.php",
+          "text": "table users"
         },
         {
           "part": "database:mysql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 6,
-          "x": 562,
-          "y": 804,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 888,
+          "y": 708,
+          "width": 204,
+          "height": 224,
+          "text": "8 of 11 tables\nhalls\nlog_entries · written\nseats\nsettings\nshows · written\ntags\ntickets · written\nusers"
         }
       ],
       "lines": [
         {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M648 252L700 252Q708 252 708 260L708 388Q708 396 716 396L821 396",
+          "arrow": {
+            "x": 828,
+            "y": 396,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 670,
+            "y": 304
+          }
+        },
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "php-file:app/Models/Ticket.php",
+          "removed": false,
+          "path": "M636 237L636 232Q636 228 640 228L760 228Q768 228 768 236L768 508Q768 516 776 516L821 516",
+          "arrow": {
+            "x": 828,
+            "y": 516,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Actions/SellTicket.php",
+          "to": "php-file:app/Models/User.php",
+          "removed": false,
+          "path": "M636 267L636 272Q636 276 640 276L748 276Q756 276 756 284L756 592Q756 600 764 600L821 600",
+          "arrow": {
+            "x": 828,
+            "y": 600,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/Models/Seat.php",
+          "removed": false,
+          "path": "M648 372L736 372Q744 372 744 364L744 272Q744 264 752 264L821 264",
+          "arrow": {
+            "x": 828,
+            "y": 264,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M636 357L636 352Q636 348 640 348L652 348Q660 348 660 356L660 388Q660 396 668 396L821 396",
+          "arrow": {
+            "x": 828,
+            "y": 396,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Models/Show.php",
+          "removed": false,
+          "path": "M648 408L821 408",
+          "arrow": {
+            "x": 828,
+            "y": 408,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "php-file:app/Models/Ticket.php",
+          "removed": false,
+          "path": "M636 423L636 520Q636 528 644 528L821 528",
+          "arrow": {
+            "x": 828,
+            "y": 528,
+            "direction": "right"
+          }
+        },
+        {
           "from": "php-file:app/Models/LogEntry.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M648 706L648 726L648 742L648 797",
+          "path": "M1164 144L1204 144Q1212 144 1212 152L1212 712Q1212 720 1204 720L1099 720",
           "arrow": {
-            "x": 648,
-            "y": 804,
-            "direction": "down"
-          }
+            "x": 1092,
+            "y": 720,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "php-file:app/Models/Record.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M172 706L172 726L172 742C172 769.5 592 769.5 592 797",
+          "path": "M1164 228L1170 228Q1176 228 1176 234L1176 712Q1176 720 1168 720L1099 720",
           "arrow": {
-            "x": 592,
-            "y": 804,
-            "direction": "down"
+            "x": 1092,
+            "y": 720,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:app/Models/Record.php",
           "to": "php-file:app/Models/LogEntry.php",
           "removed": false,
-          "path": "M172 610C172 584 648 577 648 603",
+          "path": "M996 189L996 166",
           "arrow": {
-            "x": 648,
-            "y": 610,
-            "direction": "down"
+            "x": 996,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 178
           }
         },
         {
           "from": "php-file:app/Models/Seat.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M410 706L410 726L410 742C410 769.5 610.7 769.5 610.7 797",
+          "path": "M1164 264L1170 264Q1176 264 1176 270L1176 712Q1176 720 1168 720L1099 720",
           "arrow": {
-            "x": 610.7,
-            "y": 804,
-            "direction": "down"
-          }
+            "x": 1092,
+            "y": 720,
+            "direction": "left"
+          },
+          "quiet": true
         },
         {
           "from": "php-file:app/Models/Seat.php",
           "to": "php-file:app/Models/Stage.php",
           "removed": false,
-          "path": "M461.7 610C461.7 584 847.2 577 847.2 603",
+          "path": "M996 279L996 302",
           "arrow": {
-            "x": 847.2,
-            "y": 610,
+            "x": 996,
+            "y": 309,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 298
           }
         },
         {
           "from": "php-file:app/Models/Setting.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M529 406C529 429 646.4 429 646.4 452L646.4 564C646.4 583 529 583 529 602L529 714L529 726L529 742C529 769.5 629.3 769.5 629.3 797",
+          "path": "M1164 360L1170 360Q1176 360 1176 366L1176 712Q1176 720 1168 720L1099 720",
           "arrow": {
-            "x": 629.3,
-            "y": 804,
-            "direction": "down"
+            "x": 1092,
+            "y": 720,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Models/Show.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M1164 420L1216 420Q1224 420 1224 428L1224 724Q1224 732 1216 732L1099 732",
+          "arrow": {
+            "x": 1092,
+            "y": 732,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:app/Models/Show.php",
           "to": "php-file:app/Models/Record.php",
           "removed": false,
-          "path": "M708.9 556C708.9 579.5 223.7 579.5 223.7 603",
+          "path": "M1164 396L1180 396Q1188 396 1188 388L1188 224Q1188 216 1180 216L1171 216",
           "arrow": {
-            "x": 223.7,
-            "y": 610,
-            "direction": "down"
+            "x": 1164,
+            "y": 216,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1167,
+            "y": 207
           }
         },
         {
           "from": "php-file:app/Models/Show.php",
           "to": "php-file:app/Models/Seat.php",
           "removed": false,
-          "path": "M747.6 556C747.6 579.5 410 579.5 410 603",
+          "path": "M828 420L812 420Q804 420 804 412L804 272Q804 264 812 264L821 264",
           "arrow": {
-            "x": 410,
-            "y": 610,
-            "direction": "down"
+            "x": 828,
+            "y": 264,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 795,
+            "y": 437
           }
         },
         {
           "from": "php-file:app/Models/Show.php",
           "to": "php-file:app/Models/Stage.php",
           "removed": false,
-          "path": "M786.4 556C786.4 579.5 924.8 579.5 924.8 603",
+          "path": "M1164 408L1216 408Q1224 408 1224 400L1224 332Q1224 324 1216 324L1171 324",
           "arrow": {
-            "x": 924.8,
-            "y": 610,
-            "direction": "down"
+            "x": 1164,
+            "y": 324,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:app/Models/Show.php",
           "to": "php-file:app/Models/Tag.php",
           "removed": false,
-          "path": "M825.1 556C825.1 579.5 1124 579.5 1124 603",
+          "path": "M996 435L996 458",
           "arrow": {
-            "x": 1124,
-            "y": 610,
+            "x": 996,
+            "y": 465,
             "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 454
           }
         },
         {
           "from": "php-file:app/Models/Stage.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M886 706L886 726L886 742C886 769.5 685.3 769.5 685.3 797",
+          "path": "M828 324L788 324Q780 324 780 332L780 712Q780 720 788 720L881 720",
           "arrow": {
-            "x": 685.3,
-            "y": 804,
-            "direction": "down"
-          }
+            "x": 888,
+            "y": 720,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "php-file:app/Models/Tag.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M1124 706L1124 726L1124 742C1124 769.5 704 769.5 704 797",
+          "path": "M828 480L822 480Q816 480 816 486L816 712Q816 720 824 720L881 720",
           "arrow": {
-            "x": 704,
-            "y": 804,
-            "direction": "down"
+            "x": 888,
+            "y": 720,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Models/Ticket.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M828 540L822 540Q816 540 816 546L816 712Q816 720 824 720L881 720",
+          "arrow": {
+            "x": 888,
+            "y": 720,
+            "direction": "right"
           }
         },
         {
           "from": "php-file:app/Models/Ticket.php",
           "to": "php-file:app/Models/Record.php",
           "removed": false,
-          "path": "M529 556C529 579.5 120.3 579.5 120.3 603",
+          "path": "M1164 516L1180 516Q1188 516 1188 508L1188 224Q1188 216 1180 216L1171 216",
           "arrow": {
-            "x": 120.3,
-            "y": 610,
-            "direction": "down"
+            "x": 1164,
+            "y": 216,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:app/Models/Ticket.php",
           "to": "php-file:app/Models/Show.php",
           "removed": false,
-          "path": "M631 508L658 508",
+          "path": "M840 555L840 560Q840 564 836 564L812 564Q804 564 804 556L804 464Q804 456 812 456L832 456Q840 456 840 448L840 442",
           "arrow": {
-            "x": 665,
-            "y": 508,
-            "direction": "right"
+            "x": 840,
+            "y": 435,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 848,
+            "y": 449
           }
         },
         {
           "from": "php-file:app/Models/User.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M805.8 406C805.8 429 649.6 429 649.6 452L649.6 564C649.6 583 767 583 767 602L767 714L767 726L767 742C767 769.5 666.7 769.5 666.7 797",
+          "path": "M984 615L984 701",
           "arrow": {
-            "x": 666.7,
-            "y": 804,
+            "x": 984,
+            "y": 708,
             "direction": "down"
-          }
+          },
+          "quiet": true
         },
         {
           "from": "php-file:app/Models/User.php",
           "to": "php-file:app/Models/Ticket.php",
           "removed": false,
-          "path": "M728.2 406C728.2 429.5 580.7 429.5 580.7 453",
+          "path": "M996 585L996 562",
           "arrow": {
-            "x": 580.7,
-            "y": 460,
-            "direction": "down"
+            "x": 996,
+            "y": 555,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1004,
+            "y": 574
           }
         },
         {
           "from": "php-file:app/helpers.php",
           "to": "php-file:app/Models/Setting.php",
           "removed": false,
-          "path": "M442 172C442 203 503.8 203 503.8 234L503.8 250L503.8 248L503.8 292C503.8 297.5 529 297.5 529 303",
+          "path": "M684 144L808 144Q816 144 816 152L816 354Q816 360 822 360L821 360",
           "arrow": {
-            "x": 529,
-            "y": 310,
-            "direction": "down"
+            "x": 828,
+            "y": 360,
+            "direction": "right"
           }
         },
         {
-          "from": "php-folder:app/Actions",
-          "to": "php-file:app/Models/Show.php",
+          "from": "php-folder:app/Models",
+          "to": "database:mysql",
           "removed": false,
-          "path": "M909.5 172C909.5 203 832.2 203 832.2 234L832.2 250L832.2 248L832.2 292C832.2 297 886 297 886 302L886 414C886 433.5 805.8 433.5 805.8 453",
+          "path": "M996 648L996 701",
           "arrow": {
-            "x": 805.8,
-            "y": 460,
+            "x": 996,
+            "y": 708,
             "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Actions",
-          "to": "php-file:app/Models/Ticket.php",
-          "removed": false,
-          "path": "M822.3 172C822.3 203 751.3 203 751.3 234L751.3 250L751.3 248L751.3 292C751.3 297 649.6 297 649.6 302L649.6 414C649.6 433.5 529 433.5 529 453",
-          "arrow": {
-            "x": 529,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Actions",
-          "to": "php-file:app/Models/User.php",
-          "removed": false,
-          "path": "M865.9 172C865.9 203 795.7 203 795.7 234L795.7 250L795.7 248L795.7 292C795.7 297.5 767 297.5 767 303",
-          "arrow": {
-            "x": 767,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/Models/Seat.php",
-          "removed": false,
-          "path": "M616.3 172C616.3 203 604 203 604 234L604 250L604 248L604 292C604 297 643.2 297 643.2 302L643.2 414C643.2 433 410 433 410 452L410 564C410 583.5 358.3 583.5 358.3 603",
-          "arrow": {
-            "x": 358.3,
-            "y": 610,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/Models/Show.php",
-          "removed": false,
-          "path": "M703.5 172C703.5 203 696.3 203 696.3 234L696.3 250L696.3 248L696.3 292C696.3 297 652.8 297 652.8 302L652.8 414C652.8 433.5 728.2 433.5 728.2 453",
-          "arrow": {
-            "x": 728.2,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-file:app/Models/Ticket.php",
-          "removed": false,
-          "path": "M659.9 172C659.9 203 615.4 203 615.4 234L615.4 250L615.4 248L615.4 292C615.4 297 646.4 297 646.4 302L646.4 414C646.4 433.5 477.3 433.5 477.3 453",
-          "arrow": {
-            "x": 477.3,
-            "y": 460,
-            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1004,
+            "y": 682
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "template-folder:resources/views",
-      "width": 582,
-      "height": 436,
-      "rowCount": 4,
+      "width": 1125,
+      "height": 324,
+      "rowCount": 1,
       "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 768,
+        "y": 84,
+        "width": 324,
+        "height": 144,
+        "heightNow": 144
       },
       "head": {
-        "x": 44,
-        "y": 256,
-        "width": 279.2,
+        "x": 792,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "templates resources/views · 2 inside"
       },
@@ -1751,80 +3166,184 @@
         {
           "name": null,
           "text": "php-laravel-theatre",
-          "x": 108.4,
-          "y": 30,
+          "x": 747.4,
+          "y": 24,
           "width": 172.2,
           "height": 34
         },
         {
           "name": "template-folder:resources/views",
           "text": "resources/views",
-          "x": 314.6,
-          "y": 30,
+          "x": 953.6,
+          "y": 24,
           "width": 159,
           "height": 34
         }
       ],
-      "contains": "M394.1 64L394 110L394 180C394 207 183.6 207 183.6 234L183.6 250L183.6 256",
+      "contains": "M1033.1 58V84",
       "boxes": [
         {
           "part": "php-folder:app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 576,
+          "height": 168,
+          "look": "frame",
+          "name": "app/",
+          "text": "3 of 15 use it"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/AccountController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Controllers/AccountController.php",
+          "text": "/account +1"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/ShowController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Controllers/ShowController.php",
+          "text": "/ +6"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/TicketController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Controllers/TicketController.php",
+          "text": "/tickets/{ticket} +1"
         },
         {
           "part": "template-folder:resources/views/shows",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "shows/",
+          "text": "2 files"
         },
         {
           "part": "template-folder:resources/views/tickets",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 804,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tickets/",
+          "text": "1 file"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:app",
+          "from": "php-file:app/Http/Controllers/AccountController.php",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M624 192L761 192",
+          "arrow": {
+            "x": 768,
+            "y": 192,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
+          "to": "template-folder:resources/views",
+          "removed": false,
+          "path": "M120 228L114 228Q108 228 108 222L108 176Q108 168 116 168L761 168",
+          "arrow": {
+            "x": 768,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Http/Controllers/ShowController.php",
           "to": "template-folder:resources/views/shows",
           "removed": false,
-          "path": "M258.3 172C258.3 203 340.2 203 340.2 234L340.2 250L340.2 248L340.2 292C340.2 297.5 172 297.5 172 303",
+          "path": "M624 228L676 228Q684 228 684 220L684 152Q684 144 692 144L797 144",
           "arrow": {
-            "x": 172,
-            "y": 310,
-            "direction": "down"
+            "x": 804,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 726,
+            "y": 135
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/TicketController.php",
+          "to": "template-folder:resources/views/tickets",
+          "removed": false,
+          "path": "M624 264L808 264Q816 264 816 256L816 202",
+          "arrow": {
+            "x": 816,
+            "y": 195,
+            "direction": "up"
           }
         },
         {
           "from": "php-folder:app",
-          "to": "template-folder:resources/views/tickets",
+          "to": "template-folder:resources/views",
           "removed": false,
-          "path": "M323.7 172C323.7 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M660 216L761 216",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 768,
+            "y": 216,
+            "direction": "right"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

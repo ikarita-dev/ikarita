@@ -10,6 +10,9 @@ use super::{Data, Here, Of, Own, Tables};
 use crate::cake;
 use crate::parse::{Ask, Named, PhpFile};
 
+/// The attribute of a model with the name of its table.
+const TABLE: &str = "Illuminate\\Database\\Eloquent\\Attributes\\Table";
+
 impl<'c> Tables<'c> {
     pub(super) fn of_file(&self, path: &str, file: &'c PhpFile) -> Own<'c> {
         let context = self.context;
@@ -47,7 +50,7 @@ impl<'c> Tables<'c> {
         let is_abstract = file.decls.first().is_some_and(|decl| decl.is_abstract);
         own.model
             && !self.parents.contains(own.path())
-            && (!is_abstract || file.inside.table.is_some())
+            && (!is_abstract || fixed_table(file).is_some())
             && (!self.cake || short(&own.name).ends_with("Table"))
     }
 
@@ -88,7 +91,7 @@ impl<'c> Tables<'c> {
             let mut members = file.inside.members.iter();
             let start = members.find(|member| member.name == "initialize");
             let mut asks = start.into_iter().flat_map(|member| &member.asks);
-            file.inside.table.clone().or_else(|| asks.find_map(of))
+            fixed_table(file).or_else(|| asks.find_map(of))
         })
     }
 
@@ -255,4 +258,21 @@ pub(super) fn last(word: &str) -> &str {
 /// The name that the code gives to a table: `Buyers` of `belongsTo Buyers`.
 pub(super) fn alias(written: &str) -> &str {
     last(written.split_once(' ').map_or(written, |(_, name)| name))
+}
+
+/// The name that a class gives to its table: a property, or the attribute
+/// `#[Table('orders')]` of Laravel.
+fn fixed_table(file: &PhpFile) -> Option<String> {
+    let mut all = file.decls.iter().flat_map(|decl| &decl.attributes);
+    let table = || {
+        let own = all.find(|own| own.name == TABLE)?;
+        let mut args = own.args.iter().enumerate();
+        let name = args.find(|(at, arg)| match &arg.name {
+            Some(name) => name == "name",
+            None => *at == 0,
+        });
+        name.and_then(|(_, arg)| arg.value.text())
+            .map(str::to_owned)
+    };
+    file.inside.table.clone().or_else(table)
 }

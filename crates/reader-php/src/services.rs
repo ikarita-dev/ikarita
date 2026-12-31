@@ -11,7 +11,7 @@ use crate::child::PhpFiles;
 use crate::engine::{self, engine, is_yaml, yaml_variables};
 use crate::entries::{DEFAULT_ENGINE, ENV_DYNAMIC, NO_ENGINE, PARTIAL, entry};
 use crate::kinds::PHP_FILE;
-use crate::only_types::asks_a_table;
+use crate::only_types::only_names;
 use crate::parse::PhpFile;
 use crate::paths::{at_or_below, file_name, in_folder};
 use crate::run::Run;
@@ -24,7 +24,6 @@ pub(crate) const DATABASE: [&str; 4] = [
     "doctrine/dbal",
     "cakephp/cakephp",
 ];
-const CAKE: &str = "cakephp/cakephp";
 pub(crate) const AWS: &str = "aws/aws-sdk-php";
 
 /// What the reader gives for the services (31c).
@@ -87,7 +86,7 @@ pub(crate) fn services(
                 }
                 used_engine[at] = true;
             }
-            if package == CAKE && !asks_a_table(file) {
+            if only_names(package, file) {
                 out.only_types.push(Place::line(path, line));
             }
             let manifest = &contexts[at].manifest;

@@ -625,7 +625,8 @@
           "width": 360,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "8 files extend it"
         }
       ],
       "lines": [
@@ -857,7 +858,8 @@
           "width": 432,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "8 files extend it"
         },
         {
           "part": "php-file:src/Controller/OldExportsController.php",

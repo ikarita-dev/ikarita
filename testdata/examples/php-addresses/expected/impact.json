@@ -422,15 +422,61 @@
         "part": "js-app:guide",
         "boxes": [
           {
-            "part": "php-folder:travel/app/Services",
+            "part": "php-file:travel/app/Services/Weather.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:travel/app/Services",
             "to": "js-app:guide",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:travel/app/Services/Answers.php",
+        "boxes": [
+          {
+            "part": "service:openai",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:travel/app/Services/Weather.php",
+        "boxes": [
+          {
+            "part": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "web-address:acme.io",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -451,6 +497,21 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:travel/app/Services",
             "to": "js-app:guide",
@@ -486,6 +547,21 @@
         ],
         "lines": [
           {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "js-app:guide",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-folder:travel/app/Services",
             "to": "js-app:guide",
             "mark": "uses-direct"
@@ -506,11 +582,16 @@
         "part": "service:openai",
         "boxes": [
           {
-            "part": "php-folder:travel/app/Services",
+            "part": "php-file:travel/app/Services/Answers.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:travel/app/Services/Answers.php",
+            "to": "service:openai",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-folder:travel/app/Services",
             "to": "service:openai",
@@ -522,11 +603,16 @@
         "part": "web-address:acme.io",
         "boxes": [
           {
-            "part": "php-folder:travel/app/Services",
+            "part": "php-file:travel/app/Services/Weather.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:travel/app/Services/Weather.php",
+            "to": "web-address:acme.io",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-folder:travel/app/Services",
             "to": "web-address:acme.io",

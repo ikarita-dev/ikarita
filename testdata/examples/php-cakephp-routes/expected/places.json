@@ -326,7 +326,8 @@
           "width": 252,
           "height": 30,
           "look": "small",
-          "name": "beds.js"
+          "name": "beds.js",
+          "text": "uses 2 files"
         },
         {
           "part": "php-folder:src",
@@ -1376,7 +1377,8 @@
           "width": 336,
           "height": 30,
           "look": "small",
-          "name": "SortCommand.php"
+          "name": "SortCommand.php",
+          "text": "sort"
         },
         {
           "part": "template-folder:plugins/Seeds/templates",
@@ -1553,7 +1555,8 @@
           "width": 252,
           "height": 30,
           "look": "small",
-          "name": "SortCommand.php"
+          "name": "SortCommand.php",
+          "text": "sort"
         }
       ],
       "lines": [],
@@ -1831,7 +1834,8 @@
           "width": 432,
           "height": 30,
           "look": "small",
-          "name": "Application.php"
+          "name": "Application.php",
+          "text": "uses WaterCommand.php"
         },
         {
           "part": "php-folder:src/Controller",
@@ -1886,7 +1890,8 @@
           "width": 360,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "6 files extend it"
         },
         {
           "part": "php-folder:src/Controller/Admin",
@@ -2223,13 +2228,13 @@
     },
     {
       "open": "php-folder:src/Command",
-      "width": 933,
+      "width": 1008,
       "height": 348,
       "rowCount": 1,
       "frame": {
         "x": 552,
         "y": 84,
-        "width": 336,
+        "width": 432,
         "height": 240,
         "heightNow": 240
       },
@@ -2244,7 +2249,7 @@
         {
           "name": null,
           "text": "php-cakephp-routes",
-          "x": 519.5,
+          "x": 567.5,
           "y": 24,
           "width": 164.4,
           "height": 34
@@ -2252,7 +2257,7 @@
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 717.9,
+          "x": 765.9,
           "y": 24,
           "width": 72,
           "height": 34
@@ -2260,13 +2265,13 @@
         {
           "name": "php-folder:src/Command",
           "text": "Command",
-          "x": 823.9,
+          "x": 871.9,
           "y": 24,
           "width": 96.6,
           "height": 34
         }
       ],
-      "contains": "M872.2 58V70H864V84",
+      "contains": "M920.2 58V84",
       "boxes": [
         {
           "part": "php-file:src/Application.php",
@@ -2290,10 +2295,11 @@
           "row": 0,
           "x": 588,
           "y": 129,
-          "width": 264,
+          "width": 360,
           "height": 30,
           "look": "small",
-          "name": "CountHarvestsCommand.php"
+          "name": "CountHarvestsCommand.php",
+          "text": "count_harvests"
         },
         {
           "part": "php-file:src/Command/SeasonCommand.php",
@@ -2303,10 +2309,11 @@
           "row": 0,
           "x": 588,
           "y": 165,
-          "width": 264,
+          "width": 360,
           "height": 30,
           "look": "small",
-          "name": "SeasonCommand.php"
+          "name": "SeasonCommand.php",
+          "text": "season:open"
         },
         {
           "part": "php-file:src/Command/SecretCommand.php",
@@ -2316,7 +2323,7 @@
           "row": 0,
           "x": 588,
           "y": 201,
-          "width": 264,
+          "width": 360,
           "height": 30,
           "look": "small",
           "name": "SecretCommand.php"
@@ -2329,10 +2336,11 @@
           "row": 0,
           "x": 588,
           "y": 237,
-          "width": 264,
+          "width": 360,
           "height": 54,
           "look": "small",
           "name": "WaterCommand.php",
+          "text": "garden water",
           "aside": "Says which beds need water today."
         }
       ],
@@ -2492,7 +2500,8 @@
           "width": 432,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "6 files extend it"
         },
         {
           "part": "php-folder:src/Controller/Admin",
@@ -3377,13 +3386,13 @@
     },
     {
       "open": "php-folder:src/Mailer",
-      "width": 816,
+      "width": 828,
       "height": 240,
       "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 84,
-        "width": 324,
+        "width": 336,
         "height": 108,
         "heightNow": 108
       },
@@ -3398,7 +3407,7 @@
         {
           "name": null,
           "text": "php-cakephp-routes",
-          "x": 49.4,
+          "x": 55.4,
           "y": 24,
           "width": 164.4,
           "height": 34
@@ -3406,7 +3415,7 @@
         {
           "name": "php-folder:src",
           "text": "src",
-          "x": 247.8,
+          "x": 253.8,
           "y": 24,
           "width": 72,
           "height": 34
@@ -3414,13 +3423,13 @@
         {
           "name": "php-folder:src/Mailer",
           "text": "Mailer",
-          "x": 353.8,
+          "x": 359.8,
           "y": 24,
           "width": 88.8,
           "height": 34
         }
       ],
-      "contains": "M398.2 58V70H384V84",
+      "contains": "M404.2 58V70H396V84",
       "boxes": [
         {
           "part": "php-file:src/Mailer/BedMailer.php",
@@ -3430,10 +3439,11 @@
           "row": 0,
           "x": 120,
           "y": 129,
-          "width": 252,
+          "width": 264,
           "height": 30,
           "look": "small",
-          "name": "BedMailer.php"
+          "name": "BedMailer.php",
+          "text": "shows 2 pages"
         },
         {
           "part": "template-folder:templates",
@@ -3441,7 +3451,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 516,
+          "x": 528,
           "y": 84,
           "width": 276,
           "height": 132,
@@ -3455,7 +3465,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 552,
+          "x": 564,
           "y": 129,
           "width": 204,
           "height": 30,
@@ -3469,7 +3479,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 0,
-          "x": 552,
+          "x": 564,
           "y": 165,
           "width": 204,
           "height": 30,
@@ -3483,15 +3493,15 @@
           "from": "php-file:src/Mailer/BedMailer.php",
           "to": "template-folder:templates/email/html",
           "removed": false,
-          "path": "M372 144L545 144",
+          "path": "M384 144L557 144",
           "arrow": {
-            "x": 552,
+            "x": 564,
             "y": 144,
             "direction": "right"
           },
           "word": {
             "text": "sends e-mails",
-            "x": 414,
+            "x": 426,
             "y": 135
           }
         },
@@ -3499,9 +3509,9 @@
           "from": "php-file:src/Mailer/BedMailer.php",
           "to": "template-folder:templates/email/text",
           "removed": false,
-          "path": "M360 159L360 172Q360 180 368 180L545 180",
+          "path": "M372 159L372 172Q372 180 380 180L557 180",
           "arrow": {
-            "x": 552,
+            "x": 564,
             "y": 180,
             "direction": "right"
           }
@@ -3824,7 +3834,7 @@
           "height": 30,
           "look": "small",
           "name": "Mailer/BedMailer.php",
-          "text": "uses 2 files"
+          "text": "shows 2 pages"
         },
         {
           "part": "template-folder:templates/Admin",
@@ -4308,7 +4318,7 @@
           "height": 30,
           "look": "small",
           "name": "Mailer/BedMailer.php",
-          "text": "uses 2 files"
+          "text": "shows 2 pages"
         },
         {
           "part": "template-folder:templates/email/html",

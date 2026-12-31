@@ -1985,7 +1985,8 @@
           "width": 468,
           "height": 30,
           "look": "small",
-          "name": "SearchTrait.php"
+          "name": "SearchTrait.php",
+          "text": "2 files use it"
         },
         {
           "part": "php-file:src/Model/Table/RepairsTable.php",
@@ -2450,7 +2451,8 @@
           "width": 468,
           "height": 30,
           "look": "small",
-          "name": "SearchTrait.php"
+          "name": "SearchTrait.php",
+          "text": "2 files use it"
         },
         {
           "part": "php-file:src/Model/Table/RepairsTable.php",

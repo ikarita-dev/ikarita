@@ -321,11 +321,15 @@
         "part": "database:postgresql",
         "boxes": [
           {
-            "part": "php-folder:app/Http",
+            "part": "php-file:app/Models/Bed.php",
             "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:app/Models",
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
           },
           {
@@ -335,13 +339,38 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http",
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app",
             "to": "database:postgresql",
             "mark": "used-by-direct"
           },
           {
             "from": "php-folder:app/Http",
-            "to": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
             "mark": "used-by-indirect"
           },
           {
@@ -351,7 +380,75 @@
           },
           {
             "from": "route-file:routes",
-            "to": "php-folder:app/Http",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Bed.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Harvest.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-indirect"
           }
         ]
@@ -368,54 +465,26 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http",
+            "from": "php-file:app/Models/Bed.php",
             "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
+            "from": "php-file:app/Models/Harvest.php",
             "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Http",
-        "boxes": [
-          {
-            "part": "database:postgresql",
+            "from": "php-folder:app",
+            "to": "database:postgresql",
             "mark": "uses-direct"
           },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "template-folder:resources/views",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
           {
             "from": "php-folder:app/Http",
             "to": "database:postgresql",
@@ -423,160 +492,33 @@
           },
           {
             "from": "php-folder:app/Http",
-            "to": "php-folder:app/Models",
+            "to": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           },
-          {
-            "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Models",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-folder:app/Models",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
-        "part": "route-file:routes",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Http",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Models",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "template-folder:resources/views",
-        "boxes": [
-          {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-indirect"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:app/Http",
-    "selected": [
-      {
-        "part": "database:postgresql",
-        "boxes": [
-          {
-            "part": "php-folder:app/Http/Controllers",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
             "mark": "used-by-direct"
           },
           {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
-            "mark": "used-by-indirect"
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -588,7 +530,11 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Models",
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
           },
           {
@@ -596,11 +542,36 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "php-folder:app/Models",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "database:postgresql",
@@ -608,13 +579,23 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Bed.php",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:routes",
@@ -631,7 +612,11 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Models",
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
           },
           {
@@ -639,11 +624,21 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "database:postgresql",
@@ -651,12 +646,17 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Bed.php",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           },
           {
@@ -670,6 +670,10 @@
         "part": "php-folder:app/Models",
         "boxes": [
           {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
           },
@@ -680,9 +684,34 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http/Controllers",
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-folder:app/Models",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           },
           {
             "from": "route-file:routes",
@@ -699,19 +728,33 @@
             "mark": "uses-indirect"
           },
           {
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Models",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
           {
             "from": "php-folder:app/Http/Controllers",
             "to": "database:postgresql",
@@ -719,13 +762,23 @@
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Bed.php",
             "mark": "uses-indirect"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Models/Harvest.php",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "uses-direct"
           },
           {
             "from": "route-file:routes",
@@ -735,7 +788,7 @@
         ]
       },
       {
-        "part": "template-folder:resources/views",
+        "part": "template-folder:resources/views/beds",
         "boxes": [
           {
             "part": "php-folder:app/Http/Controllers",
@@ -748,8 +801,13 @@
         ],
         "lines": [
           {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views/beds",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/beds",
             "mark": "used-by-direct"
           },
           {
@@ -762,13 +820,21 @@
     ]
   },
   {
-    "open": "php-folder:app/Http/Controllers",
+    "open": "php-folder:app/Http",
     "selected": [
       {
         "part": "database:postgresql",
         "boxes": [
           {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
             "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
             "mark": "used-by-direct"
           },
           {
@@ -778,9 +844,29 @@
         ],
         "lines": [
           {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-file:app/Http/Controllers/HarvestController.php",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
           },
           {
             "from": "route-file:routes",
@@ -793,7 +879,11 @@
         "part": "php-file:app/Http/Controllers/BedController.php",
         "boxes": [
           {
-            "part": "php-folder:app/Models",
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Bed.php",
             "mark": "uses-direct"
           },
           {
@@ -801,19 +891,24 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "php-folder:app/Models",
+            "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           },
           {
@@ -831,7 +926,7 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Models",
+            "part": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
           },
           {
@@ -847,12 +942,159 @@
           },
           {
             "from": "php-file:app/Http/Controllers/HarvestController.php",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
           },
           {
             "from": "route-file:routes",
             "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Bed.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Harvest.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
           }
         ]
@@ -865,7 +1107,11 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Models",
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
           },
           {
@@ -873,19 +1119,24 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "php-folder:app/Models",
+            "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           },
           {
@@ -895,7 +1146,27 @@
           },
           {
             "from": "php-file:app/Http/Controllers/HarvestController.php",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           },
           {
@@ -907,12 +1178,21 @@
             "from": "route-file:routes",
             "to": "php-file:app/Http/Controllers/HarvestController.php",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
           }
         ]
       },
       {
         "part": "php-folder:app/Models",
         "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "part": "php-file:app/Http/Controllers/BedController.php",
             "mark": "used-by-direct"
@@ -929,13 +1209,28 @@
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Bed.php",
             "mark": "used-by-direct"
           },
           {
             "from": "php-file:app/Http/Controllers/HarvestController.php",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Harvest.php",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           },
           {
             "from": "route-file:routes",
@@ -965,23 +1260,32 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Models",
+            "part": "php-file:app/Models/Bed.php",
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/beds",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "php-folder:app/Models",
+            "to": "database:postgresql",
             "mark": "uses-indirect"
           },
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
             "mark": "uses-indirect"
           },
           {
@@ -991,7 +1295,398 @@
           },
           {
             "from": "php-file:app/Http/Controllers/HarvestController.php",
-            "to": "php-folder:app/Models",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/beds",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/beds",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http/Controllers",
+    "selected": [
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-folder:app/Models",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/BedController.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/HarvestController.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Bed.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Models/Harvest.php",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Models",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/beds",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "template-folder:resources/views/beds",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
             "mark": "uses-indirect"
           },
           {
@@ -1007,7 +1702,7 @@
         ]
       },
       {
-        "part": "template-folder:resources/views",
+        "part": "template-folder:resources/views/beds",
         "boxes": [
           {
             "part": "php-file:app/Http/Controllers/BedController.php",
@@ -1021,7 +1716,7 @@
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/BedController.php",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/beds",
             "mark": "used-by-direct"
           },
           {
@@ -1040,19 +1735,33 @@
         "part": "database:postgresql",
         "boxes": [
           {
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "part": "php-file:app/Models/Bed.php",
             "mark": "used-by-direct"
           },
           {
             "part": "php-file:app/Models/Harvest.php",
             "mark": "used-by-direct"
-          },
-          {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-indirect"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-indirect"
+          },
           {
             "from": "php-file:app/Models/Bed.php",
             "to": "database:postgresql",
@@ -1064,14 +1773,59 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Models/Bed.php",
-            "mark": "used-by-indirect"
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/BedController.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:app/Http",
+            "part": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Bed.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/HarvestController.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Models/Harvest.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
             "to": "php-file:app/Models/Harvest.php",
-            "mark": "used-by-indirect"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Models/Harvest.php",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -1083,20 +1837,20 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Http",
+            "part": "php-file:app/Http/Controllers/BedController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-file:app/Models/Bed.php",
             "to": "database:postgresql",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Models/Bed.php",
-            "mark": "used-by-direct"
           }
         ]
       },
@@ -1108,58 +1862,19 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Http",
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-file:app/Models/Harvest.php",
-            "to": "database:postgresql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
             "to": "php-file:app/Models/Harvest.php",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Http",
-        "boxes": [
-          {
-            "part": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-file:app/Models/Bed.php",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-file:app/Models/Harvest.php",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:app/Models/Bed.php",
-            "to": "database:postgresql",
-            "mark": "uses-indirect"
           },
           {
             "from": "php-file:app/Models/Harvest.php",
             "to": "database:postgresql",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Models/Bed.php",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Models/Harvest.php",
             "mark": "uses-direct"
           }
         ]
@@ -1172,11 +1887,25 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Http",
+            "part": "php-file:app/Http/Controllers/BedController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/HarvestController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/BedController.php",
+            "to": "php-file:app/Models/Bed.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/HarvestController.php",
+            "to": "php-file:app/Models/Harvest.php",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-file:app/Models/Bed.php",
             "to": "database:postgresql",
@@ -1188,14 +1917,9 @@
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Models/Bed.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Models/Harvest.php",
-            "mark": "used-by-direct"
+            "from": "php-folder:app/Models",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           }
         ]
       }
@@ -1205,7 +1929,7 @@
     "open": "template-folder:resources/views",
     "selected": [
       {
-        "part": "php-folder:app",
+        "part": "php-file:app/Http/Controllers/BedController.php",
         "boxes": [
           {
             "part": "template-folder:resources/views/beds",
@@ -1214,7 +1938,7 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "php-file:app/Http/Controllers/BedController.php",
             "to": "template-folder:resources/views/beds",
             "mark": "uses-direct"
           }
@@ -1224,13 +1948,13 @@
         "part": "template-folder:resources/views",
         "boxes": [
           {
-            "part": "php-folder:app",
+            "part": "php-file:app/Http/Controllers/BedController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "php-file:app/Http/Controllers/BedController.php",
             "to": "template-folder:resources/views/beds",
             "mark": "used-by-direct"
           }
@@ -1240,13 +1964,13 @@
         "part": "template-folder:resources/views/beds",
         "boxes": [
           {
-            "part": "php-folder:app",
+            "part": "php-file:app/Http/Controllers/BedController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "php-file:app/Http/Controllers/BedController.php",
             "to": "template-folder:resources/views/beds",
             "mark": "used-by-direct"
           }

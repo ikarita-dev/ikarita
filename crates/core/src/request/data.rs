@@ -38,6 +38,12 @@ pub(super) fn find<'a>(map: &'a Map, name: &StableName) -> Option<&'a Part> {
     at.ok().map(|at| &map.parts[at])
 }
 
+/// True for an App whose reader names a table with no class too: the pictures
+/// of its folders have it.
+fn names_all_tables(app: &Part) -> bool {
+    super::work::PHP_STACKS.contains(&app.word.as_str())
+}
+
 /// The tables of each App, from the facts of its reader.
 pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
     let mut facts = all
@@ -80,7 +86,7 @@ pub(crate) fn tables(map: &Map, all: &[ReaderFacts]) -> Tables {
     for fact in all.iter().flat_map(|reader| &reader.facts.tables) {
         let part = parts.get(fact.from.path.as_str());
         let app = part.and_then(|part| app_of(map, &part.name));
-        if let Some(app) = app.filter(|app| app.word == "CakePHP app") {
+        if let Some(app) = app.filter(|app| names_all_tables(app)) {
             found
                 .entry(&app.name)
                 .or_default()

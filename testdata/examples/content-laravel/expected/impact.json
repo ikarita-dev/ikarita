@@ -391,12 +391,12 @@
         "part": "content-folder:content",
         "boxes": [
           {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-indirect"
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:app/Support",
-            "mark": "used-by-direct"
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           },
           {
             "part": "route-file:routes",
@@ -405,8 +405,13 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http",
-            "to": "php-folder:app/Support",
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "used-by-indirect"
           },
           {
@@ -416,7 +421,7 @@
           },
           {
             "from": "route-file:routes",
-            "to": "php-folder:app/Http",
+            "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-indirect"
           }
         ]
@@ -425,12 +430,12 @@
         "part": "content-folder:resources/data",
         "boxes": [
           {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-indirect"
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
           },
           {
-            "part": "php-folder:app/Support",
-            "mark": "used-by-direct"
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
           },
           {
             "part": "route-file:routes",
@@ -439,8 +444,13 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http",
-            "to": "php-folder:app/Support",
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "used-by-indirect"
           },
           {
@@ -450,7 +460,50 @@
           },
           {
             "from": "route-file:routes",
-            "to": "php-folder:app/Http",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Support/RecipeBook.php",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-indirect"
           }
         ]
@@ -471,14 +524,29 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           },
           {
@@ -494,6 +562,11 @@
           {
             "from": "route-file:routes",
             "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
           }
         ]
@@ -510,7 +583,7 @@
             "mark": "uses-indirect"
           },
           {
-            "part": "php-folder:app/Support",
+            "part": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
@@ -518,189 +591,45 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http",
-            "to": "php-folder:app/Support",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Support",
+            "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:content",
             "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:app/Support",
+            "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:resources/data",
             "mark": "uses-indirect"
           },
           {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Support",
-        "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "content-folder:resources/data",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
             "from": "php-folder:app/Http",
             "to": "php-folder:app/Support",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Support",
-            "to": "content-folder:content",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Support",
-            "to": "content-folder:resources/data",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-indirect"
-          }
-        ]
-      },
-      {
-        "part": "route-file:routes",
-        "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "content-folder:resources/data",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-folder:app/Http",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "php-folder:app/Support",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-folder:app/Support",
-            "mark": "uses-indirect"
           },
           {
             "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Support",
-            "to": "content-folder:content",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Support",
-            "to": "content-folder:resources/data",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "uses-direct"
-          }
-        ]
-      },
-      {
-        "part": "template-folder:resources/views",
-        "boxes": [
-          {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http",
-            "to": "template-folder:resources/views",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-folder:app/Http",
-            "mark": "used-by-indirect"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:app/Http",
-    "selected": [
-      {
-        "part": "php-folder:app/Http",
-        "boxes": [
-          {
-            "part": "php-folder:app/Support",
-            "mark": "uses-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "template-folder:resources/views",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Support",
+            "to": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "used-by-direct"
           },
           {
             "from": "route-file:routes",
@@ -713,7 +642,15 @@
         "part": "php-folder:app/Http/Controllers",
         "boxes": [
           {
-            "part": "php-folder:app/Support",
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
@@ -721,19 +658,29 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
             "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Support",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           },
           {
@@ -747,6 +694,14 @@
         "part": "php-folder:app/Support",
         "boxes": [
           {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
             "part": "php-folder:app/Http/Controllers",
             "mark": "used-by-direct"
           },
@@ -757,9 +712,34 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http/Controllers",
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http",
             "to": "php-folder:app/Support",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Support",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
           },
           {
             "from": "route-file:routes",
@@ -772,28 +752,51 @@
         "part": "route-file:routes",
         "boxes": [
           {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-folder:app/Http/Controllers",
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Support",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app/Http/Controllers",
-            "to": "php-folder:app/Support",
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
             "mark": "uses-indirect"
           },
           {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http",
+            "mark": "uses-direct"
           },
           {
             "from": "route-file:routes",
@@ -803,7 +806,7 @@
         ]
       },
       {
-        "part": "template-folder:resources/views",
+        "part": "template-folder:resources/views/recipes",
         "boxes": [
           {
             "part": "php-folder:app/Http/Controllers",
@@ -816,13 +819,412 @@
         ],
         "lines": [
           {
+            "from": "php-folder:app/Http",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:app/Http/Controllers",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
             "mark": "used-by-direct"
           },
           {
             "from": "route-file:routes",
             "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:app/Http",
+    "selected": [
+      {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:resources/data",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/RecipeController.php",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Support/RecipeBook.php",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "route-file:routes",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "template-folder:resources/views/recipes",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-folder:app/Http/Controllers",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "template-folder:resources/views/recipes",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:app/Http/Controllers",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-indirect"
           }
         ]
@@ -833,10 +1235,86 @@
     "open": "php-folder:app/Http/Controllers",
     "selected": [
       {
+        "part": "content-folder:content",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "content-folder:resources/data",
+        "boxes": [
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
         "part": "php-file:app/Http/Controllers/RecipeController.php",
         "boxes": [
           {
-            "part": "php-folder:app/Support",
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
@@ -844,25 +1322,78 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "php-folder:app/Support",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
           },
           {
             "from": "route-file:routes",
             "to": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Support/RecipeBook.php",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "route-file:routes",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:routes",
+            "to": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
           }
         ]
       },
@@ -870,7 +1401,15 @@
         "part": "php-folder:app/Http/Controllers",
         "boxes": [
           {
-            "part": "php-folder:app/Support",
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
@@ -878,50 +1417,35 @@
             "mark": "used-by-direct"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           }
         ],
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "php-folder:app/Support",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           },
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
           },
           {
             "from": "route-file:routes",
             "to": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Support",
-        "boxes": [
-          {
-            "part": "php-file:app/Http/Controllers/RecipeController.php",
-            "mark": "used-by-direct"
-          },
-          {
-            "part": "route-file:routes",
-            "mark": "used-by-indirect"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "php-folder:app/Support",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "route-file:routes",
-            "to": "php-file:app/Http/Controllers/RecipeController.php",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -929,27 +1453,45 @@
         "part": "route-file:routes",
         "boxes": [
           {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
             "part": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Support",
+            "part": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-indirect"
           },
           {
-            "part": "template-folder:resources/views",
+            "part": "template-folder:resources/views/recipes",
             "mark": "uses-indirect"
           }
         ],
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "php-folder:app/Support",
+            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-indirect"
           },
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
             "mark": "uses-indirect"
           },
           {
@@ -960,7 +1502,7 @@
         ]
       },
       {
-        "part": "template-folder:resources/views",
+        "part": "template-folder:resources/views/recipes",
         "boxes": [
           {
             "part": "php-file:app/Http/Controllers/RecipeController.php",
@@ -974,7 +1516,7 @@
         "lines": [
           {
             "from": "php-file:app/Http/Controllers/RecipeController.php",
-            "to": "template-folder:resources/views",
+            "to": "template-folder:resources/views/recipes",
             "mark": "used-by-direct"
           },
           {
@@ -993,24 +1535,24 @@
         "part": "content-folder:content",
         "boxes": [
           {
-            "part": "php-file:app/Support/RecipeBook.php",
-            "mark": "used-by-direct"
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-indirect"
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:content",
             "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Support/RecipeBook.php",
-            "mark": "used-by-indirect"
           }
         ]
       },
@@ -1018,24 +1560,58 @@
         "part": "content-folder:resources/data",
         "boxes": [
           {
-            "part": "php-file:app/Support/RecipeBook.php",
-            "mark": "used-by-direct"
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
+            "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:app/Http",
-            "mark": "used-by-indirect"
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-indirect"
+          },
+          {
             "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:resources/data",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:app/Http/Controllers/RecipeController.php",
+        "boxes": [
+          {
+            "part": "content-folder:content",
+            "mark": "uses-indirect"
           },
           {
-            "from": "php-folder:app/Http",
+            "part": "content-folder:resources/data",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "php-file:app/Support/RecipeBook.php",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
             "to": "php-file:app/Support/RecipeBook.php",
-            "mark": "used-by-indirect"
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:content",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "php-file:app/Support/RecipeBook.php",
+            "to": "content-folder:resources/data",
+            "mark": "uses-indirect"
           }
         ]
       },
@@ -1051,11 +1627,16 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Http",
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:content",
@@ -1064,45 +1645,6 @@
           {
             "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:resources/data",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Support/RecipeBook.php",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:app/Http",
-        "boxes": [
-          {
-            "part": "content-folder:content",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "content-folder:resources/data",
-            "mark": "uses-indirect"
-          },
-          {
-            "part": "php-file:app/Support/RecipeBook.php",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:app/Support/RecipeBook.php",
-            "to": "content-folder:content",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-file:app/Support/RecipeBook.php",
-            "to": "content-folder:resources/data",
-            "mark": "uses-indirect"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Support/RecipeBook.php",
             "mark": "uses-direct"
           }
         ]
@@ -1119,11 +1661,16 @@
             "mark": "uses-direct"
           },
           {
-            "part": "php-folder:app/Http",
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
+          {
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
+            "to": "php-file:app/Support/RecipeBook.php",
+            "mark": "used-by-direct"
+          },
           {
             "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:content",
@@ -1133,11 +1680,6 @@
             "from": "php-file:app/Support/RecipeBook.php",
             "to": "content-folder:resources/data",
             "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:app/Http",
-            "to": "php-file:app/Support/RecipeBook.php",
-            "mark": "used-by-direct"
           }
         ]
       }
@@ -1147,7 +1689,7 @@
     "open": "template-folder:resources/views",
     "selected": [
       {
-        "part": "php-folder:app",
+        "part": "php-file:app/Http/Controllers/RecipeController.php",
         "boxes": [
           {
             "part": "template-folder:resources/views/recipes",
@@ -1156,7 +1698,7 @@
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
             "to": "template-folder:resources/views/recipes",
             "mark": "uses-direct"
           }
@@ -1166,13 +1708,13 @@
         "part": "template-folder:resources/views",
         "boxes": [
           {
-            "part": "php-folder:app",
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
             "to": "template-folder:resources/views/recipes",
             "mark": "used-by-direct"
           }
@@ -1182,13 +1724,13 @@
         "part": "template-folder:resources/views/recipes",
         "boxes": [
           {
-            "part": "php-folder:app",
+            "part": "php-file:app/Http/Controllers/RecipeController.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
-            "from": "php-folder:app",
+            "from": "php-file:app/Http/Controllers/RecipeController.php",
             "to": "template-folder:resources/views/recipes",
             "mark": "used-by-direct"
           }

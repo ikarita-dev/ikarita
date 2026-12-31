@@ -719,15 +719,41 @@
         "part": "database:postgresql",
         "boxes": [
           {
-            "part": "php-folder:chosen/app/Models",
+            "part": "php-file:chosen/app/Models/Bill.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:chosen/app",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:chosen/app/Models",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:chosen/app/Models/Bill.php",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -774,6 +800,11 @@
         ],
         "lines": [
           {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
             "from": "php-file:chosen/app/Pay.php",
             "to": "config-folder:chosen/config",
             "mark": "uses-direct"
@@ -781,6 +812,11 @@
           {
             "from": "php-file:chosen/app/Pay.php",
             "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:chosen/app",
+            "to": "database:postgresql",
             "mark": "uses-direct"
           },
           {
@@ -799,6 +835,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:chosen/app/Models",
             "to": "database:postgresql",
@@ -840,6 +881,11 @@
             "from": "php-file:chosen/app/Models/Bill.php",
             "to": "database:postgresql",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:chosen/app/Models",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -870,6 +916,11 @@
         "lines": [
           {
             "from": "php-file:chosen/app/Models/Bill.php",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:chosen/app/Models",
             "to": "database:postgresql",
             "mark": "uses-direct"
           }
@@ -1031,15 +1082,41 @@
         "part": "database:mysql",
         "boxes": [
           {
-            "part": "php-folder:fixed/app/Models",
+            "part": "php-file:fixed/app/Models/Tree.php",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:fixed/app",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
             "from": "php-folder:fixed/app/Models",
             "to": "database:mysql",
             "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:fixed/app/Models/Tree.php",
+        "boxes": [
+          {
+            "part": "database:mysql",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -1052,6 +1129,16 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:fixed/app",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:fixed/app/Models",
             "to": "database:mysql",
@@ -1068,6 +1155,11 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:fixed/app/Models",
             "to": "database:mysql",
@@ -1091,6 +1183,11 @@
         "lines": [
           {
             "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:fixed/app/Models",
             "to": "database:mysql",
             "mark": "used-by-direct"
           }
@@ -1123,6 +1220,11 @@
         "lines": [
           {
             "from": "php-file:fixed/app/Models/Tree.php",
+            "to": "database:mysql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:fixed/app/Models",
             "to": "database:mysql",
             "mark": "uses-direct"
           }

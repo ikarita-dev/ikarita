@@ -888,20 +888,20 @@
     },
     {
       "open": "php-folder:chosen/app",
-      "width": 673,
-      "height": 480,
-      "rowCount": 4,
+      "width": 984,
+      "height": 532,
+      "rowCount": 2,
       "frame": {
-        "x": 75.2,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 516,
+        "height": 252,
+        "heightNow": 252
       },
       "head": {
-        "x": 89.2,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 2 inside"
       },
@@ -909,198 +909,108 @@
         {
           "name": null,
           "text": "services-php",
-          "x": 171.4,
-          "y": 30,
+          "x": 177.2,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "php-app:chosen",
           "text": "chosen",
-          "x": 323,
-          "y": 30,
+          "x": 328.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:chosen/app",
           "text": "app",
-          "x": 429,
-          "y": 30,
+          "x": 434.8,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M465 64C465 95 174.8 95 174.8 126L174.8 142L174.8 148",
+      "contains": "M470.8 58V84",
       "boxes": [
         {
           "part": "php-file:chosen/app/Pay.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 115.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 444,
+          "height": 54,
+          "look": "small",
+          "name": "Pay.php",
+          "text": "takes payments",
+          "aside": "Takes the money with Stripe, which the package cashier brings."
         },
         {
           "part": "php-folder:chosen/app/Models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 353.2,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 216,
+          "width": 444,
+          "height": 96,
+          "look": "frame",
+          "name": "Models/"
+        },
+        {
+          "part": "php-file:chosen/app/Models/Bill.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 156,
+          "y": 261,
+          "width": 372,
+          "height": 30,
+          "look": "small",
+          "name": "Bill.php",
+          "text": "table bills"
         },
         {
           "part": "config-folder:chosen/config",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 30,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 708,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "config/",
+          "text": "2 files"
         },
         {
           "part": "service:stripe",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 236,
+          "row": 1,
+          "x": 132,
           "y": 396,
-          "width": 172,
+          "width": 180,
           "height": 54
         },
         {
           "part": "database:postgresql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 442,
+          "row": 1,
+          "x": 348,
           "y": 396,
-          "width": 200.4,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-file:chosen/app/Pay.php",
-          "to": "config-folder:chosen/config",
-          "removed": false,
-          "path": "M178.4 298L178.4 318L178.4 334C178.4 361.5 116 361.5 116 389",
-          "arrow": {
-            "x": 116,
-            "y": 396,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-file:chosen/app/Pay.php",
-          "to": "service:stripe",
-          "removed": false,
-          "path": "M256 298L256 318L256 334C256 361.5 322 361.5 322 389",
-          "arrow": {
-            "x": 322,
-            "y": 396,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:chosen/app/Models",
-          "to": "database:postgresql",
-          "removed": false,
-          "path": "M455.2 298L455.2 318L455.2 334C455.2 361.5 542.2 361.5 542.2 389",
-          "arrow": {
-            "x": 542.2,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:chosen/app/Models",
-      "width": 513,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 85.6,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 99.6,
-        "y": 148,
-        "width": 207.2,
-        "height": 28,
-        "text": "Eloquent models · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "services-php",
-          "x": 30,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
-          "name": "php-app:chosen",
-          "text": "chosen",
-          "x": 181.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:chosen/app",
-          "text": "app",
-          "x": 287.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:chosen/app/Models",
-          "text": "Models",
-          "x": 393.6,
-          "y": 30,
-          "width": 88.8,
-          "height": 34
-        }
-      ],
-      "contains": "M438 64C438 95 203.2 95 203.2 126L203.2 142L203.2 148",
-      "boxes": [
-        {
-          "part": "php-file:chosen/app/Models/Bill.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 2,
-          "x": 154.2,
-          "y": 202,
           "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:postgresql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 156,
-          "y": 396,
-          "width": 200.4,
-          "height": 54
+          "height": 112,
+          "text": "1 of 1 table\nbills"
         }
       ],
       "lines": [
@@ -1108,14 +1018,209 @@
           "from": "php-file:chosen/app/Models/Bill.php",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M256.2 298L256.2 318L256.2 334L256.2 389",
+          "path": "M360 291L360 389",
           "arrow": {
-            "x": 256.2,
+            "x": 360,
             "y": 396,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:chosen/app/Pay.php",
+          "to": "config-folder:chosen/config",
+          "removed": false,
+          "path": "M564 144L712 144Q720 144 720 136L720 118",
+          "arrow": {
+            "x": 720,
+            "y": 111,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-file:chosen/app/Pay.php",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M120 168L68 168Q60 168 60 176L60 400Q60 408 68 408L125 408",
+          "arrow": {
+            "x": 132,
+            "y": 408,
+            "direction": "right"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 68,
+            "y": 352
+          }
+        },
+        {
+          "from": "php-folder:chosen/app",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M360 336L360 389",
+          "arrow": {
+            "x": 360,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 368,
+            "y": 370
+          }
+        },
+        {
+          "from": "php-folder:chosen/app/Models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M360 312L360 389",
+          "arrow": {
+            "x": 360,
+            "y": 396,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "php-folder:chosen/app/Models",
+      "width": 485,
+      "height": 388,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 217,
+        "height": 28,
+        "text": "Eloquent models · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-php",
+          "x": 19.8,
+          "y": 24,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:chosen",
+          "text": "chosen",
+          "x": 171.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:chosen/app",
+          "text": "app",
+          "x": 277.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:chosen/app/Models",
+          "text": "Models",
+          "x": 383.4,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M427.8 58V70H384V84",
+      "boxes": [
+        {
+          "part": "php-file:chosen/app/Models/Bill.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Bill.php",
+          "text": "table bills"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 144,
+          "y": 252,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 1 table\nbills"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:chosen/app/Models/Bill.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M228 159L228 245",
+          "arrow": {
+            "x": 228,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:chosen/app/Models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M240 192L240 245",
+          "arrow": {
+            "x": 240,
+            "y": 252,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 248,
+            "y": 226
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-folder:driver/src",
@@ -1328,20 +1433,20 @@
     },
     {
       "open": "php-folder:fixed/app",
-      "width": 390,
-      "height": 480,
-      "rowCount": 4,
+      "width": 456,
+      "height": 448,
+      "rowCount": 2,
       "frame": {
-        "x": 42.2,
-        "y": 134,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 348,
+        "height": 168,
+        "heightNow": 168
       },
       "head": {
-        "x": 56.2,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 1 inside"
       },
@@ -1349,143 +1454,68 @@
         {
           "name": null,
           "text": "services-php",
-          "x": 30,
-          "y": 30,
+          "x": 93.2,
+          "y": 24,
           "width": 117.6,
           "height": 34
         },
         {
           "name": "php-app:fixed",
           "text": "fixed",
-          "x": 181.6,
-          "y": 30,
+          "x": 244.8,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:fixed/app",
           "text": "app",
-          "x": 287.6,
-          "y": 30,
+          "x": 350.8,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M323.6 64C323.6 95 141.8 95 141.8 126L141.8 142L141.8 148",
+      "contains": "M386.8 58V84",
       "boxes": [
         {
           "part": "php-folder:fixed/app/Models",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 92.8,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 276,
+          "height": 96,
+          "look": "frame",
+          "name": "Models/"
         },
-        {
-          "part": "database:mysql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 108.8,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:fixed/app/Models",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M194.8 298L194.8 318L194.8 334L194.8 389",
-          "arrow": {
-            "x": 194.8,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:fixed/app/Models",
-      "width": 513,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 85.6,
-        "y": 134,
-        "width": 341.2,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 99.6,
-        "y": 148,
-        "width": 207.2,
-        "height": 28,
-        "text": "Eloquent models · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "services-php",
-          "x": 30,
-          "y": 30,
-          "width": 117.6,
-          "height": 34
-        },
-        {
-          "name": "php-app:fixed",
-          "text": "fixed",
-          "x": 181.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:fixed/app",
-          "text": "app",
-          "x": 287.6,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:fixed/app/Models",
-          "text": "Models",
-          "x": 393.6,
-          "y": 30,
-          "width": 88.8,
-          "height": 34
-        }
-      ],
-      "contains": "M438 64C438 95 203.2 95 203.2 126L203.2 142L203.2 148",
-      "boxes": [
         {
           "part": "php-file:fixed/app/Models/Tree.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 154.2,
-          "y": 202,
+          "row": 0,
+          "x": 156,
+          "y": 177,
           "width": 204,
-          "height": 96
+          "height": 30,
+          "look": "small",
+          "name": "Tree.php",
+          "text": "table trees"
         },
         {
           "part": "database:mysql",
-          "band": "used-by-level",
+          "band": "store",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 170.2,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 1,
+          "x": 156,
+          "y": 312,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 1 table\ntrees"
         }
       ],
       "lines": [
@@ -1493,14 +1523,182 @@
           "from": "php-file:fixed/app/Models/Tree.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M256.2 298L256.2 318L256.2 334L256.2 389",
+          "path": "M228 207L228 305",
           "arrow": {
-            "x": 256.2,
-            "y": 396,
+            "x": 228,
+            "y": 312,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:fixed/app",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M252 252L252 305",
+          "arrow": {
+            "x": 252,
+            "y": 312,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 260,
+            "y": 286
+          }
+        },
+        {
+          "from": "php-folder:fixed/app/Models",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M240 228L240 305",
+          "arrow": {
+            "x": 240,
+            "y": 312,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "php-folder:fixed/app/Models",
+      "width": 485,
+      "height": 388,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 217,
+        "height": 28,
+        "text": "Eloquent models · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "services-php",
+          "x": 19.8,
+          "y": 24,
+          "width": 117.6,
+          "height": 34
+        },
+        {
+          "name": "php-app:fixed",
+          "text": "fixed",
+          "x": 171.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:fixed/app",
+          "text": "app",
+          "x": 277.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:fixed/app/Models",
+          "text": "Models",
+          "x": 383.4,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M427.8 58V70H384V84",
+      "boxes": [
+        {
+          "part": "php-file:fixed/app/Models/Tree.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "Tree.php",
+          "text": "table trees"
+        },
+        {
+          "part": "database:mysql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 144,
+          "y": 252,
+          "width": 204,
+          "height": 112,
+          "text": "1 of 1 table\ntrees"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:fixed/app/Models/Tree.php",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M228 159L228 245",
+          "arrow": {
+            "x": 228,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:fixed/app/Models",
+          "to": "database:mysql",
+          "removed": false,
+          "path": "M240 192L240 245",
+          "arrow": {
+            "x": 240,
+            "y": 252,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 248,
+            "y": 226
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     },
     {
       "open": "php-folder:queue/src",

@@ -589,20 +589,20 @@
     },
     {
       "open": "php-folder:travel/app",
-      "width": 699,
-      "height": 480,
-      "rowCount": 4,
+      "width": 612,
+      "height": 546,
+      "rowCount": 2,
       "frame": {
-        "x": 196.9,
-        "y": 134,
-        "width": 305.2,
-        "height": 192,
-        "heightNow": 192
+        "x": 84,
+        "y": 84,
+        "width": 504,
+        "height": 228,
+        "heightNow": 228
       },
       "head": {
-        "x": 210.9,
-        "y": 148,
-        "width": 171.2,
+        "x": 108,
+        "y": 94,
+        "width": 180,
         "height": 28,
         "text": "folder app · 1 inside"
       },
@@ -610,208 +610,92 @@
         {
           "name": null,
           "text": "php-addresses",
-          "x": 180.8,
-          "y": 30,
+          "x": 167.3,
+          "y": 24,
           "width": 125.4,
           "height": 34
         },
         {
           "name": "php-app:travel",
           "text": "travel",
-          "x": 340.2,
-          "y": 30,
+          "x": 326.7,
+          "y": 24,
           "width": 72,
           "height": 34
         },
         {
           "name": "php-folder:travel/app",
           "text": "app",
-          "x": 446.2,
-          "y": 30,
+          "x": 432.7,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M482.2 64C482.2 95 296.5 95 296.5 126L296.5 142L296.5 148",
+      "contains": "M468.7 58V84",
       "boxes": [
         {
           "part": "php-folder:travel/app/Services",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 247.5,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 120,
+          "y": 132,
+          "width": 432,
+          "height": 156,
+          "look": "frame",
+          "name": "Services/"
         },
-        {
-          "part": "js-app:guide",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 30,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "service:openai",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 236,
-          "y": 396,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "web-address:acme.io",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 442,
-          "y": 396,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:travel/app/Services",
-          "to": "js-app:guide",
-          "removed": false,
-          "path": "M297.8 298L297.8 318L297.8 334C297.8 361.5 116 361.5 116 389",
-          "arrow": {
-            "x": 116,
-            "y": 396,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:travel/app/Services",
-          "to": "service:openai",
-          "removed": false,
-          "path": "M349.5 298L349.5 318L349.5 334C349.5 361.5 322 361.5 322 389",
-          "arrow": {
-            "x": 322,
-            "y": 396,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:travel/app/Services",
-          "to": "web-address:acme.io",
-          "removed": false,
-          "path": "M401.2 298L401.2 318L401.2 334C401.2 361.5 555.5 361.5 555.5 389",
-          "arrow": {
-            "x": 555.5,
-            "y": 396,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:travel/app/Services",
-      "width": 699,
-      "height": 480,
-      "rowCount": 4,
-      "frame": {
-        "x": 88.5,
-        "y": 134,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 102.5,
-        "y": 148,
-        "width": 207.2,
-        "height": 28,
-        "text": "folder Services · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-addresses",
-          "x": 111.6,
-          "y": 30,
-          "width": 125.4,
-          "height": 34
-        },
-        {
-          "name": "php-app:travel",
-          "text": "travel",
-          "x": 271,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:travel/app",
-          "text": "app",
-          "x": 377,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:travel/app/Services",
-          "text": "Services",
-          "x": 483,
-          "y": 30,
-          "width": 104.4,
-          "height": 34
-        }
-      ],
-      "contains": "M535.2 64C535.2 95 206.1 95 206.1 126L206.1 142L206.1 148",
-      "boxes": [
         {
           "part": "php-file:travel/app/Services/Answers.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 128.5,
-          "y": 202,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 156,
+          "y": 177,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "Answers.php",
+          "text": "asks OpenAI",
+          "aside": "Answers the questions of a traveller with a model."
         },
         {
           "part": "php-file:travel/app/Services/Weather.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 2,
-          "x": 366.5,
-          "y": 202,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "service:openai",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 30,
-          "y": 396,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 156,
+          "y": 237,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "Weather.php",
+          "text": "asks weather.acme.io"
         },
         {
           "part": "js-app:guide",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 236,
-          "y": 396,
-          "width": 172,
+          "row": 1,
+          "x": 132,
+          "y": 372,
+          "width": 180,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 348,
+          "y": 372,
+          "width": 180,
           "height": 54
         },
         {
@@ -819,10 +703,10 @@
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 442,
-          "y": 396,
-          "width": 227,
+          "row": 1,
+          "x": 216,
+          "y": 468,
+          "width": 228,
           "height": 54
         }
       ],
@@ -831,21 +715,21 @@
           "from": "php-file:travel/app/Services/Answers.php",
           "to": "service:openai",
           "removed": false,
-          "path": "M230.5 298L230.5 318L230.5 334C230.5 361.5 116 361.5 116 389",
+          "path": "M516 216L532 216Q540 216 540 224L540 378Q540 384 534 384L535 384",
           "arrow": {
-            "x": 116,
-            "y": 396,
-            "direction": "down"
+            "x": 528,
+            "y": 384,
+            "direction": "left"
           }
         },
         {
           "from": "php-file:travel/app/Services/Weather.php",
           "to": "js-app:guide",
           "removed": false,
-          "path": "M429.7 298L429.7 318L429.7 334C429.7 361.5 322 361.5 322 389",
+          "path": "M300 267L300 365",
           "arrow": {
-            "x": 322,
-            "y": 396,
+            "x": 300,
+            "y": 372,
             "direction": "down"
           }
         },
@@ -853,14 +737,230 @@
           "from": "php-file:travel/app/Services/Weather.php",
           "to": "web-address:acme.io",
           "removed": false,
-          "path": "M507.3 298L507.3 318L507.3 334C507.3 361.5 555.5 361.5 555.5 389",
+          "path": "M336 267L336 461",
           "arrow": {
-            "x": 555.5,
-            "y": 396,
+            "x": 336,
+            "y": 468,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-folder:travel/app/Services",
+          "to": "js-app:guide",
+          "removed": false,
+          "path": "M288 288L288 365",
+          "arrow": {
+            "x": 288,
+            "y": 372,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:travel/app/Services",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M360 288L360 365",
+          "arrow": {
+            "x": 360,
+            "y": 372,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:travel/app/Services",
+          "to": "web-address:acme.io",
+          "removed": false,
+          "path": "M324 288L324 461",
+          "arrow": {
+            "x": 324,
+            "y": 468,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "php-folder:travel/app/Services",
+      "width": 550,
+      "height": 486,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 432,
+        "height": 168,
+        "heightNow": 168
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 217,
+        "height": 28,
+        "text": "folder Services · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-addresses",
+          "x": 62.1,
+          "y": 24,
+          "width": 125.4,
+          "height": 34
+        },
+        {
+          "name": "php-app:travel",
+          "text": "travel",
+          "x": 221.5,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:travel/app",
+          "text": "app",
+          "x": 327.5,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:travel/app/Services",
+          "text": "Services",
+          "x": 433.5,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M485.7 58V84",
+      "boxes": [
+        {
+          "part": "php-file:travel/app/Services/Answers.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 360,
+          "height": 54,
+          "look": "small",
+          "name": "Answers.php",
+          "text": "asks OpenAI",
+          "aside": "Answers the questions of a traveller with a model."
+        },
+        {
+          "part": "php-file:travel/app/Services/Weather.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 360,
+          "height": 30,
+          "look": "small",
+          "name": "Weather.php",
+          "text": "asks weather.acme.io"
+        },
+        {
+          "part": "js-app:guide",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 312,
+          "width": 180,
+          "height": 54
+        },
+        {
+          "part": "service:openai",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 312,
+          "y": 312,
+          "width": 180,
+          "height": 54
+        },
+        {
+          "part": "web-address:acme.io",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 180,
+          "y": 408,
+          "width": 228,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:travel/app/Services/Answers.php",
+          "to": "service:openai",
+          "removed": false,
+          "path": "M480 168L532 168Q540 168 540 176L540 316Q540 324 532 324L499 324",
+          "arrow": {
+            "x": 492,
+            "y": 324,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "php-file:travel/app/Services/Weather.php",
+          "to": "js-app:guide",
+          "removed": false,
+          "path": "M264 219L264 305",
+          "arrow": {
+            "x": 264,
+            "y": 312,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:travel/app/Services/Weather.php",
+          "to": "web-address:acme.io",
+          "removed": false,
+          "path": "M300 219L300 401",
+          "arrow": {
+            "x": 300,
+            "y": 408,
             "direction": "down"
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

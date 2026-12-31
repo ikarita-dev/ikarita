@@ -23,7 +23,7 @@ impl Files<'_> {
             .iter()
             .filter(|(_, is_frame)| to_frames || !**is_frame);
         let closed = closed.map(|(name, _)| name);
-        let callers = self.is_crate.then(|| self.many_callers(drawn, found));
+        let callers = self.joins.then(|| self.many_callers(drawn, found));
         let callers = callers.unwrap_or_default();
         for name in closed.filter(|name| !self.is_own(name)) {
             let open = self.index.name(self.open);

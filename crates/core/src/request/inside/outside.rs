@@ -133,10 +133,16 @@ impl Files<'_> {
             let by = group.used.values().flatten().copied();
             by.min().unwrap_or(usize::MAX)
         };
-        // In a Go app each handler uses many packages: the one that asks the
-        // most is first, and open.
-        let asks = |at: usize| Reverse(if self.is_go() { self.asking(at) } else { 0 });
-        order.sort_by_key(|(at, group)| (!group.first, asks(*at), place(group), *at));
+        // Each handler uses many folders: the one that asks the most is first,
+        // and open.
+        let asks = |at: usize, group: &Group| {
+            Reverse(match self.work.has_data_first(self.part(self.app)) {
+                true => group.used.keys().filter(|&&at| self.asks(at)).count(),
+                false if self.is_go() => self.asking(at),
+                false => 0,
+            })
+        };
+        order.sort_by_key(|(at, group)| (!group.first, asks(*at, group), place(group), *at));
         let folders = order.iter().filter(|(_, group)| !group.used.is_empty());
         let mut room = MOST_ROWS.saturating_sub(folders.count());
         room = room.clamp(MOST, MOST_IN_ALL);

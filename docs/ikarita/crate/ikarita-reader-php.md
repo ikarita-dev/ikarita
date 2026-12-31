@@ -99,7 +99,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 9
 
 - [module `ikarita-reader-php::describe`](ikarita-reader-php/describe.md) · Takes the description of a PHP file or App from its code, and refuses the texts of a framework skeleton. · uses 4, used by 1
-- [module `ikarita-reader-php::only_types`](ikarita-reader-php/only_types.md) · The files of CakePHP that only name a type of its database code (33i): an entity, a rule, the type of a query. · uses 2, used by 1
+- [module `ikarita-reader-php::only_types`](ikarita-reader-php/only_types.md) · The files of CakePHP and of Laravel that only name a type of the database code (33i): an entity, a rule, the type of a query or of a model. · uses 2, used by 1
 - [module `ikarita-reader-php::used`](ikarita-reader-php/used.md) · Finds the packages that one PHP file uses: by the namespace of a class, a function that opens a database, or a PDO address. · uses 5, used by 2
 
 ### Row 10

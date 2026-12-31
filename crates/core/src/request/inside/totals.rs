@@ -18,10 +18,10 @@ impl Files<'_> {
         }
     }
 
-    /// The URLs below a part. Two files of a crate can answer one address
-    /// with two methods: it counts one time, as in the first picture.
+    /// The URLs below a part. Two files can answer one address with two
+    /// methods: it counts one time, as in the first picture.
     pub(super) fn count_urls(&self, at: usize) -> usize {
-        if !self.is_crate {
+        if !self.joins {
             let files = self.files_below(at);
             return files.iter().map(|&at| urls(self.part(at)).len()).sum();
         }

@@ -174,12 +174,12 @@ pub(crate) fn facts(
         .iter()
         .map(|path| ikarita_model::Unread::file(path))
         .collect();
-    // The reader can also know the table of a call on an object of the code.
-    let asks: BTreeSet<&str> = asked
-        .tables
-        .iter()
-        .map(|own| own.from.path.as_str())
-        .collect();
+    // The reader can also know the table of a call on an object of the code, or
+    // see a call whose table only the run knows; and a model has a table.
+    let asks = asked.tables.iter().map(|own| own.from.path.as_str());
+    let open = asked.open.iter().map(|own| own.from.path.as_str());
+    let models = asked.models.iter().map(|own| own.path.as_str());
+    let asks: BTreeSet<&str> = asks.chain(open).chain(models).collect();
     services
         .only_types
         .retain(|place| !asks.contains(place.path.as_str()));

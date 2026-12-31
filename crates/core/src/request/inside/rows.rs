@@ -230,10 +230,13 @@ impl Files<'_> {
         let start = if self.is_inline(at) { "mod " } else { "" };
         let name = format!("{start}{}{end}", self.label(at));
         let mut text = self.does(at);
-        if self.is_go() && !self.is_folder(at) {
+        if self.fills_rows() && !self.is_folder(at) {
             // Eight names with no word say nothing.
-            text = text.or_else(|| self.uses_words(at));
+            text = text
+                .or_else(|| self.shows(at))
+                .or_else(|| self.uses_words(at));
             text = text.or_else(|| self.used_by(at));
+            text = text.or_else(|| self.extended_by(at));
         }
         let mut item = self.small(at, name, text);
         if !self.index.is_folder(at) {

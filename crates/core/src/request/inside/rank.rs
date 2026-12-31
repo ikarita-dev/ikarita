@@ -2,9 +2,9 @@
 //! rows of the first picture, then the files that ask the most.
 
 use std::cmp::Reverse;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::Role;
+use ikarita_model::{FactName, Interface, Role};
 
 use super::files::Files;
 use crate::request::folders::urls;
@@ -97,6 +97,57 @@ impl Files<'_> {
         let last = |at: usize| self.is_go() && self.is_folder(at);
         all.sort_by_cached_key(|&at| (last(at), self.rank(at), self.index.name(at).clone(), at));
         all
+    }
+
+    /// True for an App whose rows say which files they use when they do nothing
+    /// else that the map knows.
+    pub(super) fn fills_rows(&self) -> bool {
+        self.is_go() || self.joins && !self.is_crate
+    }
+
+    /// `shop:send-bills`: what a person types to run a file of commands.
+    pub(super) fn commands(&self, at: usize) -> Option<String> {
+        let own = self.part(at).entry_points.iter();
+        let own = own.filter(|own| own.interface == Interface::Cli && self.has_models());
+        let own: BTreeSet<&str> = own.map(|own| own.label.as_str()).collect();
+        let mut fixed = own.iter().filter(|name| !name.contains('…'));
+        match own.len() {
+            0 | 1 => fixed.next().map(|name| (*name).to_owned()),
+            many => Some(format!("{many} commands")),
+        }
+        .filter(|_| self.fills_rows())
+    }
+
+    /// `shows edit.blade.php`: for a file with a page and nothing else to say.
+    pub(super) fn shows(&self, at: usize) -> Option<String> {
+        let pages =
+            (self.fills_rows() && !self.is_folder(at)).then(|| self.part(at).pages.as_slice())?;
+        match pages {
+            [] => None,
+            [only] => {
+                let name = only.label.rsplit('/').next().unwrap_or(&only.label);
+                Some(format!("shows {name}"))
+            }
+            more => Some(format!("shows {} pages", more.len())),
+        }
+    }
+
+    /// `24 files extend it`: for a base class that almost each file of its
+    /// kind extends, which has no lines. None when two files have its name.
+    pub(super) fn extended_by(&self, at: usize) -> Option<String> {
+        let name = |at: usize| self.file(at)?.rsplit('/').next()?.split('.').next();
+        let own = name(at).filter(|_| self.has_models())?;
+        let files = self.files_below(self.app);
+        let extends = |at: &&usize| {
+            let mut facts = self.part(**at).facts.iter();
+            facts.any(|fact| fact.name == FactName::BaseClass && fact.value == own)
+        };
+        let number = files.iter().filter(extends).count();
+        let is_only = files.iter().filter(|&&at| name(at) == Some(own)).count() == 1;
+        (is_only && number > 0).then(|| match number {
+            1 => "1 file extends it".to_owned(),
+            many => format!("{many} files extend it"),
+        })
     }
 
     /// `14 files use it`: for a row of a full folder with nothing else to say.

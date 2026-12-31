@@ -41,7 +41,7 @@ Indirect: 6 more parts, through the parts above.
 
 - [module `ikarita-reader-php::parse::asks`](asks.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-php/src/parse/asks.rs:9`](../../../../../crates/reader-php/src/parse/asks.rs#L9)
 - [module `ikarita-reader-php::parse::calls`](calls.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/calls.rs:7`](../../../../../crates/reader-php/src/parse/calls.rs#L7)
-- [module `ikarita-reader-php::parse::members`](members.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:105`](../../../../../crates/reader-php/src/parse/members.rs#L105)
+- [module `ikarita-reader-php::parse::members`](members.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:106`](../../../../../crates/reader-php/src/parse/members.rs#L106)
 
 Indirect: 2 more parts, through the parts above.
 

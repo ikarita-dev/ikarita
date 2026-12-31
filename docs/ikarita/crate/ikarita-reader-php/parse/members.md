@@ -25,9 +25,9 @@ None.
 ## Uses
 
 - [module `ikarita-reader-php::parse::eval`](eval.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:4`](../../../../../crates/reader-php/src/parse/members.rs#L4)
-- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:105`](../../../../../crates/reader-php/src/parse/members.rs#L105)
+- [module `ikarita-reader-php::parse::inside`](inside.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:106`](../../../../../crates/reader-php/src/parse/members.rs#L106)
 - [module `ikarita-reader-php::parse::names`](names.md) · approximate · `use` line · [`crates/reader-php/src/parse/members.rs:5`](../../../../../crates/reader-php/src/parse/members.rs#L5)
-- [module `ikarita-reader-php::parse::setting_names`](setting_names.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:104`](../../../../../crates/reader-php/src/parse/members.rs#L104)
+- [module `ikarita-reader-php::parse::setting_names`](setting_names.md) · approximate · path in the code · [`crates/reader-php/src/parse/members.rs:105`](../../../../../crates/reader-php/src/parse/members.rs#L105)
 - [module `ikarita-reader-php::parse::value`](value.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/parse/members.rs:6`](../../../../../crates/reader-php/src/parse/members.rs#L6)
 
 Indirect: 5 more parts, through the parts above.

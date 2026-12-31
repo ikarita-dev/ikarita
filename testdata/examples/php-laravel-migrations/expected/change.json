@@ -113,6 +113,10 @@
           "mark": "changed"
         },
         {
+          "part": "php-folder:app/Http/Controllers",
+          "mark": "changed"
+        },
+        {
           "part": "route-file:routes",
           "mark": "may-be-affected"
         }
@@ -137,6 +141,10 @@
         {
           "part": "database:postgresql",
           "mark": "may-be-affected"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/HarvestController.php",
+          "mark": "changed"
         },
         {
           "part": "php-folder:app/Http/Controllers",
@@ -177,13 +185,7 @@
           "mark": "may-be-affected"
         }
       ],
-      "lines": [
-        {
-          "from": "php-file:app/Http/Controllers/HarvestController.php",
-          "to": "database:postgresql",
-          "change": "new"
-        }
-      ],
+      "lines": [],
       "counts": {
         "new": 0,
         "changed": 1,
@@ -195,6 +197,10 @@
       "open": "php-folder:app/Models",
       "boxes": [
         {
+          "part": "php-file:app/Http/Controllers/HarvestController.php",
+          "mark": "changed"
+        },
+        {
           "part": "php-folder:app/Http",
           "mark": "changed"
         }
@@ -202,7 +208,7 @@
       "lines": [],
       "counts": {
         "new": 0,
-        "changed": 1,
+        "changed": 2,
         "removed": 0,
         "mayBeAffected": 0
       }

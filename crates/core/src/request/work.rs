@@ -71,16 +71,26 @@ pub struct Work {
 /// The stacks that had the picture of 33i first: their pictures stay as they
 /// are.
 const FIRST_STACKS: [&str; 3] = ["Next.js app", "Rails app", "Rails engine"];
+/// The PHP stacks with fixed folders, whose reader says who shows a page and
+/// which tables there are.
+pub(super) const PHP_STACKS: [&str; 2] = ["CakePHP app", "Laravel app"];
 
 impl Work {
     /// True for an App whose folders have the picture of 33i.
     pub(super) fn opens(&self, app: &Part) -> bool {
-        FIRST_STACKS.contains(&app.word.as_str()) || app.word == "CakePHP app"
+        FIRST_STACKS.contains(&app.word.as_str()) || PHP_STACKS.contains(&app.word.as_str())
     }
 
     /// True for an App whose large folders have joined lines and short words.
     pub(super) fn joins(&self, app: &Part) -> bool {
         !FIRST_STACKS.contains(&app.word.as_str())
+    }
+
+    /// True for an App whose controllers use many folders of `app/`: the ones
+    /// that ask the data come first. In CakePHP the pages of a controller are
+    /// near the top, and its tables are in one folder.
+    pub(super) fn has_data_first(&self, app: &Part) -> bool {
+        app.word == "Laravel app"
     }
 
     /// True for a relation to a database whose code only names a type of it,

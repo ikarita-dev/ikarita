@@ -183,3 +183,57 @@ fn a_class_that_extends_the_table_class_of_a_package_has_its_table() {
         [("src/Model/Table/SeedsTable.php", "seeds")]
     );
 }
+
+#[test]
+fn an_attribute_of_laravel_names_the_table_of_a_model() {
+    let model = |class: &str, attribute: &str| {
+        format!(
+            "<?php namespace App\\Models; use Illuminate\\Database\\Eloquent\\Attributes\\Table; use Illuminate\\Database\\Eloquent\\Model;
+            {attribute} final class {class} extends Model {{}}"
+        )
+    };
+    let (named, first) = (
+        model("Key", "#[Table(name: 'door_keys')]"),
+        model("Bill", "#[Table('old_bills')]"),
+    );
+    // Another argument is no name.
+    let other = model("Seat", "#[Table(key: 'number')]");
+    let facts = facts_of(&[
+        ("composer.json", LARAVEL),
+        ("artisan", "<?php"),
+        ("app/Models/Bill.php", &first),
+        ("app/Models/Key.php", &named),
+        ("app/Models/Seat.php", &other),
+    ]);
+    let expected = [
+        ("app/Models/Bill.php", "old_bills"),
+        ("app/Models/Key.php", "door_keys"),
+        ("app/Models/Seat.php", "seats"),
+    ];
+    assert_eq!(models(&facts), expected);
+}
+
+#[test]
+fn a_file_of_laravel_that_only_names_a_model_asks_nothing() {
+    let cast = "<?php namespace App; use Illuminate\\Database\\Eloquent\\Model; class Money {
+        function get(Model $model, $key, $value) { return $value / 100; } }";
+    let link = "<?php namespace App; use Illuminate\\Database\\Connection; class Driver {
+        function name(Connection $link) { return $link->getDriverName(); } }";
+    let raw = "<?php namespace App; use Illuminate\\Database\\Connection; class Raw {
+        function all(Connection $link) { return $link->select('SELECT 1'); } }";
+    let both = "<?php namespace App; use Illuminate\\Support\\Facades\\DB; class Both {
+        function run($do) { return DB::transaction($do); } }";
+    let seat = "<?php namespace App\\Models; use Illuminate\\Database\\Eloquent\\Model; class Seat extends Model {}";
+    let facts = facts_of(&[
+        ("composer.json", LARAVEL),
+        ("artisan", "<?php"),
+        ("app/Both.php", both),
+        ("app/Driver.php", link),
+        ("app/Models/Seat.php", seat),
+        ("app/Money.php", cast),
+        ("app/Raw.php", raw),
+    ]);
+    let only = facts.only_types.iter().map(|own| own.path.as_str());
+    let only: Vec<&str> = only.collect();
+    assert_eq!(only, ["app/Driver.php", "app/Money.php"]);
+}

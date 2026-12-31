@@ -1,7 +1,7 @@
 ---
 type: Part
 title: "module ikarita-reader-php::only_types"
-description: "The files of CakePHP that only name a type of its database code (33i): an entity, a rule, the type of a query."
+description: "The files of CakePHP and of Laravel that only name a type of the database code (33i): an entity, a rule, the type of a query or of a model."
 x-ikarita-format: "1"
 ---
 
@@ -14,8 +14,9 @@ x-ikarita-format: "1"
 
 ## What it does
 
-> The files of CakePHP that only name a type of its database code (33i):
-> an entity, a rule, the type of a query. Such a file asks no table.
+> The files of CakePHP and of Laravel that only name a type of the database
+> code (33i): an entity, a rule, the type of a query or of a model. Such a
+> file asks no table.
 
 ## Entry points and pages
 
@@ -23,8 +24,8 @@ None.
 
 ## Uses
 
-- [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/only_types.rs:4`](../../../../crates/reader-php/src/only_types.rs#L4)
-- [module `ikarita-reader-php::used`](used.md) · approximate · `use` line · [`crates/reader-php/src/only_types.rs:5`](../../../../crates/reader-php/src/only_types.rs#L5)
+- [module `ikarita-reader-php::parse`](parse.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/only_types.rs:5`](../../../../crates/reader-php/src/only_types.rs#L5)
+- [module `ikarita-reader-php::used`](used.md) · approximate · `use` line · [`crates/reader-php/src/only_types.rs:6`](../../../../crates/reader-php/src/only_types.rs#L6)
 
 Indirect: 24 more parts, through the parts above.
 

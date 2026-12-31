@@ -618,7 +618,8 @@
           "width": 540,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "2 files extend it"
         },
         {
           "part": "php-folder:src/Model",
@@ -1012,7 +1013,8 @@
           "width": 540,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "AppController.php",
+          "text": "2 files extend it"
         },
         {
           "part": "php-folder:src/Model",

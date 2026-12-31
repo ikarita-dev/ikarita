@@ -331,533 +331,166 @@
     },
     {
       "open": "php-folder:app",
-      "width": 522,
-      "height": 738,
-      "rowCount": 6,
+      "width": 1344,
+      "height": 668,
+      "rowCount": 2,
       "frame": {
-        "x": 108.1,
-        "y": 242,
-        "width": 305.2,
-        "height": 342,
-        "heightNow": 342
+        "x": 444,
+        "y": 84,
+        "width": 444,
+        "height": 372,
+        "heightNow": 372
       },
       "head": {
-        "x": 122.1,
-        "y": 256,
-        "width": 171.2,
+        "x": 468,
+        "y": 94,
+        "width": 246,
         "height": 28,
-        "text": "folder app · 2 inside"
+        "text": "folder app · 4 URLs · 2 inside"
       },
       "path": [
         {
           "name": null,
           "text": "php-laravel-migrations-before",
-          "x": 82.6,
-          "y": 30,
+          "x": 487.9,
+          "y": 24,
           "width": 250.2,
           "height": 34
         },
         {
           "name": "php-folder:app",
           "text": "app",
-          "x": 366.8,
-          "y": 30,
+          "x": 772.1,
+          "y": 24,
           "width": 72,
           "height": 34
         }
       ],
-      "contains": "M402.8 64C402.8 87 363.7 87 363.7 110L363.7 180C363.7 207 207.7 207 207.7 234L207.7 250L207.7 256",
+      "contains": "M808.1 58V84",
       "boxes": [
         {
           "part": "route-file:routes",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 174.7,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs"
         },
         {
           "part": "php-folder:app/Http",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 158.7,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 158.7,
-          "y": 460,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "database:postgresql",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 30,
-          "y": 654,
-          "width": 200.4,
-          "height": 54
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 5,
-          "x": 264.4,
-          "y": 654,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app/Http",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M221.9 406C221.9 429.5 260.7 429.5 260.7 453",
-          "arrow": {
-            "x": 260.7,
-            "y": 460,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M299.5 406C299.5 429 379.7 429 379.7 452L379.7 564L379.7 576L379.7 592C379.7 619.5 377.9 619.5 377.9 647",
-          "arrow": {
-            "x": 377.9,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Models",
-          "to": "database:postgresql",
-          "removed": false,
-          "path": "M260.7 556L260.7 576L260.7 592C260.7 619.5 130.2 619.5 130.2 647",
-          "arrow": {
-            "x": 130.2,
-            "y": 654,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http",
-          "removed": false,
-          "path": "M260.7 172C260.7 203 310.3 203 310.3 234L310.3 250L310.3 248L310.3 292C310.3 297.5 260.7 297.5 260.7 303",
-          "arrow": {
-            "x": 260.7,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Http",
-      "width": 524,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 105.5,
-        "y": 242,
-        "width": 312.4,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 119.5,
-        "y": 256,
-        "width": 178.4,
-        "height": 28,
-        "text": "folder Http · 1 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-migrations-before",
-          "x": 30,
-          "y": 30,
-          "width": 250.2,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 314.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http",
-          "text": "Http",
-          "x": 420.2,
-          "y": 30,
-          "width": 73.2,
-          "height": 34
-        }
-      ],
-      "contains": "M456.8 64C456.8 87 364.7 87 364.7 110L364.7 180C364.7 207 208.7 207 208.7 234L208.7 250L208.7 256",
-      "boxes": [
-        {
-          "part": "route-file:routes",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 175.7,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 480,
+          "y": 132,
+          "width": 372,
+          "height": 96,
+          "look": "frame",
+          "name": "Http/"
         },
         {
           "part": "php-folder:app/Http/Controllers",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 159.7,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 177,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/",
+          "text": "4 URLs"
         },
         {
           "part": "php-folder:app/Models",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 45.2,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 251.2,
-          "y": 504,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M222.9 406L222.9 426L222.9 442C222.9 469.5 131.2 469.5 131.2 497",
-          "arrow": {
-            "x": 131.2,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-folder:app/Http/Controllers",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M300.5 406L300.5 426L300.5 442C300.5 469.5 364.7 469.5 364.7 497",
-          "arrow": {
-            "x": 364.7,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-folder:app/Http/Controllers",
-          "removed": false,
-          "path": "M261.7 172C261.7 203 314.9 203 314.9 234L314.9 250L314.9 248L314.9 292C314.9 297.5 261.7 297.5 261.7 303",
-          "arrow": {
-            "x": 261.7,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Http/Controllers",
-      "width": 684,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 81,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 95,
-        "y": 256,
-        "width": 236,
-        "height": 28,
-        "text": "Laravel controllers · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-migrations-before",
-          "x": 30,
-          "y": 30,
-          "width": 250.2,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 314.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http",
-          "text": "Http",
-          "x": 420.2,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Http/Controllers",
-          "text": "Controllers",
-          "x": 526.2,
-          "y": 30,
-          "width": 127.8,
-          "height": 34
-        }
-      ],
-      "contains": "M590.1 64C590.1 87 445 87 445 110L445 180C445 207 213 207 213 234L213 250L213 256",
-      "boxes": [
-        {
-          "part": "route-file:routes",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 256,
-          "y": 118,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "php-file:app/Http/Controllers/HarvestController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 121,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-file:app/Http/Controllers/BedController.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 3,
-          "x": 359,
-          "y": 310,
-          "width": 204,
-          "height": 96
-        },
-        {
-          "part": "php-folder:app/Models",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 125.5,
-          "y": 504,
-          "width": 172,
-          "height": 54
-        },
-        {
-          "part": "template-folder:resources/views",
-          "band": "used-by-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 4,
-          "x": 331.5,
-          "y": 504,
-          "width": 227,
-          "height": 54
-        }
-      ],
-      "lines": [
-        {
-          "from": "php-file:app/Http/Controllers/BedController.php",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M422.2 406L422.2 426L422.2 442C422.2 469.5 244.2 469.5 244.2 497",
-          "arrow": {
-            "x": 244.2,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-file:app/Http/Controllers/BedController.php",
-          "to": "template-folder:resources/views",
-          "removed": false,
-          "path": "M499.8 406L499.8 426L499.8 442C499.8 469.5 445 469.5 445 497",
-          "arrow": {
-            "x": 445,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "php-file:app/Http/Controllers/HarvestController.php",
-          "to": "php-folder:app/Models",
-          "removed": false,
-          "path": "M223 406L223 426L223 442C223 469.5 178.8 469.5 178.8 497",
-          "arrow": {
-            "x": 178.8,
-            "y": 504,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-file:app/Http/Controllers/BedController.php",
-          "removed": false,
-          "path": "M374.7 172C374.7 203 426.5 203 426.5 234L426.5 250L426.5 248L426.5 292C426.5 297.5 461 297.5 461 303",
-          "arrow": {
-            "x": 461,
-            "y": 310,
-            "direction": "down"
-          }
-        },
-        {
-          "from": "route-file:routes",
-          "to": "php-file:app/Http/Controllers/HarvestController.php",
-          "removed": false,
-          "path": "M309.3 172C309.3 203 348 203 348 234L348 250L348 248L348 292C348 297.5 223 297.5 223 303",
-          "arrow": {
-            "x": 223,
-            "y": 310,
-            "direction": "down"
-          }
-        }
-      ]
-    },
-    {
-      "open": "php-folder:app/Models",
-      "width": 582,
-      "height": 588,
-      "rowCount": 5,
-      "frame": {
-        "x": 30,
-        "y": 242,
-        "width": 522,
-        "height": 192,
-        "heightNow": 192
-      },
-      "head": {
-        "x": 44,
-        "y": 256,
-        "width": 207.2,
-        "height": 28,
-        "text": "Eloquent models · 2 inside"
-      },
-      "path": [
-        {
-          "name": null,
-          "text": "php-laravel-migrations-before",
-          "x": 51.5,
-          "y": 30,
-          "width": 250.2,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app",
-          "text": "app",
-          "x": 335.7,
-          "y": 30,
-          "width": 72,
-          "height": 34
-        },
-        {
-          "name": "php-folder:app/Models",
-          "text": "Models",
-          "x": 441.7,
-          "y": 30,
-          "width": 88.8,
-          "height": 34
-        }
-      ],
-      "contains": "M486.1 64C486.1 87 394 87 394 110L394 180C394 207 147.6 207 147.6 234L147.6 250L147.6 256",
-      "boxes": [
-        {
-          "part": "php-folder:app/Http",
-          "band": "uses-level",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 205,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 480,
+          "y": 252,
+          "width": 372,
+          "height": 180,
+          "look": "frame",
+          "name": "Models/"
         },
         {
           "part": "php-file:app/Models/Bed.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 70,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 297,
+          "width": 300,
+          "height": 54,
+          "look": "small",
+          "name": "Bed.php",
+          "text": "table beds",
+          "aside": "One bed of the garden, with its number."
         },
         {
           "part": "php-file:app/Models/Harvest.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 308,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 516,
+          "y": 357,
+          "width": 300,
+          "height": 54,
+          "look": "small",
+          "name": "Harvest.php",
+          "text": "table harvests",
+          "aside": "What a person took from a bed on one day."
         },
         {
-          "part": "database:postgresql",
+          "part": "template-folder:resources/views",
           "band": "used-by-level",
           "removed": false,
           "changeOnly": false,
-          "row": 4,
-          "x": 190.8,
-          "y": 504,
-          "width": 200.4,
-          "height": 54
+          "row": 0,
+          "x": 996,
+          "y": 84,
+          "width": 324,
+          "height": 96,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "4 files"
+        },
+        {
+          "part": "template-folder:resources/views/beds",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1032,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "beds/",
+          "text": "2 files"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 540,
+          "y": 516,
+          "width": 240,
+          "height": 128,
+          "text": "2 of 2 tables\nbeds · read\nharvests · read and written"
         }
       ],
       "lines": [
@@ -865,64 +498,1089 @@
           "from": "php-file:app/Models/Bed.php",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M172 406L172 426L172 442C172 469.5 252.9 469.5 252.9 497",
+          "path": "M516 336L510 336Q504 336 504 342L504 520Q504 528 512 528L533 528",
           "arrow": {
-            "x": 252.9,
-            "y": 504,
-            "direction": "down"
-          }
+            "x": 540,
+            "y": 528,
+            "direction": "right"
+          },
+          "quiet": true
         },
         {
           "from": "php-file:app/Models/Harvest.php",
           "to": "database:postgresql",
           "removed": false,
-          "path": "M410 406L410 426L410 442C410 469.5 329.1 469.5 329.1 497",
+          "path": "M636 411L636 509",
           "arrow": {
-            "x": 329.1,
-            "y": 504,
+            "x": 636,
+            "y": 516,
             "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M660 456L660 509",
+          "arrow": {
+            "x": 660,
+            "y": 516,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 668,
+            "y": 490
           }
         },
         {
           "from": "php-folder:app/Http",
+          "to": "php-folder:app/Models",
+          "removed": false,
+          "path": "M660 228L660 245",
+          "arrow": {
+            "x": 660,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http",
+          "to": "template-folder:resources/views/beds",
+          "removed": false,
+          "path": "M852 168L858 168Q864 168 864 162L864 152Q864 144 872 144L1025 144",
+          "arrow": {
+            "x": 1032,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M816 192L904 192Q912 192 912 200L912 520Q912 528 904 528L787 528",
+          "arrow": {
+            "x": 780,
+            "y": 528,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
           "to": "php-file:app/Models/Bed.php",
           "removed": false,
-          "path": "M258.3 172C258.3 203 268.2 203 268.2 234L268.2 250L268.2 248L268.2 292C268.2 297.5 172 297.5 172 303",
+          "path": "M804 207L804 212Q804 216 808 216L832 216Q840 216 840 224L840 304Q840 312 832 312L823 312",
           "arrow": {
-            "x": 172,
-            "y": 310,
+            "x": 816,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 848,
+            "y": 244
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Models/Harvest.php",
+          "removed": false,
+          "path": "M528 207L528 212Q528 216 524 216L500 216Q492 216 492 224L492 364Q492 372 500 372L509 372",
+          "arrow": {
+            "x": 516,
+            "y": 372,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 500,
+            "y": 244
+          }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/beds",
+          "removed": false,
+          "path": "M804 177L804 172Q804 168 808 168L1040 168Q1044 168 1044 164L1044 166",
+          "arrow": {
+            "x": 1044,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "shows",
+            "x": 906,
+            "y": 159
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M648 432L648 509",
+          "arrow": {
+            "x": 648,
+            "y": 516,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http",
+          "removed": false,
+          "path": "M336 144L342 144Q348 144 348 150L348 160Q348 168 356 168L473 168",
+          "arrow": {
+            "x": 480,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Controllers",
+          "removed": false,
+          "path": "M324 159L324 184Q324 192 332 192L509 192",
+          "arrow": {
+            "x": 516,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 405,
+            "y": 183
+          }
+        }
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Http",
+      "width": 1440,
+      "height": 548,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 528,
+        "height": 252,
+        "heightNow": 252
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "folder Http · 4 URLs · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-migrations-before",
+          "x": 476.3,
+          "y": 24,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 760.5,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 866.5,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M903.1 58V84",
+      "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs"
+        },
+        {
+          "part": "php-folder:app/Http/Controllers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 132,
+          "width": 456,
+          "height": 180,
+          "look": "frame",
+          "name": "Controllers/"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/BedController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 177,
+          "width": 384,
+          "height": 54,
+          "look": "small",
+          "name": "BedController.php",
+          "text": "/ +1 · reads beds",
+          "aside": "Shows the beds of the garden."
+        },
+        {
+          "part": "php-file:app/Http/Controllers/HarvestController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 516,
+          "y": 237,
+          "width": 384,
+          "height": 54,
+          "look": "small",
+          "name": "HarvestController.php",
+          "text": "/harvests/{harvest} +1",
+          "aside": "Writes down what a person took home."
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1080,
+          "y": 84,
+          "width": 336,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "2 of 2 used here"
+        },
+        {
+          "part": "php-file:app/Models/Bed.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "Bed.php",
+          "text": "table beds"
+        },
+        {
+          "part": "php-file:app/Models/Harvest.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 165,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "Harvest.php",
+          "text": "table harvests"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1080,
+          "y": 240,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "4 files"
+        },
+        {
+          "part": "template-folder:resources/views/beds",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 285,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "beds/",
+          "text": "2 files"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 768,
+          "y": 396,
+          "width": 240,
+          "height": 128,
+          "text": "2 of 2 tables\nbeds · read\nharvests · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M900 216L906 216Q912 216 912 222L912 389",
+          "arrow": {
+            "x": 912,
+            "y": 396,
             "direction": "down"
           }
         },
         {
-          "from": "php-folder:app/Http",
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "php-file:app/Models/Bed.php",
+          "removed": false,
+          "path": "M900 192L1096 192Q1104 192 1104 184L1104 150Q1104 144 1110 144L1109 144",
+          "arrow": {
+            "x": 1116,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 987,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "template-folder:resources/views/beds",
+          "removed": false,
+          "path": "M900 204L988 204Q996 204 996 212L996 292Q996 300 1004 300L1109 300",
+          "arrow": {
+            "x": 1116,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 1002,
+            "y": 291
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/HarvestController.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M780 291L780 389",
+          "arrow": {
+            "x": 780,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 653,
+            "y": 353
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/HarvestController.php",
           "to": "php-file:app/Models/Harvest.php",
           "removed": false,
-          "path": "M323.7 172C323.7 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "path": "M900 252L1048 252Q1056 252 1056 244L1056 188Q1056 180 1064 180L1109 180",
           "arrow": {
-            "x": 410,
-            "y": 310,
-            "direction": "down"
+            "x": 1116,
+            "y": 180,
+            "direction": "right"
           }
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Models/Bed.php",
+          "removed": false,
+          "path": "M936 168L988 168Q996 168 996 160L996 152Q996 144 1004 144L1109 144",
+          "arrow": {
+            "x": 1116,
+            "y": 144,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "php-file:app/Models/Harvest.php",
+          "removed": false,
+          "path": "M936 252L1048 252Q1056 252 1056 244L1056 188Q1056 180 1064 180L1109 180",
+          "arrow": {
+            "x": 1116,
+            "y": 180,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Http/Controllers",
+          "to": "template-folder:resources/views/beds",
+          "removed": false,
+          "path": "M936 300L1109 300",
+          "arrow": {
+            "x": 1116,
+            "y": 300,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1080 204L1074 204Q1068 204 1068 210L1068 400Q1068 408 1060 408L1015 408",
+          "arrow": {
+            "x": 1008,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 1076,
+            "y": 352
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/BedController.php",
+          "removed": false,
+          "path": "M324 159L324 184Q324 192 332 192L509 192",
+          "arrow": {
+            "x": 516,
+            "y": 192,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 405,
+            "y": 183
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/HarvestController.php",
+          "removed": false,
+          "path": "M312 159L312 244Q312 252 320 252L509 252",
+          "arrow": {
+            "x": 516,
+            "y": 252,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-folder:app/Http/Controllers",
+          "removed": false,
+          "path": "M336 144L342 144Q348 144 348 150L348 160Q348 168 356 168L473 168",
+          "arrow": {
+            "x": 480,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
         }
-      ]
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
     },
     {
-      "open": "template-folder:resources/views",
-      "width": 504,
-      "height": 436,
-      "rowCount": 4,
+      "open": "php-folder:app/Http/Controllers",
+      "width": 1368,
+      "height": 548,
+      "rowCount": 2,
       "frame": {
-        "x": 45,
-        "y": 242,
-        "width": 413.2,
+        "x": 444,
+        "y": 84,
+        "width": 456,
         "height": 192,
         "heightNow": 192
       },
       "head": {
-        "x": 59,
-        "y": 256,
-        "width": 279.2,
+        "x": 468,
+        "y": 94,
+        "width": 313,
+        "height": 28,
+        "text": "Laravel controllers · 4 URLs · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-migrations-before",
+          "x": 360,
+          "y": 24,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 644.2,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http",
+          "text": "Http",
+          "x": 750.2,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Http/Controllers",
+          "text": "Controllers",
+          "x": 856.2,
+          "y": 24,
+          "width": 127.8,
+          "height": 34
+        }
+      ],
+      "contains": "M920.1 58V70H876V84",
+      "boxes": [
+        {
+          "part": "route-file:routes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "4 URLs"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/BedController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 384,
+          "height": 54,
+          "look": "small",
+          "name": "BedController.php",
+          "text": "/ +1 · reads beds",
+          "aside": "Shows the beds of the garden."
+        },
+        {
+          "part": "php-file:app/Http/Controllers/HarvestController.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 384,
+          "height": 54,
+          "look": "small",
+          "name": "HarvestController.php",
+          "text": "/harvests/{harvest} +1",
+          "aside": "Writes down what a person took home."
+        },
+        {
+          "part": "php-folder:app/Models",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1008,
+          "y": 84,
+          "width": 336,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Models/",
+          "text": "2 of 2 used here"
+        },
+        {
+          "part": "php-file:app/Models/Bed.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 129,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "Bed.php",
+          "text": "table beds"
+        },
+        {
+          "part": "php-file:app/Models/Harvest.php",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 165,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "Harvest.php",
+          "text": "table harvests"
+        },
+        {
+          "part": "template-folder:resources/views",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1008,
+          "y": 240,
+          "width": 336,
+          "height": 96,
+          "look": "frame",
+          "name": "resources/views/",
+          "text": "4 files"
+        },
+        {
+          "part": "template-folder:resources/views/beds",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1044,
+          "y": 285,
+          "width": 264,
+          "height": 30,
+          "look": "small",
+          "name": "beds/",
+          "text": "2 files"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 240,
+          "height": 128,
+          "text": "2 of 2 tables\nbeds · read\nharvests · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M864 168L870 168Q876 168 876 174L876 389",
+          "arrow": {
+            "x": 876,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "php-file:app/Models/Bed.php",
+          "removed": false,
+          "path": "M864 144L1037 144",
+          "arrow": {
+            "x": 1044,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 951,
+            "y": 135
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "template-folder:resources/views/beds",
+          "removed": false,
+          "path": "M864 156L916 156Q924 156 924 164L924 292Q924 300 932 300L1037 300",
+          "arrow": {
+            "x": 1044,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 932,
+            "y": 172
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/HarvestController.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 243L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 605,
+            "y": 323
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/HarvestController.php",
+          "to": "php-file:app/Models/Harvest.php",
+          "removed": false,
+          "path": "M864 204L1052 204Q1056 204 1056 200L1056 202",
+          "arrow": {
+            "x": 1056,
+            "y": 195,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1008 192L956 192Q948 192 948 200L948 389",
+          "arrow": {
+            "x": 948,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 956,
+            "y": 352
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/BedController.php",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "route-file:routes",
+          "to": "php-file:app/Http/Controllers/HarvestController.php",
+          "removed": false,
+          "path": "M324 159L324 196Q324 204 332 204L473 204",
+          "arrow": {
+            "x": 480,
+            "y": 204,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "route-file:routes",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "php-folder:app/Models",
+      "width": 1182,
+      "height": 488,
+      "rowCount": 2,
+      "frame": {
+        "x": 744,
+        "y": 84,
+        "width": 372,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 768,
+        "y": 94,
+        "width": 217,
+        "height": 28,
+        "text": "Eloquent models · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "php-laravel-migrations-before",
+          "x": 690.5,
+          "y": 24,
+          "width": 250.2,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app",
+          "text": "app",
+          "x": 974.7,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "php-folder:app/Models",
+          "text": "Models",
+          "x": 1080.7,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M1125.1 58V70H1092V84",
+      "boxes": [
+        {
+          "part": "php-folder:app/Http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 552,
+          "height": 132,
+          "look": "frame",
+          "name": "app/Http/",
+          "text": "2 of 2 use it"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/BedController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/BedController.php",
+          "text": "/ +1 · reads beds"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/HarvestController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "Controllers/HarvestController.php",
+          "text": "/harvests/{harvest} +1"
+        },
+        {
+          "part": "php-file:app/Models/Bed.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 780,
+          "y": 129,
+          "width": 300,
+          "height": 54,
+          "look": "small",
+          "name": "Bed.php",
+          "text": "table beds",
+          "aside": "One bed of the garden, with its number."
+        },
+        {
+          "part": "php-file:app/Models/Harvest.php",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 780,
+          "y": 189,
+          "width": 300,
+          "height": 54,
+          "look": "small",
+          "name": "Harvest.php",
+          "text": "table harvests",
+          "aside": "What a person took from a bed on one day."
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 492,
+          "y": 336,
+          "width": 204,
+          "height": 128,
+          "text": "2 of 2 tables\nbeds\nharvests"
+        }
+      ],
+      "lines": [
+        {
+          "from": "php-file:app/Http/Controllers/BedController.php",
+          "to": "php-file:app/Models/Bed.php",
+          "removed": false,
+          "path": "M600 192L760 192Q768 192 768 184L768 174Q768 168 774 168L773 168",
+          "arrow": {
+            "x": 780,
+            "y": 168,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 669,
+            "y": 183
+          }
+        },
+        {
+          "from": "php-file:app/Http/Controllers/HarvestController.php",
+          "to": "php-file:app/Models/Harvest.php",
+          "removed": false,
+          "path": "M600 228L773 228",
+          "arrow": {
+            "x": 780,
+            "y": 228,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "php-file:app/Models/Bed.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M780 156L668 156Q660 156 660 164L660 329",
+          "arrow": {
+            "x": 660,
+            "y": 336,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-file:app/Models/Harvest.php",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M816 243L816 340Q816 348 808 348L703 348",
+          "arrow": {
+            "x": 696,
+            "y": 348,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "php-folder:app/Models",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M744 264L692 264Q684 264 684 272L684 329",
+          "arrow": {
+            "x": 684,
+            "y": 336,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 692,
+            "y": 304
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "template-folder:resources/views",
+      "width": 1116,
+      "height": 252,
+      "rowCount": 1,
+      "frame": {
+        "x": 720,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 744,
+        "y": 94,
+        "width": 276,
         "height": 28,
         "text": "templates resources/views · 1 inside"
       },
@@ -930,58 +1588,96 @@
         {
           "name": null,
           "text": "php-laravel-migrations-before",
-          "x": 30,
-          "y": 30,
+          "x": 660.4,
+          "y": 24,
           "width": 250.2,
           "height": 34
         },
         {
           "name": "template-folder:resources/views",
           "text": "resources/views",
-          "x": 314.2,
-          "y": 30,
+          "x": 944.6,
+          "y": 24,
           "width": 159,
           "height": 34
         }
       ],
-      "contains": "M393.7 64C393.7 87 354.6 87 354.6 110L354.6 180C354.6 207 198.6 207 198.6 234L198.6 250L198.6 256",
+      "contains": "M1024.1 58V70H1020V84",
       "boxes": [
         {
           "part": "php-folder:app",
           "band": "uses-level",
           "removed": false,
           "changeOnly": false,
-          "row": 1,
-          "x": 165.6,
-          "y": 118,
-          "width": 172,
-          "height": 54
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 528,
+          "height": 96,
+          "look": "frame",
+          "name": "app/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "php-file:app/Http/Controllers/BedController.php",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 456,
+          "height": 30,
+          "look": "small",
+          "name": "Http/Controllers/BedController.php",
+          "text": "/ +1 · reads beds"
         },
         {
           "part": "template-folder:resources/views/beds",
           "band": "code",
           "removed": false,
           "changeOnly": false,
-          "row": 3,
-          "x": 149.6,
-          "y": 310,
-          "width": 204,
-          "height": 96
+          "row": 0,
+          "x": 756,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "beds/",
+          "text": "2 files"
         }
       ],
       "lines": [
         {
-          "from": "php-folder:app",
+          "from": "php-file:app/Http/Controllers/BedController.php",
           "to": "template-folder:resources/views/beds",
           "removed": false,
-          "path": "M251.6 172C251.6 203 355.2 203 355.2 234L355.2 250L355.2 248L355.2 292C355.2 297.5 251.6 297.5 251.6 303",
+          "path": "M576 192L628 192Q636 192 636 184L636 152Q636 144 644 144L749 144",
           "arrow": {
-            "x": 251.6,
-            "y": 310,
-            "direction": "down"
+            "x": 756,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "shows",
+            "x": 678,
+            "y": 135
           }
         }
-      ]
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
     }
   ],
   "compared": null

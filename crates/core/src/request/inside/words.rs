@@ -33,7 +33,12 @@ impl Files<'_> {
         let runs_in = runs_in.map(|fact| fact.value.as_str());
         let own = urls(part);
         // The same words as in the first picture.
-        if let Some((_, words)) = self.helpers.get(&at) {
+        let helps = self.helpers.get(&at).filter(|(_, words)| {
+            // The table of a model says more.
+            let is_model = self.joins && self.own_tables(at).is_some();
+            !(is_model && words == "asks the database")
+        });
+        if let Some((_, words)) = helps {
             let more = self.tables(at).and_then(|own| tables::asks(own, true));
             let more = more.filter(|_| !words.starts_with("asks"));
             let mut words = vec![words.clone()];
@@ -62,6 +67,7 @@ impl Files<'_> {
         if words.is_empty() && self.has_unread(at) {
             words.push(NOT_READ.to_owned());
         }
+        words.extend(self.commands(at));
         let actions = self.actions(at);
         match actions.as_slice() {
             [] => {}
@@ -164,7 +170,15 @@ impl Files<'_> {
             let own = self.package_store(at)?;
             Some(format!("package asks {}", self.label(own.to)))
         };
-        does.or_else(store).or_else(|| self.uses_words(at))
+        let used = || {
+            let is_php = self.fills_rows() && !self.is_go();
+            let own = self.used_by(at).or_else(|| self.extended_by(at));
+            own.filter(|_| is_php)
+        };
+        does.or_else(store)
+            .or_else(|| self.shows(at))
+            .or_else(|| self.uses_words(at))
+            .or_else(used)
     }
 
     /// `uses 3 files`: for a file with nothing else to say.

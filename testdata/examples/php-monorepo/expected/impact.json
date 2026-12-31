@@ -424,13 +424,18 @@
         "part": "php-app:packages/tax",
         "boxes": [
           {
-            "part": "php-folder:apps/admin/app/Http",
+            "part": "php-folder:apps/admin/app/Http/Controllers",
             "mark": "used-by-direct"
           }
         ],
         "lines": [
           {
             "from": "php-folder:apps/admin/app/Http",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
             "to": "php-app:packages/tax",
             "mark": "used-by-direct"
           }
@@ -449,6 +454,11 @@
             "from": "php-folder:apps/admin/app/Http",
             "to": "php-app:packages/tax",
             "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
           }
         ]
       },
@@ -465,39 +475,7 @@
             "from": "php-folder:apps/admin/app/Http",
             "to": "php-app:packages/tax",
             "mark": "uses-direct"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "open": "php-folder:apps/admin/app/Http",
-    "selected": [
-      {
-        "part": "php-app:packages/tax",
-        "boxes": [
-          {
-            "part": "php-folder:apps/admin/app/Http/Controllers",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:apps/admin/app/Http/Controllers",
-            "to": "php-app:packages/tax",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
-        "part": "php-folder:apps/admin/app/Http",
-        "boxes": [
-          {
-            "part": "php-app:packages/tax",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
+          },
           {
             "from": "php-folder:apps/admin/app/Http/Controllers",
             "to": "php-app:packages/tax",
@@ -514,6 +492,90 @@
           }
         ],
         "lines": [
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "php-folder:apps/admin/app/Http",
+    "selected": [
+      {
+        "part": "php-app:packages/tax",
+        "boxes": [
+          {
+            "part": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:apps/admin/app/Http",
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "php-folder:apps/admin/app/Http/Controllers",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:apps/admin/app/Http/Controllers",
+        "boxes": [
+          {
+            "part": "php-app:packages/tax",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "php-file:apps/admin/app/Http/Controllers/RuleController.php",
+            "to": "php-app:packages/tax",
+            "mark": "uses-direct"
+          },
           {
             "from": "php-folder:apps/admin/app/Http/Controllers",
             "to": "php-app:packages/tax",

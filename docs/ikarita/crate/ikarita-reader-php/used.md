@@ -34,7 +34,7 @@ Indirect: 21 more parts, through the parts above.
 
 ## Used by
 
-- [module `ikarita-reader-php::only_types`](only_types.md) · approximate · `use` line · [`crates/reader-php/src/only_types.rs:5`](../../../../crates/reader-php/src/only_types.rs#L5)
+- [module `ikarita-reader-php::only_types`](only_types.md) · approximate · `use` line · [`crates/reader-php/src/only_types.rs:6`](../../../../crates/reader-php/src/only_types.rs#L6)
 - [module `ikarita-reader-php::services`](services.md) · approximate · `use` line, path in the code · [`crates/reader-php/src/services.rs:18`](../../../../crates/reader-php/src/services.rs#L18)
 
 Indirect: 25 more parts, through the parts above.
