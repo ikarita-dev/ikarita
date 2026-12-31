@@ -3,7 +3,7 @@ type: Map
 title: "Build map — ikarita v0"
 description: "The index of the build of ikarita v0: the destination, the milestones, the branches, the roles and the rules of the work; the steps are tickets in the tickets directory."
 tags: [ikarita, wayfinder, map, build]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T17:06:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:55:00+09:00" }
 ---
 
 ## Destination
@@ -230,6 +230,7 @@ steps, each one a ticket in `/build/tickets/`. Step 22 comes after step
   `0.1.0-alpha.61` makes an address in a card the link (`12e`, `35a`, `12h`, D1171): it is released, with no new crate.
   `0.1.0-alpha.62` repairs the click on a box in Impact and puts the helpers in two columns (`33c`, `12h`, D1172 to D1174): it is released, with no new crate.
   `0.1.0-alpha.63` is the inside of a folder of a CakePHP app (`33i`, D1175, D1176): it is released, with no new crate.
+  `0.1.0-alpha.64` is the inside of a folder of a Rust app (`33i`, D1177 to D1179): it is released, with no new crate.
 
 ## Decisions so far
 

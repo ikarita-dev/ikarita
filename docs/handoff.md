@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-31"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T17:06:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:57:00+09:00" }
 ---
 
 # Handoff — the state of 2026-12-31
@@ -17,8 +17,8 @@ and the newest entries of the [log](/log.md).
 - **Work started again on 2026-12-31**, by the owner. His order: an open folder tells its part of the way for CakePHP, Rust, Go, Laravel
   and Python, one release for each, Python last. Then he evaluates the work. After that come the ideas of issue 26 with their mockup
   (I49, on `docs/map-mockup`), and then Flask (I50, the plan is on `docs/flask-plan`). Both branches wait and are not merged.
-- **Published:** `0.1.0-alpha.63` (2026-12-31 16:57, run 52924239777), tag
-  `v0.1.0-alpha.63` on `3266a2405`. Fifteen crates on crates.io, the GitHub Release with
+- **Published:** `0.1.0-alpha.64` (2026-12-31 20:12, run 52950438508), tag
+  `v0.1.0-alpha.64` on `153f70854`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
@@ -33,6 +33,8 @@ and the newest entries of the [log](/log.md).
 - **Not published, and it never will be:** `0.1.0-alpha.59` (eef5ae28a on `main`). Its page was under the limit (265 ms), but the
   control of the speed test failed (run 52658638701): 40 % more work showed as 8 % more time, so the measurement said nothing. The test
   now counts the work of the page and not its waits (D1169). `0.1.0-alpha.60` has all of it (D1170).
+- **Published before it:** `0.1.0-alpha.63` (2026-12-31 16:57, run 52924239777), tag on `3266a2405`: the inside of a folder of a
+  CakePHP app (D1175, D1176).
 - **Published before it:** `0.1.0-alpha.62` (2026-12-31 02:34, run 52798774096), tag on `a43bcf7fb`: a click on a box in Impact, and
   the helpers in two columns (D1172 to D1174).
 - **Published before it:** `0.1.0-alpha.61` (2026-12-30 19:34, run 52727026095), tag on `6a1a91034`: an address in a card is the
@@ -46,8 +48,9 @@ and the newest entries of the [log](/log.md).
   `0.1.0-alpha.62` are decided by the lead, and the owner has not confirmed them: the repair of Impact (D1172) and the start on a
   phone (D1174).
 - **The inside of a folder for the other stacks** ([33i](/spec/33i-inside-a-folder.md)): CakePHP has it since `0.1.0-alpha.63` (D1175,
-  D1176). Rust is ready for `0.1.0-alpha.64` (D1177 to D1179). Go is next, then Laravel and Python. The lead decided D1175 to D1179, and
-  the owner has not confirmed them. Plain TypeScript has no date.
+  D1176) and Rust since `0.1.0-alpha.64` (D1177 to D1179). Go is ready for `0.1.0-alpha.65` (D1180 to D1185), with the repair of apps
+  that got no map (D1187). Laravel is next, then Python. The lead decided D1175 to D1187, and the owner has not confirmed them. Plain
+  TypeScript has no date.
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
   to a file with the button `Share` has 21 free. The files
   of the phone have 3 bytes free of 12 000. Make space
@@ -90,6 +93,8 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.64`** (run 52950438508): an open folder of a Rust app tells its part of the way (D1177 to D1179,
+  [33i](/spec/33i-inside-a-folder.md)).
 - **`0.1.0-alpha.63`** (run 52924239777): an open folder of a CakePHP app tells its part of the way: who asks it, what each file does,
   the tables and the services (D1175, D1176, [33i](/spec/33i-inside-a-folder.md)). Snapshot 21, map data format 10.
 - **`0.1.0-alpha.62`** (run 52798774096): a click on a box in Impact opens its card again (D1172), and the helpers of a Rust, a Go or
