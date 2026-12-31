@@ -1,0 +1,1302 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 575,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 514.8,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 228.8,
+        "height": 28,
+        "text": "rust-request-crates · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-crates",
+          "x": 125.3,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        }
+      ],
+      "contains": "M211.4 64C211.4 95 158.4 95 158.4 126L158.4 142L158.4 148",
+      "boxes": [
+        {
+          "part": "crate:parcel-desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 109.4,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 109.4,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 109.4,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:rabbitmq",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 109.4,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:parcel-desk",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M211.4 298C211.4 321 328.8 321 328.8 344L328.8 456C328.8 475.5 211.4 475.5 211.4 495",
+          "arrow": {
+            "x": 211.4,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M159.7 298C159.7 321.5 211.4 321.5 211.4 345",
+          "arrow": {
+            "x": 211.4,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "service:rabbitmq",
+          "removed": false,
+          "path": "M263.1 298C263.1 321 332 321 332 344L332 456C332 475 330.4 475 330.4 494L330.4 606C330.4 625.5 211.4 625.5 211.4 645",
+          "arrow": {
+            "x": 211.4,
+            "y": 652,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 128,
+        "boxes": [
+          [
+            "migrations",
+            392.8,
+            182
+          ]
+        ]
+      }
+    },
+    {
+      "open": "crate:parcel-desk",
+      "width": 828,
+      "height": 520,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 720,
+        "height": 288,
+        "heightNow": 288
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 298,
+        "height": 28,
+        "text": "crate parcel-desk · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-crates",
+          "x": 348.9,
+          "y": 12,
+          "width": 190.2,
+          "height": 34
+        }
+      ],
+      "contains": "M444 46V60",
+      "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 552,
+          "height": 240,
+          "look": "frame",
+          "name": "src/",
+          "text": "7 files"
+        },
+        {
+          "part": "module:parcel-desk::desk",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 228,
+          "height": 88,
+          "look": "large",
+          "name": "desk/",
+          "text": "1 URL · more are not read\n/parcels\n1 table: parcels",
+          "kind": "routes"
+        },
+        {
+          "part": "module:parcel-desk::error",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 256,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "error/",
+          "text": "2"
+        },
+        {
+          "part": "file:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 292,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "main.rs",
+          "text": "program"
+        },
+        {
+          "part": "module:parcel-desk::post",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 396,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "post.rs",
+          "text": "asks RabbitMQ",
+          "kind": "1 service",
+          "aside": "for desk/"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 400,
+          "width": 204,
+          "height": 96,
+          "text": "1 table"
+        },
+        {
+          "part": "service:rabbitmq",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 420,
+          "y": 400,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "dir:src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 336L198 393",
+          "arrow": {
+            "x": 198,
+            "y": 400,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 382
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "service:rabbitmq",
+          "removed": false,
+          "path": "M510 336L510 393",
+          "arrow": {
+            "x": 510,
+            "y": 400,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/main.rs",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M336 306L370 306Q378 306 378 314L378 350Q378 358 370 358L206 358Q198 358 198 366L198 393",
+          "arrow": {
+            "x": 198,
+            "y": 400,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M336 208L370 208Q378 208 378 216L378 350Q378 358 370 358L206 358Q198 358 198 366L198 393",
+          "arrow": {
+            "x": 198,
+            "y": 400,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M336 208L370 208Q378 208 378 216L378 262Q378 270 370 270L343 270",
+          "arrow": {
+            "x": 336,
+            "y": 270,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk",
+          "to": "module:parcel-desk::post",
+          "removed": false,
+          "path": "M336 208L370 208Q378 208 378 200L378 164Q378 156 386 156L389 156",
+          "arrow": {
+            "x": 396,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::error",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M336 270L370 270Q378 270 378 278L378 350Q378 358 370 358L206 358Q198 358 198 366L198 393",
+          "arrow": {
+            "x": 198,
+            "y": 400,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::error",
+          "to": "service:rabbitmq",
+          "removed": false,
+          "path": "M336 270L370 270Q378 270 378 278L378 350Q378 358 386 358L502 358Q510 358 510 366L510 393",
+          "arrow": {
+            "x": 510,
+            "y": 400,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::post",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M396 179L386 179Q378 179 378 187L378 262Q378 270 370 270L343 270",
+          "arrow": {
+            "x": 336,
+            "y": 270,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::post",
+          "to": "service:rabbitmq",
+          "removed": false,
+          "path": "M510 191L510 393",
+          "arrow": {
+            "x": 510,
+            "y": 400,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 518,
+            "y": 382
+          }
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 132,
+        "boxes": [
+          [
+            "crates",
+            660,
+            96,
+            "for desk/"
+          ],
+          [
+            "migrations",
+            660,
+            146
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M336 208H378M378 156V208M378 156H389",
+            "arrows": [
+              {
+                "x": 396,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 344,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 244
+          }
+        ],
+        "summary": "1 URL in 1 file · more are not read · a request can reach 1 table"
+      }
+    },
+    {
+      "open": "dir:crates",
+      "width": 1058,
+      "height": 744,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 246,
+        "width": 998,
+        "height": 496,
+        "heightNow": 496
+      },
+      "head": {
+        "x": 44,
+        "y": 260,
+        "width": 149.6,
+        "height": 28,
+        "text": "crates/ · 9 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-crates",
+          "x": 377.6,
+          "y": 30,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 583.8,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M632.1 64C632.1 87 414.1 87 414.1 110L414.1 180C414.1 209 118.8 209 118.8 238L118.8 254L118.8 260",
+      "boxes": [
+        {
+          "part": "crate:parcel-desk",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 431.1,
+          "y": 118,
+          "width": 195.8,
+          "height": 54
+        },
+        {
+          "part": "crate:boxes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:drivers",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:labels",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 546,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:maps",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 784,
+          "y": 318,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:prices",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 70,
+          "y": 468,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:routes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 308,
+          "y": 468,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:scales",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 468,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:stamps",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 784,
+          "y": 468,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:vans",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 427,
+          "y": 618,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:boxes",
+          "removed": false,
+          "path": "M462.9 172C462.9 205 279.6 205 279.6 238L279.6 254L279.6 252L279.6 296C279.6 303.5 172 303.5 172 311",
+          "arrow": {
+            "x": 172,
+            "y": 318,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:drivers",
+          "removed": false,
+          "path": "M495.9 172C495.9 205 445.9 205 445.9 238L445.9 254L445.9 252L445.9 296C445.9 303.5 410 303.5 410 311",
+          "arrow": {
+            "x": 410,
+            "y": 318,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:labels",
+          "removed": false,
+          "path": "M562.1 172C562.1 205 612.1 205 612.1 238L612.1 254L612.1 252L612.1 296C612.1 303.5 648 303.5 648 311",
+          "arrow": {
+            "x": 648,
+            "y": 318,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:maps",
+          "removed": false,
+          "path": "M595.1 172C595.1 205 778.4 205 778.4 238L778.4 254L778.4 252L778.4 296C778.4 303.5 886 303.5 886 311",
+          "arrow": {
+            "x": 886,
+            "y": 318,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:prices",
+          "removed": false,
+          "path": "M479.4 172C479.4 205 406 205 406 238L406 254L406 252L406 296C406 303 291 303 291 310L291 422C291 441.5 172 441.5 172 461",
+          "arrow": {
+            "x": 172,
+            "y": 468,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:routes",
+          "removed": false,
+          "path": "M512.5 172C512.5 205 488 205 488 238L488 254L488 252L488 296C488 303 525.8 303 525.8 310L525.8 422C525.8 441.5 410 441.5 410 461",
+          "arrow": {
+            "x": 410,
+            "y": 468,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:scales",
+          "removed": false,
+          "path": "M545.5 172C545.5 205 570 205 570 238L570 254L570 252L570 296C570 303 532.2 303 532.2 310L532.2 422C532.2 441.5 648 441.5 648 461",
+          "arrow": {
+            "x": 648,
+            "y": 468,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:stamps",
+          "removed": false,
+          "path": "M578.6 172C578.6 205 652 205 652 238L652 254L652 252L652 296C652 303 767 303 767 310L767 422C767 441.5 886 441.5 886 461",
+          "arrow": {
+            "x": 886,
+            "y": 468,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:parcel-desk",
+          "to": "crate:vans",
+          "removed": false,
+          "path": "M529 172L529 238L529 254L529 252L529 296L529 310L529 422L529 460L529 572L529 611",
+          "arrow": {
+            "x": 529,
+            "y": 618,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "module:parcel-desk::desk",
+      "width": 1044,
+      "height": 691,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 84,
+        "width": 516,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 108,
+        "y": 94,
+        "width": 402,
+        "height": 28,
+        "text": "module desk · 1 URL, some can be missing · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-crates",
+          "x": 202.3,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "module:parcel-desk::desk",
+          "text": "desk",
+          "x": 408.5,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M445.1 58V84",
+      "boxes": [
+        {
+          "part": "file:src/desk/mod.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 129,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "mod.rs",
+          "text": "1 URL in 1 file"
+        },
+        {
+          "part": "module:parcel-desk::desk::parcels",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 189,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "parcels.rs",
+          "text": "GET POST /parcels · reads and writes parcels"
+        },
+        {
+          "part": "module:parcel-desk::desk::totals",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 225,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "totals.rs"
+        },
+        {
+          "part": "module:parcel-desk::post",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 708,
+          "y": 81,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "post.rs",
+          "text": "asks RabbitMQ"
+        },
+        {
+          "part": "dir:crates",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 708,
+          "y": 144,
+          "width": 312,
+          "height": 300,
+          "look": "frame",
+          "name": "crates/",
+          "text": "9 crates used here"
+        },
+        {
+          "part": "crate:boxes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 189,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "boxes/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "crate:drivers",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 225,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "drivers/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "crate:labels",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 261,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "labels/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "crate:maps",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 297,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "maps/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "crate:prices",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 333,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "prices/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "crate:routes",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 369,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "routes/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "module:parcel-desk::error",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 708,
+          "y": 465,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "error/",
+          "text": "2 files"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 216,
+          "y": 555,
+          "width": 240,
+          "height": 112,
+          "text": "1 table\nparcels · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/desk/mod.rs",
+          "to": "module:parcel-desk::desk::parcels",
+          "removed": false,
+          "path": "M348 159L348 182",
+          "arrow": {
+            "x": 348,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 356,
+            "y": 178
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "crate:boxes",
+          "removed": false,
+          "path": "M564 204L737 204",
+          "arrow": {
+            "x": 744,
+            "y": 204,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "crate:drivers",
+          "removed": false,
+          "path": "M552 189L552 184Q552 180 556 180L724 180Q732 180 732 188L732 234Q732 240 738 240L737 240",
+          "arrow": {
+            "x": 744,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "crate:labels",
+          "removed": false,
+          "path": "M540 189L540 176Q540 168 548 168L676 168Q684 168 684 176L684 268Q684 276 692 276L737 276",
+          "arrow": {
+            "x": 744,
+            "y": 276,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "crate:maps",
+          "removed": false,
+          "path": "M120 204L114 204Q108 204 108 210L108 304Q108 312 116 312L737 312",
+          "arrow": {
+            "x": 744,
+            "y": 312,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "crate:scales",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M132 189L132 184Q132 180 128 180L68 180Q60 180 60 188L60 556Q60 564 68 564L209 564",
+          "arrow": {
+            "x": 216,
+            "y": 564,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M144 189L144 176Q144 168 136 168L116 168Q108 168 108 160L108 128Q108 120 116 120L712 120Q720 120 720 128L720 137",
+          "arrow": {
+            "x": 720,
+            "y": 144,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M564 204L570 204Q576 204 576 210L576 232Q576 240 584 240L664 240Q672 240 672 248L672 472Q672 480 680 480L701 480",
+          "arrow": {
+            "x": 708,
+            "y": 480,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "module:parcel-desk::post",
+          "removed": false,
+          "path": "M564 204L570 204Q576 204 576 198L576 140Q576 132 584 132L616 132Q624 132 624 124L624 104Q624 96 632 96L701 96",
+          "arrow": {
+            "x": 708,
+            "y": 96,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 651,
+            "y": 87
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "crate:prices",
+          "removed": false,
+          "path": "M564 240L570 240Q576 240 576 246L576 340Q576 348 584 348L737 348",
+          "arrow": {
+            "x": 744,
+            "y": 348,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "crate:routes",
+          "removed": false,
+          "path": "M552 255L552 376Q552 384 560 384L737 384",
+          "arrow": {
+            "x": 744,
+            "y": 384,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "crate:stamps",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "crate:vans",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M528 255L528 260Q528 264 532 264L701 264",
+          "arrow": {
+            "x": 708,
+            "y": 264,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M540 255L540 472Q540 480 548 480L701 480",
+          "arrow": {
+            "x": 708,
+            "y": 480,
+            "direction": "right"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "dir:crates",
+          "text": "+3 more",
+          "more": true,
+          "x": 744,
+          "y": 408,
+          "width": 240
+        }
+      ],
+      "request": {
+        "part": "file:src/desk/mod.rs",
+        "path": "M12 144L113 144",
+        "arrow": {
+          "x": 120,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:parcel-desk::error",
+      "width": 1056,
+      "height": 339,
+      "rowCount": 1,
+      "frame": {
+        "x": 708,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 732,
+        "y": 94,
+        "width": 195,
+        "height": 28,
+        "text": "module error · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-crates",
+          "x": 726.4,
+          "y": 24,
+          "width": 172.2,
+          "height": 34
+        },
+        {
+          "name": "module:parcel-desk::error",
+          "text": "error",
+          "x": 932.6,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M973.1 58V84",
+      "boxes": [
+        {
+          "part": "module:parcel-desk::desk",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 516,
+          "height": 132,
+          "look": "frame",
+          "name": "desk/",
+          "text": "2 of 3 use it"
+        },
+        {
+          "part": "module:parcel-desk::desk::parcels",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "parcels.rs",
+          "text": "GET POST /parcels · reads and writes parcels"
+        },
+        {
+          "part": "module:parcel-desk::desk::totals",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 444,
+          "height": 30,
+          "look": "small",
+          "name": "totals.rs",
+          "text": "uses error/"
+        },
+        {
+          "part": "module:parcel-desk::post",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 285,
+          "width": 516,
+          "height": 30,
+          "look": "small",
+          "name": "post.rs",
+          "text": "asks RabbitMQ"
+        },
+        {
+          "part": "module:parcel-desk::error::words",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 744,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "words.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:parcel-desk::desk",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M600 180L701 180",
+          "arrow": {
+            "x": 708,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:parcel-desk::desk::parcels",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M564 192L570 192Q576 192 576 186L576 176Q576 168 584 168L701 168",
+          "arrow": {
+            "x": 708,
+            "y": 168,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::desk::totals",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M564 228L724 228Q732 228 732 220L732 199",
+          "arrow": {
+            "x": 732,
+            "y": 192,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:parcel-desk::post",
+          "to": "module:parcel-desk::error",
+          "removed": false,
+          "path": "M600 300L712 300Q720 300 720 292L720 199",
+          "arrow": {
+            "x": 720,
+            "y": 192,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    }
+  ],
+  "compared": null
+}

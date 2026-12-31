@@ -24,6 +24,7 @@ mod examples {
     pub mod request;
     pub mod request_js;
     pub mod request_php;
+    pub mod request_rust;
     pub mod shop;
     pub mod shop_join;
     pub mod shop_levels;

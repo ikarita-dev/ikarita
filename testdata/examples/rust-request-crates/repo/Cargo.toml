@@ -1,0 +1,24 @@
+[package]
+name = "parcel-desk"
+version = "0.1.0"
+edition = "2021"
+description = "The desk of a parcel service"
+
+[workspace]
+members = ["crates/*"]
+
+[dependencies]
+axum = "0.8"
+lapin = "2"
+sqlx = { version = "0.8", features = ["postgres"] }
+tokio = { version = "1", features = ["full"] }
+utoipa-axum = "0.2"
+boxes = { path = "crates/boxes" }
+drivers = { path = "crates/drivers" }
+labels = { path = "crates/labels" }
+maps = { path = "crates/maps" }
+prices = { path = "crates/prices" }
+routes = { path = "crates/routes" }
+scales = { path = "crates/scales" }
+stamps = { path = "crates/stamps" }
+vans = { path = "crates/vans" }

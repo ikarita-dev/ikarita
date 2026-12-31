@@ -165,6 +165,14 @@ fn check(name: &str, now: &CoreMap, before: Option<&CoreMap>) -> (usize, usize) 
     for (level, read) in views.levels.iter().zip(&read) {
         let case = format!("{name} {:?}", level.open);
         assert_eq!(read["open"], json!(level.open), "{case}");
+        let pictures = [
+            Some(level),
+            level.in_full.as_deref(),
+            level.in_change.as_deref(),
+        ];
+        for own in pictures.into_iter().flatten() {
+            ends_have_names(own, now, before, &case);
+        }
         let own = placed(level);
         same(read, &picture(level, &own, &now.map, true), &case);
         // The view Change has its own picture, or the first one.
@@ -190,6 +198,24 @@ fn check(name: &str, now: &CoreMap, before: Option<&CoreMap>) -> (usize, usize) 
         }
     }
     found
+}
+
+/// Each end of each line is a box of its picture, a part or the open folder:
+/// the card and the ways of Impact say the name of each one.
+fn ends_have_names(level: &Level, now: &CoreMap, before: Option<&CoreMap>, case: &str) {
+    let maps = || [Some(now), before].into_iter().flatten();
+    for line in &level.lines {
+        for end in [&line.from, &line.to] {
+            let is_part = |own: &CoreMap| own.map.parts.iter().any(|part| part.name == *end);
+            // The group of the services of the first picture (33j) is a frame.
+            let is_group = end.as_str() == "services outside";
+            let is_box = is_group || level.boxes.iter().any(|own| own.part == *end);
+            assert!(
+                is_box || level.open.as_ref() == Some(end) || maps().any(is_part),
+                "{case}: {end:?} has no box and no name"
+            );
+        }
+    }
 }
 
 #[test]

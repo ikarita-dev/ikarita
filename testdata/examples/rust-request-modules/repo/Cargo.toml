@@ -1,0 +1,16 @@
+[package]
+name = "bike-club"
+version = "0.1.0"
+edition = "2021"
+description = "The web app of a bicycle club"
+
+[workspace]
+members = ["crates/passcode", "crates/letters"]
+
+[dependencies]
+axum = "0.8"
+sqlx = { version = "0.8", features = ["postgres"] }
+sentry = "0.34"
+tokio = { version = "1", features = ["full"] }
+passcode = { path = "crates/passcode" }
+letters = { path = "crates/letters" }

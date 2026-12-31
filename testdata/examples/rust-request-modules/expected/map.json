@@ -1,0 +1,4002 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "binary:src/main.rs",
+      "kind": "binary",
+      "role": "inside",
+      "form": "plain",
+      "word": "binary",
+      "label": "bike-club",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:bike-club",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "bike-club",
+      "parent": null,
+      "outputs": [
+        "library",
+        "binary"
+      ],
+      "description": {
+        "summary": "The web app of a bicycle club",
+        "descriptionFile": null,
+        "docComment": {
+          "text": "The web app of a bicycle club.",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 1
+          },
+          "lastLine": 1
+        },
+        "manifestDescription": {
+          "text": "The web app of a bicycle club",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "axum",
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "migrations/0001_first.sql",
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:letters",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "letters",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/letters/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/letters/Cargo.toml",
+        "crates/letters/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:passcode",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "passcode",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/passcode/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/passcode/Cargo.toml",
+        "crates/passcode/src/lib.rs"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 12
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:bike-club::admin",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "admin",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/admin/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/admin/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::admin::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/admin",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/admin",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/admin/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/admin/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::admin::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/admin/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/admin/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::admin::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::admin",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/admin/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/admin/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::auth",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "auth",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/auth/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/auth/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::auth::codes",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "codes",
+      "parent": "module:bike-club::auth",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/auth/codes.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/auth/codes.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::auth::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::auth",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /api/session",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/codes",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /api/codes",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 15
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/auth/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/auth/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::auth::session",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "session",
+      "parent": "module:bike-club::auth",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/auth/session.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/auth/session.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::auth::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::auth",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/auth/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/auth/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::bikes",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "bikes",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bikes/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bikes/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::bikes::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::bikes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/bikes",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/bikes",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/bikes/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bikes/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::bikes::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::bikes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bikes/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bikes/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::bikes::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::bikes",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/bikes/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/bikes/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::config",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "config",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/config/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/config/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::config::tools",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "tools",
+      "parent": "module:bike-club::config",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/config/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/config/tools.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::errors",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "errors",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/errors/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/errors/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::errors::tools",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "tools",
+      "parent": "module:bike-club::errors",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/errors/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/errors/tools.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::events",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "events",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/events/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/events/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::events::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::events",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/events",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/events",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/events/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/events/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::events::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::events",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/events/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/events/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::events::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::events",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/events/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/events/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::invoices",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "invoices",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/invoices/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/invoices/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::invoices::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::invoices",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/invoices",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/invoices",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/invoices/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/invoices/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::invoices::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::invoices",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/invoices/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/invoices/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::invoices::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::invoices",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/invoices/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/invoices/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::mail",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "mail",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/mail/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/mail/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::mail::tools",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "tools",
+      "parent": "module:bike-club::mail",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/mail/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/mail/tools.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::members",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "members",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/members/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/members/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::members::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::members",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/members",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/members",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/members/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/members/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::members::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::members",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/members/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/members/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::members::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::members",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/members/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/members/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::money",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "money",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/money/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/money/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::money::tools",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "tools",
+      "parent": "module:bike-club::money",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/money/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/money/tools.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::pages",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "pages",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::pages::tools",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "tools",
+      "parent": "module:bike-club::pages",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/pages/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/pages/tools.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::payments",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "payments",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/payments/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/payments/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::payments::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::payments",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/payments",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/payments",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/payments/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/payments/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::payments::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::payments",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/payments/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/payments/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::payments::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::payments",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/payments/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/payments/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::photos",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "photos",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/photos/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/photos/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::photos::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::photos",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/photos",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/photos",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/photos/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/photos/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::photos::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::photos",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/photos/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/photos/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::photos::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::photos",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/photos/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/photos/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::reports",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "reports",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/reports/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/reports/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::reports::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/reports",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/reports",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/reports/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/reports/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::reports::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/reports/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/reports/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::reports::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::reports",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/reports/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/reports/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::rides",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rides",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/rides/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/rides/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::rides::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::rides",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/rides",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/rides",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/rides/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/rides/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::rides::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::rides",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/rides/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/rides/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::rides::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::rides",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/rides/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/rides/store.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::time",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "time",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/time/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/time/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::time::tools",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "tools",
+      "parent": "module:bike-club::time",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/time/tools.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/time/tools.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::trips",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "trips",
+      "parent": "crate:bike-club",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/trips/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/trips/mod.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::trips::http",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "http",
+      "parent": "module:bike-club::trips",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /api/trips",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 11
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /api/trips",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 11
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/trips/http.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/trips/http.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::trips::rules",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "rules",
+      "parent": "module:bike-club::trips",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/trips/rules.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/trips/rules.rs"
+      ]
+    },
+    {
+      "name": "module:bike-club::trips::store",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "store",
+      "parent": "module:bike-club::trips",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/trips/store.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/trips/store.rs"
+      ]
+    },
+    {
+      "name": "service:sentry",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "error tracking",
+      "label": "Sentry",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sentry ^0.34 in Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 13
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "binary:src/main.rs",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "binary:src/main.rs",
+      "to": "module:bike-club::config::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/main.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:bike-club",
+      "to": "crate:letters",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:bike-club",
+      "to": "crate:passcode",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:bike-club",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 12
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/lib.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:bike-club",
+      "to": "service:sentry",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 13
+          },
+          "name": "sentry"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::http",
+      "to": "module:bike-club::admin::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::http",
+      "to": "module:bike-club::admin::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::http",
+      "to": "module:bike-club::pages::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/admin/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/admin/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::admin::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/admin/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/admin/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::codes",
+      "to": "crate:passcode",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/auth/codes.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::codes",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/auth/codes.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::http",
+      "to": "module:bike-club::auth::codes",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 28
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::http",
+      "to": "module:bike-club::mail::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/auth/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::session",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/auth/session.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::session",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/auth/session.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/auth/session.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::auth::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/auth/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::http",
+      "to": "module:bike-club::bikes::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::http",
+      "to": "module:bike-club::bikes::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::http",
+      "to": "module:bike-club::time::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/bikes/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/bikes/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/bikes/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/bikes/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/bikes/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::bikes::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/bikes/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/bikes/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::errors::tools",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/errors/tools.rs",
+            "line": 5
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::http",
+      "to": "module:bike-club::events::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::http",
+      "to": "module:bike-club::events::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::http",
+      "to": "module:bike-club::mail::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/events/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/events/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/events/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/events/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/events/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::events::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/events/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/events/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::http",
+      "to": "module:bike-club::invoices::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::http",
+      "to": "module:bike-club::invoices::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::http",
+      "to": "module:bike-club::money::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/invoices/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/invoices/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/invoices/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/invoices/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/invoices/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::invoices::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/invoices/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/invoices/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::mail::tools",
+      "to": "crate:letters",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/mail/tools.rs",
+            "line": 2
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::mail::tools",
+      "to": "service:sentry",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/mail/tools.rs",
+            "line": 3
+          },
+          "name": "sentry"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::http",
+      "to": "module:bike-club::mail::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::http",
+      "to": "module:bike-club::members::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::http",
+      "to": "module:bike-club::members::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/members/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/members/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::members::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/members/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/members/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::http",
+      "to": "module:bike-club::money::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::http",
+      "to": "module:bike-club::payments::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::http",
+      "to": "module:bike-club::payments::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/payments/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/payments/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/payments/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/payments/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/payments/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::payments::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/payments/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/payments/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::http",
+      "to": "module:bike-club::pages::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::http",
+      "to": "module:bike-club::photos::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::http",
+      "to": "module:bike-club::photos::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/photos/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/photos/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/photos/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/photos/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/photos/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::photos::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/photos/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/photos/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::http",
+      "to": "module:bike-club::reports::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::http",
+      "to": "module:bike-club::reports::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::http",
+      "to": "module:bike-club::time::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/reports/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/reports/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/reports/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/reports/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/reports/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::reports::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/reports/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/reports/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::http",
+      "to": "module:bike-club::rides::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::http",
+      "to": "module:bike-club::rides::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::http",
+      "to": "module:bike-club::time::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/rides/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/rides/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/rides/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/rides/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/rides/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::rides::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/rides/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/rides/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::http",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 4
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::http",
+      "to": "module:bike-club::auth::session",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 7
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::http",
+      "to": "module:bike-club::errors::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::http",
+      "to": "module:bike-club::pages::tools",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::http",
+      "to": "module:bike-club::trips::rules",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::http",
+      "to": "module:bike-club::trips::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 6
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/trips/http.rs",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::rules",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/trips/rules.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::rules",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/trips/rules.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/trips/rules.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::store",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/trips/store.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:bike-club::trips::store",
+      "to": "module:bike-club::auth::store",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/trips/store.rs",
+            "line": 3
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/trips/store.rs",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .route_service and .nest_service",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
+      "place": null
+    },
+    {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

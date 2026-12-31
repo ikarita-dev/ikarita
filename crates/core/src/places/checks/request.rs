@@ -267,17 +267,22 @@ fn is_on_border(a: (f64, f64), b: (f64, f64), frame: Rect) -> bool {
         || (y_side && long(a.0, b.0, frame.x, frame.right()))
 }
 
+/// The frame of the open part.
+fn frame_of(placed: &LevelPlaces) -> Option<Rect> {
+    placed.frame.map(|frame| Rect {
+        x: frame.x.value(),
+        y: frame.y.value(),
+        width: frame.width.value(),
+        height: frame.height.value(),
+    })
+}
+
 /// Rule 1 of 33a: a part with a path is in the frame of its folder, and in
 /// each frame above it, and in no other frame.
 fn folders(placed: &LevelPlaces) -> Vec<String> {
     let mut problems = Vec::new();
     let items: Vec<&BoxPlace> = placed.boxes.iter().collect();
-    let app = placed.frame.map(|frame| Rect {
-        x: frame.x.value(),
-        y: frame.y.value(),
-        width: frame.width.value(),
-        height: frame.height.value(),
-    });
+    let app = frame_of(placed);
     for item in &items {
         let rect = Rect::of(item);
         // A row at a side of an open folder (33i).
@@ -291,10 +296,16 @@ fn folders(placed: &LevelPlaces) -> Vec<String> {
             if frame.part == item.part || item.look.is_none() {
                 continue;
             }
-            let below = format!("{}/", frame.part.key());
+            let is_module = |name: &ikarita_model::StableName| name.as_str().starts_with("module:");
+            let between = if is_module(&frame.part) { "::" } else { "/" };
+            let below = format!("{}{between}", frame.part.key());
+            // The name of a crate has no path, and the one of the own file of
+            // a module has the path of the file.
+            let has_path = is_module(&frame.part) == is_module(&item.part)
+                && !item.part.as_str().starts_with("crate:");
             // The name of a part of `src/` (33c) or of a crate (33j) has no
             // path: the examples compare its file with the frame.
-            let belongs = if placed.flow.is_some() || placed.open.is_none() {
+            let belongs = if placed.flow.is_some() || placed.open.is_none() || !has_path {
                 inside(rect, Rect::of(frame))
             } else {
                 item.part.key().starts_with(&below)
@@ -321,12 +332,7 @@ fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &st
         (x_side && y > rect.y && y < rect.bottom()) || (y_side && x > rect.x && x < rect.right())
     };
     // The box of the App itself is its frame (D1085).
-    let frame = placed.frame.as_ref().map(|frame| Rect {
-        x: frame.x.value(),
-        y: frame.y.value(),
-        width: frame.width.value(),
-        height: frame.height.value(),
-    });
+    let frame = frame_of(placed);
     let on_side = |part: &ikarita_model::StableName, at: (f64, f64)| {
         let is_app = Some(part) == placed.open.as_ref();
         let boxes = placed.boxes.iter().filter(|b| &b.part == part);

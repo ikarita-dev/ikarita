@@ -1,0 +1,7062 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 582,
+      "height": 778,
+      "rowCount": 6,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 522,
+        "height": 642,
+        "heightNow": 642
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 236,
+        "height": 28,
+        "text": "rust-request-modules · 4 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 125,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        }
+      ],
+      "contains": "M215 64C215 95 162 95 162 126L162 142L162 148",
+      "boxes": [
+        {
+          "part": "crate:bike-club",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 113,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "dir:crates",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 113,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 113,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:sentry",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 113,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:bike-club",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M163.3 298C163.3 321 94.4 321 94.4 344L94.4 456C94.4 475.5 215 475.5 215 495",
+          "arrow": {
+            "x": 215,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:bike-club",
+          "to": "dir:crates",
+          "removed": false,
+          "path": "M266.7 298C266.7 321.5 215 321.5 215 345",
+          "arrow": {
+            "x": 215,
+            "y": 352,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:bike-club",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M215 298C215 321 97.6 321 97.6 344L97.6 456C97.6 475 96 475 96 494L96 606C96 625.5 215 625.5 215 645",
+          "arrow": {
+            "x": 215,
+            "y": 652,
+            "direction": "down"
+          }
+        }
+      ],
+      "quiet": {
+        "width": 128,
+        "boxes": [
+          [
+            "migrations",
+            400,
+            182
+          ]
+        ]
+      }
+    },
+    {
+      "open": "crate:bike-club",
+      "width": 1080,
+      "height": 952,
+      "rowCount": 2,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 972,
+        "height": 720,
+        "heightNow": 720
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 283,
+        "height": 28,
+        "text": "crate bike-club · 1 file at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 471,
+          "y": 12,
+          "width": 198,
+          "height": 34
+        }
+      ],
+      "contains": "M570 46V60",
+      "boxes": [
+        {
+          "part": "dir:src",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 780,
+          "height": 672,
+          "look": "frame",
+          "name": "src/",
+          "text": "59 files"
+        },
+        {
+          "part": "file:src/lib.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files",
+          "kind": "routes"
+        },
+        {
+          "part": "module:bike-club::errors",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 227,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "errors/",
+          "text": "11"
+        },
+        {
+          "part": "module:bike-club::pages",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 263,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "pages/",
+          "text": "3"
+        },
+        {
+          "part": "module:bike-club::time",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 299,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "time/",
+          "text": "3"
+        },
+        {
+          "part": "module:bike-club::money",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 335,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "money/",
+          "text": "2"
+        },
+        {
+          "part": "module:bike-club::config",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 371,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "config/",
+          "text": "no request"
+        },
+        {
+          "part": "binary:src/main.rs",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 407,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "main.rs",
+          "text": "program"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "auth/",
+          "text": "/api\n3 tables: codes, roles +1",
+          "kind": "2 URLs"
+        },
+        {
+          "part": "module:bike-club::admin",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 213,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "admin/",
+          "text": "1 URL, 1 table"
+        },
+        {
+          "part": "module:bike-club::bikes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 249,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "bikes/",
+          "text": "1 URL, 1 table"
+        },
+        {
+          "part": "module:bike-club::events",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 285,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "events/",
+          "text": "1 URL, 1 table"
+        },
+        {
+          "part": "module:bike-club::invoices",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 321,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "invoices/",
+          "text": "1 URL, 1 table"
+        },
+        {
+          "part": "module:bike-club::members",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 357,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "members/",
+          "text": "1 URL, 1 table"
+        },
+        {
+          "part": "module:bike-club::payments",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 393,
+          "width": 228,
+          "height": 28,
+          "look": "small",
+          "name": "payments/",
+          "text": "1 URL, 1 table"
+        },
+        {
+          "part": "module:bike-club::photos",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 429,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "photos/",
+          "text": "/api\n1 table: photos",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:bike-club::reports",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 510,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "reports/",
+          "text": "/api\n1 table: reports",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:bike-club::rides",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 591,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "rides/",
+          "text": "/api\n1 table: rides",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:bike-club::trips",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 672,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "trips/",
+          "text": "/api\n1 table: trips",
+          "kind": "1 URL"
+        },
+        {
+          "part": "module:bike-club::mail",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 624,
+          "y": 132,
+          "width": 228,
+          "height": 59,
+          "look": "large",
+          "name": "mail/",
+          "text": "asks Sentry",
+          "kind": "1 service",
+          "aside": "for 3 folders"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 832,
+          "width": 204,
+          "height": 96,
+          "text": "13 tables"
+        },
+        {
+          "part": "service:sentry",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 420,
+          "y": 832,
+          "width": 180,
+          "height": 54
+        },
+        {
+          "part": "crate:letters",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 624,
+          "y": 832,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:passcode",
+          "band": "beside",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 852,
+          "y": 832,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "binary:src/main.rs",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M300 421L316 421Q324 421 324 429L324 778Q324 786 316 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "binary:src/main.rs",
+          "to": "module:bike-club::config",
+          "removed": false,
+          "path": "M300 421L316 421Q324 421 324 413L324 393Q324 385 316 385L307 385",
+          "arrow": {
+            "x": 300,
+            "y": 385,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:src",
+          "to": "crate:letters",
+          "removed": false,
+          "path": "M726 768L726 825",
+          "arrow": {
+            "x": 726,
+            "y": 832,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "crate:passcode",
+          "removed": false,
+          "path": "M852 768L852 782Q852 790 860 790L946 790Q954 790 954 798L954 825",
+          "arrow": {
+            "x": 954,
+            "y": 832,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 768L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 814
+          }
+        },
+        {
+          "from": "dir:src",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M510 768L510 825",
+          "arrow": {
+            "x": 510,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 790Q324 798 316 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::admin",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 221Q324 227 330 227L329 227",
+          "arrow": {
+            "x": 336,
+            "y": 227,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 171L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::bikes",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 257Q324 263 330 263L329 263",
+          "arrow": {
+            "x": 336,
+            "y": 263,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::events",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 293Q324 299 330 299L329 299",
+          "arrow": {
+            "x": 336,
+            "y": 299,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::invoices",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 329Q324 335 330 335L329 335",
+          "arrow": {
+            "x": 336,
+            "y": 335,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::members",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 365Q324 371 330 371L329 371",
+          "arrow": {
+            "x": 336,
+            "y": 371,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::payments",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 401Q324 407 330 407L329 407",
+          "arrow": {
+            "x": 336,
+            "y": 407,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::photos",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 447Q324 453 330 453L329 453",
+          "arrow": {
+            "x": 336,
+            "y": 453,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::reports",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 528Q324 534 330 534L329 534",
+          "arrow": {
+            "x": 336,
+            "y": 534,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::rides",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 609Q324 615 330 615L329 615",
+          "arrow": {
+            "x": 336,
+            "y": 615,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::trips",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 690Q324 696 330 696L329 696",
+          "arrow": {
+            "x": 336,
+            "y": 696,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 227L598 227Q606 227 606 235L606 790Q606 798 598 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 227L598 227Q606 227 606 219L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 227L330 227Q324 227 324 233L324 234Q324 241 317 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin",
+          "to": "module:bike-club::pages",
+          "removed": false,
+          "path": "M336 227L330 227Q324 227 324 233L324 269Q324 277 316 277L307 277",
+          "arrow": {
+            "x": 300,
+            "y": 277,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::auth",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 193L598 193Q606 193 606 201L606 790Q606 798 598 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::auth",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 193L330 193Q324 193 324 199L324 233Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::auth",
+          "to": "module:bike-club::mail",
+          "removed": false,
+          "path": "M564 193L598 193Q606 193 606 185L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 263L598 263Q606 263 606 271L606 790Q606 798 598 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 263L598 263Q606 263 606 255L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 263L330 263Q324 263 324 257L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes",
+          "to": "module:bike-club::time",
+          "removed": false,
+          "path": "M336 263L330 263Q324 263 324 269L324 305Q324 313 316 313L307 313",
+          "arrow": {
+            "x": 300,
+            "y": 313,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::errors",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M300 241L316 241Q324 241 324 249L324 790Q324 798 316 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 299L598 299Q606 299 606 307L606 790Q606 798 598 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 299L598 299Q606 299 606 291L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 299L330 299Q324 299 324 293L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events",
+          "to": "module:bike-club::mail",
+          "removed": false,
+          "path": "M564 299L598 299Q606 299 606 291L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 335L598 335Q606 335 606 343L606 790Q606 798 598 798L206 798Q198 798 198 806L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 335L598 335Q606 335 606 327L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 335L330 335Q324 335 324 329L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices",
+          "to": "module:bike-club::money",
+          "removed": false,
+          "path": "M336 335L330 335Q324 335 324 341L324 342Q324 349 317 349L307 349",
+          "arrow": {
+            "x": 300,
+            "y": 349,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::mail",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M636 191L636 790Q636 798 628 798L518 798Q510 798 510 806L510 825",
+          "arrow": {
+            "x": 510,
+            "y": 832,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 518,
+            "y": 814
+          }
+        },
+        {
+          "from": "module:bike-club::members",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 371L598 371Q606 371 606 379L606 778Q606 786 598 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 371L598 371Q606 371 606 363L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 371L330 371Q324 371 324 365L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members",
+          "to": "module:bike-club::mail",
+          "removed": false,
+          "path": "M564 371L598 371Q606 371 606 363L606 164Q606 156 614 156L617 156",
+          "arrow": {
+            "x": 624,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 407L598 407Q606 407 606 415L606 778Q606 786 598 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 407L598 407Q606 407 606 399L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 407L330 407Q324 407 324 401L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments",
+          "to": "module:bike-club::money",
+          "removed": false,
+          "path": "M336 407L330 407Q324 407 324 401L324 357Q324 349 316 349L307 349",
+          "arrow": {
+            "x": 300,
+            "y": 349,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 490L598 490Q606 490 606 498L606 778Q606 786 598 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 490L598 490Q606 490 606 482L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 490L330 490Q324 490 324 484L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos",
+          "to": "module:bike-club::pages",
+          "removed": false,
+          "path": "M336 490L330 490Q324 490 324 484L324 285Q324 277 316 277L307 277",
+          "arrow": {
+            "x": 300,
+            "y": 277,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 571L598 571Q606 571 606 579L606 778Q606 786 598 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 571L598 571Q606 571 606 563L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 571L330 571Q324 571 324 565L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports",
+          "to": "module:bike-club::time",
+          "removed": false,
+          "path": "M336 571L330 571Q324 571 324 565L324 321Q324 313 316 313L307 313",
+          "arrow": {
+            "x": 300,
+            "y": 313,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 652L598 652Q606 652 606 660L606 778Q606 786 598 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 652L598 652Q606 652 606 644L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 652L330 652Q324 652 324 646L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides",
+          "to": "module:bike-club::time",
+          "removed": false,
+          "path": "M336 652L330 652Q324 652 324 646L324 321Q324 313 316 313L307 313",
+          "arrow": {
+            "x": 300,
+            "y": 313,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 733L598 733Q606 733 606 741L606 778Q606 786 598 786L206 786Q198 786 198 794L198 825",
+          "arrow": {
+            "x": 198,
+            "y": 832,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M564 733L598 733Q606 733 606 725L606 164Q606 156 598 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips",
+          "to": "module:bike-club::errors",
+          "removed": false,
+          "path": "M336 733L330 733Q324 733 324 727L324 249Q324 241 316 241L307 241",
+          "arrow": {
+            "x": 300,
+            "y": 241,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips",
+          "to": "module:bike-club::pages",
+          "removed": false,
+          "path": "M336 733L330 733Q324 733 324 727L324 285Q324 277 316 277L307 277",
+          "arrow": {
+            "x": 300,
+            "y": 277,
+            "direction": "left"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "quiet": {
+        "width": 156,
+        "boxes": [
+          [
+            "crates",
+            888,
+            96,
+            "for auth/, mail/"
+          ],
+          [
+            "migrations",
+            888,
+            146
+          ]
+        ]
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 690Q324 696 330 696L329 696M324 156H329M324 227H329M324 263H329M324 299H329M324 335H329M324 371H329M324 407H329M324 453H329M324 534H329M324 615H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 227,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 263,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 299,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 335,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 371,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 407,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 453,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 534,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 615,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 696,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          },
+          {
+            "path": "M564 193H606M564 299H606M564 371H606M606 156V371M606 156H617",
+            "arrows": [
+              {
+                "x": 624,
+                "y": 156,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "asks",
+              "x": 572,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 215
+          }
+        ],
+        "summary": "12 URLs in 11 files · a request can reach 13 tables"
+      }
+    },
+    {
+      "open": "dir:crates",
+      "width": 582,
+      "height": 436,
+      "rowCount": 4,
+      "frame": {
+        "x": 30,
+        "y": 242,
+        "width": 522,
+        "height": 192,
+        "heightNow": 192
+      },
+      "head": {
+        "x": 44,
+        "y": 256,
+        "width": 149.6,
+        "height": 28,
+        "text": "crates/ · 2 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 135.7,
+          "y": 30,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "dir:crates",
+          "text": "crates/",
+          "x": 349.7,
+          "y": 30,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M398 64C398 87 183.9 87 183.9 110L183.9 180C183.9 207 118.8 207 118.8 234L118.8 250L118.8 256",
+      "boxes": [
+        {
+          "part": "crate:bike-club",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 200.9,
+          "y": 118,
+          "width": 180.2,
+          "height": 54
+        },
+        {
+          "part": "crate:letters",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 70,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "crate:passcode",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 308,
+          "y": 310,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "crate:bike-club",
+          "to": "crate:letters",
+          "removed": false,
+          "path": "M256.8 172C256.8 203 206.5 203 206.5 234L206.5 250L206.5 248L206.5 292C206.5 297.5 172 297.5 172 303",
+          "arrow": {
+            "x": 172,
+            "y": 310,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "crate:bike-club",
+          "to": "crate:passcode",
+          "removed": false,
+          "path": "M325.2 172C325.2 203 375.5 203 375.5 234L375.5 250L375.5 248L375.5 292C375.5 297.5 410 297.5 410 303",
+          "arrow": {
+            "x": 410,
+            "y": 310,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "module:bike-club::admin",
+      "width": 1236,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 348,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "module admin · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 470.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::admin",
+          "text": "admin",
+          "x": 684.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M725 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::admin::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "GET POST /api/admin"
+        },
+        {
+          "part": "module:bike-club::admin::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::admin::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes admin"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::pages",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "pages/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::pages::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 228,
+          "height": 144,
+          "text": "3 tables\nadmin · read and written\nroles · read\nsessions · read",
+          "aside": "admin · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::admin::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::admin::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::admin::store",
+          "removed": false,
+          "path": "M756 144L762 144Q768 144 768 150L768 234Q768 240 762 240L763 240",
+          "arrow": {
+            "x": 756,
+            "y": 240,
+            "direction": "left"
+          },
+          "word": {
+            "text": "asks",
+            "x": 776,
+            "y": 196
+          }
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M744 129L744 124Q744 120 748 120L944 120Q948 120 948 124L948 122",
+          "arrow": {
+            "x": 948,
+            "y": 129,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::pages::tools",
+          "removed": false,
+          "path": "M744 159L744 172Q744 180 752 180L808 180Q816 180 816 188L816 292Q816 300 824 300L929 300",
+          "arrow": {
+            "x": 936,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::admin::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 204L944 204Q948 204 948 200L948 202",
+          "arrow": {
+            "x": 948,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 831,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::admin::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 255L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::admin::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M744 255L744 260Q744 264 748 264L868 264Q876 264 876 256L876 188Q876 180 884 180L929 180",
+          "arrow": {
+            "x": 936,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1176 180L1228 180Q1236 180 1236 188L1236 400Q1236 408 1228 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1074,
+            "y": 399
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::auth",
+      "width": 1188,
+      "height": 747,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 324,
+        "height": 264,
+        "heightNow": 264
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "module auth · 2 URLs · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 462.4,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::auth",
+          "text": "auth",
+          "x": 676.4,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M713 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "admin/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::bikes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "bikes/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::events",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "events/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::invoices",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "invoices/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::members",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "members/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::payments",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 345,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "payments/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::photos",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 381,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "photos/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::reports",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 417,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "reports/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::rides",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 453,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "rides/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::trips",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 489,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "trips/",
+          "text": "3 files use it"
+        },
+        {
+          "part": "module:bike-club::auth::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "/api/codes +1"
+        },
+        {
+          "part": "module:bike-club::auth::codes",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "codes.rs",
+          "text": "writes codes"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 285,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 876,
+          "y": 84,
+          "width": 288,
+          "height": 96,
+          "look": "frame",
+          "name": "mail/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::mail::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 129,
+          "width": 216,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs",
+          "text": "asks Sentry"
+        },
+        {
+          "part": "crate:passcode",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 876,
+          "y": 201,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "passcode/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 600,
+          "y": 579,
+          "width": 204,
+          "height": 144,
+          "text": "3 tables\ncodes · written\nroles · read\nsessions · read"
+        },
+        {
+          "part": "service:sentry",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 840,
+          "y": 579,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::auth::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::admin",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 180L437 180",
+          "arrow": {
+            "x": 444,
+            "y": 180,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 375,
+            "y": 171
+          }
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::admin::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::auth::codes",
+          "to": "crate:passcode",
+          "removed": false,
+          "path": "M732 204L858 204Q864 204 864 210L864 210Q864 216 870 216L869 216",
+          "arrow": {
+            "x": 876,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::auth::codes",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M480 204L474 204Q468 204 468 210L468 316Q468 324 476 324L496 324Q504 324 504 332L504 580Q504 588 512 588L593 588",
+          "arrow": {
+            "x": 600,
+            "y": 588,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::auth::http",
+          "to": "module:bike-club::auth::codes",
+          "removed": false,
+          "path": "M612 159L612 182",
+          "arrow": {
+            "x": 612,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 620,
+            "y": 178
+          }
+        },
+        {
+          "from": "module:bike-club::auth::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M732 144L738 144Q744 144 744 150L744 234Q744 240 738 240L739 240",
+          "arrow": {
+            "x": 732,
+            "y": 240,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "module:bike-club::auth::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::auth::http",
+          "to": "module:bike-club::mail::tools",
+          "removed": false,
+          "path": "M720 129L720 124Q720 120 724 120L920 120Q924 120 924 124L924 122",
+          "arrow": {
+            "x": 924,
+            "y": 129,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 807,
+            "y": 111
+          }
+        },
+        {
+          "from": "module:bike-club::auth::session",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M612 255L612 278",
+          "arrow": {
+            "x": 612,
+            "y": 285,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 620,
+            "y": 274
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M588 315L588 582Q588 588 594 588L593 588",
+          "arrow": {
+            "x": 600,
+            "y": 588,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 216L437 216",
+          "arrow": {
+            "x": 444,
+            "y": 216,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 252L437 252",
+          "arrow": {
+            "x": 444,
+            "y": 252,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 288L437 288",
+          "arrow": {
+            "x": 444,
+            "y": 288,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::mail::tools",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M912 144L836 144Q828 144 828 152L828 582Q828 588 834 588L833 588",
+          "arrow": {
+            "x": 840,
+            "y": 588,
+            "direction": "right"
+          },
+          "word": {
+            "text": "calls",
+            "x": 836,
+            "y": 370
+          }
+        },
+        {
+          "from": "module:bike-club::members",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 324L437 324",
+          "arrow": {
+            "x": 444,
+            "y": 324,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 360L450 360Q456 360 456 354L456 355",
+          "arrow": {
+            "x": 456,
+            "y": 348,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 396L448 396Q456 396 456 388L456 355",
+          "arrow": {
+            "x": 456,
+            "y": 348,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 432L460 432Q468 432 468 424L468 355",
+          "arrow": {
+            "x": 468,
+            "y": 348,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 468L472 468Q480 468 480 460L480 355",
+          "arrow": {
+            "x": 480,
+            "y": 348,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips",
+          "to": "module:bike-club::auth",
+          "removed": false,
+          "path": "M336 504L484 504Q492 504 492 496L492 355",
+          "arrow": {
+            "x": 492,
+            "y": 348,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::bikes",
+      "width": 1236,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 348,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "module bikes · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 470.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::bikes",
+          "text": "bikes",
+          "x": 684.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M725 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::bikes::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/bikes"
+        },
+        {
+          "part": "module:bike-club::bikes::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::bikes::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes bikes"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::time",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "time/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::time::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 228,
+          "height": 144,
+          "text": "3 tables\nbikes · read and written\nroles · read\nsessions · read",
+          "aside": "bikes · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::bikes::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1176 180L1228 180Q1236 180 1236 188L1236 400Q1236 408 1228 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1074,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M756 144L929 144",
+          "arrow": {
+            "x": 936,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::bikes::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::bikes::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::time::tools",
+          "removed": false,
+          "path": "M744 159L744 172Q744 180 752 180L808 180Q816 180 816 188L816 292Q816 300 824 300L929 300",
+          "arrow": {
+            "x": 936,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 204L944 204Q948 204 948 200L948 202",
+          "arrow": {
+            "x": 948,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 831,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 255L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 240L868 240Q876 240 876 232L876 188Q876 180 884 180L929 180",
+          "arrow": {
+            "x": 936,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::config",
+      "width": 792,
+      "height": 216,
+      "rowCount": 1,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 202,
+        "height": 28,
+        "text": "module config · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 454.6,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::config",
+          "text": "config",
+          "x": 668.6,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M713 58V84",
+      "boxes": [
+        {
+          "part": "binary:src/main.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "main.rs",
+          "text": "asks the database"
+        },
+        {
+          "part": "module:bike-club::config::tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "binary:src/main.rs",
+          "to": "module:bike-club::config::tools",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::errors",
+      "width": 792,
+      "height": 543,
+      "rowCount": 1,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 202,
+        "height": 28,
+        "text": "module errors · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 454.6,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::errors",
+          "text": "errors",
+          "x": 668.6,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M713 58V84",
+      "boxes": [
+        {
+          "part": "module:bike-club::admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "admin/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "auth/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::bikes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "bikes/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::events",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "events/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::invoices",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 273,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "invoices/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::members",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 309,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "members/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::payments",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 345,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "payments/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::photos",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 381,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "photos/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::reports",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 417,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "reports/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::rides",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 453,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "rides/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::trips",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 489,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "trips/",
+          "text": "1 file uses it"
+        },
+        {
+          "part": "module:bike-club::errors::tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:bike-club::admin",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::auth",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 180L484 180Q492 180 492 172L492 166",
+          "arrow": {
+            "x": 492,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::auth::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::bikes",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 216L496 216Q504 216 504 208L504 166",
+          "arrow": {
+            "x": 504,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 252L508 252Q516 252 516 244L516 166",
+          "arrow": {
+            "x": 516,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 288L520 288Q528 288 528 280L528 166",
+          "arrow": {
+            "x": 528,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 324L532 324Q540 324 540 316L540 166",
+          "arrow": {
+            "x": 540,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 360L544 360Q552 360 552 352L552 166",
+          "arrow": {
+            "x": 552,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 396L556 396Q564 396 564 388L564 166",
+          "arrow": {
+            "x": 564,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 432L568 432Q576 432 576 424L576 166",
+          "arrow": {
+            "x": 576,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 468L580 468Q588 468 588 460L588 166",
+          "arrow": {
+            "x": 588,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "M336 504L592 504Q600 504 600 496L600 166",
+          "arrow": {
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::events",
+      "width": 1248,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 360,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "module events · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 472.6,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::events",
+          "text": "events",
+          "x": 686.6,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M731 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::events::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/events"
+        },
+        {
+          "part": "module:bike-club::events::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::events::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes events"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "mail/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::mail::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs",
+          "text": "asks Sentry"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 396,
+          "width": 228,
+          "height": 144,
+          "text": "3 tables\nevents · read and written\nroles · read\nsessions · read",
+          "aside": "events · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        },
+        {
+          "part": "service:sentry",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 996,
+          "y": 396,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::events::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M972 195L972 220Q972 228 964 228L908 228Q900 228 900 236L900 389",
+          "arrow": {
+            "x": 900,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 855,
+            "y": 340
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M768 144L941 144",
+          "arrow": {
+            "x": 948,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::events::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::events::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::mail::tools",
+          "removed": false,
+          "path": "M756 159L756 172Q756 180 764 180L820 180Q828 180 828 188L828 292Q828 300 836 300L941 300",
+          "arrow": {
+            "x": 948,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 836,
+            "y": 280
+          }
+        },
+        {
+          "from": "module:bike-club::events::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 204L956 204Q960 204 960 200L960 202",
+          "arrow": {
+            "x": 960,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 843,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::events::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M744 255L744 389",
+          "arrow": {
+            "x": 744,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::events::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 240L880 240Q888 240 888 232L888 188Q888 180 896 180L941 180",
+          "arrow": {
+            "x": 948,
+            "y": 180,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::mail::tools",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M1068 315L1068 389",
+          "arrow": {
+            "x": 1068,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 1076,
+            "y": 359
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::invoices",
+      "width": 1260,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 372,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "module invoices · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 470.8,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::invoices",
+          "text": "invoices",
+          "x": 684.8,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M737 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::invoices::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/invoices"
+        },
+        {
+          "part": "module:bike-club::invoices::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::invoices::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes invoices"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 924,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 960,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 960,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 924,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "money/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::money::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 960,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 396,
+          "width": 240,
+          "height": 144,
+          "text": "3 tables\ninvoices · read and written\nroles · read\nsessions · read",
+          "aside": "invoices · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::invoices::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1200 180L1252 180Q1260 180 1260 188L1260 400Q1260 408 1252 408L979 408",
+          "arrow": {
+            "x": 972,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1098,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M780 144L953 144",
+          "arrow": {
+            "x": 960,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::invoices::rules",
+          "removed": false,
+          "path": "M636 159L636 182",
+          "arrow": {
+            "x": 636,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::invoices::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::money::tools",
+          "removed": false,
+          "path": "M768 159L768 172Q768 180 776 180L832 180Q840 180 840 188L840 292Q840 300 848 300L953 300",
+          "arrow": {
+            "x": 960,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M780 204L968 204Q972 204 972 200L972 202",
+          "arrow": {
+            "x": 972,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 855,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M744 255L744 389",
+          "arrow": {
+            "x": 744,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::invoices::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M780 240L892 240Q900 240 900 232L900 188Q900 180 908 180L953 180",
+          "arrow": {
+            "x": 960,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::mail",
+      "width": 1248,
+      "height": 606,
+      "rowCount": 2,
+      "frame": {
+        "x": 540,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 564,
+        "y": 94,
+        "width": 187,
+        "height": 28,
+        "text": "module mail · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 558.4,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::mail",
+          "text": "mail",
+          "x": 772.4,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M809 58V84",
+      "boxes": [
+        {
+          "part": "module:bike-club::auth",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "auth/",
+          "text": "1 of 5 use it"
+        },
+        {
+          "part": "module:bike-club::auth::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "/api/codes +1"
+        },
+        {
+          "part": "module:bike-club::events",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 252,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "events/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::events::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 297,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/events"
+        },
+        {
+          "part": "module:bike-club::members",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 372,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "members/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::members::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 417,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/members"
+        },
+        {
+          "part": "module:bike-club::mail::tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs",
+          "text": "asks Sentry"
+        },
+        {
+          "part": "crate:letters",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 972,
+          "y": 81,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "letters/",
+          "text": "crate · 1 file"
+        },
+        {
+          "part": "service:sentry",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 612,
+          "y": 528,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:bike-club::auth::http",
+          "to": "module:bike-club::mail::tools",
+          "removed": false,
+          "path": "M396 192L448 192Q456 192 456 184L456 152Q456 144 464 144L569 144",
+          "arrow": {
+            "x": 576,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 501,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::events::http",
+          "to": "module:bike-club::mail::tools",
+          "removed": false,
+          "path": "M396 312L580 312Q588 312 588 304L588 166",
+          "arrow": {
+            "x": 588,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::mail::tools",
+          "to": "crate:letters",
+          "removed": false,
+          "path": "M828 144L976 144Q984 144 984 136L984 118",
+          "arrow": {
+            "x": 984,
+            "y": 111,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::mail::tools",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M696 159L696 521",
+          "arrow": {
+            "x": 696,
+            "y": 528,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::mail::tools",
+          "removed": false,
+          "path": "M396 432L592 432Q600 432 600 424L600 166",
+          "arrow": {
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::members",
+      "width": 1248,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 360,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 269,
+        "height": 28,
+        "text": "module members · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 468.7,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::members",
+          "text": "members",
+          "x": 682.7,
+          "y": 24,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M731 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::members::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/members"
+        },
+        {
+          "part": "module:bike-club::members::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::members::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes members"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::mail",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "mail/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::mail::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs",
+          "text": "asks Sentry"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 240,
+          "height": 144,
+          "text": "3 tables\nmembers · read and written\nroles · read\nsessions · read",
+          "aside": "members · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        },
+        {
+          "part": "service:sentry",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 996,
+          "y": 396,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::members::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M972 195L972 220Q972 228 964 228L908 228Q900 228 900 236L900 389",
+          "arrow": {
+            "x": 900,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads",
+            "x": 855,
+            "y": 340
+          }
+        },
+        {
+          "from": "module:bike-club::mail::tools",
+          "to": "service:sentry",
+          "removed": false,
+          "path": "M1068 315L1068 389",
+          "arrow": {
+            "x": 1068,
+            "y": 396,
+            "direction": "down"
+          },
+          "word": {
+            "text": "calls",
+            "x": 1076,
+            "y": 359
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M768 144L941 144",
+          "arrow": {
+            "x": 948,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::mail::tools",
+          "removed": false,
+          "path": "M756 159L756 172Q756 180 764 180L820 180Q828 180 828 188L828 292Q828 300 836 300L941 300",
+          "arrow": {
+            "x": 948,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 836,
+            "y": 280
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::members::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::members::http",
+          "to": "module:bike-club::members::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::members::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 204L956 204Q960 204 960 200L960 202",
+          "arrow": {
+            "x": 960,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 843,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::members::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 255L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::members::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 240L880 240Q888 240 888 232L888 188Q888 180 896 180L941 180",
+          "arrow": {
+            "x": 948,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::money",
+      "width": 900,
+      "height": 372,
+      "rowCount": 1,
+      "frame": {
+        "x": 552,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 576,
+        "y": 94,
+        "width": 195,
+        "height": 28,
+        "text": "module money · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 566.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::money",
+          "text": "money",
+          "x": 780.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M821 58V84",
+      "boxes": [
+        {
+          "part": "module:bike-club::invoices",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 360,
+          "height": 96,
+          "look": "frame",
+          "name": "invoices/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::invoices::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/invoices"
+        },
+        {
+          "part": "module:bike-club::payments",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 252,
+          "width": 360,
+          "height": 96,
+          "look": "frame",
+          "name": "payments/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::payments::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 297,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/payments"
+        },
+        {
+          "part": "module:bike-club::money::tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 588,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:bike-club::invoices::http",
+          "to": "module:bike-club::money::tools",
+          "removed": false,
+          "path": "M408 192L460 192Q468 192 468 184L468 152Q468 144 476 144L581 144",
+          "arrow": {
+            "x": 588,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::money::tools",
+          "removed": false,
+          "path": "M408 312L592 312Q600 312 600 304L600 166",
+          "arrow": {
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::pages",
+      "width": 888,
+      "height": 492,
+      "rowCount": 1,
+      "frame": {
+        "x": 540,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 564,
+        "y": 94,
+        "width": 195,
+        "height": 28,
+        "text": "module pages · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 554.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::pages",
+          "text": "pages",
+          "x": 768.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M809 58V84",
+      "boxes": [
+        {
+          "part": "module:bike-club::admin",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "admin/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::admin::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "GET POST /api/admin"
+        },
+        {
+          "part": "module:bike-club::photos",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 252,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "photos/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::photos::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 297,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/photos"
+        },
+        {
+          "part": "module:bike-club::trips",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 372,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "trips/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::trips::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 417,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/trips"
+        },
+        {
+          "part": "module:bike-club::pages::tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:bike-club::admin::http",
+          "to": "module:bike-club::pages::tools",
+          "removed": false,
+          "path": "M396 192L448 192Q456 192 456 184L456 152Q456 144 464 144L569 144",
+          "arrow": {
+            "x": 576,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::pages::tools",
+          "removed": false,
+          "path": "M396 312L580 312Q588 312 588 304L588 166",
+          "arrow": {
+            "x": 588,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::pages::tools",
+          "removed": false,
+          "path": "M396 432L592 432Q600 432 600 424L600 166",
+          "arrow": {
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::payments",
+      "width": 1260,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 372,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 276,
+        "height": 28,
+        "text": "module payments · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 470.8,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::payments",
+          "text": "payments",
+          "x": 684.8,
+          "y": 24,
+          "width": 104.4,
+          "height": 34
+        }
+      ],
+      "contains": "M737 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::payments::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/payments"
+        },
+        {
+          "part": "module:bike-club::payments::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::payments::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes payments"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 924,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 960,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 960,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::money",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 924,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "money/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::money::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 960,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 396,
+          "width": 240,
+          "height": 144,
+          "text": "3 tables\npayments · read and written\nroles · read\nsessions · read",
+          "aside": "payments · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::payments::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1200 180L1252 180Q1260 180 1260 188L1260 400Q1260 408 1252 408L979 408",
+          "arrow": {
+            "x": 972,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1098,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M780 144L953 144",
+          "arrow": {
+            "x": 960,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::money::tools",
+          "removed": false,
+          "path": "M768 159L768 172Q768 180 776 180L832 180Q840 180 840 188L840 292Q840 300 848 300L953 300",
+          "arrow": {
+            "x": 960,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::payments::rules",
+          "removed": false,
+          "path": "M636 159L636 182",
+          "arrow": {
+            "x": 636,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::http",
+          "to": "module:bike-club::payments::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::payments::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M780 204L968 204Q972 204 972 200L972 202",
+          "arrow": {
+            "x": 972,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 855,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::payments::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M744 255L744 389",
+          "arrow": {
+            "x": 744,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::payments::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M780 240L892 240Q900 240 900 232L900 188Q900 180 908 180L953 180",
+          "arrow": {
+            "x": 960,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::photos",
+      "width": 1248,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 360,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 261,
+        "height": 28,
+        "text": "module photos · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 472.6,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::photos",
+          "text": "photos",
+          "x": 686.6,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M731 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::photos::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/photos"
+        },
+        {
+          "part": "module:bike-club::photos::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::photos::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes photos"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::pages",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "pages/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::pages::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 732,
+          "y": 396,
+          "width": 228,
+          "height": 144,
+          "text": "3 tables\nphotos · read and written\nroles · read\nsessions · read",
+          "aside": "photos · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::photos::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1188 180L1240 180Q1248 180 1248 188L1248 400Q1248 408 1240 408L967 408",
+          "arrow": {
+            "x": 960,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1086,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M768 144L941 144",
+          "arrow": {
+            "x": 948,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::pages::tools",
+          "removed": false,
+          "path": "M756 159L756 172Q756 180 764 180L820 180Q828 180 828 188L828 292Q828 300 836 300L941 300",
+          "arrow": {
+            "x": 948,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::photos::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::http",
+          "to": "module:bike-club::photos::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::photos::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 204L956 204Q960 204 960 200L960 202",
+          "arrow": {
+            "x": 960,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 843,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::photos::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M744 255L744 389",
+          "arrow": {
+            "x": 744,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::photos::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 240L880 240Q888 240 888 232L888 188Q888 180 896 180L941 180",
+          "arrow": {
+            "x": 948,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::reports",
+      "width": 1248,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 360,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 269,
+        "height": 28,
+        "text": "module reports · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 468.7,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::reports",
+          "text": "reports",
+          "x": 682.7,
+          "y": 24,
+          "width": 96.6,
+          "height": 34
+        }
+      ],
+      "contains": "M731 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::reports::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/reports"
+        },
+        {
+          "part": "module:bike-club::reports::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::reports::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes reports"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::time",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 912,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "time/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::time::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 948,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 240,
+          "height": 144,
+          "text": "3 tables\nreports · read and written\nroles · read\nsessions · read",
+          "aside": "reports · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::reports::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1188 180L1240 180Q1248 180 1248 188L1248 400Q1248 408 1240 408L967 408",
+          "arrow": {
+            "x": 960,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1086,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M768 144L941 144",
+          "arrow": {
+            "x": 948,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::reports::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::reports::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::time::tools",
+          "removed": false,
+          "path": "M756 159L756 172Q756 180 764 180L820 180Q828 180 828 188L828 292Q828 300 836 300L941 300",
+          "arrow": {
+            "x": 948,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 204L956 204Q960 204 960 200L960 202",
+          "arrow": {
+            "x": 960,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 843,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::reports::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 255L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M768 240L880 240Q888 240 888 232L888 188Q888 180 896 180L941 180",
+          "arrow": {
+            "x": 948,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::rides",
+      "width": 1236,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 348,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "module rides · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 470.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::rides",
+          "text": "rides",
+          "x": 684.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M725 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::rides::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/rides"
+        },
+        {
+          "part": "module:bike-club::rides::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::rides::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes rides"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::time",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "time/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::time::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 228,
+          "height": 144,
+          "text": "3 tables\nrides · read and written\nroles · read\nsessions · read",
+          "aside": "rides · read and written\nroles · read · through auth/store.rs\nsessions · read · through auth/store.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::rides::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1176 180L1228 180Q1236 180 1236 188L1236 400Q1236 408 1228 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1074,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M756 144L929 144",
+          "arrow": {
+            "x": 936,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::rides::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::rides::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::time::tools",
+          "removed": false,
+          "path": "M744 159L744 172Q744 180 752 180L808 180Q816 180 816 188L816 292Q816 300 824 300L929 300",
+          "arrow": {
+            "x": 936,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 204L944 204Q948 204 948 200L948 202",
+          "arrow": {
+            "x": 948,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 831,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::rides::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 255L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 240L868 240Q876 240 876 232L876 188Q876 180 884 180L929 180",
+          "arrow": {
+            "x": 936,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::time",
+      "width": 888,
+      "height": 492,
+      "rowCount": 1,
+      "frame": {
+        "x": 540,
+        "y": 84,
+        "width": 324,
+        "height": 108,
+        "heightNow": 108
+      },
+      "head": {
+        "x": 564,
+        "y": 94,
+        "width": 187,
+        "height": 28,
+        "text": "module time · 1 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 558.4,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::time",
+          "text": "time",
+          "x": 772.4,
+          "y": 24,
+          "width": 73.2,
+          "height": 34
+        }
+      ],
+      "contains": "M809 58V84",
+      "boxes": [
+        {
+          "part": "module:bike-club::bikes",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 132,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "bikes/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::bikes::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 177,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/bikes"
+        },
+        {
+          "part": "module:bike-club::reports",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 252,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "reports/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::reports::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 297,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/reports"
+        },
+        {
+          "part": "module:bike-club::rides",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 372,
+          "width": 348,
+          "height": 96,
+          "look": "frame",
+          "name": "rides/",
+          "text": "1 of 4 use it"
+        },
+        {
+          "part": "module:bike-club::rides::http",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 417,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/rides"
+        },
+        {
+          "part": "module:bike-club::time::tools",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 576,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        }
+      ],
+      "lines": [
+        {
+          "from": "module:bike-club::bikes::http",
+          "to": "module:bike-club::time::tools",
+          "removed": false,
+          "path": "M396 192L448 192Q456 192 456 184L456 152Q456 144 464 144L569 144",
+          "arrow": {
+            "x": 576,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::reports::http",
+          "to": "module:bike-club::time::tools",
+          "removed": false,
+          "path": "M396 312L580 312Q588 312 588 304L588 166",
+          "arrow": {
+            "x": 588,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "module:bike-club::rides::http",
+          "to": "module:bike-club::time::tools",
+          "removed": false,
+          "path": "M396 432L592 432Q600 432 600 424L600 166",
+          "arrow": {
+            "x": 600,
+            "y": 159,
+            "direction": "up"
+          }
+        }
+      ],
+      "request": {
+        "path": "",
+        "arrow": {
+          "x": 0,
+          "y": 0,
+          "direction": "down"
+        },
+        "word": {
+          "text": "",
+          "x": 0,
+          "y": -4
+        }
+      }
+    },
+    {
+      "open": "module:bike-club::trips",
+      "width": 1236,
+      "height": 564,
+      "rowCount": 2,
+      "frame": {
+        "x": 444,
+        "y": 84,
+        "width": 348,
+        "height": 204,
+        "heightNow": 204
+      },
+      "head": {
+        "x": 468,
+        "y": 94,
+        "width": 254,
+        "height": 28,
+        "text": "module trips · 1 URL · 3 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "rust-request-modules",
+          "x": 470.5,
+          "y": 24,
+          "width": 180,
+          "height": 34
+        },
+        {
+          "name": "module:bike-club::trips",
+          "text": "trips",
+          "x": 684.5,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M725 58V84",
+      "boxes": [
+        {
+          "part": "file:src/lib.rs",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 252,
+          "height": 30,
+          "look": "small",
+          "name": "lib.rs",
+          "text": "12 URLs in 11 files"
+        },
+        {
+          "part": "module:bike-club::trips::http",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 129,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "http.rs",
+          "text": "DELETE GET /api/trips"
+        },
+        {
+          "part": "module:bike-club::trips::rules",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 189,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "rules.rs"
+        },
+        {
+          "part": "module:bike-club::trips::store",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 480,
+          "y": 225,
+          "width": 276,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads and writes trips"
+        },
+        {
+          "part": "module:bike-club::auth",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 84,
+          "width": 312,
+          "height": 132,
+          "look": "frame",
+          "name": "auth/",
+          "text": "2 of 5 used here"
+        },
+        {
+          "part": "module:bike-club::auth::session",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 129,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "session.rs",
+          "text": "uses store.rs"
+        },
+        {
+          "part": "module:bike-club::auth::store",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 165,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "store.rs",
+          "text": "reads 2 tables"
+        },
+        {
+          "part": "module:bike-club::pages",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 900,
+          "y": 240,
+          "width": 312,
+          "height": 96,
+          "look": "frame",
+          "name": "pages/",
+          "text": "1 of 2 used here"
+        },
+        {
+          "part": "module:bike-club::pages::tools",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 936,
+          "y": 285,
+          "width": 240,
+          "height": 30,
+          "look": "small",
+          "name": "tools.rs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 720,
+          "y": 396,
+          "width": 228,
+          "height": 144,
+          "text": "3 tables\nroles · read\nsessions · read\ntrips · read and written",
+          "aside": "roles · read · through auth/store.rs\nsessions · read · through auth/store.rs\ntrips · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "file:src/lib.rs",
+          "to": "module:bike-club::trips::http",
+          "removed": false,
+          "path": "M336 144L473 144",
+          "arrow": {
+            "x": 480,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 393,
+            "y": 135
+          }
+        },
+        {
+          "from": "module:bike-club::auth::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1176 180L1228 180Q1236 180 1236 188L1236 400Q1236 408 1228 408L955 408",
+          "arrow": {
+            "x": 948,
+            "y": 408,
+            "direction": "left"
+          },
+          "word": {
+            "text": "reads",
+            "x": 1074,
+            "y": 399
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::auth::session",
+          "removed": false,
+          "path": "M756 144L929 144",
+          "arrow": {
+            "x": 936,
+            "y": 144,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::errors::tools",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::pages::tools",
+          "removed": false,
+          "path": "M744 159L744 172Q744 180 752 180L808 180Q816 180 816 188L816 292Q816 300 824 300L929 300",
+          "arrow": {
+            "x": 936,
+            "y": 300,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::trips::rules",
+          "removed": false,
+          "path": "M624 159L624 182",
+          "arrow": {
+            "x": 624,
+            "y": 189,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::http",
+          "to": "module:bike-club::trips::store",
+          "removed": false,
+          "path": "M492 159L492 164Q492 168 488 168L476 168Q468 168 468 176L468 234Q468 240 474 240L473 240",
+          "arrow": {
+            "x": 480,
+            "y": 240,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 476,
+            "y": 184
+          }
+        },
+        {
+          "from": "module:bike-club::trips::rules",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 204L944 204Q948 204 948 200L948 202",
+          "arrow": {
+            "x": 948,
+            "y": 195,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 831,
+            "y": 195
+          }
+        },
+        {
+          "from": "module:bike-club::trips::store",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 255L732 389",
+          "arrow": {
+            "x": 732,
+            "y": 396,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "module:bike-club::trips::store",
+          "to": "module:bike-club::auth::store",
+          "removed": false,
+          "path": "M756 240L868 240Q876 240 876 232L876 188Q876 180 884 180L929 180",
+          "arrow": {
+            "x": 936,
+            "y": 180,
+            "direction": "right"
+          }
+        }
+      ],
+      "request": {
+        "part": "file:src/lib.rs",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    }
+  ],
+  "compared": null
+}

@@ -1,0 +1,1019 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "crate:boxes",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "boxes",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/boxes/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/boxes/Cargo.toml",
+        "crates/boxes/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:drivers",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "drivers",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/drivers/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/drivers/Cargo.toml",
+        "crates/drivers/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:labels",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "labels",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/labels/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/labels/Cargo.toml",
+        "crates/labels/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:maps",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "maps",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/maps/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/maps/Cargo.toml",
+        "crates/maps/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:parcel-desk",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "parcel-desk",
+      "parent": null,
+      "outputs": [
+        "binary"
+      ],
+      "description": {
+        "summary": "The desk of a parcel service",
+        "descriptionFile": null,
+        "docComment": null,
+        "manifestDescription": {
+          "text": "The desk of a parcel service",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 5
+          },
+          "lastLine": 5
+        }
+      },
+      "facts": [],
+      "tags": [
+        "axum",
+        "sqlx"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/main.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "Cargo.toml",
+        "migrations/0001_first.sql",
+        "src/main.rs"
+      ]
+    },
+    {
+      "name": "crate:prices",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "prices",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/prices/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/prices/Cargo.toml",
+        "crates/prices/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:routes",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "routes",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/routes/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/routes/Cargo.toml",
+        "crates/routes/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:scales",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "scales",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/scales/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/scales/Cargo.toml",
+        "crates/scales/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:stamps",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "stamps",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/stamps/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/stamps/Cargo.toml",
+        "crates/stamps/src/lib.rs"
+      ]
+    },
+    {
+      "name": "crate:vans",
+      "kind": "crate",
+      "role": "app",
+      "form": "plain",
+      "word": "crate",
+      "label": "vans",
+      "parent": null,
+      "outputs": [
+        "library"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "crates/vans/src/lib.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "crates/vans/Cargo.toml",
+        "crates/vans/src/lib.rs"
+      ]
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "sqlx ^0.8 (feature postgres) in Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 13
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "module:parcel-desk::desk",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "desk",
+      "parent": "crate:parcel-desk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/desk/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/desk/mod.rs"
+      ]
+    },
+    {
+      "name": "module:parcel-desk::desk::parcels",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "parcels",
+      "parent": "module:parcel-desk::desk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "GET /parcels",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/desk/mod.rs",
+            "line": 12
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /parcels",
+          "pattern": "axum-route",
+          "place": {
+            "path": "src/desk/mod.rs",
+            "line": 12
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "src/desk/parcels.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/desk/parcels.rs"
+      ]
+    },
+    {
+      "name": "module:parcel-desk::desk::totals",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "totals",
+      "parent": "module:parcel-desk::desk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/desk/totals.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/desk/totals.rs"
+      ]
+    },
+    {
+      "name": "module:parcel-desk::error",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "error",
+      "parent": "crate:parcel-desk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/error/mod.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/error/mod.rs"
+      ]
+    },
+    {
+      "name": "module:parcel-desk::error::words",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "words",
+      "parent": "module:parcel-desk::error",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/error/words.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/error/words.rs"
+      ]
+    },
+    {
+      "name": "module:parcel-desk::post",
+      "kind": "module",
+      "role": "inside",
+      "form": "plain",
+      "word": "module",
+      "label": "post",
+      "parent": "crate:parcel-desk",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "src/post.rs",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "src/post.rs"
+      ]
+    },
+    {
+      "name": "service:rabbitmq",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "message broker",
+      "label": "RabbitMQ",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "lapin ^2 in Cargo.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "Cargo.toml",
+        "line": 12
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:boxes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 16
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:drivers",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 17
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:labels",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 18
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:maps",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 19
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:prices",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 20
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:routes",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 21
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:scales",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 22
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:stamps",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 23
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "crate:vans",
+      "exact": true,
+      "found": [
+        {
+          "fact": "cargo-dependency",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 24
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 13
+          },
+          "name": "sqlx"
+        },
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/main.rs",
+            "line": 1
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "crate:parcel-desk",
+      "to": "service:rabbitmq",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "Cargo.toml",
+            "line": 12
+          },
+          "name": "lapin"
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/desk/mod.rs",
+            "line": 3
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "crate:boxes",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "crate:drivers",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "crate:labels",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "crate:maps",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 8
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "crate:scales",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 14
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 2
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "module:parcel-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::parcels",
+      "to": "module:parcel-desk::post",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 5
+          },
+          "name": null
+        },
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/parcels.rs",
+            "line": 15
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::totals",
+      "to": "crate:prices",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/totals.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::totals",
+      "to": "crate:routes",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/totals.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::totals",
+      "to": "crate:stamps",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/totals.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::totals",
+      "to": "crate:vans",
+      "exact": false,
+      "found": [
+        {
+          "fact": "path",
+          "place": {
+            "path": "src/desk/totals.rs",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::desk::totals",
+      "to": "module:parcel-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/desk/totals.rs",
+            "line": 1
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::error",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/error/mod.rs",
+            "line": 14
+          },
+          "name": "sqlx"
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::error",
+      "to": "service:rabbitmq",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/error/mod.rs",
+            "line": 8
+          },
+          "name": "lapin"
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::post",
+      "to": "module:parcel-desk::error",
+      "exact": false,
+      "found": [
+        {
+          "fact": "use-line",
+          "place": {
+            "path": "src/post.rs",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "module:parcel-desk::post",
+      "to": "service:rabbitmq",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "src/post.rs",
+            "line": 1
+          },
+          "name": "lapin"
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "Axum routes from .route_service and .nest_service",
+      "place": null
+    },
+    {
+      "text": "Axum routes of utoipa-axum, and of TypedPath in axum-extra",
+      "place": null
+    },
+    {
+      "text": "Rust code inside macro calls",
+      "place": null
+    },
+    {
+      "text": "Rust relations through a re-export, a glob import or a method call",
+      "place": null
+    },
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "calls through a trait",
+      "place": null
+    },
+    {
+      "text": "checks that a layer does before an Axum handler",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "static folders of Rust code in a library other than tower-http, Actix, Rocket, Warp, rust-embed and include_dir",
+      "place": null
+    },
+    {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    },
+    {
+      "text": "which Rust code a cfg condition or a feature turns off",
+      "place": null
+    }
+  ],
+  "leftOut": [],
+  "notRead": []
+}

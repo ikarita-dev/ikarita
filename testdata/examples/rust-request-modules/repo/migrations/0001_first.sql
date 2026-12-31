@@ -1,0 +1,13 @@
+CREATE TABLE admin (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE bikes (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE events (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE invoices (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE members (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE payments (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE photos (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE reports (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE rides (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE trips (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE codes (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE sessions (id bigint PRIMARY KEY, old boolean, code text);
+CREATE TABLE roles (id bigint PRIMARY KEY, old boolean, code text);
