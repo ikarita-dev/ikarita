@@ -42,6 +42,7 @@ pub(crate) use changed::choose_rows;
 pub(crate) use data::{Tables, tables, with_data};
 pub(crate) use deeper::{app_of, apps_that_answer};
 pub use inside::Inside;
+pub(crate) use inside::package_levels;
 pub(crate) use items::is_folder;
 pub(crate) use join::{nest, shown};
 pub(crate) use level::with_request;

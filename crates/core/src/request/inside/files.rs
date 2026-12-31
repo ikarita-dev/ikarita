@@ -78,7 +78,7 @@ impl<'a> Files<'a> {
             asks: Asks::default(),
             changed,
             joins: work.joins(index.part(app)),
-            is_crate: index.part(app).name.is_crate(),
+            is_crate: has_ways(index.part(app)),
         };
         files.helpers = files.find_helpers();
         files.asks = files.find_asks();
@@ -274,6 +274,12 @@ impl<'a> Files<'a> {
     }
 }
 
+/// True for an App with no folders with fixed names, whose readers say the
+/// ways of its requests: a crate, or a Go module.
+fn has_ways(app: &Part) -> bool {
+    app.name.is_crate() || app.name.is_go_module()
+}
+
 /// True for a folder with this picture. A crate has it when a request passes
 /// it: a library that no request reaches has no way to show. The crate itself
 /// has it when it has no first picture of its own.
@@ -281,7 +287,7 @@ fn opens(index: &Index, work: &Work, app: usize, open: usize) -> bool {
     if work.opens(index.part(app)) {
         return open != app;
     }
-    if !index.part(app).name.is_crate() {
+    if !has_ways(index.part(app)) {
         return false;
     }
     let mut paths = Vec::new();

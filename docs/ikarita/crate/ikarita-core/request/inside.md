@@ -34,10 +34,10 @@ None.
 
 - [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 15 relations of parts inside · [`crates/core/src/request/inside.rs:7`](../../../../../crates/core/src/request/inside.rs#L7)
 - [module `ikarita-core::flow`](../flow.md) · approximate · 4 relations of parts inside · [`crates/core/src/request/inside/lines.rs:10`](../../../../../crates/core/src/request/inside/lines.rs#L10)
-- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/request/inside.rs:12`](../../../../../crates/core/src/request/inside.rs#L12)
+- [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/request/inside.rs:12`](../../../../../crates/core/src/request/inside.rs#L12)
 - [module `ikarita-core::places`](../places.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:11`](../../../../../crates/core/src/request/inside/layout.rs#L11)
 - [module `ikarita-core::reach`](../reach.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../../crates/core/src/request/inside/asks.rs#L10)
-- [module `ikarita-core::request::changed`](changed.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/request/inside.rs:9`](../../../../../crates/core/src/request/inside.rs#L9)
+- [module `ikarita-core::request::changed`](changed.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/core/src/request/inside.rs:9`](../../../../../crates/core/src/request/inside.rs#L9)
 - [module `ikarita-core::request::folders`](folders.md) · approximate · 5 relations of parts inside · [`crates/core/src/request/inside/lines.rs:12`](../../../../../crates/core/src/request/inside/lines.rs#L12)
 - [module `ikarita-core::request::items`](items.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/files.rs:13`](../../../../../crates/core/src/request/inside/files.rs#L13)
 - [module `ikarita-core::request::layout`](layout.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/inside/layout.rs:12`](../../../../../crates/core/src/request/inside/layout.rs#L12)
@@ -63,7 +63,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 18 parts inside, 15 related parts outside and 94 relations.
+This part has 18 parts inside, 15 related parts outside and 96 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -72,7 +72,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-core::request::inside::asks`](inside/asks.md) · Collects what all the files of an open folder ask: the tables, the services, and the file outside through which each one comes. · uses 4, used by 2
-- [module `ikarita-core::request::inside::by_file`](inside/by_file.md) · The map with each file of a Go package as a part (33i, "Go"). · uses 1, used by 0
+- [module `ikarita-core::request::inside::by_file`](inside/by_file.md) · The map with each file of a Go package as a part (33i, "Go"). · uses 3, used by 0
 - [module `ikarita-core::request::inside::cards`](inside/cards.md) · Keeps each relation of the files of an open folder that its picture does not draw, so the card names it and Impact counts it. · uses 3, used by 0
 - [module `ikarita-core::request::inside::columns`](inside/columns.md) · The columns of the picture with each file of a full folder (33i): the rows of the short picture keep their places, and the others come below them and in more columns. · uses 2, used by 0
 - [module `ikarita-core::request::inside::joins`](inside/joins.md) · The lines of an open folder that become one line to or from the folder (33i): the ones of a box that uses many rows, or that many rows use, and the ones of a file with the routes of many files. · uses 4, used by 0

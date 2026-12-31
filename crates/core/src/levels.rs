@@ -15,14 +15,14 @@ use std::collections::{BTreeSet, HashSet};
 use ikarita_model::{Map, Relation, StableName};
 
 use crate::flow::{Flow, FlowPicture};
-use crate::request::{Changed, More, Request, Work, with_request};
+use crate::request::{Changed, More, Request, Work, package_levels, with_request};
 use crate::tree::TopFolder;
 
 pub(crate) use beside::with_beside;
 pub use folders::{FOLDER_PREFIX, Folder, Folders, folder_name, folders, is_folder, part_folder};
 pub use home::{home_open, page_home};
 pub(crate) use index::Index;
-pub(crate) use one_map::{MapLevels, first_level};
+pub(crate) use one_map::{MapLevels, first_level, level as one_level};
 
 /// The band of a box (07b, 08a).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -284,9 +284,11 @@ pub(crate) fn levels_with(
     flows: &[Flow],
     work: &Work,
 ) -> Vec<Level> {
+    let maps = (now, compared);
     let now = MapLevels::new(now, folders);
     let before = compared.map(|compared| MapLevels::new(compared, folders));
-    now.opens(before.as_ref(), flows)
+    let mut levels: Vec<Level> = now
+        .opens(before.as_ref(), flows)
         .into_iter()
         .map(|open| {
             let level = one_map::level(&now, before.as_ref(), open);
@@ -297,7 +299,14 @@ pub(crate) fn levels_with(
                 level
             }
         })
-        .collect()
+        .collect();
+    if folders.is_some() {
+        let more = package_levels(maps.0, maps.1, folders, changed, work);
+        levels.retain(|own| more.iter().all(|new| new.open != own.open));
+        levels.extend(more);
+        levels.sort_by(|a, b| a.open.cmp(&b.open));
+    }
+    levels
 }
 
 #[cfg(test)]

@@ -134,6 +134,19 @@ impl StableName {
         Ok(StableName(text))
     }
 
+    /// True for the name of a Go module: its packages have no fixed names, so
+    /// only the ways of its requests say what they are for.
+    #[must_use]
+    pub fn is_go_module(&self) -> bool {
+        self.0.starts_with("go-module:")
+    }
+
+    /// True for the name of a Go package: one part for all files of a folder.
+    #[must_use]
+    pub fn is_go_package(&self) -> bool {
+        self.0.starts_with("go-package:")
+    }
+
     /// `go-module:<folder of go.mod>`.
     #[must_use]
     pub fn of_go_module(folder: &Folder) -> Self {

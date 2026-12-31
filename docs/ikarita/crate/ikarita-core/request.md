@@ -30,7 +30,7 @@ None.
 - [module `ikarita-core::build`](build.md) · approximate · 3 relations of parts inside · [`crates/core/src/request/repository.rs:12`](../../../../crates/core/src/request/repository.rs#L12)
 - [module `ikarita-core::change`](change.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/changed.rs:8`](../../../../crates/core/src/request/changed.rs#L8)
 - [module `ikarita-core::flow`](flow.md) · approximate · 10 relations of parts inside · [`crates/core/src/request/data.rs:12`](../../../../crates/core/src/request/data.rs#L12)
-- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, path in the code, and 29 relations of parts inside · [`crates/core/src/request.rs:37`](../../../../crates/core/src/request.rs#L37)
+- [module `ikarita-core::levels`](levels.md) · approximate · `use` line, path in the code, and 30 relations of parts inside · [`crates/core/src/request.rs:37`](../../../../crates/core/src/request.rs#L37)
 - [module `ikarita-core::merge`](merge.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/join.rs:11`](../../../../crates/core/src/request/join.rs#L11)
 - [module `ikarita-core::places`](places.md) · approximate · 7 relations of parts inside · [`crates/core/src/request/deeper.rs:10`](../../../../crates/core/src/request/deeper.rs#L10)
 - [module `ikarita-core::reach`](reach.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/inside/asks.rs:10`](../../../../crates/core/src/request/inside/asks.rs#L10)

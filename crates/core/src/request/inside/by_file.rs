@@ -6,10 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{Found, Map, Part, Relation, StableName};
 
-use crate::request::Work;
-
-/// The kind of the parts whose files get a row.
-const PACKAGE: &str = "go-package";
+use crate::levels::{Folders, Level, LevelLine, MapLevels, RelationKey, one_level};
+use crate::request::changed::Changed;
+use crate::request::{Work, with_request};
 
 /// The name of a file that is no part of the map data. The page finds its row
 /// in the list by the path.
@@ -17,13 +16,70 @@ fn file(path: &str) -> StableName {
     StableName::from_text(&format!("file:{path}"))
 }
 
+/// The levels of the Go packages of an App with requests: each file is a row.
+/// The map data has no level for them, so they are more levels.
+pub(crate) fn package_levels(
+    now: &Map,
+    compared: Option<&Map>,
+    folders: Option<&Folders>,
+    changed: Option<&Changed>,
+    work: &Work,
+) -> Vec<Level> {
+    let Some(made) = by_file(now, work) else {
+        return Vec::new();
+    };
+    let old = compared.and_then(|map| by_file(map, work));
+    let levels = MapLevels::new(&made, folders);
+    let before = old.as_ref().map(|map| MapLevels::new(map, folders));
+    let packages = now.parts.iter().filter(|part| part.name.is_go_package());
+    let all = packages.filter_map(|part| {
+        let level = one_level(&levels, before.as_ref(), Some(part.name.clone()));
+        let level = with_request(&levels, before.as_ref(), changed, work, level);
+        level
+            .request
+            .is_some()
+            .then(|| of_packages(level, &made, old.as_ref()))
+    });
+    all.collect()
+}
+
+/// The level with the relations of the map data behind its lines: a relation
+/// of a file is the one of its package. Two files of one package have none.
+fn of_packages(mut level: Level, now: &Map, old: Option<&Map>) -> Level {
+    let maps = [Some(now), old];
+    let homes = maps.into_iter().flatten().flat_map(|map| &map.parts);
+    let homes = homes.filter(|part| part.name.as_str().starts_with("file:"));
+    let homes: BTreeMap<&StableName, &StableName> = homes
+        .filter_map(|part| Some((&part.name, part.parent.as_ref()?)))
+        .collect();
+    let home = |name: &StableName| (*homes.get(name).unwrap_or(&name)).clone();
+    let of_line = |line: &mut LevelLine| {
+        let keys = line.behind.iter().map(|key| RelationKey {
+            from: home(&key.from),
+            to: home(&key.to),
+        });
+        let keys: BTreeSet<RelationKey> = keys.filter(|key| key.from != key.to).collect();
+        line.behind = keys.into_iter().collect();
+        if homes.contains_key(&line.from) || homes.contains_key(&line.to) {
+            line.direct = None;
+        }
+        line.inside_count = line.behind.len() - usize::from(line.direct.is_some());
+    };
+    let others = [level.in_full.as_deref_mut(), level.in_change.as_deref_mut()];
+    for own in others.into_iter().flatten() {
+        own.lines.iter_mut().for_each(of_line);
+        own.facts.no_description = 0;
+    }
+    level.lines.iter_mut().for_each(of_line);
+    // Only a package can have a description, not each of its files.
+    level.facts.no_description = 0;
+    level
+}
+
 /// The map with the files of its Go packages; `None` for a map with no Go
 /// package.
 pub(crate) fn by_file(map: &Map, work: &Work) -> Option<Map> {
-    let packages = map
-        .parts
-        .iter()
-        .filter(|part| part.kind.as_str() == PACKAGE);
+    let packages = map.parts.iter().filter(|part| part.name.is_go_package());
     let packages: BTreeMap<&StableName, &Part> = packages.map(|part| (&part.name, part)).collect();
     if packages.is_empty() {
         return None;
