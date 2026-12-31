@@ -1,6 +1,6 @@
 //! The files of an open folder and the relations with an end in it.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 use ikarita_model::{FactKind, Part, Relation, Role, StableName};
 
@@ -10,7 +10,6 @@ use super::ways::is_module;
 use crate::levels::{Index, MapLevels};
 use crate::request::Work;
 use crate::request::changed::Changed;
-use crate::request::folders::urls;
 use crate::request::items::is_folder;
 
 /// How many files can be between a schema and the one that gathers it.
@@ -224,42 +223,6 @@ impl<'a> Files<'a> {
         path.strip_suffix("mod.rs")
             .or_else(|| path.strip_suffix(".rs"))
             .unwrap_or(path)
-    }
-
-    pub(super) fn url_count(&self) -> usize {
-        self.count_urls(self.open)
-    }
-
-    /// The URLs below a part. Two files of a crate can answer one address
-    /// with two methods: it counts one time, as in the first picture.
-    pub(super) fn count_urls(&self, at: usize) -> usize {
-        if !self.is_crate {
-            let files = self.files_below(at);
-            return files.iter().map(|&at| urls(self.part(at)).len()).sum();
-        }
-        let mut found: BTreeSet<String> = BTreeSet::new();
-        // Also the ones of `mod admin { … }` in a file.
-        let mut next = vec![at];
-        while let Some(at) = next.pop() {
-            if !self.index.is_folder(at) {
-                let own = urls(self.part(at)).into_iter();
-                found.extend(own.filter_map(|own| Some(own.split(' ').next_back()?.to_owned())));
-            }
-            next.extend(&self.index.children[at]);
-        }
-        found.len()
-    }
-
-    /// How many tables the files of the open folder of a crate ask: the
-    /// boxes beside it can ask other ones.
-    pub(super) fn table_count(&self) -> usize {
-        if !self.is_crate {
-            return 0;
-        }
-        let files = self.files_below(self.open);
-        let tables = files.iter().filter_map(|&at| self.tables(at));
-        let names: BTreeSet<&String> = tables.flat_map(BTreeMap::keys).collect();
-        names.len()
     }
 
     /// True for an import with no call behind it: the code only names a type

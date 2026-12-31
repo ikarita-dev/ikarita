@@ -38,7 +38,8 @@ pub(super) fn urls(part: &Part) -> Vec<String> {
     for entry in entries.filter(|entry| entry.interface == Interface::Rest) {
         let method = entry.label.split_once(' ').map_or("", |(method, _)| method);
         let own = routes.entry(path_of(&entry.label)).or_default();
-        if method != "ANY" {
+        // Two branches of the code can register the same route.
+        if method != "ANY" && !own.contains(&method) {
             own.push(method);
         }
     }

@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{FactKind, Found, Map, Part, Relation, Role, StableName, TableAccess};
+use ikarita_model::{Map, Part, Relation, Role, StableName, TableAccess};
 
 use super::changed::More;
 use super::items::is_folder;
@@ -17,6 +17,7 @@ mod access;
 mod below;
 mod files;
 mod routes;
+mod types;
 mod ways;
 mod words;
 
@@ -24,6 +25,7 @@ pub use access::Access;
 pub(super) use below::{Below, height};
 use files::Files;
 pub(super) use routes::on_lines;
+pub(crate) use types::{names_type, type_lines};
 
 /// The most rows of such a frame, and the most lines between them.
 pub(super) const ROWS: usize = 8;
@@ -53,23 +55,12 @@ pub struct Work {
     pub only_types: BTreeSet<(String, Option<u32>)>,
     /// The number of the tables of each App.
     pub counts: BTreeMap<StableName, usize>,
+    /// The Apps with routes that their reader does not read.
+    pub gaps: BTreeSet<StableName>,
     /// What each file asks through the ones after it (33i).
     pub onward: Onward,
     /// Where the requests come in, and the files that they pass (33c).
     pub requests: ways::Requests,
-}
-
-/// True when the code of this place only names a type or an error of a
-/// library: it asks nothing. `types` has these lines.
-pub(crate) fn names_type(types: &BTreeSet<(String, Option<u32>)>, found: &Found) -> bool {
-    let place = || (found.place.path.clone(), found.place.line);
-    found.fact == FactKind::Package && types.contains(&place())
-}
-
-/// The lines of these facts that only name a type.
-pub(crate) fn type_lines(facts: &ReaderFacts) -> BTreeSet<(String, Option<u32>)> {
-    let types = facts.facts.only_types.iter();
-    types.map(|own| (own.path.clone(), own.line)).collect()
 }
 
 /// The stacks that had the picture of 33i first: their pictures stay as they
@@ -115,6 +106,9 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
             own.insert(to.clone());
         }
     }
+    let limits = all.iter().flat_map(|own| &own.facts.not_followed);
+    let limits = limits.filter(|own| !own.gaps.is_empty());
+    found.gaps = limits.map(|own| own.app.clone()).collect();
     found.only_types = all.iter().flat_map(type_lines).collect();
     // The file of a schema has the tables, and it asks none of them.
     let schemas = all.iter().flat_map(|own| &own.facts.schemas);

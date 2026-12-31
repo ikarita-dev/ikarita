@@ -194,12 +194,8 @@ fn head_width(open: &StableName, inside: &Inside) -> i32 {
         return 0;
     }
     let label = open.key().rsplit("::").next().unwrap_or(name);
-    let number = |number: usize, word: &str| match number {
-        0 => 0,
-        _ => format!("{number} {word} · ").chars().count(),
-    };
     let words = "module  · 10 inside".len() + label.chars().count();
-    let words = words + number(inside.urls, "URLs") + number(inside.tables, "tables");
+    let words = words + inside.numbers().chars().count();
     let words = i32::try_from(words).unwrap_or(i32::MAX / HEAD_LETTER);
     on_grid(words * HEAD_LETTER).min(MOST)
 }

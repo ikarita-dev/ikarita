@@ -36,7 +36,7 @@ Indirect: 14 more parts, through the parts above.
 - [module `ikarita-core::request::inside::files`](files.md) · approximate · `use` line · [`crates/core/src/request/inside/files.rs:9`](../../../../../../crates/core/src/request/inside/files.rs#L9)
 - [module `ikarita-core::request::inside::outside`](outside.md) · approximate · `use` line · [`crates/core/src/request/inside/outside.rs:10`](../../../../../../crates/core/src/request/inside/outside.rs#L10)
 
-Indirect: 11 more parts, through the parts above.
+Indirect: 12 more parts, through the parts above.
 
 ## Neighbours
 

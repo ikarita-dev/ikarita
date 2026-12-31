@@ -24,6 +24,7 @@ mod rank;
 mod rows;
 mod stores;
 mod tables;
+mod totals;
 mod ways;
 mod words;
 
@@ -46,6 +47,8 @@ pub struct Inside {
     pub urls: usize,
     /// How many tables the files of the folder of a Rust app ask.
     pub tables: usize,
+    /// True when the App has routes that the reader does not read.
+    pub can_miss_urls: bool,
     /// How many of the items the short picture has too, in the picture with
     /// each file; else 0.
     pub first: usize,
@@ -111,7 +114,8 @@ fn make(
         left: around.left,
         right: around.right,
         urls: files.url_count(),
-        tables: files.table_count(),
+        tables: 0,
+        can_miss_urls: files.can_miss_urls(),
         first,
     };
     let (mut found, mut old_pairs) = (Lines::default(), BTreeSet::new());
@@ -167,6 +171,7 @@ fn make(
             .filter(|item| !item.removed && !drawn.contains_key(&item.part))
             .count();
     let (notes, lists) = files.notes(&drawn, &boxes);
+    inside.tables = files.head_tables(&boxes, &notes);
     Level {
         boxes,
         lines,

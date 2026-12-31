@@ -22,12 +22,12 @@ None.
 
 ## Uses
 
-- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 4 relations of parts inside · [`crates/core/src/request/work.rs:6`](../../../../../crates/core/src/request/work.rs#L6)
+- [crate `ikarita-model`](../../ikarita-model.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/core/src/request/work.rs:6`](../../../../../crates/core/src/request/work.rs#L6)
 - [module `ikarita-core::flow`](../flow.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/work/ways.rs:7`](../../../../../crates/core/src/request/work/ways.rs#L7)
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/request/work.rs:12`](../../../../../crates/core/src/request/work.rs#L12)
 - [module `ikarita-core::reach`](../reach.md) · approximate · `use` line · [`crates/core/src/request/work.rs:13`](../../../../../crates/core/src/request/work.rs#L13)
 - [module `ikarita-core::request::changed`](changed.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/work.rs:8`](../../../../../crates/core/src/request/work.rs#L8)
-- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/work.rs:305`](../../../../../crates/core/src/request/work.rs#L305)
+- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/work.rs:299`](../../../../../crates/core/src/request/work.rs#L299)
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/routes.rs:6`](../../../../../crates/core/src/request/work/routes.rs#L6)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/work.rs:9`](../../../../../crates/core/src/request/work.rs#L9)
 - [module `ikarita-core::request::layout`](layout.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/below.rs:8`](../../../../../crates/core/src/request/work/below.rs#L8)
@@ -35,7 +35,7 @@ None.
 - [module `ikarita-core::request::numbers`](numbers.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/words.rs:5`](../../../../../crates/core/src/request/work/words.rs#L5)
 - [module `ikarita-core::request::outside`](outside.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/below.rs:9`](../../../../../crates/core/src/request/work/below.rs#L9)
 - [module `ikarita-core::request::shapes`](shapes.md) · approximate · 2 relations of parts inside · [`crates/core/src/request/work/below.rs:10`](../../../../../crates/core/src/request/work/below.rs#L10)
-- [module `ikarita-core::run`](../run.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/work.rs:14`](../../../../../crates/core/src/request/work.rs#L14)
+- [module `ikarita-core::run`](../run.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/request/work.rs:14`](../../../../../crates/core/src/request/work.rs#L14)
 
 Indirect: 17 more parts, through the parts above.
 
@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 6 parts inside, 10 related parts outside and 18 relations.
+This part has 7 parts inside, 10 related parts outside and 20 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -68,6 +68,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-core::request::work::below`](work/below.md) · The services of the rows stand below the open folder of the helpers, in the order of the rows; each other box outside the App is at their left. · uses 5, used by 0
 - [module `ikarita-core::request::work::files`](work/files.md) · Which files of a closed folder have a row, and in which order: facts of the code only, never the name of a file. · uses 4, used by 1
 - [module `ikarita-core::request::work::routes`](work/routes.md) · The routes of the lines from the rows of the open folder of the helpers: from one row down to the next, and around the small boxes at the side. · uses 3, used by 0
+- [module `ikarita-core::request::work::types`](work/types.md) · The code that only names a type or an error of a library (33i). · uses 2, used by 0
 - [module `ikarita-core::request::work::ways`](work/ways.md) · Where the requests come in and the files that they pass, in an App whose folders have no fixed names (33c): for the picture inside its folders. · uses 3, used by 0
 
 ### Row 2
