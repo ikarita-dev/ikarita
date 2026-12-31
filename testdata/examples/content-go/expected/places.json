@@ -621,28 +621,28 @@
     },
     {
       "open": "go-package:internal/pages",
-      "width": 876,
+      "width": 924,
       "height": 372,
       "rowCount": 2,
       "frame": {
         "x": 504,
         "y": 84,
-        "width": 348,
+        "width": 396,
         "height": 108,
         "heightNow": 108
       },
       "head": {
         "x": 528,
         "y": 94,
-        "width": 291,
+        "width": 348,
         "height": 28,
-        "text": "Go package internal/pages · 1 inside"
+        "text": "Go package internal/pages · 1 URL · 1 inside"
       },
       "path": [
         {
           "name": null,
           "text": "content-go",
-          "x": 534.4,
+          "x": 558.4,
           "y": 24,
           "width": 102,
           "height": 34
@@ -650,13 +650,13 @@
         {
           "name": "go-package:internal/pages",
           "text": "internal/pages",
-          "x": 670.4,
+          "x": 694.4,
           "y": 24,
           "width": 151.2,
           "height": 34
         }
       ],
-      "contains": "M746 58V84",
+      "contains": "M770 58V84",
       "boxes": [
         {
           "part": "file:cmd/shop/main.go",
@@ -680,7 +680,7 @@
           "row": 0,
           "x": 540,
           "y": 129,
-          "width": 276,
+          "width": 324,
           "height": 30,
           "look": "small",
           "name": "pages.go",
@@ -692,7 +692,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 576,
+          "x": 600,
           "y": 252,
           "width": 204,
           "height": 96
@@ -731,9 +731,9 @@
           "from": "file:internal/pages/pages.go",
           "to": "content-folder:internal/pages/locales",
           "removed": false,
-          "path": "M672 159L672 245",
+          "path": "M696 159L696 245",
           "arrow": {
-            "x": 672,
+            "x": 696,
             "y": 252,
             "direction": "down"
           }
@@ -756,28 +756,28 @@
     },
     {
       "open": "go-package:internal/recipes",
-      "width": 888,
+      "width": 936,
       "height": 372,
       "rowCount": 2,
       "frame": {
         "x": 504,
         "y": 84,
-        "width": 360,
+        "width": 408,
         "height": 108,
         "heightNow": 108
       },
       "head": {
         "x": 528,
         "y": 94,
-        "width": 306,
+        "width": 360,
         "height": 28,
-        "text": "Go package internal/recipes · 1 inside"
+        "text": "Go package internal/recipes · 1 URL · 1 inside"
       },
       "path": [
         {
           "name": null,
           "text": "content-go",
-          "x": 532.6,
+          "x": 556.6,
           "y": 24,
           "width": 102,
           "height": 34
@@ -785,13 +785,13 @@
         {
           "name": "go-package:internal/recipes",
           "text": "internal/recipes",
-          "x": 668.6,
+          "x": 692.6,
           "y": 24,
           "width": 166.8,
           "height": 34
         }
       ],
-      "contains": "M752 58V84",
+      "contains": "M776 58V84",
       "boxes": [
         {
           "part": "file:cmd/shop/main.go",
@@ -815,7 +815,7 @@
           "row": 0,
           "x": 540,
           "y": 129,
-          "width": 288,
+          "width": 336,
           "height": 30,
           "look": "small",
           "name": "recipes.go",
@@ -827,7 +827,7 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 576,
+          "x": 600,
           "y": 252,
           "width": 204,
           "height": 96
@@ -866,9 +866,9 @@
           "from": "file:internal/recipes/recipes.go",
           "to": "content-folder:content",
           "removed": false,
-          "path": "M684 159L684 245",
+          "path": "M708 159L708 245",
           "arrow": {
-            "x": 684,
+            "x": 708,
             "y": 252,
             "direction": "down"
           }
@@ -904,9 +904,9 @@
       "head": {
         "x": 528,
         "y": 94,
-        "width": 209,
+        "width": 269,
         "height": 28,
-        "text": "Go package web · 2 inside"
+        "text": "Go package web · 1 URL · 2 inside"
       },
       "path": [
         {

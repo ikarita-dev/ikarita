@@ -169,6 +169,18 @@ impl Files<'_> {
         (!found.is_empty()).then(|| format!("answers {}", count(found.len(), "URL", "URLs")))
     }
 
+    /// The URLs that a Go package answers for a file of another package.
+    pub(super) fn answered_below(&self, at: usize) -> usize {
+        if !self.is_go() {
+            return 0;
+        }
+        let files = self.files_below(at);
+        let paths = files.into_iter().filter_map(|at| self.file(at));
+        let ways = || self.ways().values();
+        let urls = paths.flat_map(|path| ways().filter_map(move |own| own.get(path)));
+        urls.flatten().collect::<BTreeSet<&String>>().len()
+    }
+
     /// True when the first file joins the route that the second one answers.
     fn answers(&self, from: usize, to: usize) -> bool {
         let ends = self.file(from).zip(self.file(to));

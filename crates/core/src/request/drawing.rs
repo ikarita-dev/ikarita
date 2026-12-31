@@ -132,13 +132,15 @@ impl<'a> Drawing<'a> {
         if self.request.inside.is_some() {
             router.direct = true;
             router.is_long = self.request.items.len() > inside::ROWS;
-            // No line passes the boxes of the path.
-            router.block(&Rect {
+            // No line passes the boxes of the path, and no word is on them.
+            let path = Rect {
                 x: 0,
                 y: 0,
                 width,
                 height: outside::TOP - 2 * GRID,
-            });
+            };
+            router.block(&path);
+            taken.push(path);
         }
         if self.request.repository.is_some() {
             // No line passes the head.
