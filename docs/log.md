@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- The release `0.1.0-alpha.65` is published at 23:11 (run 52971772061, the tag on 7fa3ed1b7), at the third try, because GitHub gave no Mac: an open package of a Go app shows its files ([33i](/spec/33i-inside-a-folder.md), D1180 to D1185), and an app whose values follow each other in a circle gets its map (D1187). The CI of `development` (run 52961797781) and the one of `main` (run 52966487704) were green at the first try.
 - On `feat/inside-python`: an open folder of a FastAPI or a Django app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1191). The schedules stand at the left of an open folder, and more than three of one kind are one frame (D1192). It is the last stack of the order of the owner. Nothing is published.
 - On `feat/inside-laravel`: an open folder of a Laravel app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1188). The components of Livewire answer beside the controllers (D1189): in a private app their folder had no arrow. The database stands at the right when most of its lines come from there (D1190). On a phone, an open folder starts at its own files (D1186, [12h](/spec/12h-page-narrow.md)). Nothing is published.
 - On `release/0.1.0-alpha.65`: a private Laravel app got no map, because values that follow each other in a circle took a time without an end. This is repaired for Laravel, CakePHP, Symfony, Rails and FastAPI, and each stack has a test with circles (D1187, [16b](/spec/16b-tests-release.md)). The pages of 20 public apps did not change. Nothing is published.

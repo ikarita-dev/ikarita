@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T20:55:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:19:29+09:00" }
 ---
 
 ## Question
@@ -883,6 +883,12 @@ The release `0.1.0-alpha.64` is published on 2026-12-31 at 20:12 (run 5295043850
 privacy test of the page as a file, and the test is repaired. An open folder of a Rust app tells its part of the way
 ([33i](/spec/33i-inside-a-folder.md), D1177 to D1179). The lead decided them, and the owner has not confirmed them. The live checks were
 good. The release adds no crate.
+
+The release `0.1.0-alpha.65` is published on 2026-12-31 at 23:11 (run 52971772061, the tag on 7fa3ed1b7), at the third try: GitHub gave no Mac
+two times, and no test was red. The CI of `development` (run 52961797781) and the one of `main` (run 52966487704) were green at the first try. An open
+package of a Go app shows its files (D1180 to D1185, [33i](/spec/33i-inside-a-folder.md)), and an app whose values follow each other in a
+circle gets its map (D1187, [16b](/spec/16b-tests-release.md)). The lead decided them, and the owner has not confirmed them. The release
+adds no crate.
 
 The release `0.1.0-alpha.62` is published on 2026-12-31 at 02:34 (run 52798774096, the tag on a43bcf7fb). The CI of `development`
 (run 52765667258) was green after five new tries, because GitHub had no Mac, and the one of `main` (run 52787736525) after one new try.
