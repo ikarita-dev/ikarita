@@ -81,7 +81,7 @@ fn is_only_a_type(class: &str) -> bool {
     class.ends_with("Exception") || TYPES.iter().any(|start| starts(class, start))
 }
 
-fn starts(class: &str, start: &str) -> bool {
+pub(crate) fn starts(class: &str, start: &str) -> bool {
     class
         .strip_prefix(start)
         .is_some_and(|rest| rest.is_empty() || rest.starts_with('\\'))

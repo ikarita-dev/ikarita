@@ -1817,10 +1817,6 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "php-folder:src/Model/Entity",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "php-folder:src/Model/Table",
             "mark": "used-by-direct"
           },
@@ -1852,11 +1848,6 @@
           },
           {
             "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Model/Entity",
             "to": "database:mysql",
             "mark": "used-by-direct"
           },
@@ -2202,11 +2193,6 @@
             "mark": "uses-direct"
           },
           {
-            "from": "php-folder:src/Model/Entity",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
             "from": "php-folder:src/Model/Table",
             "to": "database:mysql",
             "mark": "uses-direct"
@@ -2225,19 +2211,8 @@
       },
       {
         "part": "php-folder:src/Model/Entity",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-folder:src/Model/Entity",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "php-folder:src/Model/Table",
@@ -2706,10 +2681,6 @@
             "mark": "used-by-indirect"
           },
           {
-            "part": "php-file:src/Model/Entity/Book.php",
-            "mark": "used-by-direct"
-          },
-          {
             "part": "php-file:src/Model/Table/AuthorsTable.php",
             "mark": "used-by-direct"
           },
@@ -2736,11 +2707,6 @@
             "from": "php-file:src/Controller/BooksController.php",
             "to": "php-file:src/Model/Table/LoansTable.php",
             "mark": "used-by-indirect"
-          },
-          {
-            "from": "php-file:src/Model/Entity/Book.php",
-            "to": "database:mysql",
-            "mark": "used-by-direct"
           },
           {
             "from": "php-file:src/Model/Table/AuthorsTable.php",
@@ -2779,11 +2745,6 @@
           },
           {
             "from": "php-folder:src/Model",
-            "to": "database:mysql",
-            "mark": "used-by-direct"
-          },
-          {
-            "from": "php-folder:src/Model/Entity",
             "to": "database:mysql",
             "mark": "used-by-direct"
           },
@@ -2926,22 +2887,6 @@
             "from": "php-file:src/Model/Table/LoansTable.php",
             "to": "php-file:src/Model/Table/BooksTable.php",
             "mark": "uses-indirect"
-          }
-        ]
-      },
-      {
-        "part": "php-file:src/Model/Entity/Book.php",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Entity/Book.php",
-            "to": "database:mysql",
-            "mark": "uses-direct"
           }
         ]
       },
@@ -3261,11 +3206,6 @@
             "mark": "used-by-direct"
           },
           {
-            "from": "php-folder:src/Model/Entity",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
             "from": "php-folder:src/Model/Table",
             "to": "database:mysql",
             "mark": "uses-direct"
@@ -3279,24 +3219,8 @@
       },
       {
         "part": "php-folder:src/Model/Entity",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Entity/Book.php",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          },
-          {
-            "from": "php-folder:src/Model/Entity",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "php-folder:src/Model/Table",
@@ -3373,52 +3297,14 @@
     "open": "php-folder:src/Model/Entity",
     "selected": [
       {
-        "part": "database:mysql",
-        "boxes": [
-          {
-            "part": "php-file:src/Model/Entity/Book.php",
-            "mark": "used-by-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Entity/Book.php",
-            "to": "database:mysql",
-            "mark": "used-by-direct"
-          }
-        ]
-      },
-      {
         "part": "php-file:src/Model/Entity/Book.php",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Entity/Book.php",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       },
       {
         "part": "php-folder:src/Model/Entity",
-        "boxes": [
-          {
-            "part": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ],
-        "lines": [
-          {
-            "from": "php-file:src/Model/Entity/Book.php",
-            "to": "database:mysql",
-            "mark": "uses-direct"
-          }
-        ]
+        "boxes": [],
+        "lines": []
       }
     ]
   },

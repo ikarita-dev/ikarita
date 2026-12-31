@@ -40,7 +40,7 @@ None.
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/entry_points.rs:22`](../../../../crates/reader-php/src/entry_points.rs#L22)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line, path in the code, and 1 relation of a part inside · [`crates/reader-php/src/entry_points.rs:23`](../../../../crates/reader-php/src/entry_points.rs#L23)
 
-Indirect: 13 more parts, through the parts above.
+Indirect: 14 more parts, through the parts above.
 
 ## Used by
 

@@ -1,9 +1,10 @@
 //! The rows of an open folder: its files in the order of the flow, and the
 //! files of each folder in it while there is room.
 
+use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::FactName;
+use ikarita_model::{FactName, TEMPLATE_FOLDER};
 
 use super::files::Files;
 use super::layout::fitting;
@@ -23,7 +24,7 @@ const MOST_BELOW: usize = 6;
 impl Files<'_> {
     /// The parts directly in a part, in the order of the flow: a file with a
     /// URL, then each file that the ones before it use, then the others;
-    /// the folders last.
+    /// the folders last, and first of them the one with the tables.
     fn in_flow(&self, at: usize) -> Vec<usize> {
         let mut all = self.index.children[at].clone();
         all.sort_by_key(|&at| {
@@ -31,7 +32,8 @@ impl Files<'_> {
                 .files_below(at)
                 .iter()
                 .any(|&at| !urls(self.part(at)).is_empty());
-            (self.is_folder(at), !has_urls, self.label(at), at)
+            let asking = Reverse(self.asking(at));
+            (self.is_folder(at), !has_urls, asking, self.label(at), at)
         });
         let own: BTreeSet<usize> = all.iter().copied().collect();
         let mut order: Vec<usize> = Vec::new();
@@ -56,6 +58,42 @@ impl Files<'_> {
         order
     }
 
+    /// How many files of a folder ask the data or a service, in an App with
+    /// short words.
+    fn asking(&self, at: usize) -> usize {
+        if !self.joins || !self.is_folder(at) {
+            return 0;
+        }
+        let files = self.files_below(at);
+        files.into_iter().filter(|&at| self.asks(at)).count()
+    }
+
+    /// True for a folder whose rows would say nothing beside one that asks
+    /// the data: `Entity/` beside `Table/`. The names of templates say what
+    /// a person sees.
+    fn says_nothing(&self, at: usize, all: &[usize]) -> bool {
+        self.joins
+            && !self.is_templates(at)
+            && all.iter().any(|&other| self.asking(other) > 0)
+            && self
+                .files_below(at)
+                .iter()
+                .all(|&at| self.does(at).is_none())
+    }
+
+    fn is_templates(&self, at: usize) -> bool {
+        !self.index.is_folder(at) && self.part(at).kind.as_str() == TEMPLATE_FOLDER.value
+    }
+
+    /// The files of a folder with rows of its own: the ones that say the most
+    /// when not all have room.
+    fn inside(&self, at: usize) -> Vec<usize> {
+        match self.joins && self.index.children[at].len() > MOST_BELOW {
+            true => self.by_rank(at),
+            false => self.in_flow(at),
+        }
+    }
+
     /// The rows of the folder, and what has none. Few parts are in the order
     /// of the flow; a full folder has the rows that say the most, and each
     /// one with `in_full`. The number is the one of the rows that the short
@@ -65,12 +103,18 @@ impl Files<'_> {
         if !is_full {
             let all = self.in_flow(self.open);
             let mut room = MOST - all.len();
-            let items = all.into_iter().map(|at| {
+            let first = all.first().copied().unwrap_or(self.open);
+            let items = all.iter().map(|&at| {
                 let inside = self.index.children[at].len();
-                let rows = inside.min(MOST_BELOW);
-                if self.is_folder(at) && inside > 0 && rows + HEAD <= room {
+                let mut rows = inside.min(MOST_BELOW);
+                // The folder with the tables is open, with fewer rows.
+                if self.asking(at) > 0 && at == first {
+                    rows = rows.min(room.saturating_sub(HEAD));
+                }
+                let fits = rows > 0 && rows + HEAD <= room;
+                if self.is_folder(at) && fits && !self.says_nothing(at, &all) {
                     room -= rows + HEAD;
-                    return self.frame(at, self.in_flow(at), rows);
+                    return self.frame(at, self.inside(at), rows);
                 }
                 self.row(at)
             });

@@ -490,7 +490,7 @@
           "y": 708,
           "width": 204,
           "height": 96,
-          "text": "4 tables"
+          "text": "10 tables"
         }
       ],
       "lines": [
@@ -988,7 +988,7 @@
           "y": 732,
           "width": 264,
           "height": 240,
-          "text": "10 tables\nbike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\nrepairs · read and written\nspare_parts · read and written\n+2 more",
+          "text": "10 of 10 tables\nbike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\nrepairs · read and written\nspare_parts · read and written\n+2 more",
           "aside": "bike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\npart_shelves · read\nprices · read\nrepairs · read and written\nspare_parts · read and written"
         }
       ],
@@ -1558,7 +1558,7 @@
           "y": 624,
           "width": 264,
           "height": 240,
-          "text": "10 tables\nbike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\nrepairs · read and written\nspare_parts · read and written\n+2 more",
+          "text": "10 of 10 tables\nbike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\nrepairs · read and written\nspare_parts · read and written\n+2 more",
           "aside": "bike_dealers · read\nbikes · read and written\nbikes_labels · read\nbills · read and written\nlabels · read\nmembers · read\npart_shelves · read\nprices · read\nrepairs · read and written\nspare_parts · read and written"
         }
       ],
@@ -2027,7 +2027,7 @@
           "y": 600,
           "width": 228,
           "height": 160,
-          "text": "4 of 4 tables\nbikes · read and written\nmembers · read\nrepairs\nspare_parts · written"
+          "text": "4 of 10 tables\nbikes · read and written\nmembers · read\nrepairs\nspare_parts · written"
         }
       ],
       "lines": [
@@ -2492,7 +2492,7 @@
           "y": 540,
           "width": 228,
           "height": 160,
-          "text": "4 of 4 tables\nbikes · read and written\nmembers · read\nrepairs\nspare_parts · written"
+          "text": "4 of 10 tables\nbikes · read and written\nmembers · read\nrepairs\nspare_parts · written"
         }
       ],
       "lines": [
@@ -2803,7 +2803,7 @@
           "y": 288,
           "width": 204,
           "height": 144,
-          "text": "3 of 4 tables\nbikes · written\nbills · written\nrepairs · written",
+          "text": "3 of 10 tables\nbikes · written\nbills · written\nrepairs · written",
           "aside": "bikes · written · through src/Model/Table/RepairsTable.php\nbills · written\nrepairs · written"
         }
       ],

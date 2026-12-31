@@ -16,23 +16,23 @@ use crate::request::work::Access;
 use crate::tests::name;
 
 const APP: PartKind = PartKind::new("php-app", Role::App, "CakePHP app");
-const FOLDER: PartKind = PartKind::new("php-folder", Role::Inside, "folder");
+pub(super) const FOLDER: PartKind = PartKind::new("php-folder", Role::Inside, "folder");
 const FILE: PartKind = PartKind::new("php-file", Role::Inside, "PHP file");
 const MYSQL: PartKind = PartKind::new("database", Role::Data, "MySQL database");
 
 const CONTROLLERS: &str = "php-folder:src/Controller";
-const TABLES: &str = "php-folder:src/Model/Table";
+pub(super) const TABLES: &str = "php-folder:src/Model/Table";
 const SERVICES: &str = "php-folder:src/Services";
 const ROUTES: &str = "route-file:config/routes.php";
-const DATABASE: &str = "database:mysql";
+pub(super) const DATABASE: &str = "database:mysql";
 
-fn file(path: &str) -> Part {
+pub(super) fn file(path: &str) -> Part {
     let (folder, label) = path.rsplit_once('/').expect("a folder");
     let parent = format!("php-folder:{folder}");
     part(&FILE, path, label, Some(&parent))
 }
 
-fn php(path: &str) -> String {
+pub(super) fn php(path: &str) -> String {
     format!("php-file:{path}")
 }
 
@@ -40,7 +40,7 @@ fn controller(at: usize) -> String {
     format!("src/Controller/C{at}Controller.php")
 }
 
-fn to_database(path: &str) -> Relation {
+pub(super) fn to_database(path: &str) -> Relation {
     uses(
         &php(path),
         DATABASE,
@@ -50,7 +50,7 @@ fn to_database(path: &str) -> Relation {
 }
 
 /// A CakePHP app with `count` controllers, two tables and two services.
-fn garden(count: usize) -> Map {
+pub(super) fn garden(count: usize) -> Map {
     let root = Some("php-app:.");
     let mut routes = part(
         &ROUTE_FILE,
@@ -123,7 +123,7 @@ fn garden(count: usize) -> Map {
     made(parts, relations)
 }
 
-fn cake(map: Map) -> CoreMap {
+pub(super) fn cake(map: Map) -> CoreMap {
     let mut core = core(map, &[]);
     for (path, table) in [("Beds", "beds"), ("Plants", "plants")] {
         let own = [(table.to_owned(), Access::default())];
@@ -134,7 +134,7 @@ fn cake(map: Map) -> CoreMap {
     core
 }
 
-fn drawn(core: &CoreMap, open: &str) -> LevelPlaces {
+pub(super) fn drawn(core: &CoreMap, open: &str) -> LevelPlaces {
     let mut levels = made_levels(core, None).into_iter();
     let level = levels.find(|level| level.open == Some(name(open)));
     let level = level.expect("the level of the folder");
@@ -143,14 +143,14 @@ fn drawn(core: &CoreMap, open: &str) -> LevelPlaces {
     drawn
 }
 
-fn text<'a>(drawn: &'a LevelPlaces, part: &str) -> &'a str {
+pub(super) fn text<'a>(drawn: &'a LevelPlaces, part: &str) -> &'a str {
     let part = name(part);
     let item = drawn.boxes.iter().find(|item| item.part == part);
     item.expect("the box").text.as_deref().unwrap_or("")
 }
 
 /// The lines that show, with their words.
-fn lines(drawn: &LevelPlaces) -> Vec<(&str, &str, &str)> {
+pub(super) fn lines(drawn: &LevelPlaces) -> Vec<(&str, &str, &str)> {
     let shown = drawn.lines.iter().filter(|line| !line.quiet);
     shown
         .map(|line| {
@@ -203,15 +203,6 @@ fn the_tables_have_one_line_and_each_table_is_on_the_database() {
     );
     assert_eq!(text(&own, DATABASE), "2 of 2 tables\nbeds\nplants");
     assert_eq!(lines(&own), [(TABLES, DATABASE, "reads and writes")]);
-}
-
-#[test]
-fn a_file_does_not_ask_the_table_of_the_file_that_the_database_names() {
-    let own = drawn(&cake(garden(1)), "php-folder:src/Model/Entity");
-    let entity = php("src/Model/Entity/Bed.php");
-    assert_eq!(text(&own, &entity), "asks the database");
-    assert_eq!(text(&own, DATABASE), "");
-    assert_eq!(lines(&own), [(entity.as_str(), DATABASE, "")]);
 }
 
 #[test]

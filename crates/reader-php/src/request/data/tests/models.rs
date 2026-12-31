@@ -118,3 +118,68 @@ fn a_parent_of_table_classes_with_no_name_of_a_table_is_no_table() {
     let facts = garden("", ("src/Controller/DeskController.php", &base));
     assert_eq!(models(&facts)[0], ("src/Model/Table/BaseTable.php", "base"));
 }
+
+#[test]
+fn a_file_that_only_names_a_type_of_the_database_code_asks_nothing() {
+    let entity =
+        "<?php namespace App\\Model\\Entity; use Cake\\ORM\\Entity; class Bed extends Entity {
+        protected function _getSize() { return $this->get('wide') * $this->get('long'); } }";
+    let rule = "<?php namespace App\\Model\\Rule; use Cake\\ORM\\RulesChecker; use Cake\\ORM\\Query\\SelectQuery;
+        class Free { function add(RulesChecker $rules, SelectQuery $query) { return $rules; } }";
+    let slug = "<?php namespace App\\Model\\Behavior; use Cake\\ORM\\Behavior; class SlugBehavior extends Behavior {
+        function slug($text) { return strtolower($text); } }";
+    let count = "<?php namespace App\\Model\\Behavior; use Cake\\ORM\\Behavior; class CountBehavior extends Behavior {
+        function all() { return $this->_table->find()->count(); } }";
+    let table =
+        "<?php namespace App\\Model\\Table; use Cake\\ORM\\Table; class BedsTable extends Table {}";
+    let old = "<?php namespace App; use Cake\\ORM\\TableRegistry; class Old {
+        function all() { return TableRegistry::getTableLocator()->get('Beds')->find()->all(); } }";
+    let raw = "<?php namespace App; use Cake\\Datasource\\ConnectionManager; class Raw {
+        function all() { return ConnectionManager::get('default')->execute('SELECT 1'); } }";
+    let lazy = "<?php namespace App; use Cake\\ORM\\Locator\\LocatorAwareTrait; class Lazy { use LocatorAwareTrait;
+        function all() { return $this->fetchTable('Beds')->find()->all(); } }";
+    let facts = facts_of(&[
+        ("composer.json", CAKE),
+        ("bin/cake.php", "<?php"),
+        ("src/Model/Entity/Bed.php", entity),
+        ("src/Model/Rule/Free.php", rule),
+        ("src/Model/Behavior/SlugBehavior.php", slug),
+        ("src/Model/Behavior/CountBehavior.php", count),
+        ("src/Model/Table/BedsTable.php", table),
+        ("src/Old.php", old),
+        ("src/Raw.php", raw),
+        ("src/Lazy.php", lazy),
+    ]);
+    let only: Vec<&str> = facts
+        .only_types
+        .iter()
+        .map(|own| own.path.as_str())
+        .collect();
+    assert_eq!(
+        only,
+        [
+            "src/Model/Behavior/SlugBehavior.php",
+            "src/Model/Entity/Bed.php",
+            "src/Model/Rule/Free.php",
+        ]
+    );
+    // The card still has the relation of each file.
+    let uses = |path: &str| facts.packages.iter().any(|own| own.place.path == path);
+    assert!(only.iter().all(|path| uses(path)));
+}
+
+#[test]
+fn a_class_that_extends_the_table_class_of_a_package_has_its_table() {
+    let facts = facts_of(&[
+        ("composer.json", CAKE),
+        ("bin/cake.php", "<?php"),
+        (
+            "src/Model/Table/SeedsTable.php",
+            "<?php namespace App\\Model\\Table; use Barn\\Model\\Table\\Table; class SeedsTable extends Table {}",
+        ),
+    ]);
+    assert_eq!(
+        models(&facts),
+        [("src/Model/Table/SeedsTable.php", "seeds")]
+    );
+}

@@ -128,9 +128,11 @@ impl<'a> Files<'a> {
 
     fn numbered(&self, number: usize) -> Option<Use<'a>> {
         let (from, to) = self.levels.ends[number]?;
-        Some(Use {
+        let relation = &self.index.map.relations[number];
+        // The card has it: a type that is only named asks nothing.
+        (!self.work.is_type(relation)).then_some(Use {
             number,
-            relation: &self.index.map.relations[number],
+            relation,
             from,
             to,
         })

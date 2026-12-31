@@ -13,6 +13,7 @@ use super::Look;
 mod alone;
 mod beside;
 mod cake;
+mod cake_model;
 mod changed;
 mod full;
 mod inside;

@@ -62,7 +62,7 @@ impl<'a> Files<'a> {
                 files.uses.entry(from).or_default().insert(to);
             } else if part.role == Role::Outside {
                 files.services.entry(from).or_default().push(part);
-            } else if part.role == Role::Data && !part.is_folder_part() {
+            } else if part.role == Role::Data && !part.is_folder_part() && !work.is_type(relation) {
                 files.asks.insert(from);
             }
         }

@@ -3,7 +3,7 @@
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-use ikarita_model::{Map, Part, Relation, Role, StableName, TableAccess};
+use ikarita_model::{FactKind, Map, Part, Relation, Role, StableName, TableAccess};
 
 use super::changed::More;
 use super::items::is_folder;
@@ -47,6 +47,9 @@ pub struct Work {
     pub steps: BTreeMap<String, BTreeSet<String>>,
     /// The files that only say which tables there are, with their number.
     pub schemas: BTreeMap<String, usize>,
+    /// The lines where a file only names a type of the database code: it asks
+    /// nothing.
+    pub only_types: BTreeSet<(String, Option<u32>)>,
     /// The number of the tables of each App.
     pub counts: BTreeMap<StableName, usize>,
     /// What each file asks through the ones after it (33i).
@@ -68,6 +71,17 @@ impl Work {
         self.opens(app) && !FIRST_STACKS.contains(&app.word.as_str())
     }
 
+    /// True for a relation to a database whose code only names a type of it,
+    /// for example an entity: the file asks nothing.
+    pub(super) fn is_type(&self, own: &Relation) -> bool {
+        !self.only_types.is_empty()
+            && !own.found.is_empty()
+            && own.found.iter().all(|found| {
+                let place = (found.place.path.clone(), found.place.line);
+                found.fact == FactKind::Package && self.only_types.contains(&place)
+            })
+    }
+
     /// True when no request goes from one file to the other: the code only
     /// names a type or the schema. A file with no step at all is not known.
     pub(super) fn only_names(&self, from: &str, to: &str) -> bool {
@@ -85,6 +99,8 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
             own.insert(to.clone());
         }
     }
+    let types = all.iter().flat_map(|own| &own.facts.only_types);
+    found.only_types = types.map(|own| (own.path.clone(), own.line)).collect();
     // The file of a schema has the tables, and it asks none of them.
     let schemas = all.iter().flat_map(|own| &own.facts.schemas);
     let schemas: BTreeSet<(&str, Option<u32>)> = schemas

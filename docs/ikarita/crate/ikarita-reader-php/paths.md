@@ -45,10 +45,10 @@ None.
 - [module `ikarita-reader-php::require`](require.md) · approximate · `use` line · [`crates/reader-php/src/require.rs:3`](../../../../crates/reader-php/src/require.rs#L3)
 - [module `ikarita-reader-php::routes`](routes.md) · approximate · 5 relations of parts inside · [`crates/reader-php/src/routes/cake.rs:9`](../../../../crates/reader-php/src/routes/cake.rs#L9)
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/run.rs:8`](../../../../crates/reader-php/src/run.rs#L8)
-- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:15`](../../../../crates/reader-php/src/services.rs#L15)
+- [module `ikarita-reader-php::services`](services.md) · approximate · `use` line · [`crates/reader-php/src/services.rs:16`](../../../../crates/reader-php/src/services.rs#L16)
 - [module `ikarita-reader-php::views`](views.md) · approximate · `use` line · [`crates/reader-php/src/views.rs:7`](../../../../crates/reader-php/src/views.rs#L7)
 
-Indirect: 9 more parts, through the parts above.
+Indirect: 10 more parts, through the parts above.
 
 ## Neighbours
 

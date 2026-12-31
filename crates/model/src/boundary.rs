@@ -111,6 +111,10 @@ pub struct Facts {
     /// The places in the code that say which table there is, and that read
     /// nothing: they are in `tables` too (33i).
     pub schemas: Vec<Place>,
+    /// The places where a file only names a type of the database code, and
+    /// asks nothing: the relation stays, and no picture says that it asks
+    /// (33i).
+    pub only_types: Vec<Place>,
     /// The queries of a request whose table the code does not name (35a).
     pub open_queries: Vec<OpenQuery>,
     /// Where the code makes the tables of `tables` (36b).

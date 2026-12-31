@@ -587,7 +587,7 @@
           "text": "GET /partners/prices"
         },
         {
-          "part": "php-file:src/Controller/AppController.php",
+          "part": "php-folder:src/Controller/Admins",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -597,10 +597,11 @@
           "width": 360,
           "height": 30,
           "look": "small",
-          "name": "AppController.php"
+          "name": "Admins/",
+          "text": "5 URLs"
         },
         {
-          "part": "php-file:src/Controller/OldExportsController.php",
+          "part": "php-folder:src/Controller/Market",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -610,10 +611,11 @@
           "width": 360,
           "height": 30,
           "look": "small",
-          "name": "OldExportsController.php"
+          "name": "Market/",
+          "text": "5 URLs"
         },
         {
-          "part": "php-folder:src/Controller/Admins",
+          "part": "php-file:src/Controller/AppController.php",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -623,8 +625,7 @@
           "width": 360,
           "height": 30,
           "look": "small",
-          "name": "Admins/",
-          "text": "5 URLs"
+          "name": "AppController.php"
         }
       ],
       "lines": [
@@ -696,10 +697,22 @@
           "from": "route-file:config/routes.php",
           "to": "php-folder:src/Controller/Admins",
           "removed": false,
-          "path": "M276 159L276 424Q276 432 284 432L509 432",
+          "path": "M276 159L276 352Q276 360 284 360L509 360",
           "arrow": {
             "x": 516,
-            "y": 432,
+            "y": 360,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "route-file:config/routes.php",
+          "to": "php-folder:src/Controller/Market",
+          "removed": false,
+          "path": "M264 159L264 388Q264 396 272 396L509 396",
+          "arrow": {
+            "x": 516,
+            "y": 396,
             "direction": "right"
           },
           "quiet": true

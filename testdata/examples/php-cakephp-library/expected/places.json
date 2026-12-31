@@ -2215,7 +2215,7 @@
           "name": "Model/"
         },
         {
-          "part": "php-folder:src/Model/Entity",
+          "part": "php-folder:src/Model/Table",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -2225,11 +2225,11 @@
           "width": 372,
           "height": 30,
           "look": "small",
-          "name": "Entity/",
-          "text": "1 file"
+          "name": "Table/",
+          "text": "3 tables"
         },
         {
-          "part": "php-folder:src/Model/Table",
+          "part": "php-folder:src/Model/Entity",
           "band": "code",
           "removed": false,
           "changeOnly": false,
@@ -2239,8 +2239,8 @@
           "width": 372,
           "height": 30,
           "look": "small",
-          "name": "Table/",
-          "text": "3 tables"
+          "name": "Entity/",
+          "text": "1 file"
         },
         {
           "part": "template-folder:templates",
@@ -2351,15 +2351,15 @@
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M876 261L876 256Q876 252 880 252L904 252Q912 252 912 260L912 484Q912 492 904 492L895 492",
+          "path": "M528 261L528 256Q528 252 524 252L500 252Q492 252 492 260L492 448Q492 456 500 456L509 456",
           "arrow": {
-            "x": 888,
-            "y": 492,
-            "direction": "left"
+            "x": 516,
+            "y": 456,
+            "direction": "right"
           },
           "word": {
             "text": "asks",
-            "x": 874,
+            "x": 500,
             "y": 364
           }
         },
@@ -2367,7 +2367,7 @@
           "from": "php-file:src/Controller/BooksController.php",
           "to": "template-folder:templates/Books",
           "removed": false,
-          "path": "M528 261L528 256Q528 252 524 252L500 252Q492 252 492 244L492 200Q492 192 500 192L976 192Q984 192 984 184L984 152Q984 144 992 144L1097 144",
+          "path": "M876 261L876 256Q876 252 880 252L976 252Q984 252 984 244L984 152Q984 144 992 144L1097 144",
           "arrow": {
             "x": 1104,
             "y": 144,
@@ -2375,19 +2375,19 @@
           },
           "word": {
             "text": "shows",
-            "x": 720,
-            "y": 209
+            "x": 1026,
+            "y": 135
           }
         },
         {
           "from": "php-folder:plugins",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M1068 288L1052 288Q1044 288 1044 296L1044 484Q1044 492 1036 492L895 492",
+          "path": "M1068 288L1004 288Q996 288 996 296L996 424Q996 432 988 432L880 432Q876 432 876 436L876 434",
           "arrow": {
-            "x": 888,
-            "y": 492,
-            "direction": "left"
+            "x": 876,
+            "y": 441,
+            "direction": "down"
           }
         },
         {
@@ -2422,7 +2422,7 @@
           "from": "php-folder:src/Controller",
           "to": "template-folder:templates/Books",
           "removed": false,
-          "path": "M924 252L1048 252Q1056 252 1056 244L1056 176Q1056 168 1064 168L1112 168Q1116 168 1116 164L1116 166",
+          "path": "M912 216L912 200Q912 192 920 192L1072 192Q1080 192 1080 184L1080 176Q1080 168 1088 168L1112 168Q1116 168 1116 164L1116 166",
           "arrow": {
             "x": 1116,
             "y": 159,
@@ -2446,7 +2446,7 @@
           "from": "php-folder:src/Model",
           "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "removed": false,
-          "path": "M924 432L988 432Q996 432 996 424L996 272Q996 264 1004 264L1097 264",
+          "path": "M912 396L912 390Q912 384 918 384L964 384Q972 384 972 376L972 272Q972 264 980 264L1097 264",
           "arrow": {
             "x": 1104,
             "y": 264,
@@ -2455,25 +2455,14 @@
           "quiet": true
         },
         {
-          "from": "php-folder:src/Model/Entity",
+          "from": "php-folder:src/Model/Table",
           "to": "database:mysql",
           "removed": false,
-          "path": "M516 456L510 456Q504 456 504 462L504 616Q504 624 512 624L593 624",
+          "path": "M528 441L528 436Q528 432 524 432L512 432Q504 432 504 440L504 616Q504 624 512 624L593 624",
           "arrow": {
             "x": 600,
             "y": 624,
             "direction": "right"
-          }
-        },
-        {
-          "from": "php-folder:src/Model/Table",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M672 507L672 605",
-          "arrow": {
-            "x": 672,
-            "y": 612,
-            "direction": "down"
           },
           "quiet": true
         },
@@ -2481,7 +2470,7 @@
           "from": "php-folder:src/Model/Table",
           "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "removed": false,
-          "path": "M876 507L876 512Q876 516 880 516L1084 516Q1092 516 1092 508L1092 270Q1092 264 1098 264L1097 264",
+          "path": "M888 456L1084 456Q1092 456 1092 448L1092 270Q1092 264 1098 264L1097 264",
           "arrow": {
             "x": 1104,
             "y": 264,
@@ -2489,8 +2478,8 @@
           },
           "word": {
             "text": "asks",
-            "x": 1100,
-            "y": 394
+            "x": 1011,
+            "y": 473
           }
         },
         {
@@ -2815,14 +2804,14 @@
     {
       "open": "php-folder:src/Model",
       "width": 1848,
-      "height": 768,
+      "height": 684,
       "rowCount": 2,
       "frame": {
         "x": 636,
         "y": 84,
         "width": 576,
-        "height": 456,
-        "heightNow": 456
+        "height": 372,
+        "heightNow": 372
       },
       "head": {
         "x": 660,
@@ -2888,41 +2877,13 @@
           "text": "/Books · reads 2 tables"
         },
         {
-          "part": "php-folder:src/Model/Entity",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 672,
-          "y": 132,
-          "width": 504,
-          "height": 120,
-          "look": "frame",
-          "name": "Entity/"
-        },
-        {
-          "part": "php-file:src/Model/Entity/Book.php",
-          "band": "code",
-          "removed": false,
-          "changeOnly": false,
-          "row": 0,
-          "x": 708,
-          "y": 177,
-          "width": 432,
-          "height": 54,
-          "look": "small",
-          "name": "Book.php",
-          "text": "asks the database",
-          "aside": "One book, with the number of its copies."
-        },
-        {
           "part": "php-folder:src/Model/Table",
           "band": "code",
           "removed": false,
           "changeOnly": false,
           "row": 0,
           "x": 672,
-          "y": 276,
+          "y": 132,
           "width": 504,
           "height": 240,
           "look": "frame",
@@ -2935,7 +2896,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 708,
-          "y": 321,
+          "y": 177,
           "width": 432,
           "height": 30,
           "look": "small",
@@ -2949,7 +2910,7 @@
           "changeOnly": false,
           "row": 0,
           "x": 708,
-          "y": 381,
+          "y": 237,
           "width": 432,
           "height": 54,
           "look": "small",
@@ -2964,12 +2925,26 @@
           "changeOnly": false,
           "row": 0,
           "x": 708,
-          "y": 465,
+          "y": 321,
           "width": 432,
           "height": 30,
           "look": "small",
           "name": "LoansTable.php",
           "text": "table loans"
+        },
+        {
+          "part": "php-folder:src/Model/Entity",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 672,
+          "y": 393,
+          "width": 504,
+          "height": 30,
+          "look": "small",
+          "name": "Entity/",
+          "text": "1 file"
         },
         {
           "part": "php-folder:plugins",
@@ -3005,8 +2980,8 @@
           "removed": false,
           "changeOnly": false,
           "row": 1,
-          "x": 816,
-          "y": 600,
+          "x": 852,
+          "y": 516,
           "width": 204,
           "height": 144,
           "text": "3 of 4 tables\nauthors\nbooks\nloans"
@@ -3041,26 +3016,26 @@
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-file:src/Model/Table/BooksTable.php",
           "removed": false,
-          "path": "M480 207L480 388Q480 396 488 396L701 396",
+          "path": "M480 207L480 244Q480 252 488 252L701 252",
           "arrow": {
             "x": 708,
-            "y": 396,
+            "y": 252,
             "direction": "right"
           },
           "word": {
             "text": "asks",
             "x": 579,
-            "y": 387
+            "y": 243
           }
         },
         {
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M468 207L468 472Q468 480 476 480L701 480",
+          "path": "M468 207L468 328Q468 336 476 336L701 336",
           "arrow": {
             "x": 708,
-            "y": 480,
+            "y": 336,
             "direction": "right"
           }
         },
@@ -3068,34 +3043,23 @@
           "from": "php-file:src/Controller/BooksController.php",
           "to": "php-folder:src/Model/Table",
           "removed": false,
-          "path": "M492 192L652 192Q660 192 660 200L660 306Q660 312 666 312L665 312",
+          "path": "M492 192L665 192",
           "arrow": {
             "x": 672,
-            "y": 312,
+            "y": 192,
             "direction": "right"
           },
           "quiet": true
         },
         {
-          "from": "php-file:src/Model/Entity/Book.php",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M1140 216L1228 216Q1236 216 1236 224L1236 604Q1236 612 1228 612L1027 612",
-          "arrow": {
-            "x": 1020,
-            "y": 612,
-            "direction": "left"
-          }
-        },
-        {
           "from": "php-file:src/Model/Table/AuthorsTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M708 336L702 336Q696 336 696 342L696 592Q696 600 704 600L798 600Q804 600 804 606L804 606Q804 612 810 612L809 612",
+          "path": "M1140 192L1146 192Q1152 192 1152 198L1152 376Q1152 384 1160 384L1180 384Q1188 384 1188 392L1188 508Q1188 516 1180 516L1074 516Q1068 516 1068 522L1068 522Q1068 528 1062 528L1063 528",
           "arrow": {
-            "x": 816,
-            "y": 612,
-            "direction": "right"
+            "x": 1056,
+            "y": 528,
+            "direction": "left"
           },
           "quiet": true
         },
@@ -3103,10 +3067,10 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M1140 420L1146 420Q1152 420 1152 426L1152 592Q1152 600 1144 600L1038 600Q1032 600 1032 606L1032 606Q1032 612 1026 612L1027 612",
+          "path": "M1140 276L1146 276Q1152 276 1152 282L1152 376Q1152 384 1160 384L1180 384Q1188 384 1188 392L1188 508Q1188 516 1180 516L1074 516Q1068 516 1068 522L1068 522Q1068 528 1062 528L1063 528",
           "arrow": {
-            "x": 1020,
-            "y": 612,
+            "x": 1056,
+            "y": 528,
             "direction": "left"
           },
           "quiet": true
@@ -3115,7 +3079,7 @@
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "removed": false,
-          "path": "M1140 396L1336 396Q1344 396 1344 388L1344 150Q1344 144 1350 144L1349 144",
+          "path": "M1140 252L1336 252Q1344 252 1344 244L1344 150Q1344 144 1350 144L1349 144",
           "arrow": {
             "x": 1356,
             "y": 144,
@@ -3123,51 +3087,51 @@
           },
           "word": {
             "text": "asks",
-            "x": 1263,
-            "y": 387
+            "x": 1227,
+            "y": 243
           }
         },
         {
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/AuthorsTable.php",
           "removed": false,
-          "path": "M924 381L924 358",
+          "path": "M924 237L924 214",
           "arrow": {
             "x": 924,
-            "y": 351,
+            "y": 207,
             "direction": "up"
           },
           "word": {
             "text": "asks",
             "x": 932,
-            "y": 370
+            "y": 226
           }
         },
         {
           "from": "php-file:src/Model/Table/BooksTable.php",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M924 435L924 458",
+          "path": "M924 291L924 314",
           "arrow": {
             "x": 924,
-            "y": 465,
+            "y": 321,
             "direction": "down"
           },
           "word": {
             "text": "asks",
             "x": 886,
-            "y": 454
+            "y": 310
           }
         },
         {
           "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "database:mysql",
           "removed": false,
-          "path": "M900 495L900 593",
+          "path": "M1128 351L1128 376Q1128 384 1136 384L1180 384Q1188 384 1188 392L1188 508Q1188 516 1180 516L1074 516Q1068 516 1068 522L1068 522Q1068 528 1062 528L1063 528",
           "arrow": {
-            "x": 900,
-            "y": 600,
-            "direction": "down"
+            "x": 1056,
+            "y": 528,
+            "direction": "left"
           },
           "quiet": true
         },
@@ -3175,26 +3139,26 @@
           "from": "php-file:src/Model/Table/LoansTable.php",
           "to": "php-file:src/Model/Table/BooksTable.php",
           "removed": false,
-          "path": "M936 465L936 442",
+          "path": "M936 321L936 298",
           "arrow": {
             "x": 936,
-            "y": 435,
+            "y": 291,
             "direction": "up"
           },
           "word": {
             "text": "asks",
             "x": 944,
-            "y": 454
+            "y": 310
           }
         },
         {
           "from": "php-folder:plugins",
           "to": "php-file:src/Model/Table/LoansTable.php",
           "removed": false,
-          "path": "M1356 180L1356 472Q1356 480 1348 480L1147 480",
+          "path": "M1356 180L1356 328Q1356 336 1348 336L1147 336",
           "arrow": {
             "x": 1140,
-            "y": 480,
+            "y": 336,
             "direction": "left"
           }
         },
@@ -3202,39 +3166,27 @@
           "from": "php-folder:src/Model",
           "to": "database:mysql",
           "removed": false,
-          "path": "M924 540L924 593",
+          "path": "M924 456L924 509",
           "arrow": {
             "x": 924,
-            "y": 600,
+            "y": 516,
             "direction": "down"
           },
           "word": {
             "text": "reads and writes",
             "x": 932,
-            "y": 574
+            "y": 490
           }
-        },
-        {
-          "from": "php-folder:src/Model/Entity",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M684 252L684 496Q684 504 692 504L808 504Q816 504 816 512L816 582Q816 588 822 588L822 588Q828 588 828 594L828 593",
-          "arrow": {
-            "x": 828,
-            "y": 600,
-            "direction": "down"
-          },
-          "quiet": true
         },
         {
           "from": "php-folder:src/Model/Table",
           "to": "database:mysql",
           "removed": false,
-          "path": "M912 516L912 593",
+          "path": "M1176 360L1182 360Q1188 360 1188 366L1188 520Q1188 528 1180 528L1063 528",
           "arrow": {
-            "x": 912,
-            "y": 600,
-            "direction": "down"
+            "x": 1056,
+            "y": 528,
+            "direction": "left"
           },
           "quiet": true
         },
@@ -3242,7 +3194,7 @@
           "from": "php-folder:src/Model/Table",
           "to": "php-file:plugins/Fines/src/Model/Table/FinesTable.php",
           "removed": false,
-          "path": "M1176 312L1324 312Q1332 312 1332 304L1332 152Q1332 144 1340 144L1349 144",
+          "path": "M1176 168L1228 168Q1236 168 1236 160L1236 152Q1236 144 1244 144L1349 144",
           "arrow": {
             "x": 1356,
             "y": 144,
@@ -3268,8 +3220,8 @@
     {
       "open": "php-folder:src/Model/Entity",
       "width": 531,
-      "height": 396,
-      "rowCount": 2,
+      "height": 240,
+      "rowCount": 1,
       "frame": {
         "x": 84,
         "y": 84,
@@ -3332,35 +3284,10 @@
           "height": 54,
           "look": "small",
           "name": "Book.php",
-          "text": "asks the database",
           "aside": "One book, with the number of its copies."
-        },
-        {
-          "part": "database:mysql",
-          "band": "store",
-          "removed": false,
-          "changeOnly": false,
-          "row": 1,
-          "x": 156,
-          "y": 276,
-          "width": 204,
-          "height": 96,
-          "text": "chosen in `config/app.php`"
         }
       ],
-      "lines": [
-        {
-          "from": "php-file:src/Model/Entity/Book.php",
-          "to": "database:mysql",
-          "removed": false,
-          "path": "M264 183L264 269",
-          "arrow": {
-            "x": 264,
-            "y": 276,
-            "direction": "down"
-          }
-        }
-      ],
+      "lines": [],
       "request": {
         "path": "",
         "arrow": {

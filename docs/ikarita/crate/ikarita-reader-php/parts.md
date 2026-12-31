@@ -35,7 +35,7 @@ None.
 - [module `ikarita-reader-php::run`](run.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:15`](../../../../crates/reader-php/src/parts.rs#L15)
 - [module `ikarita-reader-php::word`](word.md) · approximate · `use` line · [`crates/reader-php/src/parts.rs:16`](../../../../crates/reader-php/src/parts.rs#L16)
 
-Indirect: 15 more parts, through the parts above.
+Indirect: 16 more parts, through the parts above.
 
 ## Used by
 
@@ -46,7 +46,7 @@ Indirect: 15 more parts, through the parts above.
 - [module `ikarita-reader-php::reads`](reads.md) · approximate · `use` line · [`crates/reader-php/src/reads.rs:9`](../../../../crates/reader-php/src/reads.rs#L9)
 - [module `ikarita-reader-php::request`](request.md) · approximate · 2 relations of parts inside · [`crates/reader-php/src/request/folders.rs:12`](../../../../crates/reader-php/src/request/folders.rs#L12)
 
-Indirect: 20 more parts, through the parts above.
+Indirect: 21 more parts, through the parts above.
 
 ## Neighbours
 

@@ -375,11 +375,6 @@
         ]
       },
       {
-        "part": "php-file:src/Controller/OldExportsController.php",
-        "boxes": [],
-        "lines": []
-      },
-      {
         "part": "php-file:src/Controller/PagesController.php",
         "boxes": [
           {
@@ -460,6 +455,11 @@
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admins",
             "mark": "used-by-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Market",
+            "mark": "used-by-direct"
           }
         ]
       },
@@ -475,6 +475,22 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admins",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "php-folder:src/Controller/Market",
+        "boxes": [
+          {
+            "part": "route-file:config/routes.php",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Market",
             "mark": "used-by-direct"
           }
         ]
@@ -496,6 +512,10 @@
           },
           {
             "part": "php-folder:src/Controller/Admins",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "php-folder:src/Controller/Market",
             "mark": "uses-direct"
           }
         ],
@@ -528,6 +548,11 @@
           {
             "from": "route-file:config/routes.php",
             "to": "php-folder:src/Controller/Admins",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "route-file:config/routes.php",
+            "to": "php-folder:src/Controller/Market",
             "mark": "uses-direct"
           }
         ]

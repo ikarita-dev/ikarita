@@ -153,7 +153,7 @@ pub(crate) fn facts(
             .values()
             .any(|composer| composer.autoload.file_of(class, holds).is_some())
     };
-    let services = services(repo, run, files, &parts, &apps, own)?;
+    let mut services = services(repo, run, files, &parts, &apps, own)?;
     list.extend(services.entries);
     parts.extend(jobs.parts);
     let own_files: BTreeSet<&String> = parts.iter().flat_map(|part| &part.own_files).collect();
@@ -174,7 +174,17 @@ pub(crate) fn facts(
         .iter()
         .map(|path| ikarita_model::Unread::file(path))
         .collect();
+    // The reader can also know the table of a call on an object of the code.
+    let asks: BTreeSet<&str> = asked
+        .tables
+        .iter()
+        .map(|own| own.from.path.as_str())
+        .collect();
+    services
+        .only_types
+        .retain(|place| !asks.contains(place.path.as_str()));
     let mut facts = Facts {
+        only_types: services.only_types,
         unread,
         parts,
         hosts,
