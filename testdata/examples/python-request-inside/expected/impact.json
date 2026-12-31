@@ -1,0 +1,5448 @@
+[
+  {
+    "open": null,
+    "selected": [
+      {
+        "part": "celery-beat:check-payments",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:close-old-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count-free-hours",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:delete-visits-of-nobody",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:drop-draft-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:remind-of-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:send-open-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-app:.",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-app:.",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-app:.",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-app:.",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-app:.",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-app:.",
+    "selected": [
+      {
+        "part": "celery-beat:check-payments",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:close-old-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count-free-hours",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:delete-visits-of-nobody",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:drop-draft-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:remind-of-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:send-open-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "dir:clinic",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "dir:clinic",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-app:.",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "python-file:clinic/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic/bills",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic/visits",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "dir:clinic",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "dir:clinic",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:clinic",
+    "selected": [
+      {
+        "part": "celery-beat:check-payments",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:close-old-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count-free-hours",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:delete-visits-of-nobody",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:drop-draft-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/models.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/payments.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/serializers.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/tasks.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/views.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/settings.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic/bills",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic/visits",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "python-folder:clinic/visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/settings.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/settings.py",
+            "to": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:clinic/bills",
+    "selected": [
+      {
+        "part": "celery-beat:check-payments",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:drop-draft-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:send-open-bills",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/models.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/payments.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/serializers.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/tasks.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/views.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/visits/models.py",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/serializers.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/serializers.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic/bills",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "service:stripe",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-folder:clinic/bills",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "service:stripe",
+        "boxes": [
+          {
+            "part": "celery-beat:check-payments",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:drop-draft-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:send-open-bills",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:check-payments",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:drop-draft-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:send-open-bills",
+            "to": "python-file:clinic/bills/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/payments.py",
+            "to": "service:stripe",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/tasks.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/urls.py",
+            "to": "python-file:clinic/bills/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/views.py",
+            "to": "python-file:clinic/bills/payments.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/bills/urls.py",
+            "mark": "used-by-indirect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "open": "python-folder:clinic/visits",
+    "selected": [
+      {
+        "part": "celery-beat:close-old-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:count-free-hours",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:delete-visits-of-nobody",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "celery-beat:remind-of-visits",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "database:postgresql",
+        "boxes": [
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/forms.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/views.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/forms.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/urls.py",
+            "to": "python-file:clinic/visits/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/forms.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/bills/models.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/forms.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/views.py",
+            "mark": "uses-indirect"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/forms.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/urls.py",
+            "to": "python-file:clinic/visits/views.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/forms.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/visits/forms.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/views.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/forms.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/urls.py",
+            "to": "python-file:clinic/visits/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/forms.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/visits/models.py",
+        "boxes": [
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/forms.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/views.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/forms.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/urls.py",
+            "to": "python-file:clinic/visits/views.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/forms.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/visits/tasks.py",
+        "boxes": [
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/tasks.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/visits/urls.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/forms.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/views.py",
+            "mark": "uses-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/forms.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/urls.py",
+            "to": "python-file:clinic/visits/views.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/forms.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          }
+        ]
+      },
+      {
+        "part": "python-file:clinic/visits/views.py",
+        "boxes": [
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "part": "python-file:clinic/visits/forms.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/forms.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-indirect"
+          },
+          {
+            "from": "python-file:clinic/visits/urls.py",
+            "to": "python-file:clinic/visits/views.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/forms.py",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "uses-direct"
+          }
+        ]
+      },
+      {
+        "part": "python-folder:clinic/visits",
+        "boxes": [
+          {
+            "part": "celery-beat:close-old-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:count-free-hours",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:delete-visits-of-nobody",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "celery-beat:remind-of-visits",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "part": "python-file:clinic/bills/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "part": "python-file:clinic/urls.py",
+            "mark": "used-by-direct"
+          }
+        ],
+        "lines": [
+          {
+            "from": "celery-beat:close-old-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:count-free-hours",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:delete-visits-of-nobody",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "celery-beat:remind-of-visits",
+            "to": "python-file:clinic/visits/tasks.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/bills/models.py",
+            "to": "python-file:clinic/visits/models.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/urls.py",
+            "to": "python-file:clinic/visits/urls.py",
+            "mark": "used-by-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/models.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-file:clinic/visits/views.py",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          },
+          {
+            "from": "python-folder:clinic/visits",
+            "to": "database:postgresql",
+            "mark": "uses-direct"
+          }
+        ]
+      }
+    ]
+  }
+]

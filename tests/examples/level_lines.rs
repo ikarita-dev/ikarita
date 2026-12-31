@@ -207,8 +207,9 @@ fn ends_have_names(level: &Level, now: &CoreMap, before: Option<&CoreMap>, case:
     for line in &level.lines {
         for end in [&line.from, &line.to] {
             let is_part = |own: &CoreMap| own.map.parts.iter().any(|part| part.name == *end);
-            // The group of the services of the first picture (33j) is a frame.
-            let is_group = end.as_str() == "services outside";
+            // The group of the services of the first picture (33j) is a frame,
+            // and the jobs of one kind beside an open folder too (33i).
+            let is_group = ["services outside", "Celery schedules outside"].contains(&end.as_str());
             let is_box = is_group || level.boxes.iter().any(|own| own.part == *end);
             assert!(
                 is_box || level.open.as_ref() == Some(end) || maps().any(is_part),

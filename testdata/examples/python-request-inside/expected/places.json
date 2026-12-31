@@ -1,0 +1,2429 @@
+{
+  "now": [
+    {
+      "open": null,
+      "width": 1296,
+      "height": 928,
+      "rowCount": 7,
+      "frame": {
+        "x": 30,
+        "y": 134,
+        "width": 1236,
+        "height": 792,
+        "heightNow": 792
+      },
+      "head": {
+        "x": 44,
+        "y": 148,
+        "width": 250.4,
+        "height": 28,
+        "text": "python-request-inside · 10 parts"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-inside",
+          "x": 554.1,
+          "y": 30,
+          "width": 187.8,
+          "height": 34
+        }
+      ],
+      "contains": "M648 64C648 95 169.2 95 169.2 126L169.2 142L169.2 148",
+      "boxes": [
+        {
+          "part": "celery-beat:check-payments",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 70,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:close-old-visits",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 308,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:count-free-hours",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 546,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:delete-visits-of-nobody",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 784,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:drop-draft-bills",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 1022,
+          "y": 202,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:remind-of-visits",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 427,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "celery-beat:send-open-bills",
+          "band": "job",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 665,
+          "y": 352,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "python-app:.",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 546,
+          "y": 502,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 5,
+          "x": 546,
+          "y": 652,
+          "width": 204,
+          "height": 96
+        },
+        {
+          "part": "service:stripe",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 6,
+          "x": 546,
+          "y": 802,
+          "width": 204,
+          "height": 96
+        }
+      ],
+      "lines": [
+        {
+          "from": "celery-beat:check-payments",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M172 298C172 321 410 321 410 344L410 456C410 475.5 581.6 475.5 581.6 495",
+          "arrow": {
+            "x": 581.6,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:close-old-visits",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M410 298L410 344L410 456C410 475.5 603.7 475.5 603.7 495",
+          "arrow": {
+            "x": 603.7,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:count-free-hours",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M648 298C648 321 646.4 321 646.4 344L646.4 456C646.4 475.5 648 475.5 648 495",
+          "arrow": {
+            "x": 648,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:delete-visits-of-nobody",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M886 298C886 321 649.6 321 649.6 344L649.6 456C649.6 475.5 670.1 475.5 670.1 495",
+          "arrow": {
+            "x": 670.1,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:drop-draft-bills",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M1124 298C1124 321 886 321 886 344L886 456C886 475.5 714.4 475.5 714.4 495",
+          "arrow": {
+            "x": 714.4,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:remind-of-visits",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M529 448C529 471.5 625.9 471.5 625.9 495",
+          "arrow": {
+            "x": 625.9,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "celery-beat:send-open-bills",
+          "to": "python-app:.",
+          "removed": false,
+          "path": "M767 448C767 471.5 692.3 471.5 692.3 495",
+          "arrow": {
+            "x": 692.3,
+            "y": 502,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M686.8 598C686.8 621.5 648 621.5 648 645",
+          "arrow": {
+            "x": 648,
+            "y": 652,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-app:.",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M609.2 598C609.2 621 529 621 529 644L529 756C529 775.5 648 775.5 648 795",
+          "arrow": {
+            "x": 648,
+            "y": 802,
+            "direction": "down"
+          }
+        }
+      ]
+    },
+    {
+      "open": "python-app:.",
+      "width": 816,
+      "height": 730,
+      "rowCount": 5,
+      "frame": {
+        "x": 84,
+        "y": 60,
+        "width": 516,
+        "height": 252,
+        "heightNow": 252
+      },
+      "head": {
+        "x": 96,
+        "y": 64,
+        "width": 335,
+        "height": 28,
+        "text": "Django project clinic · 2 files at the top"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-inside",
+          "x": 239.1,
+          "y": 12,
+          "width": 205.8,
+          "height": 34
+        }
+      ],
+      "contains": "M342 46V60",
+      "boxes": [
+        {
+          "part": "dir:clinic",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 96,
+          "y": 96,
+          "width": 492,
+          "height": 204,
+          "look": "frame",
+          "name": "clinic/",
+          "text": "16 files"
+        },
+        {
+          "part": "python-file:clinic/urls.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 132,
+          "width": 192,
+          "height": 59,
+          "look": "large",
+          "name": "urls.py",
+          "text": "7 URLs in 2 files",
+          "kind": "routes"
+        },
+        {
+          "part": "python-folder:clinic",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 108,
+          "y": 227,
+          "width": 192,
+          "height": 28,
+          "look": "small",
+          "name": "other files",
+          "text": "2 files"
+        },
+        {
+          "part": "python-folder:clinic/visits",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 132,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "visits/",
+          "text": "/visits\n2 tables: visits_visit +1",
+          "kind": "4 URLs"
+        },
+        {
+          "part": "python-folder:clinic/bills",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 336,
+          "y": 213,
+          "width": 228,
+          "height": 73,
+          "look": "large",
+          "name": "bills/",
+          "text": "/bills\n2 tables: bills_bill +1",
+          "kind": "3 URLs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 96,
+          "y": 364,
+          "width": 204,
+          "height": 96,
+          "text": "3 tables"
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 360,
+          "y": 364,
+          "width": 180,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:check-payments",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 564,
+          "y": 364,
+          "width": 228,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:close-old-visits",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 96,
+          "y": 488,
+          "width": 240,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:count-free-hours",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 2,
+          "x": 360,
+          "y": 488,
+          "width": 240,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:delete-visits-of-nobody",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 96,
+          "y": 570,
+          "width": 300,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:drop-draft-bills",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 3,
+          "x": 420,
+          "y": 570,
+          "width": 240,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:remind-of-visits",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 96,
+          "y": 652,
+          "width": 240,
+          "height": 54
+        },
+        {
+          "part": "celery-beat:send-open-bills",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 4,
+          "x": 360,
+          "y": 652,
+          "width": 228,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "celery-beat:check-payments",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M678 364L678 326Q678 318 670 318L572 318Q564 318 564 310L564 307",
+          "arrow": {
+            "x": 564,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:check-payments",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M678 364L678 326Q678 318 670 318L584 318Q576 318 576 310L576 280Q576 274 570 274L571 274",
+          "arrow": {
+            "x": 564,
+            "y": 274,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:close-old-visits",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M216 488L216 478Q216 470 224 470L304 470Q312 470 312 462L312 326Q312 318 304 318L224 318Q216 318 216 310L216 307",
+          "arrow": {
+            "x": 216,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:close-old-visits",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M216 488L216 478Q216 470 224 470L304 470Q312 470 312 462L312 326Q312 318 320 318L568 318Q576 318 576 310L576 199Q576 193 570 193L571 193",
+          "arrow": {
+            "x": 564,
+            "y": 193,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:count-free-hours",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M480 488L480 478Q480 470 488 470L544 470Q552 470 552 462L552 326Q552 318 544 318L488 318Q480 318 480 310L480 307",
+          "arrow": {
+            "x": 480,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:count-free-hours",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M480 488L480 478Q480 470 488 470L544 470Q552 470 552 462L552 326Q552 318 560 318L568 318Q576 318 576 310L576 199Q576 193 570 193L571 193",
+          "arrow": {
+            "x": 564,
+            "y": 193,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:delete-visits-of-nobody",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M246 570L246 560Q246 552 254 552L340 552Q348 552 348 544L348 326Q348 318 340 318L254 318Q246 318 246 310L246 307",
+          "arrow": {
+            "x": 246,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:delete-visits-of-nobody",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M246 570L246 560Q246 552 254 552L340 552Q348 552 348 544L348 326Q348 318 356 318L568 318Q576 318 576 310L576 199Q576 193 570 193L571 193",
+          "arrow": {
+            "x": 564,
+            "y": 193,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:drop-draft-bills",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M540 570L540 560Q540 552 532 552L356 552Q348 552 348 544L348 326Q348 318 356 318L532 318Q540 318 540 310L540 307",
+          "arrow": {
+            "x": 540,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:drop-draft-bills",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M540 570L540 560Q540 552 532 552L356 552Q348 552 348 544L348 326Q348 318 356 318L568 318Q576 318 576 310L576 280Q576 274 570 274L571 274",
+          "arrow": {
+            "x": 564,
+            "y": 274,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:remind-of-visits",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M216 652L216 642Q216 634 224 634L796 634Q804 634 804 626L804 326Q804 318 796 318L224 318Q216 318 216 310L216 307",
+          "arrow": {
+            "x": 216,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:remind-of-visits",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M216 652L216 642Q216 634 224 634L796 634Q804 634 804 626L804 326Q804 318 796 318L584 318Q576 318 576 310L576 199Q576 193 570 193L571 193",
+          "arrow": {
+            "x": 564,
+            "y": 193,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:send-open-bills",
+          "to": "dir:clinic",
+          "removed": false,
+          "path": "M474 652L474 642Q474 634 482 634L796 634Q804 634 804 626L804 326Q804 318 796 318L482 318Q474 318 474 310L474 307",
+          "arrow": {
+            "x": 474,
+            "y": 300,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:send-open-bills",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M474 652L474 642Q474 634 482 634L796 634Q804 634 804 626L804 326Q804 318 796 318L584 318Q576 318 576 310L576 280Q576 274 570 274L571 274",
+          "arrow": {
+            "x": 564,
+            "y": 274,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "dir:clinic",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M198 300L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 206,
+            "y": 346
+          }
+        },
+        {
+          "from": "dir:clinic",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M450 300L450 357",
+          "arrow": {
+            "x": 450,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 187L324 231Q324 237 330 237L329 237",
+          "arrow": {
+            "x": 336,
+            "y": 237,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M300 179L316 179Q324 179 324 171L324 162Q324 156 330 156L329 156",
+          "arrow": {
+            "x": 336,
+            "y": 156,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic",
+          "to": "python-file:clinic/urls.py",
+          "removed": false,
+          "path": "M300 241L316 241Q324 241 324 233L324 164Q324 156 316 156L307 156",
+          "arrow": {
+            "x": 300,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 274L570 274Q576 274 576 280L576 314Q576 322 568 322L206 322Q198 322 198 330L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M564 274L570 274Q576 274 576 268L576 162Q576 156 570 156L571 156",
+          "arrow": {
+            "x": 564,
+            "y": 156,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M450 286L450 357",
+          "arrow": {
+            "x": 450,
+            "y": 364,
+            "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 458,
+            "y": 346
+          }
+        },
+        {
+          "from": "python-folder:clinic/visits",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M564 193L570 193Q576 193 576 199L576 318Q576 326 568 326L206 326Q198 326 198 334L198 357",
+          "arrow": {
+            "x": 198,
+            "y": 364,
+            "direction": "down"
+          },
+          "quiet": true
+        }
+      ],
+      "request": {
+        "path": "M12 156L101 156",
+        "arrow": {
+          "x": 108,
+          "y": 156,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 147
+        }
+      },
+      "flow": {
+        "shared": [
+          {
+            "path": "M300 156H324M324 156L324 231Q324 237 330 237L329 237M324 156H329",
+            "arrows": [
+              {
+                "x": 336,
+                "y": 156,
+                "direction": "right"
+              },
+              {
+                "x": 336,
+                "y": 237,
+                "direction": "right"
+              }
+            ],
+            "word": {
+              "text": "runs",
+              "x": 304,
+              "y": 147
+            }
+          }
+        ],
+        "captions": [
+          {
+            "text": "helpers · used by",
+            "x": 108,
+            "y": 215
+          }
+        ],
+        "summary": "7 URLs in 2 files · a request can reach 3 tables"
+      }
+    },
+    {
+      "open": "python-folder:clinic",
+      "width": 1152,
+      "height": 888,
+      "rowCount": 2,
+      "frame": {
+        "x": 576,
+        "y": 84,
+        "width": 552,
+        "height": 576,
+        "heightNow": 576
+      },
+      "head": {
+        "x": 600,
+        "y": 94,
+        "width": 269,
+        "height": 28,
+        "text": "folder clinic · 7 URLs · 4 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-inside",
+          "x": 696.7,
+          "y": 24,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "python-folder:clinic",
+          "text": "clinic",
+          "x": 918.5,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M962.9 58V84",
+      "boxes": [
+        {
+          "part": "celery-beat:check-payments",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 213,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "check-payments"
+        },
+        {
+          "part": "celery-beat:close-old-visits",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 249,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "close-old-visits"
+        },
+        {
+          "part": "celery-beat:count-free-hours",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 285,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "count-free-hours"
+        },
+        {
+          "part": "celery-beat:delete-visits-of-nobody",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 321,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "delete-visits-of-nobody"
+        },
+        {
+          "part": "celery-beat:drop-draft-bills",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 357,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "drop-draft-bills"
+        },
+        {
+          "part": "python-file:clinic/urls.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "7 URLs in 2 files"
+        },
+        {
+          "part": "python-file:clinic/settings.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 189,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "settings.py",
+          "text": "uses urls.py"
+        },
+        {
+          "part": "python-folder:clinic/bills",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 252,
+          "width": 480,
+          "height": 324,
+          "look": "frame",
+          "name": "bills/"
+        },
+        {
+          "part": "python-file:clinic/bills/urls.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 297,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "3 URLs in 1 file"
+        },
+        {
+          "part": "python-file:clinic/bills/views.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 357,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "views.py",
+          "text": "/bills/all/ +2 · reads and writes 2 tables"
+        },
+        {
+          "part": "python-file:clinic/bills/models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 393,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "table bills_bill"
+        },
+        {
+          "part": "python-file:clinic/bills/payments.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 453,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "payments.py",
+          "text": "takes payments"
+        },
+        {
+          "part": "python-file:clinic/bills/serializers.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 489,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "serializers.py",
+          "text": "uses models.py"
+        },
+        {
+          "part": "python-file:clinic/bills/tasks.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 648,
+          "y": 525,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "tasks.py",
+          "text": "uses 2 files"
+        },
+        {
+          "part": "python-folder:clinic/visits",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 597,
+          "width": 480,
+          "height": 30,
+          "look": "small",
+          "name": "visits/",
+          "text": "4 URLs"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 600,
+          "y": 720,
+          "width": 276,
+          "height": 144,
+          "text": "3 of 3 tables\nbills_bill · read and written\nvisits_doctor · read\nvisits_visit · read and written"
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 912,
+          "y": 720,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "Celery schedules outside",
+          "to": "python-folder:clinic",
+          "removed": false,
+          "path": "M468 300L569 300",
+          "arrow": {
+            "x": 576,
+            "y": 300,
+            "direction": "right"
+          },
+          "word": {
+            "text": "starts",
+            "x": 500,
+            "y": 291
+          }
+        },
+        {
+          "from": "celery-beat:check-payments",
+          "to": "python-file:clinic/bills/tasks.py",
+          "removed": false,
+          "path": "M432 228L580 228Q588 228 588 236L588 532Q588 540 596 540L616 540Q624 540 624 548L624 556Q624 564 632 564L656 564Q660 564 660 560L660 562",
+          "arrow": {
+            "x": 660,
+            "y": 555,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:check-payments",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M420 213L420 208Q420 204 424 204L580 204Q588 204 588 212L588 220Q588 228 596 228L640 228Q648 228 648 236L648 245",
+          "arrow": {
+            "x": 648,
+            "y": 252,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:close-old-visits",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M432 264L592 264Q600 264 600 272L600 606Q600 612 606 612L605 612",
+          "arrow": {
+            "x": 612,
+            "y": 612,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:count-free-hours",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M432 300L438 300Q444 300 444 306L444 604Q444 612 452 612L605 612",
+          "arrow": {
+            "x": 612,
+            "y": 612,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:delete-visits-of-nobody",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M432 336L592 336Q600 336 600 344L600 606Q600 612 606 612L605 612",
+          "arrow": {
+            "x": 612,
+            "y": 612,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:drop-draft-bills",
+          "to": "python-file:clinic/bills/tasks.py",
+          "removed": false,
+          "path": "M432 372L532 372Q540 372 540 380L540 520Q540 528 548 528L582 528Q588 528 588 534L588 534Q588 540 594 540L616 540Q624 540 624 548L624 556Q624 564 632 564L656 564Q660 564 660 560L660 562",
+          "arrow": {
+            "x": 660,
+            "y": 555,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:drop-draft-bills",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M120 372L114 372Q108 372 108 378L108 436Q108 444 116 444L605 444",
+          "arrow": {
+            "x": 612,
+            "y": 444,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:remind-of-visits",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:send-open-bills",
+          "to": "python-file:clinic/bills/tasks.py",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:send-open-bills",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "",
+          "arrow": {
+            "x": 0,
+            "y": 0,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/bills/models.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M648 408L560 408Q552 408 552 416L552 724Q552 732 560 732L593 732",
+          "arrow": {
+            "x": 600,
+            "y": 732,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/bills/models.py",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M648 408L642 408Q636 408 636 414L636 590",
+          "arrow": {
+            "x": 636,
+            "y": 597,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 644,
+            "y": 440
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/payments.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M852 453L852 430",
+          "arrow": {
+            "x": 852,
+            "y": 423,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 860,
+            "y": 442
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/payments.py",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M1044 453L1044 448Q1044 444 1048 444L1144 444Q1152 444 1152 452L1152 724Q1152 732 1144 732L1099 732",
+          "arrow": {
+            "x": 1092,
+            "y": 732,
+            "direction": "left"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 1040,
+            "y": 676
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/serializers.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M1056 504L1072 504Q1080 504 1080 496L1080 416Q1080 408 1072 408L1063 408",
+          "arrow": {
+            "x": 1056,
+            "y": 408,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/tasks.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M1056 540L1072 540Q1080 540 1080 532L1080 416Q1080 408 1072 408L1063 408",
+          "arrow": {
+            "x": 1056,
+            "y": 408,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/tasks.py",
+          "to": "python-file:clinic/bills/payments.py",
+          "removed": false,
+          "path": "M648 540L632 540Q624 540 624 532L624 476Q624 468 632 468L641 468",
+          "arrow": {
+            "x": 648,
+            "y": 468,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/urls.py",
+          "to": "python-file:clinic/bills/views.py",
+          "removed": false,
+          "path": "M852 327L852 350",
+          "arrow": {
+            "x": 852,
+            "y": 357,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 860,
+            "y": 346
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M648 372L560 372Q552 372 552 380L552 724Q552 732 560 732L593 732",
+          "arrow": {
+            "x": 600,
+            "y": 732,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M852 387L852 386",
+          "arrow": {
+            "x": 852,
+            "y": 393,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "python-file:clinic/bills/payments.py",
+          "removed": false,
+          "path": "M1056 372L1062 372Q1068 372 1068 378L1068 462Q1068 468 1062 468L1063 468",
+          "arrow": {
+            "x": 1056,
+            "y": 468,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "python-file:clinic/bills/serializers.py",
+          "removed": false,
+          "path": "M660 357L660 352Q660 348 656 348L572 348Q564 348 564 356L564 496Q564 504 572 504L641 504",
+          "arrow": {
+            "x": 648,
+            "y": 504,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/settings.py",
+          "to": "python-file:clinic/urls.py",
+          "removed": false,
+          "path": "M852 189L852 166",
+          "arrow": {
+            "x": 852,
+            "y": 159,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-file:clinic/bills/urls.py",
+          "removed": false,
+          "path": "M1092 144L1098 144Q1104 144 1104 150L1104 304Q1104 312 1096 312L1063 312",
+          "arrow": {
+            "x": 1056,
+            "y": 312,
+            "direction": "left"
+          },
+          "word": {
+            "text": "runs",
+            "x": 1066,
+            "y": 232
+          }
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-folder:clinic/bills",
+          "removed": false,
+          "path": "M1080 159L1080 172Q1080 180 1088 180L1108 180Q1116 180 1116 188L1116 280Q1116 288 1108 288L1099 288",
+          "arrow": {
+            "x": 1092,
+            "y": 288,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M624 159L624 164Q624 168 620 168L608 168Q600 168 600 176L600 606Q600 612 606 612L605 612",
+          "arrow": {
+            "x": 612,
+            "y": 612,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 608,
+            "y": 244
+          }
+        },
+        {
+          "from": "python-folder:clinic",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M840 660L840 713",
+          "arrow": {
+            "x": 840,
+            "y": 720,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 713,
+            "y": 694
+          }
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M612 564L572 564Q564 564 564 572L564 724Q564 732 572 732L593 732",
+          "arrow": {
+            "x": 600,
+            "y": 732,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M852 576L852 590",
+          "arrow": {
+            "x": 852,
+            "y": 597,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M1092 564L1098 564Q1104 564 1104 570L1104 628Q1104 636 1096 636L1040 636Q1032 636 1032 644L1032 713",
+          "arrow": {
+            "x": 1032,
+            "y": 720,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-folder:clinic/visits",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M852 627L852 713",
+          "arrow": {
+            "x": 852,
+            "y": 720,
+            "direction": "down"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "part": "python-folder:clinic",
+          "text": "+2 more",
+          "more": true,
+          "x": 120,
+          "y": 396,
+          "width": 312
+        }
+      ],
+      "request": {
+        "part": "python-file:clinic/urls.py",
+        "path": "M12 144L605 144",
+        "arrow": {
+          "x": 612,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      },
+      "groups": [
+        {
+          "text": "Celery schedules · 7 start work here",
+          "x": 84,
+          "y": 168,
+          "width": 384,
+          "height": 264
+        }
+      ]
+    },
+    {
+      "open": "python-folder:clinic/bills",
+      "width": 1464,
+      "height": 632,
+      "rowCount": 2,
+      "frame": {
+        "x": 492,
+        "y": 84,
+        "width": 480,
+        "height": 336,
+        "heightNow": 336
+      },
+      "head": {
+        "x": 516,
+        "y": 94,
+        "width": 291,
+        "height": 28,
+        "text": "Django app bills · 3 URLs · 6 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-inside",
+          "x": 527.6,
+          "y": 24,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "python-folder:clinic",
+          "text": "clinic",
+          "x": 749.4,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:clinic/bills",
+          "text": "bills",
+          "x": 855.4,
+          "y": 24,
+          "width": 81,
+          "height": 34
+        }
+      ],
+      "contains": "M895.9 58V84",
+      "boxes": [
+        {
+          "part": "python-file:clinic/urls.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "clinic/urls.py",
+          "text": "7 URLs in 2 files"
+        },
+        {
+          "part": "celery-beat:check-payments",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 165,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "check-payments",
+          "text": "Celery schedule"
+        },
+        {
+          "part": "celery-beat:drop-draft-bills",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 201,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "drop-draft-bills",
+          "text": "Celery schedule"
+        },
+        {
+          "part": "celery-beat:send-open-bills",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 237,
+          "width": 300,
+          "height": 30,
+          "look": "small",
+          "name": "send-open-bills",
+          "text": "Celery schedule"
+        },
+        {
+          "part": "python-file:clinic/bills/urls.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 129,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "3 URLs in 1 file"
+        },
+        {
+          "part": "python-file:clinic/bills/views.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 189,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "views.py",
+          "text": "/bills/all/ +2 · reads and writes 2 tables"
+        },
+        {
+          "part": "python-file:clinic/bills/models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 225,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "table bills_bill"
+        },
+        {
+          "part": "python-file:clinic/bills/payments.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 285,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "payments.py",
+          "text": "takes payments"
+        },
+        {
+          "part": "python-file:clinic/bills/serializers.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 321,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "serializers.py",
+          "text": "uses models.py"
+        },
+        {
+          "part": "python-file:clinic/bills/tasks.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 528,
+          "y": 357,
+          "width": 408,
+          "height": 30,
+          "look": "small",
+          "name": "tasks.py",
+          "text": "uses 2 files"
+        },
+        {
+          "part": "python-folder:clinic/visits",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1080,
+          "y": 84,
+          "width": 360,
+          "height": 96,
+          "look": "frame",
+          "name": "clinic/visits/",
+          "text": "1 of 5 used here"
+        },
+        {
+          "part": "python-file:clinic/visits/models.py",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 1116,
+          "y": 129,
+          "width": 288,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 492,
+          "y": 480,
+          "width": 264,
+          "height": 128,
+          "text": "2 of 3 tables\nbills_bill · read and written\nvisits_visit · read"
+        },
+        {
+          "part": "service:stripe",
+          "band": "used-by-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 792,
+          "y": 480,
+          "width": 180,
+          "height": 54
+        }
+      ],
+      "lines": [
+        {
+          "from": "celery-beat:check-payments",
+          "to": "python-file:clinic/bills/tasks.py",
+          "removed": false,
+          "path": "M384 180L508 180Q516 180 516 188L516 366Q516 372 522 372L521 372",
+          "arrow": {
+            "x": 528,
+            "y": 372,
+            "direction": "right"
+          },
+          "word": {
+            "text": "starts",
+            "x": 524,
+            "y": 280
+          }
+        },
+        {
+          "from": "celery-beat:drop-draft-bills",
+          "to": "python-file:clinic/bills/tasks.py",
+          "removed": false,
+          "path": "M384 216L390 216Q396 216 396 222L396 364Q396 372 404 372L521 372",
+          "arrow": {
+            "x": 528,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "celery-beat:send-open-bills",
+          "to": "python-file:clinic/bills/tasks.py",
+          "removed": false,
+          "path": "M372 267L372 364Q372 372 380 372L521 372",
+          "arrow": {
+            "x": 528,
+            "y": 372,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/models.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M540 255L540 260Q540 264 536 264L488 264Q480 264 480 272L480 486Q480 492 486 492L485 492",
+          "arrow": {
+            "x": 492,
+            "y": 492,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/bills/models.py",
+          "to": "python-file:clinic/visits/models.py",
+          "removed": false,
+          "path": "M936 240L1120 240Q1128 240 1128 232L1128 166",
+          "arrow": {
+            "x": 1128,
+            "y": 159,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 1017,
+            "y": 231
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/payments.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M732 285L732 262",
+          "arrow": {
+            "x": 732,
+            "y": 255,
+            "direction": "up"
+          },
+          "word": {
+            "text": "asks",
+            "x": 740,
+            "y": 274
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/payments.py",
+          "to": "service:stripe",
+          "removed": false,
+          "path": "M924 285L924 280Q924 276 928 276L952 276Q960 276 960 284L960 473",
+          "arrow": {
+            "x": 960,
+            "y": 480,
+            "direction": "down"
+          },
+          "word": {
+            "text": "takes payments",
+            "x": 848,
+            "y": 412
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/serializers.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M528 336L512 336Q504 336 504 328L504 248Q504 240 512 240L521 240",
+          "arrow": {
+            "x": 528,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/tasks.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M540 387L540 392Q540 396 536 396L512 396Q504 396 504 388L504 248Q504 240 512 240L521 240",
+          "arrow": {
+            "x": 528,
+            "y": 240,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/tasks.py",
+          "to": "python-file:clinic/bills/payments.py",
+          "removed": false,
+          "path": "M936 372L942 372Q948 372 948 366L948 306Q948 300 942 300L943 300",
+          "arrow": {
+            "x": 936,
+            "y": 300,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/urls.py",
+          "to": "python-file:clinic/bills/views.py",
+          "removed": false,
+          "path": "M732 159L732 182",
+          "arrow": {
+            "x": 732,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 740,
+            "y": 178
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M528 204L476 204Q468 204 468 212L468 484Q468 492 476 492L485 492",
+          "arrow": {
+            "x": 492,
+            "y": 492,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "python-file:clinic/bills/models.py",
+          "removed": false,
+          "path": "M732 219L732 218",
+          "arrow": {
+            "x": 732,
+            "y": 225,
+            "direction": "down"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "python-file:clinic/bills/payments.py",
+          "removed": false,
+          "path": "M936 204L942 204Q948 204 948 210L948 294Q948 300 942 300L943 300",
+          "arrow": {
+            "x": 936,
+            "y": 300,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "python-file:clinic/bills/views.py",
+          "to": "python-file:clinic/bills/serializers.py",
+          "removed": false,
+          "path": "M924 189L924 184Q924 180 928 180L976 180Q984 180 984 188L984 328Q984 336 976 336L943 336",
+          "arrow": {
+            "x": 936,
+            "y": 336,
+            "direction": "left"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-file:clinic/bills/urls.py",
+          "removed": false,
+          "path": "M384 144L521 144",
+          "arrow": {
+            "x": 528,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 441,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-folder:clinic/bills",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M732 420L732 473",
+          "arrow": {
+            "x": 732,
+            "y": 480,
+            "direction": "down"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 740,
+            "y": 454
+          }
+        }
+      ],
+      "request": {
+        "part": "python-file:clinic/urls.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      }
+    },
+    {
+      "open": "python-folder:clinic/visits",
+      "width": 1068,
+      "height": 707,
+      "rowCount": 2,
+      "frame": {
+        "x": 576,
+        "y": 84,
+        "width": 468,
+        "height": 348,
+        "heightNow": 348
+      },
+      "head": {
+        "x": 600,
+        "y": 94,
+        "width": 298,
+        "height": 28,
+        "text": "Django app visits · 4 URLs · 5 inside"
+      },
+      "path": [
+        {
+          "name": null,
+          "text": "python-request-inside",
+          "x": 601.7,
+          "y": 24,
+          "width": 187.8,
+          "height": 34
+        },
+        {
+          "name": "python-folder:clinic",
+          "text": "clinic",
+          "x": 823.5,
+          "y": 24,
+          "width": 72,
+          "height": 34
+        },
+        {
+          "name": "python-folder:clinic/visits",
+          "text": "visits",
+          "x": 929.5,
+          "y": 24,
+          "width": 88.8,
+          "height": 34
+        }
+      ],
+      "contains": "M973.9 58V84",
+      "boxes": [
+        {
+          "part": "python-file:clinic/urls.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 129,
+          "width": 384,
+          "height": 30,
+          "look": "small",
+          "name": "clinic/urls.py",
+          "text": "7 URLs in 2 files"
+        },
+        {
+          "part": "python-folder:clinic/bills",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 84,
+          "y": 192,
+          "width": 384,
+          "height": 96,
+          "look": "frame",
+          "name": "clinic/bills/",
+          "text": "1 of 6 use it"
+        },
+        {
+          "part": "python-file:clinic/bills/models.py",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 237,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "table bills_bill"
+        },
+        {
+          "part": "celery-beat:close-old-visits",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 357,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "close-old-visits"
+        },
+        {
+          "part": "celery-beat:count-free-hours",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 393,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "count-free-hours"
+        },
+        {
+          "part": "celery-beat:delete-visits-of-nobody",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 429,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "delete-visits-of-nobody"
+        },
+        {
+          "part": "celery-beat:remind-of-visits",
+          "band": "uses-level",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 120,
+          "y": 465,
+          "width": 312,
+          "height": 30,
+          "look": "small",
+          "name": "remind-of-visits"
+        },
+        {
+          "part": "python-file:clinic/visits/urls.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 129,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "urls.py",
+          "text": "4 URLs in 1 file"
+        },
+        {
+          "part": "python-file:clinic/visits/views.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 189,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "views.py",
+          "text": "/visits/ +3 · reads and writes 2 tables"
+        },
+        {
+          "part": "python-file:clinic/visits/forms.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 249,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "forms.py",
+          "text": "uses models.py"
+        },
+        {
+          "part": "python-file:clinic/visits/models.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 309,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "models.py",
+          "text": "2 tables"
+        },
+        {
+          "part": "python-file:clinic/visits/tasks.py",
+          "band": "code",
+          "removed": false,
+          "changeOnly": false,
+          "row": 0,
+          "x": 612,
+          "y": 369,
+          "width": 396,
+          "height": 30,
+          "look": "small",
+          "name": "tasks.py",
+          "text": "uses models.py"
+        },
+        {
+          "part": "database:postgresql",
+          "band": "store",
+          "removed": false,
+          "changeOnly": false,
+          "row": 1,
+          "x": 672,
+          "y": 555,
+          "width": 276,
+          "height": 128,
+          "text": "2 of 3 tables\nvisits_doctor · read\nvisits_visit · read and written"
+        }
+      ],
+      "lines": [
+        {
+          "from": "Celery schedules outside",
+          "to": "python-folder:clinic/visits",
+          "removed": false,
+          "path": "M468 408L569 408",
+          "arrow": {
+            "x": 576,
+            "y": 408,
+            "direction": "right"
+          },
+          "word": {
+            "text": "starts",
+            "x": 500,
+            "y": 399
+          }
+        },
+        {
+          "from": "celery-beat:close-old-visits",
+          "to": "python-file:clinic/visits/tasks.py",
+          "removed": false,
+          "path": "M432 372L438 372Q444 372 444 378L444 378Q444 384 450 384L605 384",
+          "arrow": {
+            "x": 612,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:count-free-hours",
+          "to": "python-file:clinic/visits/tasks.py",
+          "removed": false,
+          "path": "M432 408L438 408Q444 408 444 402L444 392Q444 384 452 384L605 384",
+          "arrow": {
+            "x": 612,
+            "y": 384,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:delete-visits-of-nobody",
+          "to": "python-file:clinic/visits/tasks.py",
+          "removed": false,
+          "path": "M432 444L616 444Q624 444 624 436L624 406",
+          "arrow": {
+            "x": 624,
+            "y": 399,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "celery-beat:remind-of-visits",
+          "to": "python-file:clinic/visits/tasks.py",
+          "removed": false,
+          "path": "M432 480L628 480Q636 480 636 472L636 406",
+          "arrow": {
+            "x": 636,
+            "y": 399,
+            "direction": "up"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/bills/models.py",
+          "to": "python-file:clinic/visits/models.py",
+          "removed": false,
+          "path": "M432 252L592 252Q600 252 600 260L600 318Q600 324 606 324L605 324",
+          "arrow": {
+            "x": 612,
+            "y": 324,
+            "direction": "right"
+          },
+          "word": {
+            "text": "asks",
+            "x": 501,
+            "y": 243
+          }
+        },
+        {
+          "from": "python-file:clinic/urls.py",
+          "to": "python-file:clinic/visits/urls.py",
+          "removed": false,
+          "path": "M468 144L605 144",
+          "arrow": {
+            "x": 612,
+            "y": 144,
+            "direction": "right"
+          },
+          "word": {
+            "text": "runs",
+            "x": 525,
+            "y": 135
+          }
+        },
+        {
+          "from": "python-file:clinic/visits/forms.py",
+          "to": "python-file:clinic/visits/models.py",
+          "removed": false,
+          "path": "M816 279L816 302",
+          "arrow": {
+            "x": 816,
+            "y": 309,
+            "direction": "down"
+          },
+          "word": {
+            "text": "asks",
+            "x": 824,
+            "y": 298
+          }
+        },
+        {
+          "from": "python-file:clinic/visits/models.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M624 339L624 352Q624 360 616 360L608 360Q600 360 600 368L600 556Q600 564 608 564L665 564",
+          "arrow": {
+            "x": 672,
+            "y": 564,
+            "direction": "right"
+          },
+          "quiet": true
+        },
+        {
+          "from": "python-file:clinic/visits/tasks.py",
+          "to": "python-file:clinic/visits/models.py",
+          "removed": false,
+          "path": "M816 369L816 346",
+          "arrow": {
+            "x": 816,
+            "y": 339,
+            "direction": "up"
+          }
+        },
+        {
+          "from": "python-file:clinic/visits/urls.py",
+          "to": "python-file:clinic/visits/views.py",
+          "removed": false,
+          "path": "M816 159L816 182",
+          "arrow": {
+            "x": 816,
+            "y": 189,
+            "direction": "down"
+          },
+          "word": {
+            "text": "runs",
+            "x": 824,
+            "y": 178
+          }
+        },
+        {
+          "from": "python-file:clinic/visits/views.py",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M1008 204L1014 204Q1020 204 1020 210L1020 556Q1020 564 1012 564L955 564",
+          "arrow": {
+            "x": 948,
+            "y": 564,
+            "direction": "left"
+          }
+        },
+        {
+          "from": "python-file:clinic/visits/views.py",
+          "to": "python-file:clinic/visits/forms.py",
+          "removed": false,
+          "path": "M816 219L816 242",
+          "arrow": {
+            "x": 816,
+            "y": 249,
+            "direction": "down"
+          }
+        },
+        {
+          "from": "python-file:clinic/visits/views.py",
+          "to": "python-file:clinic/visits/models.py",
+          "removed": false,
+          "path": "M612 204L606 204Q600 204 600 210L600 318Q600 324 606 324L605 324",
+          "arrow": {
+            "x": 612,
+            "y": 324,
+            "direction": "right"
+          }
+        },
+        {
+          "from": "python-folder:clinic/visits",
+          "to": "database:postgresql",
+          "removed": false,
+          "path": "M660 432L660 558Q660 564 666 564L665 564",
+          "arrow": {
+            "x": 672,
+            "y": 564,
+            "direction": "right"
+          },
+          "word": {
+            "text": "reads and writes",
+            "x": 668,
+            "y": 502
+          }
+        }
+      ],
+      "request": {
+        "part": "python-file:clinic/urls.py",
+        "path": "M12 144L77 144",
+        "arrow": {
+          "x": 84,
+          "y": 144,
+          "direction": "right"
+        },
+        "word": {
+          "text": "request",
+          "x": 12,
+          "y": 135
+        }
+      },
+      "groups": [
+        {
+          "text": "Celery schedules · 4 start work here",
+          "x": 84,
+          "y": 312,
+          "width": 384,
+          "height": 204
+        }
+      ]
+    }
+  ],
+  "compared": null
+}

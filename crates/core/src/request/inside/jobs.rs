@@ -17,6 +17,9 @@ const ALONE: usize = 3;
 /// The rows of a frame.
 const ROWS: usize = 5;
 
+/// The jobs of one kind, each with its relations and their ends.
+type Jobs = BTreeMap<usize, Vec<(usize, usize)>>;
+
 impl Files<'_> {
     /// True for a job whose line is the one of `job_lines`.
     pub(super) fn is_job(&self, at: usize) -> bool {
@@ -25,8 +28,8 @@ impl Files<'_> {
 
     /// The jobs that start code of the folder, by the word of their kind, each
     /// with its relations.
-    fn jobs(&self) -> BTreeMap<&str, BTreeMap<usize, Vec<(usize, usize)>>> {
-        let mut found: BTreeMap<&str, BTreeMap<usize, Vec<_>>> = BTreeMap::new();
+    fn jobs(&self) -> BTreeMap<&str, Jobs> {
+        let mut found: BTreeMap<&str, Jobs> = BTreeMap::new();
         for own in self.uses() {
             if self.is_job(own.from) && self.own.contains(&own.to) {
                 let kind = found.entry(&self.part(own.from).word).or_default();
@@ -49,7 +52,9 @@ impl Files<'_> {
                 items.extend(all.iter().map(|at| own(at, Some(word))));
                 continue;
             }
-            let (shown, more) = self.choose(&all, if in_full { all.len() } else { ROWS });
+            // `+1 more` takes the place of the row that it hides.
+            let is_whole = in_full || all.len() == ROWS + 1;
+            let (shown, more) = self.choose(&all, if is_whole { all.len() } else { ROWS });
             let name = kind_group(word);
             let text = count(all.len(), "starts work here", "start work here");
             let mut frame = row(&name, format!("{word}s"), Some(text));

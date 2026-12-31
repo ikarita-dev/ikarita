@@ -139,7 +139,7 @@ function requestPages(scratch, out) {
   crowded.run(['open', '--out', pages.crowded, '--since', 'HEAD~1']);
   orders.run(['open', '--out', pages.orders]);
   nested.run(['open', '--out', pages.nested]);
-  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['harbour', 'php-laravel-livewire-2'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes']]) {
+  for (const [name, example] of [['workshop', 'php-cakephp-workshop'], ['theatre', 'php-laravel-theatre'], ['harbour', 'php-laravel-livewire-2'], ['doctors', 'python-request-inside'], ['bikes', 'ruby-rails-workshop'], ['cycles', 'js-next-workshop'], ['seeds', 'php-cakephp-routes']]) {
     pages[name] = out(scratch, `${name}.html`);
     ScratchRepo.ofExample(scratch, name, example, name).run(['open', '--out', pages[name]]);
   }

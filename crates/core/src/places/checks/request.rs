@@ -6,6 +6,7 @@ use super::super::{BoxPlace, LevelPlaces, LinePlace, QUIET_HEIGHT, WordPlace};
 use super::{Rect, groups, near};
 use crate::levels::Band;
 use crate::request::Look;
+use crate::request::is_group;
 
 /// Points of a path with its corners as they were before they got round.
 fn corners(path: &str) -> Vec<(f64, f64)> {
@@ -331,12 +332,13 @@ fn ends(placed: &LevelPlaces, line: &LinePlace, points: &[(f64, f64)], name: &st
             .chain(frame.into_iter().filter(|_| is_app));
         rects.into_iter().any(|rect| is_on(rect, at))
     };
-    // A joined line ends at a quiet frame (33j).
+    // A joined line ends at a quiet frame (33j), or starts there (33i).
     let last = points[points.len() - 1];
     let mut groups = placed.groups.iter().map(groups::rect);
-    let to_group = groups.any(|rect| is_on(rect, last));
+    let to_group = groups.clone().any(|rect| is_on(rect, last));
+    let from_group = is_group(&line.from) && groups.any(|rect| is_on(rect, points[0]));
     let mut problems = Vec::new();
-    if !on_side(&line.from, points[0]) || !(to_group || on_side(&line.to, last)) {
+    if !(from_group || on_side(&line.from, points[0])) || !(to_group || on_side(&line.to, last)) {
         problems.push(format!("{name} does not start and end on its boxes"));
     }
     problems

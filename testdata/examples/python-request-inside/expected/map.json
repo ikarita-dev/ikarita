@@ -1,0 +1,1297 @@
+{
+  "format": 10,
+  "parts": [
+    {
+      "name": "celery-beat:check-payments",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "check-payments",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(minute=30)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.bills.tasks.check_payments"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 33
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "celery-beat:close-old-visits",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "close-old-visits",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(hour=1, minute=0)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.visits.tasks.close_old_visits"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 25
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "celery-beat:count-free-hours",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "count-free-hours",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(minute=0)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.visits.tasks.count_free_hours"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 45
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "celery-beat:delete-visits-of-nobody",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "delete-visits-of-nobody",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(hour=3, minute=0)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.visits.tasks.delete_visits_of_nobody"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 41
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "celery-beat:drop-draft-bills",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "drop-draft-bills",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(hour=2, minute=0)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.bills.tasks.drop_draft_bills"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 37
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "celery-beat:remind-of-visits",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "remind-of-visits",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(hour=8, minute=0)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.visits.tasks.remind_of_visits"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 21
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "celery-beat:send-open-bills",
+      "kind": "celery-beat",
+      "role": "job",
+      "form": "plain",
+      "word": "Celery schedule",
+      "label": "send-open-bills",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "local-schedule",
+          "value": "crontab(hour=9, minute=0)"
+        },
+        {
+          "name": "command",
+          "value": "clinic.bills.tasks.send_open_bills"
+        },
+        {
+          "name": "schedule-file",
+          "value": "clinic/settings.py"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": 29
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "database:postgresql",
+      "kind": "database",
+      "role": "data",
+      "form": "plain",
+      "word": "PostgreSQL database",
+      "label": "PostgreSQL",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "django in pyproject.toml"
+        },
+        {
+          "name": "package",
+          "value": "psycopg >=3.2 in pyproject.toml"
+        },
+        {
+          "name": "schema",
+          "value": "clinic/settings.py:15"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 9
+      },
+      "span": null,
+      "files": []
+    },
+    {
+      "name": "python-app:.",
+      "kind": "python-app",
+      "role": "app",
+      "form": "plain",
+      "word": "Django project",
+      "label": "clinic",
+      "parent": null,
+      "outputs": [
+        "website"
+      ],
+      "description": null,
+      "facts": [],
+      "tags": [
+        "celery",
+        "django",
+        "djangorestframework"
+      ],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "manage.py",
+        "pyproject.toml"
+      ]
+    },
+    {
+      "name": "python-file:clinic/bills/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django models",
+      "label": "models.py",
+      "parent": "python-folder:clinic/bills",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/models.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/bills/payments.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Python file",
+      "label": "payments.py",
+      "parent": "python-folder:clinic/bills",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/payments.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/payments.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/bills/serializers.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "API serializers",
+      "label": "serializers.py",
+      "parent": "python-folder:clinic/bills",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/serializers.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/serializers.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/bills/tasks.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Celery tasks",
+      "label": "tasks.py",
+      "parent": "python-folder:clinic/bills",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/tasks.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/tasks.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/bills/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:clinic/bills",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/bills/views.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django views",
+      "label": "views.py",
+      "parent": "python-folder:clinic/bills",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "DELETE /bills/all/{pk}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /bills/all/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /bills/all/{pk}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PATCH /bills/all/{pk}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /bills/<int:pk>/pay/",
+          "pattern": "django-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 16
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /bills/all/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 10
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "PUT /bills/all/{pk}/",
+          "pattern": "drf-route",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 10
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/views.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/views.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/settings.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django settings",
+      "label": "settings.py",
+      "parent": "python-folder:clinic",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/settings.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/settings.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:clinic",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/visits/forms.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django forms",
+      "label": "forms.py",
+      "parent": "python-folder:clinic/visits",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/visits/forms.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/visits/forms.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/visits/models.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django models",
+      "label": "models.py",
+      "parent": "python-folder:clinic/visits",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/visits/models.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/visits/models.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/visits/tasks.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Celery tasks",
+      "label": "tasks.py",
+      "parent": "python-folder:clinic/visits",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/visits/tasks.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/visits/tasks.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/visits/urls.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django URLs",
+      "label": "urls.py",
+      "parent": "python-folder:clinic/visits",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/visits/urls.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/visits/urls.py"
+      ]
+    },
+    {
+      "name": "python-file:clinic/visits/views.py",
+      "kind": "python-file",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django views",
+      "label": "views.py",
+      "parent": "python-folder:clinic/visits",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [
+        {
+          "interface": "rest",
+          "label": "ANY /visits/doctors/",
+          "pattern": "django-route",
+          "place": {
+            "path": "clinic/visits/views.py",
+            "line": 26
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /visits/",
+          "pattern": "django-route",
+          "place": {
+            "path": "clinic/visits/views.py",
+            "line": 9
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "GET /visits/<int:pk>/",
+          "pattern": "django-route",
+          "place": {
+            "path": "clinic/visits/views.py",
+            "line": 13
+          }
+        },
+        {
+          "interface": "rest",
+          "label": "POST /visits/new/",
+          "pattern": "django-route",
+          "place": {
+            "path": "clinic/visits/views.py",
+            "line": 18
+          }
+        }
+      ],
+      "pages": [],
+      "code": {
+        "path": "clinic/visits/views.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/visits/views.py"
+      ]
+    },
+    {
+      "name": "python-folder:clinic",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "folder",
+      "label": "clinic",
+      "parent": "python-app:.",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:clinic/bills",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "bills",
+      "parent": "python-folder:clinic",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/bills/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/bills/__init__.py"
+      ]
+    },
+    {
+      "name": "python-folder:clinic/visits",
+      "kind": "python-folder",
+      "role": "inside",
+      "form": "plain",
+      "word": "Django app",
+      "label": "visits",
+      "parent": "python-folder:clinic",
+      "outputs": [],
+      "description": null,
+      "facts": [],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "clinic/visits/__init__.py",
+        "line": null
+      },
+      "span": null,
+      "files": [
+        "clinic/visits/__init__.py"
+      ]
+    },
+    {
+      "name": "service:stripe",
+      "kind": "service",
+      "role": "outside",
+      "form": "plain",
+      "word": "payment service",
+      "label": "Stripe",
+      "parent": null,
+      "outputs": [],
+      "description": null,
+      "facts": [
+        {
+          "name": "package",
+          "value": "stripe >=11.0 in pyproject.toml"
+        }
+      ],
+      "tags": [],
+      "entryPoints": [],
+      "pages": [],
+      "code": {
+        "path": "pyproject.toml",
+        "line": 10
+      },
+      "span": null,
+      "files": []
+    }
+  ],
+  "relations": [
+    {
+      "from": "celery-beat:check-payments",
+      "to": "python-file:clinic/bills/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 33
+          },
+          "name": "clinic.bills.tasks.check_payments"
+        }
+      ]
+    },
+    {
+      "from": "celery-beat:close-old-visits",
+      "to": "python-file:clinic/visits/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 25
+          },
+          "name": "clinic.visits.tasks.close_old_visits"
+        }
+      ]
+    },
+    {
+      "from": "celery-beat:count-free-hours",
+      "to": "python-file:clinic/visits/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 45
+          },
+          "name": "clinic.visits.tasks.count_free_hours"
+        }
+      ]
+    },
+    {
+      "from": "celery-beat:delete-visits-of-nobody",
+      "to": "python-file:clinic/visits/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 41
+          },
+          "name": "clinic.visits.tasks.delete_visits_of_nobody"
+        }
+      ]
+    },
+    {
+      "from": "celery-beat:drop-draft-bills",
+      "to": "python-file:clinic/bills/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 37
+          },
+          "name": "clinic.bills.tasks.drop_draft_bills"
+        }
+      ]
+    },
+    {
+      "from": "celery-beat:remind-of-visits",
+      "to": "python-file:clinic/visits/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 21
+          },
+          "name": "clinic.visits.tasks.remind_of_visits"
+        }
+      ]
+    },
+    {
+      "from": "celery-beat:send-open-bills",
+      "to": "python-file:clinic/bills/tasks.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "runs",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 29
+          },
+          "name": "clinic.bills.tasks.send_open_bills"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 9
+          },
+          "name": "psycopg"
+        }
+      ]
+    },
+    {
+      "from": "python-app:.",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "pyproject.toml",
+            "line": 10
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/models.py",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "clinic/bills/models.py",
+            "line": 1
+          },
+          "name": "django"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/models.py",
+      "to": "python-file:clinic/visits/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/models.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/payments.py",
+      "to": "python-file:clinic/bills/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/payments.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/payments.py",
+      "to": "service:stripe",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "clinic/bills/payments.py",
+            "line": 1
+          },
+          "name": "stripe"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/serializers.py",
+      "to": "python-file:clinic/bills/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/serializers.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/tasks.py",
+      "to": "python-file:clinic/bills/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/tasks.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/tasks.py",
+      "to": "python-file:clinic/bills/payments.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/tasks.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/urls.py",
+      "to": "python-file:clinic/bills/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/urls.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/views.py",
+      "to": "python-file:clinic/bills/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/views.py",
+      "to": "python-file:clinic/bills/payments.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/bills/views.py",
+      "to": "python-file:clinic/bills/serializers.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/bills/views.py",
+            "line": 7
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/settings.py",
+      "to": "python-file:clinic/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "clinic/settings.py",
+            "line": 5
+          },
+          "name": "ROOT_URLCONF clinic.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/urls.py",
+      "to": "python-file:clinic/bills/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "clinic/urls.py",
+            "line": 5
+          },
+          "name": "include clinic.bills.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/urls.py",
+      "to": "python-file:clinic/visits/urls.py",
+      "exact": false,
+      "found": [
+        {
+          "fact": "constant",
+          "place": {
+            "path": "clinic/urls.py",
+            "line": 4
+          },
+          "name": "include clinic.visits.urls"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/visits/forms.py",
+      "to": "python-file:clinic/visits/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/visits/forms.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/visits/models.py",
+      "to": "database:postgresql",
+      "exact": true,
+      "found": [
+        {
+          "fact": "package",
+          "place": {
+            "path": "clinic/visits/models.py",
+            "line": 1
+          },
+          "name": "django"
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/visits/tasks.py",
+      "to": "python-file:clinic/visits/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/visits/tasks.py",
+            "line": 4
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/visits/urls.py",
+      "to": "python-file:clinic/visits/views.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/visits/urls.py",
+            "line": 3
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/visits/views.py",
+      "to": "python-file:clinic/visits/forms.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/visits/views.py",
+            "line": 5
+          },
+          "name": null
+        }
+      ]
+    },
+    {
+      "from": "python-file:clinic/visits/views.py",
+      "to": "python-file:clinic/visits/models.py",
+      "exact": true,
+      "found": [
+        {
+          "fact": "import",
+          "place": {
+            "path": "clinic/visits/views.py",
+            "line": 6
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "notLookedFor": [
+    {
+      "text": "UTCP entry points",
+      "place": null
+    },
+    {
+      "text": "a static folder that a configuration of the framework moves",
+      "place": null
+    },
+    {
+      "text": "calls over the network with no fixed address or path in the code",
+      "place": null
+    },
+    {
+      "text": "cron jobs of the server: no file of the repository declares them",
+      "place": null
+    },
+    {
+      "text": "entry points of frameworks with no pattern",
+      "place": null
+    },
+    {
+      "text": "functions and classes that a signal, a plugin or a name in a string gives",
+      "place": null
+    },
+    {
+      "text": "outside services and databases that no package of the catalog names",
+      "place": null
+    },
+    {
+      "text": "pages that show a content folder through more than 6 steps, or with no line of the map",
+      "place": null
+    },
+    {
+      "text": "services at an address that the code gives to a function of its own, which sends the request",
+      "place": null
+    },
+    {
+      "text": "services that the code reaches by an address from configuration or a variable",
+      "place": null
+    },
+    {
+      "text": "tables that only a job or a command uses",
+      "place": null
+    },
+    {
+      "text": "tests, examples, benchmarks and build scripts",
+      "place": null
+    }
+  ],
+  "leftOut": [
+    {
+      "app": "python-app:.",
+      "reason": "configuration",
+      "files": 1
+    }
+  ],
+  "notRead": []
+}
