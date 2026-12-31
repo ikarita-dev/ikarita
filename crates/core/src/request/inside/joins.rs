@@ -2,13 +2,16 @@
 //! (33i): the ones of a box that uses many rows, or that many rows use, and
 //! the ones of a file with the routes of many files.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::StableName;
 
 use super::files::Files;
 use super::lines::{Drawn, Line, Lines, ROWS, add};
 use super::words::REQUESTS;
+
+/// The most closed folders outside with a line to each row that they use.
+const MANY: usize = 4;
 
 impl Files<'_> {
     /// A box outside that uses many rows has one line, to the folder: a closed
@@ -20,6 +23,8 @@ impl Files<'_> {
             .iter()
             .filter(|(_, is_frame)| to_frames || !**is_frame);
         let closed = closed.map(|(name, _)| name);
+        let callers = self.is_crate.then(|| self.many_callers(drawn, found));
+        let callers = callers.unwrap_or_default();
         for name in closed.filter(|name| !self.is_own(name)) {
             let open = self.index.name(self.open);
             // The arrows to a frame of files stay beside its rows (33i).
@@ -51,7 +56,8 @@ impl Files<'_> {
                 // The few lines against the flow cross the other ones: one is
                 // enough, and the card has each.
                 let is_back = self.joins && sizes[at] < sizes[1 - at];
-                if pairs.len() <= if is_back { 1 } else { most } {
+                let is_one = is_back || is_caller && callers.contains(name);
+                if pairs.len() <= if is_one { 1 } else { most } {
                     continue;
                 }
                 let joined = match is_caller {
@@ -66,6 +72,28 @@ impl Files<'_> {
                     }
                 }
             }
+        }
+    }
+
+    /// The closed folders that use several rows, when there are many of them:
+    /// two lines from each one cross all the other ones.
+    fn many_callers(&self, drawn: &Drawn, found: &Lines) -> BTreeSet<StableName> {
+        let rows = |name: &StableName| {
+            let pairs = found.pairs.iter();
+            let own = pairs
+                .filter(|((from, to), line)| from == name && self.is_own(to) && !line.look.quiet);
+            own.count()
+        };
+        let closed = drawn.iter().filter(|(_, is_frame)| !**is_frame);
+        let closed = closed.map(|(name, _)| name).filter(|name| {
+            let is_folder = self.node(name).is_some_and(|at| self.is_folder(at));
+            is_folder && !self.is_own(name) && rows(name) > 1
+        });
+        let many: BTreeSet<StableName> = closed.cloned().collect();
+        if many.len() > MANY {
+            many
+        } else {
+            BTreeSet::new()
         }
     }
 
