@@ -243,7 +243,8 @@ function startMap(data) {
     // At the automatic fit, a new view and a card that opens or closes fit
     // again (12b, "The fit"; D171, D326).
     if (level || other || (view && camera.isAutomatic()) || camera.roomChanged()) fit();
-    else if (chosen) showSelectedBox();
+    // The note can have a new height: the stage first, then the box in it.
+    else if (chosen) camera.follow(), showSelectedBox();
     writeAddress(address(), !how.replace && (level || view || other));
     if (view && !level) motionAfter(svg, before);
   }
