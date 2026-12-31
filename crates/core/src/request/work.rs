@@ -13,11 +13,13 @@ use crate::levels::Index;
 use crate::reach::Onward;
 use crate::run::ReaderFacts;
 
+mod access;
 mod below;
 mod files;
 mod routes;
 mod words;
 
+pub use access::Access;
 pub(super) use below::{Below, height};
 use files::Files;
 pub(super) use routes::on_lines;
@@ -49,42 +51,6 @@ pub struct Work {
     pub counts: BTreeMap<StableName, usize>,
     /// What each file asks through the ones after it (33i).
     pub onward: Onward,
-}
-
-/// What the code does with a table.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Access {
-    pub reads: bool,
-    pub writes: bool,
-}
-
-impl Access {
-    pub(super) fn and(self, other: Access) -> Access {
-        Access {
-            reads: self.reads || other.reads,
-            writes: self.writes || other.writes,
-        }
-    }
-
-    /// The word of a line.
-    pub(super) fn verb(self) -> Option<&'static str> {
-        match (self.reads, self.writes) {
-            (true, true) => Some("reads and writes"),
-            (true, false) => Some("reads"),
-            (false, true) => Some("writes"),
-            (false, false) => None,
-        }
-    }
-
-    /// The word beside the name of a table.
-    pub(super) fn state(self) -> &'static str {
-        match (self.reads, self.writes) {
-            (true, true) => "read and written",
-            (false, true) => "written",
-            (true, false) => "read",
-            (false, false) => "",
-        }
-    }
 }
 
 /// The stacks that had the picture of 33i first: their pictures stay as they

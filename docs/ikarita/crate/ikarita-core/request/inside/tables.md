@@ -47,7 +47,7 @@ Indirect: 7 more parts, through the parts above.
 - [module `ikarita-core::request::inside::stores`](stores.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/stores.rs:10`](../../../../../../crates/core/src/request/inside/stores.rs#L10)
 - [module `ikarita-core::request::inside::words`](words.md) · approximate · `use` line, path in the code · [`crates/core/src/request/inside/words.rs:8`](../../../../../../crates/core/src/request/inside/words.rs#L8)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

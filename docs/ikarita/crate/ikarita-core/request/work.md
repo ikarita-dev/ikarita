@@ -27,7 +27,7 @@ None.
 - [module `ikarita-core::levels`](../levels.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/core/src/request/work.rs:12`](../../../../../crates/core/src/request/work.rs#L12)
 - [module `ikarita-core::reach`](../reach.md) · approximate · `use` line · [`crates/core/src/request/work.rs:13`](../../../../../crates/core/src/request/work.rs#L13)
 - [module `ikarita-core::request::changed`](changed.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/core/src/request/work.rs:8`](../../../../../crates/core/src/request/work.rs#L8)
-- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/work.rs:307`](../../../../../crates/core/src/request/work.rs#L307)
+- [module `ikarita-core::request::data`](data.md) · approximate · path in the code · [`crates/core/src/request/work.rs:273`](../../../../../crates/core/src/request/work.rs#L273)
 - [module `ikarita-core::request::drawing`](drawing.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/routes.rs:6`](../../../../../crates/core/src/request/work/routes.rs#L6)
 - [module `ikarita-core::request::items`](items.md) · approximate · `use` line · [`crates/core/src/request/work.rs:9`](../../../../../crates/core/src/request/work.rs#L9)
 - [module `ikarita-core::request::layout`](layout.md) · approximate · 1 relation of a part inside · [`crates/core/src/request/work/below.rs:8`](../../../../../crates/core/src/request/work/below.rs#L8)
@@ -56,7 +56,7 @@ This part has too many neighbours for a picture on this page. Run `ikarita open`
 
 ## Inside
 
-This part has 4 parts inside, 9 related parts outside and 15 relations.
+This part has 5 parts inside, 9 related parts outside and 15 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -64,6 +64,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 
 ### Row 1
 
+- [module `ikarita-core::request::work::access`](work/access.md) · What the code does with a table, with its words in the pictures. · uses 0, used by 0
 - [module `ikarita-core::request::work::below`](work/below.md) · The services of the rows stand below the open folder of the helpers, in the order of the rows; each other box outside the App is at their left. · uses 5, used by 0
 - [module `ikarita-core::request::work::files`](work/files.md) · Which files of a closed folder have a row, and in which order: facts of the code only, never the name of a file. · uses 4, used by 1
 - [module `ikarita-core::request::work::routes`](work/routes.md) · The routes of the lines from the rows of the open folder of the helpers: from one row down to the next, and around the small boxes at the side. · uses 3, used by 0

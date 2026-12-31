@@ -15,6 +15,7 @@ mod asks;
 mod cards;
 mod columns;
 mod files;
+mod joins;
 mod layout;
 mod lines;
 mod outside;
