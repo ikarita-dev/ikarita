@@ -33,7 +33,12 @@ impl Files<'_> {
                 .iter()
                 .any(|&at| !urls(self.part(at)).is_empty());
             let asking = Reverse(self.asking(at));
-            (self.is_folder(at), !has_urls, asking, self.label(at), at)
+            let used = match self.is_crate && self.is_folder(at) {
+                true => self.used(at),
+                false => 0,
+            };
+            let order = (asking, Reverse(used));
+            (self.is_folder(at), !has_urls, order, self.label(at), at)
         });
         let own: BTreeSet<usize> = all.iter().copied().collect();
         let mut order: Vec<usize> = Vec::new();
@@ -104,13 +109,16 @@ impl Files<'_> {
             let all = self.in_flow(self.open);
             let own = self.file_row(self.open);
             let mut room = (MOST - all.len()).saturating_sub(usize::from(own.is_some()));
-            let first = all.first().copied().unwrap_or(self.open);
+            let first = all
+                .iter()
+                .copied()
+                .find(|&at| !self.is_crate || self.is_folder(at));
             let items = all.iter().map(|&at| {
                 let inside = self.index.children[at].len();
                 let head = HEAD + usize::from(self.file_row(at).is_some());
                 let mut rows = inside.min(MOST_BELOW);
                 // The folder with the tables is open, with fewer rows.
-                if self.asking(at) > 0 && at == first {
+                if (self.is_crate || self.asking(at) > 0) && Some(at) == first {
                     rows = rows.min(room.saturating_sub(head));
                 }
                 let fits = rows > 0 && rows + head <= room;
@@ -239,7 +247,7 @@ impl Files<'_> {
         let files = self.files_below(at);
         let pages = files.iter().flat_map(|&at| &self.part(at).pages);
         let pages = pages.filter(|page| page.label.starts_with('/')).count();
-        let all: usize = files.iter().map(|&at| urls(self.part(at)).len()).sum();
+        let all = self.count_urls(&files);
         // The page of the folder itself, as in the first picture.
         let own = self.index.children[at]
             .iter()

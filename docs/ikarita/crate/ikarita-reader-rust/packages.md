@@ -28,6 +28,7 @@ None.
 - [module `ikarita-reader-rust::code`](code.md) · approximate · `use` line, path in the code · [`crates/reader-rust/src/packages.rs:13`](../../../../crates/reader-rust/src/packages.rs#L13)
 - [module `ikarita-reader-rust::crates`](crates.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:14`](../../../../crates/reader-rust/src/packages.rs#L14)
 - [module `ikarita-reader-rust::dependencies`](dependencies.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:15`](../../../../crates/reader-rust/src/packages.rs#L15)
+- [module `ikarita-reader-rust::only_types`](only_types.md) · approximate · `use` line · [`crates/reader-rust/src/packages.rs:16`](../../../../crates/reader-rust/src/packages.rs#L16)
 
 Indirect: 19 more parts, through the parts above.
 
@@ -47,6 +48,7 @@ flowchart TB
   crate__ikarita_reader_rust__crates["module crates"]
   crate__ikarita_reader_rust__dependencies["module dependencies"]
   crate__ikarita_reader_rust__entries["module entries"]
+  crate__ikarita_reader_rust__only_Utypes["module only_types"]
   crate__ikarita_reader_rust__packages["module packages"]:::this
   crate__ikarita_reader_rust__uses["module uses"]
   crate__ikarita_reader_rust__entries -.-> crate__ikarita_reader_rust__packages
@@ -54,6 +56,7 @@ flowchart TB
   crate__ikarita_reader_rust__packages -.-> crate__ikarita_reader_rust__code
   crate__ikarita_reader_rust__packages -.-> crate__ikarita_reader_rust__crates
   crate__ikarita_reader_rust__packages -.-> crate__ikarita_reader_rust__dependencies
+  crate__ikarita_reader_rust__packages -.-> crate__ikarita_reader_rust__only_Utypes
   crate__ikarita_reader_rust__uses -.-> crate__ikarita_reader_rust__packages
   classDef this stroke-width:3px
   classDef outside stroke-dasharray:4 3

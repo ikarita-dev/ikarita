@@ -200,10 +200,7 @@ impl Files<'_> {
             Role::Outside => service_word(&to.word),
             _ => self.word(own),
         };
-        let quiet = !both && word != Some("runs")
-            || self.only_names(own)
-            || self.asks_nothing(own)
-            || self.goes_back(own);
+        let quiet = !both && word != Some("runs") || self.only_names(own) || self.goes_back(own);
         LineLook {
             word: word.filter(|_| !quiet).map(str::to_owned),
             quiet,

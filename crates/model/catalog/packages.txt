@@ -37,6 +37,10 @@ crates      | diesel                                          | mysql         | 
 crates      | diesel                                          | postgres      | -      | postgresql
 crates      | diesel                                          | sqlite        | -      | sqlite
 crates      | diesel                                          | -             | -      | -
+crates      | diesel-async                                    | mysql         | -      | mysql
+crates      | diesel-async                                    | postgres      | -      | postgresql
+crates      | diesel-async                                    | sqlite        | -      | sqlite
+crates      | diesel-async                                    | -             | -      | -
 crates      | elasticsearch                                   | -             | -      | elasticsearch
 crates      | frankenstein                                    | -             | -      | telegram
 crates      | fred                                            | -             | -      | redis

@@ -43,6 +43,17 @@ impl Files<'_> {
         ends.filter(|(_, to)| *to == at).count()
     }
 
+    /// How many files use a part, or a folder with the files in it.
+    pub(super) fn used(&self, at: usize) -> usize {
+        match self.is_folder(at) {
+            true => {
+                let files = self.files_below(at);
+                self.users(at) + files.iter().map(|&at| self.users(at)).sum::<usize>()
+            }
+            false => self.users(at),
+        }
+    }
+
     pub(super) fn rank(&self, at: usize) -> Rank {
         let files = self.files_below(at);
         let helper = files.iter().filter_map(|at| self.helpers.get(at));
@@ -59,10 +70,7 @@ impl Files<'_> {
             true => files.iter().filter(|&&at| asks(at) > 0).count(),
             false => asks(at),
         });
-        let users = Reverse(match self.is_folder(at) {
-            true => self.users(at) + files.iter().map(|&at| self.users(at)).sum::<usize>(),
-            false => self.users(at),
-        });
+        let users = Reverse(self.used(at));
         let kind = if files.iter().any(|&at| !urls(self.part(at)).is_empty()) {
             return (1, usize::from(self.is_folder(at)), Reverse(0), Reverse(0));
         } else if self.is_folder(at) {

@@ -18,6 +18,7 @@ mod lookup;
 mod manifest;
 mod merge;
 mod module_ids;
+mod only_types;
 mod packages;
 mod parts;
 mod patterns;
@@ -125,7 +126,7 @@ impl ikarita_model::Reader for RustReader {
         // this process (03e); the walk and the visit of the Rust files run
         // on a large stack.
         let channel = run.parse_channel(ReaderId::Rust);
-        let parts = on_large_stack("rust-reader", STACK, || {
+        let mut parts = on_large_stack("rust-reader", STACK, || {
             let follow = request::followed(&found);
             let mut sources = Sources::with_parser(Parser::new(tree.root.clone(), channel));
             if sources.has_child() {
@@ -199,6 +200,7 @@ impl ikarita_model::Reader for RustReader {
             facts.way_limits = request.way_limits;
             facts.not_looked_for.extend(request.entries);
             facts.not_looked_for.extend(folders.entries);
+            facts.only_types = extra.only_types();
             let (used, variables, more) = extra.finish(&found);
             facts.packages = declared;
             facts.packages.extend(used);
@@ -214,6 +216,12 @@ impl ikarita_model::Reader for RustReader {
         })??;
         facts.parts = parts.parts;
         facts.uses = parts.uses;
+        // The reader can also know what the code asks through a pool.
+        let asked = parts.tables.iter().map(|own| &own.from.path);
+        let open = parts.open_queries.iter().map(|own| &own.from.path);
+        let asked: BTreeSet<&String> = asked.chain(open).collect();
+        parts.only_types.retain(|own| !asked.contains(&own.path));
+        facts.only_types = std::mem::take(&mut parts.only_types);
         facts.packages = parts.packages;
         facts.variables = parts.variables;
         facts.addresses = parts.addresses;

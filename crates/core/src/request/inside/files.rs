@@ -34,8 +34,6 @@ pub(super) struct Files<'a> {
     /// True for a crate: it has no folders with fixed names, so the ways of
     /// its requests say where they come in.
     pub is_crate: bool,
-    /// True when the map knows a table that a file of the App asks.
-    pub knows_tables: bool,
 }
 
 /// One relation over the border of a folder, or in it.
@@ -82,12 +80,7 @@ impl<'a> Files<'a> {
             changed,
             joins: work.joins(index.part(app)),
             is_crate: index.part(app).word == "crate",
-            knows_tables: false,
         };
-        files.knows_tables = files
-            .files_below(app)
-            .iter()
-            .any(|&at| files.tables(at).is_some());
         files.helpers = files.find_helpers();
         files.asks = files.find_asks();
         Some(files)
@@ -225,10 +218,22 @@ impl<'a> Files<'a> {
     }
 
     pub(super) fn url_count(&self) -> usize {
-        self.files_below(self.open)
+        self.count_urls(&self.files_below(self.open))
+    }
+
+    /// The URLs of these files. Two files of a crate can answer one address
+    /// with two methods: it counts one time, as in the first picture.
+    pub(super) fn count_urls(&self, files: &[usize]) -> usize {
+        let all = files.iter().map(|&at| urls(self.part(at)));
+        if !self.is_crate {
+            return all.map(|own| own.len()).sum();
+        }
+        let all: Vec<String> = all.flatten().collect();
+        let paths: BTreeSet<&str> = all
             .iter()
-            .map(|&at| urls(self.part(at)).len())
-            .sum()
+            .filter_map(|own| own.split(' ').next_back())
+            .collect();
+        paths.len()
     }
 
     /// True for an import with no call behind it: the code only names a type

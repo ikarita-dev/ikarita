@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{Role, StableName};
 
-use super::files::{Files, Use};
+use super::files::Files;
 use super::lines::Drawn;
 use crate::levels::PictureBox;
 use crate::request::numbers::count;
@@ -84,20 +84,6 @@ impl Files<'_> {
         let path = &self.part(at).code.path;
         let asked = self.work.asked.get(path);
         asked.or_else(|| self.work.models.get(path).filter(|_| self.has_models()))
-    }
-
-    /// True for a file that only names the library of the database, in an App
-    /// whose reader knows the tables of the code: `sqlx::Error`.
-    pub(super) fn asks_nothing(&self, own: &Use) -> bool {
-        let to = self.part(own.to);
-        let is_store = to.role == Role::Data && !to.is_folder_part();
-        // The reader of PHP says it for each file (`only_types`).
-        is_store
-            && self.joins
-            && self.knows_tables
-            && !self.has_models()
-            && self.tables(own.from).is_none()
-            && !self.work.open.contains(&self.part(own.from).code.path)
     }
 
     /// True for an App whose reader knows the table of each model.

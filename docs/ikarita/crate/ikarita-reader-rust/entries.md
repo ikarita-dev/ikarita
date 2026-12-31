@@ -36,7 +36,7 @@ None.
 - [module `ikarita-reader-rust::walk`](walk.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:93`](../../../../crates/reader-rust/src/entries.rs#L93)
 - [module `ikarita-reader-rust::workspaces`](workspaces.md) · approximate · path in the code · [`crates/reader-rust/src/entries.rs:87`](../../../../crates/reader-rust/src/entries.rs#L87)
 
-Indirect: 14 more parts, through the parts above.
+Indirect: 15 more parts, through the parts above.
 
 ## Used by
 

@@ -51,8 +51,6 @@ pub struct Work {
     /// The lines where a file only names a type of the database code: it asks
     /// nothing.
     pub only_types: BTreeSet<(String, Option<u32>)>,
-    /// The files with a query whose table the code does not name.
-    pub open: BTreeSet<String>,
     /// The number of the tables of each App.
     pub counts: BTreeMap<StableName, usize>,
     /// What each file asks through the ones after it (33i).
@@ -104,8 +102,6 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
             own.insert(to.clone());
         }
     }
-    let open = all.iter().flat_map(|own| &own.facts.open_queries);
-    found.open = open.map(|own| own.from.path.clone()).collect();
     let types = all.iter().flat_map(|own| &own.facts.only_types);
     found.only_types = types.map(|own| (own.path.clone(), own.line)).collect();
     // The file of a schema has the tables, and it asks none of them.

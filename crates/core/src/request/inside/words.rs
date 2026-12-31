@@ -174,8 +174,7 @@ impl Files<'_> {
         self.tables(at).is_some()
             || self.from(at).any(|own| {
                 let to = self.part(own.to);
-                let is_store = to.role == Role::Data && !to.is_folder_part();
-                to.role == Role::Outside || is_store && !self.asks_nothing(&own)
+                to.role == Role::Outside || to.role == Role::Data && !to.is_folder_part()
             })
     }
 

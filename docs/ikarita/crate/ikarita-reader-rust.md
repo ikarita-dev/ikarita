@@ -49,7 +49,7 @@ flowchart TB
 
 ## Inside
 
-This part has 27 parts inside, 1 related part outside and 100 relations.
+This part has 28 parts inside, 1 related part outside and 101 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -79,7 +79,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 5
 
 - [module `ikarita-reader-rust::dependencies`](ikarita-reader-rust/dependencies.md) · The Cargo dependencies (04c, "Cargo dependencies"): a normal dependency with a `path` that is the folder of a crate B gives one exact fact from A to B, with the lowest line of a key of B in a table of normal dependencies of the `Cargo.toml` of A. · uses 2, used by 3
-- [module `ikarita-reader-rust::packages`](ikarita-reader-rust/packages.md) · The packages of the catalog that the crates declare and that their code uses, and the environment variables that the code reads (21a): the facts that the core joins with the catalog. · uses 4, used by 2
+- [module `ikarita-reader-rust::packages`](ikarita-reader-rust/packages.md) · The packages of the catalog that the crates declare and that their code uses, and the environment variables that the code reads (21a): the facts that the core joins with the catalog. · uses 5, used by 2
 - [module `ikarita-reader-rust::parts`](ikarita-reader-rust/parts.md) · The parts of one crate (04a, "Crates"; 04b): the crate part, its module parts, and the files that no part of it owns. · uses 10, used by 4
 
 ### Row 6
@@ -103,8 +103,9 @@ The rows are the rows of the interactive page. A part is above the parts that it
 - [module `ikarita-reader-rust::kinds`](ikarita-reader-rust/kinds.md) · The kinds of the parts of the Rust reader (02a, D204): the role and the word of each. · uses 1, used by 2
 - [module `ikarita-reader-rust::manifest`](ikarita-reader-rust/manifest.md) · The place of the Cargo description of a crate (04b, "Descriptions"): the line of the key `description` in `[package]`, or in `[workspace.package]` of the root `Cargo.toml` when the crate takes it from its workspace. · uses 1, used by 2
 - [module `ikarita-reader-rust::module_ids`](ikarita-reader-rust/module_ids.md) · The module paths of one crate, each with one number: a path is its parent and one name, so a deeper path costs one step, not the length of the path. · uses 0, used by 6
-- [module `ikarita-reader-rust::resolve`](ikarita-reader-rust/resolve.md) · The file of a `mod x;` item (04b, "The module tree"): the module folder of a file, the inline modules around the item, `#[path]`, and `x.rs` before `x/mod.rs`. · uses 0, used by 4
+- [module `ikarita-reader-rust::only_types`](ikarita-reader-rust/only_types.md) · The paths of a database library that ask it (33i). · uses 0, used by 1
 
 ### Row 9
 
+- [module `ikarita-reader-rust::resolve`](ikarita-reader-rust/resolve.md) · The file of a `mod x;` item (04b, "The module tree"): the module folder of a file, the inline modules around the item, `#[path]`, and `x.rs` before `x/mod.rs`. · uses 0, used by 4
 - [module `ikarita-reader-rust::stack`](ikarita-reader-rust/stack.md) · The size of the stack on which the Rust reader parses and walks the Rust files (04b, "A file that the reader does not parse"). · uses 0, used by 1

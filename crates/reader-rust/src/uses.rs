@@ -141,7 +141,13 @@ impl ModuleFacts<'_, '_> {
         for (path, in_use) in paths {
             let Some(to) = self.lookup.resolve(self.at, path, in_use, table) else {
                 let krate = (self.at.krate, self.krate);
-                self.extra.path(self.from, krate, path, file);
+                let first = path.segments.first().filter(|_| !in_use);
+                let alias = first.and_then(|first| {
+                    let mut uses = code.uses.iter();
+                    uses.find(|used| used.alias.as_ref() == Some(first))
+                });
+                let alias = alias.map(|used| &used.path);
+                self.extra.path(self.from, krate, (path, alias), file);
                 continue;
             };
             if to == self.from {

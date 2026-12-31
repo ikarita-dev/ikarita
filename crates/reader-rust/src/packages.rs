@@ -2,7 +2,7 @@
 //! code uses, and the environment variables that the code reads (21a):
 //! the facts that the core joins with the catalog.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::repo_path::folder_of;
 use ikarita_model::{
@@ -13,6 +13,7 @@ use ikarita_model::{
 use crate::code::{CodePath, ScopeCode, Start};
 use crate::crates::{CatalogDependency, Crate};
 use crate::dependencies::key_lines;
+use crate::only_types::asks;
 
 /// The entry of a database library with no feature of an engine.
 pub(crate) const NO_ENGINE: &str = "database packages that do not name their engine";
@@ -26,6 +27,9 @@ pub(crate) const ENV_DYNAMIC: &str = "environment variables with a name that is 
 pub(crate) struct Extra {
     /// (from, crate, dependency, file) to the lowest line.
     used: BTreeMap<(StableName, usize, usize, String), u32>,
+    /// The ones that ask the service, and do not only name a type of the
+    /// library (33i).
+    asked: BTreeSet<(StableName, usize, usize, String)>,
     /// (from, name, file) to the lowest line.
     variables: BTreeMap<(StableName, String, String), u32>,
     /// The first line of a name that is not a fixed text, by file.
@@ -43,15 +47,17 @@ pub(crate) struct Extra {
 
 impl Extra {
     /// A `use` path or a path whose first name is the extern name of a
-    /// dependency of the catalog.
+    /// dependency of the catalog. `alias` is the path of the `use` that gives
+    /// the first name of `path`, with the one library it is from.
     pub(crate) fn path(
         &mut self,
         from: &StableName,
         krate: (usize, &Crate),
-        path: &CodePath,
+        (path, alias): (&CodePath, Option<&CodePath>),
         file: &str,
     ) {
-        let Some(first) = path.segments.first() else {
+        let whole = alias.unwrap_or(path);
+        let Some(first) = whole.segments.first() else {
             return;
         };
         if let Some(at) = krate
@@ -61,8 +67,19 @@ impl Extra {
             .position(|dep| dep.extern_name == *first)
         {
             let key = (from.clone(), krate.0, at, file.to_owned());
-            let line = self.used.entry(key).or_insert(path.line);
-            *line = (*line).min(path.line);
+            let package = krate.1.catalog[at].package.as_str();
+            let mut all = krate.1.catalog.iter();
+            let is_async = all.any(|dep| dep.package == "diesel-async");
+            let rest = alias.map_or(&[][..], |_| &path.segments[1..]);
+            let names = [&whole.segments[1..], rest].concat();
+            if asks(package, &names, is_async) {
+                self.asked.insert(key.clone());
+            }
+            // The line of the `use` is the one of the relation.
+            if alias.is_none() {
+                let line = self.used.entry(key).or_insert(path.line);
+                *line = (*line).min(path.line);
+            }
         }
     }
 
@@ -190,6 +207,15 @@ impl Extra {
             })
             .collect();
         (facts, entries)
+    }
+
+    /// The places that only name a type of a library.
+    pub(crate) fn only_types(&self) -> Vec<Place> {
+        let used = self.used.iter();
+        let types = used.filter(|(key, _)| !self.asked.contains(*key));
+        types
+            .map(|(key, line)| Place::line(&key.3, *line))
+            .collect()
     }
 
     /// The facts and the entries.
