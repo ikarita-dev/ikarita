@@ -4,7 +4,7 @@ title: "ikarita v0 spec — the interactive page: the map of a level"
 description: "Specifies how the page draws one level from its places: the SVG structure, the box of a part line by line, the shape of each role, the box of the open part and the frame, the outside box, the line and its arrow head, the pointer and the click, and the fit, the size and the move of the picture."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-29T09:45:00+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T11:57:49+09:00" }
 ---
 
 This file specifies how the interactive page draws one level. The page
@@ -447,7 +447,8 @@ width changes, as it does for a new window. The zoom does not change
 to the left of the card. When the card closes, the picture is centred
 in the full width again, at the same zoom. The card that shows another
 part on the same level does not change the free width, so it does not
-fit. (D326 first fitted the level in the free width; at 1440 × 900 the
+fit. A new part can make the note one line higher or lower, so the page first
+counts the new size of the stage, and then shows the box. (D326 first fitted the level in the free width; at 1440 × 900 the
 zoom went from 84 % to 60 %, and the text of the boxes was too small to
 read.)
 

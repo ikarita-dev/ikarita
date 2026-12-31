@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+- On `feat/inside-cakephp`: an open folder of a CakePHP app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1175). The owner uses CakePHP at work, so it comes before Rust. Nothing is published.
+- A click that gave the note a second line could leave the chosen box a little under its card ([12b](/spec/12b-page-map.md)). A test found it, and it is repaired. The style and the script of the page have now 6 bytes free, and not 23.
+- Seven services of old page tests still ran a day later. A run that is killed now leaves none.
 - The release `0.1.0-alpha.62` is published at 02:34 (run 52798774096, the tag on a43bcf7fb): a click on a box in Impact opens its card again (D1172), and the helpers stand in two columns when the picture gets larger (D1173, D1174, [33c](/spec/33c-request-map-rust.md)). The CI of `development` (run 52765667258) was green after five new tries, because GitHub had no Mac, and the one of `main` (run 52787736525) after one new try. One gap is written down in the [initiatives](/initiatives.md): the card of `other files` in Impact can have only a name.
 - New work is stopped again: the owner evaluates the work. `docs/map-mockup` (I49) and `docs/flask-plan` (I50) wait for him.
 

@@ -3,7 +3,7 @@ type: Handoff
 title: "Handoff — the state of 2026-12-31"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T02:36:01+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T11:57:49+09:00" }
 ---
 
 # Handoff — the state of 2026-12-31
@@ -44,10 +44,10 @@ and the newest entries of the [log](/log.md).
   `0.1.0-alpha.62` has one more: the two columns of helpers (D1173), which he accepted from the pictures. The other two changes of
   `0.1.0-alpha.62` are decided by the lead, and the owner has not confirmed them: the repair of Impact (D1172) and the start on a
   phone (D1174).
-- **On hold with the other features:** the inside of a folder for the other stacks, in this order: Laravel, Rust, Go, Python, CakePHP,
-  plain TypeScript.
+- **On hold with the other features:** the inside of a folder for the other stacks, in this order: Rust, Go, Laravel, Python,
+  plain TypeScript. CakePHP has it since `0.1.0-alpha.63` (D1175).
 - **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 23 free, a shared map 1 823, the page of the local server 7 081. The files
+  to a file with the button `Share` has 6 free. The files
   of the phone have 3 bytes free of 12 000. Make space
   first, with shorter code and never with a removed function.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map

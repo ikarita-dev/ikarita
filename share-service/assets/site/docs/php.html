@@ -157,6 +157,7 @@
 <h3 id="picture"><a href="#picture">The first picture</a></h3>
 <ul class="g-list">
 <li>The first picture of a Laravel or a CakePHP app <a href="/docs/frameworks#request">follows a request</a>: the routes, the code that answers, the pages, and below them the data and the files for the browser. A large folder of plugins with their own routes has an arrow <code>request</code> of its own; a small one can be a box at the side.</li>
+<li>In a CakePHP app, an open folder <a href="/docs/boxes-and-lines">tells its part of the way</a>: who asks it, each file with its URLs and what it does, for example <code>/carts/detail/* +24 · reads 4 tables</code>, and at the right only the files that it uses. A Laravel or a Symfony app does not have this yet.</li>
 <li>A Laravel, Symfony or CakePHP app, another PHP program with a <code>composer.json</code>, a Composer package and a plain PHP website are apps with their own box. ikarita runs no PHP code and needs no <code>php</code> and no <code>composer</code>.</li>
 <li>The app is one box: the JavaScript that it builds, for example <code>resources/js</code> or <code>assets/</code>, is inside. A program or a website with its own <code>package.json</code> in the folder of the app is a part of its own.</li>
 <li>The files are those that Composer loads. The known folders have their own words, for example <code>Laravel controllers</code>, <code>Doctrine entities</code> and <code>CakePHP tables</code>. Migrations, tests and <code>vendor/</code> are no parts: a quiet box says why. In a Laravel or a CakePHP app, each folder of templates and the folder of the settings are parts.</li>
@@ -195,6 +196,7 @@
 <ul class="g-list">
 <li>The routes that a package adds (<code>Auth::routes()</code>, API Platform, a Symfony bundle) and the routes of another framework, for example Slim. The first page of the map names each place that it found.</li>
 <li>In CakePHP, an action that comes from a base class or a trait, and the routes that a function of the project adds. The first page of the map names each controller that no route reaches.</li>
+<li>The route file of a CakePHP plugin as a box of its own: when you open the plugin, the arrow <code>request</code> goes to its frame. A repository that has only plugins shows a simpler picture of an open folder.</li>
 <li>A schedule whose time or command the code makes when it runs, and the schedules of CakePHP.</li>
 <li>The content of a Blade, Twig or CakePHP template.</li>
 <li>A class that a service container, a facade, a hook or a name in a string gives, so the hooks of WordPress and Drupal and the XML configuration of Magento give no line.</li>
