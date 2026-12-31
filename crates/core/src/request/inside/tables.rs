@@ -151,6 +151,14 @@ impl Files<'_> {
             own.collect::<Vec<_>>()
         });
         let mut found: Vec<(usize, usize)> = direct.collect();
+        if found.is_empty() && self.is_go() {
+            // One file of a Go package opens the database for all of them.
+            let package = self.index.chains[at].iter().rev().nth(1);
+            let files = package.map_or(&[][..], |&own| &self.index.children[own]);
+            let files = files.iter().filter(|&&at| self.has_code(at));
+            let all = files.flat_map(|&at| own(at).map(|own| (own.to, own.number)));
+            found = all.collect();
+        }
         if found.is_empty() {
             found = near.collect();
         }

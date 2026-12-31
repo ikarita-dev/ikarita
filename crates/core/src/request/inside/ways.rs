@@ -122,6 +122,9 @@ impl Files<'_> {
             let places = places.filter(|own| !self.is_go() || own.len() > 1);
             let places = places.map_or(answers.len(), BTreeSet::len);
             let files = count(places, "file", "files");
+            if let Some(only) = urls.first().filter(|_| self.is_go() && urls.len() == 1) {
+                return (*only).clone();
+            }
             format!("{} in {files}", count(urls.len(), "URL", "URLs"))
         })
     }
