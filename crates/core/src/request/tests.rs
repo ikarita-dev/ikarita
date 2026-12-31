@@ -12,6 +12,7 @@ use super::Look;
 
 mod alone;
 mod beside;
+mod cake;
 mod changed;
 mod full;
 mod inside;

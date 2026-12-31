@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T16:43:53+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T11:43:47+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -12,9 +12,9 @@ it opened a picture that said almost nothing: large boxes, `lib/` as one closed
 box, the database as a name, and lines with no word. This picture now answers
 the same questions as the first one, for one folder.
 
-**The stacks with this picture: Next.js and Rails** (an app and an engine). Each
-other stack keeps the picture that it had, until the order of work below reaches
-it.
+**The stacks with this picture: Next.js, Rails** (an app and an engine) **and
+CakePHP**. Each other stack keeps the picture that it had, until the order of
+work below reaches it.
 
 # What the reader sees
 
@@ -69,6 +69,44 @@ The rules are the same. These facts are different:
 
 All kinds of folders of a Rails app have this picture: controllers, models,
 jobs, mailers, helpers, templates, `config/`, `lib/`, and the browser code.
+
+# CakePHP
+
+The rules are the ones of Next.js and Rails. These facts are different (D1175):
+
+- `config/routes.php` has its own box at the left, with `76 URLs`, the arrow
+  `request` and the line `runs`. When `config/` itself is open, the arrow goes to
+  the row `routes.php`. The class of a plugin with routes says `has routes`, and
+  has the arrow too: no reader says how many.
+- A row says the shortest path that the map knows completely, and what the file
+  asks: `/carts/detail/* +24 · reads 4 tables`. The map knows what the code of
+  CakePHP reads and writes (33a), so the database says `read`, `written` or
+  `read and written`.
+- The class of a table says `table carts`, also when the map knows what its code
+  asks: `table carts · reads 12 tables`. When no code asks it for this folder,
+  the database shows only its name. All classes of one folder have one line to
+  the database.
+- Each folder of templates is a part, so a controller has a line `shows` to its
+  own folder.
+
+A CakePHP app has large folders, and many of them ask each other. So a line and
+a word are there only when they say something new:
+
+- **One word is enough for the lines that run together** to one box, and to one
+  database. The line of the folder itself has it first.
+- **A row with a line to the database or to a service says it**, for example
+  `/cron · asks the database`, and the line has no word. A row that does not say
+  it has no line of its own: the line starts at the folder.
+- **The few lines against the flow are one line.** When 12 files of a closed box
+  use the folder, and three files of the folder use the box, the three have one
+  line, from the folder. The card has each of them.
+- More than four rows with a line to one database have one line, from the folder.
+- A row shows only the words that have room beside its name.
+
+These rules are for each stack after Rails. Next.js and Rails keep their
+pictures.
+
+A folder of templates whose number the map does not know says no number.
 
 # A full folder
 
@@ -200,9 +238,14 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 
 # What the first version does not do yet
 
-- The other stacks: Laravel, Rust, Go, Python (Django, FastAPI), CakePHP and
-  plain TypeScript, in this order. Sinatra and other Ruby programs keep the old
+- The other stacks: Rust, Go, Laravel, Python (Django, FastAPI) and plain
+  TypeScript, in this order. Sinatra and other Ruby programs keep the old
   picture too.
+- The file of the routes of a CakePHP plugin (`plugins/Admin/config/routes.php`)
+  is no part of the map, so the arrow `request` goes to the frame of the plugin.
+  A repository that has only plugins keeps the old picture.
+- In a folder with many files that ask each other, some lines still cross, for
+  example between the services of a large app.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
@@ -213,4 +256,10 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   box.
 - The browser: the list of the tables on the card, `Follow` on the open folder,
   and `Follow` with a step that is not in it.
-- The examples of a Next.js app and of a Rails app have the new places.
+- The core for CakePHP: the way in, the words of a row with a line to the
+  database, one line for the tables, the lines against the flow, and the class of
+  a plugin.
+- The browser for CakePHP: the folder of the controllers in the three views,
+  `Follow`, the tables on the card, and the arrow `request`.
+- The examples of a Next.js app, of a Rails app and of the CakePHP apps have the
+  new places.
