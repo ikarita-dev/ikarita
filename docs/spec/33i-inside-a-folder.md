@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T11:43:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T13:02:45+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -86,6 +86,18 @@ The rules are the ones of Next.js and Rails. These facts are different (D1175):
   asks: `table carts · reads 12 tables`. When no code asks it for this folder,
   the database shows only its name. All classes of one folder have one line to
   the database.
+- **A file asks the database only when its code opens a table or asks one**
+  (D1176): a class of a table, `TableRegistry`, `getTableLocator`, `fetchTable`,
+  `ConnectionManager`, or a call of a query such as `find` or `saveOrFail`. An
+  entity, a rule or a behavior that only names a type of the ORM has no word and
+  no line. Its card has the relation.
+- **The folder with the tables is first and open** (D1176). A folder beside it
+  whose files say nothing is one closed row: `Entity/ · 26 files`. When there is
+  little room, the open folder has fewer rows, and the ones that say the most.
+- **A class that other table classes extend is no table** (D1176), when it writes
+  no name of a table and no other code asks it: `BaseTable` has no table `base`.
+- **Each picture of an App has the same number of tables**, or says `n of m`. A
+  table of a package that the code asks counts in it, with no class in the code.
 - Each folder of templates is a part, so a controller has a line `shows` to its
   own folder.
 

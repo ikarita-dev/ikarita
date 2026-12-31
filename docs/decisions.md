@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T11:43:47+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T13:02:45+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -1004,6 +1004,7 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1173 | 2026-12-30 | **The helpers stand in two columns when this makes the picture at least one tenth larger** ([33c](/spec/33c-request-map-rust.md)). The first picture of a Rust, a Go or a Python app had one long column of helpers and much free width beside it, so each box was small. The order is by row, the most used first. In 20 public apps, 4 get two columns, and their first picture goes from 82 to 107 %, 69 to 86 %, 60 to 78 % and 58 to 67 %; two more would gain less than one tenth and stay as they are. The boxes of now decide it, so that a helper does not change its place between Structure and Change. Not covered: the picture inside a folder, and PHP, Ruby and TypeScript, which have another layout. Asked for by the owner and accepted by him from the pictures on 2026-12-30. |
 | D1174 | 2026-12-30 | **On a phone, a wide first box starts at its left side** ([12h](/spec/12h-page-narrow.md)). With two columns of helpers (D1173), the first box takes most of the screen. The start then moved to its right end, and neither its name nor the helpers at the left showed. The cost: in one app the box beside it now starts 3 px outside the screen. The rule is for a first box of more than 60 % of the width; none of the four measured maps with one column changes. Decided by the lead from the pictures; the owner has not confirmed it. |
 | D1175 | 2026-12-31 | **An open folder of a CakePHP app tells its part of the way, with one line and one word for the lines that run together** ([33i](/spec/33i-inside-a-folder.md)). Before, it had large boxes, a database with no tables and lines with no word. The rules for joined lines are for each stack after Rails; Next.js and Rails keep their pictures. The cost: the page gets larger, because each folder has now its files, what they do and what they use. In three public apps: 10 %, 20 % and 36 %, the last one with 820 folders (6.9 to 9.4 million bytes; its first picture is ready in 87 ms and not in 76 ms). No limit goes up. The owner uses CakePHP at work, so it comes before Rust. Proposed by the lead; the owner has not confirmed it. |
+| D1176 | 2026-12-31 | **A type that is only named asks nothing** ([33i](/spec/33i-inside-a-folder.md)). In `Model/` of a CakePHP app, each entity said `asks the database` and had a line, but its code only extends a class of the ORM. A file has the word and the line only when its code opens a table or asks one; the card keeps the relation. The folder with the tables is first and open, and a folder whose files say nothing is one row. A parent of table classes with no name of a table is no table, and each picture has the same number of tables. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 
