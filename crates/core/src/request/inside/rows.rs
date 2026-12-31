@@ -42,6 +42,11 @@ impl Files<'_> {
         });
         let own: BTreeSet<usize> = all.iter().copied().collect();
         let mut order: Vec<usize> = Vec::new();
+        // The files with a URL first: in a crate, any file can be one.
+        if self.is_crate {
+            let files = all.iter().copied().filter(|&at| !self.is_folder(at));
+            order.extend(files.filter(|&at| !urls(self.part(at)).is_empty()));
+        }
         for start in all {
             let mut next = vec![start];
             while let Some(at) = next.pop() {
@@ -65,7 +70,7 @@ impl Files<'_> {
 
     /// How many files of a folder ask the data or a service, in an App with
     /// short words.
-    fn asking(&self, at: usize) -> usize {
+    pub(super) fn asking(&self, at: usize) -> usize {
         if !self.joins || !self.is_folder(at) {
             return 0;
         }

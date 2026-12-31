@@ -152,12 +152,21 @@ impl<'a> Files<'a> {
         let (from, to) = self.levels.ends[number]?;
         let relation = &self.index.map.relations[number];
         // The card has it: a type that is only named asks nothing.
-        (!self.work.is_type(relation)).then_some(Use {
+        let says = !self.work.is_type(relation) && !self.is_declared(relation, to);
+        says.then_some(Use {
             number,
             relation,
             from,
             to,
         })
+    }
+
+    /// True for a service that only `Cargo.toml` names for a crate: the own
+    /// file of the crate asks nothing.
+    fn is_declared(&self, own: &Relation, to: usize) -> bool {
+        let is_service = || matches!(self.part(to).role, Role::Data | Role::Outside);
+        let mut found = own.found.iter();
+        self.is_crate && is_service() && found.all(|own| own.place.path.ends_with("Cargo.toml"))
     }
 
     /// The relations from these files.

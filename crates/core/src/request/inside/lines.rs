@@ -224,6 +224,9 @@ impl Files<'_> {
             is_busy && (self.index.is_folder(at) || self.part(at).role == Role::Inside)
                 || self.joins
         };
+        if self.joins {
+            self.one_verb(found);
+        }
         let mut said: BTreeSet<(StableName, Option<usize>, String)> = BTreeSet::new();
         let mut plain = 0;
         // The lines of a full picture whose word another line says.

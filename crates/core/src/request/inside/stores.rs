@@ -36,6 +36,30 @@ impl Asked {
 }
 
 impl Files<'_> {
+    /// The lines of the boxes outside to one database run together: they have
+    /// the word of all of them, `reads and writes` and not `reads` beside it.
+    pub(super) fn one_verb(&self, found: &mut Lines) {
+        let mut words: BTreeMap<StableName, BTreeSet<String>> = BTreeMap::new();
+        let is_beside = |pair: &(StableName, StableName)| {
+            let to = self.node(&pair.1).filter(|&at| !self.index.is_folder(at));
+            !self.is_own(&pair.0) && to.is_some_and(|at| self.part(at).role == Role::Data)
+        };
+        for (pair, line) in found.pairs.iter().filter(|(pair, _)| is_beside(pair)) {
+            let word = line.look.word.clone();
+            words.entry(pair.1.clone()).or_default().extend(word);
+        }
+        for (pair, line) in &mut found.pairs {
+            let all = words.get(&pair.1).filter(|_| is_beside(pair));
+            let Some(all) = all.filter(|all| all.len() > 1) else {
+                continue;
+            };
+            // One of them does not say which tables: neither does the word.
+            let is_known = !all.contains("asks");
+            let word = if is_known { "reads and writes" } else { "asks" };
+            line.look.word = line.look.word.take().map(|_| word.to_owned());
+        }
+    }
+
     /// The box that asks for a file: its row, else the frame around it.
     fn asker(&self, at: usize, drawn: &Drawn) -> (StableName, bool) {
         let open = || (self.part(self.open).name.clone(), false);
