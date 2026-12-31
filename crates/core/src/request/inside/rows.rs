@@ -20,6 +20,8 @@ pub(in crate::request) const MOST: usize = 12;
 const HEAD: usize = 2;
 /// The most rows of one folder in it.
 const MOST_BELOW: usize = 6;
+/// The fewest rows of a folder in it, in an App of Python.
+const LEAST_BELOW: usize = 3;
 
 impl Files<'_> {
     /// The parts directly in a part, in the order of the flow: a file with a
@@ -45,8 +47,7 @@ impl Files<'_> {
         let mut order: Vec<usize> = Vec::new();
         // The files with a URL first: in a crate, any file can be one.
         if self.is_crate {
-            let files = all.iter().copied().filter(|&at| !self.is_folder(at));
-            order.extend(files.filter(|&at| !urls(self.part(at)).is_empty()));
+            order.extend(self.with_routes(&all));
         }
         for start in all {
             let mut next = vec![start];
@@ -129,7 +130,9 @@ impl Files<'_> {
                 if (self.is_crate || self.asking(at) > 0) && Some(at) == first {
                     rows = rows.min(room.saturating_sub(head));
                 }
-                let fits = rows > 0 && rows + head <= room;
+                // One file of thirty says nothing of the folder.
+                let is_few = self.is_python() && rows < LEAST_BELOW.min(inside);
+                let fits = rows > 0 && !is_few && rows + head <= room;
                 if self.is_folder(at) && fits && !self.says_nothing(at, &all) {
                     room -= rows + head;
                     return self.frame(at, self.inside(at), rows);

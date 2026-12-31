@@ -42,6 +42,7 @@ Indirect: 5 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::request::answers`](answers.md) · approximate · `use` line · [`crates/reader-python/src/request/answers.rs:7`](../../../../../crates/reader-python/src/request/answers.rs#L7)
+- [module `ikarita-reader-python::request::names`](names.md) · approximate · `use` line · [`crates/reader-python/src/request/names.rs:9`](../../../../../crates/reader-python/src/request/names.rs#L9)
 - [module `ikarita-reader-python::request::reach`](reach.md) · approximate · `use` line · [`crates/reader-python/src/request/reach.rs:11`](../../../../../crates/reader-python/src/request/reach.rs#L11)
 - [module `ikarita-reader-python::request::schema`](schema.md) · approximate · `use` line · [`crates/reader-python/src/request/schema.rs:10`](../../../../../crates/reader-python/src/request/schema.rs#L10)
 
@@ -53,6 +54,7 @@ flowchart TB
   crate__ikarita_reader_python__request__answers["module answers"]
   crate__ikarita_reader_python__request__code["module code"]
   crate__ikarita_reader_python__request__django["module django"]:::this
+  crate__ikarita_reader_python__request__names["module names"]
   crate__ikarita_reader_python__request__orm["module orm"]
   crate__ikarita_reader_python__request__outline["module outline"]
   crate__ikarita_reader_python__request__reach["module reach"]
@@ -63,6 +65,7 @@ flowchart TB
   crate__ikarita_reader_python__request__django -.-> crate__ikarita_reader_python__request__orm
   crate__ikarita_reader_python__request__django -.-> crate__ikarita_reader_python__request__outline
   crate__ikarita_reader_python__request__django -.-> crate__ikarita_reader_python__request__schema
+  crate__ikarita_reader_python__request__names -.-> crate__ikarita_reader_python__request__django
   crate__ikarita_reader_python__request__reach -.-> crate__ikarita_reader_python__request__django
   crate__ikarita_reader_python__request__schema -.-> crate__ikarita_reader_python__request__django
   classDef this stroke-width:3px

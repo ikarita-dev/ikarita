@@ -89,7 +89,7 @@ impl Files<'_> {
     /// True for an App whose reader knows the table of each model.
     pub(super) fn has_models(&self) -> bool {
         let app = self.part(self.app).name.as_str();
-        app.starts_with("ruby-") || app.starts_with("php-")
+        app.starts_with("ruby-") || app.starts_with("php-") || self.is_python()
     }
 
     /// True for the class of a model: it stands for its tables.
@@ -134,6 +134,13 @@ impl Files<'_> {
         is_only.then_some((to, number))
     }
 
+    /// True for a file that asks a table of a model.
+    fn asks_models(&self, at: usize) -> bool {
+        let mut models = self.work.models.values();
+        self.tables(at)
+            .is_some_and(|own| models.any(|all| all.keys().any(|name| own.contains_key(name))))
+    }
+
     /// The store that has the tables of a file: the only database that the
     /// file or a file that it uses names, with the relation that says it.
     pub(super) fn store(&self, at: usize) -> Option<(usize, usize)> {
@@ -142,7 +149,9 @@ impl Files<'_> {
         }
         let is_store = |to: usize| {
             let part = self.part(to);
-            part.role == Role::Data && !part.is_folder_part()
+            // The tables of the code are never in a cache such as Redis.
+            let holds = !self.is_python() || crate::flow::is_sql(part);
+            part.role == Role::Data && !part.is_folder_part() && holds
         };
         let own = |at: usize| self.from(at).filter(|own| is_store(own.to));
         let direct = own(at).map(|own| (own.to, own.number));
@@ -157,6 +166,14 @@ impl Files<'_> {
             let all =
                 files.flat_map(|at| own(at).map(|own| (own.to, own.number)).collect::<Vec<_>>());
             found = all.collect();
+        }
+        if found.is_empty() && self.is_python() {
+            // The settings choose the database of the models: a file with SQL of
+            // its own beside this one does not say which one it is.
+            let only = self.sql_store();
+            if only.is_some() || self.asks_models(at) {
+                return only;
+            }
         }
         if found.is_empty() {
             found = near.collect();
@@ -182,6 +199,16 @@ impl Files<'_> {
                 let table = own.entry(name).or_default();
                 table.access = table.access.and(*access);
                 table.files.insert(at);
+            }
+        }
+        if self.is_python() {
+            // As in the first picture: the tables that the requests ask. A
+            // folder of models that none asks names its own.
+            for tables in found.values_mut() {
+                let is_asked = |table: &Table| table.access != Access::default();
+                if tables.values().any(is_asked) {
+                    tables.retain(|_, table| is_asked(table));
+                }
             }
         }
         let ends = boxes.iter().filter(|item| !drawn.contains_key(&item.part));

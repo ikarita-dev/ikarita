@@ -141,6 +141,13 @@ impl StableName {
         self.0.starts_with("go-module:")
     }
 
+    /// True for the name of an App of Python: its folders are packages with any
+    /// name, so only the ways of its requests say what they are for.
+    #[must_use]
+    pub fn is_python_app(&self) -> bool {
+        self.0.starts_with("python-app:")
+    }
+
     /// True for the name of a Go package: one part for all files of a folder.
     #[must_use]
     pub fn is_go_package(&self) -> bool {

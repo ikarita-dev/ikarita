@@ -68,7 +68,8 @@ impl Files<'_> {
         // A model that the folder uses, when the map does not know what it
         // asks for this folder: its own table. The associations of a model do
         // not say that this one asks the table of the other one.
-        for own in self.uses() {
+        // In Python, the map knows it: a form only names its model.
+        for own in self.uses().into_iter().filter(|_| !self.is_python()) {
             if !self.own.contains(&own.from) || self.own.contains(&own.to) || !self.has_models() {
                 continue;
             }

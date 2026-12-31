@@ -71,8 +71,19 @@ impl Files<'_> {
             false => asks(at),
         });
         let users = Reverse(self.used(at));
-        let kind = if files.iter().any(|&at| !urls(self.part(at)).is_empty()) {
-            return (1, usize::from(self.is_folder(at)), Reverse(0), Reverse(0));
+        // `urls.py` has the addresses that `views.py` answers.
+        let has_urls = |at: usize| {
+            !urls(self.part(at)).is_empty() || self.is_python() && self.joined_urls(at).is_some()
+        };
+        let kind = if files.iter().any(|&at| has_urls(at)) {
+            // Where the request comes in, then the files that join the routes.
+            let place = match self.is_folder(at) {
+                true => 3,
+                false if self.is_way_in(at) => 0,
+                false if self.is_python() && self.joined_urls(at).is_some() => 1,
+                false => 2,
+            };
+            return (1, place, Reverse(0), Reverse(0));
         } else if !self.is_folder(at) && self.has_unread(at) {
             return (1, 0, Reverse(0), Reverse(0));
         } else if self.is_crate && self.asking(at) > 0 {
@@ -102,7 +113,7 @@ impl Files<'_> {
     /// True for an App whose rows say which files they use when they do nothing
     /// else that the map knows.
     pub(super) fn fills_rows(&self) -> bool {
-        self.is_go() || self.joins && !self.is_crate
+        self.is_go() || self.is_python() || self.joins && !self.is_crate
     }
 
     /// `shop:send-bills`: what a person types to run a file of commands.

@@ -36,7 +36,7 @@ Indirect: 3 more parts, through the parts above.
 
 - [module `ikarita-reader-python::request::django`](django.md) · approximate · 1 relation of a part inside · [`crates/reader-python/src/request/django/models.rs:8`](../../../../../crates/reader-python/src/request/django/models.rs#L8)
 
-Indirect: 2 more parts, through the parts above.
+Indirect: 3 more parts, through the parts above.
 
 ## Neighbours
 

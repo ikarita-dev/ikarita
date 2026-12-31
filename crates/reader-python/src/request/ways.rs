@@ -87,6 +87,10 @@ pub(super) struct Way {
     pub through: BTreeSet<String>,
     /// The first app that holds it; none for a router in no app.
     pub app: Option<Object>,
+    /// Each file that includes a router, with the file that has it.
+    pub holds: BTreeSet<(String, String)>,
+    /// The files of the apps and the routers that no other one includes.
+    pub tops: BTreeSet<String>,
 }
 
 impl<'r> Ways<'_, 'r> {
@@ -109,18 +113,31 @@ impl<'r> Ways<'_, 'r> {
 
     /// The calls that hold the router of a call, or else the way in.
     fn climb<'a>(&'a self, added: &Added, way: &mut Way) -> Vec<&'a Added> {
-        let files = [&added.path, &added.to.path];
-        way.through.extend(files.map(String::clone));
+        way.through.insert(added.path.clone());
         let holds = self.included.iter().filter(|own| own.router == added.to);
         let holds: Vec<&Added> = holds.map(|own| &own.call).collect();
+        let files = holds.iter();
+        let files = files.map(|own| (own.path.clone(), added.to.path.clone()));
+        way.holds.extend(files);
+        let holders = match holds.is_empty() {
+            true => self.holders_at(added),
+            false => BTreeSet::new(),
+        };
+        // The file of the app or of the router, as the code that adds to it
+        // says it.
+        let mut own: BTreeSet<String> = holders
+            .iter()
+            .map(|file| self.code.paths[*file].to_owned())
+            .collect();
+        if own.is_empty() {
+            own.insert(added.to.path.clone());
+        }
+        way.through.extend(own.iter().cloned());
+        let adds = own.iter().map(|file| (file.clone(), added.path.clone()));
+        way.holds.extend(adds);
         if holds.is_empty() {
-            let holders = self.holders_at(added);
-            if holders.is_empty() {
-                way.files.insert(added.to.path.clone());
-            }
-            let paths = holders.iter();
-            way.files
-                .extend(paths.map(|file| self.code.paths[*file].to_owned()));
+            way.tops.extend(own.iter().cloned());
+            way.files.extend(own);
             let look = self.code.look;
             let maker = look.maker(&added.to);
             let kind = maker.and_then(|call| kind(look, &added.to.path, call));

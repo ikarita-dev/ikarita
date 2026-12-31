@@ -37,7 +37,7 @@ Indirect: 4 more parts, through the parts above.
 ## Used by
 
 - [module `ikarita-reader-python::entry_points`](../entry_points.md) · approximate · `use` line, path in the code · [`crates/reader-python/src/entry_points.rs:10`](../../../../../crates/reader-python/src/entry_points.rs#L10)
-- [module `ikarita-reader-python::request`](../request.md) · approximate · `use` line · [`crates/reader-python/src/request.rs:32`](../../../../../crates/reader-python/src/request.rs#L32)
+- [module `ikarita-reader-python::request`](../request.md) · approximate · `use` line · [`crates/reader-python/src/request.rs:33`](../../../../../crates/reader-python/src/request.rs#L33)
 - [module `ikarita-reader-python::routes::django`](django.md) · approximate · `use` line · [`crates/reader-python/src/routes/django.rs:6`](../../../../../crates/reader-python/src/routes/django.rs#L6)
 
 Indirect: 1 more part, through the parts above.

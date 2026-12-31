@@ -5,8 +5,8 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 
 use ikarita_model::{
-    FunctionLines, NotFollowed, NotLookedFor, Once, OpenQuery, Place, RouteStart, StableName,
-    StepFact, TableFact, TableMade, WayInFact, WayLimits, sql,
+    FunctionLines, ModelTable, NotFollowed, NotLookedFor, Once, OpenQuery, Place, RoutePass,
+    RouteStart, StableName, StepFact, TableFact, TableMade, WayInFact, WayLimits, sql,
 };
 
 mod answers;
@@ -14,6 +14,7 @@ mod code;
 mod depends;
 mod django;
 mod limits;
+mod names;
 mod orm;
 mod outline;
 mod programs;
@@ -66,6 +67,9 @@ pub(crate) struct RequestFacts {
     pub open_queries: Vec<OpenQuery>,
     pub tables_made: Vec<TableMade>,
     pub all_tables: Vec<String>,
+    pub model_tables: Vec<ModelTable>,
+    pub only_types: Vec<Place>,
+    pub passes: BTreeSet<RoutePass>,
     pub functions: Vec<FunctionLines>,
     pub entries: Vec<NotLookedFor>,
     pub not_followed: Vec<NotFollowed>,
@@ -74,6 +78,20 @@ pub(crate) struct RequestFacts {
 
 fn entry(text: &str, place: Place) -> NotLookedFor {
     own_entry(text, Some(place))
+}
+
+/// Adds the files that hand an address on, each one with the next.
+fn pass<'p>(
+    facts: &mut RequestFacts,
+    pairs: impl Iterator<Item = (&'p String, &'p String)>,
+    path: &str,
+) {
+    let pairs = pairs.filter(|(from, to)| from != to);
+    facts.passes.extend(pairs.map(|(from, to)| RoutePass {
+        from: from.clone(),
+        to: to.clone(),
+        path: path.to_owned(),
+    }));
 }
 
 /// The files of the repository, and how to read one.
@@ -174,6 +192,10 @@ pub(crate) fn request_facts<'r>(
                 with_routes.insert(app.clone());
                 roots.insert((app, way_in.clone()));
             }
+            let mut files: Vec<&String> = route.files.iter().collect();
+            files.push(&route.place.path);
+            let pairs = files.windows(2).map(|own| (own[0], own[1]));
+            pass(&mut facts, pairs, &route.path);
             facts.starts.push(RouteStart {
                 owner: owner.clone(),
                 label: format!("{} {}", route.method, route.path),
@@ -191,6 +213,17 @@ pub(crate) fn request_facts<'r>(
         let way_in = way.files.iter().find(|own| is_started(own));
         let way_in = way_in.or(way.files.first()).unwrap_or(&added.path);
         let way_in = way_in.clone();
+        // The code that has the app and the address in one file hands nothing on.
+        let is_one = way_in == route.place.path;
+        let tops = way.tops.iter().map(|top| (&way_in, top));
+        let last = [
+            (&added.to.path, &added.path),
+            (&added.path, &route.place.path),
+        ];
+        let pairs = way.holds.iter().map(|(from, to)| (from, to));
+        let pairs = pairs.chain(tops).chain(last);
+        let pairs = pairs.filter(|(_, to)| !is_one && **to != way_in);
+        pass(&mut facts, pairs, &route.path);
         way.through.remove(&way_in);
         with_routes.extend(app_of(&way_in));
         if let Some(object) = way.app
@@ -266,6 +299,8 @@ pub(crate) fn request_facts<'r>(
         let place = Place::line(code.paths[class.file], line);
         facts.entries.push(entry(NO_NAME, place));
     }
+    facts.model_tables = names::model_tables(&code, &orm, &base.models);
+    facts.only_types = names::only_types(&code, &facts.model_tables);
     facts.tables_made = schema::tables_made(&facts.tables, reach.schema());
     if !facts.tables.is_empty() {
         facts.all_tables = reach.schema().names();

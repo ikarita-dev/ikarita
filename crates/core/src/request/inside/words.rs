@@ -63,7 +63,9 @@ impl Files<'_> {
             }
         };
         words.extend(self.names_urls(at).or_else(|| self.has_routes(at)));
-        words.extend(self.answers_urls(at));
+        if words.is_empty() {
+            words.extend(self.answers_urls(at));
+        }
         if words.is_empty() && self.has_unread(at) {
             words.push(NOT_READ.to_owned());
         }
@@ -97,7 +99,13 @@ impl Files<'_> {
             .zip(table)
             .is_some_and(|(all, own)| all.keys().eq(own.keys()));
         words.extend(self.own_table(at).filter(|_| !is_same));
-        words.extend(asked.and_then(|own| tables::asks(own, true)));
+        // Two numbers of tables on one row have no meaning for a reader.
+        let is_many = self.is_python() && table.is_some_and(|own| own.len() > 1);
+        words.extend(
+            asked
+                .filter(|_| !is_many)
+                .and_then(|own| tables::asks(own, true)),
+        );
         match runs_in {
             Some("browser") if own.is_empty() => words.push("runs in the browser".to_owned()),
             Some("browser") => words.push("browser".to_owned()),
@@ -271,12 +279,17 @@ pub(super) fn requests(files: &Files, items: &mut [Item], inside: &mut Inside, l
         is_first &= !item.declares;
     }
     // The file of the routes in the folder comes before the code that answers.
+    let mut is_in = files.own.iter();
+    let has_way_in = is_in.any(|&at| files.is_way_in(at));
     let is_way = |item: &Item| {
         let at = files.node(&item.part).filter(|_| files.joins);
         let below = at.map(|at| files.files_of(at, item)).unwrap_or_default();
         let has = |at: usize| files.names_urls(at).or_else(|| files.has_routes(at));
-        let mut below = below.into_iter().filter(|&at| !files.is_run(at));
-        item.look == Look::Small && below.any(|at| has(at).is_some())
+        let has = |at: usize| match has_way_in {
+            true => files.is_way_in(at),
+            false => !files.is_run(at) && has(at).is_some(),
+        };
+        item.look == Look::Small && below.into_iter().any(has)
     };
     if is_first && all_items(items).into_iter().any(is_way) {
         mark(items, &is_way);

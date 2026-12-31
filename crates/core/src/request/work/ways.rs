@@ -23,6 +23,15 @@ pub struct Requests {
     pub passed: BTreeSet<String>,
 }
 
+/// Adds an address that one file hands on to another one.
+fn hand_on(found: &mut Requests, (from, to): (&String, &String), path: &str) {
+    if from != to {
+        let ways = found.by_place.entry(from.clone()).or_default();
+        let urls = ways.entry(to.clone()).or_default();
+        urls.insert(path.to_owned());
+    }
+}
+
 pub(super) fn requests(all: &[ReaderFacts]) -> Requests {
     let mut found = Requests::default();
     for facts in all.iter().map(|own| &own.facts).filter(|own| own.can_reach) {
@@ -31,19 +40,22 @@ pub(super) fn requests(all: &[ReaderFacts]) -> Requests {
             next.entry(&step.from).or_default().push(&step.to);
         }
         let mut front: Vec<&Stop> = Vec::new();
+        for own in &facts.passes {
+            hand_on(&mut found, (&own.from, &own.to), &own.path);
+            found.passed.extend([own.from.clone(), own.to.clone()]);
+        }
         for start in &facts.starts {
             let answer = start.to.as_ref().map_or(&start.place.path, |to| &to.path);
             let ways = found.ways.entry(start.way_in.clone()).or_default();
             let urls = ways.entry(answer.clone()).or_default();
             urls.insert(path_of(&start.label).to_owned());
             let place = &start.place.path;
-            for (from, to) in [(&start.way_in, place), (place, answer)] {
-                if from != to {
-                    let ways = found.by_place.entry(from.clone()).or_default();
-                    let urls = ways.entry(to.clone()).or_default();
-                    urls.insert(path_of(&start.label).to_owned());
-                }
+            let path = path_of(&start.label);
+            // The reader says which files are between the two.
+            if facts.passes.is_empty() {
+                hand_on(&mut found, (&start.way_in, place), path);
             }
+            hand_on(&mut found, (place, answer), path);
             let places = found.places.entry(start.way_in.clone()).or_default();
             places.insert(start.place.path.clone());
             found.passed.insert(start.way_in.clone());

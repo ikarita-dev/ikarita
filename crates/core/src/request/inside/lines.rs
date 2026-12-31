@@ -89,7 +89,9 @@ impl Files<'_> {
         if self.joins {
             self.start_at_folder(found);
         }
+        let asking = self.asking_rows(found);
         self.settle(found, is_busy && self.joins);
+        self.ask_as_one(asking, found);
     }
 
     fn add_lines(&self, drawn: &Drawn, found: &mut Lines, to_frames: bool) {

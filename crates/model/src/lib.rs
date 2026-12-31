@@ -77,8 +77,8 @@ pub use parse_units::ask_units;
 pub use path::is_relative_path;
 pub use pattern::{Budget, Gives, Listed, PatternFound, PatternItem, over_the_limit};
 pub use request_path::{
-    AskFact, GROUP, GapFact, GapKind, ImportUse, NotFollowed, RouteGap, RouteStart, StepFact, Stop,
-    WayInFact, WayLimits,
+    AskFact, GROUP, GapFact, GapKind, ImportUse, NotFollowed, RouteGap, RoutePass, RouteStart,
+    StepFact, Stop, WayInFact, WayLimits,
 };
 pub use route::{HOLE, route_match};
 pub use runner::{CommandRunner, ReaderError, RunError, RunOutput};

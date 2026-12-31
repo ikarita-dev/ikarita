@@ -281,9 +281,9 @@ impl<'a> Files<'a> {
 }
 
 /// True for an App with no folders with fixed names, whose readers say the
-/// ways of its requests: a crate, or a Go module.
+/// ways of its requests: a crate, a Go module, or an App of Python.
 fn has_ways(app: &Part) -> bool {
-    app.name.is_crate() || app.name.is_go_module()
+    app.name.is_crate() || app.name.is_go_module() || app.name.is_python_app()
 }
 
 /// True for a folder with this picture. A crate has it when a request passes
@@ -294,7 +294,7 @@ fn opens(index: &Index, work: &Work, app: usize, open: usize) -> bool {
         return open != app;
     }
     // A Go module with few routes keeps the picture of its packages.
-    if !has_ways(index.part(app)) || index.part(app).name.is_go_module() && open == app {
+    if !has_ways(index.part(app)) || !index.part(app).name.is_crate() && open == app {
         return false;
     }
     let mut paths = Vec::new();

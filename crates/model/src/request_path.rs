@@ -169,6 +169,16 @@ pub struct RouteStart {
     pub to: Option<Stop>,
 }
 
+/// One file that hands an address on to the next one, on the way from the way
+/// in to the file with the route (33i): `urls.py` includes `shop/urls.py`.
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct RoutePass {
+    pub from: String,
+    pub to: String,
+    /// The address, with no method.
+    pub path: String,
+}
+
 /// A file that puts addresses into an app, when a program of the repository
 /// starts this app (33k): the picture shows each one as a way in.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

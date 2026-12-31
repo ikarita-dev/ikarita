@@ -104,7 +104,7 @@ impl Files<'_> {
     /// The files that join routes, with the ones that answer them.
     fn ways(&self) -> &Ways {
         static NONE: Ways = Ways::new();
-        if self.is_go() {
+        if self.has_places() {
             &self.work.requests.by_place
         } else if self.is_crate {
             &self.work.requests.ways
@@ -116,16 +116,22 @@ impl Files<'_> {
     /// How many addresses a file joins that other files answer.
     pub(super) fn joined_urls(&self, at: usize) -> Option<String> {
         let path = self.file(at)?;
-        let answers = self.ways().get(path)?;
+        // The way in says each address that comes in there, also its own ones.
+        let whole = self.work.requests.ways.get(path);
+        let whole = whole.filter(|_| self.is_python());
+        let answers = whole.or_else(|| self.ways().get(path))?;
         answers.keys().any(|answer| answer != path).then(|| {
             let urls: BTreeSet<&String> = answers.values().flatten().collect();
             // The words of the first picture.
             let places = self.work.requests.places.get(path);
             // A Go file with routes of its own only: the files that answer.
-            let places = places.filter(|own| !self.is_go() || own.len() > 1);
+            let places = places.filter(|own| !self.has_places() || own.len() > 1);
             let places = places.map_or(answers.len(), BTreeSet::len);
             let files = count(places, "file", "files");
-            if let Some(only) = urls.first().filter(|_| self.is_go() && urls.len() == 1) {
+            if let Some(only) = urls
+                .first()
+                .filter(|_| self.has_places() && urls.len() == 1)
+            {
                 return (*only).clone();
             }
             format!("{} in {files}", count(urls.len(), "URL", "URLs"))
@@ -137,12 +143,45 @@ impl Files<'_> {
         self.part(self.app).name.is_go_module()
     }
 
-    /// True for a Go file with routes that another file runs: the request comes
+    /// True for an App of Python: a part is a file, in packages of any name.
+    pub(super) fn is_python(&self) -> bool {
+        self.part(self.app).name.is_python_app()
+    }
+
+    /// True for an App where the file that has an address is often another one
+    /// than the one that answers it: `urls.py` runs `views.py`.
+    fn has_places(&self) -> bool {
+        self.is_go() || self.is_python()
+    }
+
+    /// True for a file with routes that another file runs: the request comes
     /// in there first.
     pub(super) fn is_run(&self, at: usize) -> bool {
-        let path = self.file(at).filter(|_| self.is_go());
+        let path = self.file(at).filter(|_| self.has_places());
         let mut ways = self.ways().iter();
         path.is_some_and(|path| ways.any(|(from, own)| from != path && own.contains_key(path)))
+    }
+
+    /// True for a file of Python where a request comes in, also when it answers
+    /// each address itself.
+    pub(super) fn is_way_in(&self, at: usize) -> bool {
+        let path = self.file(at).filter(|_| self.is_python());
+        path.is_some_and(|path| self.work.requests.ways.contains_key(path))
+    }
+
+    /// The files with an address: where a request comes in, then the ones that
+    /// join the routes of other files, then the ones that answer.
+    pub(super) fn with_routes(&self, all: &[usize]) -> Vec<usize> {
+        let place = |at: usize| match self.is_python() {
+            true if self.is_way_in(at) => Some(0),
+            true if self.joined_urls(at).is_some() => Some(1),
+            _ => (!urls(self.part(at)).is_empty()).then_some(2),
+        };
+        let files = all.iter().copied().filter(|&at| !self.is_folder(at));
+        let mut found: Vec<(usize, usize)> =
+            files.filter_map(|at| Some((place(at)?, at))).collect();
+        found.sort_by_key(|own| own.0);
+        found.into_iter().map(|own| own.1).collect()
     }
 
     /// True for a file whose addresses go to two or more other files.
@@ -154,7 +193,7 @@ impl Files<'_> {
     /// `answers 7 URLs`: the code of these addresses is in this file, and
     /// another file has them.
     pub(super) fn answers_urls(&self, at: usize) -> Option<String> {
-        let path = self.file(at).filter(|_| self.is_go())?;
+        let path = self.file(at).filter(|_| self.has_places())?;
         if !urls(self.part(at)).is_empty() {
             return None;
         }

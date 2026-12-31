@@ -22,7 +22,7 @@ use crate::map::{EntryPoint, Fact, NotLookedFor, Page, Place, Span};
 use crate::package::{PackageFact, RunsFact, VariableFact, WorkerMainFact};
 use crate::parse::ParseServer;
 use crate::request_path::{
-    AskFact, GapFact, ImportUse, NotFollowed, RouteStart, StepFact, WayInFact, WayLimits,
+    AskFact, GapFact, ImportUse, NotFollowed, RoutePass, RouteStart, StepFact, WayInFact, WayLimits,
 };
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
@@ -169,6 +169,9 @@ pub struct Facts {
     pub shown: Vec<ShownFact>,
     /// The path of each request, for the addresses to check (33b).
     pub starts: Vec<RouteStart>,
+    /// The files between the way in of an address and its route, one after the
+    /// other (33i); with none, the way in hands it to the file of the route.
+    pub passes: Vec<RoutePass>,
     /// The ways in that the reader is sure of (33k); with none, the way in is
     /// the file of the most routes.
     pub ways_in: Vec<WayInFact>,

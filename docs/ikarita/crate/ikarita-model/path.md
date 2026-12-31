@@ -30,7 +30,7 @@ None.
 ## Used by
 
 - [module `ikarita-model::check`](check.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/model/src/check.rs:11`](../../../../crates/model/src/check.rs#L11)
-- [module `ikarita-model::stable_name`](stable_name.md) · approximate · path in the code · [`crates/model/src/stable_name.rs:243`](../../../../crates/model/src/stable_name.rs#L243)
+- [module `ikarita-model::stable_name`](stable_name.md) · approximate · path in the code · [`crates/model/src/stable_name.rs:250`](../../../../crates/model/src/stable_name.rs#L250)
 
 Indirect: 18 more parts, through the parts above.
 

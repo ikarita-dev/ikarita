@@ -190,6 +190,63 @@ impl Files<'_> {
         }
     }
 
+    /// The lines that show from the rows to each database.
+    pub(super) fn asking_rows(&self, found: &Lines) -> BTreeMap<StableName, Vec<StableName>> {
+        let mut rows: BTreeMap<StableName, Vec<StableName>> = BTreeMap::new();
+        let is_store = |name: &StableName| {
+            let to = self.node(name).filter(|&at| !self.index.is_folder(at));
+            to.map(|at| self.part(at))
+                .is_some_and(|to| to.role == Role::Data && !to.is_folder_part())
+        };
+        for ((from, to), line) in &found.pairs {
+            if self.joins && !line.look.quiet && self.is_own(from) && is_store(to) {
+                rows.entry(to.clone()).or_default().push(from.clone());
+            }
+        }
+        rows
+    }
+
+    /// A full picture has no line from its rows to the database: one line of
+    /// the folder says it, or the picture looks as if the folder asks nothing.
+    pub(super) fn ask_as_one(
+        &self,
+        asking: BTreeMap<StableName, Vec<StableName>>,
+        found: &mut Lines,
+    ) {
+        for (store, rows) in asking {
+            let pairs: Vec<_> = rows.into_iter().map(|row| (row, store.clone())).collect();
+            let is_quiet = |pair| found.pairs.get(pair).is_none_or(|line| line.look.quiet);
+            if !pairs.iter().all(is_quiet) {
+                continue;
+            }
+            let mut asked: BTreeMap<String, Access> = BTreeMap::new();
+            for (_, own) in self
+                .asks
+                .tables
+                .iter()
+                .filter(|(at, _)| self.own.contains(at))
+            {
+                for (name, access) in own {
+                    let table = asked.entry(name.clone()).or_default();
+                    *table = table.and(*access);
+                }
+            }
+            let word = tables::verb(&asked).unwrap_or_else(|| "asks".to_owned());
+            let look = LineLook {
+                word: Some(word),
+                quiet: false,
+            };
+            let folder = (self.index.name(self.open).clone(), store);
+            let lines = pairs.iter().map(|pair| found.pairs.remove(pair));
+            let lines: Vec<Line> = lines.flatten().collect();
+            for line in lines {
+                for number in line.behind {
+                    add(found, folder.clone(), number, look.clone());
+                }
+            }
+        }
+    }
+
     /// The content that the files outside read for the folder, and a database
     /// whose tables the map does not know.
     fn add_data(&self, drawn: &Drawn, found: &mut Lines) {
