@@ -1,12 +1,12 @@
 ---
 type: Handoff
-title: "Handoff — the state of 2026-12-31"
+title: "Handoff — the state of 2027-01-01"
 description: "The state of the work on ikarita: the published version, the last releases, the branches with work on them, what is in build, the open items and how the work is done."
 tags: [ikarita, handoff]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:19:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2027-01-01T01:44:52+09:00" }
 ---
 
-# Handoff — the state of 2026-12-31
+# Handoff — the state of 2027-01-01
 
 Read this first when the work resumes. Then read the
 [brief](/brief.md) (the four questions), the [build map](/build/map.md)
@@ -14,11 +14,12 @@ and the newest entries of the [log](/log.md).
 
 ## 1. State
 
-- **Work started again on 2026-12-31**, by the owner. His order: an open folder tells its part of the way for CakePHP, Rust, Go, Laravel
-  and Python, one release for each, Python last. Then he evaluates the work. After that come the ideas of issue 26 with their mockup
-  (I49, on `docs/map-mockup`), and then Flask (I50, the plan is on `docs/flask-plan`). Both branches wait and are not merged.
-- **Published:** `0.1.0-alpha.65` (2026-12-31 23:11, run 52971772061), tag
-  `v0.1.0-alpha.65` on `7fa3ed1b7`. Fifteen crates on crates.io, the GitHub Release with
+- **The series `0.1.0-alpha.63` to `0.1.0-alpha.67` is done.** The owner started the work again on 2026-12-31. His order: an open folder
+  tells its part of the way for CakePHP, Rust, Go, Laravel and Python, one release for each. All five are published.
+- **The next work waits for the decision of the owner:** the mockup of the ideas of issue 26 (I49, on `docs/map-mockup`), Flask (I50, the
+  plan is on `docs/flask-plan`), and a short program name. Both branches wait and are not merged. No new work starts before he decides.
+- **Published:** `0.1.0-alpha.67` (2027-01-01 01:43, run 52998511224), tag
+  `v0.1.0-alpha.67` on `81c891b59`. Fifteen crates on crates.io, the GitHub Release with
   six files (four of them archives), the view and the site on `https://ikarita.dev`.
   The new home page is live; the owner confirmed it on 2026-12-26 (D943). The new guide is live
   since `0.1.0-alpha.41`; the owner accepted it on 2026-12-27.
@@ -33,6 +34,10 @@ and the newest entries of the [log](/log.md).
 - **Not published, and it never will be:** `0.1.0-alpha.59` (eef5ae28a on `main`). Its page was under the limit (265 ms), but the
   control of the speed test failed (run 52658638701): 40 % more work showed as 8 % more time, so the measurement said nothing. The test
   now counts the work of the page and not its waits (D1169). `0.1.0-alpha.60` has all of it (D1170).
+- **Published before it:** `0.1.0-alpha.66` (2027-01-01 00:19, run 52985779079), tag on `6f813fa1c`: the inside of a folder of a
+  Laravel app, and the phone (D1186, D1188 to D1190).
+- **Published before it:** `0.1.0-alpha.65` (2026-12-31 23:11, run 52971772061), tag on `7fa3ed1b7`: the inside of a package of a
+  Go app (D1180 to D1185), and the repair of apps that got no map (D1187).
 - **Published before it:** `0.1.0-alpha.64` (2026-12-31 20:12, run 52950438508), tag on `153f70854`: the inside of a folder of a
   Rust app (D1177 to D1179).
 - **Published before it:** `0.1.0-alpha.63` (2026-12-31 16:57, run 52924239777), tag on `3266a2405`: the inside of a folder of a
@@ -51,12 +56,12 @@ and the newest entries of the [log](/log.md).
   phone (D1174).
 - **The inside of a folder for the other stacks** ([33i](/spec/33i-inside-a-folder.md)): CakePHP has it since `0.1.0-alpha.63` (D1175,
   D1176), Rust since `0.1.0-alpha.64` (D1177 to D1179), Go since `0.1.0-alpha.65` (D1180 to D1185), with the repair of apps that got no map
-  (D1187), Laravel in `0.1.0-alpha.66` (D1188 to D1190), with the phone repair (D1186), and FastAPI and Django in `0.1.0-alpha.67`
+  (D1187), Laravel since `0.1.0-alpha.66` (D1188 to D1190), with the phone repair (D1186), and FastAPI and Django since `0.1.0-alpha.67`
   (D1191, D1192). It is the last release of the order of the owner. The lead decided D1175 to D1192, and the owner has not confirmed
   them.
 - **What stays open after `0.1.0-alpha.67`:**
   - The owner evaluates the five releases, and confirms or changes D1175 to D1192.
-  - Then the mockup (I49, `docs/map-mockup`), and Flask (I50, `docs/flask-plan`). Symfony and plain TypeScript have no date.
+  - He decides the next work: the mockup (I49), Flask (I50), or a short program name. Symfony and plain TypeScript have no date.
   - Step 3b of Django: the tables of the middleware, of the templates and of the packages ([33m](/spec/33m-request-map-python-django.md)).
   - The code behind GraphQL is not followed.
   - What a command, a job or a seed writes is not in the words `read` and `written`, in each stack.
@@ -64,10 +69,10 @@ and the newest entries of the [log](/log.md).
     `saleor/graphql/order/`.
   - `Console/` of a small Laravel app is smaller with its schedules at the left, 63 % and not 89 % (D1192).
   - The smaller gaps are rows of the [initiatives](/initiatives.md) with the date 2026-12-31.
-- **Before the next change of the page:** of 224 000 bytes, the page that `open` writes
-  to a file with the button `Share` has 21 free. The files
-  of the phone have 3 bytes free of 12 000. Make space
-  first, with shorter code and never with a removed function.
+- **Before the next change of the page:** the style and the script of the page have **1 byte free** below the limit of 224 000 bytes
+  (D336): the page that `open` writes to a file with the button `Share` has 223 999. So the next feature on the page must first make
+  something smaller, with shorter code and never with a removed function. The files of the phone have a limit of their own, 12 000 bytes,
+  and are almost full too.
 - **The owner stopped new features on 2026-12-26.** On 2026-12-29 he said yes to one more: the link to the map
   in the comment of a pull request (D1121 to D1124, I42), on `feat/comment-link`. Then comes the feedback of other engineers.
 - **The first real comment in a pull request** is in the public example app `ikarita-dev/bike-workshop`
@@ -106,6 +111,11 @@ and the newest entries of the [log](/log.md).
 
 ## 2. The last releases
 
+- **`0.1.0-alpha.67`** (run 52998511224): an open folder of a FastAPI or a Django app tells its part of the way (D1191,
+  [33i](/spec/33i-inside-a-folder.md)), and the schedules stand at the left of an open folder (D1192).
+- **`0.1.0-alpha.66`** (run 52985779079): an open folder of a Laravel app tells its part of the way (D1188, D1190,
+  [33i](/spec/33i-inside-a-folder.md)), the components of Livewire answer beside the controllers (D1189), and on a phone an open folder
+  starts at its own files (D1186).
 - **`0.1.0-alpha.65`** (run 52971772061): an open package of a Go app shows its files and tells its part of the way (D1180 to D1185,
   [33i](/spec/33i-inside-a-folder.md)), and an app whose values follow each other in a circle gets its map (D1187).
 - **`0.1.0-alpha.64`** (run 52950438508): an open folder of a Rust app tells its part of the way (D1177 to D1179,

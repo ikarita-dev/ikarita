@@ -7,7 +7,7 @@ x-wayfinder-status: claimed
 x-wayfinder-blocked-by: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
 x-ikarita-milestone: "M5"
 tags: [ikarita, build, m5]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:19:29+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2027-01-01T01:44:52+09:00" }
 ---
 
 ## Question
@@ -889,6 +889,19 @@ two times, and no test was red. The CI of `development` (run 52961797781) and th
 package of a Go app shows its files (D1180 to D1185, [33i](/spec/33i-inside-a-folder.md)), and an app whose values follow each other in a
 circle gets its map (D1187, [16b](/spec/16b-tests-release.md)). The lead decided them, and the owner has not confirmed them. The release
 adds no crate.
+
+The release `0.1.0-alpha.66` is published on 2027-01-01 at 00:19 (run 52985779079, the tag on 6f813fa1c).
+The CI of `development` (run 52973529268) was green after one new try, and the one of `main` (run 52980595311) at the first try.
+An open folder of a Laravel app tells its part of the way (D1188, D1190, [33i](/spec/33i-inside-a-folder.md)), the components of Livewire answer
+beside the controllers (D1189, [33b](/spec/33b-request-map-work.md)), and on a phone an open folder starts at its own files (D1186,
+[12h](/spec/12h-page-narrow.md)). The lead decided them, and the owner has not confirmed them. After the publication, the lead checked the installer, the pages of the site, the five example maps on the computer and on the phone, and the released program on private apps.
+The checks were good. The release adds no crate.
+
+The release `0.1.0-alpha.67` is published on 2027-01-01 at 01:43 (run 52998511224, the tag on 81c891b59).
+The CI of `development` (run 52988450225) and the one of `main` (run 52993333223) were green at the first try.
+An open folder of a FastAPI or a Django app tells its part of the way (D1191, [33i](/spec/33i-inside-a-folder.md)), and the schedules stand at the
+left of an open folder in each stack after Rails (D1192). The lead decided them, and the owner has not confirmed them. After the publication, the lead checked the installer, the pages of the site, the five example maps on the computer and on the phone, and the released program on private apps.
+The checks were good. The release adds no crate. It is the last release of the series `0.1.0-alpha.63` to `0.1.0-alpha.67`.
 
 The release `0.1.0-alpha.62` is published on 2026-12-31 at 02:34 (run 52798774096, the tag on a43bcf7fb). The CI of `development`
 (run 52765667258) was green after five new tries, because GitHub had no Mac, and the one of `main` (run 52787736525) after one new try.

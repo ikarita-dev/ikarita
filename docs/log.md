@@ -1,5 +1,10 @@
 # Log
 
+## 2027-01-01
+
+- The release `0.1.0-alpha.67` is published at 01:43 (run 52998511224, the tag on 81c891b59): an open folder of a FastAPI or a Django app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1191), and the schedules stand at its left (D1192). The CI of `development` (run 52988450225) and the one of `main` (run 52993333223) were green at the first try. After the publication, the lead checked the installer, the pages of the site, the five example maps on the computer and on the phone, and the released program on private apps. The checks were good. The series `0.1.0-alpha.63` to `0.1.0-alpha.67` is done, and the next work waits for the decision of the owner.
+- The release `0.1.0-alpha.66` is published at 00:19 (run 52985779079, the tag on 6f813fa1c): an open folder of a Laravel app tells its part of the way ([33i](/spec/33i-inside-a-folder.md), D1188, D1190), the components of Livewire answer beside the controllers (D1189), and on a phone an open folder starts at its own files (D1186). The CI of `development` (run 52973529268) was green after one new try, and the one of `main` (run 52980595311) at the first try. The same checks were good.
+
 ## 2026-12-31
 
 - The release `0.1.0-alpha.65` is published at 23:11 (run 52971772061, the tag on 7fa3ed1b7), at the third try, because GitHub gave no Mac: an open package of a Go app shows its files ([33i](/spec/33i-inside-a-folder.md), D1180 to D1185), and an app whose values follow each other in a circle gets its map (D1187). The CI of `development` (run 52961797781) and the one of `main` (run 52966487704) were green at the first try.
