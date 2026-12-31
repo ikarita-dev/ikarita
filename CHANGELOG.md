@@ -3,7 +3,7 @@ type: Changelog
 title: ikarita changelog
 description: "What each version of ikarita changed for its user, the newest first, with what an update changes in your repository."
 tags: [ikarita, changelog]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T17:28:07+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T18:37:39+09:00" }
 ---
 
 # Changelog
@@ -12,6 +12,50 @@ What each version changed, the newest first. Each text is the text of its releas
 that it names can be gone since then. The limits of today are in the
 [docs](https://ikarita.dev/docs/limits). How to update is in
 [Update and remove](https://ikarita.dev/docs/update-and-remove#update).
+
+## `0.1.0-alpha.65`
+
+New since `0.1.0-alpha.64`: **in a Go app, an open package shows its files and tells its part of the way.** Before, a click on a package
+showed no file, because Go has the package and not the file as its smallest part. Next.js, Rails, CakePHP and Rust had this picture
+already.
+
+- **At the left is who asks the package.** The file with the routes is first, for example `12 URLs in 5 files`. A package that many others
+  use has one row for each of 15, and one box for the rest: `5 more packages use it`.
+- **In the middle, each file says what it does,** for example `answers 2 URLs`, `reads harvests` or `uses 8 files`.
+- **At the right are only the packages that this one uses,** in a box for each folder at the top. `83 packages used here` is the number of
+  this package, and `has 7 files` is what a closed folder has.
+- **The files that ask a database come first,** one for each database, and each database has its box. `package asks SQLite` says that
+  another file of the same package has the driver.
+- The card of a package names packages. The pages of `ikarita map` have no new part for a file.
+
+**A package that only helps the tests gives no address.** The server of a test showed as a part of the way of the app. So the first
+picture of some apps has fewer URLs than before: Gitea had 7 and has 6. In Miniflux, the folder `internal/http/server` had 12 and has 8.
+
+**The map names the Go files whose routes it does not read.** An app can make its own router type around a library, as Gitea does. Its
+addresses are still not on the map. Now the picture says `URLs are not read`, and the list of what the map did not look for has these
+files.
+
+**A file no longer loses its part because of another language.** In a repository with two languages, the reader of one language could
+leave out a folder that has code of the other one, for example `tests/` with Go packages, or a folder of a CakePHP plugin. These files
+were in no part, and a change in them marked nothing. This is repaired for all languages, so other maps than the ones of Go apps change
+too.
+
+**What it does not have yet.** The line `request` can go around the rows when the file with the routes is not the first row. In a
+package with many files that use each other, some lines cross. The lines to three databases are near each other. A folder that only
+holds packages, and a Go module with no route that the map reads, keep the picture that they had. CakePHP and Rust do not have the
+words `has 7 files` and `used here` yet. Laravel, Symfony, Django, FastAPI and plain TypeScript keep the picture that they had.
+
+**The page of a Go app is much larger,** because each package now has a picture of its files. Memos: 1.6 to 2.0 million bytes. Miniflux:
+0.5 to 1.1. Gitea: 2.2 to 5.3, which is about 630 KB when it is compressed; its first box is ready in 75 ms and not in 48 ms.
+
+The commands do not change.
+
+**When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one time. The pages of some repositories change:
+a Go app with a package that only helps the tests loses the addresses of this package, a Go app with its own router type gets the list of
+the files that are not read, and a repository with two languages can have more files in a part. We compared seven public apps: the pages
+of Miniflux, Gitea and Passbolt change, and the ones of Memos, FoodCoopShop, CakePHP Sandbox and crates.io do not. Commit
+`docs/ikarita/`, `AGENTS.md` and the CI job file together. When you use the comment, commit its job file too. Then each person of the team
+needs `0.1.0-alpha.65`. Your descriptions stay.
 
 ## `0.1.0-alpha.64`
 

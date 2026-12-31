@@ -21,6 +21,7 @@
 <li>With net/http, chi, Gin, Echo or gorilla/mux, the first picture <a href="/docs/frameworks#request">follows a request</a>.</li>
 <li>The parts are the Go modules and their packages. A module is a box with cut corners.</li>
 <li>{{NAME}} runs <code>go list</code> when the computer has <code>go</code>. With no <code>go</code>, or an old one, it reads the files alone and says so. It never builds or runs your code.</li>
+<li>When you open a package of a web app, you see its files: what each one answers, what it uses and which database it reaches. The card of the package names packages, not files.</li>
 <li>Each run reads the Go packages again. For the other languages, {{NAME}} reads only the files that changed.</li>
 </ul>
 <h3 id="routes"><a href="#routes">Routes and pages</a></h3>
@@ -50,6 +51,8 @@
 <ul class="g-list">
 <li>The way of one address, and what is different for it after a change, are not there yet.</li>
 <li>The path of a request is only for the five routers above. An app with Fiber has a box for each top folder.</li>
+<li>The routes on a router type that the app makes itself. The map names their files and says <code>URLs are not read</code>.</li>
+<li>A package that only helps the tests, for example a server for a test, gives no address.</li>
 <li>The tables do not come from ent, Bun, XORM and Squirrel.</li>
 <li>A table counts only when a <code>CREATE TABLE</code> of the repository or a model of GORM names it. Else the map says <code>approximate</code>, or shows no table.</li>
 <li>A database that only a build tag adds is not on the map.</li>

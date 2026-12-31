@@ -58,14 +58,14 @@ With Rust, `cargo install` builds ikarita in one to two minutes. It needs
 Rust 1.89 or later and a C compiler:
 
 ```sh
-cargo install ikarita --locked --version 0.1.0-alpha.64
+cargo install ikarita --locked --version 0.1.0-alpha.65
 ```
 
 With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall#installation),
 an extra tool of cargo, there is no build:
 
 ```sh
-cargo binstall ikarita@0.1.0-alpha.64
+cargo binstall ikarita@0.1.0-alpha.65
 ```
 
 ikarita needs git 2.31 or later. Go code also uses `go` when you have it. Rust,
@@ -149,19 +149,20 @@ ikarita reads Rust, Go, TypeScript, JavaScript, Ruby, PHP and Python.
 
 [All the limits](https://ikarita.dev/docs/limits), for each language.
 
-## New since `0.1.0-alpha.63`
+## New since `0.1.0-alpha.64`
 
-**In a Rust app, an open folder tells its part of the way.** At the left is who asks it, in the middle each file with its URLs and
-what it does, at the right the files and the crates that it uses, and below them the tables and the services. Before, it was a set of
-boxes with lines that had no word. Next.js, Rails and CakePHP had this picture already.
+**In a Go app, an open package shows its files and tells its part of the way.** Before, a click on a package showed no file. Now, at the
+left is who asks the package, in the middle what each file answers, and at the right what it uses, with each database that it reaches.
+Next.js, Rails, CakePHP and Rust had this picture already.
 
-**A folder that only names the error of a service no longer says that it asks this service,** also in the first picture of a Rust app.
+**A package that only helps the tests no longer gives its addresses to the app,** and the map names the files whose routes it does not
+read.
 
 [All details](https://github.com/ikarita-dev/ikarita/blob/main/CHANGELOG.md).
 
 **When you update,** `ikarita check` fails until you run `ikarita map`, or commit, one
 time. Commit `docs/ikarita/`, `AGENTS.md` and the CI job file together. Then each person
-of the team needs `0.1.0-alpha.64`. Your descriptions stay.
+of the team needs `0.1.0-alpha.65`. Your descriptions stay.
 [All about an update](https://ikarita.dev/docs/update-and-remove#update).
 
 The versions before are in
