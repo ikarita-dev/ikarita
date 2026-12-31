@@ -274,7 +274,7 @@ impl<'a> Maker<'a> {
             let caller = |pair: &&Pair| {
                 let own = boxes.iter().find(|item| item.part == pair.0)?;
                 let behind = lines[*pair].behind.iter();
-                let asks = behind.filter(|own| !own.found.iter().all(|own| is_type(own)));
+                let asks = behind.filter(|own| !own.found.iter().all(&is_type));
                 Some(asks.count()).filter(|asks| own.calls && !lines[*pair].removed && *asks > 0)
             };
             let caller = pairs
