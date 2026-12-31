@@ -4,7 +4,8 @@
 
 const { test, expect } = require('../support/test');
 const { inPage } = require('../support/checks');
-const { pages, watch, open, goTo } = require('../support/page');
+const { pages, watch, open, goTo, snapshot } = require('../support/page');
+const { openPhone, ready, rect } = require('../support/phone');
 
 const SERVER = 'go-package:internal/server';
 const box = (page, part) => page.locator(`#map .box[data-part="${part}"]`);
@@ -26,6 +27,28 @@ test('a Go package with a router type of the app says that its URLs are not read
   await open(page, pages().plots, 'open=go-package:internal/admin');
   await expect(page.locator('#map')).toContainText('Go package internal/admin · URLs are not read · 3 inside');
   await expect(box(page, '/internal/admin/routes.go')).toContainText('URLs are not read');
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, offline: false });
+  // Who asks the folder is one swipe to the left (12h, D1186).
+  test('an open package starts at the left side of its frame', async ({ page }) => {
+    const data = snapshot(pages().plots);
+    await openPhone(page, 'plots', { data, hash: `open=${SERVER}` });
+    await ready(page);
+    const frame = await rect(page, '#map .frame');
+    expect(frame.left).toBeGreaterThan(30);
+    expect(frame.left).toBeLessThan(50);
+    await expect(box(page, '/internal/server/routes.go')).toBeInViewport({ ratio: 0.5 });
+  });
+
+  test('the first picture still starts at its first box', async ({ page }) => {
+    await openPhone(page, 'plots', { data: snapshot(pages().plots) });
+    await ready(page);
+    const first = await rect(page, `#map .box.station[data-part="${SERVER}"] .shape`);
+    expect(first.left).toBeGreaterThan(0);
+    expect(first.left).toBeLessThan(20);
+  });
 });
 
 // A line can end at a box with no part, for example the packages with no row.

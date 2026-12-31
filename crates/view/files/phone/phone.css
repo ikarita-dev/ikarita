@@ -37,7 +37,7 @@ html:not(.phone-ready) .map { visibility: hidden; }
 .size .tool { width: 48px; height: 44px; margin-top: -1px; padding: 0; background: var(--raise); font-size: 14px; }
 
 /* A panel comes from below, over half of the map. */
-.card.card:not(.large, .folded) { top: 42%; left: 0; right: 0; bottom: 0; width: auto; max-width: none; border-width: 2px 0 0; }
+.card.card:not(.large, .folded) { inset: 42% 0 0; width: auto; max-width: none; border-width: 2px 0 0; }
 .card.large { border-top: 2px solid var(--text); }
 .card.card .card-body { padding: 14px 16px 28px; container: none; }
 .card-content { font-size: 14px; }
@@ -48,7 +48,7 @@ html:not(.phone-ready) .map { visibility: hidden; }
 .card.card .card-size { top: 8px; right: 60px; width: 44px; height: 44px; }
 /* The changes have no `Close`: they fold to one line beside the size. */
 .card.card .card-fold { right: 8px; }
-.card.folded.folded { top: auto; left: 8px; right: 64px; bottom: 60px; max-width: none; }
+.card.folded.folded { inset: auto 64px 60px 8px; max-width: none; }
 .card.folded .card-fold { top: 0; right: 0; }
 .card.folded .card-body { padding: 10px 50px 10px 16px; }
 .folded .card-head { min-height: 0; }
@@ -69,7 +69,7 @@ html:not(.phone-ready) .map { visibility: hidden; }
 
 /* The legend and the message of `Share`. */
 .legend { position: absolute; left: 0; bottom: 0; width: 100%; max-width: none; max-height: 70%; border-width: 2px 0 0; }
-.tip { left: 8px; right: 8px; top: 102px; }
+.tip { inset: 102px 8px auto; }
 .tip-field { min-width: 0; }
 :is(.legend, .tip) .tool { min-width: 44px; min-height: 44px; }
 

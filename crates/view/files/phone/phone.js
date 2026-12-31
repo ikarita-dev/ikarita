@@ -13,8 +13,7 @@ const WIDTH = 460;
 // The part of the next box that the start shows, and the rest of the first box.
 const NEXT = 0.6;
 const REST = 48;
-// A finger that moves less is a tap; a tap takes a target this near to it.
-const TAP = 8;
+// A tap takes a target this near to it.
 const NEAR = 22;
 const TARGETS = '.box:not(.open-folder), .more-row, .crumb';
 
@@ -43,9 +42,10 @@ function moveStart(from, top, wide, high) {
 }
 
 // The start of a picture that is too large to read on this screen: at the
-// word `request`, else at its first box, with the top of its frame. `Fit`
-// shows all of it.
-function makeStart({ camera: { view }, state }) {
+// word `request`, else at its first box, with the top of its frame. An open
+// folder starts at the left side of its frame, with the end of the arrows to
+// it: who asks it is one swipe away. `Fit` shows all of it.
+function makeStart({ camera: { view }, state, parts }) {
   let [last, whole] = [];
   on(one('#fit'), 'click', () => { whole = true; });
   return (width, height) => {
@@ -61,13 +61,14 @@ function makeStart({ camera: { view }, state }) {
     if (isKnown) return true;
     const word = one('#map .request:not(.shared) .line-word')?.getBBox();
     const first = one('#map .boxes > .box');
+    const frame = one('#map .frame')?.getBBox();
     const [x, y, size] = first ? placeOf(first) : [0, 0, 0];
     view.k = k;
-    const [left, at] = word ? [word.x - 8 / k, word.y] : [Math.max(-8 / k, x + size / 2 - width / 2 / k), y];
-    view.y = Math.max(view.start, (one('#map .frame')?.getBBox().y ?? 0) - 12 / k);
+    const [left, at] = word ? [word.x - 8 / k, word.y] : [Math.max(-8 / k, x + (size - width / k) / 2), y];
+    view.y = Math.max(view.start, (frame?.y ?? 0) - 12 / k);
     // The way in stays on the screen when the frame is high.
     if ((at - view.y) * k > height * 0.7) view.y = at - height * 0.4 / k;
-    view.x = moveStart(left, view.y, width / k, height / k);
+    view.x = frame && (parts.get(state.open)?.role ?? 'app') !== 'app' ? frame.x - REST : moveStart(left, view.y, width / k, height / k);
     return true;
   };
 }
@@ -94,15 +95,16 @@ function followFingers({ camera }, narrow) {
     // The first finger on the screen: the end of an older one was not heard, for
     // example because the window became wide under it.
     if (event.isPrimary) fingers.clear();
-    if (fingers.size === 0) [from, moved, aim] = [event, false, null];
+    if (fingers.size === 0) [from, moved, aim] = [event];
     if (event.pointerType !== 'touch') return;
     fingers.set(event.pointerId, event);
-    if (fingers.size > 1) moved = true;
+    moved ||= fingers.size > 1;
   });
   listen('pointermove', (event) => {
     if (!fingers.has(event.pointerId)) return;
     event.stopPropagation();
-    if (!moved && apart(event, from) < TAP) return;
+    // A finger that moves less than 8 px is a tap.
+    if (!moved && apart(event, from) < 8) return;
     moved = true;
     // The point between the first two fingers and their distance.
     const pair = () => {
@@ -114,7 +116,7 @@ function followFingers({ camera }, narrow) {
     const [x, y, after] = pair();
     camera.moveBy(x - oldX, y - oldY);
     const { left, top } = stage.getBoundingClientRect();
-    if (before > 0 && after > 0) camera.scaleAt(after / before, x - left, y - top);
+    if (before * after > 0) camera.scaleAt(after / before, x - left, y - top);
   });
   // After a fast move a browser can hold a gesture of its own, and the next tap
   // only stops it (Chromium on Linux). A move that it does not get has none.
@@ -175,7 +177,7 @@ function makeList({ state }, narrow) {
     const key = event.target.closest('.row')?.dataset.key;
     const before = position();
     setTimeout(() => {
-      const row = key !== undefined && one(`.row[data-key="${CSS.escape(key)}"]`);
+      const row = key && one(`.row[data-key="${CSS.escape(key)}"]`);
       if (key === '' || before !== position() || row?.matches('.selected')) show(false);
     });
   });

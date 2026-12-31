@@ -340,7 +340,7 @@ function startMap(data) {
   startShare(byId('share'), byId('tip'), () => address({ commit: null }), data.mode);
   svg.hidden = byId('size').hidden = false;
   readAddress(true);
-  globalThis.{{NAME}}Narrow?.({ camera, state, fit });
+  globalThis.{{NAME}}Narrow?.({ camera, state, fit, parts });
   requestAnimationFrame(() => setTimeout(finish));
 }
 

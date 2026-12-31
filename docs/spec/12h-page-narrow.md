@@ -4,7 +4,7 @@ title: "ikarita spec — the interactive page on a phone and in a narrow window"
 description: "Specifies the layout of the interactive page for a window under 1024 px: when it loads and which pages have it, the bar, the start of the picture, the panel that comes from below, the list of the parts, the fingers on the map, and its limits of size and its tests."
 tags: [ikarita, spec]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T22:01:56+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T19:42:23+09:00" }
 ---
 
 This file specifies the layout of the interactive page for a phone, a
@@ -71,6 +71,10 @@ layout on 2026-12-29.
   its name was outside: this is so for a first box above two columns of helpers
   ([33c](/spec/33c-request-map-rust.md)). The box beside it can then be just
   outside the screen; the arrows and the word on the line say that it is there.
+- **An open folder starts at the left side of its own frame** (D1186), with the
+  end of the arrows to it. Who asks it is one swipe to the left. The rules above
+  are for the first picture of an App and of the repository: there, the way in
+  comes first.
 - `Fit` shows the complete picture, also when its words are then too small.
 - A followed address keeps its own rule ([35a](/spec/35a-follow-one-address.md)).
 
