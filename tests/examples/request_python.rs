@@ -1,6 +1,12 @@
 //! The pictures of the folders of a Django app (33i, "Python"): the file of
 //! the routes, the views and their tables, and the schedules that start work.
 
+use std::path::Path;
+
+use ikarita::snapshot::Views;
+use ikarita_model::Reader;
+
+use super::harness::map_of;
 use super::request_rust::{head, of, pictures, rows};
 
 const CLINIC: &str = "python-folder:clinic";
@@ -15,7 +21,10 @@ fn a_request_goes_from_the_file_of_the_routes_to_the_views() {
     let request = level.request.as_ref().expect("the rows");
     let own = rows(&request.items);
     assert_eq!(own[0], "urls.py | 3 URLs in 1 file");
-    assert_eq!(own[1], "views.py | /bills/all/ +2 · reads and writes 2 tables");
+    assert_eq!(
+        own[1],
+        "views.py | /bills/all/ +2 · reads and writes 2 tables"
+    );
     // Django includes this list by its name in a text: the line is not exact.
     let into = places.lines.iter().filter(|line| line.to.as_str() == VIEWS);
     let words: Vec<_> = into.filter_map(|line| line.word.as_ref()).collect();
@@ -60,4 +69,31 @@ fn many_schedules_are_one_frame_with_one_line_to_the_folder() {
     let inside = full.request.as_ref().and_then(|own| own.inside.as_ref());
     let left = &inside.expect("the sides").left;
     assert_eq!(left.iter().map(|own| own.items.len()).max(), Some(7));
+}
+
+#[test]
+fn a_schedule_that_is_gone_has_one_line_beside_the_frame_of_the_others() {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("testdata/examples");
+    let readers = ikarita::readers::readers();
+    let readers: Vec<&dyn Reader> = readers.iter().map(AsRef::as_ref).collect();
+    let repo = folder.join("python-request-inside/repo");
+    let before = map_of(&repo, &readers).expect("a map");
+    let gone = "celery-beat:check-payments";
+    let mut now = map_of(&repo, &readers).expect("a map");
+    now.map.parts.retain(|part| part.name.as_str() != gone);
+    now.map.relations.retain(|own| own.from.as_str() != gone);
+    let views = Views::of(&now, Some(&before), &[]);
+    let mut levels = views.levels.iter();
+    let level = levels.find(|level| {
+        level
+            .open
+            .as_ref()
+            .is_some_and(|own| own.as_str() == CLINIC)
+    });
+    let lines = level.expect("the folder").lines.iter();
+    let ends: Vec<(&str, bool)> = lines
+        .filter(|line| line.from.as_str() == gone)
+        .map(|line| (line.to.as_str(), line.removed))
+        .collect();
+    assert_eq!(ends, [("python-file:clinic/bills/tasks.py", true)]);
 }

@@ -4,7 +4,7 @@ title: "ikarita spec 33m — the path of a request in Django"
 description: "The third step for Python: the path of a request in a Django app and in its REST framework, the tables of Django models, what counts as a read and as a write, each with a line of a public app; what stays a gap and its words; and the plan judged on six public apps and on the statements that Django sent in the tests of three of them."
 tags: [ikarita, spec, reader, python, page]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-30T19:39:41+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:00:22+09:00" }
 ---
 
 This file is the plan of step 3, and what the program does now. The lead accepted the plan on 2026-12-30, with D1154 to D1157. What the build changed is in "What the program does". The picture, the card and the checks
@@ -74,7 +74,7 @@ that the URL names, not from all.
 | **queries of a template**: `{% if project.have_channel_issues %}`, a tag of the app, a context processor | 192 uses | the list has it: `queries that the page itself starts` |
 | **the page of a view**: the view renders a template, and the map does not name it | seen in babybuddy and linkding, not counted | wrong today: the card of the address says `The map finds no page. It can answer with data, or go to another address.` |
 | the admin of Django, `path("admin/", …)` | not asked | the route `ANY /admin/*`, as today |
-| GraphQL: saleor has 8 URLs and 94 tables, and 6 of them are on a path | not asked | `6 of 94 tables` on the box of the database |
+| GraphQL: saleor has 8 URLs and 94 tables, and 6 of them are on a path | not asked | `6 of 94 tables` on the box of the database. In an open folder below `graphql/`, only which files use which ([33i](/spec/33i-inside-a-folder.md)) |
 | the pages of Wagtail: bakerydemo has 25 tables, and one URL of its own | not asked | the entry for the routes of a package, as today |
 | a model that the code chooses when it runs: `model_class()`, netbox | not counted | `The map cannot name the table of 1 query.`, when a `save` or a `delete` has no known row |
 

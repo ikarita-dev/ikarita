@@ -97,6 +97,33 @@ impl Files<'_> {
             }
         }
     }
+
+    /// The jobs that are gone since this map: each one has its box below the
+    /// folder in the view Change, also when the others are in one frame.
+    pub(super) fn gone_job_lines(&self, now: &Files, drawn: &Drawn, found: &mut Lines) {
+        let open = self.index.name(self.open);
+        for (at, uses) in self.jobs().into_values().flatten() {
+            let name = self.index.name(at);
+            for (number, to) in uses.into_iter().filter(|_| now.node(name).is_none()) {
+                let to = self.drawn(to, drawn).map(|own| own.0);
+                let look = LineLook {
+                    word: Some("starts".to_owned()),
+                    quiet: false,
+                };
+                let pair = (name.clone(), to.unwrap_or_else(|| open.clone()));
+                add(found, pair, number, look);
+            }
+        }
+    }
+
+    /// A job that is gone has the line to the row of its code, and no second
+    /// one to the folder that holds it.
+    pub(super) fn one_line_for_jobs(&self, lines: &Lines, cards: &mut Lines) {
+        cards.pairs.retain(|(from, _), _| {
+            let is_job = self.node(from).is_some_and(|at| self.is_job(at));
+            !is_job || !lines.pairs.keys().any(|(own, _)| own == from)
+        });
+    }
 }
 
 /// True for the frame of many jobs: it is no box of a part.

@@ -157,7 +157,9 @@ fn make(
     let (mut removed, mut old_cards) = (Lines::default(), Lines::default());
     if let Some(old) = &old {
         old.lines(&drawn, &mut removed);
+        old.gone_job_lines(&files, &drawn, &mut removed);
         old_cards = old.card_lines(&drawn, &removed);
+        old.one_line_for_jobs(&removed, &mut old_cards);
         let all = removed.pairs.keys().chain(old_cards.pairs.keys());
         old_pairs = all.cloned().collect();
     }

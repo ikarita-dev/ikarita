@@ -3,7 +3,7 @@ type: Decision Log
 title: Decisions confirmed by the owner
 description: Each decision the owner has confirmed during the design of ikarita, with the date. A decision is listed only after the owner said yes.
 tags: [ikarita, decisions]
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:25:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:00:22+09:00" }
 verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 ---
 
@@ -1019,6 +1019,8 @@ verified: { by: "human:adusingi", at: "2026-12-20T09:19:42+09:00" }
 | D1188 | 2026-12-31 | **An open folder of a Laravel app tells its part of the way** ([33i](/spec/33i-inside-a-folder.md)), with the rules of CakePHP. A person saw the files and lines with no order. The tables of a model come also from `#[Table]`, and a file that only names a model asks nothing. The cost: the page of a large app grows, in four of five public apps by 15 to 22 %, and in the fifth it is 3 % smaller. No limit goes up. Proposed by the lead; the owner has not confirmed it. |
 | D1189 | 2026-12-31 | **The folder of the Livewire components answers a request, beside the controllers** ([33b](/spec/33b-request-map-work.md)), when a route runs one or a page shows one. In a private app these classes do most of the work, and their folder had no arrow in the first picture. The line from the pages says `shows`. Proposed by the lead; the owner has not confirmed it. |
 | D1190 | 2026-12-31 | **In an open folder, a database with most of its lines from the right stands at the right end of its row, and a closed folder says `has 31 files`** ([33i](/spec/33i-inside-a-folder.md)), in each stack after Rails. We compared nine public apps: the place changes in some folders of four of them, and no picture is worse. A first rule also moved a database that stands alone; it made lines longer, so it is not used. Proposed by the lead; the owner has not confirmed it. |
+| D1191 | 2026-12-31 | **An open folder of a FastAPI or a Django app tells its part of the way** ([33i](/spec/33i-inside-a-folder.md)), in one release. A person saw files and lines with no order. The head of a folder counts its own URLs, and the row of `urls.py` has the full number. The cost: the page grows by 2 to 19 % in 13 public apps. No limit goes up. Proposed by the lead; the owner has not confirmed it. |
+| D1192 | 2026-12-31 | **A schedule stands at the left of an open folder, below the request, and more than three of one kind are one frame** ([33i](/spec/33i-inside-a-folder.md)), in each stack after Rails. It starts work in the folder, so it is who asks. In saleor, 11 schedules one below the other made the picture 43 % of its size; now it is 85 %. In Laravel.io and Monica the large folders are larger too, and the small folder `Console/` is smaller, 63 % and not 89 %. Proposed by the lead; the owner has not confirmed it. |
 
 # Notes
 

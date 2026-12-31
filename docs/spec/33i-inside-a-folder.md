@@ -4,7 +4,7 @@ title: "ikarita spec 33i — the inside of a folder tells the flow"
 description: "The picture of an open folder of an App: who asks it, its files as rows with their URLs and what each one does, only the files outside that it uses, the tables and the services, the words on the lines, the limits of each number, and what the first version does not do yet."
 tags: [ikarita, spec, page, layout]
 status: draft
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T21:25:43+09:00" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-31T23:00:22+09:00" }
 ---
 
 The first picture of an App says how a request passes. A click on a folder in
@@ -13,8 +13,8 @@ box, the database as a name, and lines with no word. This picture now answers
 the same questions as the first one, for one folder.
 
 **The stacks with this picture: Next.js, Rails** (an app and an engine)**,
-CakePHP, Rust, Go and Laravel**. Each other stack keeps the picture that it had,
-until the order of work below reaches it.
+CakePHP, Rust, Go, Laravel, and Python with FastAPI or Django**. Each other stack
+keeps the picture that it had.
 
 # What the reader sees
 
@@ -65,7 +65,8 @@ The rules are the same. These facts are different:
 - All models of one folder have one line to the database, from the folder:
   `reads and writes`, as in the first picture.
 - A folder of templates has no part for each file. Its row counts the files.
-- The tasks that start by time stand below, with the services.
+- The tasks that start by time stand below, with the services. In each stack after
+  Rails they stand at the left ("The schedules").
 
 All kinds of folders of a Rails app have this picture: controllers, models,
 jobs, mailers, helpers, templates, `config/`, `lib/`, and the browser code.
@@ -208,6 +209,48 @@ writes. These facts are different (D1188):
 - Two methods of one address in two controllers are one URL, as in `routes/`. It
   is the same in CakePHP.
 
+# Python
+
+An app of FastAPI or of Django has this picture with the rules of CakePHP and
+Laravel. These facts are different (D1191):
+
+- **The request comes in where the first picture says it.** In Django this is the
+  file `urls.py` of the project, in FastAPI the file whose app a program starts.
+  Such a file stands at the left, or it is the first row when it is in the open
+  folder. A `urls.py` below it has the line `runs`, and a file that only builds a
+  router is code of the folder.
+- Django includes a list of routes by its name in a text, `include("clinic.bills.urls")`.
+  So this line `runs` is dashed.
+- **A model says its table**: `table bills_bill`. A serializer, a form or a type of
+  the database that a file only names asks nothing. A type of a connection in a
+  parameter is a use: FastAPI gives the connection there.
+- **The number of tables is the one of the first picture.** When the settings do not
+  say which database it is, the tables have no box, and the head of the folder has
+  their number.
+- **The head of a folder counts its own URLs**, and the row of its `urls.py` has the
+  full number. In babybuddy, the head of `babybuddy/` says `14 URLs`, and its
+  `urls.py` says `145 URLs` with the ones of the other folders. Both are true.
+- In a full folder that has many lines to the database, one line from the frame
+  stands for them.
+- An App of Flask or of another framework, and an App with no route, keep the
+  picture that they had.
+
+# The schedules
+
+A schedule starts work in the folder: its arrow goes into it. So it is who asks,
+and in each stack after Rails its place is at the left, below `request` (D1192).
+The same is true for a cron job and a consumer of a queue.
+
+- Up to three of one kind have a row each, with the kind at the end: `check-payments`,
+  `Celery schedule`. The line says `starts`, and goes to the row of the code.
+- **More than three of one kind are one quiet frame**: `Celery schedules · 11 start
+  work here`, five rows and `+6 more`, with one line to the folder. A click on a row
+  gives the card with its time and its code. `+6 more` shows each of them in the
+  picture.
+- One hidden schedule is no `+1 more`: it has its row.
+- A schedule that a commit removed stands below the folder in the view Change, also
+  when the others are in one frame.
+
 # The place of the database, and the number of a folder
 
 These two rules are for each stack after Rails (D1190):
@@ -349,9 +392,8 @@ the page keeps the open folder. A file says only the tables that it asks itself.
 
 # What the first version does not do yet
 
-- The other stacks: Python (Django, FastAPI), Symfony and plain
-  TypeScript, in this order. Sinatra and other Ruby programs keep the old
-  picture too.
+- The other stacks: Symfony, Flask and plain TypeScript. Sinatra and other Ruby
+  programs keep the old picture too.
 - The file of the routes of a CakePHP plugin (`plugins/Admin/config/routes.php`)
   is no part of the map, so the arrow `request` goes to the frame of the plugin.
   A repository that has only plugins keeps the old picture.
@@ -373,6 +415,17 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   `config/livewire.php`.
 - In a folder of a large Laravel app that uses 15 or more folders, many lines
   cross.
+- In Python, the picture does not have what the first one does not have: the tables
+  that the middleware, a template or a package of Django uses
+  ([33m](/spec/33m-request-map-python-django.md)).
+- The code behind GraphQL is not followed. In saleor, a folder below `graphql/`
+  shows only which files use which.
+- In a full folder, no line shows between the rows, also when a file uses another
+  one: the card has it. It is the same in each stack.
+- When a folder uses many others, for example `saleor/graphql/order/`, the column at
+  the right is long and the picture is small.
+- The names of three schedules make a small folder wide. In Laravel.io, `Console/` is
+  63 % of its size on a normal screen, and it was 89 % with the schedules below.
 - A folder outside that a commit removed has no box in the view Change.
 
 # The tests
@@ -402,6 +455,11 @@ the page keeps the open folder. A file says only the tables that it asks itself.
   page shows.
 - The browser for Laravel: the folder of the controllers in the three views,
   `Follow`, the tables on the card, and the components in both pictures.
+- The example for Django: a request goes from `urls.py` to the views, three schedules
+  are rows, and seven are one frame with `+2 more`.
+- The browser for Python: the folder of a Django app in the three views, `Follow` to
+  the table that an address writes, and a click on `+2 more`.
 - All examples of all stacks: each end of each line has a box or a name.
 - The examples of a Next.js app, of a Rails app, of the CakePHP apps, of the
-  Rust apps, of the Go apps and of the Laravel apps have the new places.
+  Rust apps, of the Go apps, of the Laravel apps and of the
+  Python apps have the new places.
