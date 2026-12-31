@@ -124,7 +124,6 @@ function nameFrames(folders, levels, { nodes, paths }) {
     const apart = (name) => (own.has(named(name)) ? name : named(name));
     for (const places of picturesOf(level)) {
       for (const place of places.boxes) Object.assign(place, { walk: apart(place.part), part: named(place.part) });
-      if (!places.flow) continue;
       for (const row of places.rows || []) row.part = named(row.part);
       for (const line of places.lines) Object.assign(line, { walk: { from: apart(line.from), to: apart(line.to) }, from: named(line.from), to: named(line.to) });
     }
