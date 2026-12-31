@@ -28,10 +28,11 @@ for (const view of ['structure', 'change', 'impact']) {
 
 test('an address of a controller shows its way, and the database its tables', async ({ page }) => {
   await open(page, pages().theatre, `open=${CONTROLLERS}&sel=${SHOWS}`);
-  await page.locator('.card').getByRole('button', { name: /^Follow \// }).first().click();
+  await page.locator('.card').getByRole('button', { name: 'Follow GET /report/seats' }).click();
   await expect(page.locator('#map')).toHaveClass(/follows/);
   expect(await shown(page)).toMatchObject({ open: CONTROLLERS, sel: null });
   await expect(box(page, SHOWS)).toHaveClass(/on-way/);
+  await expect(box(page, DATABASE)).toHaveClass(/on-way/);
   await open(page, pages().theatre, `open=${CONTROLLERS}&sel=${DATABASE}`);
   await expect(page.locator('.card .tables .count-chip')).toHaveText('10');
 });
