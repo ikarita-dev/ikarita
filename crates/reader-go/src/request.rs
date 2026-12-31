@@ -13,6 +13,7 @@ use ikarita_model::{
 mod folder_texts;
 mod gorm;
 mod handlers;
+mod helpers;
 mod index;
 mod outline;
 mod reach;
@@ -27,6 +28,7 @@ pub(crate) use outline::{Outline, outline};
 
 use crate::package::ReadPackage;
 use handlers::Answer;
+use helpers::test_helpers;
 use index::Index;
 use reach::Reach;
 use routers::Routers;
@@ -42,6 +44,9 @@ const OPEN_TABLE: &str = "SQL with a table name that is not a fixed text";
 /// The entry of a template whose name is not fixed.
 const OPEN_TEMPLATE: &str = "Go templates whose name is not a fixed text";
 
+/// The entry of the routes on a router type that the App makes itself.
+const OWN_ROUTER: &str = "Go routes on a router type of the app";
+
 /// The entry of the functions that a router runs around its routes.
 const MIDDLEWARE: &str = "Go middleware that a router runs for a group of routes";
 
@@ -55,6 +60,9 @@ pub(crate) struct RequestFacts {
     pub entries: Vec<NotLookedFor>,
     /// What the list of the addresses of a file can miss.
     pub can_miss: Option<String>,
+    /// The files with a route on a router type of the App (33e).
+    pub unread: Vec<String>,
+    pub helpers: Vec<StableName>,
 }
 
 impl RequestFacts {
@@ -82,21 +90,28 @@ impl RequestFacts {
                     content.any(|(path, _)| files.contains(path))
                 });
                 let routers = other_routers(own);
+                let mut gaps = Vec::new();
+                if self.unread.iter().any(|path| files.contains(path)) {
+                    gaps.push(RouteGap::Call);
+                }
                 let mut text = text.clone();
                 if !routers.is_empty() {
                     text.push_str(&format!(
                         " The map does not read the routes of {}: many addresses can be missing.",
                         routers.join(" and ")
                     ));
+                    gaps.push(RouteGap::Libraries(routers));
+                }
+                if gaps.contains(&RouteGap::Call) {
+                    text.push_str(
+                        " It does not read the routes on a router type that the app makes itself.",
+                    );
                 }
                 NotFollowed {
                     app,
                     ending: ".go".to_owned(),
                     text,
-                    gaps: match routers.is_empty() {
-                        true => Vec::new(),
-                        false => vec![RouteGap::Libraries(routers)],
-                    },
+                    gaps,
                     unread: Vec::new(),
                 }
             })
@@ -134,12 +149,27 @@ pub(crate) fn request_facts(
     folders: &[&str],
 ) -> RequestFacts {
     let mut facts = RequestFacts::default();
+    let helpers = test_helpers(packages);
+    let names = helpers.iter().map(|&at| packages[at].part.name.clone());
+    facts.helpers = names.collect();
     let mut points: Vec<(usize, EntryPoint)> = Vec::new();
     let middleware;
     {
         let index = Index::new(packages);
         let values = Values::new(&index);
-        let found = Routers::found(&values);
+        let mut found = Routers::found(&values);
+        // The routes of the server of a test are no routes of the App.
+        let is_helper = |file: usize| helpers.contains(&index.files[file].package);
+        found.routes.retain(|route| !is_helper(route.file));
+        found.unread.retain(|file| !is_helper(*file));
+        let unread = found.unread.iter();
+        facts.unread = unread
+            .map(|file| index.files[*file].path.to_owned())
+            .collect();
+        let own_types = facts.unread.iter();
+        facts
+            .entries
+            .extend(own_types.map(|path| entry(OWN_ROUTER, Place::file(path))));
         let all: BTreeSet<&str> = files.iter().map(String::as_str).collect();
         let files = Files { all: &all, read };
         let templates = Templates::new(&files);
@@ -212,10 +242,16 @@ pub(crate) fn texts() -> impl Iterator<Item = &'static str> {
         .into_iter()
         .map(words::Routes::unreadable);
     let limits = words::NOT_FOLLOWED.iter().map(|own| own.1);
-    [OVER_STEPS, OPEN_TABLE, OPEN_TEMPLATE, MIDDLEWARE]
-        .into_iter()
-        .chain(routes)
-        .chain(limits)
+    [
+        OVER_STEPS,
+        OPEN_TABLE,
+        OPEN_TEMPLATE,
+        OWN_ROUTER,
+        MIDDLEWARE,
+    ]
+    .into_iter()
+    .chain(routes)
+    .chain(limits)
 }
 
 /// The patterns of the routes (05c).

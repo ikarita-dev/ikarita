@@ -150,3 +150,111 @@ fn the_library_of_one_module_says_nothing_about_another_module() {
     let gaps: Vec<bool> = all.iter().map(|own| !own.gaps.is_empty()).collect();
     assert_eq!(gaps, [true, false]);
 }
+
+/// A router type of the app around the one of a library: the reader does not
+/// read its routes, and says so.
+#[test]
+fn a_router_type_of_the_app_is_a_gap() {
+    let web = r#"package web
+
+import (
+	"net/http"
+
+	"github.com/go-chi/chi/v5"
+)
+
+type Router struct {
+	inner chi.Router
+	prefix string
+}
+
+func (r *Router) Get(path string, handlers ...any) {}
+
+type Shelf struct{ books map[string]string }
+
+func (s *Shelf) Get(name string, or string) string { return "" }
+
+func health(w http.ResponseWriter, r *http.Request) {}
+"#;
+    let routes = r#"package main
+
+import (
+	"net/http"
+
+	"github.com/go-chi/chi/v5"
+	"example.com/app/web"
+)
+
+func add(m *web.Router) {
+	m.Get("/orders", orders)
+}
+
+func orders(w http.ResponseWriter, r *http.Request) {}
+
+func main() {
+	r := chi.NewRouter()
+	r.Get("/health", orders)
+	http.ListenAndServe(":80", r)
+}
+"#;
+    let other = r#"package main
+
+import "example.com/app/web"
+
+func find(s *web.Shelf) string { return s.Get("/orders", "none") }
+"#;
+    let files = [("web/web.go", web), ("main.go", routes), ("find.go", other)];
+    let (facts, packages) = facts(&files);
+    assert_eq!(facts.unread, ["main.go"]);
+    let mut entries = facts.entries.iter();
+    assert!(entries.any(|own| own.text == "Go routes on a router type of the app"));
+    let all = not_followed(&facts, &packages, &[("go-module:.", "main.go")]);
+    assert_eq!(all[0].gaps, [RouteGap::Call]);
+}
+
+/// The server that only a test starts is no address of the app.
+#[test]
+fn a_package_that_only_helps_the_tests_has_no_route() {
+    let fixture = r#"package servertest
+
+import (
+	"net/http"
+	"testing"
+)
+
+func Start(t *testing.T) *http.ServeMux {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/feed", feed)
+	return mux
+}
+
+func feed(w http.ResponseWriter, r *http.Request) {}
+"#;
+    let main = r#"package main
+
+import "net/http"
+
+func main() {
+	http.HandleFunc("/health", health)
+	http.ListenAndServe(":80", nil)
+}
+
+func health(w http.ResponseWriter, r *http.Request) {}
+"#;
+    let own = [("servertest/fixture.go", fixture), ("main.go", main)];
+    let (own, _) = facts(&own);
+    let labels: Vec<&str> = own.starts.iter().map(|own| own.label.as_str()).collect();
+    assert_eq!(labels, ["ANY /health"]);
+    assert_eq!(own.helpers.len(), 1);
+    // The app itself uses it: it is a part of the app.
+    let used = main.replace(
+        "import \"net/http\"",
+        "import (\n\t\"net/http\"\n\t\"example.com/app/servertest\"\n)",
+    );
+    let own = [
+        ("servertest/fixture.go", fixture),
+        ("main.go", used.as_str()),
+    ];
+    let (own, _) = facts(&own);
+    assert_eq!((own.starts.len(), own.helpers.len()), (2, 0));
+}

@@ -183,6 +183,8 @@ impl Reader for GoReader {
             tables: request.tables,
             all_tables: request.all_tables,
             not_followed,
+            unread_routes: request.unread,
+            test_helpers: request.helpers,
             can_reach: true,
             unread,
             from_files: modules

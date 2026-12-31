@@ -27,9 +27,7 @@ use crate::request_path::{
 use crate::runner::{CommandRunner, ReaderError};
 use crate::stable_name::{Folder, StableName};
 use crate::table_use::{FunctionLines, FunctionsTo, ModelTable, OpenQuery, TableFact, TableMade};
-use crate::values::{
-    FactKind, Form, LeftOutReason, Output, ReaderId, Role, SharedNameType, Station,
-};
+use crate::values::{FactKind, Form, LeftOutReason, Output, ReaderId, Role, Station};
 
 /// A reader: the code that reads one type of thing in a repository and
 /// gives facts to the core (03a, D74, D76). The core runs the readers at
@@ -108,6 +106,11 @@ pub struct Facts {
     pub tables: Vec<TableFact>,
     /// The tables of the models (33f).
     pub model_tables: Vec<ModelTable>,
+    /// The files with a route that the reader sees and does not read: the
+    /// call of a router type that the App makes itself (33e).
+    pub unread_routes: Vec<String>,
+    /// The parts that only help the tests: they give no route (33e).
+    pub test_helpers: Vec<StableName>,
     /// The places in the code that say which table there is, and that read
     /// nothing: they are in `tables` too (33i).
     pub schemas: Vec<Place>,
@@ -251,32 +254,6 @@ pub struct UsesFact {
     pub place: Place,
 }
 
-/// The `to` or the `toName` of a `UsesFact`.
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub enum UsesTarget {
-    /// `to`: a part of the same reader.
-    Part(StableName),
-    /// `toName`: the shared name of a part of a different reader.
-    Shared(SharedName),
-}
-
-/// A shared name in a `UsesFact` (03a, D78).
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub struct SharedName {
-    pub name_type: SharedNameType,
-    pub kind: Kind,
-    pub name: String,
-}
-
-/// A shared name on a part, with the place that declares it (03a).
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
-pub struct PartSharedName {
-    pub name_type: SharedNameType,
-    pub kind: Kind,
-    pub name: String,
-    pub place: Place,
-}
-
 impl PartFact {
     /// A part with its name, kind, label and place in the code, and each
     /// other field null or empty.
@@ -343,8 +320,10 @@ impl Facts {
 
 mod from_files;
 mod order;
+mod shared;
 
 pub use from_files::FromFiles;
+pub use shared::{PartSharedName, SharedName, UsesTarget};
 
 #[cfg(test)]
 mod tests;

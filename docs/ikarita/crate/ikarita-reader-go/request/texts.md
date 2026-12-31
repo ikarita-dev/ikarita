@@ -35,7 +35,7 @@ Indirect: 4 more parts, through the parts above.
 
 - [module `ikarita-reader-go::entries`](../entries.md) · approximate · path in the code · [`crates/reader-go/src/entries.rs:166`](../../../../../crates/reader-go/src/entries.rs#L166)
 - [module `ikarita-reader-go::request::gorm`](gorm.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-go/src/request/gorm.rs:10`](../../../../../crates/reader-go/src/request/gorm.rs#L10)
-- [module `ikarita-reader-go::request::routers`](routers.md) · approximate · 2 relations of parts inside · [`crates/reader-go/src/request/routers/node.rs:6`](../../../../../crates/reader-go/src/request/routers/node.rs#L6)
+- [module `ikarita-reader-go::request::routers`](routers.md) · approximate · 3 relations of parts inside · [`crates/reader-go/src/request/routers/node.rs:6`](../../../../../crates/reader-go/src/request/routers/node.rs#L6)
 - [module `ikarita-reader-go::request::templates`](templates.md) · approximate · `use` line, and 1 relation of a part inside · [`crates/reader-go/src/request/templates.rs:11`](../../../../../crates/reader-go/src/request/templates.rs#L11)
 
 Indirect: 1 more part, through the parts above.

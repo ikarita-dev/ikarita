@@ -28,7 +28,7 @@ None.
 ## Used by
 
 - [module `ikarita-reader-go::request::gorm`](gorm.md) · approximate · `use` line · [`crates/reader-go/src/request/gorm.rs:12`](../../../../../crates/reader-go/src/request/gorm.rs#L12)
-- [module `ikarita-reader-go::request::routers`](routers.md) · approximate · `use` line, path in the code, and 5 relations of parts inside · [`crates/reader-go/src/request/routers.rs:14`](../../../../../crates/reader-go/src/request/routers.rs#L14)
+- [module `ikarita-reader-go::request::routers`](routers.md) · approximate · `use` line, path in the code, and 6 relations of parts inside · [`crates/reader-go/src/request/routers.rs:14`](../../../../../crates/reader-go/src/request/routers.rs#L14)
 - [module `ikarita-reader-go::request::templates`](templates.md) · approximate · 1 relation of a part inside · [`crates/reader-go/src/request/templates/names.rs:10`](../../../../../crates/reader-go/src/request/templates/names.rs#L10)
 - [module `ikarita-reader-go::request::values`](values.md) · approximate · `use` line, path in the code · [`crates/reader-go/src/request/values.rs:11`](../../../../../crates/reader-go/src/request/values.rs#L11)
 

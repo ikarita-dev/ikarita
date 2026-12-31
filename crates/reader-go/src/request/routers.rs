@@ -3,7 +3,7 @@
 //! fields and variables.
 
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use ikarita_model::{NotLookedFor, Place};
 
@@ -16,6 +16,7 @@ use super::words::Routes;
 mod calls;
 mod mux;
 mod node;
+mod own;
 mod paths;
 mod rows;
 
@@ -88,6 +89,8 @@ pub(super) struct Found {
     pub over: Vec<NotLookedFor>,
     /// True when a router runs a function around its routes.
     pub middleware: bool,
+    /// The files with a route on a router type of the App.
+    pub unread: BTreeSet<usize>,
 }
 
 pub(super) struct Routers<'v, 'i, 'a> {
@@ -99,6 +102,7 @@ pub(super) struct Routers<'v, 'i, 'a> {
     mounted: Vec<Mounted>,
     entries: Vec<(&'static str, Place)>,
     middleware: bool,
+    unread: BTreeSet<usize>,
 }
 
 impl<'v, 'i, 'a> Routers<'v, 'i, 'a> {
@@ -113,6 +117,7 @@ impl<'v, 'i, 'a> Routers<'v, 'i, 'a> {
             mounted: Vec::new(),
             entries: Vec::new(),
             middleware: false,
+            unread: BTreeSet::new(),
         };
         for function in 0..values.index.functions.len() {
             routers.function(function);

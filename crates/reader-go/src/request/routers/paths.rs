@@ -29,6 +29,7 @@ impl Routers<'_, '_, '_> {
         let makers = self.makers();
         let mut found = Found {
             middleware: self.middleware,
+            unread: std::mem::take(&mut self.unread),
             ..Found::default()
         };
         let mut budgets: BTreeMap<Routes, Budget> = BTreeMap::new();

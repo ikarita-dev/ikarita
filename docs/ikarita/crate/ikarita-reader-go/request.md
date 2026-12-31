@@ -25,9 +25,9 @@ None.
 ## Uses
 
 - [crate `ikarita-model`](../ikarita-model.md) · approximate · `use` line, path in the code, and 14 relations of parts inside · [`crates/reader-go/src/request.rs:9`](../../../../crates/reader-go/src/request.rs#L9)
-- [module `ikarita-reader-go::package`](package.md) · approximate · `use` line, and 2 relations of parts inside · [`crates/reader-go/src/request.rs:28`](../../../../crates/reader-go/src/request.rs#L28)
+- [module `ikarita-reader-go::package`](package.md) · approximate · `use` line, and 3 relations of parts inside · [`crates/reader-go/src/request.rs:29`](../../../../crates/reader-go/src/request.rs#L29)
 - [module `ikarita-reader-go::patterns`](patterns.md) · approximate · 8 relations of parts inside · [`crates/reader-go/src/request/index.rs:9`](../../../../crates/reader-go/src/request/index.rs#L9)
-- [module `ikarita-reader-go::tags`](tags.md) · approximate · path in the code · [`crates/reader-go/src/request.rs:236`](../../../../crates/reader-go/src/request.rs#L236)
+- [module `ikarita-reader-go::tags`](tags.md) · approximate · path in the code · [`crates/reader-go/src/request.rs:272`](../../../../crates/reader-go/src/request.rs#L272)
 
 Indirect: 16 more parts, through the parts above.
 
@@ -64,7 +64,7 @@ flowchart TB
 
 ## Inside
 
-This part has 11 parts inside, 5 related parts outside and 48 relations.
+This part has 12 parts inside, 5 related parts outside and 49 relations.
 
 The picture is too large for this page. Run `ikarita open` to see it in the interactive page.
 
@@ -73,6 +73,7 @@ The rows are the rows of the interactive page. A part is above the parts that it
 ### Row 1
 
 - [module `ikarita-reader-go::request::folder_texts`](request/folder_texts.md) · The texts of the served folders that one file alone does not say (33e, D869): the constants of the other files and packages come from the outlines. · uses 4, used by 0
+- [module `ikarita-reader-go::request::helpers`](request/helpers.md) · The packages that only help the tests (33e): Go does not say so in the name of a file, as it does for `_test.go`. · uses 1, used by 0
 - [module `ikarita-reader-go::request::reach`](request/reach.md) · What a request can reach from its handler (33e): the functions, and the tables and the templates of each one. · uses 6, used by 0
 - [module `ikarita-reader-go::request::routers`](request/routers.md) · The routers of the Go code and their routes (33e, "The routes"): which router holds which other one, with the prefix, through functions, fields and variables. · uses 7, used by 0
 

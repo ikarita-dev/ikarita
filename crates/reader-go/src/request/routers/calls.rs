@@ -34,6 +34,7 @@ impl Routers<'_, '_, '_> {
             }
             _ => {
                 for (own, _) in self.values.functions(&value) {
+                    self.own_router(function, call, own);
                     let item = self.values.index.functions[own].item;
                     self.given(function, call, (own, None), &item.parameters);
                 }

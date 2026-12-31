@@ -57,6 +57,10 @@ pub struct Work {
     pub counts: BTreeMap<StableName, usize>,
     /// The Apps with routes that their reader does not read.
     pub gaps: BTreeSet<StableName>,
+    /// The files with a route that their reader sees and does not read.
+    pub unread_routes: BTreeSet<String>,
+    /// The parts that only help the tests.
+    pub test_helpers: BTreeSet<StableName>,
     /// What each file asks through the ones after it (33i).
     pub onward: Onward,
     /// Where the requests come in, and the files that they pass (33c).
@@ -109,6 +113,10 @@ fn files(found: &mut Work, all: &[ReaderFacts]) {
     let limits = all.iter().flat_map(|own| &own.facts.not_followed);
     let limits = limits.filter(|own| !own.gaps.is_empty());
     found.gaps = limits.map(|own| own.app.clone()).collect();
+    let unread = all.iter().flat_map(|own| &own.facts.unread_routes);
+    found.unread_routes = unread.cloned().collect();
+    let helpers = all.iter().flat_map(|own| &own.facts.test_helpers);
+    found.test_helpers = helpers.cloned().collect();
     found.only_types = all.iter().flat_map(type_lines).collect();
     // The file of a schema has the tables, and it asks none of them.
     let schemas = all.iter().flat_map(|own| &own.facts.schemas);
