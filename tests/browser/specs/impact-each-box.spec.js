@@ -15,7 +15,11 @@ const { complete, canonical, open, goTo, shownLevels } = require('../support/pag
 
 // The number of groups: each one is a test, so that they run side by side.
 const GROUPS = 4;
-const examples = fs.readdirSync(EXAMPLES).filter((name) => fs.existsSync(path.join(EXAMPLES, name, 'repo')) && !name.endsWith('-before'));
+// One example with many ways in words for each group, whatever its place in the
+// list is: a new example moves the other ones to another group.
+const WITH_WAYS = ['go-request-packages', 'python-request-board', 'rust-request-library', 'rust-request-modules'];
+const names = fs.readdirSync(EXAMPLES).filter((name) => fs.existsSync(path.join(EXAMPLES, name, 'repo')) && !name.endsWith('-before'));
+const examples = [...WITH_WAYS, ...names.filter((name) => !WITH_WAYS.includes(name))];
 
 let scratch;
 test.beforeAll(() => { scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'each-box-'))); });
