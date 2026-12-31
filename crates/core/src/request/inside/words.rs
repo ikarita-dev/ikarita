@@ -234,7 +234,8 @@ pub(super) fn requests(files: &Files, items: &mut [Item], inside: &mut Inside, l
         let at = files.node(&item.part).filter(|_| files.joins);
         let below = at.map(|at| files.files_of(at, item)).unwrap_or_default();
         let has = |at: usize| files.names_urls(at).or_else(|| files.has_routes(at));
-        item.look == Look::Small && below.iter().any(|&at| has(at).is_some())
+        let mut below = below.into_iter().filter(|&at| !files.is_run(at));
+        item.look == Look::Small && below.any(|at| has(at).is_some())
     };
     if is_first && all_items(items).into_iter().any(is_way) {
         mark(items, &is_way);

@@ -90,7 +90,10 @@ impl Files<'_> {
     /// The parts directly in a full folder, the ones that say the most first.
     pub(super) fn by_rank(&self, at: usize) -> Vec<usize> {
         let mut all = self.index.children[at].clone();
-        all.sort_by_cached_key(|&at| (self.rank(at), self.index.name(at).clone(), at));
+        // The files of a Go package are the package, and the folders are other
+        // packages.
+        let last = |at: usize| self.is_go() && self.is_folder(at);
+        all.sort_by_cached_key(|&at| (last(at), self.rank(at), self.index.name(at).clone(), at));
         all
     }
 

@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use ikarita_model::{Part, StableName};
+use ikarita_model::{Part, Role, StableName};
 
 /// The folders above a path that are below the folder of the App.
 fn above<'a>(path: &'a str, app: &str) -> Vec<&'a str> {
@@ -69,6 +69,20 @@ pub(super) fn grow(parts: &mut Vec<Part>) {
             part.parent = Some(holder);
         } else {
             part.label = name_in(&path, app.key()).to_owned();
+        }
+    }
+    // A folder of files in the folder of a package, for example its scripts.
+    for part in parts.iter_mut() {
+        let Some(app) = part.parent.clone().filter(StableName::is_go_module) else {
+            continue;
+        };
+        if part.role == Role::Inside
+            && !part.name.is_go_package()
+            && part.name.key().contains('/')
+            && let Some(holder) = holder(part.name.key(), app.key())
+        {
+            part.label = name_in(part.name.key(), holder.key()).to_owned();
+            part.parent = Some(holder);
         }
     }
     parts.extend(made.into_values());

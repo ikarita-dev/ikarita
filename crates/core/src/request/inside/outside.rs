@@ -244,11 +244,16 @@ impl Files<'_> {
         if files.len() > most.min(*room) {
             files.sort_by_cached_key(|&(_, at)| (self.rank(at), at));
         }
+        if self.is_go() {
+            // A package that the code only imports says less than a file.
+            files.sort_by_key(|&(_, at)| self.is_folder(at));
+        }
         let all = files.len();
         let mut item = self.small(at, self.path(at), None);
         if let [(_, only)] = files[..]
             && is_left
-            && group.first
+            // The package in the folder of the App has no name: its file has.
+            && (group.first || self.is_go() && self.index.name(at).key() == self.index.name(self.app).key())
         {
             return self.small(only, self.path(only), self.does_outside(only));
         }
@@ -284,6 +289,10 @@ impl Files<'_> {
         // The files of a folder of templates are no parts: it says how many.
         let is_whole = files.iter().chain(named).any(|&own| self.is_folder(own));
         item.text = match (is_whole, is_left) {
+            // It is there for its code, and not for a URL that it has.
+            (true, _) if self.is_go() && self.count_urls(at) > 0 => {
+                Some(count(below, "file", "files"))
+            }
             (true, _) => self.holds(at),
             (_, true) => Some(format!("{all} of {below} use it")),
             _ => Some(format!("{} of {below} used here", all + group.named.len())),

@@ -66,6 +66,14 @@ impl Files<'_> {
                 };
                 let lines = pairs.iter().map(|pair| found.pairs.remove(pair));
                 let lines: Vec<Line> = lines.flatten().collect();
+                // A way of the requests has no relation behind it when the
+                // code goes there through other files.
+                let is_way = |line: &&Line| line.look.word.as_deref() == Some("runs");
+                let way = lines.iter().find(is_way).filter(|_| self.is_go());
+                if let Some(way) = way {
+                    let own = found.pairs.entry(joined.clone()).or_default();
+                    own.look = way.look.clone();
+                }
                 for line in lines {
                     for number in line.behind {
                         add(found, joined.clone(), number, line.look.clone());

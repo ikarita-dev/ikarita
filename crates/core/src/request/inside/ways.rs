@@ -13,6 +13,9 @@ use crate::request::folders::urls;
 use crate::request::numbers::count;
 use crate::request::{Item, LineLook, Work};
 
+/// The longest address with room beside the name of its file.
+const ADDRESS: usize = 22;
+
 type Ways = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
 
 /// True for a part whose place is its own file, also when it has parts in it.
@@ -134,6 +137,14 @@ impl Files<'_> {
         self.part(self.app).name.is_go_module()
     }
 
+    /// True for a Go file with routes that another file runs: the request comes
+    /// in there first.
+    pub(super) fn is_run(&self, at: usize) -> bool {
+        let path = self.file(at).filter(|_| self.is_go());
+        let mut ways = self.ways().iter();
+        path.is_some_and(|path| ways.any(|(from, own)| from != path && own.contains_key(path)))
+    }
+
     /// True for a file whose addresses go to two or more other files.
     pub(super) fn joins_many(&self, at: usize) -> bool {
         let answers = self.file(at).and_then(|path| self.ways().get(path));
@@ -149,6 +160,12 @@ impl Files<'_> {
         }
         let ways = self.ways().values();
         let found: BTreeSet<&String> = ways.filter_map(|own| own.get(path)).flatten().collect();
+        let one = found
+            .first()
+            .filter(|own| found.len() == 1 && own.len() <= ADDRESS);
+        if let Some(one) = one {
+            return Some((*one).clone());
+        }
         (!found.is_empty()).then(|| format!("answers {}", count(found.len(), "URL", "URLs")))
     }
 
