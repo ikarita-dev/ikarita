@@ -1164,12 +1164,12 @@ function flowBox(place, part, look) {
 
 function quietParts(levels, model) {
   const rowOf = ({ part, name }) => model.nodes.get(part) || (part[0] === '/' && { label: name, why: '', title: '', sign: '', children: [], keys: [part] });
-  const isFolder = (place) => place.look === 'frame' || /^(dir:|\/)/.test(place.part);
   return levels.flatMap((level) => picturesOf(level)
-    .flatMap((places) => [...quietPlaces(places, model), ...places.boxes.filter(isFolder)])
-    .map((place) => ({ part: place.part, row: rowOf(place) }))
-    .filter(({ row }) => row && !row.part)
-    .map(({ part, row }) => folderPart(part, row.label, level.open, part.startsWith('dir:') ? `${part.slice(4)}/` : part.slice(1), { quiet: row })));
+    .flatMap((places) => [...quietPlaces(places, model), ...places.boxes.filter(({ look, part }) => look === 'frame' || /^(dir:|\/)/.test(part))])
+    .map((place) => [/level$/.test(place.band), place.part, level.open, rowOf(place)]))
+    .filter(([, , , row]) => row && !row.part)
+    .sort(([a], [b]) => b - a)
+    .map(([, part, open, row]) => folderPart(part, row.label, open, part[0] === '/' ? part.slice(1) : `${part.slice(4)}/`, { quiet: row }));
 }
 
 function readRest(data, model, all) {
