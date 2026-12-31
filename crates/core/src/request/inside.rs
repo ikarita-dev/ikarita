@@ -20,6 +20,7 @@ mod files;
 mod joins;
 mod layout;
 mod lines;
+mod others;
 mod outside;
 mod package_tree;
 mod rank;

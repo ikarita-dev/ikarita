@@ -39,18 +39,29 @@ pub(super) fn files_use_it(files: usize) -> String {
 
 /// One folder outside, with the files of the lines between the two.
 #[derive(Default)]
-struct Group {
+pub(super) struct Group {
     /// Each file that the open folder uses, with the rows that use it.
     used: BTreeMap<usize, BTreeSet<usize>>,
     /// The files that the code only names.
     named: BTreeSet<usize>,
-    callers: BTreeSet<usize>,
-    first: bool,
+    pub callers: BTreeSet<usize>,
+    /// True when a request comes in there.
+    pub first: bool,
     /// True when a file of the routes in the open folder runs its code.
     runs: bool,
     /// True when a file of this folder has a box of its own: a frame of the
     /// folder would not hold it.
     is_closed: bool,
+    /// How many packages are in this one box.
+    pub joined: usize,
+}
+
+impl Group {
+    /// The request goes to the right, also when the code that it runs uses
+    /// the settings beside the routes.
+    pub(super) fn is_left(&self, joins: bool) -> bool {
+        joins && self.first || self.callers.len() > self.used.len() && !self.runs
+    }
 }
 
 impl Files<'_> {
@@ -115,6 +126,7 @@ impl Files<'_> {
             group.callers.insert(at);
         }
         self.join_crates(&mut groups);
+        self.join_callers_beside(&mut groups);
         let mut around = Around::default();
         let mut order: Vec<(usize, Group)> = groups.into_iter().collect();
         let place = |group: &Group| {
@@ -133,10 +145,7 @@ impl Files<'_> {
             if group.used.is_empty() && group.callers.is_empty() {
                 continue;
             }
-            // The request goes to the right, also when the code that it runs
-            // uses the settings beside the routes.
-            let is_way = self.joins && group.first;
-            let is_left = is_way || group.callers.len() > group.used.len() && !group.runs;
+            let is_left = group.is_left(self.joins);
             let item = self.outside(at, &group, is_left, (most, &mut room));
             match is_left {
                 true => {
@@ -221,6 +230,9 @@ impl Files<'_> {
             if crates.any(|&own| self.other_crate(own) == Some(own)) {
                 return self.crates_frame(at, &group.used);
             }
+        }
+        if group.joined > 0 {
+            return self.others_row(at, group);
         }
         if self.other_crate(at) == Some(at) {
             return self.crate_row(at, is_left.then_some(group.callers.len()));

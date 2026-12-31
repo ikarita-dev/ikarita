@@ -276,3 +276,20 @@ fn map_data_that_breaks_a_rule_of_the_model_is_an_internal_error() {
     };
     assert!(message.contains("module:shop::api"), "{message}");
 }
+
+#[test]
+fn a_file_that_a_part_names_is_not_left_out_by_another_reader() {
+    let mut all = facts();
+    all[0].facts.not_owned = strings(&["tools/src/main.rs", "notes.rs"]);
+    let found = super::not_owned(&all);
+    let claims = |path: &str| {
+        let parts = all[1].facts.parts.iter();
+        parts
+            .flat_map(|part| &part.own_files)
+            .any(|own| own == path)
+    };
+    assert!(claims("tools/src/main.rs"));
+    assert!(!found.contains("tools/src/main.rs"));
+    // Its own reader leaves the build script out, and no part has the notes.
+    assert!(found.contains("build.rs") && found.contains("notes.rs"));
+}

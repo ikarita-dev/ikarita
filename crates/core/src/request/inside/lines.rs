@@ -48,7 +48,8 @@ impl Files<'_> {
             // A folder that holds the open one can have a box for the crates
             // beside it: it is no box of the open one.
             let is_above = !self.own.contains(own) && self.index.chains[self.open].contains(own);
-            let is_beside = self.other_crate(at).is_some();
+            // So it is for many callers of a Go package.
+            let is_beside = self.other_crate(at).is_some() || self.is_go();
             drawn.contains_key(self.index.name(**own)) && (!is_above || is_beside)
         });
         if let Some((far, own)) = found {
@@ -115,7 +116,18 @@ impl Files<'_> {
                         .any(|&at| self.index.name(at) == a)
                 })
             };
-            (!above(&from.0, &to.0) && !above(&to.0, &from.0)).then_some((from, to))
+            // The box of the other callers holds the open package in the list,
+            // and not in the picture: it has only the lines of the callers.
+            let is_others = |name: &StableName| {
+                let is_box = self.is_go() && drawn.contains_key(name);
+                is_box && above(name, self.index.name(self.open))
+            };
+            if is_others(&to.0) {
+                return None;
+            }
+            let is_caller = is_others(&from.0) && self.own.contains(&own.to);
+            let is_nested = above(&from.0, &to.0) || above(&to.0, &from.0);
+            (is_caller || !is_nested).then_some((from, to))
         };
         for own in self.uses() {
             let Some(((from, a), (to, b))) = in_picture(&own) else {

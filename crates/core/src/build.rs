@@ -142,11 +142,7 @@ pub fn build_map(
         .chain(&addresses.web_parts)
         .chain(&reads.parts)
         .collect();
-    let not_owned: HashSet<&str> = all
-        .iter()
-        .flat_map(|facts| &facts.facts.not_owned)
-        .map(String::as_str)
-        .collect();
+    let not_owned = not_owned(&all);
     let mut owned = owned_files(&tree.files, &parts, &not_owned);
     // A folder with nothing in it is no part, with no line (28a).
     let empty = folder_parts::empty(&parts, &owned);
@@ -202,6 +198,22 @@ pub fn build_map(
         tables_made,
         work,
     })
+}
+
+/// The files that no part owns. A reader does not know the files of the other
+/// ones: the `tests/` that a website leaves out can be a Go package.
+fn not_owned(all: &[ReaderFacts]) -> HashSet<&str> {
+    let mut found = HashSet::new();
+    for (at, own) in all.iter().enumerate() {
+        let others = all.iter().enumerate().filter(|(other, _)| *other != at);
+        let parts = others.flat_map(|(_, other)| &other.facts.parts);
+        let claimed: HashSet<&str> = parts
+            .flat_map(|part| part.own_files.iter().map(String::as_str))
+            .collect();
+        let files = own.facts.not_owned.iter().map(String::as_str);
+        found.extend(files.filter(|path| !claimed.contains(path)));
+    }
+    found
 }
 
 /// Where the code makes each table. Two languages can each have the table: a
