@@ -66,6 +66,9 @@ async function start(scratch, config, state, offset, samePort = 0, wrangler = WR
     stdio: ['ignore', log, log],
     env: { ...process.env, WRANGLER_SEND_METRICS: 'false', WRANGLER_HIDE_BANNER: 'true', CI: 'true' },
   });
+  // A test run that is killed has no cleanup: the guard then stops the
+  // service, which else runs until the computer stops.
+  spawn(process.execPath, ['-e', GUARD, String(process.pid), String(child.pid)], { detached: true, stdio: 'ignore' }).unref();
   let why = null;
   const until = Date.now() + 90_000;
   while (why === null) {
@@ -80,6 +83,16 @@ async function start(scratch, config, state, offset, samePort = 0, wrangler = WR
   await stop(child);
   throw new Error(`wrangler dev did not start: ${why}:\n${fs.readFileSync(file, 'utf8')}`);
 }
+
+// Waits for the end of the test run or of the service, whichever is first;
+// after the run it stops the process group of the service.
+const GUARD = `
+const [run, service] = process.argv.slice(1).map(Number);
+const lives = (id) => { try { return process.kill(id, 0); } catch (error) { return false; } };
+setInterval(() => {
+  if (!lives(-service)) process.exit();
+  if (!lives(run)) { try { process.kill(-service, 'SIGTERM'); } catch (error) { /* gone */ } }
+}, 2000);`;
 
 const answers = (address) => fetch(address).then((answer) => answer.status === 200, () => false);
 
