@@ -43,6 +43,7 @@ open question of the wayfinder map.
 ## Prompts
 
 * [Prompt of the external audit up to 0.1.0-alpha.15](/prompts/external-audit-2026-12.md) - One prompt for one autonomous session with one CTO: phase 1 audits security and performance and fixes what it proves; phase 2 audits the design against the goal, with a prototype for each improvement.
+* [Prompt of the external audit of 0.1.0-alpha.67](/prompts/external-audit-2027-01.md) - One prompt for one agent session in the cloud: first security and its report, then performance and its report. The agent changes nothing and continues after a credit limit.
 
 ## Audits
 
